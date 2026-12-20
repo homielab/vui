@@ -1,6 +1,6 @@
 ---
 // A live example in both themes side by side, with its markup below.
-import { Code } from '@astrojs/starlight/components'
+import PreviewCode from './PreviewCode.astro'
 import { format } from 'prettier'
 
 interface Props {
@@ -47,6 +47,6 @@ const dark = html.replace(/\b(id|for|name|list|popovertarget|aria-describedby|ar
       <Fragment set:html={dark} />
     </div>
   </div>
-  <Code code={printed} lang={lang} title={isEn ? 'Markup' : 'Mã HTML'} />
+  <PreviewCode code={printed} lang={lang} title={isEn ? 'Markup' : 'Mã HTML'} />
 </figure>
 {script && <script is:inline set:html={script} />}

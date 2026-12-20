@@ -4,7 +4,7 @@
 //   <ReactDemo name="dialog"><DialogDemo client:visible /></ReactDemo>
 // English pages read src/demos/en/<name>.tsx. Popups render in <body>, so
 // the example follows the page theme (the switch at the top) instead of two panes.
-import { Code } from '@astrojs/starlight/components'
+import PreviewCode from './PreviewCode.astro'
 
 interface Props {
   name: string
@@ -23,5 +23,5 @@ if (!source) throw new Error(`ReactDemo: no src/demos/${isEn ? 'en/' : ''}${name
     </div>
   </div>
   <figcaption>{isEn ? 'Live React. Switch the theme at the top of the page to try the other one.' : 'React chạy thật. Đổi theme ở đầu trang để thử theme còn lại.'}</figcaption>
-  <Code code={source.trim()} lang='tsx' title={`${name}.tsx`} />
+  <PreviewCode code={source.trim()} lang='tsx' title={`${name}.tsx`} />
 </figure>

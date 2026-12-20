@@ -1,0 +1,42 @@
+---
+// The code under a live example. Long code starts folded to a few lines, with a
+// button to unfold it; without JavaScript it is shown in full.
+import { Code } from '@astrojs/starlight/components'
+
+interface Props {
+  code: string
+  lang: string
+  title: string
+}
+const { code, lang, title } = Astro.props
+const isEn = Astro.currentLocale === 'en'
+---
+
+<div class='vui-preview-code' data-more={isEn ? 'Show all code' : 'Xem toàn bộ mã'} data-less={isEn ? 'Show less' : 'Thu gọn'}>
+  <Code code={code} lang={lang} title={title} />
+  <button class='vui-preview-fold' type='button' aria-expanded='false' hidden></button>
+</div>
+
+<script>
+  // Fold only when the code is clearly longer than the folded height (20rem vs 12rem),
+  // so a fold never hides just a line or two.
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize)
+  for (const box of document.querySelectorAll<HTMLElement>('.vui-preview-code')) {
+    const pre = box.querySelector('pre')
+    const button = box.querySelector<HTMLButtonElement>('.vui-preview-fold')
+    if (!pre || !button || pre.scrollHeight <= 20 * rem) continue
+    const set = (open: boolean) => {
+      box.toggleAttribute('data-folded', !open)
+      button.setAttribute('aria-expanded', String(open))
+      button.textContent = open ? box.dataset.less! : box.dataset.more!
+    }
+    set(false)
+    button.hidden = false
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') !== 'true'
+      set(open)
+      // Folding a long block can leave the reader far below it: bring the button back into view
+      if (!open) button.scrollIntoView({ block: 'nearest' })
+    })
+  }
+</script>
