@@ -3003,6 +3003,13 @@
      "required": false,
      "description": "",
      "default": "'md'"
+    },
+    {
+     "name": "variant",
+     "type": "'ring' | 'trong-dong' | 'hoa-thi'",
+     "required": false,
+     "description": "Shape: `ring` (default), `trong-dong` (the star of a Đông Sơn drum, light moving round its rays), `hoa-thi` (the four-petal flower, turning a quarter at a time).",
+     "default": "'ring'"
     }
    ],
    "inherits": [

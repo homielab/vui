@@ -714,14 +714,16 @@ Loading, ready in a moment.
 <span class="vui-spinner-wrap" role="status"><span class="vui-spinner" data-size="sm" aria-hidden="true"></span><span class="vui-sr-only">Loading</span></span>
 <span class="vui-spinner-wrap" role="status"><span class="vui-spinner" aria-hidden="true"></span><span class="vui-sr-only">Loading</span></span>
 <span class="vui-spinner-wrap" role="status"><span class="vui-spinner" data-size="lg" aria-hidden="true"></span><span class="vui-sr-only">Loading</span></span>
-<button class="vui-btn" data-variant="secondary" type="button" aria-busy="true" disabled><span class="vui-spinner" data-size="sm" aria-hidden="true"></span> Saving</button>
+<button class="vui-btn" data-variant="secondary" type="button" aria-busy="true" aria-disabled="true"><span class="vui-spinner" data-size="sm" aria-hidden="true"></span> Saving</button>
+<span class="vui-spinner-wrap" role="status"><span class="vui-spinner" data-variant="trong-dong" aria-hidden="true"></span><span class="vui-sr-only">Loading</span></span>
+<span class="vui-spinner-wrap" role="status"><span class="vui-spinner" data-variant="hoa-thi" aria-hidden="true"></span><span class="vui-sr-only">Loading</span></span>
 ```
 
 - Always with words for screen readers (`vui-sr-only`) inside `<span class="vui-spinner-wrap" role="status">`.
 - A `role="status"` region is read when its text changes: put the region in place first, then fill in the words, rather than inserting both at once (React `Spinner` does this).
 - Waits over about 2 seconds: use Skeleton (when the content's shape is known) or Progress (when the amount is).
 - With reduced motion the ring does not turn; it fades in and out.
-- Shape: it stays a ring: an asymmetric shape wobbles as it turns and no longer reads as loading.
+- Shape: ring by default. `data-variant="trong-dong"` (the Ngọc Lũ drum's 14-ray star, still, the light moving ray by ray) or `"hoa-thi"` (four-petal flower turning a quarter per beat) for screens with a Vietnamese feel, one kind per screen; at `sm` prefer the ring or `hoa-thi`. Never a lopsided shape: it wobbles as it turns.
 
 React (`npx shadcn add @vui/spinner`):
 
@@ -730,6 +732,7 @@ import { Spinner } from '@/components/ui/spinner'
 
 <Spinner label='Loading' />
 <Spinner size='lg' label='Loading the family tree' />
+<Spinner variant='hoa-thi' label='Loading' />
 ```
 
 ## Skeleton

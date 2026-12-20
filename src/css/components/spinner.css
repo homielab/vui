@@ -26,6 +26,49 @@
     block-size: 32px;
     border-width: 3px;
   }
+  /* Shapes from Vietnamese objects (data-variant), cut out with a mask */
+  .vui-spinner[data-variant='trong-dong'],
+  .vui-spinner[data-variant='hoa-thi'] {
+    position: relative;
+    overflow: hidden;
+    border: 0;
+    border-radius: 0;
+    -webkit-mask: var(--vui-spinner-shape) center / contain no-repeat;
+    mask: var(--vui-spinner-shape) center / contain no-repeat;
+  }
+  /* Trống đồng: the fourteen-ray star of the Ngọc Lũ drum face. The star stays still
+     (a still shape cannot wobble) and the light moves round it one ray at a time,
+     like beats on the drum. */
+  .vui-spinner[data-variant='trong-dong'] {
+    --vui-spinner-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='3.3'/%3E%3Cpath d='M11.21 7.77L12 0.3L12.79 7.77ZM13.13 7.85L17.08 1.46L14.54 8.53ZM14.81 8.75L21.15 4.71L15.8 9.98ZM15.95 10.29L23.41 9.4L16.3 11.83ZM16.3 12.17L23.41 14.6L15.95 13.71ZM15.8 14.02L21.15 19.29L14.81 15.25ZM14.54 15.47L17.08 22.54L13.13 16.15ZM12.79 16.23L12 23.7L11.21 16.23ZM10.87 16.15L6.92 22.54L9.46 15.47ZM9.19 15.25L2.85 19.29L8.2 14.02ZM8.05 13.71L0.59 14.6L7.7 12.17ZM7.7 11.83L0.59 9.4L8.05 10.29ZM8.2 9.98L2.85 4.71L9.19 8.75ZM9.46 8.53L6.92 1.46L10.87 7.85Z'/%3E%3C/svg%3E");
+    animation: none;
+  }
+  .vui-spinner[data-variant='trong-dong']::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    /* The sun at the centre stays lit; the conic seam would split it */
+    background:
+      radial-gradient(circle closest-side, currentColor 29%, transparent 30%),
+      conic-gradient(
+        from 13deg,
+        color-mix(in srgb, currentColor 25%, transparent),
+        currentColor
+      );
+    animation: vui-spin 1.4s steps(14) infinite;
+  }
+  /* Hoa thị: the four-petal flower of the lattice window, turning a quarter at a time;
+     after each quarter it looks the same, so the turn reads as a steady beat. */
+  .vui-spinner[data-variant='hoa-thi'] {
+    --vui-spinner-shape: var(--vui-mai-hoathi);
+    background: currentColor;
+    animation: vui-spin-quarter 0.9s ease-in-out infinite;
+  }
+  @keyframes vui-spin-quarter {
+    to {
+      transform: rotate(0.25turn);
+    }
+  }
   @keyframes vui-spin {
     to {
       transform: rotate(1turn);
@@ -33,8 +76,13 @@
   }
   /* Reduced motion: no turning, a slow breath instead */
   @media (prefers-reduced-motion: reduce) {
-    .vui-spinner {
+    .vui-spinner,
+    .vui-spinner[data-variant] {
       animation: vui-breathe 2s ease-in-out infinite;
+    }
+    .vui-spinner[data-variant]::before {
+      animation: none;
+      background: currentColor;
     }
     @keyframes vui-breathe {
       50% {
@@ -46,5 +94,11 @@
     .vui-spinner {
       border-color: CanvasText;
       border-block-start-color: Highlight;
+    }
+    /* Shapes cut out with a mask are filled with the system highlight, as the ring's arc */
+    .vui-spinner[data-variant='hoa-thi'],
+    .vui-spinner[data-variant]::before {
+      forced-color-adjust: none;
+      background: Highlight;
     }
   }

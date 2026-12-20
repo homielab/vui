@@ -3,6 +3,7 @@ title: "Spinner"
 description: "Spinner báo đang tải cho việc sẽ xong ngay; việc lâu hơn nên dùng Progress."
 ---
 
+import OriginPhoto from '../../../components/OriginPhoto.astro'
 import Preview from '../../../components/Preview.astro'
 import PropsTable from '../../../components/PropsTable.astro'
 
@@ -13,6 +14,43 @@ import PropsTable from '../../../components/PropsTable.astro'
 <span class="vui-spinner-wrap" role="status"><span class="vui-spinner" data-size="lg" aria-hidden="true"></span><span class="vui-sr-only">Đang tải</span></span>
 <button class="vui-btn" data-variant="secondary" type="button" aria-busy="true" aria-disabled="true"><span class="vui-spinner" data-size="sm" aria-hidden="true"></span> Đang lưu</button>`} />
 
+## Trống đồng và hoa thị
+
+Ngoài vòng tròn, spinner có hai hình lấy từ đồ vật Việt, đặt bằng `data-variant`:
+
+- `trong-dong`: ngôi sao mười bốn cánh ở tâm mặt trống đồng Ngọc Lũ. Sao đứng yên, ánh sáng chạy quanh từng cánh một, như tiếng trống đánh đều từng nhịp.
+- `hoa-thi`: bông hoa bốn cánh của cửa sổ hoa thị, mỗi nhịp xoay một phần tư vòng.
+
+<Preview code={`<span class="vui-spinner-wrap" role="status"><span class="vui-spinner" data-variant="trong-dong" data-size="sm" aria-hidden="true"></span><span class="vui-sr-only">Đang tải</span></span>
+<span class="vui-spinner-wrap" role="status"><span class="vui-spinner" data-variant="trong-dong" aria-hidden="true"></span><span class="vui-sr-only">Đang tải</span></span>
+<span class="vui-spinner-wrap" role="status"><span class="vui-spinner" data-variant="trong-dong" data-size="lg" aria-hidden="true"></span><span class="vui-sr-only">Đang tải</span></span>
+<span class="vui-spinner-wrap" role="status"><span class="vui-spinner" data-variant="hoa-thi" data-size="sm" aria-hidden="true"></span><span class="vui-sr-only">Đang tải</span></span>
+<span class="vui-spinner-wrap" role="status"><span class="vui-spinner" data-variant="hoa-thi" aria-hidden="true"></span><span class="vui-sr-only">Đang tải</span></span>
+<span class="vui-spinner-wrap" role="status"><span class="vui-spinner" data-variant="hoa-thi" data-size="lg" aria-hidden="true"></span><span class="vui-sr-only">Đang tải</span></span>`} />
+
+<div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'start' }}>
+<OriginPhoto
+  src='/origins/hoa-tiet-trong-dong.webp'
+  width={640}
+  height={640}
+  maxWidth='14rem'
+  alt='Mặt một trống đồng Đông Sơn nhỏ: ngôi sao ở tâm, quanh là nhiều vòng hoa văn khắc chìm'
+  credit='Ảnh: Daderot, Bảo tàng Mỹ thuật Việt Nam (Hà Nội), CC0, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:Drum_-_Vietnam_National_Museum_of_Fine_Arts_-_Hanoi,_Vietnam_-_DSC04732.JPG'
+/>
+<OriginPhoto
+  src='/origins/hoa-tiet-hoa-thi.webp'
+  width={640}
+  height={640}
+  maxWidth='14rem'
+  alt='Ô cửa trên tường hình bông hoa bốn thuỳ tròn, giữa một tấm song đục lỗ ô vuông'
+  credit='Ảnh: Ngoc Nguyen Phuong, TP. Hồ Chí Minh, Unsplash'
+  href='https://unsplash.com/photos/intricate-sun-patterned-wall-decoration-under-a-tiled-roof-irPAXFS9_04'
+/>
+</div>
+
+Phần cách điệu: mặt trống không quay, ánh sáng chạy vòng là hình dung nhịp trống; sao giữ mười bốn cánh và mặt trời ở tâm, bỏ các vành hoa văn (xem [Họa tiết › Trống đồng](/motifs/#trống-đồng)). Hoa thị giữ bốn cánh như mặt nạ `--vui-mai-hoathi` của radio và switch. Cả hai hình đối xứng quanh tâm nên không lắc khi chuyển động. Màu theo `color` như vòng tròn.
+
 ## Hướng dẫn
 
 - Luôn kèm chữ cho trình đọc màn hình (`vui-sr-only`) trong `<span class="vui-spinner-wrap" role="status">`.
@@ -20,7 +58,8 @@ import PropsTable from '../../../components/PropsTable.astro'
 - Chờ trên khoảng 2 giây: dùng Skeleton (biết hình dạng nội dung) hoặc Progress (biết khối lượng).
 - Trong nút đang bận: `aria-busy="true"` và `aria-disabled="true"`, không dùng `disabled`, để nút giữ focus (xem [Button](/components/button/)).
 - Khi người dùng chọn giảm chuyển động, vòng không quay mà nhạt dần rồi đậm lại.
-- Hình dáng: vẫn là vòng tròn: hình bất đối xứng khi quay sẽ lắc, không đọc ra là đang chạy.
+- Hình dáng: vòng tròn là mặc định; `trong-dong` và `hoa-thi` hợp với màn hình có chất Việt (chào, lễ, gia phả), mỗi màn hình dùng một kiểu. Ở cỡ `sm` (trong nút) các cánh sao rất mảnh: nên dùng vòng tròn hoặc `hoa-thi`. Không tự vẽ hình lệch: hình bất đối xứng khi quay sẽ lắc, không đọc ra là đang chạy.
+- Chế độ tương phản cao (forced colors): hình vẽ theo màu `Highlight` của hệ thống.
 
 ## React
 
@@ -29,9 +68,10 @@ import { Spinner } from '@/components/ui/spinner'
 
 <Spinner />
 <Spinner size='lg' label='Đang tải cây gia phả' />
+<Spinner variant='trong-dong' label='Đang mở lễ hội' />
 ```
 
-- Nhãn mặc định là tiếng Việt ("Đang tải"): đổi bằng `label`. `size`: `sm`, `md`, `lg`.
+- Nhãn mặc định là tiếng Việt ("Đang tải"): đổi bằng `label`. `size`: `sm`, `md`, `lg`. `variant`: `ring` (mặc định), `trong-dong`, `hoa-thi`.
 
 Cài: `npx shadcn add @vui/spinner`. Xem [React](/react/).
 

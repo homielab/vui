@@ -3,6 +3,7 @@ title: "Spinner"
 description: "Spinner says loading for work that will be done in a moment; longer work takes Progress."
 ---
 
+import OriginPhoto from '../../../../components/OriginPhoto.astro'
 import Preview from '../../../../components/Preview.astro'
 import PropsTable from '../../../../components/PropsTable.astro'
 
@@ -13,6 +14,43 @@ Loading, ready in a moment.
 <span class="vui-spinner-wrap" role="status"><span class="vui-spinner" data-size="lg" aria-hidden="true"></span><span class="vui-sr-only">Loading</span></span>
 <button class="vui-btn" data-variant="secondary" type="button" aria-busy="true" aria-disabled="true"><span class="vui-spinner" data-size="sm" aria-hidden="true"></span> Saving</button>`} />
 
+## Bronze drum and hoa thị
+
+Besides the ring, the spinner has two shapes taken from Vietnamese objects, set with `data-variant`:
+
+- `trong-dong`: the fourteen-ray star at the centre of the Ngọc Lũ bronze drum. The star stays still and the light moves round it one ray at a time, like a drum beaten in a steady rhythm.
+- `hoa-thi`: the four-petal flower of the hoa thị window, turning a quarter at each beat.
+
+<Preview code={`<span class="vui-spinner-wrap" role="status"><span class="vui-spinner" data-variant="trong-dong" data-size="sm" aria-hidden="true"></span><span class="vui-sr-only">Loading</span></span>
+<span class="vui-spinner-wrap" role="status"><span class="vui-spinner" data-variant="trong-dong" aria-hidden="true"></span><span class="vui-sr-only">Loading</span></span>
+<span class="vui-spinner-wrap" role="status"><span class="vui-spinner" data-variant="trong-dong" data-size="lg" aria-hidden="true"></span><span class="vui-sr-only">Loading</span></span>
+<span class="vui-spinner-wrap" role="status"><span class="vui-spinner" data-variant="hoa-thi" data-size="sm" aria-hidden="true"></span><span class="vui-sr-only">Loading</span></span>
+<span class="vui-spinner-wrap" role="status"><span class="vui-spinner" data-variant="hoa-thi" aria-hidden="true"></span><span class="vui-sr-only">Loading</span></span>
+<span class="vui-spinner-wrap" role="status"><span class="vui-spinner" data-variant="hoa-thi" data-size="lg" aria-hidden="true"></span><span class="vui-sr-only">Loading</span></span>`} />
+
+<div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'start' }}>
+<OriginPhoto
+  src='/origins/hoa-tiet-trong-dong.webp'
+  width={640}
+  height={640}
+  maxWidth='14rem'
+  alt='The face of a small Đông Sơn bronze drum: a star at the centre, rings of incised patterns around it'
+  credit='Photo: Daderot, Vietnam National Museum of Fine Arts (Hanoi), CC0, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:Drum_-_Vietnam_National_Museum_of_Fine_Arts_-_Hanoi,_Vietnam_-_DSC04732.JPG'
+/>
+<OriginPhoto
+  src='/origins/hoa-tiet-hoa-thi.webp'
+  width={640}
+  height={640}
+  maxWidth='14rem'
+  alt='A window in a wall shaped like a four-lobed flower, set in a lattice panel of square holes'
+  credit='Photo: Ngoc Nguyen Phuong, Ho Chi Minh City, Unsplash'
+  href='https://unsplash.com/photos/intricate-sun-patterned-wall-decoration-under-a-tiled-roof-irPAXFS9_04'
+/>
+</div>
+
+What is stylised: the drum face does not turn; the light moving round it stands for the beat. The star keeps its fourteen rays and the sun at the centre and drops the rings of patterns (see [Motifs › Bronze drum](/en/motifs/#bronze-drum)). The hoa thị is the same `--vui-mai-hoathi` mask as the radio and switch. Both shapes are symmetric about the centre, so they do not wobble as they move. Colour follows `color`, as the ring does.
+
 ## Guidelines
 
 - Always with words for screen readers (`vui-sr-only`) inside `<span class="vui-spinner-wrap" role="status">`.
@@ -20,7 +58,8 @@ Loading, ready in a moment.
 - Waits over about 2 seconds: use Skeleton (when the content's shape is known) or Progress (when the amount is).
 - In a button that is busy: `aria-busy="true"` and `aria-disabled="true"`, not `disabled`, so the button keeps focus (see [Button](/en/components/button/)).
 - With reduced motion the ring does not turn; it fades in and out.
-- Shape: it stays a ring: an asymmetric shape wobbles as it turns and no longer reads as loading.
+- Shape: the ring is the default; `trong-dong` and `hoa-thi` suit screens with a Vietnamese feel (welcome, festivals, family trees), one kind per screen. At size `sm` (in a button) the star's rays are very thin: use the ring or `hoa-thi`. Do not draw your own lopsided shape: an asymmetric shape wobbles as it turns and no longer reads as loading.
+- In forced colours (high contrast) the shapes take the system `Highlight` colour.
 
 ## React
 
@@ -29,9 +68,10 @@ import { Spinner } from '@/components/ui/spinner'
 
 <Spinner label='Loading' />
 <Spinner size='lg' label='Loading the family tree' />
+<Spinner variant='trong-dong' label='Opening the festival' />
 ```
 
-- The default label is Vietnamese ("Đang tải"): pass `label` in your language. `size`: `sm`, `md`, `lg`.
+- The default label is Vietnamese ("Đang tải"): pass `label` in your language. `size`: `sm`, `md`, `lg`. `variant`: `ring` (default), `trong-dong`, `hoa-thi`.
 
 Install: `npx shadcn add @vui/spinner`. See [React](/en/react/).
 

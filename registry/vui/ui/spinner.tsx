@@ -8,10 +8,12 @@ export interface SpinnerProps extends ComponentProps<'span'> {
   /** Read by screen readers. */
   label?: string
   size?: 'sm' | 'md' | 'lg'
+  /** Shape: `ring` (default), `trong-dong` (the star of a Đông Sơn drum, light moving round its rays), `hoa-thi` (the four-petal flower, turning a quarter at a time). */
+  variant?: 'ring' | 'trong-dong' | 'hoa-thi'
 }
 
 /** Something is loading and will be ready soon. Over about 2 seconds, prefer Skeleton or Progress. */
-export function Spinner({ label = 'Đang tải', size = 'md', className, ...props }: SpinnerProps) {
+export function Spinner({ label = 'Đang tải', size = 'md', variant = 'ring', className, ...props }: SpinnerProps) {
   // A status region is read when its text changes, not when it arrives with its text:
   // mount it empty, then write the label into the DOM after paint.
   const text = useRef<HTMLSpanElement>(null)
@@ -20,7 +22,12 @@ export function Spinner({ label = 'Đang tải', size = 'md', className, ...prop
   }, [label])
   return (
     <span role='status' className={cx('vui-spinner-wrap', className)} {...props}>
-      <span className='vui-spinner' data-size={size === 'md' ? undefined : size} aria-hidden='true' />
+      <span
+        className='vui-spinner'
+        data-size={size === 'md' ? undefined : size}
+        data-variant={variant === 'ring' ? undefined : variant}
+        aria-hidden='true'
+      />
       <span ref={text} className='vui-sr-only' />
     </span>
   )
