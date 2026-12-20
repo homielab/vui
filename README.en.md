@@ -1,0 +1,117 @@
+<div align="center">
+
+<img src="site/src/assets/seal.svg" width="72" alt="" />
+
+# Vietnam UI
+
+**The soul of Vietnam, in every pixel.**
+
+A design system drawn from Lý dynasty celadon, black lacquer and the lotus,<br />
+for the web, apps and editors. Light and dark, accessible, in Vietnamese and English.
+
+[Documentation](https://vui.homielab.com) · [Getting started](https://vui.homielab.com/en/getting-started/) · [Components](https://vui.homielab.com/en/components/button/) · [Tiếng Việt](README.md)
+
+</div>
+
+<br />
+
+![Vietnam UI: the Men ngọc light theme and the Sơn mài dark theme](.github/assets/banner.png)
+
+## Why Vietnam UI
+
+Most design systems could belong to any country. Vietnam UI starts from Vietnamese materials and symbols, and turns them into a complete, tested system:
+
+- **Two themes, one set of tokens.** _Men ngọc_ (light) takes the grey-green glaze of Lý dynasty celadon; _Sơn mài_ (dark) takes black lacquer, cinnabar and gold leaf. Everything switches with one attribute.
+- **A signature of its own.** A lotus seen from above is the bold element, the cinnabar seal (con triện) the repeated mark, gold inlay rules frame the headings, and eleven traditional motifs carry meaning.
+- **Accessible by default.** Every text and background pair meets WCAG 2.2 AA in both themes, brand red and danger stay apart under colour blindness, and high contrast and reduced motion are respected. All checked in CI.
+- **Made for Vietnamese.** Be Vietnam Pro and Alegreya render stacked marks (Ặ, Ễ, Ở) cleanly; line heights leave them room.
+- **Use it anywhere.** Plain CSS, Tailwind CSS v4, React through a shadcn registry, tokens for SwiftUI, Android, React Native and Figma, VS Code, Zed and terminal themes, and a skill for AI assistants.
+
+## Quick start
+
+```sh
+npm install @homielab/vui
+```
+
+With Tailwind CSS v4:
+
+```css
+@layer theme, base, vui, components, utilities;
+@import 'tailwindcss';
+@import '@homielab/vui/vui.css';
+@import '@homielab/vui/patterns.css';
+@import '@homielab/vui/tailwind.css';
+```
+
+```html
+<main class="bg-canvas text-ink">
+  <span class="vui-seal" aria-hidden="true"><span>1</span></span>
+  <h1 class="font-display">Gia phả họ Vạn</h1>
+  <button class="vui-btn" data-variant="primary">Xem cây gia phả</button>
+</main>
+```
+
+With React, add components from the registry:
+
+```sh
+npx shadcn add @vui/button @vui/seal @vui/lotus @vui/theme-toggle
+```
+
+Set up the `@vui` registry, fonts and the no-flash theme script in the [installation guide](https://vui.homielab.com/en/getting-started/).
+
+## What's inside
+
+| | |
+| --- | --- |
+| **Tokens** | Nine primitive hues with Vietnamese names (`ngoc`, `then`, `son`, `vang`, `lua`, `cham`, `sen`, `gach`, `bich`), 11 steps each; semantic tokens in English (`bg-canvas`, `primary-default`…). W3C DTCG 2025.10, built with Style Dictionary. Also as SwiftUI, Android (XML and Compose), JavaScript / React Native with types, and Figma variables in both themes. |
+| **CSS** | `vui.css`: tokens, base and components in `@layer vui.*`, overridable without `!important`. `components.css`: the same without base element styles, for sites that already have their own. Or only what a page uses: `tokens.css`, `base.css` and one file per component (`components/button.css`…), each bringing what it needs. |
+| **Components** | 75: Button, Tag, Motif, Card, Hover3D, ScrollArea, TextRotate, Aura, Input, Switch, Seal, Divider, Lotus, Checkbox, RadioGroup, Select, Textarea, Slider, Fieldset, Join, ToggleGroup, OTP, FileInput, Rating, Calendar, DatePicker, Combobox, NumberField, Alert, Toast, Progress, RadialProgress, Spinner, Skeleton, Status, Indicator, Countdown, EmptyState, Badge, Dialog, Drawer, Popover, Tooltip, DropdownMenu, ContextMenu, Command, PreviewCard, Navbar, Megamenu, NavMenu, Dock, FAB, Link, Tabs, Accordion, Collapsible, Steps, Breadcrumb, Pagination, Table, Tree, Stat, List, Timeline, ChatBubble, Carousel, Diff, HoverGallery, Stack, Swap, Avatar, Kbd, Mask, Mockup, Theme toggle. |
+| **Motifs** | Eleven: roof tiles, four-petal flower, waves, lotus, clouds, fret, bamboo, the bronze drum face and its band of Lạc birds, cement tiles, brocade. CSS masks and SVG. |
+| **Themes** | VS Code and Zed (Men Ngọc, Sơn Mài), and Ghostty, Kitty, Alacritty, WezTerm, Windows Terminal, iTerm2. |
+| **AI skill** | `skills/vui`: teaches AI assistants to design and build the Vietnam UI way. Any assistant can also read the docs at [`/llms.txt`](https://vui.homielab.com/llms.txt) and [`/llms-full.txt`](https://vui.homielab.com/llms-full.txt). |
+
+![Nine colours, each with its story](.github/assets/hues.png)
+
+![Live previews in both themes](.github/assets/components.png)
+
+![Vietnam UI for VS Code and the terminal](.github/assets/editor-themes.png)
+
+## Repository
+
+```
+vui/
+├── src/
+│   ├── tokens/        W3C DTCG source: primitive, semantic.light, semantic.dark
+│   ├── css/           base, components/*.css, tailwind.css
+│   ├── patterns/      the eleven motifs (SVG)
+│   ├── lotus/         geometry of the lotus
+│   └── themes/        editor and terminal colour mapping
+├── registry/          React components (shadcn registry source)
+├── site/              documentation (Astro Starlight, vi + en)
+├── themes/            generated VS Code extension, Zed and terminal themes
+├── skills/vui/        AI skill
+├── scripts/           build steps
+└── tests/             unit (tokens, contrast, themes), ui (React behaviour) and e2e (axe on the site)
+```
+
+Everything in `dist/`, `themes/`, `site/public/r/` and `skills/vui/references/tokens.md` is generated from `src/`.
+
+## Development
+
+```sh
+bun install
+bun install --cwd site
+bun run check         # build everything, tests, typecheck, lint
+bun run site:dev      # docs at http://localhost:4321
+bun run site:build && bunx playwright install chromium && bun run test:e2e
+```
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+
+## Credits
+
+The lotus is drawn from simple geometry. The motifs are original drawings after traditional Vietnamese patterns. Typefaces: [Be Vietnam Pro](https://fonts.google.com/specimen/Be+Vietnam+Pro) and [Alegreya](https://fonts.google.com/specimen/Alegreya), under the SIL Open Font License.
+
+## License
+
+[MIT](LICENSE) © HomieLab

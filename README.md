@@ -4,36 +4,36 @@
 
 # Vietnam UI
 
-**The soul of Vietnam, in every pixel.**
+**Hồn Việt trong từng điểm ảnh.**
 
-A design system drawn from Lý dynasty celadon, black lacquer and the lotus,<br />
-for the web, apps and editors. Light and dark, accessible, in Vietnamese and English.
+Hệ thiết kế từ gốm men ngọc thời Lý, sơn mài và hoa sen,<br />
+cho web, ứng dụng và trình soạn thảo. Sáng và tối, dễ đọc cho mọi người, tiếng Việt và tiếng Anh.
 
-[Documentation](https://vui.homielab.com) · [Getting started](https://vui.homielab.com/en/getting-started/) · [Components](https://vui.homielab.com/en/components/button/) · [Tiếng Việt](README.vi.md)
+[Tài liệu](https://vui.homielab.com) · [Cài đặt](https://vui.homielab.com/getting-started/) · [Thành phần](https://vui.homielab.com/components/button/) · [English](README.en.md)
 
 </div>
 
 <br />
 
-![Vietnam UI: the Men ngọc light theme and the Sơn mài dark theme](.github/assets/banner.png)
+![Vietnam UI: chế độ sáng Men ngọc và chế độ tối Sơn mài](.github/assets/banner.png)
 
-## Why Vietnam UI
+## Vì sao có Vietnam UI
 
-Most design systems could belong to any country. Vietnam UI starts from Vietnamese materials and symbols, and turns them into a complete, tested system:
+Phần lớn các bộ thiết kế có thể là của bất kỳ nước nào. Vietnam UI bắt đầu từ chất liệu và biểu tượng Việt Nam, rồi biến chúng thành một hệ thống đầy đủ, có kiểm thử:
 
-- **Two themes, one set of tokens.** _Men ngọc_ (light) takes the grey-green glaze of Lý dynasty celadon; _Sơn mài_ (dark) takes black lacquer, cinnabar and gold leaf. Everything switches with one attribute.
-- **A signature of its own.** A lotus seen from above is the bold element, the cinnabar seal (con triện) the repeated mark, gold inlay rules frame the headings, and eleven traditional motifs carry meaning.
-- **Accessible by default.** Every text and background pair meets WCAG 2.2 AA in both themes, brand red and danger stay apart under colour blindness, and high contrast and reduced motion are respected. All checked in CI.
-- **Made for Vietnamese.** Be Vietnam Pro and Alegreya render stacked marks (Ặ, Ễ, Ở) cleanly; line heights leave them room.
-- **Use it anywhere.** Plain CSS, Tailwind CSS v4, React through a shadcn registry, tokens for SwiftUI, Android, React Native and Figma, VS Code, Zed and terminal themes, and a skill for AI assistants.
+- **Hai chế độ, một bộ token.** _Men ngọc_ (sáng) lấy màu men gốm thời Lý; _Sơn mài_ (tối) lấy đen sơn then, đỏ son và vàng thếp. Đổi cả giao diện bằng một thuộc tính.
+- **Dấu ấn riêng.** Hoa sen nhìn từ trên là điểm nhấn, con triện đỏ son là dấu lặp lại, đường chỉ vàng khung tiêu đề, mười một họa tiết truyền thống mang ý nghĩa.
+- **Dễ đọc mặc định.** Mọi cặp chữ và nền đạt WCAG 2.2 AA ở cả hai chế độ, đỏ thương hiệu và đỏ báo lỗi vẫn phân biệt được với người mù màu, hỗ trợ tương phản cao và giảm chuyển động. Tất cả được kiểm tra tự động.
+- **Làm cho tiếng Việt.** Be Vietnam Pro và Alegreya hiển thị dấu chồng (Ặ, Ễ, Ở) gọn gàng; khoảng cách dòng đủ chỗ cho dấu.
+- **Dùng ở mọi nơi.** CSS thuần, Tailwind CSS v4, React qua registry shadcn, token chuẩn W3C DTCG cho app native, theme VS Code, Zed và terminal, skill cho trợ lý AI.
 
-## Quick start
+## Bắt đầu nhanh
 
 ```sh
 npm install @homielab/vui
 ```
 
-With Tailwind CSS v4:
+Với Tailwind CSS v4:
 
 ```css
 @layer theme, base, vui, components, utilities;
@@ -51,67 +51,67 @@ With Tailwind CSS v4:
 </main>
 ```
 
-With React, add components from the registry:
+Với React, thêm component từ registry:
 
 ```sh
 npx shadcn add @vui/button @vui/seal @vui/lotus @vui/theme-toggle
 ```
 
-Set up the `@vui` registry, fonts and the no-flash theme script in the [installation guide](https://vui.homielab.com/en/getting-started/).
+Cấu hình registry `@vui`, font và script chống nháy theme: xem [hướng dẫn cài đặt](https://vui.homielab.com/getting-started/).
 
-## What's inside
+## Gồm những gì
 
 | | |
 | --- | --- |
-| **Tokens** | Nine primitive hues with Vietnamese names (`ngoc`, `then`, `son`, `vang`, `lua`, `cham`, `sen`, `gach`, `bich`), 11 steps each; semantic tokens in English (`bg-canvas`, `primary-default`…). W3C DTCG 2025.10, built with Style Dictionary. Also as SwiftUI, Android (XML and Compose), JavaScript / React Native with types, and Figma variables in both themes. |
-| **CSS** | `vui.css`: tokens, base and components in `@layer vui.*`, overridable without `!important`. `components.css`: the same without base element styles, for sites that already have their own. Or only what a page uses: `tokens.css`, `base.css` and one file per component (`components/button.css`…), each bringing what it needs. |
-| **Components** | 75: Button, Tag, Motif, Card, Hover3D, ScrollArea, TextRotate, Aura, Input, Switch, Seal, Divider, Lotus, Checkbox, RadioGroup, Select, Textarea, Slider, Fieldset, Join, ToggleGroup, OTP, FileInput, Rating, Calendar, DatePicker, Combobox, NumberField, Alert, Toast, Progress, RadialProgress, Spinner, Skeleton, Status, Indicator, Countdown, EmptyState, Badge, Dialog, Drawer, Popover, Tooltip, DropdownMenu, ContextMenu, Command, PreviewCard, Navbar, Megamenu, NavMenu, Dock, FAB, Link, Tabs, Accordion, Collapsible, Steps, Breadcrumb, Pagination, Table, Tree, Stat, List, Timeline, ChatBubble, Carousel, Diff, HoverGallery, Stack, Swap, Avatar, Kbd, Mask, Mockup, Theme toggle. |
-| **Motifs** | Roof tiles, four-petal flower, waves, lotus, clouds, fret, bamboo: CSS masks and SVG. |
-| **Themes** | VS Code and Zed (Men Ngọc, Sơn Mài), and Ghostty, Kitty, Alacritty, WezTerm, Windows Terminal, iTerm2. |
-| **AI skill** | `skills/vui`: teaches AI assistants to design and build the Vietnam UI way. Any assistant can also read the docs at [`/llms.txt`](https://vui.homielab.com/llms.txt) and [`/llms-full.txt`](https://vui.homielab.com/llms-full.txt). |
+| **Token** | Chín sắc gốc tên Việt (`ngoc`, `then`, `son`, `vang`, `lua`, `cham`, `sen`, `gach`, `bich`), mỗi sắc 11 bậc; token ngữ nghĩa tên tiếng Anh (`bg-canvas`, `primary-default`…). Chuẩn W3C DTCG 2025.10, build bằng Style Dictionary. Có cả bản cho SwiftUI, Android (XML và Compose), JavaScript / React Native kèm kiểu, và biến Figma cho cả hai chế độ. |
+| **CSS** | `vui.css`: token, nền và thành phần trong `@layer vui.*`, ghi đè được không cần `!important`. `components.css`: như trên nhưng không có style nền cho thẻ HTML, cho site đã có sẵn style riêng. Hoặc chỉ phần trang dùng: `tokens.css`, `base.css` và từng file component (`components/button.css`…), mỗi file tự kèm phần nó cần. |
+| **Thành phần** | 75: Button, Tag, Motif, Card, Hover3D, ScrollArea, TextRotate, Aura, Input, Switch, Seal, Divider, Lotus, Checkbox, RadioGroup, Select, Textarea, Slider, Fieldset, Join, ToggleGroup, OTP, FileInput, Rating, Calendar, DatePicker, Combobox, NumberField, Alert, Toast, Progress, RadialProgress, Spinner, Skeleton, Status, Indicator, Countdown, EmptyState, Badge, Dialog, Drawer, Popover, Tooltip, DropdownMenu, ContextMenu, Command, PreviewCard, Navbar, Megamenu, NavMenu, Dock, FAB, Link, Tabs, Accordion, Collapsible, Steps, Breadcrumb, Pagination, Table, Tree, Stat, List, Timeline, ChatBubble, Carousel, Diff, HoverGallery, Stack, Swap, Avatar, Kbd, Mask, Mockup, Theme toggle. |
+| **Họa tiết** | Mười một họa tiết: mái ngói, hoa thị, sóng nước, hoa sen, vân mây, hồi văn, thân tre, mặt trống đồng và dải chim Lạc, gạch bông, thổ cẩm. CSS mask và SVG. |
+| **Theme** | VS Code và Zed (Men Ngọc, Sơn Mài), cùng Ghostty, Kitty, Alacritty, WezTerm, Windows Terminal, iTerm2. |
+| **Skill AI** | `skills/vui`: dạy trợ lý AI thiết kế và viết giao diện đúng Vietnam UI. Trợ lý nào cũng đọc được tài liệu qua [`/llms.txt`](https://vui.homielab.com/llms.txt) và [`/llms-full.txt`](https://vui.homielab.com/llms-full.txt). |
 
-![Nine colours, each with its story](.github/assets/hues.png)
+![Chín sắc màu, chín câu chuyện](.github/assets/hues.png)
 
-![Live previews in both themes](.github/assets/components.png)
+![Xem trực tiếp ở cả hai chế độ](.github/assets/components.png)
 
-![Vietnam UI for VS Code and the terminal](.github/assets/editor-themes.png)
+![Vietnam UI cho VS Code và terminal](.github/assets/editor-themes.png)
 
-## Repository
+## Cấu trúc repo
 
 ```
 vui/
 ├── src/
-│   ├── tokens/        W3C DTCG source: primitive, semantic.light, semantic.dark
+│   ├── tokens/        nguồn DTCG: primitive, semantic.light, semantic.dark
 │   ├── css/           base, components/*.css, tailwind.css
-│   ├── patterns/      the eleven motifs (SVG)
-│   ├── lotus/         geometry of the lotus
-│   └── themes/        editor and terminal colour mapping
-├── registry/          React components (shadcn registry source)
-├── site/              documentation (Astro Starlight, vi + en)
-├── themes/            generated VS Code extension, Zed and terminal themes
-├── skills/vui/        AI skill
-├── scripts/           build steps
-└── tests/             unit (tokens, contrast, themes), ui (React behaviour) and e2e (axe on the site)
+│   ├── patterns/      mười một họa tiết (SVG)
+│   ├── lotus/         hình học hoa sen
+│   └── themes/        ánh xạ màu cho editor và terminal
+├── registry/          component React (nguồn registry shadcn)
+├── site/              trang tài liệu (Astro Starlight, vi + en)
+├── themes/            extension VS Code, theme Zed và terminal (sinh tự động)
+├── skills/vui/        skill cho AI
+├── scripts/           các bước build
+└── tests/             unit (token, tương phản, theme), ui (hành vi React) và e2e (axe trên trang tài liệu)
 ```
 
-Everything in `dist/`, `themes/`, `site/public/r/` and `skills/vui/references/tokens.md` is generated from `src/`.
+Mọi thứ trong `dist/`, `themes/`, `site/public/r/` và `skills/vui/references/tokens.md` được sinh từ `src/`.
 
-## Development
+## Phát triển
 
 ```sh
 bun install
 bun install --cwd site
-bun run check         # build everything, tests, typecheck, lint
-bun run site:dev      # docs at http://localhost:4321
+bun run check         # build tất cả, test, typecheck, lint
+bun run site:dev      # tài liệu tại http://localhost:4321
 bun run site:build && bunx playwright install chromium && bun run test:e2e
 ```
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+Đọc [CONTRIBUTING.md](CONTRIBUTING.md) trước khi gửi pull request.
 
-## Credits
+## Ghi nhận
 
-The lotus is drawn from simple geometry. The motifs are original drawings after traditional Vietnamese patterns. Typefaces: [Be Vietnam Pro](https://fonts.google.com/specimen/Be+Vietnam+Pro) and [Alegreya](https://fonts.google.com/specimen/Alegreya), under the SIL Open Font License.
+Hoa sen được vẽ bằng hình học đơn giản. Họa tiết là hình vẽ mới, phỏng theo hoa văn truyền thống Việt Nam. Font: [Be Vietnam Pro](https://fonts.google.com/specimen/Be+Vietnam+Pro) và [Alegreya](https://fonts.google.com/specimen/Alegreya), giấy phép SIL Open Font License.
 
-## License
+## Giấy phép
 
 [MIT](LICENSE) © HomieLab
