@@ -241,3 +241,63 @@ export function holidays(year: number): Holiday[] {
   }
   return list.sort((a, b) => solarKey(a.date) - solarKey(b.date))
 }
+
+const ANIMALS = [
+  ['Chuột', 'Rat'],
+  ['Trâu', 'Buffalo'],
+  ['Hổ', 'Tiger'],
+  ['Mèo', 'Cat'],
+  ['Rồng', 'Dragon'],
+  ['Rắn', 'Snake'],
+  ['Ngựa', 'Horse'],
+  ['Dê', 'Goat'],
+  ['Khỉ', 'Monkey'],
+  ['Gà', 'Rooster'],
+  ['Chó', 'Dog'],
+  ['Lợn', 'Pig'],
+]
+
+/** The animal of a lunar year as Vietnam counts it: Sửu is the buffalo, Mão the cat, Hợi the pig. */
+export interface Zodiac {
+  /** The earthly branch: "Ngọ". */
+  chi: string
+  /** The animal in Vietnamese: "Ngựa". */
+  animal: string
+  /** The animal in English: "Horse". */
+  en: string
+}
+
+/** The con giáp of a lunar year (not a solar one: see `lunarYearOf`): 2026 → { chi: "Ngọ", animal: "Ngựa", en: "Horse" }. */
+export function zodiac(lunarYear: number): Zodiac {
+  const i = (((lunarYear + 8) % 12) + 12) % 12
+  return { chi: CHI[i], animal: ANIMALS[i][0], en: ANIMALS[i][1] }
+}
+
+/** The lunar year a day belongs to; it turns at Tết, not on 1 January: 20 January 1990 → 1989 (Kỷ Tỵ). */
+export function lunarYearOf(date: SolarDate) {
+  return toLunar(date).year
+}
+
+/**
+ * Tuổi mụ, the age counted the traditional way: one at birth, one more at each Tết.
+ * A baby born on 29 Chạp is two the next day.
+ */
+export function tuoiMu(birth: SolarDate, today: SolarDate) {
+  return lunarYearOf(today) - lunarYearOf(birth) + 1
+}
+
+/**
+ * The next death anniversary (ngày giỗ) on or after `from`, for a death on the lunar day `death`.
+ * As families keep it: a death in a leap month is remembered in the ordinary month of that number,
+ * and a death on the 30th, in a year whose month has 29 days, on the 29th (its last day).
+ * The first one is a year after the death.
+ */
+export function nextAnniversary(death: LunarDate, from: SolarDate): SolarDate {
+  const start = julianDay(from)
+  for (let year = Math.max(lunarYearOf(from), death.year + 1); ; year++) {
+    let date = fromLunar({ year, month: death.month, day: death.day, leap: false })!
+    // Day 30 of a 29-day month is the 1st of the next: go back to the 29th
+    if (toLunar(date).month !== death.month) date = fromJulianDay(julianDay(date) - 1)
+    if (julianDay(date) >= start) return date
+  }
+}

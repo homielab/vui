@@ -428,7 +428,7 @@
       "name": "lunar",
       "type": "registry:lib",
       "title": "Lunar calendar",
-      "description": "The Vietnamese lunar calendar (UTC+7, Hồ Ngọc Đức's algorithm): toLunar, fromLunar, lunarYearName, lunarMonthName, and holidays(year) for Vietnam's solar and lunar holidays.",
+      "description": "The Vietnamese lunar calendar (UTC+7, Hồ Ngọc Đức's algorithm): toLunar, fromLunar, lunarYearName, lunarMonthName, holidays(year) for Vietnam's solar and lunar holidays, zodiac, lunarYearOf, tuoiMu and nextAnniversary for ages and death anniversaries.",
       "files": [
         {
           "path": "registry/vui/lib/lunar.ts",

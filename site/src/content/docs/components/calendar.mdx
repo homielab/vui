@@ -42,6 +42,24 @@ Trên tờ lịch bloc, ngày lễ in số màu đỏ và tên lễ in ngay trê
 - Danh sách có sẵn: lễ dương lịch 1/1, 8/3, 30/4, 1/5, 1/6, 2/9, 20/10, 20/11; lễ âm lịch Tết Nguyên đán, rằm tháng Giêng, Tết Hàn thực (3/3), Giỗ Tổ Hùng Vương (10/3), Phật đản (15/4), Tết Đoan ngọ (5/5), Vu lan (15/7), Trung thu (15/8), ông Công ông Táo (23/12) và Giao thừa (ngày cuối năm âm, 29 hoặc 30 tháng Chạp). Năm có tháng nhuận, lễ âm lịch tính ở tháng thường, không ở tháng nhuận.
 - Ngày âm đổi ra dương bằng `lunar.ts`, đối chiếu với lịch đã công bố (Giỗ Tổ 2023 là 29/4 vì năm đó nhuận tháng Hai; Trung thu 2025 là 6/10 vì nhuận tháng Sáu). Ngày nghỉ bù quanh lễ do Nhà nước công bố mỗi năm, không tính ở đây.
 
+## Tuổi, con giáp và ngày giỗ
+
+Hỏi tuổi, người Việt hỏi "tuổi con gì", và câu trả lời nằm trên dòng năm can chi in ở góc tờ lịch bloc, không phải ở số năm dương. Bé sinh ngày 20/1/1990 tuổi Tỵ (con rắn) chứ không tuổi Ngọ, vì Tết năm ấy tới 27/1; trang quy đổi nào chỉ nhìn năm dương là sai. Ông bà mất thì con cháu ghi ngày giỗ theo âm lịch vào gia phả, rồi mỗi năm lật lịch tìm ngày dương tương ứng. Các hàm dưới làm đúng những phép tính ấy:
+
+```ts
+import { lunarYearOf, nextAnniversary, tuoiMu, zodiac } from '@/lib/lunar'
+
+zodiac(lunarYearOf({ year: 1990, month: 1, day: 20 }))  // { chi: 'Tỵ', animal: 'Rắn', en: 'Snake' }
+tuoiMu({ year: 2026, month: 2, day: 16 }, { year: 2026, month: 2, day: 17 })  // 2: sinh 29 Chạp, sang Tết đã hai tuổi
+nextAnniversary({ year: 2020, month: 3, day: 10, leap: false }, { year: 2026, month: 1, day: 1 })  // { year: 2026, month: 4, day: 26 }
+```
+
+- `zodiac(nămÂm)` theo con giáp Việt: Sửu là Trâu, Mão là Mèo, Hợi là Lợn (lịch Trung Quốc là bò, thỏ, heo rừng). Truyền năm âm, không truyền năm dương.
+- `lunarYearOf(ngày)`: năm âm của một ngày, đổi ở Tết chứ không ở 1/1.
+- `tuoiMu(ngàySinh, hômNay)`: một tuổi lúc chào đời, thêm một tuổi mỗi Tết.
+- `nextAnniversary(ngàyMấtÂm, từNgày)`: ngày giỗ kế tiếp tính từ `từNgày` (giỗ đầu là một năm sau ngày mất). Theo cách các nhà vẫn làm: mất trong tháng nhuận thì giỗ ở tháng thường cùng số; mất ngày 30 mà năm ấy tháng chỉ có 29 ngày thì giỗ ngày 29, ngày cuối tháng. Có nhà làm khác: tính lại bằng `fromLunar` nếu cần.
+- Không có mệnh ngũ hành, nạp âm hay xem tuổi hợp: đó là chuyện bói toán, ngoài phạm vi.
+
 ## Hướng dẫn
 
 - Bảng `role="grid"` có `aria-labelledby` trỏ tới tiêu đề tháng. Mỗi ngày là một `<button class="vui-calendar-day">` trong ô; chỉ một nút có `tabindex="0"` (ngày đang chọn; chưa chọn thì HTML thuần đặt ở ngày 1, bản React đặt ở hôm nay hoặc ngày gần nhất trong `min` / `max`), các nút khác `-1`.

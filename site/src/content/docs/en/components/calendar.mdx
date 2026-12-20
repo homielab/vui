@@ -42,6 +42,24 @@ On a block calendar a holiday's number is printed in red, with its name on the s
 - The built-in list: solar 1/1, 8/3, 30/4, 1/5, 1/6, 2/9, 20/10, 20/11 (day/month); lunar Tết, the first full moon, the Cold Food Festival (3/3), the Hùng Kings' Commemoration (3/10), Buddha's Birthday (4/15), the Double Fifth (5/5), Vu Lan (7/15), Mid-Autumn (8/15), the Kitchen Gods (12/23) and New Year's Eve (the last day of the lunar year, the 29th or the 30th of month 12). In a year with a leap month, a lunar feast falls in the ordinary month, not the leap one.
 - Lunar days become solar ones through `lunar.ts`, checked against the published calendar (the Hùng Kings' day was 29 April in 2023 because month 2 was doubled that year; Mid-Autumn 2025 was 6 October because month 6 was). The bridge days off around a holiday are announced by the government each year and are not computed here.
 
+## Age, zodiac animal and death anniversaries
+
+Asked their age, Vietnamese people are asked "which animal are you", and the answer is the can chi year printed in the corner of the block calendar, not the solar year. A baby born on 20 January 1990 is a Snake (Tỵ), not a Horse, because Tết came on 27 January that year; a converter that looks only at the solar year gets it wrong. When a grandparent dies, the family writes the death anniversary (ngày giỗ) in lunar terms in the family record, and each year looks up its solar day on the calendar. These functions do those sums:
+
+```ts
+import { lunarYearOf, nextAnniversary, tuoiMu, zodiac } from '@/lib/lunar'
+
+zodiac(lunarYearOf({ year: 1990, month: 1, day: 20 }))  // { chi: 'Tỵ', animal: 'Rắn', en: 'Snake' }
+tuoiMu({ year: 2026, month: 2, day: 16 }, { year: 2026, month: 2, day: 17 })  // 2: born on the 29th of month 12, two at Tết
+nextAnniversary({ year: 2020, month: 3, day: 10, leap: false }, { year: 2026, month: 1, day: 1 })  // { year: 2026, month: 4, day: 26 }
+```
+
+- `zodiac(lunarYear)` with Vietnam's animals: Sửu is the Buffalo, Mão the Cat, Hợi the Pig (the Chinese calendar has the ox, the rabbit and the boar). Pass the lunar year, not the solar one.
+- `lunarYearOf(date)`: the lunar year of a day; it turns at Tết, not on 1 January.
+- `tuoiMu(birth, today)`: the traditional age, one at birth and one more at each Tết.
+- `nextAnniversary(deathLunarDate, from)`: the next death anniversary on or after `from` (the first is a year after the death). As families keep it: a death in a leap month is remembered in the ordinary month of that number; a death on the 30th, in a year whose month has 29 days, on the 29th, its last day. Some families do otherwise: work it out with `fromLunar` then.
+- No five elements, nạp âm or compatible ages: that is fortune telling, out of scope.
+
 ## Guidelines
 
 - A table with `role="grid"` and `aria-labelledby` pointing at the month title. Each day is a `<button class="vui-calendar-day">` in its cell; one button has `tabindex="0"` (the chosen day; with none, plain HTML puts it on the 1st, React on today or the nearest day within `min` / `max`), the others `-1`.
