@@ -39,7 +39,7 @@ Each colour was measured from a photo of the real material: [the story behind ev
 
 ## Install
 
-Search **Vietnam UI** in the Extensions view, or run:
+Search **Vietnam UI** in the Extensions view, install it from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=homielab.vietnam-ui) or [Open VSX](https://open-vsx.org/extension/homielab/vietnam-ui) (Cursor, Windsurf, VSCodium), or run:
 
 ```sh
 code --install-extension homielab.vietnam-ui

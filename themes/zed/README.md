@@ -4,7 +4,7 @@ Men Ngọc (light) and Sơn Mài (dark) as one Zed theme family. Generated from 
 
 ## Install
 
-Open **zed: extensions**, search for **Vietnam UI Theme** and install it. Or copy `themes/vietnam-ui.json` to `~/.config/zed/themes/` (Windows: `%APPDATA%\Zed\themes\`).
+Open **zed: extensions**, search for [**Vietnam UI Theme**](https://zed.dev/extensions?query=vietnam-ui-theme) and install it. Or copy `themes/vietnam-ui.json` to `~/.config/zed/themes/` (Windows: `%APPDATA%\Zed\themes\`).
 
 Then run **theme selector: toggle** and pick **Vietnam UI Men Ngọc** or **Vietnam UI Sơn Mài**. To follow the OS, in `settings.json`:
 
