@@ -73,18 +73,22 @@
     padding: var(--vui-space-2) var(--vui-space-3);
     border: 1px solid var(--vui-chat-border);
     border-block-end: 2px solid var(--vui-chat-line);
+    /* Roof corners on top only: the bottom is the eave, one straight line from corner to tip
+       (a rounded bottom corner thinned the 2px line into the 1px side and looked broken) */
     border-radius: var(--vui-mai-radius-md);
-    border-bottom-left-radius: 0;
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
     background: var(--vui-chat-bg);
     color: var(--vui-color-text-default);
     line-height: var(--vui-font-line-height-normal);
     overflow-wrap: anywhere;
   }
-  /* The eave tip: the bottom line carried past the square corner and curled up */
+  /* The eave tip: the bottom line carried past the square corner and curled up. The tip's
+     line (2.4px, its middle 1.4px above the image's foot) sits on the 2px bottom border. */
   .vui-chat-bubble::after {
     content: '';
     position: absolute;
-    inset-block-end: -2px;
+    inset-block-end: -0.4px;
     left: -12px;
     inline-size: 14px;
     block-size: 10px;
@@ -93,11 +97,6 @@
     mask: var(--vui-mai-tip-l) center / 14px 10px no-repeat;
   }
   /* The tip on the right: your own messages, or the other person's in a right-to-left page */
-  .vui-chat[data-side='end'] > .vui-chat-bubble:dir(ltr),
-  .vui-chat:not([data-side='end']) > .vui-chat-bubble:dir(rtl) {
-    border-radius: var(--vui-mai-radius-md);
-    border-bottom-right-radius: 0;
-  }
   .vui-chat[data-side='end'] > .vui-chat-bubble:dir(ltr)::after,
   .vui-chat:not([data-side='end']) > .vui-chat-bubble:dir(rtl)::after {
     left: auto;

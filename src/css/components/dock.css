@@ -12,6 +12,8 @@
      content. Its padding keeps the labels above the home indicator (safe-area-inset-bottom). */
   .vui-dock {
     --vui-dock-size: 56px;
+    /* The roof line (--vui-mai-roof) upside down and drawn as one stroke */
+    --vui-dock-roof: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='10' viewBox='0 0 44 10'%3E%3Cpath d='M.6 8.2C1.4 8.4 2.2 7.7 2.6 6.8 4.4 3 8 1.4 14 1.4H30C36 1.4 39.6 3 41.4 6.8 41.8 7.7 42.6 8.4 43.4 8.2' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
     position: sticky;
     inset-block-end: 0;
     z-index: var(--vui-layer-raised);
@@ -83,7 +85,8 @@
   .vui-dock-item[aria-current]:not([aria-current='false']) :is(svg, .vui-dock-icon) {
     color: var(--vui-color-primary-default);
   }
-  /* The roof line over the place you are in, on the bar's top edge */
+  /* The roof line over the place you are in: one stroke lying on the bar's top edge, its
+     tips curling down towards the icon, so nothing reaches past the bar into the page above */
   .vui-dock-item[aria-current]:not([aria-current='false'])::before {
     content: '';
     position: absolute;
@@ -91,8 +94,8 @@
     inset-inline: calc(50% - 22px);
     block-size: 10px;
     background: var(--vui-color-primary-default);
-    -webkit-mask: var(--vui-mai-roof);
-    mask: var(--vui-mai-roof);
+    -webkit-mask: var(--vui-dock-roof) center / 44px 10px no-repeat;
+    mask: var(--vui-dock-roof) center / 44px 10px no-repeat;
   }
   .vui-dock-item:focus-visible {
     outline: 2px solid var(--vui-color-focus);
