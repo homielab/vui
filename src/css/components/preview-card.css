@@ -1,0 +1,72 @@
+/* @requires link popover */
+  /* Preview card: a glance at what a link leads to, on hover or keyboard focus of the link.
+     It only repeats what the linked page has, so screen readers follow the link instead and the
+     card is hidden from them. The panel is a .vui-popover.
+     Plain HTML: the anchor wraps the link and its card, as Tooltip does; a short script hides
+     it on Esc (data-dismissed):
+     <span class="vui-preview-anchor">
+       <a class="vui-link" href="…">Vạn Văn Minh</a>
+       <span class="vui-popover vui-preview-card" aria-hidden="true">…</span>
+     </span> */
+  .vui-preview-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--vui-space-1) var(--vui-space-3);
+    align-items: start;
+    inline-size: min(20rem, calc(100vw - 2 * var(--vui-space-4)));
+  }
+  /* Without a picture the words take the whole width */
+  .vui-preview-card > :not(.vui-preview-card-media) {
+    grid-column: -2 / -1;
+  }
+  .vui-preview-card:not(:has(> .vui-preview-card-media)) > * {
+    grid-column: 1 / -1;
+  }
+  .vui-preview-card-media {
+    grid-row: span 3;
+  }
+  .vui-preview-card-title {
+    margin: 0;
+    font-weight: var(--vui-font-weight-semibold);
+  }
+  .vui-preview-card-text {
+    margin: 0;
+    font-size: var(--vui-font-size-small);
+    color: var(--vui-color-text-muted);
+  }
+  .vui-preview-anchor {
+    position: relative;
+    display: inline;
+  }
+  .vui-preview-anchor > .vui-preview-card {
+    position: absolute;
+    z-index: var(--vui-layer-popover);
+    inset-block-start: calc(100% + 8px);
+    inset-inline-start: 0;
+    /* The anchor is only as wide as the link; the card keeps its own width */
+    max-inline-size: min(20rem, calc(100vw - 2 * var(--vui-space-4)));
+    display: none;
+  }
+  /* Bridges the gap, so the pointer can move onto the card without it closing */
+  .vui-preview-anchor > .vui-preview-card::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 100%;
+    block-size: 8px;
+  }
+  /* Opens after a short wait, so passing over the link does not flash it */
+  .vui-preview-anchor:is(:hover, :has(:focus-visible)):not([data-dismissed]) > .vui-preview-card {
+    display: grid;
+    animation: vui-pop-in var(--vui-duration-fast) ease-out 0.5s backwards;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .vui-preview-anchor:is(:hover, :has(:focus-visible)):not([data-dismissed]) > .vui-preview-card {
+      animation: vui-preview-wait 0.5s step-end backwards;
+    }
+  }
+  @keyframes vui-preview-wait {
+    from {
+      visibility: hidden;
+    }
+  }

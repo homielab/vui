@@ -1,0 +1,90 @@
+---
+title: "List"
+description: "Rows of people or things: an avatar or icon, a title and a subtitle, a value or a button at the end; rows can be links or buttons."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+List has no object of its own: like every other component it follows the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape). Its rows sit one under the other, parted by a thin line, like the courses of tiles on a communal house roof; the tray that holds them has eave corners. The row that is open carries a cinnabar beam at its start, like the beam under a raised control. This is a stylisation, not a copy of a real object.
+
+<Preview code={`<ul class="vui-list" aria-label="The fourth generation" style="max-inline-size: 26rem">
+  <li class="vui-list-item">
+    <span class="vui-list-start"><span class="vui-avatar" data-hue="son" role="img" aria-label="Nguyễn Văn An">A</span></span>
+    <span class="vui-list-body"><span class="vui-list-title">Nguyễn Văn An</span><span class="vui-list-subtitle">Eldest branch, Hà Nội</span></span>
+    <span class="vui-list-end">1948</span>
+  </li>
+  <li class="vui-list-item">
+    <span class="vui-list-start"><span class="vui-avatar" data-hue="cham" role="img" aria-label="Nguyễn Thị Lan">L</span></span>
+    <span class="vui-list-body"><span class="vui-list-title">Nguyễn Thị Lan</span><span class="vui-list-subtitle">Second branch, Nam Định</span></span>
+    <span class="vui-list-end">1952</span>
+  </li>
+  <li class="vui-list-item">
+    <span class="vui-list-start"><span class="vui-avatar" data-hue="lua" role="img" aria-label="Nguyễn Văn Bình">B</span></span>
+    <span class="vui-list-body"><span class="vui-list-title">Nguyễn Văn Bình</span><span class="vui-list-subtitle">Third branch, Huế</span></span>
+    <span class="vui-list-end"><button class="vui-btn" data-variant="secondary" data-size="sm" type="button">Invite</button></span>
+  </li>
+</ul>`} />
+
+### Rows you can open
+
+The whole row is one link (or one button): click anywhere on it, Tab moves from row to row.
+
+<Preview code={`<ul class="vui-list" aria-label="Getting ready for Tết" style="max-inline-size: 26rem">
+  <li><a class="vui-list-item" href="#" aria-current="page">
+    <span class="vui-list-body"><span class="vui-list-title">Wrap bánh chưng</span><span class="vui-list-subtitle">28th of the last month, at the eldest uncle's</span></span>
+    <span class="vui-list-end">40 cakes</span>
+    <svg class="vui-list-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a></li>
+  <li><a class="vui-list-item" href="#">
+    <span class="vui-list-body"><span class="vui-list-title">Clean the altar</span><span class="vui-list-subtitle">After seeing off the Kitchen Gods</span></span>
+    <svg class="vui-list-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a></li>
+  <li><a class="vui-list-item" href="#">
+    <span class="vui-list-body"><span class="vui-list-title">Buy peach blossom</span><span class="vui-list-subtitle">Quảng Bá flower market</span></span>
+    <svg class="vui-list-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a></li>
+</ul>`} />
+
+### No tray, in order
+
+<Preview code={`<ol class="vui-list" data-variant="plain" aria-label="Order of offering incense" style="max-inline-size: 26rem">
+  <li class="vui-list-item">
+    <span class="vui-list-body"><span class="vui-list-title">Head of the clan</span><span class="vui-list-subtitle">Reads the prayer</span></span>
+  </li>
+  <li class="vui-list-item">
+    <span class="vui-list-body"><span class="vui-list-title">The branches, by rank</span></span>
+  </li>
+  <li class="vui-list-item">
+    <span class="vui-list-body"><span class="vui-list-title">Children and grandchildren</span></span>
+  </li>
+</ol>`} />
+
+## Guidelines
+
+- `<ul class="vui-list">`, or `<ol>` when the order means something (a ranking, turns). Name it with `aria-label` when the page has more than one list.
+- Each row is `<li class="vui-list-item">` with `vui-list-start` (avatar, icon), `vui-list-body` holding `vui-list-title` and `vui-list-subtitle`, and `vui-list-end` (a value, a button).
+- A whole row you can open: `<li><a class="vui-list-item" href="…">` or `<li><button class="vui-list-item" type="button">`. Such a row must not hold another link or button; a row that needs its own button at the end stays a plain row.
+- The row of the page you're on: `aria-current="page"` on the row (a link, a button or a plain `<li>`) adds the cinnabar beam at its start and a bold title.
+- A link that can't be opened yet: no `href`, with `role="link" aria-disabled="true"` (muted text, no click, out of the Tab order). A button takes `disabled`.
+- `<svg class="vui-list-chevron" aria-hidden="true">` at the end of a row that leads to another page; it flips in right-to-left pages.
+- `data-variant="plain"`: no tray, only the rows and their dividers, for a list that already sits in a Card.
+
+## React
+
+```tsx
+import { List, ListItem } from '@/components/ui/list'
+
+<List aria-label='Getting ready for Tết'>
+  <ListItem title='Wrap bánh chưng' subtitle='28th of the last month' end='40 cakes' href='/tasks/banh-chung' chevron current />
+  <ListItem title='Clean the altar' onClick={open} />
+  <ListItem start={<Avatar name='Nguyễn Văn An' />} title='Nguyễn Văn An' end='1948' />
+</List>
+```
+
+- `List`: `ordered` (an `<ol>`), `variant` `'tray'` (default) or `'plain'`; other props go on the list element.
+- `ListItem`: `title`, `subtitle`, `start`, `end`, `current`, `chevron` (the arrow after a row that leads to another page). With `href` the row is a link, with `onClick` a button. `disabled`: a button is disabled; a link loses its `href`, carries `aria-disabled` and takes no clicks. Your router's link goes in `render`: `<ListItem render={<NextLink href='/an' />} title='An' />`.
+
+Install: `npx shadcn add @vui/list`. See [React](/en/react/).
+
+<PropsTable name="list" lang="en" />

@@ -1,0 +1,65 @@
+---
+title: "Textarea"
+description: "Textarea là ô nhập nhiều dòng cho ghi chú, tiểu sử, lời nhắn, có bộ đếm ký tự."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Ô nhập nhiều dòng: ghi chú, tiểu sử, lời nhắn.
+
+<Preview stack code={`<div class="vui-field" style="width:100%">
+  <label class="vui-label" for="tieu-su">Tiểu sử</label>
+  <textarea class="vui-input" id="tieu-su" maxlength="500" aria-describedby="tieu-su-hint tieu-su-count">Cụ là người mở trường dạy chữ đầu tiên trong làng.</textarea>
+  <div class="vui-field-foot"><div class="vui-hint" id="tieu-su-hint">Vài dòng về cuộc đời và công đức.</div><span class="vui-field-count" id="tieu-su-count">0 / 500</span></div>
+  <span class="vui-sr-only" role="status"></span>
+</div>`} script={`for (const area of document.querySelectorAll('textarea[maxlength]')) {
+  const field = area.closest('.vui-field')
+  const count = field.querySelector('.vui-field-count')
+  const status = field.querySelector('[role="status"]')
+  const update = () => {
+    const left = area.maxLength - area.value.length
+    count.textContent = area.value.length + ' / ' + area.maxLength
+    // Screen readers hear the limit only as it comes close
+    status.textContent = left > 20 ? '' : left > 0 ? 'Còn ' + left + ' ký tự' : 'Đã hết số ký tự cho phép'
+  }
+  area.addEventListener('input', update)
+  update()
+}`} />
+
+### Cỡ lớn
+
+`data-size="lg"` trên `<textarea>`: chữ 17px, khoảng đệm rộng hơn, cao tối thiểu 120px; dùng cùng các ô nhập cỡ lớn trong một form.
+
+<Preview stack code={`<div class="vui-field" style="width:100%">
+  <label class="vui-label" for="loi-nhan-lg">Lời nhắn cho ban liên lạc họ</label>
+  <textarea class="vui-input" data-size="lg" id="loi-nhan-lg" name="loi-nhan" rows="3"></textarea>
+</div>`} />
+
+## Hướng dẫn
+
+- Cao tối thiểu 96px, người dùng kéo giãn theo chiều dọc.
+- Có giới hạn ký tự thì hiện bộ đếm (`showCount`), không cắt chữ lặng lẽ.
+- Bộ đếm nối với ô bằng `aria-describedby` nên được đọc khi vào ô. Nó không phải vùng live: trình đọc màn hình chỉ nghe "Còn 12 ký tự" khi gần hết, qua một `role="status"` ẩn (`.vui-sr-only`), không phải sau mỗi phím.
+- HTML thuần cần đoạn script ngắn ở trên để cập nhật bộ đếm; `Textarea` của React tự làm.
+- Gợi ý và lỗi giống Input.
+- Hình dáng giống ô nhập: góc đầu đao và mép dưới dày 2px.
+
+## React
+
+```tsx
+import { Textarea } from '@/components/ui/textarea'
+
+<Textarea label='Tiểu sử' name='bio' maxLength={500} showCount />
+<Textarea label='Tiểu sử' maxLength={500} showCount value={bio} onChange={(e) => setBio(e.target.value)} />
+```
+
+- Bộ đếm chạy cả khi không kiểm soát (`defaultValue` hoặc để trống) lẫn có kiểm soát (`value`). Vì đếm trong lúc gõ nên đây là client component.
+- `remainingLabel={(n) => …}` đổi câu báo cho trình đọc màn hình (`n` âm khi vượt giới hạn).
+- Props của `<textarea>` (kể cả `ref`, `className`) tới thẳng ô nhập; `fieldClassName` cho khung ngoài.
+
+`size='lg'` cho ô chữ 17px, đi cùng Input cỡ lớn.
+
+Cài: `npx shadcn add @vui/textarea`. Xem [React](/react/).
+
+<PropsTable name="textarea" />

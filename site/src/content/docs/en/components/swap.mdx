@@ -1,0 +1,70 @@
+---
+title: "Swap"
+description: "One button that shows one of two faces: menu and close, sound on and off."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+Swap has no object of its own: it is a [Button](/en/components/button/) or a checkbox in the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape) shape they already have, with one more job: changing face. The two faces fade into each other; nothing turns or flips.
+
+export const toggle = `for (const button of document.querySelectorAll('button.vui-swap:not([data-wired])')) {
+  button.dataset.wired = ''
+  const state = button.hasAttribute('aria-expanded') ? 'aria-expanded' : 'aria-pressed'
+  button.addEventListener('click', () => button.setAttribute(state, String(button.getAttribute(state) !== 'true')))
+}`
+
+<Preview script={toggle} code={`<button class="vui-swap vui-btn" data-variant="quiet" data-icon type="button" aria-pressed="false" aria-label="Mute">
+  <span class="vui-swap-off" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg></span>
+  <span class="vui-swap-on" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg></span>
+</button>
+<button class="vui-swap vui-btn" data-variant="secondary" data-icon type="button" aria-expanded="false" aria-label="Menu">
+  <span class="vui-swap-off" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
+  <span class="vui-swap-on" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+</button>`} />
+
+### A checkbox in a label
+
+No script: the state lives in the checkbox and is sent with the form.
+
+<Preview code={`<label class="vui-swap">
+  <input type="checkbox" class="vui-sr-only">
+  <span class="vui-sr-only">Pin this post</span>
+  <span class="vui-swap-off" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/></svg></span>
+  <span class="vui-swap-on" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/></svg></span>
+</label>
+<label class="vui-swap">
+  <input type="checkbox" class="vui-sr-only" checked>
+  <span class="vui-sr-only">Pin this post</span>
+  <span class="vui-swap-off" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/></svg></span>
+  <span class="vui-swap-on" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/></svg></span>
+</label>`} />
+
+## Guidelines
+
+- Button: `<button class="vui-swap" aria-pressed="false">` with the two faces `vui-swap-off` and `vui-swap-on`; add the [Button](/en/components/button/) class and attributes (`class="vui-btn" data-variant="quiet" data-icon`) for the shape and the focus ring. A script only has to change `aria-pressed`.
+- The name (`aria-label`) stays the same in both states: "Mute" + `aria-pressed`, never "Mute" / "Unmute" back and forth. Faces that are icons take `aria-hidden="true"`.
+- A button that opens a menu or a drawer uses `aria-expanded` instead of `aria-pressed`; Swap follows both, and `aria-checked`.
+- Checkbox: `<label class="vui-swap">` holding `<input type="checkbox" class="vui-sr-only">`, the name in `vui-sr-only`, then the two faces. Keyboard: Tab to it, Space to change.
+- The two faces must differ in shape (speaker with waves / speaker crossed out, hollow star / filled star), not only in colour.
+- For a setting with a text label beside it, use [Switch](/en/components/switch/); to pick one of a few views, use [Toggle group](/en/components/toggle-group/).
+
+## React
+
+```tsx
+import { Swap } from '@/components/ui/swap'
+
+<Swap
+  className='vui-btn' data-variant='quiet' data-icon
+  label='Mute'
+  off={<SoundIcon />}
+  on={<MutedIcon />}
+  onPressedChange={setMuted}
+/>
+```
+
+- `on`, `off` (the two faces), `label` (the name, which does not change), `pressed` / `defaultPressed` / `onPressedChange`; other props go to the `<button>`.
+
+Install: `npx shadcn add @vui/swap`. See [React](/en/react/).
+
+<PropsTable name="swap" lang="en" />

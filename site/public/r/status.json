@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "status",
+  "title": "Status",
+  "description": "The state of something in words with a coloured tile.",
+  "registryDependencies": [
+    "@vui/vui-lib"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/status.tsx",
+      "content": "import type { ComponentProps } from 'react'\n\nimport { cx } from '@/registry/vui/lib/vui'\n\nexport interface StatusProps extends ComponentProps<'span'> {\n  /** neutral (default, a hollow tile), info, success, accent (warning), danger. */\n  tone?: 'neutral' | 'info' | 'success' | 'accent' | 'danger'\n  size?: 'md' | 'lg'\n  /** Show only the tile; the words stay for screen readers. */\n  hideLabel?: boolean\n}\n\n/** The state of something in words, with a coloured tile: <Status tone='success'>Đang mở cửa</Status>. */\nexport function Status({ tone = 'neutral', size = 'md', hideLabel = false, className, children, ...props }: StatusProps) {\n  return (\n    <span\n      className={cx('vui-status', className)}\n      data-tone={tone === 'neutral' ? undefined : tone}\n      data-size={size === 'lg' ? 'lg' : undefined}\n      {...props}>\n      <span className='vui-status-dot' aria-hidden='true' />\n      {hideLabel ? <span className='vui-sr-only'>{children}</span> : children}\n    </span>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,70 @@
+---
+title: "Swap"
+description: "Một nút hiện một trong hai mặt: menu và đóng, bật và tắt tiếng."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Swap không có hiện vật riêng: nó là một [Button](/components/button/) hay một ô chọn mang hình dáng [Mái đình](/origins/#mái-đình-thành-hình-dáng-component) sẵn có, chỉ thêm việc đổi mặt. Hai mặt mờ sang nhau; không xoay, không lật.
+
+export const toggle = `for (const button of document.querySelectorAll('button.vui-swap:not([data-wired])')) {
+  button.dataset.wired = ''
+  const state = button.hasAttribute('aria-expanded') ? 'aria-expanded' : 'aria-pressed'
+  button.addEventListener('click', () => button.setAttribute(state, String(button.getAttribute(state) !== 'true')))
+}`
+
+<Preview script={toggle} code={`<button class="vui-swap vui-btn" data-variant="quiet" data-icon type="button" aria-pressed="false" aria-label="Tắt tiếng">
+  <span class="vui-swap-off" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg></span>
+  <span class="vui-swap-on" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg></span>
+</button>
+<button class="vui-swap vui-btn" data-variant="secondary" data-icon type="button" aria-expanded="false" aria-label="Menu">
+  <span class="vui-swap-off" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
+  <span class="vui-swap-on" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+</button>`} />
+
+### Ô chọn có nhãn
+
+Không cần script: trạng thái nằm trong ô chọn và gửi cùng form.
+
+<Preview code={`<label class="vui-swap">
+  <input type="checkbox" class="vui-sr-only">
+  <span class="vui-sr-only">Ghim tin này</span>
+  <span class="vui-swap-off" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/></svg></span>
+  <span class="vui-swap-on" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/></svg></span>
+</label>
+<label class="vui-swap">
+  <input type="checkbox" class="vui-sr-only" checked>
+  <span class="vui-sr-only">Ghim tin này</span>
+  <span class="vui-swap-off" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/></svg></span>
+  <span class="vui-swap-on" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/></svg></span>
+</label>`} />
+
+## Hướng dẫn
+
+- Nút: `<button class="vui-swap" aria-pressed="false">` với hai mặt `vui-swap-off` và `vui-swap-on`; thêm class và thuộc tính của [Button](/components/button/) (`class="vui-btn" data-variant="quiet" data-icon`) để có hình dáng và vòng focus. Script chỉ cần đổi `aria-pressed`.
+- Tên nút (`aria-label`) giữ nguyên ở cả hai trạng thái: "Tắt tiếng" + `aria-pressed`, không đổi qua lại "Tắt tiếng" / "Bật tiếng". Hai mặt là icon thì để `aria-hidden="true"`.
+- Nút mở menu hay ngăn kéo dùng `aria-expanded` thay cho `aria-pressed`; Swap theo cả hai, và `aria-checked`.
+- Ô chọn: `<label class="vui-swap">` chứa `<input type="checkbox" class="vui-sr-only">`, tên trong `vui-sr-only`, rồi hai mặt. Bàn phím: Tab tới, Space để đổi.
+- Hai mặt phải khác nhau về hình (loa có sóng / loa gạch chéo, sao rỗng / sao đặc), không chỉ khác màu.
+- Bật / tắt một thiết lập có nhãn chữ bên cạnh thì dùng [Switch](/components/switch/); chọn một trong vài kiểu xem thì dùng [Toggle group](/components/toggle-group/).
+
+## React
+
+```tsx
+import { Swap } from '@/components/ui/swap'
+
+<Swap
+  className='vui-btn' data-variant='quiet' data-icon
+  label='Tắt tiếng'
+  off={<SoundIcon />}
+  on={<MutedIcon />}
+  onPressedChange={setMuted}
+/>
+```
+
+- `on`, `off` (hai mặt), `label` (tên, không đổi), `pressed` / `defaultPressed` / `onPressedChange`; các props khác vào `<button>`.
+
+Cài: `npx shadcn add @vui/swap`. Xem [React](/react/).
+
+<PropsTable name="swap" />

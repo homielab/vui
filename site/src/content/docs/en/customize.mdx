@@ -1,0 +1,61 @@
+---
+title: "Customise"
+description: "Pick the primary and accent colours, roof corners and text size for Vietnam UI, see both themes at once, and copy the CSS that overrides the tokens."
+---
+
+import ThemeBuilder from '../../../components/ThemeBuilder.astro'
+
+Pick the colours, the roof curve and the text size for your brand; the sample screen changes at once in both Men ngọc and Sơn mài. Copy the CSS below and paste it after `vui.css`. Your choice is kept in this browser only (`localStorage`).
+
+<ThemeBuilder />
+
+## What you can pick
+
+- **Primary and accent:** one of the nine base hues. There is no free colour picker, so the interface keeps its Vietnamese materials and text stays readable. Each role has four tokens (`default`, `hover`, `on`, `soft`); the page picks a step dark enough in the light theme and light enough in the dark theme for text to reach 4.5:1 on every background.
+- **Roof corners:** multiplies the `--vui-mai-radius-*` tokens by 0.5 (low roof) or 1.5 (high roof). The corners stay uneven like a communal house roof, only more or less curved.
+- **Base text size:** body text from 14 to 17px; the eight `--vui-font-size-*` tokens scale with it.
+
+The page warns when a text / background pair drops below AA, and when the primary takes a colour that already means something else (fired brick is errors, rice green is success, indigo is information and the focus ring).
+
+## Override by hand
+
+Redefine the semantic tokens after `vui.css`; styles outside a layer always win, no `!important` needed. Write all three blocks so the dark theme follows both `data-theme` and the operating system. An indigo primary:
+
+```css
+:root,
+[data-theme='light'] {
+  --vui-color-primary-default: var(--vui-color-cham-600);
+  --vui-color-primary-hover: var(--vui-color-cham-700);
+  --vui-color-primary-on: var(--vui-color-cham-50);
+  --vui-color-primary-soft: var(--vui-color-cham-100);
+}
+[data-theme='dark'] {
+  --vui-color-primary-default: var(--vui-color-cham-400);
+  --vui-color-primary-hover: var(--vui-color-cham-300);
+  --vui-color-primary-on: var(--vui-color-cham-950);
+  --vui-color-primary-soft: var(--vui-color-cham-900);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --vui-color-primary-default: var(--vui-color-cham-400);
+    --vui-color-primary-hover: var(--vui-color-cham-300);
+    --vui-color-primary-on: var(--vui-color-cham-950);
+    --vui-color-primary-soft: var(--vui-color-cham-900);
+  }
+}
+```
+
+Corners and text size don't change with the theme; put them in `:root`:
+
+```css
+:root {
+  --vui-mai-radius-md: 24px 4.5px 24px 4.5px / 19.5px 4.5px 19.5px 4.5px;
+  --vui-font-size-body: 16px;
+}
+```
+
+## Tailwind CSS
+
+Paste the same CSS into `globals.css`, after the `@import` lines. Don't put it inside `@theme`: values in `@theme` are fixed at build time, so they wouldn't switch with the theme; Vietnam UI's `tailwind.css` already points `bg-primary`, `text-accent`, `text-body`… at these tokens, so the utilities follow. See [Tailwind CSS](/en/tailwind/).
+
+Every token: [Tokens](/en/tokens/). Light and dark themes and the no-flash script: [Light and dark](/en/theming/).

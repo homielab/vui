@@ -1,0 +1,119 @@
+---
+title: "Carousel"
+description: "A row of pictures or cards that scrolls sideways, one at a time; it never moves by itself."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+Carousel has no object of its own: each slide has the eave corners of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape) shape, like Card, and the dots are small tiles with the same corners. The dot of the slide in view is filled and longer, so it differs by more than colour. The row never moves by itself: people swipe, scroll or press.
+
+export const wire = `for (const carousel of document.querySelectorAll('.vui-carousel:not([data-wired])')) {
+  carousel.dataset.wired = ''
+  const track = carousel.querySelector('.vui-carousel-track')
+  const slides = [...track.children]
+  const dots = [...carousel.querySelectorAll('.vui-carousel-dot')]
+  const prev = carousel.querySelector('.vui-carousel-prev')
+  const next = carousel.querySelector('.vui-carousel-next')
+  let current = 0
+  const go = (i) => slides[i]?.scrollIntoView({ block: 'nearest', inline: 'start' })
+  const show = (i) => {
+    current = i
+    dots.forEach((dot, n) => dot.setAttribute('aria-current', String(n === i)))
+    prev.setAttribute('aria-disabled', String(i === 0))
+    next.setAttribute('aria-disabled', String(i === slides.length - 1))
+  }
+  prev.addEventListener('click', () => go(current - 1))
+  next.addEventListener('click', () => go(current + 1))
+  dots.forEach((dot, n) => dot.addEventListener('click', () => go(n)))
+  const seen = new IntersectionObserver(
+    (entries) => entries.forEach((entry) => entry.isIntersecting && show(slides.indexOf(entry.target))),
+    { root: track, threshold: 0.6 }
+  )
+  slides.forEach((slide) => seen.observe(slide))
+  carousel.querySelector('.vui-carousel-controls').hidden = false
+}`
+
+<Preview stack script={wire} code={`<section class="vui-carousel" aria-roledescription="carousel" aria-label="Places and things" style="max-inline-size: 26rem">
+  <div class="vui-carousel-track" tabindex="0">
+    <div class="vui-carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 3">
+      <img src="/origins/lua-mu-cang-chai.webp" width="960" height="720" alt="Terraces of young green rice curving along a mountainside, a stilt house in the distance">
+      <p class="vui-carousel-caption">Young rice at Mù Cang Chải. Photo: Tiên Ông, CC BY-SA 3.0, Wikimedia Commons</p>
+    </div>
+    <div class="vui-carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 3">
+      <img src="/origins/sen.webp" width="1078" height="799" loading="lazy" alt="A pink lotus opening, white petals turning pink at the tips, dark green lotus leaves behind">
+      <p class="vui-carousel-caption">A pink lotus. Photo: Vũ Hùng, CC BY-SA 3.0, Wikimedia Commons</p>
+    </div>
+    <div class="vui-carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 3">
+      <img src="/origins/bich-nho-que.webp" width="800" height="1067" loading="lazy" alt="The jade-green Nho Quế flowing between the sheer cliffs of the Tu Sản gorge, a small boat in the distance">
+      <p class="vui-carousel-caption">The Nho Quế river. Photo: Nguyen Huy Hoang, Unsplash</p>
+    </div>
+  </div>
+  <div class="vui-carousel-controls" hidden>
+    <button class="vui-btn vui-carousel-prev" data-variant="secondary" data-icon type="button" aria-label="Previous picture"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="vui-carousel-dots" role="group" aria-label="Choose a picture">
+      <button class="vui-carousel-dot" type="button" aria-label="Picture 1" aria-current="true"></button>
+      <button class="vui-carousel-dot" type="button" aria-label="Picture 2"></button>
+      <button class="vui-carousel-dot" type="button" aria-label="Picture 3"></button>
+    </div>
+    <button class="vui-btn vui-carousel-next" data-variant="secondary" data-icon type="button" aria-label="Next picture"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</section>`} />
+
+### The next slide peeks in
+
+`--vui-carousel-size` is the width of a slide. Below 100% the next one peeks in, which says there is more. Without a script the row still scrolls: swipe, the scrollbar, the arrow keys.
+
+<Preview stack code={`<section class="vui-carousel" aria-roledescription="carousel" aria-label="The clan's year" style="--vui-carousel-size: 70%; max-inline-size: 26rem">
+  <div class="vui-carousel-track" tabindex="0">
+    <div class="vui-carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 3">
+      <div class="vui-card-body"><strong>Chạp mộ</strong><p>Mid twelfth lunar month: the family tends the ancestral graves.</p></div>
+    </div>
+    <div class="vui-carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 3">
+      <div class="vui-card-body"><strong>Giỗ tổ</strong><p>The twelfth of the first month: everyone meets at the clan hall.</p></div>
+    </div>
+    <div class="vui-carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 3">
+      <div class="vui-card-body"><strong>Khuyến học</strong><p>The eighth month: prizes for the children who did well at school.</p></div>
+    </div>
+  </div>
+</section>`} />
+
+## Guidelines
+
+- The outer region is `<section aria-roledescription="carousel" aria-label="…">`; each slide is `role="group" aria-roledescription="slide"` named "n of total" (`aria-label="2 of 3"`).
+- The row, `vui-carousel-track`, has `tabindex="0"` so the keyboard can scroll it: Tab to it, then ← →. Previous / next and the dots are real `<button>`s.
+- The row of buttons, `vui-carousel-controls`, is `hidden` in the HTML; the script removes `hidden` when it runs, so there are no dead buttons without it. Once the buttons show, the scrollbar goes.
+- The dot of the slide in view has `aria-current="true"`. At either end, previous / next get `aria-disabled="true"` and keep focus.
+- Never move slides on a timer. Don't hide what everyone needs in the second slide or later: many people never scroll that far.
+- Smooth scrolling is off under `prefers-reduced-motion`.
+- Pictures from the second slide on take `loading="lazy"`; credit photos in `vui-carousel-caption`.
+- A few pictures of one thing in a small frame: [Hover gallery](/en/components/hover-gallery/). A long list: [Pagination](/en/components/pagination/).
+
+## React
+
+```tsx
+import { Carousel, CarouselCaption } from '@/components/ui/carousel'
+
+<Carousel
+  label='Places and things'
+  labels={{
+    previous: 'Previous picture',
+    next: 'Next picture',
+    pick: 'Choose a picture',
+    slide: (n, total) => `${n} of ${total}`,
+    dot: (n) => `Picture ${n}`
+  }}>
+  <>
+    <img src='/origins/sen.webp' alt='A pink lotus opening' />
+    <CarouselCaption>A pink lotus. Photo: Vũ Hùng, CC BY-SA 3.0</CarouselCaption>
+  </>
+  <img src='/origins/lua-mu-cang-chai.webp' alt='Terraces of young rice' />
+</Carousel>
+```
+
+- `label` (the region's name), each child is one slide; `slideSize` (e.g. `'80%'`); `labels` for the words (Vietnamese by default): `previous`, `next`, `pick`, `slide(n, total)`, `dot(n)`.
+- The buttons and dots show once the page's script runs; with one slide there are none.
+
+Install: `npx shadcn add @vui/carousel`. See [React](/en/react/).
+
+<PropsTable name="carousel" lang="en" />

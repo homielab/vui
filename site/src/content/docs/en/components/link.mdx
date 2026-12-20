@@ -1,0 +1,36 @@
+---
+title: "Link"
+description: "A link in running text: always underlined, lotus pink once visited."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+A link has no shape of its own: it sits in a line of text, so it should look like text more than like a roof. It borrows two colours that already have a story: the **cinnabar** of red-and-gold lacquer for a link not yet opened, the **lotus pink** of the lotus pond once visited (see [Colours](/en/colors/)). Only its focus ring wears the smallest eave corners of the [communal house roof](/en/origins/#the-communal-house-roof-becomes-the-component-shape).
+
+<Preview code={`<p style="margin:0;max-width:34rem">The founder's death anniversary falls on the 10th of the third lunar month. See the <a class="vui-link" href="#">eldest branch's family tree</a> to find who keeps the altar this year, or <a class="vui-link" href="https://en.wikipedia.org/wiki/Genealogy">read more about genealogy</a>.</p>`} />
+
+## Guidelines
+
+- `vui.css` already styles every `<a>` this way. `.vui-link` is for pages that load `components.css` only, or to bring the link look back inside a component.
+- Always underlined, so a link differs from the text around it by more than colour (WCAG 1.4.1). On hover the underline gets thicker and fully coloured.
+- Visited: lotus pink text (`highlight-default`). Focus: the focus ring around the text.
+- The link's words say where it leads ("eldest branch's family tree"), never "click here".
+- Links in navigation, buttons and cards have their own look ([Navbar](/en/components/navbar/), [Nav menu](/en/components/nav-menu/), [Breadcrumb](/en/components/breadcrumb/)); a link that looks like a button uses `buttonProps()`.
+- High-contrast mode uses the system LinkText and VisitedText colours.
+
+## React
+
+```tsx
+import { Link } from '@/components/ui/link'
+
+<Link href='/eldest'>eldest branch's family tree</Link>
+<Link render={<NextLink href='/eldest' />}>eldest branch's family tree</Link>
+```
+
+- `render`: swaps the `<a>` for your router's link (e.g. Next.js `Link`); the class and props are merged in.
+- Takes every `<a>` prop and `ref`.
+
+Install: `npx shadcn add @vui/link`. See [React](/en/react/).
+
+<PropsTable name="link" lang="en" />

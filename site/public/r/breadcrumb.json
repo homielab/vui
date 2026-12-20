@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "breadcrumb",
+  "title": "Breadcrumb",
+  "description": "Where this page sits in the site.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@vui/vui-lib"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/breadcrumb.tsx",
+      "content": "'use client'\n\nimport { useRender } from '@base-ui/react/use-render'\nimport type { ComponentProps, ReactElement, ReactNode } from 'react'\n\nimport { cx } from '@/registry/vui/lib/vui'\n\nexport interface BreadcrumbItem {\n  label: ReactNode\n  /** Leave out on the last item: it is the current page. */\n  href?: string\n}\n\n/** What a link of the trail is given. */\nexport interface BreadcrumbLinkProps {\n  href: string\n  children: ReactNode\n}\n\nexport interface BreadcrumbProps extends ComponentProps<'nav'> {\n  items: BreadcrumbItem[]\n  /** Screen-reader name of the navigation. */\n  label?: string\n  /** Your router's link for every item, e.g. Next.js Link: render={(props) => <Link {...props} />}. Default: <a>. */\n  render?: ReactElement | ((props: BreadcrumbLinkProps) => ReactElement)\n}\n\nfunction Crumb({ render, ...props }: BreadcrumbLinkProps & Pick<BreadcrumbProps, 'render'>) {\n  return useRender({ defaultTagName: 'a', render: render as useRender.ComponentProps<'a'>['render'], props })\n}\n\n/** Where this page sits: Trang chủ / Họ Vạn / Đời thứ 5 / Vạn Thị Lan. */\nexport function Breadcrumb({ items, label = 'Đường dẫn', className, render, ...props }: BreadcrumbProps) {\n  return (\n    <nav aria-label={label} className={cx('vui-breadcrumb', className)} {...props}>\n      <ol>\n        {items.map((item, i) => {\n          const last = i === items.length - 1\n          return (\n            <li key={i}>\n              {last || !item.href ? (\n                <span aria-current={last ? 'page' : undefined}>{item.label}</span>\n              ) : (\n                <Crumb render={render} href={item.href}>\n                  {item.label}\n                </Crumb>\n              )}\n            </li>\n          )\n        })}\n      </ol>\n    </nav>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

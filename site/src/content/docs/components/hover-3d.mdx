@@ -1,0 +1,57 @@
+---
+title: "Hover 3D"
+description: "Thẻ nghiêng theo con trỏ, ánh vàng chỗ con trỏ chạm. Không cần script."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Hover 3D không có hiện vật riêng; nó mượn một cử chỉ. Đồ [sơn son thếp vàng](/origins/#sơn-son-thếp-vàng-thành-chế-độ-tối) chỉ ánh lên khi có ánh sáng chiếu xiên, nên người xem một chiếc khay hay bức hoành phi thường nghiêng nó, hay nghiêng đầu, dưới ngọn đèn. Thẻ nghiêng về phía con trỏ, và một vệt vàng thếp mờ sáng lên đúng chỗ con trỏ, như ánh đèn trên mặt sơn. Thẻ giữ góc đầu đao của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component).
+
+Đưa con trỏ qua các góc của thẻ. Dưới thẻ là chín ô trống xếp 3 × 3; ô dưới con trỏ quyết định hướng nghiêng, nên không cần script. Thẻ để con trỏ đi xuyên xuống các ô đó, nhưng link, nút và ô nhập trong thẻ vẫn bấm được.
+
+<Preview stack code={`<div class="vui-hover-3d" style="max-inline-size: 20rem">
+  <article class="vui-card">
+    <div class="vui-card-body">
+      <h3 class="vui-card-title">Đình Bảng</h3>
+      <p class="vui-card-text">Đình làng ở Từ Sơn, Bắc Ninh: mái ngói vảy cá, bốn góc đầu đao cong vút.</p>
+      <a class="vui-link" href="/origins/#mái-đình-thành-hình-dáng-component">Xem ảnh mái đình</a>
+    </div>
+  </article>
+  <span></span><span></span><span></span>
+  <span></span><span></span><span></span>
+  <span></span><span></span><span></span>
+</div>`} />
+
+## Hướng dẫn
+
+- Thẻ đứng đầu, sau đó đúng chín `<span>` rỗng. Các ô không có chữ, không được focus, trình đọc màn hình bỏ qua.
+- Cả thẻ là một link: biến chính `.vui-hover-3d` thành `<a href>`, vì con trỏ ở trên các ô chứ không ở trên thẻ. Khi đó đừng đặt link hay nút khác trong thẻ.
+- Chữ trong thẻ không bôi đen bằng chuột được (con trỏ đi xuyên qua thẻ). Thẻ có nhiều chữ để chép thì đừng dùng Hover 3D.
+- Chỉ nghiêng khi có con trỏ (`hover: hover`); màn hình cảm ứng và `prefers-reduced-motion`: thẻ nằm phẳng, không vệt sáng. Focus bàn phím không làm nghiêng.
+- Dùng cho vài thẻ để khám phá (ảnh, địa danh, sản phẩm), không cho mọi thẻ trong danh sách dài.
+- `--vui-hover-3d-tilt` là góc nghiêng lớn nhất (mặc định `8deg`).
+
+## React
+
+```tsx
+import { Card } from '@/components/ui/card'
+import { Hover3D } from '@/components/ui/hover-3d'
+
+<Hover3D>
+  <Card title='Đình Bảng'>
+    <p className='vui-card-text'>Đình làng ở Từ Sơn, Bắc Ninh.</p>
+  </Card>
+</Hover3D>
+
+// Cả thẻ là một link (qua router: render={<NextLink href='/dinh-bang' />})
+<Hover3D render={<a href='/dinh-bang' />}>
+  <Card title='Đình Bảng' />
+</Hover3D>
+```
+
+- `children` là đúng một thẻ; chín ô do component tự thêm. `tilt` đổi góc, `render` đổi thẻ ngoài (link).
+
+Cài: `npx shadcn add @vui/hover-3d`. Xem [React](/react/).
+
+<PropsTable name="hover-3d" />

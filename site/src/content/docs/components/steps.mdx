@@ -1,0 +1,77 @@
+---
+title: "Steps"
+description: "Một việc nhiều bước đã đi tới đâu: đã xong, đang làm, chưa tới, có lỗi."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Người H'Mông ở Mù Cang Chải khai phá sườn núi thành [ruộng bậc thang](/origins/#xanh-lúa-ruộng-bậc-thang-mù-cang-chải): từng thửa một, thửa trên nối thửa dưới bằng bờ ruộng, lúa non xanh dần theo mùa. Steps vẽ một việc nhiều bước như thế: mỗi bước là một thửa, bước đã xong xanh lúa và bờ tới thửa sau cũng xanh, bước đang làm đỏ son. Phần cách điệu: mỗi thửa mang góc đầu đao nhỏ của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component), thửa ruộng thật thì uốn theo đường đồng mức.
+
+<Preview wide code={`<ol class="vui-steps" aria-label="Đăng ký giỗ họ">
+  <li class="vui-step" data-status="done">
+    <span class="vui-step-marker" aria-hidden="true"></span>
+    <span class="vui-step-body"><span class="vui-step-title">Chọn chi họ<span class="vui-sr-only">, đã xong</span></span><span class="vui-step-hint">Chi trưởng</span></span>
+  </li>
+  <li class="vui-step" aria-current="step">
+    <span class="vui-step-marker" aria-hidden="true"></span>
+    <span class="vui-step-body"><span class="vui-step-title">Ngày giỗ</span><span class="vui-step-hint">Mồng 10 tháng Ba</span></span>
+  </li>
+  <li class="vui-step">
+    <span class="vui-step-marker" aria-hidden="true"></span>
+    <span class="vui-step-body"><span class="vui-step-title">Đóng góp</span></span>
+  </li>
+  <li class="vui-step">
+    <span class="vui-step-marker" aria-hidden="true"></span>
+    <span class="vui-step-body"><span class="vui-step-title">Xác nhận</span></span>
+  </li>
+</ol>`} />
+
+### Dọc
+
+<Preview code={`<ol class="vui-steps" data-orientation="vertical" aria-label="Sửa nhà thờ họ">
+  <li class="vui-step" data-status="done">
+    <span class="vui-step-marker" aria-hidden="true"></span>
+    <span class="vui-step-body"><span class="vui-step-title">Họp hội đồng gia tộc<span class="vui-sr-only">, đã xong</span></span><span class="vui-step-hint">Rằm tháng Giêng</span></span>
+  </li>
+  <li class="vui-step" data-status="danger">
+    <span class="vui-step-marker" aria-hidden="true"></span>
+    <span class="vui-step-body"><span class="vui-step-title">Thu tiền công đức<span class="vui-sr-only">, có lỗi</span></span><span class="vui-step-hint">Còn thiếu sổ của chi thứ ba</span></span>
+  </li>
+  <li class="vui-step" aria-current="step">
+    <span class="vui-step-marker" aria-hidden="true"></span>
+    <span class="vui-step-body"><span class="vui-step-title">Chọn thợ mộc</span></span>
+  </li>
+  <li class="vui-step">
+    <span class="vui-step-marker" aria-hidden="true"></span>
+    <span class="vui-step-body"><span class="vui-step-title">Lễ cất nóc</span></span>
+  </li>
+</ol>`} />
+
+## Hướng dẫn
+
+- `<ol class="vui-steps">` với `aria-label`, mỗi bước là `<li class="vui-step">`. Số thứ tự tự đếm.
+- Trạng thái: `data-status="done"` (dấu tích trên nền xanh lúa), `data-status="danger"` (viền và dấu `!` màu đỏ cảnh báo), bước hiện tại có `aria-current="step"` (nền đỏ son). Không có gì: bước chưa tới. Bước đang làm mà có lỗi mang cả hai: `data-status="danger" aria-current="step"`.
+- Ô số chỉ để nhìn (`aria-hidden`), nên bước đã xong hoặc có lỗi thêm chữ ẩn `<span class="vui-sr-only">, đã xong</span>` vào sau tên bước. Bước hiện tại đã được đọc là "bước hiện tại" nhờ `aria-current`.
+- Steps chỉ hiển thị tiến trình; chuyển bước, kiểm tra dữ liệu là việc của trang. Muốn bấm quay lại bước trước thì bọc tên bước trong `<a>`.
+- Ngang cho 3 đến 5 bước có tên ngắn; nhiều bước, tên dài hay màn hình hẹp thì dùng `data-orientation="vertical"`.
+- `vui-step-hint`: một dòng phụ dưới tên bước (ngày, người làm, lỗi gì).
+
+## React
+
+```tsx
+import { Step, Steps } from '@/components/ui/steps'
+
+<Steps aria-label='Đăng ký giỗ họ'>
+  <Step status='done' title='Chọn chi họ' hint='Chi trưởng' />
+  <Step status='current' title='Ngày giỗ' />
+  <Step title='Đóng góp' />
+</Steps>
+```
+
+- `Steps`: `orientation` `'horizontal'` (mặc định) hoặc `'vertical'`; `labels={{ done, danger }}` đổi chữ ẩn cho mọi bước một lần (mặc định "đã xong", "có lỗi"); các props khác vào `<ol>`.
+- `Step`: `title`, `hint`, `status` (`'done'`, `'current'`, `'upcoming'` mặc định, `'danger'`), `current` cho bước đang làm mà trạng thái là thứ khác (`<Step status='danger' current />`). Chữ ẩn cho trình đọc màn hình tự thêm; `statusText` đổi riêng một bước.
+
+Cài: `npx shadcn add @vui/steps`. Xem [React](/react/).
+
+<PropsTable name="steps" />

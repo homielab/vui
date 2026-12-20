@@ -1,0 +1,53 @@
+/* @requires _field */
+  /* Input: always with a visible label (.vui-field, .vui-label and .vui-hint are in _field.css) */
+  .vui-input {
+    box-sizing: border-box;
+    min-block-size: var(--vui-size-control-md);
+    padding-block: 0;
+    padding-inline: var(--vui-space-3);
+    border: 1px solid var(--vui-color-border-strong);
+    /* The beam (xà): a heavier bottom edge */
+    border-block-end-width: 2px;
+    border-radius: var(--vui-mai-radius-md);
+    background: var(--vui-color-bg-raised);
+    color: var(--vui-color-text-default);
+    font: inherit;
+  }
+  /* Large: data-size="lg" on the input, for touch screens and sign-in pages */
+  .vui-input[data-size='lg'] {
+    min-block-size: var(--vui-size-control-lg);
+    padding-inline: var(--vui-space-4);
+    font-size: var(--vui-font-size-body-lg);
+  }
+  .vui-input::placeholder {
+    color: var(--vui-color-text-muted);
+  }
+  /* Read-only: still focusable and selectable, on the sunken surface */
+  .vui-input[readonly] {
+    background: var(--vui-color-bg-sunken);
+  }
+  .vui-input:disabled {
+    border-color: var(--vui-color-border-default);
+    border-style: dashed;
+    background: var(--vui-color-bg-sunken);
+    color: var(--vui-color-text-muted);
+    cursor: not-allowed;
+  }
+  .vui-input:focus-visible {
+    outline: 2px solid var(--vui-color-focus);
+    outline-offset: 0;
+    border-color: var(--vui-color-focus);
+  }
+  .vui-field[data-invalid] .vui-input,
+  .vui-input[aria-invalid='true'],
+  .vui-input:user-invalid {
+    border-color: var(--vui-color-danger-default);
+  }
+  /* Forced colours: tell an invalid field by a heavier border */
+  @media (forced-colors: active) {
+    .vui-field[data-invalid] .vui-input,
+    .vui-input[aria-invalid='true'],
+    .vui-input:user-invalid {
+      border-width: 2px;
+    }
+  }

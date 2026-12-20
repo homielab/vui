@@ -1,0 +1,47 @@
+---
+title: "Aura"
+description: "Quầng vàng thếp quanh một khối: điểm nhấn duy nhất của màn hình."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Aura lấy từ đồ [sơn son thếp vàng](/origins/#sơn-son-thếp-vàng-thành-chế-độ-tối): vàng quỳ làng Kiêu Kỵ dát mỏng như giấy, thếp lên món đồ rồi phủ sơn và mài, chỗ mài tới thì vàng ánh lên từ bên dưới. Aura là viền vàng thếp cách khối 2px, kèm quầng sáng mờ; khi khối hiện ra, và mỗi lần con trỏ hay focus vào, một vệt sáng chạy dọc viền một lần, như ánh đèn lướt trên mặt vàng. Viền theo góc đầu đao của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component).
+
+<Preview stack code={`<div class="vui-aura" style="max-inline-size: 22rem">
+  <article class="vui-card">
+    <div class="vui-card-body">
+      <h3 class="vui-card-title">Gia phả trọn đời</h3>
+      <p class="vui-card-text">Trả một lần, giữ cây gia phả cho con cháu đời sau.</p>
+      <a class="vui-btn" data-variant="primary" href="#">Chọn gói này</a>
+    </div>
+  </article>
+</div>`} />
+
+## Hướng dẫn
+
+- Mỗi màn hình một Aura, và không đặt cạnh [hoa sen](/components/lotus/) lớn: cả hai cùng là điểm nhấn. Dùng cho thứ người xem nên nhìn trước nhất (gói nên chọn, thẻ đang mời).
+- Bọc đúng một khối có góc `--vui-mai-radius-lg` (Card, Dialog). Viền nằm ngoài khối 4px: khung cha cần chừa chỗ, nếu `overflow: hidden` thì viền bị cắt.
+- Viền và quầng chỉ để trang trí, không mang nghĩa: đừng dùng Aura thay trạng thái chọn hay lỗi.
+- Vệt sáng chạy 1,6 giây rồi dừng, không lặp. `prefers-reduced-motion`: không có vệt sáng, viền và quầng đứng yên.
+- Chế độ màu cưỡng bức (forced-colors): quầng mất, viền thành nét màu chữ.
+- `--vui-aura-color` đổi màu (mặc định `--vui-color-gold`).
+
+## React
+
+```tsx
+import { Aura } from '@/components/ui/aura'
+import { Card } from '@/components/ui/card'
+
+<Aura>
+  <Card title='Gia phả trọn đời'>
+    <p className='vui-card-text'>Trả một lần, giữ cây gia phả cho con cháu đời sau.</p>
+  </Card>
+</Aura>
+```
+
+- `color` đổi màu viền và quầng; mọi thuộc tính khác xuống `<div>`.
+
+Cài: `npx shadcn add @vui/aura`. Xem [React](/react/).
+
+<PropsTable name="aura" />

@@ -1,0 +1,53 @@
+---
+title: "Pagination"
+description: "Pagination giúp đi qua một danh sách dài từng trang, có trang trước và trang sau."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Đi qua danh sách dài từng trang.
+
+<Preview code={`<nav class="vui-pagination" aria-label="Phân trang">
+  <ul>
+    <li><a class="vui-page" data-step href="#" rel="prev"><span class="vui-page-arrow" aria-hidden="true">←</span> Trước</a></li>
+    <li><a class="vui-page" href="#" aria-label="Trang 1">1</a></li>
+    <li><span class="vui-page-gap" aria-hidden="true">…</span></li>
+    <li><a class="vui-page" href="#" aria-label="Trang 4">4</a></li>
+    <li><a class="vui-page" href="#" aria-label="Trang 5" aria-current="page">5</a></li>
+    <li><a class="vui-page" href="#" aria-label="Trang 6">6</a></li>
+    <li><span class="vui-page-gap" aria-hidden="true">…</span></li>
+    <li><a class="vui-page" href="#" aria-label="Trang 20">20</a></li>
+    <li><a class="vui-page" data-step href="#" rel="next">Sau <span class="vui-page-arrow" aria-hidden="true">→</span></a></li>
+  </ul>
+</nav>`} />
+
+## Hướng dẫn
+
+- Link thật (`<a href>`), để mở trong tab mới và chia sẻ được.
+- Luôn có trang đầu, trang cuối và một trang mỗi bên trang hiện tại.
+- Mũi tên nằm ngoài tên đọc lên (`aria-hidden`), link có `rel="prev"` / `rel="next"`. Ở trang đầu (hay cuối), "Trước" (hay "Sau") không phải link: `<span class="vui-page" data-step data-disabled aria-hidden="true">`, giữ chỗ cho mắt nhưng trình đọc màn hình bỏ qua.
+- Số trang có `aria-label="Trang 5"`; trang hiện tại có `aria-current="page"`.
+- Người dùng tìm một thứ cụ thể thì ưu tiên tìm kiếm và bộ lọc; dòng thời gian, bảng tin thì dùng "Xem thêm".
+- Hình dáng: mỗi ô trang có góc đầu đao nhỏ (`--vui-mai-radius-sm`).
+
+## React
+
+```tsx
+import { Pagination } from '@/components/ui/pagination'
+
+<Pagination
+  page={5}
+  total={20}
+  href={(n) => `/thanh-vien?trang=${n}`}
+  labels={{ nav: 'Phân trang', previous: 'Trước', next: 'Sau', page: (n) => `Trang ${n}` }}
+  render={(props) => <Link {...props} />}
+/>
+```
+
+- `page` được giữ trong khoảng 1 đến `total`; `total` dưới 1 thì không hiện gì.
+- `render`: link của router cho mọi trang, như `render` ở các component khác: một hàm nhận `href`, `className`, `rel`, `data-step`, `aria-label`, `aria-current`, `children` (chuyển hết sang thẻ `<a>`), hoặc một phần tử. `labels` đổi chữ; ví dụ trên ghi đúng các giá trị mặc định, bỏ đi cũng được.
+
+Cài: `npx shadcn add @vui/pagination`. Xem [React](/react/).
+
+<PropsTable name="pagination" />

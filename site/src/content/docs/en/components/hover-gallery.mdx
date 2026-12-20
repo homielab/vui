@@ -1,0 +1,54 @@
+---
+title: "Hover gallery"
+description: "One frame, a few pictures: the picture follows the pointer, a tap or the arrow keys."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+Hover gallery has no object of its own: the frame has the eave corners of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape) shape, and under it runs a row of marks, one for each picture. The mark of the picture on show is thicker and changes colour, so it differs by more than colour.
+
+Move the pointer across the frame to see each picture. Each picture is a real radio: tapping a part of the frame, or Tab then ← →, chooses one too. No script.
+
+<Preview stack code={`<div class="vui-hover-gallery" role="radiogroup" aria-label="Photos of the Đình Bảng communal house" style="--vui-hover-gallery-ratio: 16 / 9; max-inline-size: 28rem">
+  <input class="vui-hover-gallery-pick" type="radio" name="dinh-bang" aria-label="Picture 1 of 3: the whole house" checked>
+  <input class="vui-hover-gallery-pick" type="radio" name="dinh-bang" aria-label="Picture 2 of 3: the roof edge">
+  <input class="vui-hover-gallery-pick" type="radio" name="dinh-bang" aria-label="Picture 3 of 3: fish-scale tiles">
+  <img src="/origins/dinh-bang.webp" width="1280" height="960" alt="A village communal house with a red-brown tiled roof, its eave tip soaring at the near corner and curling up at the far end">
+  <img src="/origins/dinh-bang-xa.webp" width="780" height="390" alt="Close-up of the roof edge: rows of tiles with a dark wooden beam running along beneath them">
+  <img src="/origins/dinh-bang-ngoi.webp" width="600" height="320" alt="Close-up of a fish-scale tiled roof: rows of round tile ends, staggered">
+</div>`} />
+
+Photo: Bình Giang, public domain, Wikimedia Commons; the last two are cropped from the first.
+
+## Guidelines
+
+- In the frame: all the radios first, then all the pictures, in the same order; six pictures at most. The radios share one `name`.
+- The frame is a named `role="radiogroup"` (`aria-label`); each radio is named "Picture n of total", plus a few words for what it shows.
+- The picked radio's picture shows when no pointer is over the frame; with none picked, the first shows. Hidden pictures are not read out.
+- Each picture has its own `alt`. Every picture loads from the start, so keep them light and no more than six.
+- `--vui-hover-gallery-ratio` is the frame's ratio (default `4 / 3`); pictures are cropped to fit.
+- Use it for a few pictures of one thing in a small frame (a product, a communal house). Pictures to look at large, with captions: [Carousel](/en/components/carousel/).
+
+## React
+
+```tsx
+import { HoverGallery } from '@/components/ui/hover-gallery'
+
+<HoverGallery
+  label='Photos of the Đình Bảng communal house'
+  ratio='16 / 9'
+  pickLabel={(n, total, name) => `Picture ${n} of ${total}${name ? `: ${name}` : ''}`}
+  images={[
+    { src: '/origins/dinh-bang.webp', alt: 'A communal house with a red-brown tiled roof', name: 'the whole house' },
+    { src: '/origins/dinh-bang-xa.webp', alt: 'Close-up of the roof edge', name: 'the roof edge' },
+    { src: '/origins/dinh-bang-ngoi.webp', alt: 'Close-up of fish-scale tiles', name: 'fish-scale tiles' }
+  ]}
+/>
+```
+
+- `label` (the frame's name), `images` (`src`, `alt`, `name` and any `<img>` attribute), `ratio`, `pickLabel(n, total, name)` for the words (Vietnamese by default).
+
+Install: `npx shadcn add @vui/hover-gallery`. See [React](/en/react/).
+
+<PropsTable name="hover-gallery" lang="en" />

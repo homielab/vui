@@ -1,0 +1,70 @@
+  /* Radial progress: how far something has got, as a ring filling clockwise with the value in the
+     middle, after a nón lá seen from above: bamboo rings round the tip. It does not turn (that is
+     Spinner).
+     <div class="vui-radial-progress" role="progressbar" aria-label="Chép gia phả"
+          aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" style="--vui-value: 70">70%</div>
+     --vui-value 0–100 draws the ring; aria-valuenow says it. --vui-radial-size and
+     --vui-radial-thickness set the size; data-tone="success" when it is done well. */
+  .vui-radial-progress {
+    --vui-value: 0;
+    --vui-radial-size: 64px;
+    --vui-radial-thickness: 6px;
+    --vui-radial-fill: var(--vui-color-primary-default);
+    --vui-radial-track: var(--vui-color-border-default);
+    position: relative;
+    display: inline-grid;
+    place-content: center;
+    box-sizing: border-box;
+    inline-size: var(--vui-radial-size);
+    block-size: var(--vui-radial-size);
+    color: var(--vui-color-text-default);
+    font-size: max(var(--vui-font-size-label), calc(var(--vui-radial-size) / 4.5));
+    font-weight: var(--vui-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    text-align: center;
+  }
+  /* The ring: a conic fill on a track, hollowed by a mask */
+  .vui-radial-progress::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: conic-gradient(var(--vui-radial-fill) calc(var(--vui-value) * 1%), var(--vui-radial-track) 0);
+    --vui-radial-ring: radial-gradient(
+      farthest-side,
+      transparent calc(100% - var(--vui-radial-thickness) - 0.5px),
+      black calc(100% - var(--vui-radial-thickness)) calc(100% - 0.5px),
+      transparent 100%
+    );
+    -webkit-mask: var(--vui-radial-ring);
+    mask: var(--vui-radial-ring);
+  }
+  /* An inner ring of the hat: a thin line inside the track */
+  .vui-radial-progress::after {
+    content: '';
+    position: absolute;
+    inset: calc(var(--vui-radial-thickness) + 3px);
+    background: radial-gradient(farthest-side, transparent calc(100% - 1.5px), var(--vui-color-border-default) calc(100% - 1px) calc(100% - 0.5px), transparent 100%);
+  }
+  .vui-radial-progress[data-tone='success'] {
+    --vui-radial-fill: var(--vui-color-success-default);
+  }
+  .vui-radial-progress[data-size='sm'] {
+    --vui-radial-size: 40px;
+    --vui-radial-thickness: 4px;
+  }
+  .vui-radial-progress[data-size='lg'] {
+    --vui-radial-size: 96px;
+    --vui-radial-thickness: 8px;
+  }
+  .vui-radial-progress[data-size='sm']::after {
+    content: none;
+  }
+
+  @media (forced-colors: active) {
+    .vui-radial-progress::before {
+      forced-color-adjust: none;
+      --vui-radial-fill: Highlight;
+      --vui-radial-track: GrayText;
+    }
+  }

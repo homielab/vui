@@ -1,0 +1,99 @@
+---
+title: "Trang giới thiệu"
+description: "Các phần giữa của một trang giới thiệu (tính năng, bảng giá, cảm nhận, kêu gọi) và một trang ghép sẵn từ đầu tới cuối."
+---
+
+import Preview from '../../components/Preview.astro'
+import { ctaBlock, featuresBlock, landing, landingShown, pricingBlock, testimonialsBlock } from '../../landing-example.mjs'
+
+Hero và Footer ở [Màn hình mẫu](/blocks/) là đầu và cuối của một trang giới thiệu sản phẩm; đây là phần giữa: tính năng, cảm nhận, bảng giá và một dải kêu gọi, cùng một trang ghép sẵn đủ cả. Ví dụ là một app ghi gia phả. Mỗi mẫu có bản HTML thuần và bản React cài từ registry.
+
+## Cách dùng
+
+- Mỗi phần là một `<section>` có tiêu đề `<h2>` đặt tên cho nó; các ý bên trong là `<h3>`. `<h1>` duy nhất của trang nằm ở Hero.
+- Cả trang chỉ một điểm nhấn hoa sen, ở Hero. Các phần khác dùng con triện nhỏ, hoạ tiết nhạt, viền màu son.
+- Nút chính chỉ một việc: Hero nêu nó, dải kêu gọi cuối trang nhắc lại đúng việc đó. Gói được nhấn trong bảng giá cũng dùng nút chính; các gói khác dùng nút phụ.
+- Không có CSS riêng: bố cục là vài dòng `style` dùng token; lưới tự xuống hàng khi hẹp, không cần media query.
+- Hoạ tiết nền của dải kêu gọi cần `patterns.css`.
+
+## Tính năng
+
+Một tiêu đề, một câu, rồi lưới ba tới sáu ý. Mỗi ý có icon, hoặc một [con triện](/components/seal/) nhỏ đánh số (`aria-hidden`, vì thứ tự ở đây không mang nghĩa). Lưới vừa bao nhiêu cột thì xếp bấy nhiêu.
+
+<Preview wide stack code={featuresBlock} />
+
+### React
+
+```tsx
+import { Features } from '@/components/features'
+
+<Features items={[{ title: 'Cả họ cùng ghi', description: '…', icon: <UsersIcon /> }]} />
+```
+
+Cài: `npx shadcn add @vui/features`. Xem [React](/react/).
+
+## Bảng giá
+
+Hai hoặc ba gói cạnh nhau; gói nên chọn có viền son, [Tag](/components/tag/) "Nhiều họ chọn" và nút chính. Dưới là bảng so sánh: [Table](/components/table/) có `<caption>`, tiêu đề cột là tên gói, tiêu đề dòng là tính năng, nên trình đọc màn hình đọc từng ô kèm gói và tính năng của nó. Ô có / không có chữ "Có" / "Không" cạnh dấu, không chỉ dựa vào hình.
+
+<Preview wide stack code={pricingBlock} />
+
+### React
+
+```tsx
+import { Pricing } from '@/components/pricing'
+
+<Pricing plans={plans} rows={[{ label: 'In thành sách PDF', values: [false, true, true] }]} />
+```
+
+Cài: `npx shadcn add @vui/pricing`. Xem [React](/react/).
+
+## Cảm nhận
+
+Mỗi lời là một `<figure>`: lời nói trong `<blockquote>`, người nói trong `<figcaption>` với [Avatar](/components/avatar/) (ẩn khỏi trình đọc màn hình vì tên đã viết ngay cạnh). Nên dùng lời thật, có tên và nơi ở thật.
+
+<Preview wide stack code={testimonialsBlock} />
+
+### React
+
+```tsx
+import { Testimonials } from '@/components/testimonials'
+
+<Testimonials items={[{ quote: '…', name: 'Nguyễn Văn Thành', role: 'Trưởng họ Nguyễn, Nam Định' }]} />
+```
+
+Cài: `npx shadcn add @vui/testimonials`. Xem [React](/react/).
+
+## Kêu gọi
+
+Dải gần cuối trang nhắc lại việc chính: tiêu đề ngắn, một câu bỏ bớt lo ngại (miễn phí, không cần cài), nút chính và một nút phụ. Nền son nhạt với [hoạ tiết](/components/motif/) mái ngói `quiet`.
+
+<Preview wide stack code={ctaBlock} />
+
+### React
+
+```tsx
+import { Cta } from '@/components/cta'
+
+<Cta motif='song-nuoc' primary={{ label: 'Bắt đầu ghi gia phả', href: '/dang-ky' }} />
+```
+
+Cài: `npx shadcn add @vui/cta`. Xem [React](/react/).
+
+## Ghép cả trang
+
+Navbar (hẹp thì link mở trong Drawer), Hero, Tính năng, Cảm nhận, Bảng giá, Kêu gọi và Footer. Link trên thanh dẫn tới từng phần trong trang; các phần có `scroll-margin` để không bị thanh dính che. Trên trang này tiêu đề Hero là `<h2>`, vùng nội dung là `<div>` và thanh không dính, vì trang tài liệu đã có `<h1>`, `<main>` và thanh của nó; mã in ra dùng `<h1>`, `<main>` và thanh dính.
+
+<Preview wide stack code={landing} shown={landingShown} />
+
+### React
+
+```tsx
+import { Landing } from '@/components/landing'
+
+<Landing />
+```
+
+Muốn đổi nội dung thì sửa thẳng trong `components/landing.tsx` (nó ghép các block kia, cài cùng lúc), hoặc truyền các phần của bạn làm `children`.
+
+Cài: `npx shadcn add @vui/landing`. Xem [React](/react/).

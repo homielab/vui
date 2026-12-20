@@ -1,0 +1,47 @@
+---
+title: "Progress"
+description: "How far along a task is: an upload, an import, the steps of a form."
+---
+
+import OriginPhoto from '../../../../components/OriginPhoto.astro'
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+How far along a task is: an upload, an import, the steps of a form. Roofers lay the fish-scale tiles of a communal house one by one, each row overlapping the last, and the tiled part of the roof shows how far the work has come. Progress fills the same way: the done part carries a fish-scale tile pattern. Stylised: a real roof has many overlapping rows; the bar keeps one, filling in reading direction.
+
+<OriginPhoto
+  src='/origins/dinh-bang-ngoi.webp'
+  width={600}
+  height={320}
+  maxWidth='24rem'
+  alt='Close-up of fish-scale roof tiles: rows of round tile ends, staggered'
+  credit='Cropped from a photo of Đình Bảng communal house (Bắc Ninh) by Bình Giang, public domain, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:%C4%90%C3%ACnh_B%E1%BA%A3ng_communal_house.JPG'
+/>
+
+<Preview stack code={`<div style="width:100%"><div class="vui-progress-head"><label for="up">Uploading photos</label><span class="vui-progress-value">12 / 40 photos</span></div><progress class="vui-progress" id="up" value="12" max="40" aria-valuetext="12 / 40 photos"></progress></div>
+<div style="width:100%"><div class="vui-progress-head"><label for="imp">Reading the GEDCOM file</label></div><progress class="vui-progress" id="imp"></progress></div>`} />
+
+## Guidelines
+
+- If the total is known, give a value; if not, leave out `value` and the bar shows activity.
+- Show a number people understand (12 / 40 photos), not only a percentage, and put the same words in `aria-valuetext` so screen readers say them too (React does).
+- With reduced motion, a bar without a value does not sweep; the whole track fills faintly.
+- `data-tone`: cinnabar by default; `success` when done, `info`, `accent` (a warning: nearly full) and `danger` (failed, over the limit). Say it in words too, never by colour alone.
+- Under about 2 seconds, no progress bar is needed.
+- Shape: a row of roof tiles: fish-scale tile lines on the filled part, small eave corners (`--vui-mai-radius-sm`); 14px tall.
+
+## React
+
+```tsx
+import { Progress } from '@/components/ui/progress'
+
+<Progress label='Uploading photos' value={12} max={40} format={(v, m) => `${v} / ${m} photos`} />
+<Progress label='Reading the GEDCOM file' />
+```
+
+- `tone`: `primary` (default), `success`, `info`, `accent`, `danger`. `format` writes the value; `wrapProps` go to the wrapper.
+
+Install: `npx shadcn add @vui/progress`. See [React](/en/react/).
+
+<PropsTable name="progress" lang="en" />

@@ -1,0 +1,123 @@
+  /* Dock: the bar of 3 to 5 main places at the bottom of a phone screen. The place you are in
+     wears the cinnabar roof line (đường mái), as a chosen tab does.
+     <nav class="vui-dock" aria-label="Chính">
+       <ul class="vui-dock-list">
+         <li><a class="vui-dock-item" href="/" aria-current="page">
+           <svg aria-hidden="true">…</svg><span class="vui-dock-label">Gia phả</span></a></li>
+         <li><button class="vui-dock-item" type="button">…</button></li>
+       </ul>
+     </nav>
+     It is sticky, not fixed: put it last in the page (or in the scrolling area) and it stays at the
+     bottom while the page scrolls, then sits after the last line, so it never covers the end of the
+     content. Its padding keeps the labels above the home indicator (safe-area-inset-bottom). */
+  .vui-dock {
+    --vui-dock-size: 56px;
+    position: sticky;
+    inset-block-end: 0;
+    z-index: var(--vui-layer-raised);
+    box-sizing: border-box;
+    inline-size: 100%;
+    padding-block-end: env(safe-area-inset-bottom, 0px);
+    padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+    border-block-start: 1px solid var(--vui-color-border-default);
+    background: var(--vui-color-bg-raised);
+    color: var(--vui-color-text-default);
+    --vui-focus-gap: var(--vui-color-bg-raised);
+  }
+  .vui-dock-list {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .vui-dock-list > li {
+    flex: 1 1 0;
+    display: flex;
+    min-inline-size: 0;
+    margin: 0;
+  }
+  .vui-dock-item {
+    position: relative;
+    box-sizing: border-box;
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-inline-size: 44px;
+    min-block-size: var(--vui-dock-size);
+    margin: 0;
+    padding: var(--vui-space-1) var(--vui-space-1);
+    border: 0;
+    border-radius: var(--vui-mai-radius-sm);
+    background: none;
+    color: var(--vui-color-text-muted);
+    font: inherit;
+    font-size: var(--vui-font-size-label);
+    font-weight: var(--vui-font-weight-semibold);
+    line-height: 1.3;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .vui-dock-icon {
+    display: inline-flex;
+  }
+  .vui-dock-item svg {
+    flex: none;
+    inline-size: 22px;
+    block-size: 22px;
+  }
+  .vui-dock-label {
+    max-inline-size: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .vui-dock-item:hover {
+    color: var(--vui-color-text-default);
+  }
+  .vui-dock-item[aria-current]:not([aria-current='false']) {
+    color: var(--vui-color-text-default);
+  }
+  .vui-dock-item[aria-current]:not([aria-current='false']) :is(svg, .vui-dock-icon) {
+    color: var(--vui-color-primary-default);
+  }
+  /* The roof line over the place you are in, on the bar's top edge */
+  .vui-dock-item[aria-current]:not([aria-current='false'])::before {
+    content: '';
+    position: absolute;
+    inset-block-start: -1px;
+    inset-inline: calc(50% - 22px);
+    block-size: 10px;
+    background: var(--vui-color-primary-default);
+    -webkit-mask: var(--vui-mai-roof);
+    mask: var(--vui-mai-roof);
+  }
+  .vui-dock-item:focus-visible {
+    outline: 2px solid var(--vui-color-focus);
+    outline-offset: -2px;
+  }
+  .vui-dock-item:is(:disabled, [aria-disabled='true']) {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  @media (forced-colors: active) {
+    .vui-dock {
+      border-color: CanvasText;
+    }
+    .vui-dock-item:is(:disabled, [aria-disabled='true']) {
+      color: GrayText;
+      opacity: 1;
+    }
+    .vui-dock-item[aria-current]:not([aria-current='false']) :is(svg, .vui-dock-icon) {
+      color: inherit;
+    }
+    /* a plain rule: the mask's curls are decoration */
+    .vui-dock-item[aria-current]:not([aria-current='false'])::before {
+      block-size: 3px;
+      background: Highlight;
+      -webkit-mask: none;
+      mask: none;
+    }
+  }

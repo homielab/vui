@@ -1,0 +1,53 @@
+---
+title: "Toast"
+description: "Thông báo ngắn, hiện rồi tự ẩn, sau một hành động."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+import ReactDemo from '../../../components/ReactDemo.astro'
+import ToastDemo from '../../../demos/toast.tsx'
+
+Thông báo ngắn, hiện rồi tự ẩn, sau một hành động.
+
+<Preview stack code={`<div role="status" style="display:grid;gap:8px;width:100%;max-width:360px"><div class="vui-toast" data-tone="success"><div class="vui-toast-title">Đã thêm Vạn Thị Lan</div><div class="vui-toast-text">Đời thứ 5, con của Vạn Văn Minh.</div><button class="vui-btn vui-toast-action" data-variant="secondary" data-size="sm" type="button">Hoàn tác</button><button class="vui-btn vui-toast-close" data-variant="quiet" data-size="sm" data-icon type="button" aria-label="Đóng"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+<div class="vui-toast" data-tone="info"><div class="vui-toast-title">Đang đồng bộ ảnh</div><button class="vui-btn vui-toast-close" data-variant="quiet" data-size="sm" data-icon type="button" aria-label="Đóng"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div></div>`} />
+
+## Hướng dẫn
+
+- Phản hồi cho việc người dùng vừa làm: đã lưu, đã xoá, đã gửi. Thông tin quan trọng phải ở lại thì dùng Alert.
+- Tự ẩn sau 5 giây; có nút hành động (Hoàn tác) thì 10 giây. Dừng lại khi rê chuột hoặc focus.
+- Tối đa một hành động. Nút đóng luôn có.
+- Góc dưới cuối dòng trên màn hình rộng (phải dưới, trái dưới khi viết từ phải sang trái), giữa dưới trên điện thoại. Vuốt về phía cuối dòng để đóng (React tự theo `<html dir>`; `dir` trên `Toaster` để ghi đè).
+- Không dùng React: vùng `<div class="vui-toaster" role="status">` phải có sẵn trên trang từ đầu, rồi chèn `.vui-toast` vào đó; toast chèn kèm vùng của nó thì không được đọc.
+- Bàn phím: F6 nhảy tới vùng thông báo.
+- Hình dáng: góc đầu đao (`--vui-mai-radius-md`); sắc thái ở viền đầu dòng.
+
+## React
+
+<ReactDemo name="toast">
+  <ToastDemo client:visible />
+</ReactDemo>
+
+```tsx
+import { Toaster, toast } from '@/components/ui/toast'
+
+// Once, near the root:
+<Toaster />
+
+// Anywhere:
+toast({
+  tone: 'success',
+  title: 'Đã thêm Vạn Thị Lan',
+  description: 'Đời thứ 5, con của Vạn Văn Minh.',
+  action: { label: 'Hoàn tác', altText: 'Xoá thành viên vừa thêm', onClick: undo }
+})
+```
+
+- Nhãn mặc định là tiếng Việt: `closeLabel` (mặc định "Đóng") là tên nút đóng, `label` (mặc định "Vùng thông báo (F6)") là tên vùng; đổi khi giao diện dùng ngôn ngữ khác.
+- `limit` (mặc định 3) là số toast hiện cùng lúc; `className` gắn vào vùng chứa. `duration` từng toast: mặc định 5 giây, có nút hành động thì 10 giây.
+- Màu tone đi kèm style của toast: trang không dùng Alert vẫn có màu.
+
+Cài: `npx shadcn add @vui/toast`. Xem [React](/react/).
+
+<PropsTable name="toast" />

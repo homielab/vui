@@ -1,0 +1,3902 @@
+{
+ "accordion": [
+  {
+   "name": "Accordion",
+   "props": [],
+   "inherits": [
+    "`<div>`"
+   ]
+  },
+  {
+   "name": "AccordionItem",
+   "props": [
+    {
+     "name": "title",
+     "type": "ReactNode",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "description": "Items with the same name: opening one closes the others."
+    },
+    {
+     "name": "headingLevel",
+     "type": "2 | 3 | 4 | 5 | 6 | false",
+     "required": false,
+     "description": "The title is a heading of this level (default 3), so the item shows in the page outline: pick the level the page needs. false: plain text, no heading.",
+     "default": "3"
+    }
+   ],
+   "inherits": [
+    "`<details>`"
+   ]
+  }
+ ],
+ "alert": [
+  {
+   "name": "Alert",
+   "props": [
+    {
+     "name": "tone",
+     "type": "Tone",
+     "required": false,
+     "description": "info (default), success, accent (a warning) or danger. Each has its own icon.",
+     "default": "'info'"
+    },
+    {
+     "name": "title",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "actions",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Buttons or links under the text."
+    },
+    {
+     "name": "live",
+     "type": "boolean",
+     "required": false,
+     "description": "The alert appears while the page is open (after saving, on an error) and should be read out: role=\"alert\" for danger, role=\"status\" otherwise. Leave off for alerts that are there on load."
+    },
+    {
+     "name": "toneLabel",
+     "type": "string | null",
+     "required": false,
+     "description": "Read before the message in place of the icon, e.g. \"Lỗi\". Default by tone; null for none."
+    }
+   ],
+   "inherits": [
+    "`<div>`"
+   ]
+  }
+ ],
+ "aura": [
+  {
+   "name": "Aura",
+   "props": [
+    {
+     "name": "color",
+     "type": "string",
+     "required": false,
+     "description": "Colour of the ring and glow, any CSS colour. Default: vàng thếp (`--vui-color-gold`)."
+    }
+   ],
+   "inherits": [
+    "`<div>`"
+   ]
+  }
+ ],
+ "avatar": [
+  {
+   "name": "Avatar",
+   "props": [
+    {
+     "name": "name",
+     "type": "string",
+     "required": true,
+     "description": "The person's full name: used for initials, colour and the alt text."
+    },
+    {
+     "name": "src",
+     "type": "string",
+     "required": false,
+     "description": "A photo; if it fails to load, the initials show instead."
+    },
+    {
+     "name": "size",
+     "type": "keyof typeof PIXELS",
+     "required": false,
+     "description": "",
+     "default": "'md'"
+    },
+    {
+     "name": "letters",
+     "type": "1 | 2",
+     "required": false,
+     "description": "",
+     "default": "1"
+    },
+    {
+     "name": "decorative",
+     "type": "boolean",
+     "required": false,
+     "description": "Hidden from screen readers when the name is already written beside it."
+    },
+    {
+     "name": "loading",
+     "type": "'lazy' | 'eager'",
+     "required": false,
+     "description": "`loading` of the photo. Default 'lazy'.",
+     "default": "'lazy'"
+    }
+   ],
+   "inherits": [
+    "`<span>`"
+   ]
+  },
+  {
+   "name": "AvatarGroup",
+   "props": [
+    {
+     "name": "max",
+     "type": "number",
+     "required": false,
+     "description": "Shows \"+N\" for the rest.",
+     "default": "4"
+    },
+    {
+     "name": "size",
+     "type": "keyof typeof PIXELS",
+     "required": false,
+     "description": "One size for the whole row, the \"+N\" included; it wins over the size of an avatar inside."
+    },
+    {
+     "name": "moreLabel",
+     "type": "(n: number) => string",
+     "required": false,
+     "description": "Screen-reader text for the \"+N\", e.g. (n) => `và ${n} người khác`.",
+     "default": "(n) => `và ${n} người khác`"
+    }
+   ],
+   "inherits": [
+    "`<span>`"
+   ]
+  }
+ ],
+ "badge": [
+  {
+   "name": "Badge",
+   "props": [
+    {
+     "name": "count",
+     "type": "number",
+     "required": false,
+     "description": "The number to show. Leave out with dot."
+    },
+    {
+     "name": "max",
+     "type": "number",
+     "required": false,
+     "description": "Above this, shows \"99+\".",
+     "default": "99"
+    },
+    {
+     "name": "showZero",
+     "type": "boolean",
+     "required": false,
+     "description": "Show the badge when count is 0."
+    },
+    {
+     "name": "dot",
+     "type": "boolean",
+     "required": false,
+     "description": "A dot instead of a number: \"something new\"."
+    },
+    {
+     "name": "tone",
+     "type": "'primary' | 'neutral'",
+     "required": false,
+     "description": "",
+     "default": "'primary'"
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "description": "Read by screen readers in place of the number, e.g. \"3 thông báo mới\". Required: the number alone means nothing."
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Put the badge on the corner of this element."
+    },
+    {
+     "name": "anchorClassName",
+     "type": "string",
+     "required": false,
+     "description": "Class of the wrapper that holds children and badge (className goes to the badge itself)."
+    }
+   ],
+   "inherits": [
+    "`<span>`"
+   ]
+  }
+ ],
+ "breadcrumb": [
+  {
+   "name": "Breadcrumb",
+   "props": [
+    {
+     "name": "items",
+     "type": "BreadcrumbItem[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "Screen-reader name of the navigation.",
+     "default": "'Đường dẫn'"
+    },
+    {
+     "name": "render",
+     "type": "ReactElement | ((props: BreadcrumbLinkProps) => ReactElement)",
+     "required": false,
+     "description": "Your router's link for every item, e.g. Next.js Link: render={(props) => <Link {...props} />}. Default: <a>."
+    }
+   ],
+   "inherits": [
+    "`<nav>`"
+   ]
+  }
+ ],
+ "button": [
+  {
+   "name": "Button",
+   "props": [
+    {
+     "name": "variant",
+     "type": "'primary' | 'secondary' | 'quiet' | 'accent' | 'danger'",
+     "required": false,
+     "description": "primary: đỏ son, once per screen. danger: outlined, for delete.",
+     "default": "'primary'"
+    },
+    {
+     "name": "size",
+     "type": "'sm' | 'md' | 'lg'",
+     "required": false,
+     "description": "sm 32px, md 40px, lg 48px (touch screens, sign-in pages, a hero).",
+     "default": "'md'"
+    },
+    {
+     "name": "icon",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "loading",
+     "type": "boolean",
+     "required": false,
+     "description": "Shows a spinner in place of the icon and ignores clicks. The button stays focusable (aria-disabled, not disabled), so focus is not lost while it works. `aria-disabled` alone also ignores clicks and keeps the button focusable.",
+     "default": "false"
+    },
+    {
+     "name": "children",
+     "type": "ReactNode | undefined",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "aria-label",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "inherits": [
+    "`<button>`"
+   ]
+  }
+ ],
+ "calendar": [
+  {
+   "name": "Calendar",
+   "props": [
+    {
+     "name": "mode",
+     "type": "'single' | 'range'",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "value",
+     "type": "Date | null | DateRange",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "defaultValue",
+     "type": "Date | null | DateRange",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onValueChange",
+     "type": "((value: Date) => void) | ((value: DateRange) => void)",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "locale",
+     "type": "string",
+     "required": false,
+     "description": "Language of month and weekday names and of the spoken dates; 'vi' (default) or 'en'."
+    },
+    {
+     "name": "lunar",
+     "type": "boolean",
+     "required": false,
+     "description": "Show the lunar day under each day, and the lunar months and can chi year under the title."
+    },
+    {
+     "name": "min",
+     "type": "Date",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "max",
+     "type": "Date",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "isDateDisabled",
+     "type": "(date: Date) => boolean",
+     "required": false,
+     "description": "Days that can't be picked (still reachable by keyboard, as APG asks)."
+    },
+    {
+     "name": "defaultMonth",
+     "type": "Date",
+     "required": false,
+     "description": "The month shown first; defaults to the chosen day, else today."
+    },
+    {
+     "name": "month",
+     "type": "Date",
+     "required": false,
+     "description": "The month shown, controlled: any day of it. Goes with onMonthChange, which asks for another."
+    },
+    {
+     "name": "onMonthChange",
+     "type": "(month: Date) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "weekStartsOn",
+     "type": "0 | 1 | 2 | 3 | 4 | 5 | 6",
+     "required": false,
+     "description": "First column: 0 Sunday, 1 Monday (the default, as in Vietnam) … 6 Saturday."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<CalendarLabels>",
+     "required": false,
+     "description": "Words to replace, one by one; `locale` picks the Vietnamese or the English set to start from."
+    }
+   ],
+   "inherits": [
+    "`<div>`"
+   ]
+  }
+ ],
+ "card": [
+  {
+   "name": "Card",
+   "props": [
+    {
+     "name": "title",
+     "type": "ReactNode",
+     "required": false,
+     "description": "The card's heading. (For a native tooltip, put `title` on an element inside.)"
+    },
+    {
+     "name": "headingLevel",
+     "type": "2 | 3 | 4 | 5 | 6",
+     "required": false,
+     "description": "Heading level of the title, to fit the page outline.",
+     "default": "3"
+    },
+    {
+     "name": "motif",
+     "type": "MotifName",
+     "required": false,
+     "description": "Optional motif band across the top. Use one motif per list. Needs"
+    },
+    {
+     "name": "tone",
+     "type": "'primary' | 'accent' | 'success' | 'info' | 'highlight'",
+     "required": false,
+     "description": "Colour of the motif band: only has an effect together with `motif`.",
+     "default": "'primary'"
+    }
+   ],
+   "inherits": [
+    "`<article>`"
+   ]
+  }
+ ],
+ "carousel": [
+  {
+   "name": "Carousel",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "description": "What the slides are: 'Cảnh và vật'. Read with the word \"carousel\"."
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true,
+     "description": "Each child is one slide: a picture, a picture and a <CarouselCaption>, a card."
+    },
+    {
+     "name": "slideSize",
+     "type": "string",
+     "required": false,
+     "description": "Width of a slide. '80%' lets the next one peek in. Default '100%'."
+    },
+    {
+     "name": "labels",
+     "type": "{ previous?: string next?: string /** Name of the group of dots. */ pick?: string /** Name of a slide: (2, 5) => '2 trên 5'. */ slide?: (n: number, total: number) => string /** Name of a dot: (2) => 'Ảnh 2'. */ dot?: (n: number) => string }",
+     "required": false,
+     "description": "",
+     "default": "{}"
+    }
+   ],
+   "inherits": [
+    "`<section>`"
+   ]
+  },
+  {
+   "name": "CarouselCaption",
+   "props": [],
+   "inherits": [
+    "`<p>`"
+   ]
+  }
+ ],
+ "chat-bubble": [
+  {
+   "name": "ChatBubble",
+   "props": [
+    {
+     "name": "side",
+     "type": "'start' | 'end'",
+     "required": false,
+     "description": "'end' for the reader's own messages. Sides follow the writing direction.",
+     "default": "'start'"
+    },
+    {
+     "name": "avatar",
+     "type": "ReactNode",
+     "required": false,
+     "description": "An <Avatar decorative /> when the name is written, or one with a name when it is not."
+    },
+    {
+     "name": "name",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Who wrote it, above the bubble."
+    },
+    {
+     "name": "time",
+     "type": "ReactNode",
+     "required": false,
+     "description": "When, beside the name, e.g. '21:14'."
+    },
+    {
+     "name": "dateTime",
+     "type": "string",
+     "required": false,
+     "description": "Machine-readable time for the <time> element."
+    },
+    {
+     "name": "status",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Under the bubble, in words: 'Đã gửi', 'Đã xem', 'Chưa gửi được'."
+    }
+   ],
+   "inherits": [
+    "`<div>`"
+   ]
+  },
+  {
+   "name": "ChatList",
+   "props": [],
+   "inherits": [
+    "`<ol>`"
+   ]
+  }
+ ],
+ "checkbox": [
+  {
+   "name": "Checkbox",
+   "props": [
+    {
+     "name": "label",
+     "type": "ReactNode",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "hint",
+     "type": "ReactNode",
+     "required": false,
+     "description": "A second line under the label: read as the checkbox's description, not its name."
+    },
+    {
+     "name": "error",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Replaces the hint, in danger colour with a warning mark, and is read out when it appears."
+    },
+    {
+     "name": "indeterminate",
+     "type": "boolean",
+     "required": false,
+     "description": "\"Some of these\": shows a dash. Clicking clears it.",
+     "default": "false"
+    },
+    {
+     "name": "size",
+     "type": "'md' | 'lg'",
+     "required": false,
+     "description": "lg: a 24px box, for touch screens."
+    },
+    {
+     "name": "fieldClassName",
+     "type": "string",
+     "required": false,
+     "description": "Classes for the outermost element; className goes on the <input>."
+    }
+   ],
+   "inherits": [
+    "`<input>`"
+   ]
+  }
+ ],
+ "collapsible": [
+  {
+   "name": "Collapsible",
+   "props": [],
+   "inherits": [
+    "Base UI `Collapsible.Root`"
+   ]
+  },
+  {
+   "name": "CollapsibleTrigger",
+   "props": [],
+   "inherits": [
+    "Base UI `Collapsible.Trigger`"
+   ]
+  },
+  {
+   "name": "CollapsiblePanel",
+   "props": [],
+   "inherits": [
+    "Base UI `Collapsible.Panel`"
+   ]
+  }
+ ],
+ "combobox": [
+  {
+   "name": "Combobox",
+   "props": [
+    {
+     "name": "label",
+     "type": "ReactNode",
+     "required": true,
+     "description": "Always shown."
+    },
+    {
+     "name": "hint",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "error",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Replaces the hint, in danger colour with a warning mark, and is read out when it appears."
+    },
+    {
+     "name": "items",
+     "type": "ComboboxItem[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "placeholder",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "size",
+     "type": "'md' | 'lg'",
+     "required": false,
+     "description": "lg: 48px tall with 17px text, for touch screens."
+    },
+    {
+     "name": "loading",
+     "type": "boolean",
+     "required": false,
+     "description": "The list is being fetched: the popup says so instead of \"nothing found\".",
+     "default": "false"
+    },
+    {
+     "name": "filter",
+     "type": "(item: ComboboxItem, query: string) => boolean",
+     "required": false,
+     "description": "Custom matching; the default ignores case and Vietnamese marks.",
+     "default": "matches"
+    },
+    {
+     "name": "labels",
+     "type": "{ empty?: ReactNode loading?: ReactNode clear?: string open?: string /** Name of a chosen item's remove button: ('Hà Nội') => 'Bỏ Hà Nội'. */ remove?: (label: string) => string }",
+     "required": false,
+     "description": "Words read out or shown; Vietnamese by default.",
+     "default": "{}"
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes for the input; fieldClassName for the wrapper."
+    },
+    {
+     "name": "fieldClassName",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "aria-describedby",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "inherits": [
+    "Base UI `Combobox.Root`"
+   ]
+  }
+ ],
+ "command": [
+  {
+   "name": "Command",
+   "props": [
+    {
+     "name": "items",
+     "type": "CommandItem[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": false,
+     "description": "A CommandTrigger, or anything else that should sit inside the palette's root."
+    },
+    {
+     "name": "open",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "defaultOpen",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "onOpenChange",
+     "type": "(open: boolean) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "hotkey",
+     "type": "string | null",
+     "required": false,
+     "description": "Letter that opens and closes it with ⌘ (Mac) or Ctrl (others). Default 'k'; null for none.",
+     "default": "'k'"
+    },
+    {
+     "name": "onSelect",
+     "type": "(item: CommandItem) => void",
+     "required": false,
+     "description": "Runs after the chosen item's own onSelect."
+    },
+    {
+     "name": "query",
+     "type": "string",
+     "required": false,
+     "description": "The typed text, controlled: for loading results as people type."
+    },
+    {
+     "name": "onQueryChange",
+     "type": "(query: string) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "loading",
+     "type": "boolean",
+     "required": false,
+     "description": "Results are being fetched: the list says so instead of \"nothing found\".",
+     "default": "false"
+    },
+    {
+     "name": "filter",
+     "type": "(item: CommandItem, query: string) => boolean",
+     "required": false,
+     "description": "Custom matching; the default ignores case and Vietnamese marks and reads keywords.",
+     "default": "matchCommand"
+    },
+    {
+     "name": "placeholder",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "'Gõ lệnh hoặc tên cần tìm…'"
+    },
+    {
+     "name": "labels",
+     "type": "{ /** Name of the dialog, for screen readers. */ title?: string /** Name of the search field. */ input?: string empty?: ReactNode loading?: ReactNode /** The key hints at the bottom; null to leave them out. */ hints?: { move?: string; run?: string; close?: string } | null }",
+     "required": false,
+     "description": "Words read out or shown; Vietnamese by default.",
+     "default": "{}"
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes for the dialog box."
+    }
+   ],
+   "inherits": []
+  },
+  {
+   "name": "CommandTrigger",
+   "props": [],
+   "inherits": [
+    "Base UI `Dialog.Trigger`"
+   ]
+  }
+ ],
+ "context-menu": [
+  {
+   "name": "ContextMenu",
+   "props": [],
+   "inherits": [
+    "Base UI `ContextMenu.Root`"
+   ]
+  },
+  {
+   "name": "ContextMenuTrigger",
+   "props": [],
+   "inherits": [
+    "Base UI `ContextMenu.Trigger`"
+   ]
+  },
+  {
+   "name": "ContextMenuContent",
+   "props": [],
+   "inherits": [
+    "Base UI `ContextMenu.Popup`"
+   ]
+  }
+ ],
+ "countdown": [
+  {
+   "name": "Countdown",
+   "props": [
+    {
+     "name": "to",
+     "type": "Date | number",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "description": "Screen-reader name: what it counts down to, e.g. 'Còn tới Giao thừa'."
+    },
+    {
+     "name": "units",
+     "type": "CountdownUnit[]",
+     "required": false,
+     "description": "",
+     "default": "['days', 'hours', 'minutes', 'seconds']"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Record<CountdownUnit, string>>",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "variant",
+     "type": "'sheets' | 'inline'",
+     "required": false,
+     "description": "'inline' sets it in running text, without sheets.",
+     "default": "'sheets'"
+    },
+    {
+     "name": "onDone",
+     "type": "() => void",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "inherits": [
+    "`<div>`"
+   ]
+  }
+ ],
+ "date-picker": [
+  {
+   "name": "DatePicker",
+   "props": [
+    {
+     "name": "mode",
+     "type": "'single' | 'range'",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "value",
+     "type": "Date | null | DateRange",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "defaultValue",
+     "type": "Date | null | DateRange",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onValueChange",
+     "type": "((value: Date | null) => void) | ((value: DateRange | null) => void)",
+     "required": false,
+     "description": "null when the field is emptied."
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "description": "The form gets this field as yyyy-mm-dd."
+    },
+    {
+     "name": "startName",
+     "type": "string",
+     "required": false,
+     "description": "The form gets the two ends as yyyy-mm-dd under these names."
+    },
+    {
+     "name": "endName",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "ReactNode",
+     "required": true,
+     "description": "Always shown."
+    },
+    {
+     "name": "hint",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "error",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Replaces the hint and the component's own message about a wrong date; read out when it appears."
+    },
+    {
+     "name": "locale",
+     "type": "string",
+     "required": false,
+     "description": "Order of the typed date and language of the calendar: 'vi' (default, dd/mm/yyyy) or another locale ('en': mm/dd/yyyy)."
+    },
+    {
+     "name": "lunar",
+     "type": "boolean",
+     "required": false,
+     "description": "Show the lunar calendar in the popover."
+    },
+    {
+     "name": "min",
+     "type": "Date",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "max",
+     "type": "Date",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "isDateDisabled",
+     "type": "(date: Date) => boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "placeholder",
+     "type": "string",
+     "required": false,
+     "description": "Defaults to the locale's pattern, 'dd/mm/yyyy'."
+    },
+    {
+     "name": "required",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "readOnly",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "labels",
+     "type": "DatePickerLabels",
+     "required": false,
+     "description": "Words read out or shown; Vietnamese by default, English for other locales."
+    },
+    {
+     "name": "calendarLabels",
+     "type": "Partial<CalendarLabels>",
+     "required": false,
+     "description": "Words of the calendar in the popover (month buttons, lunar dates): Calendar's `labels`."
+    },
+    {
+     "name": "id",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes for the input(s); fieldClassName for the wrapper."
+    },
+    {
+     "name": "fieldClassName",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "aria-describedby",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "inherits": []
+  }
+ ],
+ "dialog": [
+  {
+   "name": "Dialog",
+   "props": [],
+   "inherits": [
+    "Base UI `Dialog.Root`"
+   ]
+  },
+  {
+   "name": "DialogTrigger",
+   "props": [],
+   "inherits": [
+    "Base UI `Dialog.Trigger`"
+   ]
+  },
+  {
+   "name": "DialogClose",
+   "props": [],
+   "inherits": [
+    "Base UI `Dialog.Close`"
+   ]
+  },
+  {
+   "name": "DialogContent",
+   "props": [
+    {
+     "name": "closeLabel",
+     "type": "string | null",
+     "required": false,
+     "description": "Screen-reader name of the corner close button. Pass null to leave it out.",
+     "default": "'Đóng'"
+    }
+   ],
+   "inherits": [
+    "Base UI `Dialog.Popup`"
+   ]
+  },
+  {
+   "name": "DialogTitle",
+   "props": [],
+   "inherits": [
+    "Base UI `Dialog.Title`"
+   ]
+  },
+  {
+   "name": "DialogDescription",
+   "props": [],
+   "inherits": [
+    "Base UI `Dialog.Description`"
+   ]
+  },
+  {
+   "name": "DialogActions",
+   "props": [],
+   "inherits": [
+    "`<div>`"
+   ]
+  },
+  {
+   "name": "AlertDialog",
+   "props": [],
+   "inherits": [
+    "Base UI `AlertDialog.Root`"
+   ]
+  },
+  {
+   "name": "AlertDialogTrigger",
+   "props": [],
+   "inherits": [
+    "Base UI `AlertDialog.Trigger`"
+   ]
+  },
+  {
+   "name": "AlertDialogClose",
+   "props": [],
+   "inherits": [
+    "Base UI `AlertDialog.Close`"
+   ]
+  },
+  {
+   "name": "AlertDialogContent",
+   "props": [],
+   "inherits": [
+    "Base UI `AlertDialog.Popup`"
+   ]
+  },
+  {
+   "name": "AlertDialogTitle",
+   "props": [],
+   "inherits": [
+    "Base UI `AlertDialog.Title`"
+   ]
+  },
+  {
+   "name": "AlertDialogDescription",
+   "props": [],
+   "inherits": [
+    "Base UI `AlertDialog.Description`"
+   ]
+  },
+  {
+   "name": "AlertDialogActions",
+   "props": [],
+   "inherits": [
+    "`<div>`"
+   ]
+  }
+ ],
+ "diff": [
+  {
+   "name": "Diff",
+   "props": [
+    {
+     "name": "before",
+     "type": "ReactNode",
+     "required": true,
+     "description": "Shows on the start side: an <img> or any block."
+    },
+    {
+     "name": "after",
+     "type": "ReactNode",
+     "required": true,
+     "description": "Shows on the end side. Give both the same size."
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "description": "The name of the bar: 'Kéo để so ảnh màu với ảnh đen trắng'."
+    },
+    {
+     "name": "beforeLabel",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Optional names in the top corners: 'Ảnh màu', 'Đen trắng'."
+    },
+    {
+     "name": "afterLabel",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "value",
+     "type": "number",
+     "required": false,
+     "description": "Where the bar is, 0–100: how much of `before` shows."
+    },
+    {
+     "name": "defaultValue",
+     "type": "number",
+     "required": false,
+     "description": "",
+     "default": "50"
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: number) => void",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "inherits": [
+    "`<div>`"
+   ]
+  }
+ ],
+ "divider": [
+  {
+   "name": "Divider",
+   "props": [
+    {
+     "name": "variant",
+     "type": "'line' | 'inlay'",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "inherits": [
+    "`<hr>`",
+    "`<div>`"
+   ]
+  }
+ ],
+ "dock": [
+  {
+   "name": "Dock",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "Screen-reader name of the navigation.",
+     "default": "'Chính'"
+    }
+   ],
+   "inherits": [
+    "`<nav>`"
+   ]
+  },
+  {
+   "name": "DockItem",
+   "props": [
+    {
+     "name": "icon",
+     "type": "ReactNode",
+     "required": true,
+     "description": "Seen above the words; hidden from screen readers."
+    },
+    {
+     "name": "current",
+     "type": "boolean",
+     "required": false,
+     "description": "The place you are in: aria-current=\"page\" and the roof line.",
+     "default": "false"
+    }
+   ],
+   "inherits": [
+    "`<a>`"
+   ]
+  }
+ ],
+ "drawer": [
+  {
+   "name": "Drawer",
+   "props": [],
+   "inherits": [
+    "Base UI `Dialog.Root`"
+   ]
+  },
+  {
+   "name": "DrawerTrigger",
+   "props": [],
+   "inherits": [
+    "Base UI `Dialog.Trigger`"
+   ]
+  },
+  {
+   "name": "DrawerClose",
+   "props": [],
+   "inherits": [
+    "Base UI `Dialog.Close`"
+   ]
+  },
+  {
+   "name": "DrawerTitle",
+   "props": [],
+   "inherits": [
+    "Base UI `Dialog.Title`"
+   ]
+  },
+  {
+   "name": "DrawerDescription",
+   "props": [],
+   "inherits": [
+    "Base UI `Dialog.Description`"
+   ]
+  },
+  {
+   "name": "DrawerContent",
+   "props": [
+    {
+     "name": "side",
+     "type": "'end' | 'start' | 'bottom' | 'right' | 'left'",
+     "required": false,
+     "description": "Edge it slides from. end (the right in left-to-right text) and start follow the writing direction; right and left stay put; bottom is a sheet, the usual choice on phones.",
+     "default": "'end'"
+    },
+    {
+     "name": "closeLabel",
+     "type": "string | null",
+     "required": false,
+     "description": "Screen-reader name of the corner close button. Pass null to leave it out.",
+     "default": "'Đóng'"
+    }
+   ],
+   "inherits": [
+    "Base UI `Dialog.Popup`"
+   ]
+  },
+  {
+   "name": "DrawerActions",
+   "props": [],
+   "inherits": [
+    "`<div>`"
+   ]
+  }
+ ],
+ "dropdown-menu": [
+  {
+   "name": "DropdownMenu",
+   "props": [],
+   "inherits": [
+    "Base UI `Menu.Root`"
+   ]
+  },
+  {
+   "name": "DropdownMenuTrigger",
+   "props": [],
+   "inherits": [
+    "Base UI `Menu.Trigger`"
+   ]
+  },
+  {
+   "name": "DropdownMenuContent",
+   "props": [],
+   "inherits": [
+    "Base UI `Menu.Popup`",
+    "Base UI `Menu.Positioner`"
+   ]
+  },
+  {
+   "name": "DropdownMenuGroup",
+   "props": [],
+   "inherits": [
+    "Base UI `Menu.Group`"
+   ]
+  },
+  {
+   "name": "DropdownMenuItem",
+   "props": [
+    {
+     "name": "icon",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Decoration before the text; hidden from screen readers."
+    },
+    {
+     "name": "shortcut",
+     "type": "string",
+     "required": false,
+     "description": "Shown at the end, e.g. \"⌘D\"."
+    },
+    {
+     "name": "keyshortcuts",
+     "type": "string",
+     "required": false,
+     "description": "The same shortcut for screen readers, in aria-keyshortcuts form, e.g. \"Meta+D\". Defaults to shortcut."
+    },
+    {
+     "name": "tone",
+     "type": "'danger'",
+     "required": false,
+     "description": "danger: for deleting. Put it last, after a separator."
+    }
+   ],
+   "inherits": [
+    "Base UI `Menu.Item`"
+   ]
+  },
+  {
+   "name": "DropdownMenuCheckboxItem",
+   "props": [],
+   "inherits": [
+    "Base UI `Menu.CheckboxItem`"
+   ]
+  },
+  {
+   "name": "DropdownMenuRadioGroup",
+   "props": [],
+   "inherits": [
+    "Base UI `Menu.RadioGroup`"
+   ]
+  },
+  {
+   "name": "DropdownMenuRadioItem",
+   "props": [],
+   "inherits": [
+    "Base UI `Menu.RadioItem`"
+   ]
+  },
+  {
+   "name": "DropdownMenuLabel",
+   "props": [],
+   "inherits": [
+    "`<div>`"
+   ]
+  },
+  {
+   "name": "DropdownMenuSeparator",
+   "props": [],
+   "inherits": [
+    "Base UI `Menu.Separator`"
+   ]
+  }
+ ],
+ "empty-state": [
+  {
+   "name": "EmptyState",
+   "props": [
+    {
+     "name": "title",
+     "type": "ReactNode",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "description",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "actions",
+     "type": "ReactNode",
+     "required": false,
+     "description": "One or two buttons: the way out of the empty state."
+    },
+    {
+     "name": "art",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Replaces the small lotus. Decoration only: hidden from screen readers. Pass null for none."
+    },
+    {
+     "name": "headingLevel",
+     "type": "2 | 3 | 4",
+     "required": false,
+     "description": "Heading level of the title.",
+     "default": "3"
+    }
+   ],
+   "inherits": [
+    "`<div>`"
+   ]
+  }
+ ],
+ "fab": [
+  {
+   "name": "Fab",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "description": "What the button does, for screen readers (and seen, with showLabel)."
+    },
+    {
+     "name": "icon",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Default: a plus.",
+     "default": "PLUS"
+    },
+    {
+     "name": "showLabel",
+     "type": "boolean",
+     "required": false,
+     "description": "Show the label next to the icon (an extended FAB).",
+     "default": "false"
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": false,
+     "description": "FabAction items: with them the button opens a speed dial instead of acting itself."
+    },
+    {
+     "name": "wrapClassName",
+     "type": "string",
+     "required": false,
+     "description": "For the wrapper that places the button; className goes to the button."
+    }
+   ],
+   "inherits": [
+    "`<button>`"
+   ]
+  },
+  {
+   "name": "FabAction",
+   "props": [
+    {
+     "name": "icon",
+     "type": "ReactNode",
+     "required": true,
+     "description": "Seen next to the words; hidden from screen readers."
+    }
+   ],
+   "inherits": [
+    "`<button>`"
+   ]
+  }
+ ],
+ "fieldset": [
+  {
+   "name": "Fieldset",
+   "props": [
+    {
+     "name": "legend",
+     "type": "ReactNode",
+     "required": true,
+     "description": "The question or section name."
+    },
+    {
+     "name": "orientation",
+     "type": "'vertical' | 'horizontal'",
+     "required": false,
+     "description": "",
+     "default": "'vertical'"
+    },
+    {
+     "name": "hint",
+     "type": "ReactNode",
+     "required": false,
+     "description": "A note under the fields, for the whole group."
+    },
+    {
+     "name": "error",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Replaces the hint, in danger colour with a warning mark, and is read out when it appears."
+    }
+   ],
+   "inherits": [
+    "`<fieldset>`"
+   ]
+  }
+ ],
+ "file-input": [
+  {
+   "name": "FileInput",
+   "props": [
+    {
+     "name": "label",
+     "type": "ReactNode",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "hint",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "error",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Replaces the hint, in danger colour with a warning mark, and is read out when it appears."
+    },
+    {
+     "name": "size",
+     "type": "'sm' | 'md'",
+     "required": false,
+     "description": "",
+     "default": "'md'"
+    },
+    {
+     "name": "dropzone",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Words for a drop zone around the input (\"Kéo ảnh vào đây, hoặc\"); left out, no zone."
+    },
+    {
+     "name": "fieldClassName",
+     "type": "string",
+     "required": false,
+     "description": "Classes for the wrapper; className goes on the <input>."
+    }
+   ],
+   "inherits": [
+    "`<input>`"
+   ]
+  }
+ ],
+ "hover-3d": [
+  {
+   "name": "Hover3D",
+   "props": [
+    {
+     "name": "children",
+     "type": "ReactElement",
+     "required": true,
+     "description": "The card that tilts: one element, such as a Card. Its links, buttons and fields still take clicks."
+    },
+    {
+     "name": "tilt",
+     "type": "string",
+     "required": false,
+     "description": "Largest tilt, any CSS angle. Default '8deg'."
+    }
+   ],
+   "inherits": [
+    "`<div>`"
+   ]
+  }
+ ],
+ "hover-gallery": [
+  {
+   "name": "HoverGallery",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "description": "What the pictures are of: 'Ảnh đình Bảng'."
+    },
+    {
+     "name": "images",
+     "type": "HoverGalleryImage[]",
+     "required": true,
+     "description": "Two to six pictures; the first shows until another is chosen."
+    },
+    {
+     "name": "ratio",
+     "type": "string",
+     "required": false,
+     "description": "Frame ratio, e.g. '16 / 9'. Default '4 / 3'."
+    },
+    {
+     "name": "pickLabel",
+     "type": "(n: number, total: number, name?: string) => string",
+     "required": false,
+     "description": "Name of a picture's radio: (2, 3, 'mép mái') => 'Ảnh 2 trên 3: mép mái'.",
+     "default": "(n, total, name) => `Ảnh ${n} trên ${total}${name ? `: ${name}` : ''}`"
+    }
+   ],
+   "inherits": [
+    "`<div>`"
+   ]
+  }
+ ],
+ "indicator": [
+  {
+   "name": "Indicator",
+   "props": [
+    {
+     "name": "item",
+     "type": "ReactElement<{ className?: string; 'data-placement'?: string }>",
+     "required": true,
+     "description": "What sits on the edge: a <Badge>, a <Status hideLabel>, a <Tag>. It lets clicks through and comes after children in reading order; when children is a button, put the words in the button and hide the item (aria-hidden)."
+    },
+    {
+     "name": "placement",
+     "type": "IndicatorPlacement",
+     "required": false,
+     "description": "",
+     "default": "'top-end'"
+    }
+   ],
+   "inherits": [
+    "`<span>`"
+   ]
+  }
+ ],
+ "input": [
+  {
+   "name": "Input",
+   "props": [
+    {
+     "name": "label",
+     "type": "ReactNode",
+     "required": true,
+     "description": "Always shown: never use the placeholder as the label."
+    },
+    {
+     "name": "hint",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "error",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Replaces the hint, in danger colour with a warning mark, and is read out when it appears. Say what is wrong and how to fix it."
+    },
+    {
+     "name": "size",
+     "type": "'md' | 'lg'",
+     "required": false,
+     "description": "lg: 48px tall, for touch screens and sign-in pages."
+    },
+    {
+     "name": "fieldClassName",
+     "type": "string",
+     "required": false,
+     "description": "Classes for the wrapper; className goes on the <input>."
+    }
+   ],
+   "inherits": [
+    "`<input>`"
+   ]
+  }
+ ],
+ "join": [
+  {
+   "name": "Join",
+   "props": [
+    {
+     "name": "orientation",
+     "type": "'horizontal' | 'vertical'",
+     "required": false,
+     "description": "",
+     "default": "'horizontal'"
+    }
+   ],
+   "inherits": [
+    "`<div>`"
+   ]
+  }
+ ],
+ "kbd": [
+  {
+   "name": "Kbd",
+   "props": [],
+   "inherits": [
+    "`<kbd>`"
+   ]
+  }
+ ],
+ "link": [
+  {
+   "name": "Link",
+   "props": [],
+   "inherits": [
+    "`<a>`"
+   ]
+  }
+ ],
+ "list": [
+  {
+   "name": "List",
+   "props": [
+    {
+     "name": "ordered",
+     "type": "boolean",
+     "required": false,
+     "description": "An <ol>, when the order means something (a ranking, a queue).",
+     "default": "false"
+    },
+    {
+     "name": "variant",
+     "type": "'tray' | 'plain'",
+     "required": false,
+     "description": "No tray: rows only, divided by lines.",
+     "default": "'tray'"
+    }
+   ],
+   "inherits": [
+    "`<ul>`"
+   ]
+  },
+  {
+   "name": "ListItem",
+   "props": [
+    {
+     "name": "title",
+     "type": "ReactNode",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "subtitle",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "start",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Before the text: an avatar or an icon."
+    },
+    {
+     "name": "end",
+     "type": "ReactNode",
+     "required": false,
+     "description": "After the text: a value, or a button when the row itself is not one."
+    },
+    {
+     "name": "href",
+     "type": "string",
+     "required": false,
+     "description": "The whole row is a link."
+    },
+    {
+     "name": "onClick",
+     "type": "MouseEventHandler<HTMLElement>",
+     "required": false,
+     "description": "The whole row is a button (when there is no href)."
+    },
+    {
+     "name": "chevron",
+     "type": "boolean",
+     "required": false,
+     "description": "A chevron after the row, for one that opens another page (it flips right to left).",
+     "default": "false"
+    },
+    {
+     "name": "current",
+     "type": "boolean",
+     "required": false,
+     "description": "The row of the page you are on: aria-current=\"page\", whatever the row is.",
+     "default": "false"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "description": "A button is disabled; a link keeps its place but loses href and clicks (aria-disabled), a router link in render is not rendered at all.",
+     "default": "false"
+    }
+   ],
+   "inherits": [
+    "`<a>`"
+   ]
+  }
+ ],
+ "lotus": [
+  {
+   "name": "Lotus",
+   "props": [
+    {
+     "name": "animate",
+     "type": "boolean",
+     "required": false,
+     "description": "Open into place once on load (respects reduced motion)."
+    },
+    {
+     "name": "alwaysSon",
+     "type": "boolean",
+     "required": false,
+     "description": "Keep đỏ son in dark mode too (default: gold leaf in dark)."
+    },
+    {
+     "name": "simple",
+     "type": "boolean",
+     "required": false,
+     "description": "Fewer lines and thicker strokes, for sizes under about 200px."
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "Name it when it means something, e.g. as a logo. Without a name it is decoration, hidden from screen readers."
+    }
+   ],
+   "inherits": [
+    "`<svg>`"
+   ]
+  }
+ ],
+ "mask": [
+  {
+   "name": "Mask",
+   "props": [
+    {
+     "name": "shape",
+     "type": "'dau-dao' | 'hoa-thi' | 'ngoi' | 'circle' | 'square'",
+     "required": false,
+     "description": "'dau-dao' (default): eave corners. 'hoa-thi': the four-petal flower of the lattice window. 'ngoi': eave corners on top, a row of fish-scale tiles as the bottom edge. Or a plain circle / square.",
+     "default": "'dau-dao'"
+    }
+   ],
+   "inherits": [
+    "`<span>`"
+   ]
+  }
+ ],
+ "megamenu": [
+  {
+   "name": "Megamenu",
+   "props": [
+    {
+     "name": "title",
+     "type": "ReactNode",
+     "required": true,
+     "description": "The words on the button in the Navbar."
+    },
+    {
+     "name": "open",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onOpenChange",
+     "type": "(open: boolean) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "triggerClassName",
+     "type": "string",
+     "required": false,
+     "description": "For the button; className goes to the panel."
+    },
+    {
+     "name": "triggerProps",
+     "type": "Omit<ComponentProps<'button'>, 'type' | 'popoverTarget' | 'aria-expanded' | 'aria-controls' | 'children'>",
+     "required": false,
+     "description": "Other props of the button: data-*, aria-label, onClick, ref… It keeps its own type, popoverTarget, aria-expanded and aria-controls."
+    }
+   ],
+   "inherits": [
+    "`<div>`"
+   ]
+  },
+  {
+   "name": "MegamenuGroup",
+   "props": [
+    {
+     "name": "title",
+     "type": "ReactNode",
+     "required": true,
+     "description": "Names the column and its list."
+    }
+   ],
+   "inherits": [
+    "`<div>`"
+   ]
+  },
+  {
+   "name": "MegamenuLink",
+   "props": [
+    {
+     "name": "description",
+     "type": "ReactNode",
+     "required": false,
+     "description": "A line under the name: what is behind the link."
+    },
+    {
+     "name": "current",
+     "type": "boolean",
+     "required": false,
+     "description": "The page you are on: aria-current=\"page\".",
+     "default": "false"
+    }
+   ],
+   "inherits": [
+    "`<a>`"
+   ]
+  }
+ ],
+ "mockup": [
+  {
+   "name": "MockupBrowser",
+   "props": [
+    {
+     "name": "url",
+     "type": "string",
+     "required": false,
+     "description": "Shown in the address box. Decoration: screen readers skip the bar."
+    }
+   ],
+   "inherits": [
+    "`<div>`"
+   ]
+  },
+  {
+   "name": "MockupWindow",
+   "props": [
+    {
+     "name": "title",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Shown in the title bar. Decoration: screen readers skip the bar."
+    }
+   ],
+   "inherits": [
+    "`<div>`"
+   ]
+  },
+  {
+   "name": "MockupPhone",
+   "props": [],
+   "inherits": [
+    "`<div>`"
+   ]
+  },
+  {
+   "name": "MockupCode",
+   "props": [
+    {
+     "name": "title",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Shown in the title bar, e.g. a file name. Leave out for no bar."
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "Screen-reader name of the code, which scrolls sideways when a line is long.",
+     "default": "'Mã nguồn'"
+    }
+   ],
+   "inherits": [
+    "`<div>`"
+   ]
+  },
+  {
+   "name": "MockupLine",
+   "props": [
+    {
+     "name": "prefix",
+     "type": "string | number",
+     "required": false,
+     "description": "Drawn before the line and never copied with it: '$', '>', a line number."
+    },
+    {
+     "name": "highlight",
+     "type": "boolean",
+     "required": false,
+     "description": "The line to look at. Visual only: say in the text around it what matters."
+    }
+   ],
+   "inherits": [
+    "`<span>`"
+   ]
+  }
+ ],
+ "motif": [
+  {
+   "name": "Motif",
+   "props": [
+    {
+     "name": "name",
+     "type": "MotifName",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "strength",
+     "type": "'quiet' | 'bold'",
+     "required": false,
+     "description": "quiet (0.10) behind text, bold (0.35) as pure decoration",
+     "default": "'quiet'"
+    }
+   ],
+   "inherits": [
+    "`<div>`"
+   ]
+  }
+ ],
+ "nav-menu": [
+  {
+   "name": "NavMenu",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "Screen-reader name of the navigation.",
+     "default": "'Mục lục'"
+    },
+    {
+     "name": "collapsed",
+     "type": "boolean",
+     "required": false,
+     "description": "Icons only, a narrow rail; the labels stay for screen readers and become the items' `title`. An item without an icon shows its first letter.",
+     "default": "false"
+    }
+   ],
+   "inherits": [
+    "`<nav>`"
+   ]
+  },
+  {
+   "name": "NavMenuGroup",
+   "props": [
+    {
+     "name": "title",
+     "type": "ReactNode",
+     "required": false,
+     "description": "A title above the list; it names the list for screen readers."
+    }
+   ],
+   "inherits": [
+    "`<ul>`"
+   ]
+  },
+  {
+   "name": "NavMenuItem",
+   "props": [
+    {
+     "name": "icon",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Decoration before the label; hidden from screen readers. Without one, a collapsed menu shows the first letter of the label."
+    },
+    {
+     "name": "current",
+     "type": "boolean",
+     "required": false,
+     "description": "The page you are on: sets aria-current=\"page\".",
+     "default": "false"
+    }
+   ],
+   "inherits": [
+    "`<a>`"
+   ]
+  },
+  {
+   "name": "NavMenuSub",
+   "props": [
+    {
+     "name": "label",
+     "type": "ReactNode",
+     "required": true,
+     "description": "The text of the row that opens it."
+    },
+    {
+     "name": "icon",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Decoration before the label; hidden from screen readers."
+    }
+   ],
+   "inherits": [
+    "`<details>`"
+   ]
+  }
+ ],
+ "navbar": [
+  {
+   "name": "Navbar",
+   "props": [],
+   "inherits": [
+    "`<header>`"
+   ]
+  },
+  {
+   "name": "NavbarStart",
+   "props": [],
+   "inherits": [
+    "`<div>`"
+   ]
+  },
+  {
+   "name": "NavbarCenter",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "Screen-reader name of the navigation.",
+     "default": "'Chính'"
+    }
+   ],
+   "inherits": [
+    "`<nav>`"
+   ]
+  },
+  {
+   "name": "NavbarEnd",
+   "props": [],
+   "inherits": [
+    "`<div>`"
+   ]
+  },
+  {
+   "name": "NavbarBrand",
+   "props": [],
+   "inherits": [
+    "`<a>`"
+   ]
+  },
+  {
+   "name": "NavbarLink",
+   "props": [
+    {
+     "name": "current",
+     "type": "boolean",
+     "required": false,
+     "description": "The page you are on: sets aria-current=\"page\" and draws the roof line.",
+     "default": "false"
+    }
+   ],
+   "inherits": [
+    "`<a>`"
+   ]
+  },
+  {
+   "name": "NavbarToggle",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "Screen-reader name.",
+     "default": "'Mở menu'"
+    }
+   ],
+   "inherits": [
+    "`<button>`"
+   ]
+  }
+ ],
+ "number-field": [
+  {
+   "name": "NumberField",
+   "props": [
+    {
+     "name": "label",
+     "type": "ReactNode",
+     "required": true,
+     "description": "Always shown."
+    },
+    {
+     "name": "hint",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "error",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Replaces the hint, in danger colour with a warning mark, and is read out when it appears."
+    },
+    {
+     "name": "placeholder",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "size",
+     "type": "'md' | 'lg'",
+     "required": false,
+     "description": "lg: 48px tall with 17px text, for touch screens."
+    },
+    {
+     "name": "labels",
+     "type": "{ decrement?: string; increment?: string }",
+     "required": false,
+     "description": "Names of the two buttons.",
+     "default": "{}"
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes for the input; fieldClassName for the wrapper."
+    },
+    {
+     "name": "fieldClassName",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "aria-describedby",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "inherits": [
+    "Base UI `NumberField.Root`"
+   ]
+  }
+ ],
+ "otp": [
+  {
+   "name": "OtpInput",
+   "props": [
+    {
+     "name": "label",
+     "type": "ReactNode",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "hint",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "error",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Replaces the hint, in danger colour with a warning mark, and is read out when it appears."
+    },
+    {
+     "name": "length",
+     "type": "number",
+     "required": false,
+     "description": "Number of characters, 4 to 8; anything outside is brought to the nearest of the two.",
+     "default": "6"
+    },
+    {
+     "name": "mode",
+     "type": "'numeric' | 'alphanumeric'",
+     "required": false,
+     "description": "Digits only (the default) or letters and digits.",
+     "default": "'numeric'"
+    },
+    {
+     "name": "size",
+     "type": "'sm' | 'md'",
+     "required": false,
+     "description": "",
+     "default": "'md'"
+    },
+    {
+     "name": "onComplete",
+     "type": "(code: string) => void",
+     "required": false,
+     "description": "Called once every box is filled, with the code."
+    },
+    {
+     "name": "fieldClassName",
+     "type": "string",
+     "required": false,
+     "description": "Classes for the wrapper; className goes on the <input>."
+    }
+   ],
+   "inherits": [
+    "`<input>`"
+   ]
+  }
+ ],
+ "pagination": [
+  {
+   "name": "Pagination",
+   "props": [
+    {
+     "name": "page",
+     "type": "number",
+     "required": true,
+     "description": "The current page, from 1. Kept between 1 and `total`."
+    },
+    {
+     "name": "total",
+     "type": "number",
+     "required": true,
+     "description": "Number of pages. Below 1: nothing is shown."
+    },
+    {
+     "name": "href",
+     "type": "(page: number) => string",
+     "required": true,
+     "description": "The address of a page."
+    },
+    {
+     "name": "siblings",
+     "type": "number",
+     "required": false,
+     "description": "Pages shown on each side of the current one.",
+     "default": "1"
+    },
+    {
+     "name": "labels",
+     "type": "{ nav?: string; previous?: string; next?: string; page?: (n: number) => string }",
+     "required": false,
+     "description": "",
+     "default": "{}"
+    },
+    {
+     "name": "render",
+     "type": "ReactElement | ((props: PaginationLinkProps) => ReactElement)",
+     "required": false,
+     "description": "Your router's link for every page, e.g. Next.js Link: render={(props) => <Link {...props} />}. Default: <a>."
+    }
+   ],
+   "inherits": [
+    "`<nav>`"
+   ]
+  }
+ ],
+ "popover": [
+  {
+   "name": "Popover",
+   "props": [],
+   "inherits": [
+    "Base UI `Popover.Root`"
+   ]
+  },
+  {
+   "name": "PopoverTrigger",
+   "props": [],
+   "inherits": [
+    "Base UI `Popover.Trigger`"
+   ]
+  },
+  {
+   "name": "PopoverClose",
+   "props": [],
+   "inherits": [
+    "Base UI `Popover.Close`"
+   ]
+  },
+  {
+   "name": "PopoverContent",
+   "props": [],
+   "inherits": [
+    "Base UI `Popover.Popup`",
+    "Base UI `Popover.Positioner`"
+   ]
+  },
+  {
+   "name": "PopoverTitle",
+   "props": [],
+   "inherits": [
+    "Base UI `Popover.Title`"
+   ]
+  },
+  {
+   "name": "PopoverDescription",
+   "props": [],
+   "inherits": [
+    "Base UI `Popover.Description`"
+   ]
+  }
+ ],
+ "preview-card": [
+  {
+   "name": "PreviewCard",
+   "props": [],
+   "inherits": [
+    "Base UI `PreviewCard.Root`"
+   ]
+  },
+  {
+   "name": "PreviewCardTrigger",
+   "props": [],
+   "inherits": [
+    "Base UI `PreviewCard.Trigger`"
+   ]
+  },
+  {
+   "name": "PreviewCardContent",
+   "props": [],
+   "inherits": [
+    "Base UI `PreviewCard.Popup`",
+    "Base UI `PreviewCard.Positioner`"
+   ]
+  }
+ ],
+ "progress": [
+  {
+   "name": "Progress",
+   "props": [
+    {
+     "name": "label",
+     "type": "ReactNode",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "value",
+     "type": "number",
+     "required": false,
+     "description": "Leave out while the amount of work is unknown."
+    },
+    {
+     "name": "max",
+     "type": "number",
+     "required": false,
+     "description": "",
+     "default": "100"
+    },
+    {
+     "name": "format",
+     "type": "(value: number, max: number) => string",
+     "required": false,
+     "description": "How the value reads, e.g. (v, max) => `${v} / ${max} ảnh`. Default: a percentage."
+    },
+    {
+     "name": "tone",
+     "type": "'primary' | 'success' | 'info' | 'accent' | 'danger'",
+     "required": false,
+     "description": "",
+     "default": "'primary'"
+    },
+    {
+     "name": "wrapProps",
+     "type": "ComponentProps<'div'>",
+     "required": false,
+     "description": "Props of the wrapper around the label and the bar."
+    }
+   ],
+   "inherits": [
+    "`<progress>`"
+   ]
+  }
+ ],
+ "radial-progress": [
+  {
+   "name": "RadialProgress",
+   "props": [
+    {
+     "name": "value",
+     "type": "number",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "max",
+     "type": "number",
+     "required": false,
+     "description": "",
+     "default": "100"
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "Screen-reader name, e.g. 'Chép gia phả'. Or use aria-labelledby."
+    },
+    {
+     "name": "size",
+     "type": "'sm' | 'md' | 'lg'",
+     "required": false,
+     "description": "",
+     "default": "'md'"
+    },
+    {
+     "name": "tone",
+     "type": "'primary' | 'success'",
+     "required": false,
+     "description": "",
+     "default": "'primary'"
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": false,
+     "description": "In the middle; defaults to the percentage."
+    },
+    {
+     "name": "valueText",
+     "type": "string",
+     "required": false,
+     "description": "Read instead of the number, e.g. '7 trên 10 chi'."
+    }
+   ],
+   "inherits": [
+    "`<div>`"
+   ]
+  }
+ ],
+ "radio-group": [
+  {
+   "name": "RadioGroup",
+   "props": [
+    {
+     "name": "legend",
+     "type": "ReactNode",
+     "required": true,
+     "description": "The question, shown as the group's legend."
+    },
+    {
+     "name": "options",
+     "type": "RadioOption[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "description": "The form field name. Left out, the group still works but gets a generated name."
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "required": false,
+     "description": "Controlled value (with onValueChange); leave out and use defaultValue to let the browser keep it."
+    },
+    {
+     "name": "defaultValue",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: string) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onChange",
+     "type": "ChangeEventHandler<HTMLInputElement>",
+     "required": false,
+     "description": "The native change event of the radio that was picked, as on an <input>."
+    },
+    {
+     "name": "orientation",
+     "type": "'vertical' | 'horizontal'",
+     "required": false,
+     "description": "",
+     "default": "'vertical'"
+    },
+    {
+     "name": "size",
+     "type": "'md' | 'lg'",
+     "required": false,
+     "description": "lg: 24px radios, for touch screens."
+    },
+    {
+     "name": "required",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "hint",
+     "type": "ReactNode",
+     "required": false,
+     "description": "A line under the options, for the whole group."
+    },
+    {
+     "name": "error",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Replaces the hint, in danger colour with a warning mark, and is read out when it appears."
+    }
+   ],
+   "inherits": [
+    "`<fieldset>`"
+   ]
+  }
+ ],
+ "rating": [
+  {
+   "name": "Rating",
+   "props": [
+    {
+     "name": "legend",
+     "type": "ReactNode",
+     "required": true,
+     "description": "The question, shown as the group's legend."
+    },
+    {
+     "name": "max",
+     "type": "number",
+     "required": false,
+     "description": "Highest score.",
+     "default": "5"
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "value",
+     "type": "number",
+     "required": false,
+     "description": "Controlled value (with onValueChange); or defaultValue and let the browser keep it."
+    },
+    {
+     "name": "defaultValue",
+     "type": "number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: number) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onChange",
+     "type": "ChangeEventHandler<HTMLInputElement>",
+     "required": false,
+     "description": "The native change event of the radio that was picked, as on an <input>."
+    },
+    {
+     "name": "required",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "size",
+     "type": "'sm' | 'md'",
+     "required": false,
+     "description": "",
+     "default": "'md'"
+    },
+    {
+     "name": "itemLabel",
+     "type": "(value: number, max: number) => string",
+     "required": false,
+     "description": "What each flower is read as; defaults to \"3 trên 5\".",
+     "default": "defaultLabel"
+    },
+    {
+     "name": "hint",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "error",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Replaces the hint, in danger colour with a warning mark, and is read out when it appears."
+    }
+   ],
+   "inherits": [
+    "`<fieldset>`"
+   ]
+  },
+  {
+   "name": "RatingDisplay",
+   "props": [
+    {
+     "name": "value",
+     "type": "number",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "max",
+     "type": "number",
+     "required": false,
+     "description": "",
+     "default": "5"
+    },
+    {
+     "name": "size",
+     "type": "'sm' | 'md'",
+     "required": false,
+     "description": "",
+     "default": "'md'"
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "Read by screen readers; defaults to \"4 trên 5 điểm\"."
+    }
+   ],
+   "inherits": [
+    "`<span>`"
+   ]
+  }
+ ],
+ "scroll-area": [
+  {
+   "name": "ScrollArea",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "Name of the region, read when keyboard focus lands on it to scroll with the arrow keys (\"Danh sách con cháu\"). Leave it out only when nothing inside can overflow."
+    },
+    {
+     "name": "maxHeight",
+     "type": "string",
+     "required": false,
+     "description": "Largest height before it scrolls (any CSS length). Default: as tall as its parent lets it."
+    },
+    {
+     "name": "orientation",
+     "type": "'vertical' | 'horizontal' | 'both'",
+     "required": false,
+     "description": "Which bars to draw. Default 'vertical'.",
+     "default": "'vertical'"
+    }
+   ],
+   "inherits": [
+    "Base UI `ScrollArea.Root`"
+   ]
+  }
+ ],
+ "seal": [
+  {
+   "name": "Seal",
+   "props": [
+    {
+     "name": "children",
+     "type": "string | number | (string | number)[]",
+     "required": true,
+     "description": "One or two short lines, e.g. ['Gia', 'Phả'], '3' or {3}."
+    },
+    {
+     "name": "size",
+     "type": "'sm' | 'md' | 'lg'",
+     "required": false,
+     "description": "",
+     "default": "'md'"
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "Read in place of the text, e.g. 'Đời thứ 3' for '3'."
+    },
+    {
+     "name": "decorative",
+     "type": "boolean",
+     "required": false,
+     "description": "Text beside it already says the same: hide it from screen readers."
+    }
+   ],
+   "inherits": [
+    "`<span>`"
+   ]
+  }
+ ],
+ "select": [
+  {
+   "name": "Select",
+   "props": [
+    {
+     "name": "label",
+     "type": "ReactNode",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "hint",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "error",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Replaces the hint and is read out when it appears. Say what is wrong and how to fix it."
+    },
+    {
+     "name": "placeholder",
+     "type": "string",
+     "required": false,
+     "description": "Shown while nothing is chosen, and not in the list, e.g. \"Chọn tỉnh\"."
+    },
+    {
+     "name": "size",
+     "type": "'md' | 'lg'",
+     "required": false,
+     "description": "lg: 48px tall, for touch screens and sign-in pages."
+    },
+    {
+     "name": "fieldClassName",
+     "type": "string",
+     "required": false,
+     "description": "Classes for the wrapper; className goes on the <select>."
+    }
+   ],
+   "inherits": [
+    "`<select>`"
+   ]
+  }
+ ],
+ "skeleton": [
+  {
+   "name": "Skeleton",
+   "props": [
+    {
+     "name": "shape",
+     "type": "'block' | 'text' | 'circle'",
+     "required": false,
+     "description": "",
+     "default": "'block'"
+    },
+    {
+     "name": "width",
+     "type": "CSSProperties['width']",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "height",
+     "type": "CSSProperties['height']",
+     "required": false,
+     "description": "Height of the block, or of each line."
+    },
+    {
+     "name": "lines",
+     "type": "number",
+     "required": false,
+     "description": "Text lines to draw (shape=\"text\"); the last one is shorter.",
+     "default": "1"
+    }
+   ],
+   "inherits": [
+    "`<span>`"
+   ]
+  }
+ ],
+ "slider": [
+  {
+   "name": "Slider",
+   "props": [
+    {
+     "name": "label",
+     "type": "ReactNode",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "hint",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "error",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Replaces the hint, in danger colour with a warning mark, and is read out when it appears."
+    },
+    {
+     "name": "min",
+     "type": "number",
+     "required": false,
+     "description": "",
+     "default": "0"
+    },
+    {
+     "name": "max",
+     "type": "number",
+     "required": false,
+     "description": "",
+     "default": "100"
+    },
+    {
+     "name": "step",
+     "type": "number",
+     "required": false,
+     "description": "",
+     "default": "1"
+    },
+    {
+     "name": "value",
+     "type": "number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "defaultValue",
+     "type": "number",
+     "required": false,
+     "description": "",
+     "default": "min"
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: number) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "format",
+     "type": "(value: number) => string",
+     "required": false,
+     "description": "How the value reads next to the label and to screen readers, e.g. (v) => `${v}%`."
+    },
+    {
+     "name": "fieldClassName",
+     "type": "string",
+     "required": false,
+     "description": "Classes for the wrapper; className goes on the <input>."
+    }
+   ],
+   "inherits": [
+    "`<input>`"
+   ]
+  }
+ ],
+ "spinner": [
+  {
+   "name": "Spinner",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "Read by screen readers.",
+     "default": "'Đang tải'"
+    },
+    {
+     "name": "size",
+     "type": "'sm' | 'md' | 'lg'",
+     "required": false,
+     "description": "",
+     "default": "'md'"
+    }
+   ],
+   "inherits": [
+    "`<span>`"
+   ]
+  }
+ ],
+ "stack": [
+  {
+   "name": "Stack",
+   "props": [
+    {
+     "name": "direction",
+     "type": "'down' | 'up' | 'end' | 'start'",
+     "required": false,
+     "description": "The side where the ones underneath show. Default 'down'.",
+     "default": "'down'"
+    },
+    {
+     "name": "offset",
+     "type": "string",
+     "required": false,
+     "description": "How much of each one underneath shows, as a CSS length. Default var(--vui-space-2)."
+    }
+   ],
+   "inherits": [
+    "`<div>`"
+   ]
+  }
+ ],
+ "stat": [
+  {
+   "name": "Stats",
+   "props": [
+    {
+     "name": "orientation",
+     "type": "'horizontal' | 'vertical'",
+     "required": false,
+     "description": "",
+     "default": "'horizontal'"
+    }
+   ],
+   "inherits": [
+    "`<dl>`"
+   ]
+  },
+  {
+   "name": "Stat",
+   "props": [
+    {
+     "name": "label",
+     "type": "ReactNode",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "value",
+     "type": "ReactNode",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "description",
+     "type": "ReactNode",
+     "required": false,
+     "description": "A line under the value; it follows the trend when there is one."
+    },
+    {
+     "name": "trend",
+     "type": "StatTrend",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "change",
+     "type": "ReactNode",
+     "required": false,
+     "description": "How much it changed, read after the trend word: '8%' → \"Tăng 8%\"."
+    },
+    {
+     "name": "trendText",
+     "type": "string",
+     "required": false,
+     "description": "The word for the trend; defaults to \"Tăng\", \"Giảm\", \"Không đổi\"."
+    },
+    {
+     "name": "icon",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Decoration at the top end; hidden from screen readers."
+    }
+   ],
+   "inherits": [
+    "`<div>`"
+   ]
+  }
+ ],
+ "status": [
+  {
+   "name": "Status",
+   "props": [
+    {
+     "name": "tone",
+     "type": "'neutral' | 'info' | 'success' | 'accent' | 'danger'",
+     "required": false,
+     "description": "neutral (default, a hollow tile), info, success, accent (warning), danger.",
+     "default": "'neutral'"
+    },
+    {
+     "name": "size",
+     "type": "'md' | 'lg'",
+     "required": false,
+     "description": "",
+     "default": "'md'"
+    },
+    {
+     "name": "hideLabel",
+     "type": "boolean",
+     "required": false,
+     "description": "Show only the tile; the words stay for screen readers.",
+     "default": "false"
+    }
+   ],
+   "inherits": [
+    "`<span>`"
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "name": "Steps",
+   "props": [
+    {
+     "name": "orientation",
+     "type": "'horizontal' | 'vertical'",
+     "required": false,
+     "description": "",
+     "default": "'horizontal'"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<StepsLabels>",
+     "required": false,
+     "description": "The words screen readers hear after a step's title, for all steps at once: labels={{ done: 'done', danger: 'has an error' }}."
+    }
+   ],
+   "inherits": [
+    "`<ol>`"
+   ]
+  },
+  {
+   "name": "Step",
+   "props": [
+    {
+     "name": "title",
+     "type": "ReactNode",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "hint",
+     "type": "ReactNode",
+     "required": false,
+     "description": "A line under the title."
+    },
+    {
+     "name": "status",
+     "type": "StepStatus",
+     "required": false,
+     "description": "",
+     "default": "'upcoming'"
+    },
+    {
+     "name": "current",
+     "type": "boolean",
+     "required": false,
+     "description": "The step you are on, when its status is something else: <Step status='danger' current />.",
+     "default": "false"
+    },
+    {
+     "name": "statusText",
+     "type": "string",
+     "required": false,
+     "description": "Read after the title for screen readers, since the marker is only seen. Defaults to the labels of <Steps> (\"đã xong\" / \"có lỗi\"); the current step is announced by aria-current."
+    }
+   ],
+   "inherits": [
+    "`<li>`"
+   ]
+  }
+ ],
+ "swap": [
+  {
+   "name": "Swap",
+   "props": [
+    {
+     "name": "on",
+     "type": "ReactNode",
+     "required": true,
+     "description": "Shown while pressed."
+    },
+    {
+     "name": "off",
+     "type": "ReactNode",
+     "required": true,
+     "description": "Shown while not pressed."
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "description": "The name, which stays the same in both states: 'Tắt tiếng', not 'Bật tiếng' / 'Tắt tiếng'."
+    },
+    {
+     "name": "pressed",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "defaultPressed",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "onPressedChange",
+     "type": "(pressed: boolean) => void",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "inherits": [
+    "`<button>`"
+   ]
+  }
+ ],
+ "switch": [
+  {
+   "name": "Switch",
+   "props": [
+    {
+     "name": "label",
+     "type": "ReactNode",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "hint",
+     "type": "ReactNode",
+     "required": false,
+     "description": "A second line under the label: read as the switch's description, not its name."
+    },
+    {
+     "name": "error",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Replaces the hint, in danger colour with a warning mark, and is read out when it appears."
+    },
+    {
+     "name": "onCheckedChange",
+     "type": "(checked: boolean) => void",
+     "required": false,
+     "description": "Called with the new state; onChange works too."
+    },
+    {
+     "name": "size",
+     "type": "'md' | 'lg'",
+     "required": false,
+     "description": "lg: 52 × 28px, for touch screens."
+    },
+    {
+     "name": "fieldClassName",
+     "type": "string",
+     "required": false,
+     "description": "Classes for the outermost element; className goes on the <input>."
+    }
+   ],
+   "inherits": [
+    "`<input>`"
+   ]
+  }
+ ],
+ "table": [
+  {
+   "name": "Table",
+   "props": [
+    {
+     "name": "caption",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Names the table for screen readers; shown above it."
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "Names the scrolling frame when there is no caption.",
+     "default": "'Bảng'"
+    },
+    {
+     "name": "density",
+     "type": "'normal' | 'compact'",
+     "required": false,
+     "description": "",
+     "default": "'normal'"
+    },
+    {
+     "name": "wrapClassName",
+     "type": "string",
+     "required": false,
+     "description": "Classes for the scrolling frame."
+    },
+    {
+     "name": "wrapProps",
+     "type": "ComponentProps<'div'>",
+     "required": false,
+     "description": "Props (and `ref`) for the scrolling frame; `className`, `ref` and the rest go to the <table>."
+    },
+    {
+     "name": "sort",
+     "type": "TableSort",
+     "required": false,
+     "description": "The sorted column and its direction (with onSortChange); you sort the rows."
+    },
+    {
+     "name": "onSortChange",
+     "type": "(sort: TableSort) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "selected",
+     "type": "string[]",
+     "required": false,
+     "description": "Ids of the selected rows (with onSelectedChange).",
+     "default": "[]"
+    },
+    {
+     "name": "onSelectedChange",
+     "type": "(ids: string[]) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "rowIds",
+     "type": "string[]",
+     "required": false,
+     "description": "Ids of the rows on screen, for the select-all checkbox.",
+     "default": "[]"
+    },
+    {
+     "name": "sticky",
+     "type": "'header' | 'column' | 'both'",
+     "required": false,
+     "description": "Keep the header row and / or the first column in view while the frame scrolls."
+    },
+    {
+     "name": "maxHeight",
+     "type": "string",
+     "required": false,
+     "description": "Height of the frame with a sticky header (CSS length, 24rem by default)."
+    },
+    {
+     "name": "loading",
+     "type": "boolean",
+     "required": false,
+     "description": "Marks the table busy and says so to screen readers; show TableLoadingRows meanwhile.",
+     "default": "false"
+    },
+    {
+     "name": "labels",
+     "type": "TableLabels",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "inherits": [
+    "`<table>`"
+   ]
+  },
+  {
+   "name": "TableSortHeader",
+   "props": [
+    {
+     "name": "column",
+     "type": "string",
+     "required": true,
+     "description": "The key passed to onSortChange."
+    }
+   ],
+   "inherits": [
+    "`<th>`"
+   ]
+  },
+  {
+   "name": "TableSelectAll",
+   "props": [],
+   "inherits": [
+    "`<th>`"
+   ]
+  },
+  {
+   "name": "TableRow",
+   "props": [
+    {
+     "name": "rowId",
+     "type": "string",
+     "required": false,
+     "description": "The row's id in selected / rowIds; a TableSelectCell in it selects it."
+    }
+   ],
+   "inherits": [
+    "`<tr>`"
+   ]
+  },
+  {
+   "name": "TableSelectCell",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "description": "Names the checkbox after the row: \"Chọn Vạn Văn Minh\"."
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "inherits": [
+    "`<td>`"
+   ]
+  },
+  {
+   "name": "TableEmpty",
+   "props": [
+    {
+     "name": "colSpan",
+     "type": "number",
+     "required": true,
+     "description": "The number of columns, so the message spans the table."
+    }
+   ],
+   "inherits": [
+    "`<tr>`"
+   ]
+  },
+  {
+   "name": "TableLoadingRows",
+   "props": [
+    {
+     "name": "rows",
+     "type": "number",
+     "required": false,
+     "description": "How many placeholder rows.",
+     "default": "3"
+    },
+    {
+     "name": "columns",
+     "type": "number",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "inherits": []
+  }
+ ],
+ "tabs": [
+  {
+   "name": "Tabs",
+   "props": [],
+   "inherits": [
+    "Base UI `Tabs.Root`"
+   ]
+  },
+  {
+   "name": "TabsList",
+   "props": [],
+   "inherits": [
+    "Base UI `Tabs.List`"
+   ]
+  },
+  {
+   "name": "TabsTrigger",
+   "props": [],
+   "inherits": [
+    "Base UI `Tabs.Tab`"
+   ]
+  },
+  {
+   "name": "TabsContent",
+   "props": [],
+   "inherits": [
+    "Base UI `Tabs.Panel`"
+   ]
+  }
+ ],
+ "tag": [
+  {
+   "name": "Tag",
+   "props": [
+    {
+     "name": "tone",
+     "type": "'neutral' | 'primary' | 'accent' | 'success' | 'info' | 'highlight' | 'danger'",
+     "required": false,
+     "description": "The tone carries meaning: success = done/on, accent = needs attention or premium, info, danger, highlight = special occasion.",
+     "default": "'neutral'"
+    }
+   ],
+   "inherits": [
+    "`<span>`"
+   ]
+  }
+ ],
+ "text-rotate": [
+  {
+   "name": "TextRotate",
+   "props": [
+    {
+     "name": "words",
+     "type": "string[]",
+     "required": true,
+     "description": "Two to six words or short phrases, shown in turn; the first one is left on show."
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "What screen readers hear, once, in place of the moving words: 'giỗ, cưới hay Tết'. Default: the words joined by ', '."
+    },
+    {
+     "name": "interval",
+     "type": "number",
+     "required": false,
+     "description": "Seconds each word stays. Default 2.5."
+    },
+    {
+     "name": "loops",
+     "type": "number | 'infinite'",
+     "required": false,
+     "description": "Rounds before the words rest on the first. Default 2. 'infinite' never rests: then give the page a way to stop it (`paused`)."
+    },
+    {
+     "name": "paused",
+     "type": "boolean",
+     "required": false,
+     "description": "Stops the words on the first one."
+    }
+   ],
+   "inherits": [
+    "`<span>`"
+   ]
+  }
+ ],
+ "textarea": [
+  {
+   "name": "Textarea",
+   "props": [
+    {
+     "name": "label",
+     "type": "ReactNode",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "hint",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "error",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Replaces the hint and is read out when it appears."
+    },
+    {
+     "name": "showCount",
+     "type": "boolean",
+     "required": false,
+     "description": "Show \"12 / 500\" under the box; needs maxLength. Works with value or defaultValue."
+    },
+    {
+     "name": "remainingLabel",
+     "type": "(remaining: number) => string",
+     "required": false,
+     "description": "What screen readers hear as the limit comes close (the last tenth, 20 characters at most). Default: \"Còn 12 ký tự\", \"Đã hết số ký tự cho phép\", \"Vượt 3 ký tự\".",
+     "default": "remainingVi"
+    },
+    {
+     "name": "size",
+     "type": "'md' | 'lg'",
+     "required": false,
+     "description": "lg: 48px tall, for touch screens and sign-in pages."
+    },
+    {
+     "name": "fieldClassName",
+     "type": "string",
+     "required": false,
+     "description": "Classes for the wrapper; className goes on the <textarea>."
+    }
+   ],
+   "inherits": [
+    "`<textarea>`"
+   ]
+  }
+ ],
+ "theme-toggle": [
+  {
+   "name": "ThemeToggle",
+   "props": [
+    {
+     "name": "toDarkLabel",
+     "type": "string",
+     "required": false,
+     "description": "Accessible name while the page is light: what a press does.",
+     "default": "'Chuyển sang giao diện tối'"
+    },
+    {
+     "name": "toLightLabel",
+     "type": "string",
+     "required": false,
+     "description": "Accessible name while the page is dark.",
+     "default": "'Chuyển sang giao diện sáng'"
+    }
+   ],
+   "inherits": [
+    "`<button>`"
+   ]
+  }
+ ],
+ "timeline": [
+  {
+   "name": "Timeline",
+   "props": [
+    {
+     "name": "orientation",
+     "type": "'vertical' | 'horizontal'",
+     "required": false,
+     "description": "",
+     "default": "'vertical'"
+    },
+    {
+     "name": "align",
+     "type": "'start' | 'alternate'",
+     "required": false,
+     "description": "'alternate': content on both sides of the line in turn (one side again when narrower than 32rem).",
+     "default": "'start'"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<TimelineLabels>",
+     "required": false,
+     "description": "The words screen readers hear after an item's title, for all items at once: labels={{ done: 'passed' }}."
+    }
+   ],
+   "inherits": [
+    "`<ol>`"
+   ]
+  },
+  {
+   "name": "TimelineItem",
+   "props": [
+    {
+     "name": "time",
+     "type": "ReactNode",
+     "required": false,
+     "description": "When: a year, a date. With dateTime (the machine-readable value) it is a <time>, without a <span>."
+    },
+    {
+     "name": "dateTime",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "title",
+     "type": "ReactNode",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "description",
+     "type": "ReactNode",
+     "required": false,
+     "description": "The text under the title (children work too)."
+    },
+    {
+     "name": "status",
+     "type": "TimelineStatus",
+     "required": false,
+     "description": "'done': passed (a filled dot); 'current': now (aria-current); 'upcoming' (default): to come.",
+     "default": "'upcoming'"
+    },
+    {
+     "name": "statusText",
+     "type": "string",
+     "required": false,
+     "description": "Read after the title for screen readers, since the filled dot is only seen. Defaults to the labels of <Timeline> (\"đã qua\" for 'done'); the current item is announced by aria-current."
+    }
+   ],
+   "inherits": [
+    "`<li>`"
+   ]
+  }
+ ],
+ "toast": [
+  {
+   "name": "Toaster",
+   "props": [
+    {
+     "name": "closeLabel",
+     "type": "string",
+     "required": false,
+     "description": "Screen-reader name of the close button.",
+     "default": "'Đóng'"
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "Screen-reader name of the region; F6 moves focus into it and back.",
+     "default": "'Vùng thông báo (F6)'"
+    },
+    {
+     "name": "dir",
+     "type": "'ltr' | 'rtl'",
+     "required": false,
+     "description": "Toasts are swiped towards the end of the line. Default: the direction of the page (<html dir>)."
+    },
+    {
+     "name": "limit",
+     "type": "number",
+     "required": false,
+     "description": "How many show at once; the rest wait. Default 3.",
+     "default": "3"
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "inherits": []
+  }
+ ],
+ "toggle-group": [
+  {
+   "name": "ToggleGroup",
+   "props": [
+    {
+     "name": "size",
+     "type": "'sm' | 'md'",
+     "required": false,
+     "description": "",
+     "default": "'md'"
+    }
+   ],
+   "inherits": [
+    "Base UI `ToggleGroup`"
+   ]
+  },
+  {
+   "name": "Toggle",
+   "props": [],
+   "inherits": [
+    "Base UI `Toggle`"
+   ]
+  }
+ ],
+ "tooltip": [
+  {
+   "name": "TooltipProvider",
+   "props": [],
+   "inherits": [
+    "Base UI `Tooltip.Provider`"
+   ]
+  },
+  {
+   "name": "Tooltip",
+   "props": [
+    {
+     "name": "content",
+     "type": "ReactNode",
+     "required": true,
+     "description": "A short label, a few words. Never the only place important information lives."
+    },
+    {
+     "name": "children",
+     "type": "ReactElement",
+     "required": true,
+     "description": "One focusable element: a button or a link. If the tooltip names it, its aria-label must be the same words."
+    },
+    {
+     "name": "delayDuration",
+     "type": "number",
+     "required": false,
+     "description": "Milliseconds before it shows; overrides the provider's."
+    },
+    {
+     "name": "open",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "defaultOpen",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onOpenChange",
+     "type": "(open: boolean) => void",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "inherits": [
+    "Base UI `Tooltip.Popup`",
+    "Base UI `Tooltip.Positioner`"
+   ]
+  }
+ ],
+ "tree": [
+  {
+   "name": "Tree",
+   "props": [
+    {
+     "name": "items",
+     "type": "TreeNode[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "selectionMode",
+     "type": "TreeSelectionMode",
+     "required": false,
+     "description": "single (default): one item, as a file browser; multiple: checks, Space adds or removes; none: only opens and closes.",
+     "default": "'single'"
+    },
+    {
+     "name": "selected",
+     "type": "string[]",
+     "required": false,
+     "description": "Controlled selection (with onSelectedChange); or defaultSelected and let the tree keep it."
+    },
+    {
+     "name": "defaultSelected",
+     "type": "string[]",
+     "required": false,
+     "description": "",
+     "default": "[]"
+    },
+    {
+     "name": "onSelectedChange",
+     "type": "(ids: string[]) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "expanded",
+     "type": "string[]",
+     "required": false,
+     "description": "Controlled open items (with onExpandedChange); or defaultExpanded."
+    },
+    {
+     "name": "defaultExpanded",
+     "type": "string[]",
+     "required": false,
+     "description": "",
+     "default": "[]"
+    },
+    {
+     "name": "onExpandedChange",
+     "type": "(ids: string[]) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onAction",
+     "type": "(node: TreeNode) => void",
+     "required": false,
+     "description": "Click or Enter on an enabled item: open the file, go to the person's page."
+    }
+   ],
+   "inherits": [
+    "`<ul>`"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,437 @@
+---
+title: "From material to UI"
+description: "How Vietnam UI's colours and shapes go from photos of real objects to tokens, step by step."
+---
+
+import { Steps } from '@astrojs/starlight/components'
+import OriginPhoto from '../../../components/OriginPhoto.astro'
+import OriginSwatches from '../../../components/OriginSwatches.astro'
+import RoofDiagram from '../../../components/RoofDiagram.astro'
+import Preview from '../../../components/Preview.astro'
+
+Vietnam UI's colours and shapes start from real objects. This page goes step by step from a photo to a token. Every number is measured on the photos below: each numbered box is an area of pixels averaged together, then converted to OKLCH, where L is lightness (0–1), C is chroma (how strong the colour is) and H is hue (0–360°).
+
+## Celadon becomes the light theme
+
+Under the Lý and Trần dynasties, kilns in the Red River delta covered their ware in an ash glaze with a little iron. Fired in a closed kiln short of oxygen, the iron turns green; the glaze is thick and clear like jade (ngọc), hence the name men ngọc. It was the ware of the court and the pagodas, and it is the ground of the light theme.
+
+<Steps>
+
+1. **Photo.** A celadon dish of the Lý–Trần period (11th–14th century), National Museum of Vietnamese History. Boxes 1–3 are on the glaze, box 4 on the display cloth.
+
+   <OriginPhoto
+     src='/origins/men-ngoc.webp'
+     width={1280}
+     height={1030}
+     alt='A yellow-green celadon dish with a scalloped rim and incised petals, on white cloth'
+     boxes={[
+       { x: 560, y: 330, w: 80, h: 60, n: '1' },
+       { x: 400, y: 560, w: 60, h: 60, n: '2' },
+       { x: 800, y: 700, w: 60, h: 60, n: '3' },
+       { x: 40, y: 950, w: 200, h: 60, n: '4' }
+     ]}
+     credit='Photo: Daderot, CC0, Wikimedia Commons'
+     href='https://commons.wikimedia.org/wiki/File:Dish_for_domestic_use,_Ly-Tran_dynasty,_11th-14th_century_AD,_celadon_glazed_ceramic_-_National_Museum_of_Vietnamese_History_-_Hanoi,_Vietnam_-_DSC05519.JPG'
+   />
+
+2. **White balance.** The display cloth (box 4) is almost colourless (C 0.007), so the lighting barely shifts the colours and only a slight correction is needed. The glaze measures olive yellow-green:
+
+   <OriginSwatches
+     items={[
+       { hex: '#b6ad83', name: 'Box 1' },
+       { hex: '#b1a46d', name: 'Box 2' },
+       { hex: '#ab9e64', name: 'Box 3' }
+     ]}
+   />
+
+3. **Less chroma.** A background has to step back so text and status colours stand out. Keep the hue, raise the lightness to background level (L 0.93) and cut the chroma to 0.014. The result is warm cream: what every "warm" interface uses, and what Vietnam UI avoids on purpose ([Principles](/en/principles/#avoid)).
+
+4. **Turn the hue towards green.** Turn the hue to 129 so the background still reads as celadon. This is a stylising step: the real glaze is yellower, but once it is pale enough to be a background, only the green side still feels like glaze.
+
+   <OriginSwatches
+     items={[
+       { hex: '#b1a46d', name: 'Sample (box 2)' },
+       { hex: '#e9e7dd', name: 'Less chroma', note: 'turns cream' },
+       { hex: '#e4e9df', name: 'Hue turned', note: 'ngoc-100' }
+     ]}
+   />
+
+5. **Scale and roles.** Holding the hue near 130, the `ngoc` scale has 11 steps from L 0.97 down to 0.19, with chroma no higher than 0.031. Each role in the interface takes one step:
+
+   <OriginSwatches
+     plain
+     items={[
+       { hex: '#f4f6f0', name: 'ngoc-50', note: 'bg-raised' },
+       { hex: '#e4e9df', name: 'ngoc-100', note: 'bg-canvas' },
+       { hex: '#c5cebd', name: 'ngoc-300', note: 'border-default' },
+       { hex: '#737e6b', name: 'ngoc-500', note: 'border-strong' },
+       { hex: '#1e211b', name: 'ngoc-900', note: 'text-default' }
+     ]}
+   />
+
+</Steps>
+
+## Red and gold lacquer become the dark theme
+
+Vietnamese lacquer (sơn ta) is the sap of the lacquer tree, grown mostly in Phú Thọ. The sap is made into brown-black lacquer (sơn then); with cinnabar powder added it becomes red lacquer (sơn son); on top goes gold leaf beaten as thin as paper in the village of Kiêu Kỵ (Gia Lâm). Each coat has to cure and be polished, and a piece can take dozens of coats. Statues, altar pieces and the carved boards of temples are covered in red lacquer and gold leaf; from the 1930s, painters of the Indochina College of Fine Arts made lacquer a medium for painting. The dark theme takes all three colours.
+
+<Steps>
+
+1. **Photo.** Queen Trịnh Thị Ngọc Trúc, Mật pagoda (Thanh Hoá), early 17th century, wood with red lacquer and gold leaf (sơn son thếp vàng), Vietnam National Museum of Fine Arts. Box 1 is on the white wall, box 2 gold leaf, box 3 red lacquer, box 4 black lacquer on the base.
+
+   <OriginPhoto
+     src='/origins/son-son-thep-vang.webp'
+     width={1280}
+     height={1920}
+     maxWidth='26rem'
+     alt='A seated wooden statue in a cinnabar robe, crown and beads in gold leaf, dark brown base, in a museum case'
+     boxes={[
+       { x: 1160, y: 840, w: 90, h: 90, n: '1' },
+       { x: 660, y: 330, w: 44, h: 44, n: '2' },
+       { x: 1050, y: 1570, w: 90, h: 70, n: '3' },
+       { x: 500, y: 1770, w: 120, h: 50, n: '4' }
+     ]}
+     credit='Photo: Hoangkid, public domain, Wikimedia Commons'
+     href='https://commons.wikimedia.org/wiki/File:Queen_Trinh_Thi_Ngoc_Truc,_Mat_pagoda,_Thanh_Hoa_province,_early_17th_century_AD,_lacquered_wood_-_Vietnam_National_Museum_of_Fine_Arts_-_Hanoi,_Vietnam_-_DSC04915.JPG'
+   />
+
+2. **White balance.** The white wall measures pale yellow: the museum light is warm. Scale the red, green and blue channels (in linear form) until the wall is neutral grey, then correct every other box by the same factors.
+
+   <OriginSwatches
+     items={[
+       { hex: '#fbf1d6', name: 'Wall, as shot' },
+       { hex: '#ececec', name: 'Wall, corrected' }
+     ]}
+   />
+
+3. **Black lacquer becomes the dark background.** The lacquer on the base is a deep red-brown. Lower the lightness to background level (L 0.17), then the chroma to 0.017: a strongly coloured background muddies text and the status colours (rice green, indigo). The hue stays.
+
+   <OriginSwatches
+     items={[
+       { hex: '#532b1d', name: 'Sample (box 4)' },
+       { hex: '#210601', name: 'Darker' },
+       { hex: '#160d0a', name: 'Less chroma', note: 'then-900, bg-canvas' }
+     ]}
+   />
+
+4. **Gold leaf becomes the accent.** After white balance the gold leaf is almost exactly `vang-400`, so it stays. The dark theme uses `vang-300`, one step lighter, for enough contrast on black lacquer.
+
+   <OriginSwatches
+     items={[
+       { hex: '#bc9f60', name: 'Sample (box 2)' },
+       { hex: '#c09b4c', name: 'vang-400' },
+       { hex: '#d9b25e', name: 'vang-300', note: 'accent and gold, dark theme' }
+     ]}
+   />
+
+5. **Red lacquer becomes the brand colour.** The red on the statue is 400 years old, so it has darkened and turned brown (H 42). The token takes the fresh cinnabar of a family seal: redder (H 29) and twice the chroma (C 0.17). The light theme uses `son-600`; the dark theme uses the lighter `son-400` for enough contrast on black lacquer.
+
+   <OriginSwatches
+     items={[
+       { hex: '#6b3926', name: 'Sample (box 3)' },
+       { hex: '#a8231a', name: 'son-600', note: 'primary, light theme' },
+       { hex: '#e35d4b', name: 'son-400', note: 'primary, dark theme' }
+     ]}
+   />
+
+6. **Check.** `bun run test` measures every text and background pair in both themes ([Colours](/en/colors/#contrast)).
+
+</Steps>
+
+## Five hues from rice fields, blue-and-white ware, lotus ponds, Cham towers and a mountain river
+
+The other five hues are for states, special occasions and the editor themes. Each comes from a real place; the token keeps the sample's hue where it can and changes lightness and chroma for enough contrast; where the hue turns, the page says why. Photos taken outdoors have nothing white to balance against, so these numbers are from the photo as shot; only the Chu Đậu dish is balanced against its backdrop.
+
+### Rice green: the terraces of Mù Cang Chải
+
+Over generations the Hmong of Mù Cang Chải (Yên Bái) cut these mountainsides into rice terraces; in 2007 they were listed as a national heritage site. Water goes in in May, the young rice is lush green in July and August, ripe and golden in September and October. Young rice green is the colour of success: saved, on, done.
+
+<OriginPhoto
+  src='/origins/lua-mu-cang-chai.webp'
+  width={1280}
+  height={960}
+  alt='Terraces of young green rice curving along a mountainside, a stilt house in the distance'
+  boxes={[
+    { x: 440, y: 700, w: 80, h: 60, n: '1' },
+    { x: 760, y: 620, w: 80, h: 60, n: '2' },
+    { x: 1120, y: 580, w: 60, h: 50, n: '3' }
+  ]}
+  credit='Photo: Tiên Ông, CC BY-SA 3.0, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:Ch%E1%BA%BF_Cu_Nha,_M%C3%B9_Cang_Ch%E1%BA%A3i,_Y%C3%AAn_B%C3%A1i,_Vietnam_-_panoramio_(1).jpg'
+/>
+
+<OriginSwatches
+  items={[
+    { hex: '#94af85', name: 'Sample (box 2)' },
+    { hex: '#8fc06a', name: 'lua-300', note: 'same hue, almost twice the chroma' },
+    { hex: '#3d6829', name: 'lua-700', note: 'success, light theme' }
+  ]}
+/>
+
+All three boxes measure H 135, exactly the hue of the `lua` scale. Rice in the field is dulled by dust and shade; the token has almost twice the chroma so a state reads at once. The light theme uses `lua-700` for enough contrast with text, the dark theme `lua-300`.
+
+### Indigo: Chu Đậu blue-and-white
+
+In the 15th and 16th centuries the village of Chu Đậu (Nam Sách, Hải Dương) painted cobalt under a clear glaze and sent its ware by trading ship to Japan, Southeast Asia and the Middle East. The same blue is in the indigo-dyed cloth of the Hmong and Dao. Indigo is the colour of information, links and the focus ring. The dish below, two carp among flowers and leaves, was made around 1440–1460.
+
+<OriginPhoto
+  src='/origins/cham-chu-dau.webp'
+  width={1280}
+  height={1332}
+  maxWidth='30rem'
+  alt='A Chu Đậu blue-and-white dish: two carp in the centre, a scrolling floral border'
+  boxes={[
+    { x: 648, y: 686, w: 12, h: 12, n: '1' },
+    { x: 400, y: 780, w: 10, h: 40, n: '2' },
+    { x: 40, y: 40, w: 120, h: 120, n: '3' }
+  ]}
+  credit='Photo: British Museum, public domain, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:Vietnam_ca_1440_1460_-_dish_British_Museum.jpg'
+/>
+
+Box 3 is the photo backdrop, almost neutral (C 0.004), used for white balance. Box 1 is a dense cobalt stroke, box 2 a thin wash:
+
+<OriginSwatches
+  plain
+  items={[
+    { hex: '#273b5b', name: 'Box 1, dense', note: 'close to cham-700' },
+    { hex: '#687f9e', name: 'Box 2, wash', note: 'close to cham-500' }
+  ]}
+/>
+
+<OriginSwatches
+  items={[
+    { hex: '#273b5b', name: 'Sample (box 1)' },
+    { hex: '#22456b', name: 'cham-700', note: 'info and focus, light theme' },
+    { hex: '#86b4e0', name: 'cham-300', note: 'info and focus, dark theme' }
+  ]}
+/>
+
+The dense and the thin strokes almost match two steps of the `cham` scale (H 252–260). The dark theme needs a much lighter blue to stand out on black lacquer, so it uses `cham-300`.
+
+### Lotus pink: a pond in summer
+
+The lotus (Nelumbo nucifera) flowers in ponds from late spring to the end of summer, "close to the mud yet free of its smell", as a folk verse has it. It belongs to pagodas, to the lotus-scented tea of West Lake, and is the image most people think of for Vietnam. Lotus pink is for special occasions: Tết, death anniversaries, weddings. It carries no state.
+
+<OriginPhoto
+  src='/origins/sen.webp'
+  width={1078}
+  height={799}
+  alt='A pink lotus opening, white petals turning pink at the tips, dark green lotus leaves behind'
+  boxes={[
+    { x: 464, y: 244, w: 50, h: 50, n: '1' },
+    { x: 104, y: 504, w: 50, h: 30, n: '2' },
+    { x: 664, y: 534, w: 40, h: 30, n: '3' }
+  ]}
+  credit='Photo: Vũ Hùng, CC BY-SA 3.0, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:M%C3%99A_SEN_-_panoramio.jpg'
+/>
+
+<OriginSwatches
+  items={[
+    { hex: '#d792ca', name: 'Sample (box 1)' },
+    { hex: '#eb93b4', name: 'sen-300', note: 'turned warmer' },
+    { hex: '#a23d66', name: 'sen-700', note: 'highlight, light theme' }
+  ]}
+/>
+
+The petal tips measure H 333–348, leaning purple. The token turns the hue to 351–358, warmer, so lotus pink doesn't read as screen magenta and stays well apart from cinnabar. The light theme uses `sen-700`, the dark theme `sen-300`.
+
+### Fired brick: the Cham towers of Mỹ Sơn
+
+From the 4th to the 13th century the Cham built dozens of fired-brick temple towers in the Mỹ Sơn valley (Quảng Nam), the bricks fitted so closely that the joints barely show. Mỹ Sơn became a UNESCO World Heritage Site in 1999. The colour of brick that has been through fire and centuries of sun and rain is for errors and delete, kept apart from the brand's cinnabar on purpose.
+
+<OriginPhoto
+  src='/origins/gach-my-son.webp'
+  width={1280}
+  height={1707}
+  maxWidth='26rem'
+  alt='A Cham brick tower at Mỹ Sơn, red-brown brick with moss, a standing figure in a niche'
+  boxes={[
+    { x: 720, y: 1020, w: 40, h: 60, n: '1' },
+    { x: 825, y: 1010, w: 24, h: 50, n: '2' }
+  ]}
+  credit='Photo: lumoplank, CC0, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:My_Son_Sanctuary_-_MySon10248.jpg'
+/>
+
+<OriginSwatches
+  items={[
+    { hex: '#8f5e3f', name: 'Sample (box 2)' },
+    { hex: '#a76340', name: 'gach-500', note: 'a little redder, stronger' },
+    { hex: '#5f2a10', name: 'gach-700', note: 'danger, light theme' }
+  ]}
+/>
+
+The brick measures H 52–53, almost the `gach` scale (H 44–50). The token is a little redder and stronger so an error reads at once, yet stays far from cinnabar (H 29) in both hue and lightness, so people with red-green colour blindness can still tell Save from Delete. The light theme uses `gach-700`, the dark theme `gach-300`.
+
+### Jade: the Nho Quế river
+
+The Nho Quế flows from Yunnan into Hà Giang and cuts the Tu Sản gorge, hundreds of metres deep, below the Mã Pì Lèng pass; in the dry season its water is clear and jade green. Jade is the cyan of the editor and terminal themes.
+
+<OriginPhoto
+  src='/origins/bich-nho-que.webp'
+  width={1280}
+  height={1707}
+  maxWidth='26rem'
+  alt='The jade-green Nho Quế flowing between the sheer cliffs of the Tu Sản gorge, a small boat in the distance'
+  boxes={[
+    { x: 200, y: 1450, w: 120, h: 100, n: '1' },
+    { x: 950, y: 1450, w: 120, h: 100, n: '2' },
+    { x: 450, y: 1250, w: 100, h: 60, n: '3' }
+  ]}
+  credit='Photo: Nguyen Huy Hoang, Unsplash'
+  href='https://unsplash.com/photos/a-boat-traveling-down-a-river-surrounded-by-mountains-7Sj9X8NqNAk'
+/>
+
+<OriginSwatches
+  items={[
+    { hex: '#009c8d', name: 'Sample (box 1)' },
+    { hex: '#4d9089', name: 'bich-500', note: 'same hue, calmer' },
+    { hex: '#7cc4bb', name: 'bich-300', note: 'cyan, dark themes' }
+  ]}
+/>
+
+The three boxes measure H 177–194, the hue of the `bich` scale (H 181–189). In full sun the water reaches C 0.11; the token keeps the hue and lowers the chroma to about 0.07, so terminal cyan is easy on the eyes for hours and stays well apart from indigo (H 252).
+
+## The communal house roof becomes the component shape
+
+The đình is where a village worships its guardian spirit, meets on village matters and holds its festivals. Its great roof is covered in fish-scale tiles, its corners swept up into eave tips. Đình Bảng (Từ Sơn, Bắc Ninh), built in the early 18th century, is one of the finest that still stand.
+
+<Steps>
+
+1. **Photo.** Đình Bảng communal house (Bắc Ninh, 18th century). The white line follows the edge of the right-hand roof: from the near eave tip (A), down along the tiles, to the far end (B).
+
+   <OriginPhoto
+     src='/origins/dinh-bang.webp'
+     width={1280}
+     height={960}
+     alt='A village communal house with a red-brown tiled roof, its eave tip soaring at the near corner and curling up at the far end'
+     paths={['M752 92C756 93 768 92 774 100C780 108 783 123 786 140C789 157 792 180 794 200C796 220 795 240 796 260C797 280 797 303 798 320C799 337 802 347 804 360C806 373 808 387 812 400C816 413 820 428 825 440C830 452 835 464 842 475C849 486 851 493 865 505C879 517 901 533 925 545C949 557 979 567 1010 575C1041 583 1081 591 1110 595C1139 599 1168 599 1185 597C1202 595 1207 593 1215 585C1223 577 1229 558 1232 548C1235 538 1234 529 1234 525']}
+     marks={[
+       { x: 752, y: 92, n: 'A' },
+       { x: 1234, y: 525, n: 'B' }
+     ]}
+     credit='Photo: Bình Giang, public domain, Wikimedia Commons'
+     href='https://commons.wikimedia.org/wiki/File:%C4%90%C3%ACnh_B%E1%BA%A3ng_communal_house.JPG'
+   />
+
+2. **Keep the roof line.** Take the photo away and a line is left that sags in the middle and rises at both ends: A soars, B curls up a little. The two ends sit diagonally: A top left, B bottom right.
+
+   <RoofDiagram step='trace' label='The roof line traced from the photo: end A soars at the top left, end B curls up at the bottom right' />
+
+3. **Put it on a box.** An interface needs rectangles, so only the two curved ends are kept, at those two corners: top left and bottom right get a large radius, the other two stay nearly square. This is a stylising step: the positions come from the photo, the curve is simplified to an elliptical arc.
+
+   <RoofDiagram step='flatten' label='Ends A and B of the roof line become large rounded corners at the top left and bottom right of a rectangle' />
+
+4. **Make it a token.** The arc is wider than it is tall, like a roof that reaches out more than up. A 40px button uses `--vui-mai-radius-md`: 16 × 13px on the large corners, 3px on the small ones. There are four sizes, from `xs` (4px and 1px) for small marks to `lg` (32 × 26px and 6px) for cards and dialogs. The corners are a drawing, so they don't flip in right-to-left pages.
+
+5. **Beam.** Right under the edge of the tiles runs a dark wooden beam the whole length of the roof. A button has a 3px darker line along its bottom edge; when pressed the line goes, as if the roof had settled.
+
+   <OriginPhoto
+     src='/origins/dinh-bang-xa.webp'
+     width={780}
+     height={390}
+     alt='Close-up of the roof edge: rows of tiles with a dark wooden beam running along beneath them'
+     paths={['M0 240C33 236 133 222 200 213C267 204 340 195 400 184C460 173 513 162 560 148C607 134 643 115 680 98C717 81 763 56 780 48']}
+     credit='Cropped from the photo above'
+     href='https://commons.wikimedia.org/wiki/File:%C4%90%C3%ACnh_B%E1%BA%A3ng_communal_house.JPG'
+   />
+
+6. **Fish-scale tiles.** Each tile ends in a round edge, laid in staggered rows. The band on top of a card ends in a row of such scales, and the filled part of a progress bar is a row of tiles.
+
+   <OriginPhoto
+     src='/origins/dinh-bang-ngoi.webp'
+     width={600}
+     height={320}
+     maxWidth='30rem'
+     alt='Close-up of a fish-scale tiled roof: rows of round tile ends, staggered'
+     credit='Cropped from the photo above'
+     href='https://commons.wikimedia.org/wiki/File:%C4%90%C3%ACnh_B%E1%BA%A3ng_communal_house.JPG'
+   />
+
+7. **Result.** Buttons with eave corners and a beam (press one to see the beam go), and a card whose band ends in a row of tiles.
+
+   <Preview
+     code={`<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+     <button class="vui-btn" data-variant="primary">Lưu thay đổi</button>
+     <button class="vui-btn" data-variant="secondary">Huỷ</button>
+     <article class="vui-card" style="max-width:220px">
+       <div class="vui-card-band"><div class="vui-motif vui-motif-mai-ngoi" aria-hidden="true"></div></div>
+       <div class="vui-card-body">
+         <h3 class="vui-card-title">Đình Bảng</h3>
+         <p class="vui-card-text">Mái cong, ngói vảy cá.</p>
+       </div>
+     </article>
+   </div>`}
+   />
+
+</Steps>
+
+
+## The cinnabar seal becomes the Seal
+
+A decree (đạo sắc) is a court document granting a rank to someone who served, or a title to a village's guardian spirit. Families and villages keep their decrees in a chest and open it only on anniversaries and festivals. The seal "Sắc mệnh chi bảo" is stamped over the date line, so no one can change the date of the grant. Family registers, deeds, paintings and calligraphy carry cinnabar seals too: the seal was a signature. The decree below was granted on the 15th day of the 9th month of the 40th year of Cảnh Hưng (1779) to General Trần Doãn Ngạn of Nghệ An, on yellow paper with hidden dragons. The Trần Doãn family has kept it for 247 years.
+
+<Steps>
+
+1. **Photo.** The 1779 decree. Box 1 is the cinnabar seal, stamped on the date line at the end of the text (Chinese characters, read right to left).
+
+   <OriginPhoto
+     src='/origins/sac-phong.webp'
+     width={1280}
+     height={505}
+     alt='A yellow paper decree in vertical columns of Chinese characters, a square red seal on the date line at the left'
+     boxes={[{ x: 213, y: 91, w: 114, h: 114, n: '1' }]}
+     credit='Photo: the Trần Doãn family, public domain, Wikimedia Commons'
+     href='https://commons.wikimedia.org/wiki/File:Dao_sac_Tran_Doan_Ngan_-_Canh_Hung_40_-_1779-09-15.jpg'
+   />
+
+2. **Close up.** A square with a thick frame holds four seal-script characters in two columns, right column first: 敕命 (sắc mệnh, "by imperial order"), then 之寶 (chi bảo, "the seal"). The strokes and frame print in cinnabar and the paper shows between: this kind of seal is called chu văn (red characters). The ink has spread, softening the frame's corners. The black characters of the date run through the middle.
+
+   <OriginPhoto
+     src='/origins/an-son.webp'
+     width={580}
+     height={580}
+     maxWidth='20rem'
+     alt='A square cinnabar seal: a thick frame, four seal-script characters in two columns, black date characters running down the middle'
+     credit='Cropped from the photo above'
+     href='https://commons.wikimedia.org/wiki/File:Dao_sac_Tran_Doan_Ngan_-_Canh_Hung_40_-_1779-09-15.jpg'
+   />
+
+3. **Cinnabar.** Average the reddest points in the seal: an orange red, H 36. After 247 years the ink has faded and taken on the yellow of the paper, so it is weaker than fresh cinnabar. The Seal reuses `son-600`, the red already taken from [red lacquer](#red-and-gold-lacquer-become-the-dark-theme): nearly the same hue (29 against 36), stronger, like fresh ink.
+
+   <OriginSwatches
+     items={[
+       { hex: '#a8513a', name: 'Cinnabar ink (box 1)' },
+       { hex: '#a8231a', name: 'son-600', note: 'Seal fill' }
+     ]}
+   />
+
+4. **Red characters become a red block.** On screen a seal is only 32–64px wide. Thin red strokes on a light ground are faint and hard to read at that size, so Vietnam UI inverts them: a solid cinnabar block with light characters. This kind is real too, called bạch văn (white characters): the characters are cut into the stone, so the paper shows through. The seal's frame stays as a thin light line inside the block, 3px from the edge. The 3px `--vui-radius-seal` follows the softened corners of the inked frame.
+
+5. **Tilted −4°.** In the photo the frame is almost square to the columns of text, off by less than 1°: a court seal was stamped with care. This step is stylised: a perfectly straight square looks like a button or an icon, under 2° looks like a rendering error, and at 4° the eye reads a seal stamped by hand.
+
+6. **Result.** The Seal in three sizes: generation numbers at 32px and 44px, "Gia Phả" (family register) at 64px.
+
+   <Preview code={`<div style="display:flex;gap:20px;align-items:center">
+     <span class="vui-seal" data-size="sm" role="img" aria-label="Generation 3"><span>3</span></span>
+     <span class="vui-seal" role="img" aria-label="Generation 1"><span>1</span></span>
+     <span class="vui-seal" data-size="lg"><span><span>Gia</span><span>Phả</span></span></span>
+   </div>`} />
+
+</Steps>
+
+## From object to component
+
+Beyond the colours, the roof and the Seal, some components have an object of their own. Each page below opens with a real photo and says which part is stylised.
+
+- [Calendar](/en/components/calendar/), also the calendar the Date picker opens: the tear-off calendar sheet, the solar date large, the lunar date and the can chi year small beneath.
+- [Countdown](/en/components/countdown/): the tear-off calendar block, one sheet a day, counted down to Tết.
+- [Rating](/en/components/rating/): the four-petal hoa thị of carved wooden window grilles instead of a star.
+- [Chat bubble](/en/components/chat-bubble/): the đầu đao, the roof edge running past the corner and curling up, as the bubble's tail.
+- [Progress](/en/components/progress/): fish-scale roof tiles, the tiled part shows how far the work has come.
+- [Stat](/en/components/stat/): the merit board of a communal house or pagoda, a small label and a big figure.
+- [Timeline](/en/components/timeline/): a family register, one generation after another.
+
+The other components have no object of their own: their shapes come from the [communal house roof](#the-communal-house-roof-becomes-the-component-shape), and so does [Mask](/en/components/mask/).

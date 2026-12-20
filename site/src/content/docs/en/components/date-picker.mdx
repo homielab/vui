@@ -1,0 +1,96 @@
+---
+title: "Date picker"
+description: "A date field typed by hand as dd/mm/yyyy or picked from a calendar, one day or a range, sent to the form as yyyy-mm-dd."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+import ReactDemo from '../../../../components/ReactDemo.astro'
+import DatePickerDemo from '../../../../demos/en/date-picker.tsx'
+import { datePickerMarkup, datePickerScript } from '../../../../date-picker-example.ts'
+
+export const meeting = datePickerMarkup({ id: 'clan-meeting', label: 'Clan meeting', hint: 'Type dd/mm/yyyy or open the calendar. This year the clan meets on the first day of Tết Bính Ngọ.', locale: 'en', year: 2026, month: 2, day: 17, lunar: true })
+
+Vietnamese say and write the day first, then the month, then the year: "ngày 17 tháng 2 năm 2026", and on paperwork `17/02/2026`. Date picker keeps that order when you type, and opens the sheet of [Calendar](/en/components/calendar/) (the solar number large, the lunar one small beneath, as on a tear-off block calendar) when you need to look a day up. It has no object of its own: the frame is the frame of [Input](/en/components/input/), with the eave corners and the beam along the bottom edge from the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape), and the calendar sits in a [Popover](/en/components/popover/). The stylised part: the icon on the button is a calendar sheet with its two hanging rings, drawn down to a few strokes.
+
+## Without JavaScript: `<input type="date">`
+
+Plain HTML uses the browser's date field in the Input frame. The browser brings the calendar, the keyboard and the `min` / `max` check, and the form gets `yyyy-mm-dd`.
+
+<Preview stack code={`<div class="vui-field">
+  <label class="vui-label" for="birth">Date of birth</label>
+  <input class="vui-input" type="date" id="birth" name="birth" min="1900-01-01" max="2026-12-31" aria-describedby="birth-hint">
+  <div class="vui-hint" id="birth-hint">The solar date on the birth certificate.</div>
+</div>
+<div class="vui-field" data-invalid>
+  <label class="vui-label" for="wedding">Wedding day <span class="vui-required" aria-hidden="true">*</span></label>
+  <input class="vui-input" type="date" id="wedding" name="wedding" required aria-invalid="true" aria-describedby="wedding-hint">
+  <div class="vui-hint" id="wedding-hint">Choose the wedding day to enter it in the family record.</div>
+</div>`} />
+
+What the native field can't do: the order of day and month follows the browser's language, not the page's (a browser set to US English shows `mm/dd/yyyy`), the browser draws the calendar so it ignores the theme, and there is no lunar calendar and no range.
+
+## The frame with a calendar
+
+The frame `.vui-date-picker` holds the typed date and the button that opens the calendar; the calendar sits in a native popover; an `<input type="hidden">` carries `yyyy-mm-dd` for the form. The example shows one month and needs the short script printed with it.
+
+<Preview stack code={meeting.code} shown={meeting.shown} script={datePickerScript} />
+
+### Error, disabled
+
+<Preview stack code={`<div class="vui-field" data-invalid>
+  <label class="vui-label" for="anniversary">Founder's death anniversary <span class="vui-required" aria-hidden="true">*</span></label>
+  <div class="vui-date-picker">
+    <input class="vui-date-picker-input" id="anniversary" inputmode="numeric" autocomplete="off" placeholder="dd/mm/yyyy" value="31/02/2026" required aria-invalid="true" aria-describedby="anniversary-hint">
+    <button class="vui-date-picker-trigger" type="button" aria-label="Open the calendar">
+      <span class="vui-date-picker-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+  <div class="vui-hint" id="anniversary-hint" role="alert">Enter the date as dd/mm/yyyy, for example 17/02/2026.</div>
+</div>
+<div class="vui-field">
+  <label class="vui-label" for="recorded">Family record started</label>
+  <div class="vui-date-picker">
+    <input class="vui-date-picker-input" id="recorded" value="02/09/1998" disabled>
+    <button class="vui-date-picker-trigger" type="button" aria-label="Open the calendar" disabled>
+      <span class="vui-date-picker-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+</div>`} />
+
+## Guidelines
+
+- Always a visible label. Put the pattern (`dd/mm/yyyy`) in the hint; a placeholder is gone once typing starts, so it can't stand in for one.
+- Typing and picking must give the same value. A date that can't be read (wrong pattern, a day that doesn't exist such as 31/02) or one outside `min` / `max`: `aria-invalid="true"` on the input, `data-invalid` on `.vui-field`, and a sentence that says how to enter it; never correct the date for the person.
+- The calendar button has an `aria-label`; the popover with the calendar is a named dialog (`aria-label="Choose a date"`). Opening it puts focus on the chosen day (else today); Esc closes it and returns focus to the field, and so does picking a day.
+- A range: two inputs in one frame with `<span class="vui-date-picker-separator">–</span>` between them; the frame has `role="group"` and `aria-labelledby` pointing at the label, each input an `aria-label` ("From", "To").
+- A birthday, or any date the person knows by heart, is faster typed than looked up, so the field always takes typing. Only a month and a year, or day, month and year apart: use [Select](/en/components/select/) or [Number field](/en/components/number-field/).
+- No time of day. For a time, put a `type="time"` field next to it.
+
+## React
+
+<ReactDemo name="date-picker">
+  <DatePickerDemo client:visible />
+</ReactDemo>
+
+```tsx
+import { DatePicker } from '@/components/ui/date-picker'
+
+<DatePicker label='Ngày họp họ' name='ngay-hop' lunar value={day} onValueChange={setDay} />
+<DatePicker label='Ngày sinh' name='ngay-sinh' max={new Date()} required hint='Gõ dd/mm/yyyy hoặc mở lịch.' />
+<DatePicker mode='range' label='Thời gian về quê' startName='tu-ngay' endName='den-ngay' min={new Date()} />
+<DatePicker locale='en' label='Date of birth' name='dob' />
+```
+
+- Built on [Calendar](/en/components/calendar/) and [Popover](/en/components/popover/) (Base UI). ↓ in the field or the calendar button opens the calendar with focus on the chosen day; inside, the keys are Calendar's; Esc closes it and returns focus to the field; picking a day closes it (a range: after the second day).
+- Typing: `locale='vi'` (default) is `dd/mm/yyyy`; another locale follows its own order (`'en'` is `mm/dd/yyyy`). `17/2/2026`, `17-02-2026`, `17.02.2026`, eight digits in a row `17022026` (the number pad of a phone) and a pasted `2026-02-17` are all read. The value is taken on leaving the field or on Enter.
+- A wrong date: the input gets `aria-invalid`, a message replaces the hint and is read out, and the form can't be sent until it is fixed (the hidden input does not keep the old value). Your own `error` replaces the built-in message; a wrong date still stops the form.
+- `value` / `defaultValue` / `onValueChange`: a `Date` or `null` (cleared); with `mode='range'` it is `{ start, end }` as in Calendar, and a second date before the first swaps the two ends.
+- Forms: `name` sends `yyyy-mm-dd`; a range uses `startName` and `endName`.
+- `min`, `max`, `isDateDisabled`, `lunar` as in Calendar; `required`, `disabled`, `readOnly`, `placeholder`.
+- `label`, `hint`, `error` as in Input; `labels={{ open, clear, calendar, start, end, invalid, tooEarly, tooLate, unavailable, startMissing }}` to change the words (Vietnamese by default, English for other locales); `calendarLabels` is the `labels` of the Calendar in the popover; `className` for the input, `fieldClassName` for the wrapper.
+- Usable on their own: `parseDate('17/02/2026')`, `formatDate(date)`, `toISODate(date)`, `datePattern()`.
+
+Install: `npx shadcn add @vui/date-picker` (with `@vui/calendar`, `@vui/popover`). See [React](/en/react/).
+
+<PropsTable name="date-picker" lang="en" />

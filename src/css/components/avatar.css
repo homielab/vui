@@ -1,0 +1,88 @@
+  /* Avatar: a photo, or initials on one of the nine hues (700 step: white
+     reaches 5.6:1 or more on each). */
+  .vui-avatar {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    --vui-avatar-size: 40px;
+    inline-size: var(--vui-avatar-size);
+    block-size: var(--vui-avatar-size);
+    overflow: hidden;
+    /* Eave corners; -lg would read as a leaf at 64px, so large avatars keep -md */
+    border-radius: var(--vui-mai-radius-md);
+    background: var(--vui-color-son-700);
+    color: var(--vui-color-snow);
+    font-family: var(--vui-font-family-display);
+    /* initials scale with the tile, not with the text around it */
+    font-size: calc(var(--vui-avatar-size) * 0.42);
+    font-weight: var(--vui-font-weight-bold);
+    line-height: 1;
+    user-select: none;
+  }
+  /* data-size on the group sizes every avatar in it, the "+N" too */
+  .vui-avatar[data-size='sm'],
+  .vui-avatar-group[data-size='sm'] > .vui-avatar {
+    --vui-avatar-size: 28px;
+    border-radius: var(--vui-mai-radius-sm);
+  }
+  .vui-avatar-group[data-size='md'] > .vui-avatar {
+    --vui-avatar-size: 40px;
+    border-radius: var(--vui-mai-radius-md);
+  }
+  .vui-avatar[data-size='lg'],
+  .vui-avatar-group[data-size='lg'] > .vui-avatar {
+    --vui-avatar-size: 64px;
+    border-radius: var(--vui-mai-radius-md);
+  }
+  .vui-avatar img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+  .vui-avatar[data-hue='cham'] {
+    background: var(--vui-color-cham-700);
+  }
+  .vui-avatar[data-hue='lua'] {
+    background: var(--vui-color-lua-700);
+  }
+  .vui-avatar[data-hue='sen'] {
+    background: var(--vui-color-sen-700);
+  }
+  .vui-avatar[data-hue='vang'] {
+    background: var(--vui-color-vang-700);
+  }
+  .vui-avatar[data-hue='bich'] {
+    background: var(--vui-color-bich-700);
+  }
+  .vui-avatar[data-hue='gach'] {
+    background: var(--vui-color-gach-700);
+  }
+  .vui-avatar[data-hue='ngoc'] {
+    background: var(--vui-color-ngoc-700);
+  }
+  .vui-avatar[data-hue='then'] {
+    background: var(--vui-color-then-700);
+  }
+  /* Overlapping row; the ring matches the surface behind */
+  .vui-avatar-group {
+    display: inline-flex;
+  }
+  .vui-avatar-group > .vui-avatar {
+    box-shadow: 0 0 0 2px var(--vui-focus-gap);
+  }
+  .vui-avatar-group > .vui-avatar + .vui-avatar {
+    margin-inline-start: calc(var(--vui-space-2) * -1);
+  }
+  .vui-avatar[data-more] {
+    background: var(--vui-color-bg-sunken);
+    color: var(--vui-color-text-default);
+    font-family: var(--vui-font-family-sans);
+    font-size: min(var(--vui-font-size-small), calc(var(--vui-avatar-size) * 0.42));
+    font-weight: var(--vui-font-weight-semibold);
+  }
+  @media (forced-colors: active) {
+    .vui-avatar {
+      border: 1px solid CanvasText;
+    }
+  }

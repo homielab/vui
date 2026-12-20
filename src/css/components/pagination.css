@@ -1,0 +1,64 @@
+  /* Pagination: <nav aria-label> with page links; the current page has
+     aria-current="page". */
+  .vui-pagination ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--vui-space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .vui-page {
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: 36px;
+    min-block-size: 36px;
+    padding-block: 0;
+    padding-inline: var(--vui-space-2);
+    border: 1px solid transparent;
+    border-radius: var(--vui-mai-radius-sm);
+    color: var(--vui-color-text-default);
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+  }
+  a.vui-page:hover {
+    border-color: var(--vui-color-border-strong);
+  }
+  .vui-page[aria-current='page'] {
+    background: var(--vui-color-primary-default);
+    color: var(--vui-color-primary-on);
+    font-weight: var(--vui-font-weight-semibold);
+  }
+  /* Previous / next, with words */
+  .vui-page[data-step] {
+    gap: var(--vui-space-1);
+    grid-auto-flow: column;
+  }
+  /* the arrow points the way the pages run */
+  .vui-page-arrow:dir(rtl) {
+    scale: -1 1;
+  }
+  /* On the first and last page: shown so the row keeps its place, hidden from screen readers */
+  .vui-page:is([data-disabled], [aria-disabled='true']) {
+    color: var(--vui-color-text-muted);
+    opacity: 0.6;
+    pointer-events: none;
+  }
+  .vui-page-gap {
+    min-inline-size: 24px;
+    text-align: center;
+    color: var(--vui-color-text-muted);
+  }
+  .vui-page:focus-visible {
+    outline: 2px solid var(--vui-color-focus);
+    outline-offset: 2px;
+  }
+  @media (forced-colors: active) {
+    .vui-page[aria-current='page'] {
+      border-color: Highlight;
+    }
+    .vui-page:is([data-disabled], [aria-disabled='true']) {
+      color: GrayText;
+    }
+  }

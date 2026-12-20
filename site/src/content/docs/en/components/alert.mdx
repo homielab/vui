@@ -1,0 +1,40 @@
+---
+title: "Alert"
+description: "A message that stays on the page: information, success, warning, error."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+A message that stays on the page: information, success, warning, error.
+
+<Preview stack code={`<div class="vui-alert"><p class="vui-alert-title"><span class="vui-sr-only">Info: </span>An update is available</p><p class="vui-alert-text">The Vạn family tree has 3 new members in the 6th generation.</p></div>
+<div class="vui-alert" data-tone="success"><p class="vui-alert-title"><span class="vui-sr-only">Success: </span>Changes saved</p></div>
+<div class="vui-alert" data-tone="accent"><p class="vui-alert-title"><span class="vui-sr-only">Warning: </span>Photo storage almost full</p><p class="vui-alert-text">120 MB left. Upgrade to keep unlimited photos.</p><div class="vui-alert-actions"><button class="vui-btn" data-variant="accent" data-size="sm" type="button">Upgrade</button></div></div>
+<div class="vui-alert" data-tone="danger"><p class="vui-alert-title"><span class="vui-sr-only">Error: </span>Couldn't save</p><p class="vui-alert-text">You're offline. Your changes are kept on this device and will save when you're back online.</p></div>`} />
+
+## Guidelines
+
+- `data-tone`: `info` (default), `success`, `accent` (the warning), `danger`. There is no `warning` value.
+- Four tones, each with its own icon: never colour alone. The icon has no words, so the title starts with hidden `vui-sr-only` text ("Error: ", "Warning: "…); React adds it, change it with `toneLabel`.
+- Only an alert that appears while the page is open (after saving, on an error) takes a role: `danger` uses `role="alert"` so screen readers announce it at once, the others `role="status"` (React: `live`). An alert that is there when the page loads gets no role: it would not be read, only add noise.
+- The title says what happened; the next line says what to do. Errors don't apologise and are never vague.
+- For a message that comes and goes, use Toast.
+- Shape: eave corners (`--vui-mai-radius-md`).
+
+## React
+
+```tsx
+import { Alert } from '@/components/ui/alert'
+
+<Alert tone='danger' live title="Couldn't save">
+  You're offline. Your changes are kept on this device and will save when you're back online.
+</Alert>
+```
+
+- `tone`: `info` (default), `success`, `accent`, `danger`. The warning tone is called `accent` (the gold of the palette), not `warning`.
+- Alert has no words of its own, so nothing to translate: the title and the text are yours.
+
+Install: `npx shadcn add @vui/alert`. See [React](/en/react/).
+
+<PropsTable name="alert" lang="en" />

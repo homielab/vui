@@ -1,0 +1,53 @@
+---
+title: "Empty state"
+description: "Empty state cho chỗ chưa có dữ liệu: nói vì sao trống và chỉ cách bắt đầu."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+import { lotusSvg } from '../../../../../src/lotus/lotus.mjs'
+
+export const lotus = lotusSvg({ ink: 'currentColor', ground: 'var(--vui-lotus-ground)', detail: 'icon', attrs: ' class="vui-lotus" aria-hidden="true"' })
+
+Chưa có gì ở đây, và cách bắt đầu.
+
+<Preview code={`<div class="vui-empty">
+  <div class="vui-empty-art" aria-hidden="true">${lotus}</div>
+  <h3 class="vui-empty-title">Cây gia phả còn trống</h3>
+  <p class="vui-empty-text">"Cây có cội, nước có nguồn." Bắt đầu từ người xa nhất bạn biết.</p>
+  <div class="vui-empty-actions"><button class="vui-btn" data-variant="primary" type="button">Thêm thành viên đầu tiên</button><button class="vui-btn" data-variant="quiet" type="button">Nhập từ tệp</button></div>
+</div>`} shown={`<div class="vui-empty">
+  <div class="vui-empty-art" aria-hidden="true"><!-- dist/lotus-icon.svg, inline --></div>
+  <h3 class="vui-empty-title">Cây gia phả còn trống</h3>
+  <p class="vui-empty-text">"Cây có cội, nước có nguồn." Bắt đầu từ người xa nhất bạn biết.</p>
+  <div class="vui-empty-actions"><button class="vui-btn" data-variant="primary" type="button">Thêm thành viên đầu tiên</button><button class="vui-btn" data-variant="quiet" type="button">Nhập từ tệp</button></div>
+</div>`} />
+
+## Hướng dẫn
+
+- Nói rõ vì sao trống và việc đầu tiên nên làm. Một nút chính, tối đa thêm một nút phụ.
+- Hoa sen nhỏ (bản giản lược) làm hình mặc định; có thể thay bằng họa tiết hợp nội dung. Hình chỉ để trang trí: `.vui-empty-art` có `aria-hidden="true"`.
+- Ca dao, tục ngữ hợp ở đây (màn trống, màn chào), không hợp ở thông báo lỗi.
+- Kết quả tìm kiếm rỗng: nói đã tìm gì, gợi ý cách tìm khác.
+- Hình dáng: một đường mái đỏ son ngắn trên tiêu đề (trang trí, chế độ tương phản cao bỏ đi).
+
+## React
+
+```tsx
+import { Button } from '@/components/ui/button'
+import { EmptyState } from '@/components/ui/empty-state'
+
+<EmptyState
+  title='Cây gia phả còn trống'
+  description='"Cây có cội, nước có nguồn." Bắt đầu từ người xa nhất bạn biết.'
+  actions={<Button>Thêm thành viên đầu tiên</Button>}
+/>
+```
+
+- `headingLevel` (2, 3 hoặc 4; mặc định 3) đặt cấp tiêu đề cho khớp dàn ý của trang.
+- `art` thay bông sen nhỏ (trang trí, ẩn với trình đọc màn hình); `null` để không có hình.
+- Không có chữ sẵn nên không có nhãn cần đổi.
+
+Cài: `npx shadcn add @vui/empty-state`. Xem [React](/react/).
+
+<PropsTable name="empty-state" />

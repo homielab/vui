@@ -1,0 +1,206 @@
+  /* Timeline: events in the order they happened, like the generations a gia phả writes down one
+     after another, or the rebuildings a đình records on its steles.
+     <ol class="vui-timeline" aria-label="Các đời họ Nguyễn">
+       <li class="vui-timeline-item" data-status="done">
+         <span class="vui-timeline-marker" aria-hidden="true"></span>
+         <div class="vui-timeline-content">
+           <time class="vui-timeline-time">1802</time>
+           <p class="vui-timeline-title">Đời thứ nhất</p>
+           <p class="vui-timeline-text">…</p>
+         </div>
+       </li>
+       <li class="vui-timeline-item" aria-current="true">…</li>
+     </ol>
+     data-status="done" for what has passed, aria-current="true" for now, nothing for what is to come.
+     data-orientation="horizontal" runs it left to right; data-align="alternate" puts the content on
+     both sides of the line in turn (one side again when the timeline is narrower than 32rem; a
+     horizontal one runs top to bottom then). After the title of a passed event goes
+     <span class="vui-sr-only">, đã qua</span>: the filled dot is only seen.
+     The marker cell draws the dot (::before) and the line to the next one (::after). */
+  .vui-timeline {
+    --vui-timeline-dot: 14px;
+    /* where the dot sits from the top of its item: centred on the first line of small text */
+    --vui-timeline-dot-top: 3px;
+    /* A size container cannot take its width from its content, so it fills its parent */
+    container: vui-timeline / inline-size;
+    box-sizing: border-box;
+    inline-size: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .vui-timeline-item {
+    display: grid;
+    grid-template-columns: 16px minmax(0, 1fr);
+    column-gap: var(--vui-space-3);
+    margin: 0;
+    color: var(--vui-color-text-muted);
+  }
+  .vui-timeline-marker {
+    position: relative;
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .vui-timeline-marker::before {
+    content: '';
+    position: absolute;
+    inset-block-start: var(--vui-timeline-dot-top);
+    inset-inline-start: calc(50% - var(--vui-timeline-dot) / 2);
+    box-sizing: border-box;
+    inline-size: var(--vui-timeline-dot);
+    block-size: var(--vui-timeline-dot);
+    border: 2px solid var(--vui-color-border-strong);
+    border-radius: var(--vui-mai-radius-xs);
+  }
+  /* The beam to the next dot, stopping 4px short of both */
+  .vui-timeline-item:not(:last-child) > .vui-timeline-marker::after {
+    content: '';
+    position: absolute;
+    inset-block: calc(var(--vui-timeline-dot-top) + var(--vui-timeline-dot) + 4px) calc(4px - var(--vui-timeline-dot-top));
+    inset-inline-start: calc(50% - 1px);
+    border-inline-start: 2px solid var(--vui-color-border-strong);
+  }
+  .vui-timeline-content {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--vui-space-1);
+    min-inline-size: 0;
+    padding-block-end: var(--vui-space-5);
+    overflow-wrap: anywhere;
+  }
+  .vui-timeline-item:last-child > .vui-timeline-content {
+    padding-block-end: 0;
+  }
+  .vui-timeline-content > * {
+    margin: 0;
+  }
+  .vui-timeline-time {
+    color: var(--vui-color-text-muted);
+    font-size: var(--vui-font-size-small);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+  }
+  .vui-timeline-title {
+    color: var(--vui-color-text-default);
+    font-size: var(--vui-font-size-body);
+    font-weight: var(--vui-font-weight-semibold);
+    line-height: 1.4;
+  }
+  .vui-timeline-text {
+    font-size: var(--vui-font-size-body);
+    line-height: 1.5;
+  }
+
+  /* Passed: a cinnabar dot, and the beam to the next one */
+  .vui-timeline-item[data-status='done'] > .vui-timeline-marker::before {
+    border-color: var(--vui-color-primary-default);
+    background: var(--vui-color-primary-default);
+  }
+  .vui-timeline-item[data-status='done'] > .vui-timeline-marker::after {
+    border-color: var(--vui-color-primary-default);
+  }
+  /* Now: the filled dot with a ring around it */
+  .vui-timeline-item[aria-current]:not([aria-current='false']) > .vui-timeline-marker::before {
+    border-color: var(--vui-color-primary-default);
+    background: var(--vui-color-primary-default);
+    outline: 2px solid var(--vui-color-primary-default);
+    outline-offset: 2px;
+  }
+  .vui-timeline-item[aria-current]:not([aria-current='false']) .vui-timeline-title {
+    color: var(--vui-color-primary-default);
+  }
+
+  /* Alternate: the line in the middle, content on the end side, then the start side */
+  .vui-timeline[data-align='alternate'] > .vui-timeline-item {
+    grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1fr);
+  }
+  .vui-timeline[data-align='alternate'] > .vui-timeline-item > .vui-timeline-marker {
+    grid-column: 2;
+  }
+  .vui-timeline[data-align='alternate'] > .vui-timeline-item > .vui-timeline-content {
+    grid-column: 3;
+  }
+  .vui-timeline[data-align='alternate'] > .vui-timeline-item:nth-child(even) > .vui-timeline-content {
+    grid-column: 1;
+    text-align: end;
+  }
+  @container vui-timeline (max-width: 32rem) {
+    .vui-timeline[data-align='alternate'] > .vui-timeline-item {
+      grid-template-columns: 16px minmax(0, 1fr);
+    }
+    .vui-timeline[data-align='alternate'] > .vui-timeline-item > .vui-timeline-marker {
+      grid-column: 1;
+    }
+    .vui-timeline[data-align='alternate'] > .vui-timeline-item > .vui-timeline-content,
+    .vui-timeline[data-align='alternate'] > .vui-timeline-item:nth-child(even) > .vui-timeline-content {
+      grid-column: 2;
+      text-align: start;
+    }
+  }
+
+  /* Horizontal: one column per item, the rows shared (subgrid) so every dot sits on one line.
+     Narrower than 32rem it stands up again: each item takes the three rows of the first column. */
+  .vui-timeline[data-orientation='horizontal'] {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-template-rows: auto calc(var(--vui-timeline-dot) + 2 * var(--vui-timeline-dot-top)) auto;
+  }
+  .vui-timeline[data-orientation='horizontal'] > .vui-timeline-item {
+    grid-column: 1;
+    grid-row: span 3;
+  }
+  @container vui-timeline (min-width: 32.01rem) {
+    .vui-timeline[data-orientation='horizontal'] > .vui-timeline-item {
+      grid-column: auto;
+      grid-row: 1 / -1;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: subgrid;
+      column-gap: 0;
+    }
+    .vui-timeline[data-orientation='horizontal'] > .vui-timeline-item > .vui-timeline-marker {
+      grid-column: 1;
+      grid-row: 2;
+    }
+    .vui-timeline[data-orientation='horizontal'] .vui-timeline-marker::before {
+      inset-inline-start: 0;
+    }
+    .vui-timeline[data-orientation='horizontal'] > .vui-timeline-item:not(:last-child) > .vui-timeline-marker::after {
+      inset-block: calc(50% - 1px) auto;
+      inset-inline: calc(var(--vui-timeline-dot) + 4px) 4px;
+      border-inline-start: 0;
+      border-block-start: 2px solid var(--vui-color-border-strong);
+    }
+    .vui-timeline[data-orientation='horizontal'] > .vui-timeline-item[data-status='done'] > .vui-timeline-marker::after {
+      border-color: var(--vui-color-primary-default);
+    }
+    .vui-timeline[data-orientation='horizontal'] > .vui-timeline-item > .vui-timeline-content {
+      grid-column: 1;
+      grid-row: 3;
+      padding-block: var(--vui-space-2) 0;
+      padding-inline-end: var(--vui-space-3);
+    }
+    .vui-timeline[data-orientation='horizontal'][data-align='alternate'] > .vui-timeline-item:nth-child(even) > .vui-timeline-content {
+      grid-column: 1;
+      grid-row: 1;
+      align-self: end;
+      padding-block: 0 var(--vui-space-2);
+      text-align: start;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .vui-timeline-item[data-status='done'] > .vui-timeline-marker::before {
+      forced-color-adjust: none;
+      border-color: CanvasText;
+      background: CanvasText;
+    }
+    .vui-timeline-item[aria-current]:not([aria-current='false']) > .vui-timeline-marker::before {
+      forced-color-adjust: none;
+      border-color: Highlight;
+      background: Highlight;
+      outline-color: Highlight;
+    }
+  }

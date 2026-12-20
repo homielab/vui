@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stat",
+  "title": "Stat",
+  "description": "One figure at a glance: a label, a big value, a trend in words; a group with dividers.",
+  "registryDependencies": [
+    "@vui/vui-lib"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/stat.tsx",
+      "content": "'use client'\n\nimport { createContext, useContext, type ComponentProps, type ReactNode } from 'react'\n\nimport { cx } from '@/registry/vui/lib/vui'\n\nconst InGroup = createContext(false)\n\nexport interface StatsProps extends ComponentProps<'dl'> {\n  orientation?: 'horizontal' | 'vertical'\n}\n\n/** A row of Stat on one tray, with dividers; it wraps on narrow screens. */\nexport function Stats({ orientation = 'horizontal', className, ...props }: StatsProps) {\n  return (\n    <InGroup.Provider value={true}>\n      <dl\n        className={cx('vui-stats', className)}\n        data-orientation={orientation === 'vertical' ? 'vertical' : undefined}\n        {...props}\n      />\n    </InGroup.Provider>\n  )\n}\n\nexport type StatTrend = 'up' | 'down' | 'flat'\n\nconst TREND_TEXT: Record<StatTrend, string> = { up: 'Tăng', down: 'Giảm', flat: 'Không đổi' }\n\nexport interface StatProps extends Omit<ComponentProps<'div'>, 'title'> {\n  label: ReactNode\n  value: ReactNode\n  /** A line under the value; it follows the trend when there is one. */\n  description?: ReactNode\n  trend?: StatTrend\n  /** How much it changed, read after the trend word: '8%' → \"Tăng 8%\". */\n  change?: ReactNode\n  /** The word for the trend; defaults to \"Tăng\", \"Giảm\", \"Không đổi\". */\n  trendText?: string\n  /** Decoration at the top end; hidden from screen readers. */\n  icon?: ReactNode\n}\n\n/** One figure: a label, a big value, an optional trend in words and a line under it. */\nexport function Stat({\n  label,\n  value,\n  description,\n  trend,\n  change,\n  trendText,\n  icon,\n  className,\n  ...props\n}: StatProps) {\n  const inGroup = useContext(InGroup)\n  const body = (\n    <>\n      <dt className='vui-stat-label'>\n        {label}\n        {icon && (\n          <span className='vui-stat-icon' aria-hidden='true'>\n            {icon}\n          </span>\n        )}\n      </dt>\n      <dd className='vui-stat-value'>{value}</dd>\n      {(trend || description) && (\n        <dd className='vui-stat-desc'>\n          {trend && (\n            <span className='vui-stat-trend' data-trend={trend}>\n              {trendText ?? TREND_TEXT[trend]}\n              {change != null && <> {change}</>}\n            </span>\n          )}\n          {trend && description && ' '}\n          {description}\n        </dd>\n      )}\n    </>\n  )\n  if (inGroup)\n    return (\n      <div className={cx('vui-stat', className)} {...props}>\n        {body}\n      </div>\n    )\n  return (\n    <dl className={cx('vui-stat', className)} {...(props as ComponentProps<'dl'>)}>\n      {body}\n    </dl>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

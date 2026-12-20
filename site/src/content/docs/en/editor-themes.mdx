@@ -1,0 +1,61 @@
+---
+title: "VS Code, Zed and terminals"
+description: "Men Ngọc and Sơn Mài for VS Code, Zed, Ghostty, Kitty, Alacritty, WezTerm, Windows Terminal and iTerm2."
+---
+
+import ThemePreview from '../../../components/ThemePreview.astro'
+
+Two themes for VS Code, Zed and six terminals, generated from Vietnam UI tokens. Keywords in cinnabar, strings in rice green, numbers in gold, functions in indigo, types in jade; the active tab carries a cinnabar stripe like a seal. Every syntax colour reaches 4.5:1 on the editor.
+
+## Vietnam UI Men Ngọc
+
+<ThemePreview theme="light" />
+
+## Vietnam UI Sơn Mài
+
+<ThemePreview theme="dark" />
+
+## VS Code
+
+Search **Vietnam UI** in the Extensions view, or install from the [Marketplace](https://marketplace.visualstudio.com/items?itemName=homielab.vietnam-ui):
+
+```sh
+code --install-extension homielab.vietnam-ui
+```
+
+Choose **Preferences: Color Theme**. To follow the OS:
+
+```json title="settings.json"
+{
+  "window.autoDetectColorScheme": true,
+  "workbench.preferredLightColorTheme": "Vietnam UI Men Ngọc",
+  "workbench.preferredDarkColorTheme": "Vietnam UI Sơn Mài"
+}
+```
+
+## Zed
+
+Copy `themes/zed/vietnam-ui.json` to `~/.config/zed/themes/`, then run **theme selector: toggle** and pick a theme. To follow the OS:
+
+```json title="settings.json"
+{
+  "theme": {
+    "mode": "system",
+    "light": "Vietnam UI Men Ngọc",
+    "dark": "Vietnam UI Sơn Mài"
+  }
+}
+```
+
+## Terminal
+
+The files are in `themes/terminal/`:
+
+- **Ghostty** (`ghostty/vui-men-ngoc`, `vui-son-mai`): copy to `~/.config/ghostty/themes/`, then `theme = light:vui-men-ngoc,dark:vui-son-mai`
+- **Kitty** (`kitty/*.conf`): copy to `~/.config/kitty/themes/`, then `kitty +kitten themes`
+- **Alacritty** (`alacritty/*.toml`): in `alacritty.toml`, add `import = ["~/.config/alacritty/vui-son-mai.toml"]` under `[general]`
+- **WezTerm** (`wezterm/*.toml`): copy to `~/.config/wezterm/colors/`, then `config.color_scheme = 'Vietnam UI Sơn Mài'`
+- **Windows Terminal** (`windows-terminal/*.json`): add to `"schemes"` in `settings.json`
+- **iTerm2** (`iterm2/*.itermcolors`): Settings → Profiles → Colors → Color Presets → Import
+
+ANSI colours: cinnabar, rice, gold, indigo, lotus, jade. Every colour but black reaches 4.5:1 on the terminal background.

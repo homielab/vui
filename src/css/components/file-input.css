@@ -1,0 +1,110 @@
+/* @requires _field */
+  /* File input: the native <input type="file">, its button drawn like a secondary Button.
+     <input class="vui-file" type="file" id="anh" accept="image/*">
+     data-size="sm" for the small button. A drop zone wraps the real input:
+     <div class="vui-dropzone"><p class="vui-dropzone-text">Kéo ảnh vào đây, hoặc</p><input class="vui-file" …></div>
+     Dropping onto the input itself needs no script; for the whole zone, a few lines set
+     data-dragging and hand the dropped files to the input. */
+  .vui-file {
+    box-sizing: border-box;
+    max-inline-size: 100%;
+    border-radius: var(--vui-mai-radius-md);
+    color: var(--vui-color-text-muted);
+    font: inherit;
+    font-size: var(--vui-font-size-small);
+    cursor: pointer;
+  }
+  .vui-file::file-selector-button {
+    box-sizing: border-box;
+    min-block-size: var(--vui-size-control-md);
+    margin-inline-end: var(--vui-space-3);
+    padding-block: 0;
+    padding-inline: var(--vui-space-4);
+    border: 1px solid var(--vui-color-border-strong);
+    border-radius: var(--vui-mai-radius-md);
+    background: var(--vui-color-bg-raised);
+    box-shadow: inset 0 -2px 0 var(--vui-color-border-strong);
+    color: var(--vui-color-text-default);
+    font: inherit;
+    font-size: var(--vui-font-size-body);
+    font-weight: var(--vui-font-weight-semibold);
+    cursor: inherit;
+    transition: background-color var(--vui-duration-fast) ease;
+  }
+  .vui-file:hover::file-selector-button {
+    background: var(--vui-color-bg-sunken);
+  }
+  .vui-file:focus-visible {
+    outline: 2px solid var(--vui-color-focus);
+    outline-offset: 2px;
+  }
+  .vui-file[data-size='sm']::file-selector-button {
+    min-block-size: var(--vui-size-control-sm);
+    padding-inline: var(--vui-space-3);
+    border-radius: var(--vui-mai-radius-sm);
+    font-size: var(--vui-font-size-small);
+  }
+  .vui-file[data-size='sm'] {
+    border-radius: var(--vui-mai-radius-sm);
+  }
+  .vui-file:disabled {
+    cursor: not-allowed;
+  }
+  .vui-file:disabled::file-selector-button {
+    border-color: var(--vui-color-border-default);
+    border-style: dashed;
+    background: var(--vui-color-bg-sunken);
+    box-shadow: none;
+    color: var(--vui-color-text-muted);
+  }
+  .vui-file:is([aria-invalid='true'], :user-invalid)::file-selector-button,
+  .vui-field[data-invalid] .vui-file::file-selector-button {
+    border-color: var(--vui-color-danger-default);
+    box-shadow: inset 0 -2px 0 var(--vui-color-danger-default);
+  }
+
+  /* Drop zone: an open document chest; dashed until something is dragged over it */
+  .vui-dropzone {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--vui-space-3);
+    padding: var(--vui-space-6) var(--vui-space-5);
+    border: 1.5px dashed var(--vui-color-border-strong);
+    border-radius: var(--vui-mai-radius-lg);
+    background: var(--vui-color-bg-sunken);
+    color: var(--vui-color-text-muted);
+    text-align: center;
+  }
+  .vui-dropzone-text {
+    margin: 0;
+    font-size: var(--vui-font-size-body);
+    color: var(--vui-color-text-default);
+  }
+  .vui-dropzone[data-dragging] {
+    border-style: solid;
+    border-color: var(--vui-color-primary-default);
+    background: var(--vui-color-primary-soft);
+  }
+  .vui-field[data-invalid] .vui-dropzone,
+  .vui-dropzone:has(.vui-file:is([aria-invalid='true'], :user-invalid)) {
+    border-color: var(--vui-color-danger-default);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vui-file::file-selector-button {
+      transition: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .vui-file::file-selector-button {
+      box-shadow: none;
+    }
+    .vui-file:focus-visible {
+      outline-color: Highlight;
+    }
+    .vui-dropzone[data-dragging] {
+      border-color: Highlight;
+    }
+  }

@@ -1,0 +1,60 @@
+---
+title: "Drawer"
+description: "A panel from an edge of the screen: filters, the details of a row, settings on a phone."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+A panel from an edge of the screen: filters, the details of a row, settings on a phone.
+
+<Preview stack code={`<div class="vui-drawer" role="dialog" aria-labelledby="drw-t" style="width:100%;max-width:340px">
+  <h2 class="vui-dialog-title" id="drw-t">Filter people</h2>
+  <label class="vui-check"><input class="vui-checkbox" type="checkbox" checked> <span>Living</span></label>
+  <label class="vui-check"><input class="vui-checkbox" type="checkbox"> <span>Deceased</span></label>
+  <div class="vui-drawer-actions"><button class="vui-btn" data-variant="quiet" type="button">Clear filters</button><button class="vui-btn" data-variant="primary" type="button">Show 24 people</button></div>
+  <button class="vui-btn vui-dialog-close" data-variant="quiet" data-size="sm" data-icon type="button" aria-label="Close"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+</div>`} />
+
+Live (a sheet from the bottom):
+
+<Preview code={`<button class="vui-btn" data-variant="secondary" type="button" onclick="this.nextElementSibling.showModal()">Open filters</button>
+<dialog class="vui-drawer" data-side="bottom" closedby="any" aria-labelledby="drw-live">
+  <h2 class="vui-dialog-title" id="drw-live">Filter people</h2>
+  <label class="vui-check"><input class="vui-checkbox" type="checkbox" checked> <span>Living</span></label>
+  <label class="vui-check"><input class="vui-checkbox" type="checkbox"> <span>Deceased</span></label>
+  <form method="dialog" class="vui-drawer-actions"><button class="vui-btn" data-variant="primary">Show 24 people</button></form>
+  <form method="dialog"><button class="vui-btn vui-dialog-close" data-variant="quiet" data-size="sm" data-icon aria-label="Close"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></form>
+</dialog>`} />
+
+## Guidelines
+
+- `data-side`: `end` (default, the right in left-to-right text) for details and filters on wide screens; `start` at the start edge; `bottom` (a sheet) on phones. `right` and `left` keep their edge whatever the text direction.
+- At most 26rem wide; long content scrolls inside.
+- The confirming button (Apply, Save) sits in the footer (`.vui-drawer-actions`), always visible.
+- The title and close button share Dialog's classes: `.vui-dialog-title`, `.vui-dialog-close`.
+- Works like Dialog: focus stays inside, Esc closes, `closedby="any"` also closes it on a click on the backdrop, the page behind does not scroll. It slides in from its edge and back out on close.
+- Shape: eave corners on the free edge (the large one at the top or bottom-right, the small one opposite), following the edge it sits on and the writing direction.
+
+## React
+
+```tsx
+import { Drawer, DrawerContent, DrawerActions, DrawerTitle, DrawerTrigger } from '@/components/ui/drawer'
+
+<Drawer>
+  <DrawerTrigger render={<Button variant='secondary'>Filter</Button>} />
+  <DrawerContent side={isPhone ? 'bottom' : 'end'} closeLabel='Close'>
+    <DrawerTitle>Filter people</DrawerTitle>
+    {/* … */}
+    <DrawerActions><Button>Show 24 people</Button></DrawerActions>
+  </DrawerContent>
+</Drawer>
+```
+
+- `side`: `end` (default), `start`, `bottom`, `right`, `left`. These are not Popover's `side` values (`top`, `inline-start`…): a drawer has no `top`, and `end` / `start` follow the text direction. `DrawerDescription` is optional.
+- No swipe to close: it closes by Esc, the close button or a click on the backdrop.
+- The default label is Vietnamese: `closeLabel` renames the close button (default "Đóng"); `null` leaves it out. `DrawerActions` takes any `<div>` props.
+
+Install: `npx shadcn add @vui/drawer`. See [React](/en/react/).
+
+<PropsTable name="drawer" lang="en" />

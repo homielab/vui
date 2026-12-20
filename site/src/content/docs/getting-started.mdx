@@ -1,0 +1,113 @@
+---
+title: "Cài đặt"
+description: "Cài Vietnam UI và dùng với CSS, Tailwind hoặc React."
+---
+
+import { Tabs, TabItem, Steps, Aside } from '@astrojs/starlight/components'
+import CssSizes from '../../components/CssSizes.astro'
+
+Vietnam UI (`vui`) gồm token, CSS, theme Tailwind, họa tiết và component React. Chọn phần bạn cần.
+
+<Aside type="note">Vietnam UI chưa có trên npm: cài thẳng từ GitHub. Thêm `#<tag>` (ví dụ `#v0.3.0`) để ghim một phiên bản.</Aside>
+
+## Cài package
+
+```sh
+npm install github:homielab/vui
+```
+
+Script `prepare` tự build thư mục `dist/` khi cài.
+
+## Dùng
+
+<Tabs syncKey="stack">
+<TabItem label="Tailwind CSS v4">
+
+```css
+/* app.css: khai báo thứ tự layer trước, để class Tailwind thắng VUI */
+@layer theme, base, vui, components, utilities;
+@import 'tailwindcss';
+@import '@homielab/vui/vui.css';
+@import '@homielab/vui/patterns.css';
+@import '@homielab/vui/tailwind.css';
+```
+
+```html
+<main class="bg-canvas text-ink">
+  <a class="vui-btn" data-variant="primary" href="/gia-pha">Xem gia phả</a>
+  <p class="text-ink-muted">Cập nhật hôm qua</p>
+</main>
+```
+
+</TabItem>
+<TabItem label="CSS">
+
+```html
+<link rel="stylesheet" href="/node_modules/@homielab/vui/dist/vui.css" />
+<link rel="stylesheet" href="/node_modules/@homielab/vui/dist/patterns.css" />
+
+<button class="vui-btn" data-variant="primary">Lưu thay đổi</button>
+```
+
+</TabItem>
+<TabItem label="React">
+
+```sh
+npx shadcn add @vui/button @vui/seal @vui/lotus
+```
+
+Cấu hình registry `@vui`: xem [React](/react/).
+
+</TabItem>
+</Tabs>
+
+## Chỉ lấy component cần dùng
+
+`vui.css` chứa mọi component. Trang chỉ dùng vài component thì import `tokens.css`, `base.css` (bỏ nếu trang đã có kiểu chữ và nền riêng, như `components.css`) rồi từng file trong `components/`, tên file trùng tên trang component:
+
+```css
+@import '@homielab/vui/tokens.css';
+@import '@homielab/vui/base.css';
+@import '@homielab/vui/components/button.css';
+@import '@homielab/vui/components/input.css';
+@import '@homielab/vui/components/dialog.css';
+```
+
+Mỗi file tự import phần nó cần (`dialog.css` kéo theo `button.css`; file bắt đầu bằng `_` là phần dùng chung), nên thứ tự các dòng không quan trọng và giao diện giống hệt `vui.css`. Vite, PostCSS và Lightning CSS chỉ lấy phần dùng chung một lần; Tailwind CSS v4 và thẻ `<link>` thuần lặp lại nó, giao diện vẫn đúng, dung lượng sau gzip gần như không tăng. Motif nằm ở `patterns.css`. Component React (`@vui`) không đổi: import CSS của những component bạn đã thêm.
+
+<details>
+<summary>Dung lượng từng file</summary>
+
+<CssSizes />
+
+</details>
+
+## Font
+
+Vietnam UI khai báo font nhưng không tự tải, để chạy được offline và trong extension.
+
+```sh
+npm install @fontsource/be-vietnam-pro @fontsource-variable/alegreya
+```
+
+```js
+import '@fontsource/be-vietnam-pro/400.css'
+import '@fontsource/be-vietnam-pro/600.css'
+import '@fontsource-variable/alegreya'
+```
+
+Với Next.js, dùng `next/font/google`: xem [Sáng và tối](/theming/#nextjs-app-router).
+
+## Sáng và tối
+
+<Steps>
+
+1. Thêm script khởi tạo vào `<head>` để không nháy sai theme. Mã ở trang [Sáng và tối](/theming/).
+2. Đổi theme bằng `document.documentElement.dataset.theme = 'dark'`, hoặc dùng component `ThemeToggle`.
+
+</Steps>
+
+## Tiếp theo
+
+- Đọc [Nguyên tắc](/principles/) trước khi thiết kế.
+- Xem [Màu sắc](/colors/) và [Token](/tokens/).

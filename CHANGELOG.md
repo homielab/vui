@@ -1,0 +1,231 @@
+# Changelog
+
+All notable changes to Vietnam UI. The project follows [Semantic Versioning](https://semver.org/); while it is 0.x, a minor version may break. Token names and `vui-*` class names are public API: renaming one is a breaking change.
+
+## Unreleased
+
+- The repository is public: install with `npm install github:homielab/vui` and add React components from `https://vui.homielab.com/r/`, no GitHub token needed.
+- Docs: pages load faster on phones: smaller copies of the origin photos for narrow screens, and photos, share pictures and the registry are cached.
+- Docs: two guides, Traditional Vietnamese colours (nine hues with hex and OKLCH to copy, and the object each comes from) and UI for Vietnamese text (stacked marks, line height, fonts, Unicode, truncation); every component page ends with three related components.
+- New: chart colours: eight series colours `--vui-color-chart-1`…`8`, a sequential scale `chart-seq-1`…`5` and a diverging scale `chart-div-1`…`5`, drawn from the nine hues in both themes; each reaches 3:1 on every background and neighbours stay apart with red-green colour blindness. In Tailwind (`fill-chart-1`…), `tokens.js` and the skill. Docs page: Chart colours, with column, line and donut charts in plain SVG, each with a data table, and how to use the colours in Recharts and Chart.js.
+- Docs: a Customise page to pick the primary and accent among the nine hues, the roof corners and the base text size, see the sample screen change in both themes, read AA warnings, and copy the CSS (and the Tailwind `globals.css`) that overrides the tokens.
+- Fix: a long name in `Navbar` shrinks and ends in "…" instead of running under the buttons in a narrow bar; the end buttons keep their size. With a logo, wrap the name in a `<span>`.
+- New: four motifs from real objects: `trong-dong` (the star and rings of a Đông Sơn drum face), `trong-dong-dai` (its ring of Lạc birds as a band), `gach-bong` (cement floor tiles) and `tho-cam` (woven brocade diamonds), in `patterns.css`, `dist/patterns/` and the React `Motif`; the Motifs page shows each beside a photo of the object.
+- Docs: origin stories with real photos (source and licence credited) on the Calendar, Countdown, Rating, Chat bubble, Progress, Stat and Timeline pages, each saying what is stylised; the Origins page gains "From object to component" linking to them.
+- Docs: live React examples next to their source on the Dialog (with Alert dialog), Toast, Combobox and Date picker pages; follow the theme switch at the top of the page. Only these pages load React.
+- New: load only the components a page uses: `tokens.css`, `base.css` and one file per component (`@homielab/vui/components/button.css`…), each bringing the shared parts it needs and looking exactly as in `vui.css`. The installation page lists the size of each file.
+- New: tokens for native apps and Figma, built with the CSS in both themes: SwiftUI (`dist/swift/VuiTokens.swift`, colours follow light / dark), Android `values` + `values-night` colours and dimens, a Jetpack Compose file, `@homielab/vui/tokens.js` with TypeScript types for React Native, and two Figma variable files (one per mode). Docs page: Native apps and Figma.
+- New: `Aura` rings one block in gold leaf, `Hover 3D` tilts a card towards the pointer with no script, and `TextRotate` turns one word of a sentence like a trotting-horse lantern; all three keep still with reduced motion.
+- New: `Command`, a command palette: ⌘K / Ctrl+K opens a dialog to search grouped commands, typing without Vietnamese marks still finds them ("ha noi" finds "Hà Nội"), with shortcuts, empty and loading states. Plain HTML is a native `<dialog>` with a short script in the docs.
+- New: `ContextMenu` opens the actions for one thing on the thing itself (right click, long press, the menu key), with Dropdown menu's items; `PreviewCard` shows a glance at what a link leads to; `ScrollArea` scrolls with thin bars in the theme's colours and still by keyboard; `Collapsible` opens one region under its button (`<details>` in plain HTML).
+- New: `Tree` view for nested items such as a family tree or folders: open and close branches, select one or several (controlled or not), and the full keyboard of the WAI-ARIA tree pattern, typing without Vietnamese marks included. Plain HTML is nested `<details>`, or a short script in the docs for the full keyboard.
+- New: `Table` sorts by column (you sort the data, it shows the order), selects rows with checkboxes and a mixed select-all, keeps its header and first column in view while scrolling, and has empty and loading rows.
+- New: three app screens to copy, as plain HTML or React blocks: a `Dashboard` overview, an `AppShell` whose side menu folds to icons and becomes a drawer on phones, and a `DataTable` with search (without Vietnamese marks too), a filter, sorting by given name, row selection and pages. Docs page: App screens.
+- New: the middle of a landing page, to copy as plain HTML or React blocks: `Features` (points with an icon or a numbered seal), `Pricing` (plans, one picked out, and a comparison table screen readers read cell by cell), `Testimonials` (quotes in `<figure>` / `<blockquote>` with an avatar) and `Cta` (a band on a motif); `Landing` puts them together with Navbar, Hero and Footer. Docs page: Landing page.
+
+## 0.3.0 - 2026-12-20
+
+- Fixed: a `DatePicker` with your own `error` let the form go with a wrongly typed date; it now stops the form as it does without `error`.
+- Fixed: `Switch` without an `id` and with a `hint` or `error` now has an id on its input, matching the note's. The FAB's actions keep clear of the side safe area in browsers without anchor positioning, and the FAB sits a full gap above the Dock's border. The React `Hero` block names its section by its title (`aria-labelledby`), as the HTML one does.
+- New: `Megamenu` takes `triggerProps` for its button; `Timeline` takes `labels={{ done }}` for all items at once, as Steps does.
+- Docs: the OTP sample script keeps the characters `pattern` allows (no longer digits only); the plain-HTML tabs script uses up / down for vertical tabs; the props tables print a union of function types in brackets, without repeated members.
+
+- **Breaking:** Button's kind, size and icon-only shape are attributes on `.vui-btn`, no longer classes; the old classes are gone, with no alias. In React, `<Button variant size>` is unchanged; `buttonClass()` is now `buttonProps()`, spread on the link: `<Link {...buttonProps({ variant: 'quiet' })}>`.
+
+  | Before | Now |
+  | --- | --- |
+  | `vui-btn vui-btn-primary` (`-secondary`, `-quiet`, `-accent`, `-danger`) | `vui-btn` + `data-variant="primary"` (`secondary`, `quiet`, `accent`, `danger`) |
+  | `vui-btn-sm`, `vui-btn-lg` | `data-size="sm"`, `data-size="lg"` |
+  | `vui-btn-icon` | `data-icon` |
+  | `className={buttonClass({ … })}` | `{...buttonProps({ … })}` |
+
+- **Breaking:** Tag, Seal and the inlay Divider follow: tone, size and variant are attributes, the old classes are gone. The React components are unchanged.
+
+  | Before | Now |
+  | --- | --- |
+  | `vui-tag vui-tag-success` (any tone) | `vui-tag` + `data-tone="success"` |
+  | `vui-seal vui-seal-sm`, `vui-seal-lg` | `vui-seal` + `data-size="sm"`, `data-size="lg"` |
+  | `vui-divider-inlay` | `vui-divider` + `data-variant="inlay"` |
+
+- **Breaking:** React names that differed from one component to the next are now the same everywhere. New: `RadioGroup` and `Rating` also take `onChange` (the radio's native event), as Slider does.
+
+  | Before | Now |
+  | --- | --- |
+  | `linkAs={Link}` on `Breadcrumb`, `Pagination` | `render={(props) => <Link {...props} />}` (or an element), like `render` elsewhere |
+  | `DrawerFooter`, `.vui-drawer-foot` | `DrawerActions`, `.vui-drawer-actions` |
+  | `PopoverText` | `PopoverDescription`, or a plain `<p className='vui-popover-text'>` |
+  | Steps: `status='error'`, `data-status="error"`, `labels.error` | `status='danger'`, `data-status="danger"`, `labels.danger` |
+
+- Docs site: the Open Graph pictures are palette PNGs, about a third of their old size (21 MB down to 6.5 MB for all pages).
+- Combobox and Number field: size `lg` (`data-size="lg"`, React `size='lg'`), 48px tall with 17px text, like Input and Select.
+- Nav menu, collapsed: an item without an icon shows the first letter of its label instead of an empty square, and the React items carry their label as `title`.
+- OTP in plain HTML: the examples no longer set `maxlength`, which cut a pasted `123 456` to `123 45`; a three-line script in the docs keeps the digits and the length. Hover gallery: no duplicate-key warning when the same picture is listed twice. Docs: the Countdown page says the new number comes down, as the animation does.
+- Docs: every component page ends its React section with a props table for each part it exports (prop, type, default, description), generated from the component's types so it can't fall behind the code. Props passed on to the element or to Base UI are named, not listed. The tables are also in `/llms-full.txt`.
+- New blocks: Hero (`@vui/hero`: a title, a line of text, one primary and one secondary button and the lotus; a motif behind the words or your own picture as options) and Footer (`@vui/footer`: the name with its seal, columns of links in one named `<nav>`, the copyright line). Both also as plain HTML on the Screens page, built from existing components and tokens only.
+- New components: Megamenu (a wide panel of links in columns opened from a Navbar item; a disclosure, not a menu), Dock (the bar of 3 to 5 places at the bottom of a phone screen, sticky and clear of the safe area) and FAB (a floating button for the main action, alone or opening a speed dial of labelled actions). Megamenu and the speed dial use the native `popover` attribute: they work in plain HTML without a script, Esc closes them and gives focus back to the button.
+- Tabs: a disabled `TabsTrigger` now looks disabled (Base UI marks it with `aria-disabled`, which the styles missed); `orientation='vertical'` / `data-orientation="vertical"` has a look, the roof line on the edge next to the panel. Breadcrumb links are 24px tall to press.
+- Timeline: a passed event says so to screen readers (`statusText`, default "đã qua"), `time` without `dateTime` is a `<span>`, and a horizontal timeline stands up when narrower than 32rem. Steps: `labels` on `Steps` sets the hidden status words once, `current` keeps `aria-current="step"` on a step with an error.
+- List: `chevron` prop; a `disabled` link row loses its `href` and clicks and carries `aria-disabled`; a current plain row has `aria-current="page"` like the others (was `"true"`).
+- **Changed:** `AccordionItem` wraps its title in an `<h3>` by default; set `headingLevel` for another level or `headingLevel={false}` for none.
+- Calendar: a `value`, `min` or `max` with a time of day (`new Date()`) now marks the right day, and a range its first day. The grid follows a controlled `value` to its month; new `month` (controlled, with `onMonthChange`), `weekStartsOn` and `labels` (every button name and lunar phrase can be replaced). Month and year buttons keep focus at `min` / `max`, their arrows flip right to left, and "today" moves on at midnight. Date picker passes `calendarLabels` on.
+- Forms: `<Input>` and `<Select>` inside a `<Join>` now join into one block (a `.vui-field` in `.vui-join`; its label stays for screen readers). Files dropped on a File input follow `accept` and `multiple`. Slider takes `hint` and `error`, and Slider and the Textarea count follow a form reset. Switch takes `hint` and `error`. A Radio group or Rating with an error also marks its radios and flowers; `required` shows the `*` mark on Checkbox, Radio group, Rating and OTP input. A disabled Select has the dashed border of a disabled Input. Checkbox and radio show `:user-invalid`.
+- New component: Date picker (a date typed by hand, day first as `dd/mm/yyyy`, or picked from a Calendar in a popover; one day or a range, min and max, a clear button, the lunar calendar as an option). The form gets `yyyy-mm-dd`; a date that can't be read is marked invalid with a message. Without JavaScript, `<input type="date" class="vui-input">` is the plain HTML way.
+- Development: behaviour tests for the interactive React components (`bun run test:ui`, part of `bun run test`); Changesets is gone, this file is written by hand.
+- Fix: `prefers-contrast: more` now also works when the system is dark and the page sets no `data-theme` (muted text and hairlines kept their normal dark values there).
+- New components: Mask (`.vui-mask` cuts a picture or a block to eave corners, or with `data-shape` to `hoa-thi`, `ngoi`, `circle` or `square`; works on an `<img>`, a wrapper or an Avatar) and Mockup (`.vui-mockup` with `data-variant` `code`, `browser`, `window` or `phone`: code lines take a prefix that is not copied and a highlight, and the code scrolls sideways by keyboard).
+- Docs: a Conventions page (classes, `data-*` variants, states, tones, focus, React props, the layout of a component page), also in the AI skill as `references/conventions.md`. The install table of the React page is generated from the registry, so it lists every component.
+- Focus: with forced colours every focus ring is the system's `Highlight` (`--vui-color-focus` becomes `Highlight`; Button, Switch, Slider, Toggle, menu items and the toaster no longer fall back to another colour). List rows use the same inset as menus and tabs; Rating keeps an outline when shadows are dropped.
+- Menu items and Nav menu items are 40px tall (`--vui-size-control-md`) instead of 36px.
+- Avatar group: `size` on `AvatarGroup` (`data-size` on `.vui-avatar-group`) sizes the whole row, the "+N" tile included. Initials of names that start with an emoji or a letter outside the BMP are no longer cut in half.
+- Badge: a `neutral` badge on an anchor keeps its border; `anchorClassName` for the wrapper.
+- Fieldset: `hint` and `error` for the whole group, linked with `aria-describedby`.
+- Card: the motif band is hidden from screen readers. Seal takes a number as children. Link and Join type `className` as a string.
+- Every React component exports its props type (`DialogTitleProps`, `TabsListProps`, `KbdProps`…).
+- Registry: `@vui/dialog`, `@vui/drawer`, `@vui/navbar` and `@vui/toast` no longer pull in `@vui/button`; they only use its classes, which come with the CSS.
+- Alert dialog: `AlertDialog*` in `@vui/dialog` (Base UI AlertDialog) and a plain HTML pattern with `role="alertdialog"`, for confirming what cannot be undone. A click outside does not close it and focus starts on the safe answer.
+- Popover: `PopoverDescription` (linked with `aria-describedby`); `PopoverContent` takes `collisionPadding` and `sticky`.
+- Toast: swipes towards the end of the line of the page (`<html dir>`) unless `dir` is set; `Toaster` takes `className`. Its tone colours no longer need the Alert styles, and popovers fade out without the Dialog styles (shared rules moved to one place).
+- Dropdown menu: a disabled item no longer lights up on hover; `DropdownMenuLabel` names its group when inside one.
+- Progress: tones `info`, `accent` and `danger`. Skeleton: the wrapper of several lines has the class `vui-skeleton-lines`.
+- React popovers, menus, lists and tooltips take their layer from the class `vui-positioner` instead of an inline style.
+- Forced colours: Toast, Kbd and Table keep their outlines; a disabled menu item is grey text.
+- Zed theme: Men Ngọc and Sơn Mài as one theme family in `themes/zed/vietnam-ui.json`, generated from the tokens like the VS Code and terminal themes (interface, syntax, terminal colours and collaborator colours). Copy it to `~/.config/zed/themes/` to use it.
+- New navigation components: Navbar (a top bar whose links fold into a Drawer on narrow screens), Nav menu (a sidebar of links with titled groups, sub-lists that open and close, and an icon-only rail) and Link (`.vui-link`, with a `render` prop for your router).
+- New components: Join (buttons, inputs and selects side by side as one block, only the two ends keep the eave corners), Toggle group (a joined row of toggle buttons: one choice as radios sharing a name, or several with `aria-pressed`; React on Base UI ToggleGroup) and Steps (where a task of several steps has got to: done, current, not yet, error).
+- New form components: OTP (a one-time code drawn as boxes over one real input, so paste and SMS autofill work), File input (the native file input with its button drawn like Button, and an optional drop zone) and Rating (a score from 1 to 5 as radios drawn as hoa thị flowers, no script; plus a read-only display).
+- New component: Calendar (a month grid to pick a day or a range, weeks from Monday, APG date grid keys), with an optional Vietnamese lunar calendar: the lunar day under each day, the 1st and the full moon marked, lunar months and can chi year under the title. The lunar functions (`toLunar`, `fromLunar`, `lunarYearName`) install on their own as `@vui/lunar`, reckoned for UTC+7.
+- New data components: Stat (a figure with its label, a trend told in words with an arrow, and a group with dividers that wraps on narrow screens), List (rows with an avatar or icon, title and subtitle, a value or button; a whole row can be a link or a button) and Timeline (events in order, vertical or horizontal, on one side or alternating, passed and current marks).
+- New feedback components: Status (a state in words with a small coloured tile, hollow when neutral), Indicator (puts a Badge, Status or Tag on any corner or edge of another element without covering its click area), Radial progress (a `progressbar` ring that fills, the value in the middle, size and thickness as CSS variables) and Countdown (days to seconds on calendar sheets, `role="timer"` so screen readers don't read every second, plus a `useCountdown` hook).
+- New components: Chat bubble (a message with avatar, name, time and delivery state; its tail is the curled eave tip of the roof), Stack (lays cards, photos or avatars one over the next, the first on top, reading order kept) and Swap (one button with two faces, such as menu and close or sound on and off, as a pressed button or a checkbox).
+- New components for pictures: Carousel (a row that scrolls sideways and snaps, with previous / next buttons and dots; it never moves by itself), Diff (two pictures or blocks compared with a bar to drag, which is a real range input) and Hover gallery (one frame whose picture follows the pointer, with a radio for each picture so a tap or the arrow keys work too, no script).
+- New form components: Combobox (type to narrow a list and choose one, or several shown as Tags; typing "ha noi" finds "Hà Nội", with "nothing found" and loading states; plain HTML styles `<input list>` with a `<datalist>`) and Number field (a number with decrease and increase buttons, min / max / step; the React one writes numbers the vi-VN way, `1.250,5`).
+- Large size for controls, for touch screens, sign-in pages and heroes: `data-size="lg"` on a button, input, textarea or select (48px tall, 17px text), on a checkbox or radio (24px) and on a switch (52 × 28px); in React `size='lg'`. `sm` and `md` are unchanged. `Input` and `Select` no longer take the native `size` attribute, which now names this size.
+- Docs site: every page now has a share picture (Open Graph, 1200 × 630) with its title and description beside the lotus, so a link pasted into a chat or a social network shows a preview; and a `robots.txt` that points to the sitemap.
+- New token `--vui-layer-raised` (1): lifts the focused or hovered control above its neighbours in a Join.
+- Links in running text are always underlined and turn lotus pink once visited, so they stand apart from the words around them by more than colour.
+- Alerts no longer have a roof line above the top edge (it read as a broken border), nor the `margin-top: 6px` that made room for it.
+- VS Code themes: find matches are a faint gold fill with a gold border, and Sơn Mài selection is lighter, so code stays readable on them (it fell to 1.7:1 on a Sơn Mài find match). The line of the current match is tinted gold instead of VS Code's default yellow, and inlay hints are muted ink instead of red chips. In Men Ngọc, properties are a lighter chàm than functions, and numbers a darker vàng that stays apart from keywords with red-green colour blindness.
+
+## 0.2.0 - 2026-12-19
+
+### Breaking
+
+- The bronze drum is gone. `Drum` / `.vui-drum` / `@vui/drum` / `dist/drum.svg` became `Lotus` / `.vui-lotus` / `@vui/lotus` / `dist/lotus.svg` (plus `lotus-icon.svg` and a `simple` prop for small sizes). `vui-drum-turn` became `vui-lotus-bloom`, `vui-drum-son` became `vui-lotus-son`, and the `duration.drum` token became `duration.bloom`.
+- The `trong-dong` motif became `hoa-thi` (the four-petal flower of carved window grilles).
+- Switch is now a native checkbox: `<label class="vui-switch-label"><input class="vui-switch" type="checkbox" role="switch"> …</label>`. The `<button role="switch" aria-checked>` markup and `.vui-switch-knob` are gone; in a form it sends `name=on` only while it is on. In React, `className` now goes on the input and `fieldClassName` on the label.
+- A loading `Button` is no longer `disabled`: it stays focusable with `aria-disabled="true"`, shows a spinner and ignores clicks.
+- Cards no longer clip what overflows them, so focus rings at the edge stay whole.
+- Checkbox and radio hints moved out of the label: `<div class="vui-check-item"><label class="vui-check">…</label><div class="vui-check-hint" id="…">…</div></div>`, linked with `aria-describedby`. A `.vui-check-hint` left inside a label still shows, but is read as part of the name.
+- The select chevron is drawn by a wrapper: `<div class="vui-select-wrap"><select class="vui-select">`. A bare `.vui-select` now keeps the browser's own arrow.
+- React `Checkbox`: `className` now goes on the input and `fieldClassName` on the outermost element, like the other form controls.
+- The React `Motif` sets its strength with `data-strength` instead of an inline opacity.
+- Overlays stack by the new `--vui-layer-*` tokens instead of fixed numbers: dialog and drawer 100 (was 50), popover and menu 200 (had none), tooltip 300 (was 60), toast 400 (was 100). Raise your own fixed layers above them if they must cover an overlay.
+- Drawer: the default side is `end` (right in left-to-right, left in right-to-left); `data-side="start"` and `"end"` join `left`, `right` and `bottom`. The grab handle on the bottom sheet is gone (it could not be dragged).
+- The plain-HTML dropdown menu is a group of buttons in a native `popover` (`role="group"`), no longer `role="menu"` without its keyboard pattern.
+- The plain-HTML tooltip needs a wrapper: `<span class="vui-tooltip-anchor"><button aria-labelledby="t">…</button><span class="vui-tooltip" role="tooltip" id="t">…</span></span>`.
+- Pagination: on the first and last page, Previous / Next are `<span class="vui-page" data-step data-disabled aria-hidden="true">` (no longer `aria-disabled` on a span); the arrows sit in `<span class="vui-page-arrow" aria-hidden="true">`. React `Pagination` renders nothing when `total` is below 1.
+- `linkAs` on `Breadcrumb` and `Pagination` is rendered as a component (`linkAs={Link}`), not called as a function; a function that uses hooks now works.
+- React `Table` and `Avatar` are client components (`Table` watches whether it overflows, `Avatar` falls back to initials when the photo fails).
+- Alerts carry no live role unless they appear while the page is open: React `Alert` sets `role="alert"` / `role="status"` only with `live`. Titles start with hidden tone words (`<span class="vui-sr-only">Lỗi: </span>`), since the icon has none.
+- Badge markup: `<span class="vui-badge"><span aria-hidden="true">3</span><span class="vui-sr-only">3 lời mời mới</span></span>` instead of `role="img"` with `aria-label`.
+- React `Progress`: `className`, `ref` and other props go on the `<progress>`; the wrapper takes `wrapProps`. `tone="primary"` no longer writes `data-tone`.
+- React `Spinner` is a client component: it fills in its words after mounting so screen readers read them.
+- The plain-HTML toast example sits in a `role="status"` region; without React, that region must be on the page before toasts are inserted.
+- A seal's text is no longer hidden from screen readers by default: `Seal` hides it only with `decorative`, and `label` names it (`role="img"`).
+- `ThemeToggle` merges `className` with its button classes instead of replacing them, has Vietnamese default names, and no longer repeats its name in `title`.
+- React `Divider` passes its props to the `<hr>` (or the inlay `<div>`); the `variant='inlay'` props are typed as a `<div>`'s.
+- Tailwind: `rounded-md`, `rounded-lg`, `leading-tight`, `leading-normal` and `leading-relaxed` now take Vietnam UI's values (8 and 16px; 1.2, 1.6 and 1.7) instead of Tailwind's, so utilities and components share one scale.
+- New default shape, Mái đình (no class or token renamed): buttons, inputs, selects, textareas, tags, badges, checkboxes, switches and slider thumbs have eave corners (large top-left and bottom-right); buttons have a beam along the bottom edge that goes when pressed, inputs and selects a 2px bottom edge; a disabled input has a dashed border. The chosen radio shows a hoa thị on its own surface instead of a dot on a cinnabar fill; a switch that is on turns its knob into a hoa thị. Cards, dialogs and drawers have large eave corners (drawers on their free edge); popovers, menus, tooltips and toasts smaller ones. A card band ends in a row of fish-scale tiles and is 84px tall (was 72px). Alerts and dialogs are crowned by a roof line with curled tips: alerts get `margin-top: 6px` for it, dialogs 14px more top padding. The chosen tab sits on a roof line instead of a straight rule, and an empty state has a short one above its title. Progress bars are 14px tall (was 8px) with a row of roof tiles on the filled part and eave corners. Tables, page links, avatars (no longer round), kbd keys, skeletons and breadcrumb focus rings have eave corners; the gold rules of an inlay divider curl up at their outer ends. Spinners stay a ring and seals a square stamp. Forced colours drop the roof lines and tiles, and a card band is 72px there.
+- React overlays and tabs (`dialog`, `drawer`, `popover`, `tooltip`, `dropdown-menu`, `tabs`, `toast`) are built on Base UI (`@base-ui/react`) instead of the `@radix-ui/*` packages, the primitives shadcn/ui now uses by default. Component names and `vui-*` classes stay; what changed:
+  - `asChild` is gone: pass your element through `render` (`<DialogTrigger render={<Button>Xoá</Button>} />`). Content parts take Base UI's props (for example `initialFocus` / `finalFocus` instead of `onOpenAutoFocus` / `onCloseAutoFocus`; no `forceMount`).
+  - `DialogContent` / `DrawerContent` no longer need `aria-describedby={undefined}` when there is no description.
+  - `PopoverAnchor` is gone: pass `anchor` (an element or a ref) to `PopoverContent`.
+  - `DropdownMenuItem` runs `onClick` instead of `onSelect`. Checkbox and radio items keep the menu open (`closeOnClick` to close it). `DropdownMenuLabel` is a plain `<div class="vui-menu-label">`.
+  - `TooltipProvider` is optional and takes `delay` / `closeDelay` instead of `delayDuration` / `skipDelayDuration`. A tooltip's default delay is 600 ms (was 700).
+  - `Toaster`: `toastLabel` is gone; `label` is the whole region name (default "Vùng thông báo (F6)", no `{hotkey}`); the hotkey is F6 instead of F8; new `limit` (default 3) hides older toasts until one closes.
+  - `TabsList` still activates a tab on arrow keys (`activateOnFocus`, default `true`).
+  - CSS state selectors follow Base UI: `[data-open]` / `[data-closed]` / `[data-starting-style]` / `[data-ending-style]` instead of `[data-state]`; the toast swipe uses `--toast-swipe-movement-x` instead of `--radix-toast-swipe-move-x`. Popover, menu and tooltip popups sit in a positioner `<div>` that carries the layer z-index.
+
+### Added
+
+- React components need React 19 or later, follow the Rules of React and work with React Compiler; the registry is linted with `eslint-plugin-react-hooks` (`bun run lint`, part of `bun run check`).
+- Blocks: three ready-made screens, `@vui/sign-in`, `@vui/account-settings` and `@vui/member-list` (`registry:block`), built only from existing components and tokens. The Screens page shows each as plain HTML in both themes with the React install command; the AI skill has them in `references/blocks.md`.
+- Mái đình tokens (theme-independent, `primitive.json` › `mai`): `--vui-mai-radius-xs` / `-sm` / `-md` / `-lg`, the masks `--vui-mai-hoathi`, `--vui-mai-tip-l`, `--vui-mai-tip-r`, `--vui-mai-roof` and `--vui-mai-scale`. Principles page: a section on the shape language.
+- Tailwind: utilities for every token group Tailwind has a namespace for: `text-display-xl` … `text-label` (with line height), `font-regular` … `font-bold`, `rounded-sm` / `-md` / `-lg` / `-pill`, `shadow-sm` / `-md`, `h-control-sm` / `-md` / `-lg`. The Tailwind page lists the tokens without a namespace (space, duration, layer) and how to use them. Tested with Tailwind CSS 4.3.
+- 25 components, each with CSS, a React version in the `@vui` registry and docs in Vietnamese and English:
+  - Forms: Checkbox, RadioGroup, Select, Textarea, Slider, Fieldset.
+  - Feedback: Alert, Toast, Progress, Spinner, Skeleton, EmptyState, Badge.
+  - Overlays: Dialog, Drawer, Popover, Tooltip, DropdownMenu (native `<dialog>` and `popover` in plain HTML, Radix in React).
+  - Navigation and data: Tabs, Accordion, Breadcrumb, Pagination, Table, Avatar, Kbd.
+- The docs site serves `/llms.txt` (every English page with its summary) and `/llms-full.txt` (all English pages as Markdown, code included) for AI assistants, per llmstxt.org.
+- `components.css`: tokens and components without the base element styles, for sites that already style `body`, links and headings.
+- `.vui-sr-only` for text read only by screen readers.
+- `accent.hover` token (`--vui-color-accent-hover`, Tailwind `bg-accent-hover`): the accent button now changes on hover.
+- Inputs have read-only, disabled and browser-validation (`:user-invalid`) styles.
+- `Checkbox` has an `error`; `RadioGroup` has `hint`, `error` and `aria-required`, and passes other props to its `<fieldset>`; `Slider` takes native `<input>` props and a `ref`; `Textarea` counts characters without being controlled.
+- Docs examples can carry a short script: the plain-HTML slider and character count now work as shown.
+- Layer tokens `--vui-layer-overlay` / `popover` / `tooltip` / `toast` (`primitive.json` › `layer`).
+- `PopoverAnchor`, `PopoverTitle` and `PopoverText`; `PopoverContent` is named by its title unless it gets `aria-label`.
+- `DropdownMenuRadioGroup` / `DropdownMenuRadioItem`, a real `DropdownMenuGroup`, and `keyshortcuts` on items (defaults to `shortcut`).
+- `Tooltip` takes `className`, `ref`, `delayDuration` and the other content props; `DialogActions` and `DrawerFooter` take any `<div>` props.
+- `Lotus` takes `label` (or `aria-label`): a named lotus is `role="img"` and stays in high-contrast mode. `Seal`, `Divider` and `ThemeToggle` take their element's props and `ref`.
+- A Theme toggle docs page, with a plain-HTML button and script; a plain-HTML example for the lotus.
+- `Alert` takes `live` and `toneLabel`; `Badge` takes `showZero`; `Toaster` takes `dir` (toasts swipe towards the end); `Spinner`, `Skeleton`, `EmptyState` and `Badge` take their element's props and `ref`.
+- `Tabs` carries `vui-tabs`; `AccordionItem` takes `headingLevel` (a heading inside `<summary>`); `Breadcrumb`, `Pagination`, `Avatar` and `AvatarGroup` take their element's props and `ref`; `Table` takes `label` (when there is no caption) and `wrapProps`; `Avatar` takes `loading`.
+- Plain-HTML tabs and table come with a short script in the docs: arrow keys, Home and End switch tabs; the table frame becomes focusable only while it scrolls.
+- A test that component CSS stacks by layer tokens, never a loose `z-index` number.
+- Contrast tests for body text on soft tints, alert icons and avatar initials on every hue; a test that component CSS holds no loose hex colour.
+
+### Fixed
+
+- React `Button` with `aria-disabled` (not only `loading`) ignores clicks and does not submit its form; it stays focusable.
+- React `Pagination`: Previous and Next links carry `data-step`, so the arrow stays beside the word (it fell onto a second line); `linkAs` components receive it.
+- Table: a `.vui-sr-only` label inside the table (an actions column header) no longer widens the page on phones; the scroll frame now holds it.
+- Table: the scroll frame starts with `tabindex="0"` (the HTML example, and React `Table` until it has measured), so it is never a scroll region keyboard users cannot reach; the script drops it while the table fits.
+- The docs site reads the package from the repo's `dist/`, so `bun run build` shows up in `site:dev` and `site:build` without reinstalling the site.
+- Buttons no longer wrap their label onto two lines.
+- Buttons, tags, inputs and switches grow with larger text instead of clipping it, follow the writing direction (right-to-left too), and keep their shape, error mark and off state in forced colours (Windows high contrast).
+- Every button variant shows a pressed state; links styled as buttons can be turned off.
+- Input errors are read out by screen readers when they appear, and `aria-describedby` / `aria-invalid` passed to `Input` are kept.
+- The plain-HTML switch works without a script.
+- `Checkbox` keeps `indeterminate` when the caller passes a `ref`; checkbox and radio hints are read as descriptions, not as part of the name; a checkbox error shows a message with a warning mark.
+- `Select`, `Checkbox` and `RadioGroup` keep the caller's `aria-describedby` / `aria-invalid`. The select chevron follows the theme, the writing direction and forced colours; the placeholder is no longer in the list.
+- The character count is read with the textarea instead of after every key, and warns only near the limit.
+- The slider shows its focus ring in forced colours, fills from the right in right-to-left, has the same 20px thumb in every browser, and `Slider` no longer divides by zero when `max` equals `min`.
+- Selects and checkboxes grow with larger text; the fieldset legend no longer floats.
+- `Select` and `RadioGroup` work in server components.
+- Native `<dialog>`, drawer and `popover` animate out as well as in, and the page behind a modal dialog or drawer no longer scrolls. Drawers slide out instead of only fading.
+- Popovers, menus and tooltips opened inside a dialog or drawer show above it.
+- Menu items show a focus ring (also in forced colours), icons and shortcuts are hidden from screen readers, and the menu, dialog, drawer and popover follow the writing direction.
+- The plain-HTML tooltip shows on hover and keyboard focus, hides on Esc, and names its button with the same words.
+- Tabs, accordion, breadcrumb, pagination, table, avatar and kbd follow the writing direction (logical properties); tabs and pagination grow with larger text instead of a fixed height.
+- The tab bar shows a thin scrollbar instead of none, so more tabs are discoverable.
+- Breadcrumb separators are no longer read out; links are underlined and have their own focus ring (also in `components.css`).
+- Pagination links carry `rel="prev"` / `rel="next"` and their arrows are no longer read; `page` is kept within 1…`total`.
+- The table frame is always named (caption, else `label`), is a Tab stop only while it overflows, and shows a focus ring; numbers align to the end in right-to-left; row headers (`th scope="row"`) read like cells.
+- `AvatarGroup` no longer crashes with a single child; avatar photos have `width` / `height` and load lazily; initials scale with the circle instead of fixed pixel sizes.
+- Alert, toast, progress, spinner, skeleton, empty state and badge follow the writing direction (logical properties); the toast region sits at the end corner and centres on phones without a physical offset.
+- The toast region shows a focus ring when F8 moves focus to it, instead of none.
+- `Toaster` names its region in Vietnamese (`label`, it was Radix's English default) and each announced toast (`toastLabel`).
+- `toast()` never shares toasts between server requests, and closing a toast twice no longer starts two timers.
+- With reduced motion, the progress bar without a value stops sweeping (it was only slower) and fills faintly instead.
+- `Skeleton` sets the height of every line, not only single blocks; the empty-state art is hidden from screen readers; `Alert` uses `<p>` for plain-text content, like the HTML.
+- `.vui-spinner-wrap` has styles (it was used by React without any).
+- Divider, seal and lotus follow the writing direction (logical properties); seal type sizes come from tokens.
+- `patterns.css` declares the layer order, so loading it before `vui.css` no longer puts base styles above components.
+- The standalone `lotus.svg` takes its fallback colours from the tokens instead of fixed hex values.
+- A lotus inside a light panel on a dark page now takes the light colour (it follows the nearest theme, not the page).
+
+## 0.1.0
+
+First version.
+
+- Tokens in W3C DTCG 2025.10: nine primitive hues with Vietnamese names (`ngoc`, `then`, `son`, `vang`, `lua`, `cham`, `sen`, `gach`, `bich`), each with 11 steps, and semantic tokens for Men ngọc (light) and Sơn mài (dark). High-contrast mode raises muted text and hairlines.
+- `vui.css`: tokens, base and components (button, tag, input, switch, card, seal, divider, lotus) in `@layer vui.*`, with forced-colours and reduced-motion support.
+- `tailwind.css` for Tailwind CSS v4, with every primitive hue and a `dark:` variant on `data-theme`.
+- Seven motifs as CSS masks and SVG; a lotus seen from above (three rings of petals, stamens, seed pod) as the bold element, with a simple version for icons.
+- React components as a shadcn registry.
+- VS Code themes and six terminal themes generated from the tokens.
+- Documentation site in Vietnamese and English (Astro Starlight).
+- AI skill (`skills/vui`).
+- Tests: contrast for every colour pair (WCAG 2.2 AA), red-green colour blindness separation of primary and danger, editor and terminal contrast, and axe checks on the docs in both themes.

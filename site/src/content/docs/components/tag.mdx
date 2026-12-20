@@ -1,0 +1,37 @@
+---
+title: "Tag"
+description: "Tag là nhãn một hai chữ báo trạng thái hay phân loại; sắc màu mang nghĩa."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Một hai chữ báo trạng thái; sắc màu mang nghĩa.
+
+<Preview code={`<span class="vui-tag">Bản nháp</span>
+<span class="vui-tag" data-tone="primary">Mới</span>
+<span class="vui-tag" data-tone="accent">Cao cấp</span>
+<span class="vui-tag" data-tone="success">Đã đồng bộ</span>
+<span class="vui-tag" data-tone="info">Beta</span>
+<span class="vui-tag" data-tone="highlight">Tết 2027</span>
+<span class="vui-tag" data-tone="danger">Lỗi</span>`} />
+
+## Hướng dẫn
+
+- `success` (lúa): xong, đang bật. `accent` (vàng): cần chú ý, cao cấp. `info` (chàm): thông tin. `danger` (gạch): lỗi. `highlight` (sen): dịp đặc biệt.
+- Chữ trên nền nhạt cùng sắc, đạt 4.5:1 ở cả hai chế độ.
+- Không dùng màu tag để trang trí.
+- Chế độ tương phản cao (forced colors) bỏ màu nền: tag hiện bằng một đường viền.
+- Hình dáng: góc đầu đao nhỏ (`--vui-mai-radius-sm`).
+
+## React
+
+```tsx
+import { Tag } from '@/components/ui/tag'
+
+<Tag tone='success'>Đã đồng bộ</Tag>
+```
+
+Cài: `npx shadcn add @vui/tag`. Xem [React](/react/).
+
+<PropsTable name="tag" />

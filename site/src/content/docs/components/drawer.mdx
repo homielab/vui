@@ -1,0 +1,60 @@
+---
+title: "Drawer"
+description: "Bảng trượt ra từ mép màn hình: bộ lọc, chi tiết một dòng, cài đặt trên điện thoại."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Bảng trượt ra từ mép màn hình: bộ lọc, chi tiết một dòng, cài đặt trên điện thoại.
+
+<Preview stack code={`<div class="vui-drawer" role="dialog" aria-labelledby="drw-t" style="width:100%;max-width:340px">
+  <h2 class="vui-dialog-title" id="drw-t">Lọc thành viên</h2>
+  <label class="vui-check"><input class="vui-checkbox" type="checkbox" checked> <span>Còn sống</span></label>
+  <label class="vui-check"><input class="vui-checkbox" type="checkbox"> <span>Đã mất</span></label>
+  <div class="vui-drawer-actions"><button class="vui-btn" data-variant="quiet" type="button">Xoá bộ lọc</button><button class="vui-btn" data-variant="primary" type="button">Xem 24 người</button></div>
+  <button class="vui-btn vui-dialog-close" data-variant="quiet" data-size="sm" data-icon type="button" aria-label="Đóng"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+</div>`} />
+
+Bản chạy thật (sheet từ dưới lên):
+
+<Preview code={`<button class="vui-btn" data-variant="secondary" type="button" onclick="this.nextElementSibling.showModal()">Mở bộ lọc</button>
+<dialog class="vui-drawer" data-side="bottom" closedby="any" aria-labelledby="drw-live">
+  <h2 class="vui-dialog-title" id="drw-live">Lọc thành viên</h2>
+  <label class="vui-check"><input class="vui-checkbox" type="checkbox" checked> <span>Còn sống</span></label>
+  <label class="vui-check"><input class="vui-checkbox" type="checkbox"> <span>Đã mất</span></label>
+  <form method="dialog" class="vui-drawer-actions"><button class="vui-btn" data-variant="primary">Xem 24 người</button></form>
+  <form method="dialog"><button class="vui-btn vui-dialog-close" data-variant="quiet" data-size="sm" data-icon aria-label="Đóng"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></form>
+</dialog>`} />
+
+## Hướng dẫn
+
+- `data-side`: `end` (mặc định, bên phải khi chữ viết trái sang phải) cho chi tiết và bộ lọc trên màn hình rộng; `start` ở mép đầu dòng; `bottom` (sheet) trên điện thoại. `right` và `left` giữ nguyên mép dù chiều chữ nào.
+- Rộng tối đa 26rem; nội dung dài cuộn bên trong.
+- Nút chốt (Áp dụng, Lưu) ở chân bảng (`.vui-drawer-actions`), luôn thấy.
+- Tiêu đề và nút đóng dùng chung class của Dialog: `.vui-dialog-title`, `.vui-dialog-close`.
+- Cùng cách hoạt động như Dialog: focus giữ bên trong, Esc đóng, `closedby="any"` để bấm ra nền cũng đóng, trang phía sau không cuộn. Trượt vào từ mép và trượt ra khi đóng.
+- Hình dáng: góc đầu đao ở mép tự do (góc lớn ở trên hoặc dưới phải, góc nhỏ đối diện), theo cạnh bảng gắn vào và hướng chữ.
+
+## React
+
+```tsx
+import { Drawer, DrawerContent, DrawerActions, DrawerTitle, DrawerTrigger } from '@/components/ui/drawer'
+
+<Drawer>
+  <DrawerTrigger render={<Button variant='secondary'>Lọc</Button>} />
+  <DrawerContent side={isPhone ? 'bottom' : 'end'}>
+    <DrawerTitle>Lọc thành viên</DrawerTitle>
+    {/* … */}
+    <DrawerActions><Button>Xem 24 người</Button></DrawerActions>
+  </DrawerContent>
+</Drawer>
+```
+
+- `side`: `end` (mặc định), `start`, `bottom`, `right`, `left`. Bộ giá trị này khác `side` của Popover (`top`, `inline-start`…): drawer không có `top`, còn `end` / `start` đi theo chiều chữ. `DrawerDescription` không bắt buộc.
+- Không có vuốt để đóng: đóng bằng Esc, nút đóng hoặc bấm ra nền.
+- Nhãn mặc định là tiếng Việt: `closeLabel` đổi tên nút đóng (mặc định "Đóng"), `null` để bỏ. `DrawerActions` nhận mọi props của `<div>`.
+
+Cài: `npx shadcn add @vui/drawer`. Xem [React](/react/).
+
+<PropsTable name="drawer" />

@@ -1,0 +1,59 @@
+---
+title: "Preview card"
+description: "Thẻ xem trước nơi một link dẫn tới, hiện khi rê chuột hoặc focus bàn phím lên link."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Preview card (thẻ xem trước) không có hiện vật riêng: nó là tấm của [Popover](/components/popover/), góc đầu đao lấy từ [Mái đình](/origins/#mái-đình-thành-hình-dáng-component). Rê chuột lên tên một người trong đoạn văn, thẻ cho xem nhanh người ấy là ai, khỏi mở trang. Thẻ chỉ nhắc lại điều trang kia đã có, nên người dùng trình đọc màn hình không mất gì khi đi thẳng theo link.
+
+<Preview stack code={`<p style="margin:0;max-width:34rem">
+  <span class="vui-preview-anchor">
+    <a class="vui-link" href="#">Vạn Văn Minh</a><span class="vui-popover vui-preview-card" aria-hidden="true">
+      <span class="vui-avatar vui-preview-card-media" data-hue="son">M</span>
+      <span class="vui-preview-card-title">Vạn Văn Minh</span>
+      <span class="vui-preview-card-text">Đời thứ 5, chi trưởng. Sinh năm Nhâm Thân (1932).</span>
+      <span class="vui-preview-card-text">Con trưởng của cụ Vạn Văn Lộc.</span>
+    </span></span>, cháu đích tôn của chi trưởng, giữ việc hương hoả năm nay.
+</p>`} script={`// Esc hides a card that is showing; it comes back on the next hover or focus
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return
+  for (const anchor of document.querySelectorAll('.vui-preview-anchor:is(:hover, :focus-within)')) anchor.dataset.dismissed = ''
+})
+for (const anchor of document.querySelectorAll('.vui-preview-anchor')) {
+  const reset = () => delete anchor.dataset.dismissed
+  anchor.addEventListener('pointerleave', reset)
+  anchor.addEventListener('focusout', reset)
+}`} />
+
+## Hướng dẫn
+
+- Chỉ đặt trong thẻ điều trang đích đã có (tên, năm sinh, quan hệ), không đặt nút hay link: trên điện thoại không rê chuột được, trình đọc màn hình không vào thẻ. Thông tin hay thao tác chỉ có ở đây: dùng [Popover](/components/popover/).
+- Chữ của link vẫn tự nói nó dẫn tới đâu; thẻ chỉ giúp đỡ phải mở trang.
+- Thẻ hiện sau khoảng nửa giây để lướt chuột qua không làm nó chớp; rê lên thẻ vẫn giữ nó, Esc ẩn nó (WCAG 1.4.13).
+- Thẻ: ảnh hoặc [Avatar](/components/avatar/) bên trái (`.vui-preview-card-media`), tên (`.vui-preview-card-title`), một hai dòng (`.vui-preview-card-text`); không có ảnh thì chữ chiếm hết bề ngang.
+- HTML thuần: bọc link và thẻ trong `.vui-preview-anchor`, thẻ mang `aria-hidden="true"`; đoạn script ngắn ở trên ẩn nó khi bấm Esc, như [Tooltip](/components/tooltip/).
+
+## React
+
+```tsx
+import { Avatar } from '@/components/ui/avatar'
+import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from '@/components/ui/preview-card'
+
+<PreviewCard>
+  <PreviewCardTrigger href='/nguoi/van-van-minh'>Vạn Văn Minh</PreviewCardTrigger>
+  <PreviewCardContent>
+    <Avatar name='Vạn Văn Minh' decorative className='vui-preview-card-media' />
+    <p className='vui-preview-card-title'>Vạn Văn Minh</p>
+    <p className='vui-preview-card-text'>Đời thứ 5, chi trưởng. Sinh năm Nhâm Thân (1932).</p>
+  </PreviewCardContent>
+</PreviewCard>
+```
+
+- Dựng trên PreviewCard của Base UI. `PreviewCardTrigger` là `<a class="vui-link">`; `delay` (600 ms) và `closeDelay` (300 ms) đặt trên nó; `render={<NextLink href=… />}` cho link của router.
+- `PreviewCardContent` nhận `side`, `align`, `sideOffset` (8), `alignOffset`, `collisionPadding`.
+
+Cài: `npx shadcn add @vui/preview-card`. Xem [React](/react/).
+
+<PropsTable name="preview-card" />

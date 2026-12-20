@@ -1,0 +1,98 @@
+/* @requires _floating */
+  /* Menu: a list of actions */
+  .vui-menu {
+    min-inline-size: 12rem;
+    padding: var(--vui-space-1);
+  }
+  .vui-menu-item {
+    display: flex;
+    align-items: center;
+    gap: var(--vui-space-2);
+    inline-size: 100%;
+    min-block-size: var(--vui-size-control-md);
+    padding-block: 0;
+    padding-inline: var(--vui-space-3);
+    border: 0;
+    border-radius: var(--vui-mai-radius-sm);
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    user-select: none;
+  }
+  /* Pointer and arrow keys highlight with a tint; keyboard focus also gets the ring
+     (the outline also shows in forced colours) */
+  .vui-menu-item:focus {
+    outline: 2px solid transparent;
+  }
+  .vui-menu-item:focus-visible {
+    outline: 2px solid var(--vui-color-focus);
+    outline-offset: -2px;
+  }
+  .vui-menu-item:is(:hover, :focus-visible, [data-highlighted]) {
+    background: var(--vui-color-primary-soft);
+    color: var(--vui-color-primary-default);
+  }
+  .vui-menu-item[data-tone='danger'] {
+    color: var(--vui-color-danger-default);
+  }
+  .vui-menu-item[data-tone='danger']:is(:hover, :focus-visible, [data-highlighted]) {
+    background: var(--vui-color-danger-soft);
+    color: var(--vui-color-danger-default);
+  }
+  .vui-menu-item:is(:disabled, [data-disabled]) {
+    color: var(--vui-color-text-muted);
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+  /* A disabled item does not light up under the pointer or the arrow keys */
+  .vui-menu-item:is(:disabled, [data-disabled]):is(:hover, :focus-visible, [data-highlighted]) {
+    background: none;
+    color: var(--vui-color-text-muted);
+  }
+  .vui-menu-item svg,
+  .vui-menu-icon {
+    flex: none;
+  }
+  .vui-menu-icon {
+    display: inline-flex;
+  }
+  .vui-menu-shortcut {
+    margin-inline-start: auto;
+    padding-inline-start: var(--vui-space-4);
+    font-size: var(--vui-font-size-small);
+    color: var(--vui-color-text-muted);
+  }
+  .vui-menu-check {
+    display: inline-flex;
+    inline-size: 16px;
+    flex: none;
+  }
+  .vui-menu-label {
+    padding-block: var(--vui-space-2) var(--vui-space-1);
+    padding-inline: var(--vui-space-3);
+    font-size: var(--vui-font-size-label);
+    font-weight: var(--vui-font-weight-semibold);
+    color: var(--vui-color-text-muted);
+  }
+  .vui-menu-separator {
+    block-size: 1px;
+    margin-block: var(--vui-space-1);
+    margin-inline: calc(var(--vui-space-1) * -1);
+    border: 0;
+    background: var(--vui-color-border-default);
+  }
+  @media (forced-colors: active) {
+    .vui-menu-item:is(:hover, :focus-visible, [data-highlighted]) {
+      background: Highlight;
+      color: HighlightText;
+    }
+    .vui-menu-item:focus-visible {
+      outline-color: Highlight;
+    }
+    .vui-menu-item:is(:disabled, [data-disabled]) {
+      color: GrayText;
+      opacity: 1;
+    }
+  }

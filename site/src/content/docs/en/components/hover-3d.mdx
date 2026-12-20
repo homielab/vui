@@ -1,0 +1,57 @@
+---
+title: "Hover 3D"
+description: "A card that tilts towards the pointer, with a glint of gold where it points. No script."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+Hover 3D has no object of its own; it borrows a gesture. [Red lacquer and gold leaf](/en/origins/#red-and-gold-lacquer-become-the-dark-theme) only shine when light falls across them, so someone looking at a lacquer tray or a carved board tilts it, or their head, under the lamp. The card tilts towards the pointer, and a faint glint of gold leaf lights up right where the pointer is, like lamplight on lacquer. The card keeps the eave corners of [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape).
+
+Move the pointer over the corners of the card. Under the card lie nine empty zones in a 3 × 3 grid; the one under the pointer sets the tilt, so no script. The card lets the pointer through to them, but its links, buttons and fields still take clicks.
+
+<Preview stack code={`<div class="vui-hover-3d" style="max-inline-size: 20rem">
+  <article class="vui-card">
+    <div class="vui-card-body">
+      <h3 class="vui-card-title">Đình Bảng</h3>
+      <p class="vui-card-text">A village communal house in Từ Sơn, Bắc Ninh: fish-scale tiles and four soaring eave tips.</p>
+      <a class="vui-link" href="/en/origins/#the-communal-house-roof-becomes-the-component-shape">See the roof</a>
+    </div>
+  </article>
+  <span></span><span></span><span></span>
+  <span></span><span></span><span></span>
+  <span></span><span></span><span></span>
+</div>`} />
+
+## Guidelines
+
+- The card first, then exactly nine empty `<span>`s. The zones have no text, take no focus and screen readers skip them.
+- A card that is one link: make `.vui-hover-3d` itself the `<a href>`, since the pointer is over the zones, not the card. Then put no other link or button in the card.
+- Text in the card can't be selected with the mouse (the pointer goes through the card). A card with text people copy should not use Hover 3D.
+- It only tilts under a pointer (`hover: hover`); on touch screens and with `prefers-reduced-motion` the card lies flat, with no glint. Keyboard focus does not tilt it.
+- For a few cards to explore (pictures, places, products), not every card of a long list.
+- `--vui-hover-3d-tilt` is the largest tilt (default `8deg`).
+
+## React
+
+```tsx
+import { Card } from '@/components/ui/card'
+import { Hover3D } from '@/components/ui/hover-3d'
+
+<Hover3D>
+  <Card title='Đình Bảng'>
+    <p className='vui-card-text'>A communal house in Từ Sơn, Bắc Ninh.</p>
+  </Card>
+</Hover3D>
+
+// The whole card is one link (through a router: render={<NextLink href='/dinh-bang' />})
+<Hover3D render={<a href='/dinh-bang' />}>
+  <Card title='Đình Bảng' />
+</Hover3D>
+```
+
+- `children` is exactly one card; the component adds the nine zones. `tilt` changes the angle, `render` the outer element (a link).
+
+Install: `npx shadcn add @vui/hover-3d`. See [React](/en/react/).
+
+<PropsTable name="hover-3d" lang="en" />

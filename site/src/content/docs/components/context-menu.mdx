@@ -1,0 +1,98 @@
+---
+title: "Context menu"
+description: "Các thao tác cho đúng một thứ, mở ngay trên nó: chuột phải, nhấn giữ, hoặc phím menu."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Context menu (menu ngữ cảnh) không có hiện vật riêng: tấm menu là tấm của [Dropdown menu](/components/dropdown-menu/), góc đầu đao lấy từ [Mái đình](/origins/#mái-đình-thành-hình-dáng-component). Khác ở chỗ mở: không có nút, menu mở ngay trên thứ cần thao tác (một người trong cây gia phả, một tấm ảnh) và hiện đúng chỗ con trỏ. Trong lúc menu mở, thứ ấy có viền đỏ son để rõ thao tác đang nhắm vào đâu.
+
+HTML không có menu ngữ cảnh riêng, nên bản HTML thuần là một menu `popover` và một đoạn script ngắn mở nó ở chỗ con trỏ.
+
+<Preview stack code={`<div>
+  <article class="vui-card vui-context-area" tabindex="0" style="max-width:260px" aria-describedby="ctx-goi-y">
+    <div class="vui-card-body">
+      <h3 class="vui-card-title">Vạn Văn Minh</h3>
+      <p class="vui-card-text">Đời thứ 5, chi trưởng</p>
+    </div>
+  </article>
+  <div class="vui-menu vui-context-menu" popover role="group" aria-label="Thao tác cho Vạn Văn Minh">
+    <button class="vui-menu-item" type="button">Sửa thông tin</button>
+    <button class="vui-menu-item" type="button">Thêm con</button>
+    <button class="vui-menu-item" type="button">Xem chi này</button>
+    <hr class="vui-menu-separator">
+    <button class="vui-menu-item" data-tone="danger" type="button">Gỡ khỏi cây</button>
+  </div>
+  <p class="vui-hint" id="ctx-goi-y">Chuột phải, nhấn giữ, hoặc phím menu (Shift+F10) để mở thao tác.</p>
+  <p>Đã chọn: <output>chưa có</output></p>
+</div>`} script={`for (const area of document.querySelectorAll('.vui-context-area')) {
+  const menu = area.nextElementSibling
+  const items = [...menu.querySelectorAll('.vui-menu-item')]
+  const output = area.parentElement.querySelector('output')
+  area.addEventListener('contextmenu', (event) => {
+    event.preventDefault()
+    // From the keyboard there is no pointer: open at the area's corner
+    const box = area.getBoundingClientRect()
+    const byKey = event.clientX === 0 && event.clientY === 0
+    menu.style.setProperty('--vui-context-x', (byKey ? box.left + 16 : event.clientX) + 'px')
+    menu.style.setProperty('--vui-context-y', (byKey ? box.top + 16 : event.clientY) + 'px')
+    menu.showPopover()
+    // Keep it on screen
+    const rect = menu.getBoundingClientRect()
+    if (rect.right > innerWidth) menu.style.setProperty('--vui-context-x', innerWidth - rect.width - 8 + 'px')
+    if (rect.bottom > innerHeight) menu.style.setProperty('--vui-context-y', innerHeight - rect.height - 8 + 'px')
+    area.dataset.menuOpen = ''
+    items[0].focus()
+  })
+  menu.addEventListener('toggle', (event) => {
+    if (event.newState !== 'closed') return
+    delete area.dataset.menuOpen
+    if (!document.activeElement || document.activeElement === document.body || menu.contains(document.activeElement)) area.focus()
+  })
+  menu.addEventListener('keydown', (event) => {
+    const at = items.indexOf(document.activeElement)
+    if (event.key === 'ArrowDown') items[(at + 1) % items.length].focus()
+    else if (event.key === 'ArrowUp') items[(at - 1 + items.length) % items.length].focus()
+    else return
+    event.preventDefault()
+  })
+  for (const item of items) {
+    item.addEventListener('click', () => {
+      output.value = item.textContent
+      menu.hidePopover()
+    })
+  }
+}`} />
+
+## Hướng dẫn
+
+- Menu ngữ cảnh là lối tắt: mọi thao tác trong đó phải có cách khác để tới (nút "…" mở [Dropdown menu](/components/dropdown-menu/), trang chi tiết). Trên điện thoại ít người biết nhấn giữ, bàn phím ít người biết phím menu.
+- Chỉ các thao tác cho đúng thứ được nhấn, việc hay làm lên đầu, việc xoá cuối cùng sau một đường kẻ, màu gạch nung, và mở [Dialog](/components/dialog/) hỏi lại.
+- Chữ bắt đầu bằng động từ: "Sửa thông tin", "Thêm con". Ghi tên thứ đang thao tác vào tên menu (`aria-label="Thao tác cho Vạn Văn Minh"`).
+- Vùng mở menu (`.vui-context-area`) phải focus được (`tabindex="0"` nếu không phải link hay nút) để phím menu / Shift+F10 mở được, và có gợi ý nối bằng `aria-describedby`. Nhấn giữ không bật khung chọn chữ của điện thoại.
+- HTML thuần: menu là nhóm nút trong `popover`, như Dropdown menu; script mở ở chỗ con trỏ (`--vui-context-x`, `--vui-context-y`), ↓ ↑ chuyển nút, Esc hoặc bấm ra ngoài đóng và focus về vùng. Muốn đủ mẫu menu của WAI-ARIA (gõ chữ để nhảy, menu con), dùng bản React.
+
+## React
+
+```tsx
+import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuTrigger } from '@/components/ui/context-menu'
+
+<ContextMenu>
+  <ContextMenuTrigger render={<article className='vui-card' />}>…</ContextMenuTrigger>
+  <ContextMenuContent aria-label='Thao tác cho Vạn Văn Minh'>
+    <ContextMenuItem shortcut='E' onClick={sua}>Sửa thông tin</ContextMenuItem>
+    <ContextMenuItem onClick={themCon}>Thêm con</ContextMenuItem>
+    <ContextMenuSeparator />
+    <ContextMenuItem tone='danger' onClick={hoiGo}>Gỡ khỏi cây</ContextMenuItem>
+  </ContextMenuContent>
+</ContextMenu>
+```
+
+- Dựng trên ContextMenu của Base UI: chuột phải, nhấn giữ trên màn hình cảm ứng; ↓ ↑ đi trong menu, gõ chữ nhảy tới mục, Esc đóng.
+- Các mục là các mục của Dropdown menu, đổi tên: `ContextMenuItem` (`icon`, `shortcut`, `tone`), `ContextMenuCheckboxItem`, `ContextMenuRadioGroup` + `ContextMenuRadioItem`, `ContextMenuGroup`, `ContextMenuLabel`, `ContextMenuSeparator`.
+- `ContextMenuTrigger` vẽ một `<div class="vui-context-area">`; `render` để dùng thẻ của bạn.
+
+Cài: `npx shadcn add @vui/context-menu`. Xem [React](/react/).
+
+<PropsTable name="context-menu" />

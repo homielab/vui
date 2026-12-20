@@ -1,0 +1,41 @@
+---
+title: "Skeleton"
+description: "Skeleton draws the shape of content on its way, so the page doesn't jump when data arrives."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+The shape of content on its way.
+
+<Preview stack code={`<div aria-busy="true" style="display:flex;gap:12px;align-items:center;width:100%;max-width:320px">
+  <span class="vui-sr-only">Loading profile</span>
+  <span class="vui-skeleton" data-shape="circle" style="width:44px" aria-hidden="true"></span>
+  <span style="flex:1" aria-hidden="true"><span class="vui-skeleton" data-shape="text" style="width:70%"></span><span class="vui-skeleton" data-shape="text" style="width:45%"></span></span>
+</div>
+<span class="vui-skeleton" style="width:100%;max-width:320px;height:120px;border-radius:var(--vui-mai-radius-lg)" aria-hidden="true"></span>`} />
+
+## Guidelines
+
+- Draw roughly the real content's shape so the page doesn't jump when data arrives.
+- Hidden from screen readers (`aria-hidden`); the loading region gets `aria-busy="true"` and a `vui-sr-only` line saying what is loading.
+- A slow sheen; off with reduced motion.
+- Shape: eave corners (`--vui-mai-radius-sm`, text lines `-xs`), so placeholders look like the components that replace them; `data-shape="circle"` stays round.
+
+## React
+
+```tsx
+import { Skeleton } from '@/components/ui/skeleton'
+
+<div aria-busy='true' className='flex items-center gap-3'>
+  <Skeleton shape='circle' width={44} />
+  <Skeleton shape='text' lines={2} width='70%' />
+</div>
+```
+
+- `shape`: `block` (default), `text`, `circle`. `lines` draws several text lines, the last one shorter, inside a wrapper with the class `vui-skeleton-lines`; `className` and `style` go to that wrapper.
+- On right-to-left pages the sheen moves from right to left.
+
+Install: `npx shadcn add @vui/skeleton`. See [React](/en/react/).
+
+<PropsTable name="skeleton" lang="en" />

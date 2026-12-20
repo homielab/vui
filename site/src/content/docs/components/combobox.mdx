@@ -1,0 +1,108 @@
+---
+title: "Combobox"
+description: "Gõ để lọc một danh sách rồi chọn trong đó; gõ không dấu vẫn tìm ra tên có dấu."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+import ReactDemo from '../../../components/ReactDemo.astro'
+import ComboboxDemo from '../../../demos/combobox.tsx'
+
+Combobox không có hiện vật riêng: khung của nó là khung của [Input](/components/input/), góc đầu đao và thanh xà dày ở mép dưới lấy từ [Mái đình](/origins/#mái-đình-thành-hình-dáng-component); danh sách thả xuống là tấm của [Dropdown menu](/components/dropdown-menu/). Dùng khi danh sách dài tới mức phải gõ mới tìm nhanh, như danh sách tỉnh thành.
+
+Với HTML thuần, đó là cặp `<input list>` + `<datalist>` của trình duyệt: vui vẽ khung và mũi tên, danh sách do trình duyệt vẽ.
+
+<Preview stack code={`<div class="vui-field">
+  <label class="vui-label" for="que-quan">Quê quán</label>
+  <div class="vui-combobox">
+    <input class="vui-combobox-input" id="que-quan" name="que-quan" list="tinh-thanh" autocomplete="off" placeholder="Gõ tên tỉnh, thành" aria-describedby="que-quan-hint">
+    <span class="vui-combobox-icon" aria-hidden="true"></span>
+  </div>
+  <datalist id="tinh-thanh">
+    <option value="Hà Nội"></option>
+    <option value="Hải Phòng"></option>
+    <option value="Huế"></option>
+    <option value="Đà Nẵng"></option>
+    <option value="Phú Thọ"></option>
+    <option value="Bắc Ninh"></option>
+    <option value="Nghệ An"></option>
+    <option value="Thành phố Hồ Chí Minh"></option>
+  </datalist>
+  <div class="vui-hint" id="que-quan-hint">Nơi ông tổ của chi lập nghiệp.</div>
+</div>`} />
+
+### Lỗi, tắt
+
+<Preview stack code={`<div class="vui-field" data-invalid>
+  <label class="vui-label" for="noi-o">Nơi ở hiện nay <span class="vui-required" aria-hidden="true">*</span></label>
+  <div class="vui-combobox">
+    <input class="vui-combobox-input" id="noi-o" name="noi-o" list="tinh-thanh-2" autocomplete="off" required aria-invalid="true" aria-describedby="noi-o-hint">
+    <span class="vui-combobox-icon" aria-hidden="true"></span>
+  </div>
+  <datalist id="tinh-thanh-2">
+    <option value="Hà Nội"></option>
+    <option value="Huế"></option>
+    <option value="Đà Nẵng"></option>
+  </datalist>
+  <div class="vui-hint" id="noi-o-hint">Chọn một tỉnh, thành trong danh sách.</div>
+</div>
+<div class="vui-field">
+  <label class="vui-label" for="chi-ho">Chi họ</label>
+  <div class="vui-combobox">
+    <input class="vui-combobox-input" id="chi-ho" name="chi-ho" value="Chi trưởng" disabled>
+    <span class="vui-combobox-icon" aria-hidden="true"></span>
+  </div>
+</div>`} />
+
+### Cỡ lớn
+
+`data-size="lg"` trên `.vui-combobox`: cao 48px, chữ 17px, cho màn hình cảm ứng và trang đăng nhập.
+
+<Preview stack code={`<div class="vui-field" style="width:100%;max-width:320px">
+  <label class="vui-label" for="noi-o-lg">Nơi ở hiện nay</label>
+  <div class="vui-combobox" data-size="lg">
+    <input class="vui-combobox-input" id="noi-o-lg" name="noi-o" list="tinh-thanh" autocomplete="off" placeholder="Gõ tên tỉnh, thành">
+    <span class="vui-combobox-icon" aria-hidden="true"></span>
+  </div>
+</div>`} />
+
+## Hướng dẫn
+
+- Dưới khoảng bảy lựa chọn: [Select](/components/select/) hoặc [Radio group](/components/radio-group/), không cần gõ. Tìm kiếm tự do (không buộc chọn trong danh sách): Input `type="search"`.
+- Luôn có nhãn nhìn thấy; placeholder chỉ là ví dụ. Gợi ý và lỗi đặt như Input: `aria-describedby`, `aria-invalid="true"` trên ô, `data-invalid` trên `.vui-field`.
+- Giới hạn của `<datalist>` (HTML thuần), nên form thật hãy dùng component React:
+  - Danh sách do trình duyệt vẽ: không theo theme, mỗi trình duyệt một kiểu.
+  - Trình duyệt tự lọc và không bỏ dấu: gõ "ha noi" không ra "Hà Nội".
+  - Người dùng gõ được chữ ngoài danh sách; muốn buộc chọn thì phải kiểm lại khi gửi form.
+  - Không chọn được nhiều, không có trạng thái "đang tải" hay "không tìm thấy".
+
+## React
+
+<ReactDemo name="combobox">
+  <ComboboxDemo client:visible />
+</ReactDemo>
+
+```tsx
+import { Combobox } from '@/components/ui/combobox'
+
+const tinhThanh = [
+  { value: 'HN', label: 'Hà Nội' },
+  { value: 'HP', label: 'Hải Phòng' },
+  { value: 'DN', label: 'Đà Nẵng' }
+]
+
+<Combobox label='Quê quán' name='que-quan' items={tinhThanh} placeholder='Gõ tên tỉnh, thành' />
+<Combobox label='Nơi con cháu đang sống' items={tinhThanh} multiple defaultValue={[tinhThanh[0]]} />
+<Combobox label='Nơi ở hiện nay' items={ketQua} loading={dangTai} onInputValueChange={timTinh} error={loi} />
+```
+
+- Dựng trên Combobox của Base UI, theo mẫu combobox của APG: ↓ ↑ đi trong danh sách, Enter chọn, Esc đóng, chỉ chọn được mục có trong danh sách. Giá trị gửi theo form là `value` của mục.
+- Lọc bỏ qua hoa thường và dấu tiếng Việt: "ha noi" ra "Hà Nội", "da" ra "Đà Nẵng". Hàm `foldVietnamese` được xuất kèm; `filter={(item, query) => …}` để tự lọc.
+- `items`: mảng `{ value, label, disabled? }`. `value` / `defaultValue` / `onValueChange` nhận một mục (hoặc `null`), hay một mảng khi có `multiple`.
+- `multiple`: các mục đã chọn hiện thành [Tag](/components/tag/) trong khung, mỗi tag có nút bỏ; Backspace ở đầu ô xoá mục cuối, ← đi vào các tag.
+- `loading`: danh sách đang được tải, tấm thả xuống ghi "Đang tải…" thay cho "Không tìm thấy mục nào"; cả hai được đọc lên. Lỗi khi tải hay lỗi của ô đưa vào `error`.
+- `size='lg'` cho ô 48px. `label`, `hint`, `error` như Input; `labels={{ empty, loading, clear, open, remove }}` để đổi chữ; `className` cho ô, `fieldClassName` cho khung ngoài.
+
+Cài: `npx shadcn add @vui/combobox`. Xem [React](/react/).
+
+<PropsTable name="combobox" />

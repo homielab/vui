@@ -1,0 +1,61 @@
+---
+title: "Text rotate"
+description: "Một chỗ trong câu lần lượt đổi chữ, như hình giấy trong đèn kéo quân."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Text rotate lấy từ **đèn kéo quân**, đèn Trung thu có ngọn nến ở giữa: hơi nóng làm quay một vòng hình cắt giấy (người cày, ông đồ, lính cưỡi ngựa), bóng của chúng lần lượt đi qua mặt giấy bên ngoài. Người ta vẫn nói kỷ niệm hiện về "như đèn kéo quân". Ở đây chữ thay cho hình: một chỗ trong câu lần lượt hiện từng chữ, chữ mới trồi lên, chữ cũ trôi đi. Dưới chỗ ấy là một đường mái cong hai đầu của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component), màu vàng thếp.
+
+<Preview stack code={`<div>
+  <p style="font-size: var(--vui-font-size-heading)">Lịch nhắc cả họ ngày
+    <span class="vui-text-rotate">
+      <span class="vui-sr-only">giỗ, cưới hỏi hay Tết</span>
+      <span class="vui-text-rotate-words" aria-hidden="true"><span>giỗ</span><span>cưới hỏi</span><span>Tết</span></span>
+    </span>.
+  </p>
+  <button class="vui-btn" data-variant="quiet" data-size="sm" type="button" aria-pressed="false">Dừng chữ chạy</button>
+</div>`} script={`for (const button of document.querySelectorAll('button[aria-pressed]')) {
+  const rotate = button.parentElement.querySelector('.vui-text-rotate')
+  if (!rotate) continue
+  button.addEventListener('click', () => {
+    const paused = button.getAttribute('aria-pressed') !== 'true'
+    button.setAttribute('aria-pressed', String(paused))
+    rotate.toggleAttribute('data-paused', paused)
+  })
+}`} />
+
+## Hướng dẫn
+
+- Hai tới sáu chữ, ngắn, cùng loại, câu đọc vẫn đúng với chữ nào. Chữ đầu là chữ được giữ lại khi dừng: đặt chữ quan trọng nhất lên đầu.
+- Trình đọc màn hình đọc một lần chữ trong `vui-sr-only` (viết đủ các chữ thành một cụm, như "giỗ, cưới hỏi hay Tết"); phần chữ chạy có `aria-hidden="true"`. Không đặt `aria-live` hay `role="status"`: chữ đổi liên tục sẽ bị đọc liên tục.
+- Chữ chạy hai vòng rồi dừng ở chữ đầu (`--vui-text-rotate-loops`); mỗi chữ đứng 2,5 giây (`--vui-text-rotate-step`). Con trỏ đặt lên thì tạm dừng.
+- Chạy quá 5 giây (ba chữ, hai vòng là 15 giây) thì đặt gần đó một nút dừng (WCAG 2.2.2): `data-paused` trên `.vui-text-rotate` dừng hẳn ở chữ đầu. `data-loops="infinite"` chạy mãi, khi đó nút dừng là bắt buộc.
+- Chỗ đổi chữ rộng bằng chữ dài nhất, nên câu không xô đẩy; chữ ngắn để lại khoảng trống phía sau.
+- `prefers-reduced-motion`: không chuyển động, mọi chữ hiện cùng lúc, cách nhau dấu " / ".
+- Mỗi màn hình tối đa một chỗ đổi chữ, thường ở tiêu đề.
+
+## React
+
+```tsx
+import { useState } from 'react'
+
+import { Button } from '@/components/ui/button'
+import { TextRotate } from '@/components/ui/text-rotate'
+
+const [paused, setPaused] = useState(false)
+
+<p>
+  Lịch nhắc cả họ ngày <TextRotate words={['giỗ', 'cưới hỏi', 'Tết']} label='giỗ, cưới hỏi hay Tết' paused={paused} />.
+</p>
+<Button variant='quiet' size='sm' aria-pressed={paused} onClick={() => setPaused(!paused)}>
+  Dừng chữ chạy
+</Button>
+```
+
+- `words` (2–6 chữ), `label` (câu cho trình đọc màn hình, mặc định nối các chữ bằng dấu phẩy), `interval` (giây mỗi chữ), `loops` (số vòng hoặc `'infinite'`), `paused`.
+
+Cài: `npx shadcn add @vui/text-rotate`. Xem [React](/react/).
+
+<PropsTable name="text-rotate" />

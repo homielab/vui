@@ -1,0 +1,109 @@
+---
+// Landing hero: the seal, the name, the slogan, and the lotus, large.
+import { LinkButton } from '@astrojs/starlight/components'
+import LotusSvg from './LotusSvg.astro'
+
+const { data } = Astro.locals.starlightRoute.entry
+const { title = data.title, tagline, actions = [] } = data.hero ?? {}
+---
+
+<section class='vui-hero not-content'>
+  <div class='vui-hero-lotus' aria-hidden='true'>
+    <LotusSvg animate />
+  </div>
+  <div class='vui-hero-text'>
+    <span class='vui-seal' data-size='lg' aria-hidden='true'><span><span>Việt</span><span>Nam</span></span></span>
+    <h1 id='_top' set:html={title} />
+    {tagline && <p class='vui-hero-tagline' set:html={tagline} />}
+    {
+      actions.length > 0 && (
+        <div class='vui-hero-actions'>
+          {actions.map(({ text, link, variant, icon, attrs }) => (
+            <LinkButton href={link} variant={variant} icon={icon?.name} {...attrs}>
+              {text}
+            </LinkButton>
+          ))}
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .vui-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 38rem;
+    padding-block: 3rem 2rem;
+  }
+  .vui-hero-lotus {
+    position: absolute;
+    top: 50%;
+    right: -10rem;
+    /* As tall as the hero, never taller: the petals stay out of the cards below */
+    width: min(36rem, 100%);
+    translate: 0 -50%;
+    pointer-events: none;
+  }
+  .vui-hero-lotus :global(.vui-lotus) {
+    width: 100%;
+    opacity: 0.7;
+  }
+  :global([data-theme='dark']) .vui-hero-lotus :global(.vui-lotus) {
+    opacity: 0.85;
+  }
+  .vui-hero-text {
+    position: relative;
+    max-width: 32rem;
+  }
+  h1 {
+    margin: 1.5rem 0 1rem;
+    font-family: var(--vui-font-family-display);
+    font-size: clamp(3.5rem, 9vw, 7rem);
+    font-weight: 700;
+    line-height: 0.95;
+    color: var(--sl-color-white);
+  }
+  .vui-hero-tagline {
+    margin: 0 0 2rem;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--sl-color-gray-2);
+  }
+  .vui-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  /* Small screens: the lotus leaves the text alone. It sits above the
+     heading as a cropped disc, never behind words, in both themes. */
+  @media (max-width: 50rem) {
+    .vui-hero {
+      flex-direction: column;
+      align-items: stretch;
+      min-height: 0;
+      padding-block: 0 2rem;
+      overflow: clip;
+    }
+    .vui-hero-lotus {
+      position: relative;
+      top: auto;
+      right: auto;
+      translate: none;
+      align-self: flex-end;
+      width: min(20rem, 78vw);
+      margin: 1.5rem -4.5rem 0 0;
+    }
+    .vui-hero-lotus :global(.vui-lotus),
+    :global([data-theme='dark']) .vui-hero-lotus :global(.vui-lotus) {
+      opacity: 1;
+    }
+    .vui-hero-text {
+      margin-top: -4rem;
+    }
+    .vui-hero-text h1 {
+      margin-top: 1rem;
+    }
+  }
+</style>

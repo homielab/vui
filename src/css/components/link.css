@@ -1,0 +1,34 @@
+  /* Link: .vui-link for a link in running text where the base styles are not
+     loaded (components.css only), or to bring the link look back inside a
+     component. Underlined at rest, so it differs from the words around it by
+     more than colour (WCAG 1.4.1); visited links turn lotus pink. */
+  .vui-link {
+    color: var(--vui-color-primary-default);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+    text-underline-offset: 0.2em;
+    border-radius: var(--vui-mai-radius-xs);
+    cursor: pointer;
+  }
+  .vui-link:visited {
+    color: var(--vui-color-highlight-default);
+  }
+  .vui-link:hover {
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 2px;
+  }
+  .vui-link:focus-visible {
+    outline: 2px solid var(--vui-color-focus);
+    outline-offset: 2px;
+  }
+  @media (forced-colors: active) {
+    .vui-link {
+      color: LinkText;
+      text-decoration-color: LinkText;
+    }
+    .vui-link:visited {
+      color: VisitedText;
+      text-decoration-color: VisitedText;
+    }
+  }

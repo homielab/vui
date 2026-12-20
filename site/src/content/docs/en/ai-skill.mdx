@@ -1,0 +1,32 @@
+---
+title: "AI skill"
+description: "A skill that teaches AI assistants to build with Vietnam UI."
+---
+
+The repository ships a skill so AI assistants (Claude Code, Claude, and agents that read skills) design and write interfaces the Vietnam UI way: tokens instead of hex values, one bold element per screen, contrast checks, Vietnamese text.
+
+## Install
+
+- **Claude Code**: copy `skills/vui/` to your project's `.claude/skills/vui/` (or `~/.claude/skills/vui/` for every project).
+- **Claude (app)**: download `vui.skill` from Releases and add it under Skills.
+- **Other agents**: point them at `skills/vui/SKILL.md`; a project can mention it in `AGENTS.md`.
+
+## Docs for any AI assistant
+
+Without the skill, give an assistant the docs as plain Markdown, in English, following [llmstxt.org](https://llmstxt.org):
+
+- [`/llms.txt`](/llms.txt): every page with a one-line summary and its link.
+- [`/llms-full.txt`](/llms-full.txt): every page in one file, code examples included. Paste the link into a chat or add it to your editor's docs.
+
+## What it teaches
+
+- Installing and loading the CSS, Tailwind and React parts; the `@layer` order.
+- The semantic tokens and when to use each colour.
+- The signature: the lotus, the seal, gold inlay rules; what to avoid.
+- Correct markup for each component, and accessibility.
+- Light and dark: the init script, no hard-coded colours.
+- A checklist before handing work over.
+
+## Example request
+
+> Use the vui skill to build a family member list with search, each generation opening with a seal.

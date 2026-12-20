@@ -1,0 +1,56 @@
+---
+title: "The soul of Vietnam, in every pixel"
+description: "The soul of Vietnam, in every pixel. A design system from celadon, lacquer and the lotus."
+template: splash
+hero:
+  title: Vietnam UI
+  tagline: The soul of Vietnam, in every pixel. A design system from celadon, lacquer and the lotus, for the web, apps and editors.
+  actions:
+    - text: Get started
+      link: /en/getting-started/
+      icon: right-arrow
+    - text: See components
+      link: /en/components/button/
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components'
+import HueArt from '../../../components/HueArt.astro'
+import StoryStrip from '../../../components/StoryStrip.astro'
+
+## It starts from real things
+
+Every colour, corner and motif in Vietnam UI comes from a real object or place, measured on a photo and turned into a token step by step. [Read the story](/en/origins/).
+
+<StoryStrip lang='en' />
+
+<CardGrid>
+  <Card title="Two themes, one set of tokens" icon="seti:css">
+    **Men ngọc** (light) takes the glaze of Lý dynasty celadon; **Sơn mài** (dark) takes black lacquer and gold leaf. Every component follows `data-theme`.
+  </Card>
+  <Card title="A signature of its own" icon="star">
+    The lotus is the bold element, the cinnabar seal the repeated mark, gold inlay rules frame the headings.
+  </Card>
+  <Card title="Use it anywhere" icon="puzzle">
+    Plain CSS, Tailwind v4, React components through shadcn, DTCG tokens for native apps, VS Code, Zed and terminal themes.
+  </Card>
+  <Card title="Readable for everyone" icon="approve-check">
+    Every text and background pair meets WCAG 2.2 AA in both themes, checked automatically. Reduced motion and high contrast are respected.
+  </Card>
+</CardGrid>
+
+## Nine colours, nine stories
+
+<div class="not-content vui-hue-grid">
+  <figure><HueArt hue="ngoc" /><figcaption>Celadon</figcaption></figure>
+  <figure><HueArt hue="then" /><figcaption>Black lacquer</figcaption></figure>
+  <figure><HueArt hue="son" /><figcaption>Cinnabar</figcaption></figure>
+  <figure><HueArt hue="vang" /><figcaption>Gold leaf</figcaption></figure>
+  <figure><HueArt hue="lua" /><figcaption>Rice green</figcaption></figure>
+  <figure><HueArt hue="cham" /><figcaption>Indigo</figcaption></figure>
+  <figure><HueArt hue="sen" /><figcaption>Lotus pink</figcaption></figure>
+  <figure><HueArt hue="gach" /><figcaption>Fired brick</figcaption></figure>
+  <figure><HueArt hue="bich" /><figcaption>Jade</figcaption></figure>
+</div>
+
+[The story of each colour](/en/origins/) · [See the full palette](/en/colors/)

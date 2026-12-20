@@ -1,0 +1,98 @@
+---
+title: "App native và Figma"
+description: "Token Vietnam UI cho SwiftUI, Android (XML và Compose), React Native và biến Figma, đủ hai theme Men ngọc và Sơn mài."
+---
+
+Token có sẵn ở dạng mỗi nền tảng đọc được, sinh cùng lúc với CSS từ một nguồn `src/tokens/`: màu (ngữ nghĩa theo theme, sắc gốc), khoảng cách, bo góc, cỡ chữ. Tên giữ như CSS, bỏ tiền tố, viết theo kiểu của từng nền tảng: `--vui-color-bg-canvas` là `Color.vuiBgCanvas` trong Swift, `@color/vui_bg_canvas` trên Android, `colors.light.bgCanvas` trong JavaScript.
+
+Cài gói (`bun add @homielab/vui`) rồi chép tệp từ `node_modules/@homielab/vui/dist/`, hoặc tải gói từ trang phát hành. Mỗi lần nâng phiên bản thì chép lại.
+
+| Tệp | Dành cho |
+| --- | --- |
+| `swift/VuiTokens.swift` | SwiftUI (iOS 15+, macOS 12+): màu tự đổi theo sáng / tối của hệ thống |
+| `android/values/vui_colors.xml`, `android/values-night/vui_colors.xml` | Android view: cùng tên, giá trị sáng và tối |
+| `android/values/vui_dimens.xml` | khoảng cách, bo góc (dp), cỡ chữ (sp) |
+| `android/VuiTokens.kt` | Jetpack Compose |
+| `tokens.js` + `tokens.d.ts` | React Native, JavaScript; có kiểu TypeScript |
+| `figma/men-ngoc.tokens.json`, `figma/son-mai.tokens.json` | biến Figma, mỗi tệp một mode |
+
+Không có trong các tệp này: bóng, chuyển động, hình mái đình và hoạ tiết (chúng là CSS). Phông chữ (Be Vietnam Pro, Alegreya, JetBrains Mono) thêm vào app theo cách của từng nền tảng.
+
+## SwiftUI
+
+Kéo `VuiTokens.swift` vào target trong Xcode.
+
+```swift
+struct GioCard: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: Vui.space2) {
+            Text("Giỗ cụ tổ").font(.system(size: Vui.fontSizeHeading, weight: .semibold))
+            Text("Mùng 10 tháng Ba âm lịch").foregroundStyle(Color.vuiTextMuted)
+        }
+        .padding(Vui.space4)
+        .background(Color.vuiBgRaised, in: RoundedRectangle(cornerRadius: Vui.radiusLg))
+        .tint(Color.vuiPrimaryDefault)
+    }
+}
+```
+
+Sắc gốc cũng có, không đổi theo theme: `Color.vuiSon600`, `Color.vuiNgoc100`…
+
+## Android (XML)
+
+Chép `values/` và `values-night/` vào `app/src/main/res/`. Hệ thống chọn giá trị tối khi máy ở chế độ tối.
+
+```xml
+<TextView
+    android:textColor="@color/vui_text_default"
+    android:textSize="@dimen/vui_font_size_body"
+    android:padding="@dimen/vui_space_4"
+    android:background="@color/vui_bg_raised" />
+```
+
+## Jetpack Compose
+
+Chép `VuiTokens.kt` vào mã nguồn và đổi dòng `package` thành gói của bạn.
+
+```kotlin
+@Composable
+fun GioCard() {
+    val c = vuiColors() // theo hệ thống; vuiColors(dark = true) để ép
+    Column(
+        Modifier
+            .background(c.bgRaised, RoundedCornerShape(Vui.radiusLg))
+            .padding(Vui.space4),
+        verticalArrangement = Arrangement.spacedBy(Vui.space2)
+    ) {
+        Text("Giỗ cụ tổ", color = c.textDefault, fontSize = Vui.fontSizeHeading)
+        Text("Mùng 10 tháng Ba âm lịch", color = c.textMuted, fontSize = Vui.fontSizeBody)
+    }
+}
+```
+
+Sắc gốc ở `VuiPalette.son600`… Có `MaterialTheme` thì gán màu Vietnam UI vào `ColorScheme` một lần: `primary = c.primaryDefault`, `onPrimary = c.primaryOn`, `background = c.bgCanvas`, `surface = c.bgRaised`, `onSurface = c.textDefault`.
+
+## React Native và JavaScript
+
+```tsx
+import { useColorScheme, Text, View } from 'react-native'
+import { colors, fontSize, radius, space } from '@homielab/vui/tokens.js'
+
+export function GioCard() {
+  const c = colors[useColorScheme() === 'dark' ? 'dark' : 'light']
+  return (
+    <View style={{ backgroundColor: c.bgRaised, borderRadius: radius.lg, padding: space[4], gap: space[2] }}>
+      <Text style={{ color: c.textDefault, fontSize: fontSize.heading }}>Giỗ cụ tổ</Text>
+      <Text style={{ color: c.textMuted, fontSize: fontSize.body }}>Mùng 10 tháng Ba âm lịch</Text>
+    </View>
+  )
+}
+```
+
+Số là px (với React Native là dp). Kiểu `VuiColorName` liệt kê tên màu ngữ nghĩa, gõ sai tên thì TypeScript báo.
+
+## Figma
+
+Hai tệp theo chuẩn W3C DTCG, cùng tên biến, khác giá trị: `men-ngoc.tokens.json` (sáng) và `son-mai.tokens.json` (tối). Trong bảng Variables của Figma, tạo một collection có hai mode Men ngọc và Sơn mài rồi nhập mỗi tệp vào mode của nó (Import). Bản Figma chưa có mục nhập thì dùng một plugin nhập DTCG. Màu là biến color, khoảng cách, bo góc và cỡ chữ là biến number, nhóm theo tên: `color/bg/canvas`, `space/4`, `font/size/body`.
+
+Xem thêm [Token](/tokens/) để biết mỗi màu ngữ nghĩa dùng vào đâu.

@@ -1,0 +1,40 @@
+---
+title: "Alert"
+description: "Thông báo nằm lại trên trang: thông tin, thành công, cảnh báo, lỗi."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Thông báo nằm lại trên trang: thông tin, thành công, cảnh báo, lỗi.
+
+<Preview stack code={`<div class="vui-alert"><p class="vui-alert-title"><span class="vui-sr-only">Thông tin: </span>Đã có bản cập nhật</p><p class="vui-alert-text">Gia phả họ Vạn vừa thêm 3 thành viên đời thứ 6.</p></div>
+<div class="vui-alert" data-tone="success"><p class="vui-alert-title"><span class="vui-sr-only">Thành công: </span>Đã lưu thay đổi</p></div>
+<div class="vui-alert" data-tone="accent"><p class="vui-alert-title"><span class="vui-sr-only">Cảnh báo: </span>Sắp hết dung lượng ảnh</p><p class="vui-alert-text">Còn 120 MB. Nâng cấp để lưu ảnh không giới hạn.</p><div class="vui-alert-actions"><button class="vui-btn" data-variant="accent" data-size="sm" type="button">Nâng cấp</button></div></div>
+<div class="vui-alert" data-tone="danger"><p class="vui-alert-title"><span class="vui-sr-only">Lỗi: </span>Không lưu được</p><p class="vui-alert-text">Mất kết nối mạng. Thay đổi vẫn ở trên máy, sẽ tự lưu khi có mạng.</p></div>`} />
+
+## Hướng dẫn
+
+- `data-tone`: `info` (mặc định), `success`, `accent` (cảnh báo), `danger`. Không có giá trị `warning`.
+- Bốn sắc thái, mỗi sắc có icon riêng: không bao giờ chỉ dựa vào màu. Icon không có chữ, nên tiêu đề bắt đầu bằng chữ ẩn `vui-sr-only` ("Lỗi: ", "Cảnh báo: "…); React tự thêm, đổi bằng `toneLabel`.
+- Alert hiện ra khi trang đang mở (sau khi lưu, khi lỗi) mới cần role: `danger` dùng `role="alert"` để trình đọc màn hình báo ngay, các sắc khác dùng `role="status"` (React: `live`). Alert có sẵn lúc tải trang thì không đặt role: nó không được đọc mà chỉ làm nhiễu.
+- Tiêu đề nói chuyện gì xảy ra, câu sau nói người dùng làm gì. Lỗi không xin lỗi, không mơ hồ.
+- Thông báo tạm thời, tự biến mất: dùng Toast.
+- Hình dáng: góc đầu đao (`--vui-mai-radius-md`).
+
+## React
+
+```tsx
+import { Alert } from '@/components/ui/alert'
+
+<Alert tone='danger' live title='Không lưu được'>
+  Mất kết nối mạng. Thay đổi vẫn ở trên máy, sẽ tự lưu khi có mạng.
+</Alert>
+```
+
+- `tone`: `info` (mặc định), `success`, `accent`, `danger`. Tone cảnh báo tên là `accent` (màu vàng của bảng màu), không phải `warning`.
+- Alert không có chữ sẵn nên không có nhãn cần đổi: tiêu đề và nội dung do bạn viết.
+
+Cài: `npx shadcn add @vui/alert`. Xem [React](/react/).
+
+<PropsTable name="alert" />

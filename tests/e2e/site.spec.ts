@@ -1,0 +1,281 @@
+import AxeBuilder from '@axe-core/playwright'
+import { readdirSync, readFileSync } from 'node:fs'
+
+import { expect, test } from '@playwright/test'
+
+const PAGES = ['/', '/colors/', '/chart-colors/', '/components/button/', '/components/input/', '/motifs/', '/editor-themes/', '/customize/', '/en/']
+
+for (const theme of ['light', 'dark'] as const) {
+  test.describe(`${theme} theme`, () => {
+    test.use({ colorScheme: theme })
+
+    for (const path of PAGES) {
+      test(`${path} passes axe (WCAG 2.2 AA)`, async ({ page }, info) => {
+        await page.goto(path)
+        await expect(page.locator('html')).toHaveAttribute('data-theme', theme)
+        const results = await new AxeBuilder({ page })
+          .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+          .analyze()
+        expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).slice(0, 3).join(', ')}`)).toEqual([])
+        await page.screenshot({ path: info.outputPath(`${theme}${path.replaceAll('/', '_')}.png`), fullPage: true })
+      })
+    }
+  })
+}
+
+test('the landing page shows the lotus and the seal', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('.vui-hero .vui-lotus')).toBeVisible()
+  await expect(page.locator('.vui-hero .vui-seal')).toBeVisible()
+})
+
+test('previews show both themes side by side', async ({ page }) => {
+  await page.goto('/components/button/')
+  const panes = page.locator('.vui-preview-pane')
+  await expect(panes.first()).toHaveAttribute('data-theme', 'light')
+  await expect(panes.nth(1)).toHaveAttribute('data-theme', 'dark')
+  const [light, dark] = await panes.evaluateAll((els) => els.slice(0, 2).map((el) => getComputedStyle(el).backgroundColor))
+  expect(light).not.toEqual(dark)
+})
+
+test('motifs render as masks', async ({ page }) => {
+  await page.goto('/motifs/')
+  const mask = await page.locator('.vui-motif-hoa-thi').first().evaluate((el) => getComputedStyle(el).maskImage)
+  expect(mask).toContain('data:image/svg+xml')
+})
+
+// The lotus is decoration: no line of hero text may sit on top of it, at any
+// width, in either theme. Measures each rendered line of text against the
+// lotus's disc.
+for (const theme of ['light', 'dark'] as const) {
+  for (const width of [360, 390, 768, 1024, 1440]) {
+    test(`hero text clears the lotus at ${width}px (${theme})`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: theme })
+      await page.setViewportSize({ width, height: 900 })
+      await page.goto('/')
+      const hits = await page.evaluate(() => {
+        const disc = document.querySelector('.vui-hero-lotus svg')!.getBoundingClientRect()
+        const cx = disc.x + disc.width / 2
+        const cy = disc.y + disc.height / 2
+        const r = disc.width / 2
+        const out: string[] = []
+        for (const el of document.querySelectorAll('.vui-hero h1, .vui-hero-tagline, .vui-hero-actions a, .vui-hero .vui-seal')) {
+          const range = document.createRange()
+          range.selectNodeContents(el)
+          for (const rect of range.getClientRects()) {
+            const nx = Math.max(rect.left, Math.min(cx, rect.right))
+            const ny = Math.max(rect.top, Math.min(cy, rect.bottom))
+            if (rect.width > 0 && Math.hypot(nx - cx, ny - cy) < r) out.push(el.textContent!.trim().slice(0, 24))
+          }
+        }
+        return out
+      })
+      expect(hits).toEqual([])
+      // ...and on wide screens the flower stays inside the hero, clear of the cards below
+      if (width >= 1024) {
+        const [hero, flower] = await page.evaluate(() => [
+          document.querySelector('.vui-hero')!.getBoundingClientRect().bottom,
+          document.querySelector('.vui-hero-lotus svg')!.getBoundingClientRect().bottom
+        ])
+        expect(flower).toBeLessThanOrEqual(hero + 1)
+      }
+    })
+  }
+}
+
+// Basic finish checks, on every page, at phone and desktop widths.
+const ALL_PAGES = ['/', '/getting-started/', '/principles/', '/colors/', '/chart-colors/', '/typography/', '/tokens/', '/theming/', '/customize/', '/motifs/',
+  '/components/button/', '/components/card/', '/components/input/', '/tailwind/', '/react/', '/editor-themes/', '/ai-skill/', '/blocks/', '/app-screens/', '/landing/', '/native/', '/en/', '/en/colors/', '/en/blocks/', '/en/app-screens/', '/en/landing/', '/en/native/']
+
+for (const width of [360, 1280]) {
+  test(`no page scrolls sideways or cuts header labels at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    for (const path of ALL_PAGES) {
+      await page.goto(path)
+      const problems = await page.evaluate(() => {
+        const out: string[] = []
+        const W = document.documentElement.clientWidth
+        if (window.scrollX !== 0 || (window.scrollTo(400, 0), window.scrollX) !== 0) out.push('page scrolls sideways')
+        // Every element in the content stays inside the viewport, unless an
+        // ancestor scrolls or clips it on purpose (tables, code, the lotus).
+        for (const el of document.querySelectorAll('main *')) {
+          const r = el.getBoundingClientRect()
+          if (!r.width || el.closest('.vui-hero-lotus')) continue
+          let a = el.parentElement, held = false
+          while (a && a !== document.body) { if (getComputedStyle(a).overflowX !== 'visible') { held = true; break } a = a.parentElement }
+          if (!held && (r.right > W + 1 || r.left < -1)) out.push(`overflows: ${el.tagName} ${el.className}`)
+        }
+        const ctx = document.createElement('canvas').getContext('2d')!
+        for (const s of document.querySelectorAll<HTMLSelectElement>('header select')) {
+          if (!s.offsetWidth) continue
+          const cs = getComputedStyle(s)
+          ctx.font = cs.font
+          const room = s.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)
+          const text = s.options[s.selectedIndex].text
+          if (ctx.measureText(text).width > room + 0.5) out.push(`header select cut: ${text}`)
+        }
+        return [...new Set(out)].slice(0, 5)
+      })
+      expect(problems, path).toEqual([])
+    }
+  })
+}
+
+test('code keeps the characters typed (no ligatures)', async ({ page }) => {
+  await page.goto('/theming/')
+  const lig = await page.locator('.expressive-code code').first().evaluate((el) => getComputedStyle(el).fontVariantLigatures)
+  expect(lig).toBe('none')
+})
+
+test('a wrapped h2 has one rule under the whole heading', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 900 })
+  await page.goto('/principles/')
+  const h2 = page.locator('.sl-markdown-content h2').nth(1)
+  expect(await h2.evaluate((el) => getComputedStyle(el).borderBottomStyle)).toBe('none')
+  expect(await h2.evaluate((el) => getComputedStyle(el.parentElement!).borderBottomStyle)).toBe('solid')
+})
+
+test('the lotus takes the colour of its own theme panel, not the page', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await page.goto('/components/lotus/')
+  const colours = await page.evaluate(() =>
+    ['light', 'dark'].map((t) => {
+      const pane = document.querySelector(`.sl-markdown-content [data-theme='${t}']`)!
+      const probe = document.createElement('span')
+      probe.style.color = 'var(--vui-color-primary-default)'
+      pane.append(probe)
+      const primary = getComputedStyle(probe).color
+      probe.style.color = 'var(--vui-color-gold)'
+      const gold = getComputedStyle(probe).color
+      probe.remove()
+      return [getComputedStyle(pane.querySelector('.vui-lotus')!).color, t === 'light' ? primary : gold]
+    })
+  )
+  for (const [actual, expected] of colours) expect(actual).toBe(expected)
+})
+
+// Every component page, both themes: axe (WCAG 2.2 AA) on the live previews.
+const COMPONENT_PAGES = readdirSync(new URL('../../site/src/content/docs/components/', import.meta.url))
+  .filter((f) => f.endsWith('.mdx'))
+  .map((f) => `/components/${f.replace('.mdx', '')}/`)
+  .concat('/blocks/', '/en/blocks/', '/app-screens/', '/en/app-screens/', '/landing/', '/en/landing/')
+
+for (const theme of ['light', 'dark'] as const) {
+  test(`every component page passes axe (${theme})`, async ({ page }) => {
+    test.setTimeout(300_000)
+    await page.emulateMedia({ colorScheme: theme })
+    const failures: string[] = []
+    for (const path of COMPONENT_PAGES) {
+      await page.goto(path)
+      // A disabled Previous / Next is an inactive control (exempt from WCAG 1.4.3), but a span, so axe can't tell
+      const results = await new AxeBuilder({ page }).include('.sl-markdown-content').exclude('.vui-page[data-disabled]').withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()
+      for (const v of results.violations) failures.push(`${path} ${v.id}: ${v.nodes.map((n) => n.target.join(' ')).slice(0, 2).join(', ')}`)
+    }
+    expect(failures).toEqual([])
+  })
+}
+
+// The React islands (src/demos): hydrate, open, and pass axe with the popup open.
+// Each check looks at what only the live demo does (the static examples share its text).
+const DEMOS: [string, (page: import('@playwright/test').Page) => Promise<void>][] = [
+  ['/components/dialog/', async (page) => {
+    await page.locator('.vui-react-demo').getByRole('button', { name: 'Xoá thành viên' }).click()
+    await expect(page.locator('[role=dialog]:focus-within')).toBeVisible()
+  }],
+  ['/components/toast/', async (page) => {
+    const toasts = await page.locator('.vui-toast').count()
+    await page.locator('.vui-react-demo').getByRole('button', { name: 'Thêm thành viên' }).click()
+    await expect(page.locator('.vui-toast')).toHaveCount(toasts + 1)
+  }],
+  ['/components/combobox/', async (page) => {
+    const input = page.locator('.vui-react-demo').getByRole('combobox', { name: 'Quê quán' })
+    await input.fill('da')
+    await expect(input).toHaveAttribute('aria-expanded', 'true')
+  }],
+  ['/components/date-picker/', async (page) => {
+    await page.locator('.vui-react-demo').getByRole('textbox', { name: 'Ngày họp họ' }).press('ArrowDown')
+    await expect(page.locator('.vui-calendar:focus-within')).toBeVisible()
+  }]
+]
+
+for (const theme of ['light', 'dark'] as const) {
+  for (const [path, open] of DEMOS) {
+    test(`React demo on ${path} opens and passes axe (${theme})`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: theme })
+      await page.goto(path)
+      // client:visible: the demo itself must come into view (the figure is tall with its code)
+      await page.locator('.vui-react-demo .vui-preview-pane').scrollIntoViewIfNeeded()
+      await expect(page.locator('.vui-react-demo astro-island')).not.toHaveAttribute('ssr')
+      await open(page)
+      // An open combobox hides the rest of the page from screen readers on purpose
+      // (Base UI); Tab closes it first, so the hidden links are never reached.
+      const results = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+        .disableRules(path.includes('combobox') ? ['aria-hidden-focus'] : [])
+        .analyze()
+      expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).slice(0, 3).join(', ')}`)).toEqual([])
+    })
+  }
+}
+
+test('closed dialogs, drawers and popovers stay hidden until opened', async ({ page }) => {
+  for (const path of ['/components/dialog/', '/components/drawer/', '/components/popover/']) {
+    await page.goto(path)
+    const visible = await page.evaluate(() =>
+      [...document.querySelectorAll('dialog:not([open]), [popover]:not(:popover-open)')]
+        .filter((el) => getComputedStyle(el).display !== 'none')
+        .map((el) => el.className)
+    )
+    expect(visible, path).toEqual([])
+  }
+  // ...and the drawer opens when asked
+  await page.goto('/components/drawer/')
+  await page.locator('.vui-preview').nth(1).getByRole('button').first().click()
+  await expect(page.locator('dialog.vui-drawer[open]')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(page.locator('dialog.vui-drawer[open]')).toHaveCount(0)
+})
+
+test('llms.txt lists every English page and llms-full.txt carries each one', async ({ request }) => {
+  const docs = new URL('../../site/src/content/docs/en/', import.meta.url)
+  const pages = (readdirSync(docs, { recursive: true }) as string[])
+    .filter((f) => f.endsWith('.mdx'))
+    .map((f) => `/en/${f.replace(/(^|\/)index\.mdx$/, '$1').replace(/\.mdx$/, '/')}`.replace(/\/+$/, '/'))
+  const index = await (await request.get('/llms.txt')).text()
+  const full = await (await request.get('/llms-full.txt')).text()
+  const links = [...index.matchAll(/\]\((https?:\/\/[^)]+)\)/g)].map((m) => new URL(m[1]).pathname)
+  for (const path of pages) {
+    expect(links, `${path} in llms.txt`).toContain(path)
+    expect(full, `${path} in llms-full.txt`).toContain(`/${path.slice(1)}\n`)
+  }
+  for (const path of links) expect((await request.get(path)).status(), path).toBe(200)
+})
+
+// The CSS the theme builder prints must give a page with vui.css the colours,
+// corners and text size its preview shows.
+test('the theme builder CSS matches its preview', async ({ page }) => {
+  await page.goto('/customize/')
+  await page.locator('input[name="tb-primary"][value="son"]').focus()
+  for (let i = 0; i < 2; i++) await page.keyboard.press('ArrowRight')
+  await expect(page.locator('input[name="tb-primary"]:checked')).not.toHaveValue('son')
+  await page.locator('input[name="tb-mai"][value="1.5"]').check()
+  await page.locator('input[name="tb-size"][value="17"]').check()
+  const probe = (root: string) => `(() => {
+    const r = document.querySelector('${root}')
+    const btn = r.querySelector('.vui-btn[data-variant="primary"]')
+    const text = r.querySelector('.vui-card-text')
+    const s = getComputedStyle(btn)
+    return [s.backgroundColor, s.color, s.borderTopLeftRadius, getComputedStyle(text).fontSize]
+  })()`
+  const preview = {
+    light: await page.evaluate(probe('.tb-pane[data-theme="light"]')),
+    dark: await page.evaluate(probe('.tb-pane[data-theme="dark"]'))
+  }
+  const css = await page.locator('[data-out="css"]').textContent()
+  const vui = readFileSync(new URL('../../dist/vui.css', import.meta.url), 'utf8')
+  for (const theme of ['light', 'dark'] as const) {
+    await page.setContent(`<!doctype html><html data-theme="${theme}"><head><style>${vui}</style><style>${css}</style></head><body><article class="vui-card"><div class="vui-card-body"><p class="vui-card-text">x</p><button class="vui-btn" data-variant="primary">x</button></div></article></body></html>`)
+    expect(await page.evaluate(probe('body'))).toEqual(preview[theme])
+  }
+  expect(preview.light[0]).not.toBe(preview.dark[0])
+})

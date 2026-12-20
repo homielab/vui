@@ -1,0 +1,42 @@
+  /* Tones of Alert and Toast (data-tone): the colour, its soft tint and its icon */
+  .vui-alert[data-tone='info'],
+  .vui-toast[data-tone='info'] {
+    --vui-tone: var(--vui-color-info-default);
+    --vui-tone-soft: var(--vui-color-info-soft);
+    --vui-tone-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-.75 6h1.5v5h-1.5zm0-2.75h1.5v1.5h-1.5z'/%3E%3C/svg%3E");
+  }
+  .vui-alert[data-tone='success'],
+  .vui-toast[data-tone='success'] {
+    --vui-tone: var(--vui-color-success-default);
+    --vui-tone-soft: var(--vui-color-success-soft);
+    --vui-tone-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm3.2 4.6L7.1 10.7 4.8 8.4l1-1 1.3 1.2 3.1-3.1z'/%3E%3C/svg%3E");
+  }
+  .vui-alert[data-tone='accent'],
+  .vui-toast[data-tone='accent'] {
+    --vui-tone: var(--vui-color-accent-default);
+    --vui-tone-soft: var(--vui-color-accent-soft);
+    --vui-tone-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.2 15.2 14H.8zm-.75 4.3v4.2h1.5V5.5zm0 5.4v1.5h1.5v-1.5z'/%3E%3C/svg%3E");
+  }
+  .vui-alert[data-tone='danger'],
+  .vui-toast[data-tone='danger'] {
+    --vui-tone: var(--vui-color-danger-default);
+    --vui-tone-soft: var(--vui-color-danger-soft);
+    --vui-tone-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-.75 3.5h1.5v5h-1.5zm0 6.25h1.5v1.5h-1.5z'/%3E%3C/svg%3E");
+  }
+  .vui-alert::before,
+  .vui-toast::before {
+    content: '';
+    grid-row: span 3;
+    inline-size: 20px;
+    block-size: 20px;
+    margin-block-start: 1px;
+    background: var(--vui-tone, var(--vui-color-info-default));
+    -webkit-mask: var(--vui-tone-icon, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-.75 6h1.5v5h-1.5zm0-2.75h1.5v1.5h-1.5z'/%3E%3C/svg%3E")) center / contain no-repeat;
+    mask: var(--vui-tone-icon, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-.75 6h1.5v5h-1.5zm0-2.75h1.5v1.5h-1.5z'/%3E%3C/svg%3E")) center / contain no-repeat;
+  }
+  @media (forced-colors: active) {
+    .vui-alert::before,
+    .vui-toast::before {
+      background: CanvasText;
+    }
+  }

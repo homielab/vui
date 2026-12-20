@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "aura",
+  "title": "Aura",
+  "description": "A gold-leaf ring and a soft glow around one block, the single accent of a screen.",
+  "registryDependencies": [
+    "@vui/vui-lib"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/aura.tsx",
+      "content": "import type { ComponentProps, CSSProperties } from 'react'\n\nimport { cx } from '@/registry/vui/lib/vui'\n\nexport interface AuraProps extends ComponentProps<'div'> {\n  /** Colour of the ring and glow, any CSS colour. Default: vàng thếp (`--vui-color-gold`). */\n  color?: string\n}\n\n/**\n * A gold-leaf ring and a soft glow around one block: the single accent of a screen.\n * A glint runs along the ring when it appears and on hover or focus; still with reduced motion.\n */\nexport function Aura({ color, className, style, ...props }: AuraProps) {\n  return (\n    <div\n      className={cx('vui-aura', className)}\n      style={color ? ({ '--vui-aura-color': color, ...style } as CSSProperties) : style}\n      {...props}\n    />\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

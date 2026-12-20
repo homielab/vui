@@ -1,0 +1,133 @@
+---
+title: "Command"
+description: "A command palette opened with ⌘K / Ctrl+K: type a few letters, marks optional, then Enter to run the command."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+Command (the command palette) has no object of its own: it is a [Dialog](/en/components/dialog/), with the roof line on top and the eave corners of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape) shape, a search field with the heavier beam along its bottom edge as on [Input](/en/components/input/), and rows from [Dropdown menu](/en/components/dropdown-menu/). Keyboard users open it with ⌘K (Mac) or Ctrl+K, type a few letters and press Enter instead of hunting for a button in a menu. Typing without Vietnamese marks still finds the command: "ha noi" finds "Hà Nội".
+
+<Preview stack code={`<div class="vui-command-demo">
+  <button class="vui-btn" data-variant="secondary" type="button">Mở bảng lệnh</button>
+  <p>Đã chạy: <output>chưa có</output></p>
+  <dialog class="vui-dialog vui-command" aria-label="Bảng lệnh">
+    <div class="vui-command-search">
+      <input class="vui-command-input" role="combobox" aria-expanded="true" aria-controls="lenh" aria-autocomplete="list" aria-label="Tìm lệnh" placeholder="Gõ lệnh hoặc tên cần tìm…" autocomplete="off">
+    </div>
+    <div class="vui-command-list" id="lenh" role="listbox" aria-label="Lệnh">
+      <div role="group" aria-labelledby="lenh-nhom-1">
+        <div class="vui-menu-label" id="lenh-nhom-1">Gia phả</div>
+        <div class="vui-menu-item vui-command-item" role="option" id="lenh-them">Thêm người vào cây <span class="vui-menu-shortcut vui-command-shortcut"><kbd class="vui-kbd">Ctrl</kbd><kbd class="vui-kbd">N</kbd></span></div>
+        <div class="vui-menu-item vui-command-item" role="option" id="lenh-gio" data-keywords="ngày giỗ âm lịch">Ghi ngày giỗ</div>
+        <div class="vui-menu-item vui-command-item" role="option" id="lenh-in">In cây gia phả <span class="vui-menu-shortcut vui-command-shortcut"><kbd class="vui-kbd">Ctrl</kbd><kbd class="vui-kbd">P</kbd></span></div>
+      </div>
+      <div role="group" aria-labelledby="lenh-nhom-2">
+        <div class="vui-menu-label" id="lenh-nhom-2">Tìm chi họ</div>
+        <div class="vui-menu-item vui-command-item" role="option" id="lenh-hn">Chi họ ở Hà Nội</div>
+        <div class="vui-menu-item vui-command-item" role="option" id="lenh-hue" data-keywords="cố đô">Chi họ ở Huế</div>
+        <div class="vui-menu-item vui-command-item" role="option" id="lenh-pt" data-keywords="đất tổ">Chi họ ở Phú Thọ</div>
+      </div>
+    </div>
+    <p class="vui-command-empty" hidden>Không thấy lệnh nào</p>
+    <div class="vui-command-hints" aria-hidden="true">
+      <span><kbd class="vui-kbd">↑</kbd><kbd class="vui-kbd">↓</kbd> chọn</span>
+      <span><kbd class="vui-kbd">Enter</kbd> chạy</span>
+      <span><kbd class="vui-kbd">Esc</kbd> đóng</span>
+    </div>
+  </dialog>
+</div>`} script={`const fold = (text) => text.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase()
+for (const demo of document.querySelectorAll('.vui-command-demo')) {
+  const dialog = demo.querySelector('dialog')
+  const input = dialog.querySelector('[role="combobox"]')
+  const options = [...dialog.querySelectorAll('[role="option"]')]
+  const visible = () => options.filter((o) => !o.hidden)
+  const highlight = (option) => {
+    for (const o of options) {
+      o.setAttribute('aria-selected', String(o === option))
+      o.toggleAttribute('data-highlighted', o === option)
+    }
+    if (option) {
+      input.setAttribute('aria-activedescendant', option.id)
+      option.scrollIntoView({ block: 'nearest' })
+    } else input.removeAttribute('aria-activedescendant')
+  }
+  const filter = () => {
+    const query = fold(input.value.trim())
+    for (const o of options) o.hidden = !fold(o.firstChild.textContent + ' ' + (o.dataset.keywords || '')).includes(query)
+    for (const group of dialog.querySelectorAll('[role="group"]')) group.hidden = !group.querySelector('[role="option"]:not([hidden])')
+    dialog.querySelector('.vui-command-empty').hidden = visible().length > 0
+    highlight(visible()[0])
+  }
+  const run = (option) => {
+    demo.querySelector('output').value = option.firstChild.textContent.trim()
+    dialog.close()
+  }
+  demo.querySelector('button').addEventListener('click', () => {
+    input.value = ''
+    filter()
+    dialog.showModal()
+  })
+  input.addEventListener('input', filter)
+  input.addEventListener('keydown', (event) => {
+    const list = visible()
+    const at = list.findIndex((o) => o.hasAttribute('data-highlighted'))
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault()
+      const step = event.key === 'ArrowDown' ? 1 : -1
+      highlight(list[Math.min(Math.max(at + step, 0), list.length - 1)])
+    } else if (event.key === 'Enter' && list[at]) {
+      event.preventDefault()
+      run(list[at])
+    }
+  })
+  for (const o of options) o.addEventListener('click', () => run(o))
+}`} />
+
+This page does not open it with Ctrl+K because that key already opens the docs search. In your app, add to the script above:
+
+```js
+addEventListener('keydown', (event) => {
+  const mac = /Mac|iPhone|iPad/.test(navigator.platform)
+  if (event.key.toLowerCase() === 'k' && (mac ? event.metaKey : event.ctrlKey)) {
+    event.preventDefault()
+    document.querySelector('.vui-command-demo button').click()
+  }
+})
+```
+
+## Guidelines
+
+- The keyboard follows the APG combobox + listbox pattern: focus stays in the search field, ↓ ↑ move the highlighted row (`aria-activedescendant`), Enter runs it, Esc closes and focus goes back where it was. The first row is highlighted from the start, so typing then Enter runs it.
+- Matching ignores case and Vietnamese marks, and reads the label and extra keywords (`data-keywords` in HTML, `keywords` in React): "co do" finds "Chi họ ở Huế".
+- The palette is a shortcut, not a replacement for menus: every command in it still needs a button or menu item somewhere for mouse and touch users. Add a visible button that opens it (as above) for people who don't know the shortcut.
+- Shortcuts printed at the end of a row (`.vui-menu-shortcut` with [Kbd](/en/components/kbd/)) only tell people about them; bind those keys in your app yourself.
+- Short group names, a few rows per group, commands written as verbs: "Add a person to the tree", not "New person".
+- Results loaded from a server: say "Đang tải…" (loading) while waiting and "Không thấy lệnh nào" (nothing found) when nothing matches; both are read out.
+
+## React
+
+```tsx
+import { Button } from '@/components/ui/button'
+import { Command, CommandTrigger } from '@/components/ui/command'
+
+const lenh = [
+  { value: 'them', label: 'Thêm người vào cây', group: 'Gia phả', shortcut: ['Ctrl', 'N'], onSelect: moFormThem },
+  { value: 'gio', label: 'Ghi ngày giỗ', group: 'Gia phả', keywords: ['âm lịch'] },
+  { value: 'ha-noi', label: 'Chi họ ở Hà Nội', group: 'Tìm chi họ' },
+  { value: 'hue', label: 'Chi họ ở Huế', group: 'Tìm chi họ', keywords: ['cố đô'] }
+]
+
+<Command items={lenh} onSelect={(item) => router.push('/' + item.value)}>
+  <CommandTrigger render={<Button variant='secondary' />}>Mở bảng lệnh</CommandTrigger>
+</Command>
+```
+
+- Built on Base UI Dialog and Autocomplete; ⌘K / Ctrl+K opens and closes it (`hotkey='k'`, `hotkey={null}` turns it off). `open` / `defaultOpen` / `onOpenChange` to control it.
+- `items`: an array of `{ value, label, group?, keywords?, shortcut?, icon?, disabled?, onSelect? }`. Grouped by `group`, in order of first appearance. Choosing a row runs the row's `onSelect`, then the palette's `onSelect`, then closes; opened again, the field is empty.
+- Results loaded as people type: `query` / `onQueryChange` for the text in the field, `loading` while waiting. `filter={(item, query) => …}` for your own matching; the default is `matchCommand` (exported too).
+- `placeholder`; `labels={{ title, input, empty, loading, hints }}` change the words, Vietnamese by default (`hints: null` drops the key hints row); `className` for the box.
+
+Install: `npx shadcn add @vui/command`. See [React](/en/react/).
+
+<PropsTable name="command" lang="en" />

@@ -1,0 +1,61 @@
+---
+title: "OTP"
+description: "Ô nhập mã một lần (4–8 ký tự) hiện thành từng ô; một ô nhập thật nên dán và tự điền từ SMS đều được."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Đình làng được đo bằng **gian**: đình ba gian, năm gian, bảy gian, mỗi gian là khoảng giữa hai hàng cột, đứng nối nhau dưới một mái. Ô mã OTP mượn cách đếm đó: mã sáu số là sáu gian liền nhau, mỗi ô một ký tự. Phần cách điệu: mỗi ô mang góc đầu đao của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component); gian đình thật không có ô riêng, chỉ có hàng cột.
+
+export const clean = `for (const input of document.querySelectorAll('.vui-otp-input:not([data-wired])')) {
+  input.dataset.wired = ''
+  const length = input.parentElement.querySelectorAll('.vui-otp-cells > *').length
+  input.addEventListener('input', () => {
+    // one character the pattern allows: "[0-9]{6}" gives [0-9]
+    const allowed = new RegExp('^' + (input.pattern.replace(/\\{[0-9,]+\\}$/, '') || '[0-9]') + '$')
+    input.value = [...input.value].filter((c) => allowed.test(c)).join('').slice(0, length)
+  })
+}`
+
+<Preview stack wide script={clean} code={`<div class="vui-field">
+  <label class="vui-label" for="ma-xac-nhan">Mã xác nhận</label>
+  <div class="vui-otp">
+    <input class="vui-otp-input" id="ma-xac-nhan" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" aria-describedby="ma-xac-nhan-hint">
+    <span class="vui-otp-cells" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></span>
+  </div>
+  <div class="vui-hint" id="ma-xac-nhan-hint">6 số vừa gửi tới số điện thoại của bạn.</div>
+</div>
+<div class="vui-field" data-invalid>
+  <label class="vui-label" for="ma-sai">Mã mời vào cây gia phả</label>
+  <div class="vui-otp" data-size="sm">
+    <input class="vui-otp-input" id="ma-sai" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{4}" value="2718" aria-invalid="true" aria-describedby="ma-sai-hint">
+    <span class="vui-otp-cells" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+  </div>
+  <div class="vui-hint" id="ma-sai-hint">Mã đã hết hạn. Nhờ trưởng chi gửi mã mới.</div>
+</div>`} />
+
+## Hướng dẫn
+
+- Một `<input>` thật nằm trên một hàng ô vẽ sẵn (`.vui-otp-cells`, `aria-hidden`): trình đọc màn hình đọc là một ô nhập có nhãn, dán cả mã được, iOS và Android gợi ý mã từ SMS nhờ `autocomplete="one-time-code"`.
+- Số `<span>` trong `.vui-otp-cells` bằng số ký tự của mã (4 đến 8), khớp với `pattern`. Chỉ số thì thêm `inputmode="numeric"`; mã có chữ thì bỏ `inputmode` và đổi `pattern`.
+- Không đặt `maxlength`: nó cắt mã dán có khoảng trắng (`123 456` còn `123 45`). Đoạn script ngắn in dưới ví dụ trên đọc `pattern` để biết ký tự nào được nhận, bỏ ký tự thừa và giữ đủ số ô, nên dán `123 456` hay `123-456` đều ra `123456`. Không có script, mã dán giữ nguyên dấu cách và `pattern` báo lỗi khi gửi form, người dùng tự xoá dấu cách.
+- Luôn có nhãn thấy được, và một dòng hint nói mã gửi tới đâu. Lỗi: `data-invalid` trên `.vui-field` hoặc `aria-invalid="true"` trên input, nói rõ cách sửa.
+- `data-size="sm"` cho ô nhỏ. Mã luôn đọc trái sang phải, cả trong trang viết phải sang trái.
+- Đừng tự gửi form khi đủ ký tự nếu người dùng chưa kịp sửa; nếu tự gửi, báo kết quả bằng chữ.
+
+## React
+
+```tsx
+import { OtpInput } from '@/components/ui/otp'
+
+<OtpInput label='Mã xác nhận' hint='6 số vừa gửi tới số điện thoại của bạn.' onComplete={verify} />
+<OtpInput label='Mã mời' length={8} mode='alphanumeric' error='Mã đã hết hạn.' />
+```
+
+- Một input như bản HTML; dán "123 456" hay "123-456" đều được làm sạch thành "123456". Không dùng OTP Field của Base UI vì nó tách mỗi ký tự thành một ô nhập riêng.
+- `length` (mặc định 6, ngoài khoảng 4–8 thì lấy đầu gần nhất), `required` thêm dấu `*` cạnh nhãn, `mode` `'numeric'` hoặc `'alphanumeric'`, `size`, `onComplete(code)`; các props khác vào `<input>`.
+
+Cài: `npx shadcn add @vui/otp`. Xem [React](/react/).
+
+<PropsTable name="otp" />

@@ -1,0 +1,84 @@
+---
+title: "Mockup"
+description: "Frames that present something: a browser, a window, a phone, a block of code."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+A frame to present a screen or a few commands. It has the eave corners of the [communal house roof](/en/origins/#the-communal-house-roof-becomes-the-component-shape); where a window usually has three round buttons there are three hoa thị, the flower of the wooden lattice window. They are decoration and cannot be pressed.
+
+## Code
+
+<Preview stack code={`<div class="vui-mockup" data-variant="code">
+  <div class="vui-mockup-bar" aria-hidden="true"><span class="vui-mockup-title">Install</span></div>
+  <pre class="vui-mockup-body" tabindex="0" role="group" aria-label="Install commands"><code><span class="vui-mockup-line" data-prefix="$">bun add vietnam-ui</span>
+<span class="vui-mockup-line" data-prefix=">">installing…</span>
+<span class="vui-mockup-line" data-prefix=">" data-highlight>Done: 1 package added</span>
+<span class="vui-mockup-line" data-prefix="$">bun run dev --host 0.0.0.0 --port 4321 --open /gia-pha/ho-nguyen/doi-thu-nam/chi-truong</span></code></pre>
+</div>`} />
+
+A line number is a prefix too:
+
+<Preview stack code={`<div class="vui-mockup" data-variant="code">
+  <pre class="vui-mockup-body" tabindex="0" role="group" aria-label="CSS of the button"><code><span class="vui-mockup-line" data-prefix="1">.offering-button {</span>
+<span class="vui-mockup-line" data-prefix="2" data-highlight>  border-radius: var(--vui-mai-radius-md);</span>
+<span class="vui-mockup-line" data-prefix="3">}</span></code></pre>
+</div>`} />
+
+## Browser and window
+
+<Preview stack code={`<div class="vui-mockup" data-variant="browser">
+  <div class="vui-mockup-bar" aria-hidden="true"><span class="vui-mockup-address">https://dinhlang.example/le-hoi</span></div>
+  <div class="vui-mockup-body" style="padding: var(--vui-space-5)">
+    <strong>The village festival of the first month</strong>
+    <p>The procession leaves the communal house for the river at 7 am on the tenth.</p>
+  </div>
+</div>
+<div class="vui-mockup" data-variant="window">
+  <div class="vui-mockup-bar" aria-hidden="true"><span class="vui-mockup-title">The Nguyễn family record</span></div>
+  <div class="vui-mockup-body" style="padding: var(--vui-space-5)">
+    <p>Fifth generation: 12 people, 3 branches.</p>
+  </div>
+</div>`} />
+
+## Phone
+
+<Preview code={`<div class="vui-mockup" data-variant="phone">
+  <div class="vui-mockup-body" style="padding: var(--vui-space-4)">
+    <strong>Tết calendar</strong>
+    <p>29th of the twelfth month: wrap bánh chưng.</p>
+    <p>First day: visit the grandparents.</p>
+  </div>
+</div>`} />
+
+## Guidelines
+
+- The bar on top is decoration: always give it `aria-hidden="true"`. When readers need the title or the address, write it in the text around the frame too.
+- What is inside `vui-mockup-body` is real content: readable text, pictures with `alt`. The frame adds no padding: set `padding` to suit your content.
+- Code: the body is `<pre class="vui-mockup-body" tabindex="0" role="group" aria-label="…">` holding a `<code>`. `tabindex="0"` lets the keyboard scroll sideways when a line is long; `aria-label` says what the block is.
+- Each line is a `vui-mockup-line`. The prefix (`$`, `>`, a line number) goes in `data-prefix`: it is not copied when people copy the command.
+- `data-highlight` is visual only: say in the text which line matters.
+- Code is not syntax coloured; wrap parts in `<span>` with your own colours if you need that.
+- The phone is 280px wide, 9:19; longer content scrolls inside.
+
+## React
+
+```tsx
+import { MockupBrowser, MockupCode, MockupLine, MockupPhone, MockupWindow } from '@/components/ui/mockup'
+
+<MockupCode title='Install' label='Install commands'>
+  <MockupLine prefix='$'>bun add vietnam-ui</MockupLine>
+  <MockupLine prefix='>' highlight>Done: 1 package added</MockupLine>
+</MockupCode>
+
+<MockupBrowser url='https://dinhlang.example/le-hoi'>…</MockupBrowser>
+<MockupWindow title='The Nguyễn family record'>…</MockupWindow>
+<MockupPhone>…</MockupPhone>
+```
+
+`MockupCode`: `title` (leave out for no bar), `label` (the screen-reader name, default "Mã nguồn"). `MockupLine`: `prefix`, `highlight`.
+
+Install: `npx shadcn add @vui/mockup`. See [React](/en/react/).
+
+<PropsTable name="mockup" lang="en" />

@@ -1,0 +1,67 @@
+---
+title: "File input"
+description: "Chọn tệp bằng ô chọn tệp gốc của trình duyệt, nút vẽ như Button, kèm vùng kéo thả tuỳ chọn."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Ở nhiều làng, sắc phong, gia phả và văn tự quan trọng được cất trong **hòm sắc** sơn son đặt trong đình hay nhà thờ họ; ngày lễ mới mở hòm. Vùng kéo thả là chiếc hòm mở nắp chờ giấy tờ bỏ vào: viền đứt khi đang chờ, viền liền màu son khi có tệp kéo tới. Phần cách điệu: hòm mang góc đầu đao lớn của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component), nút chọn tệp theo [Button](/components/button/).
+
+<Preview stack wide code={`<div class="vui-field">
+  <label class="vui-label" for="anh-chan-dung">Ảnh chân dung</label>
+  <input class="vui-file" type="file" id="anh-chan-dung" accept="image/*" aria-describedby="anh-chan-dung-hint">
+  <div class="vui-hint" id="anh-chan-dung-hint">JPG hoặc PNG, tối đa 5 MB.</div>
+</div>
+<div class="vui-field" data-invalid>
+  <label class="vui-label" for="ban-sao">Bản chụp gia phả</label>
+  <input class="vui-file" type="file" id="ban-sao" data-size="sm" aria-invalid="true" aria-describedby="ban-sao-hint">
+  <div class="vui-hint" id="ban-sao-hint">Tệp lớn hơn 20 MB. Chọn bản chụp nhỏ hơn.</div>
+</div>
+<div class="vui-field">
+  <label class="vui-label" for="tu-lieu">Tư liệu dòng họ</label>
+  <div class="vui-dropzone">
+    <p class="vui-dropzone-text">Kéo ảnh, bản quét vào đây, hoặc</p>
+    <input class="vui-file" type="file" id="tu-lieu" multiple aria-describedby="tu-lieu-hint">
+  </div>
+  <div class="vui-hint" id="tu-lieu-hint">Ảnh hoặc PDF, nhiều tệp một lúc.</div>
+</div>`} script={`for (const zone of document.querySelectorAll('.vui-dropzone')) {
+  const input = zone.querySelector('input[type=file]')
+  zone.addEventListener('dragover', (event) => {
+    event.preventDefault()
+    zone.setAttribute('data-dragging', '')
+  })
+  zone.addEventListener('dragleave', (event) => {
+    if (!zone.contains(event.relatedTarget)) zone.removeAttribute('data-dragging')
+  })
+  zone.addEventListener('drop', (event) => {
+    event.preventDefault()
+    zone.removeAttribute('data-dragging')
+    if (input.disabled || !event.dataTransfer.files.length) return
+    input.files = event.dataTransfer.files
+    input.dispatchEvent(new Event('change', { bubbles: true }))
+  })
+}`} />
+
+## Hướng dẫn
+
+- `<input type="file" class="vui-file">`: vẫn là ô chọn tệp gốc, nên bàn phím, trình đọc màn hình, chọn ảnh từ máy ảnh trên điện thoại đều như cũ. Tên tệp đã chọn do trình duyệt hiện.
+- `data-size="sm"` cho nút nhỏ. Tắt: `disabled`. Lỗi: `data-invalid` trên `.vui-field` hoặc `aria-invalid="true"`, nói rõ giới hạn (loại tệp, dung lượng).
+- Ghi trong hint loại và dung lượng nhận được; `accept` chỉ lọc hộp chọn, vẫn phải kiểm tra lại khi nhận tệp.
+- Vùng kéo thả `.vui-dropzone` bọc quanh input thật, không thay nó. Thả tệp lên chính input không cần script; thả lên cả vùng cần vài dòng ở trên (đặt `data-dragging`, chuyển tệp sang input). Người không kéo thả được vẫn bấm nút như thường.
+
+## React
+
+```tsx
+import { FileInput } from '@/components/ui/file-input'
+
+<FileInput label='Ảnh chân dung' accept='image/*' hint='JPG hoặc PNG, tối đa 5 MB.' />
+<FileInput label='Tư liệu dòng họ' multiple dropzone='Kéo ảnh, bản quét vào đây, hoặc' onChange={upload} />
+```
+
+- `dropzone`: chữ trong vùng kéo thả; có thì tệp thả vào vùng được chuyển sang input và sự kiện `change` chạy như khi chọn. Tệp thả vào theo `accept` và `multiple` như khi chọn trong hộp thoại: tệp sai loại bị bỏ, không có `multiple` thì chỉ giữ tệp đầu; vùng của input `disabled` không nhận tệp.
+- `size`, `hint`, `error`, `fieldClassName`; các props khác (`accept`, `multiple`, `name`, `ref`…) vào `<input>`.
+
+Cài: `npx shadcn add @vui/file-input`. Xem [React](/react/).
+
+<PropsTable name="file-input" />

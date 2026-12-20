@@ -1,0 +1,71 @@
+  /* Aura: a gold-leaf ring and a soft glow around one block, the single accent of a screen.
+     Gold leaf (vàng quỳ) is laid under lacquer and shows through once the lacquer is sanded back;
+     a glint runs along the ring once when the block appears, and again on hover or focus.
+     <div class="vui-aura">
+       <article class="vui-card">…</article>
+     </div>
+     The ring sits 4px outside the block: give the parent room, or it is clipped.
+     --vui-aura-color sets the colour (vàng thếp by default). */
+  .vui-aura {
+    --vui-aura-color: var(--vui-color-gold);
+    --vui-aura-glint: color-mix(in oklab, var(--vui-aura-color), white 70%);
+    position: relative;
+    isolation: isolate;
+    border-radius: var(--vui-mai-radius-lg);
+    box-shadow:
+      0 0 24px -2px color-mix(in oklab, var(--vui-aura-color) 45%, transparent),
+      0 0 64px -8px color-mix(in oklab, var(--vui-aura-color) 30%, transparent);
+  }
+  /* The ring: a 2px band, 2px clear of the block, drawn by masking a filled box down to its padding */
+  .vui-aura::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    padding: 2px;
+    border-radius: inherit;
+    background:
+      linear-gradient(115deg, transparent 42%, var(--vui-aura-glint) 50%, transparent 58%) 100% 0 / 300% 100% no-repeat,
+      var(--vui-aura-color);
+    -webkit-mask: linear-gradient(black, black) content-box, linear-gradient(black, black);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(black, black) content-box exclude, linear-gradient(black, black);
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .vui-aura::before {
+      animation: vui-aura-glint 1.6s ease-in-out 0.3s both;
+    }
+    /* A second name, so the glint runs again however often the pointer comes back */
+    .vui-aura:is(:hover, :focus-within)::before {
+      animation-name: vui-aura-glint-again;
+      animation-delay: 0s;
+    }
+  }
+  @keyframes vui-aura-glint {
+    from {
+      background-position: 100% 0, 0 0;
+    }
+    to {
+      background-position: 0 0, 0 0;
+    }
+  }
+  @keyframes vui-aura-glint-again {
+    from {
+      background-position: 100% 0, 0 0;
+    }
+    to {
+      background-position: 0 0, 0 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .vui-aura::before {
+      animation: none;
+    }
+  }
+  /* No glow in forced colours: the ring stays, as a plain line in the text colour */
+  @media (forced-colors: active) {
+    .vui-aura::before {
+      forced-color-adjust: none;
+      background: CanvasText;
+    }
+  }

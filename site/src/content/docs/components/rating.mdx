@@ -1,0 +1,61 @@
+---
+title: "Rating"
+description: "Chấm điểm 1–5 bằng nhóm radio hình hoa thị, không cần script; và bản chỉ đọc."
+---
+
+import OriginPhoto from '../../../components/OriginPhoto.astro'
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Ngôi sao chấm điểm là quy ước của web, không phải của ta. VUI dùng **hoa thị**, bông hoa bốn cánh chạm trên song cửa gỗ đình chùa, trong [Họa tiết](/motifs/) mang nghĩa sung túc, hài hoà, và cũng là dấu của radio đã chọn. Bông đã chấm thếp vàng đặc, bông chưa chấm chỉ còn nét viền. Phần cách điệu: hoa thị trên song cửa không dùng để đếm; ở đây mỗi bông là một điểm.
+
+<OriginPhoto
+  src='/origins/hoa-tiet-hoa-thi.webp'
+  width={640}
+  height={640}
+  maxWidth='16rem'
+  alt='Ô cửa trên tường hình bông hoa bốn thuỳ tròn, đặt giữa một tấm song đục lỗ ô vuông, nắng chiều chiếu xiên'
+  credit='Ảnh: Ngoc Nguyen Phuong, TP. Hồ Chí Minh, Unsplash'
+  href='https://unsplash.com/photos/intricate-sun-patterned-wall-decoration-under-a-tiled-roof-irPAXFS9_04'
+/>
+
+<Preview stack wide code={`<fieldset class="vui-fieldset">
+  <legend class="vui-legend">Mâm cỗ giỗ năm nay thế nào?</legend>
+  <div class="vui-rating">
+    <label class="vui-rating-item"><input type="radio" name="mam-co" value="1"><span class="vui-sr-only">1 trên 5</span></label>
+    <label class="vui-rating-item"><input type="radio" name="mam-co" value="2"><span class="vui-sr-only">2 trên 5</span></label>
+    <label class="vui-rating-item"><input type="radio" name="mam-co" value="3"><span class="vui-sr-only">3 trên 5</span></label>
+    <label class="vui-rating-item"><input type="radio" name="mam-co" value="4" checked><span class="vui-sr-only">4 trên 5</span></label>
+    <label class="vui-rating-item"><input type="radio" name="mam-co" value="5"><span class="vui-sr-only">5 trên 5</span></label>
+  </div>
+</fieldset>
+<p style="margin:0;display:flex;align-items:center;gap:var(--vui-space-2)">
+  <span class="vui-rating" data-size="sm" role="img" aria-label="3 trên 5 điểm">
+    <span class="vui-rating-item" data-on></span><span class="vui-rating-item" data-on></span><span class="vui-rating-item" data-on></span><span class="vui-rating-item"></span><span class="vui-rating-item"></span>
+  </span>
+  Nhà hàng Đình Bảng, 128 đánh giá
+</p>`} />
+
+## Hướng dẫn
+
+- Nhóm radio thật, cùng `name`: Tab vào nhóm, phím mũi tên chọn điểm, form gửi đi con số; không cần script. Đặt trong `.vui-fieldset` có `legend` là câu hỏi.
+- Mỗi bông có chữ ẩn `<span class="vui-sr-only">4 trên 5</span>` để trình đọc màn hình đọc điểm, không đọc "radio" trơn.
+- Điểm thấy được bằng hình, không chỉ bằng màu: bông đã chấm đặc, bông chưa chấm rỗng ruột.
+- Bản chỉ đọc là một hình: `role="img"` và `aria-label` nói điểm bằng chữ, các bông `data-on` bên trong. Kèm số đánh giá bằng chữ bên cạnh khi có.
+- `data-size="sm"` cho bông nhỏ (trong danh sách, thẻ). Hint và lỗi như [Fieldset](/components/fieldset/): nhóm có lỗi thì các bông chưa chấm đổi sang màu lỗi, bông đã chấm vẫn vàng.
+
+## React
+
+```tsx
+import { Rating, RatingDisplay } from '@/components/ui/rating'
+
+<Rating legend='Mâm cỗ giỗ năm nay thế nào?' name='mam-co' defaultValue={4} />
+<RatingDisplay value={3} size='sm' />
+```
+
+- `Rating`: `max` (mặc định 5), `value` / `defaultValue` / `onValueChange` (số), `onChange` (sự kiện gốc của radio vừa chọn), `required`, `size`, `hint`, `error`, `itemLabel(value, max)` để đổi chữ đọc cho từng bông (mặc định "3 trên 5").
+- `RatingDisplay`: `value`, `max`, `size`, `label` (mặc định "3 trên 5 điểm"); điểm lẻ được làm tròn.
+
+Cài: `npx shadcn add @vui/rating`. Xem [React](/react/).
+
+<PropsTable name="rating" />

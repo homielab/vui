@@ -1,0 +1,44 @@
+---
+title: "Switch"
+description: "Switch bật hay tắt một cài đặt có hiệu lực ngay, không cần bấm Lưu."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Bật tắt cho cài đặt có hiệu lực ngay.
+
+<Preview code={`<label class="vui-switch-label"><input class="vui-switch" type="checkbox" role="switch" checked /> Tự động cập nhật</label>
+<label class="vui-switch-label"><input class="vui-switch" type="checkbox" role="switch" /> Nhắc ngày giỗ</label>
+<label class="vui-switch-label"><input class="vui-switch" type="checkbox" role="switch" disabled /> Đồng bộ ảnh (sắp có)</label>`} />
+
+### Cỡ lớn
+
+`data-size="lg"` trên switch: 52 × 28px, núm 22px, hoa thị lớn theo; cho màn hình cảm ứng.
+
+<Preview code={`<label class="vui-switch-label"><input class="vui-switch" data-size="lg" type="checkbox" role="switch" checked /> Tự động cập nhật</label>
+<label class="vui-switch-label"><input class="vui-switch" data-size="lg" type="checkbox" role="switch" /> Nhắc ngày giỗ</label>`} />
+
+## Hướng dẫn
+
+- Bật: rãnh xanh lúa. Tắt: rãnh `border-strong` (3:1).
+- Là checkbox native có `role="switch"`: bật tắt bằng phím cách, không cần script; trạng thái là `checked` (không dùng `aria-checked`). Nhãn bọc quanh nên bấm được.
+- Trong form, gửi `name=on` khi bật và không gửi gì khi tắt, như mọi checkbox.
+- Không cần nút Lưu. Nếu cần Lưu, dùng checkbox.
+- Có sẵn kiểu cho chế độ tương phản cao của Windows.
+- Công tắc có góc đầu đao; khi bật, núm mở thành hoa thị. Chế độ tương phản cao giữ núm tròn.
+
+## React
+
+```tsx
+import { Switch } from '@/components/ui/switch'
+
+<Switch label='Nhắc ngày giỗ' name='reminders' defaultChecked />
+<Switch label='Tự động cập nhật' checked={auto} onCheckedChange={setAuto} />
+```
+
+`size='lg'` cho switch 52 × 28px. `hint` thêm dòng mô tả dưới nhãn, `error` thay nó bằng lỗi được đọc lên (như Checkbox); `aria-invalid` vẽ viền lỗi quanh công tắc.
+
+Cài: `npx shadcn add @vui/switch`. Xem [React](/react/).
+
+<PropsTable name="switch" />

@@ -1,0 +1,49 @@
+---
+title: "Collapsible"
+description: "Một vùng mở ra, thu lại dưới nút của nó; HTML thuần là thẻ <details>."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Collapsible (vùng thu gọn) không có hiện vật riêng: nút là chữ đỏ son có mũi tên xoay khi mở, góc đầu đao nhỏ của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component) hiện khi rê chuột. Dùng khi một phần nội dung phụ chỉ vài người cần ("Xem 3 đời trước"); nhiều phần liền nhau, mỗi phần có tiêu đề, thì dùng [Accordion](/components/accordion/).
+
+<Preview stack code={`<div style="max-width:30rem">
+  <p style="margin:0">Vạn Văn Minh, đời thứ 5, chi trưởng.</p>
+  <details class="vui-collapsible">
+    <summary class="vui-collapsible-trigger">Xem 3 đời trước</summary>
+    <div class="vui-collapsible-panel">
+      <ol style="margin:0;padding-inline-start:var(--vui-space-5)">
+        <li>Đời 4: cụ Vạn Văn Lộc</li>
+        <li>Đời 3: cụ Vạn Văn Phúc</li>
+        <li>Đời 2: cụ Vạn Văn Thọ</li>
+      </ol>
+    </div>
+  </details>
+</div>`} />
+
+## Hướng dẫn
+
+- Chữ của nút nói vùng chứa gì ("Xem 3 đời trước", "Thêm ghi chú"), không chỉ "Xem thêm". Đổi chữ khi mở ("Ẩn 3 đời trước") cũng được, `aria-expanded` đã báo trạng thái.
+- Không giấu thứ hầu hết người dùng cần, hay lỗi của form, trong vùng đóng.
+- HTML thuần: `<details>` + `<summary>`, không cần script; Ctrl+F của trình duyệt tìm thấy chữ trong vùng đóng và tự mở nó.
+- React: nút là `<button aria-expanded>`, vùng trượt mở theo chiều cao (đứng yên với `prefers-reduced-motion`). `hiddenUntilFound` trên `CollapsiblePanel` để Ctrl+F tìm thấy chữ như `<details>`.
+
+## React
+
+```tsx
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from '@/components/ui/collapsible'
+
+<Collapsible>
+  <CollapsibleTrigger>Xem 3 đời trước</CollapsibleTrigger>
+  <CollapsiblePanel hiddenUntilFound>
+    <ol>…</ol>
+  </CollapsiblePanel>
+</Collapsible>
+```
+
+- Dựng trên Collapsible của Base UI: `open` / `defaultOpen` / `onOpenChange`, `disabled` trên `Collapsible`; `keepMounted` trên `CollapsiblePanel` để giữ nội dung trong trang khi đóng.
+
+Cài: `npx shadcn add @vui/collapsible`. Xem [React](/react/).
+
+<PropsTable name="collapsible" />

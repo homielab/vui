@@ -1,0 +1,56 @@
+---
+title: "Lotus"
+description: "A lotus seen from above, the one bold element of a screen."
+---
+
+import LotusSvg from '../../../../components/LotusSvg.astro'
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+import { lotusSvg } from '../../../../../../src/lotus/lotus.mjs'
+
+export const lotusDeco = lotusSvg({ ink: 'var(--vui-lotus-ink)', ground: 'var(--vui-lotus-ground)', detail: 'icon', attrs: ' class="vui-lotus" aria-hidden="true"' })
+export const lotusNamed = lotusSvg({ ink: 'var(--vui-lotus-ink)', ground: 'var(--vui-lotus-ground)', detail: 'icon', attrs: ' class="vui-lotus" role="img" aria-label="Vietnam UI"' })
+
+A lotus seen from above, the one bold element of a screen.
+
+<div class="not-content" style="display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--vui-color-border-default);border-radius:16px;overflow:hidden;margin-top:1.5rem">
+  <div data-theme="light" style="background:var(--vui-color-bg-canvas);padding:24px"><LotusSvg /></div>
+  <div data-theme="dark" style="background:var(--vui-color-bg-canvas);padding:24px"><LotusSvg /></div>
+</div>
+
+The simple version (`simple`) is for sizes under 200px, such as icons and avatars:
+
+<div class="not-content" style="display:flex;gap:1.5rem;align-items:center;margin-top:1rem">
+  <div style="width:96px"><LotusSvg simple /></div>
+  <div style="width:48px"><LotusSvg simple /></div>
+  <div style="width:24px"><LotusSvg simple /></div>
+</div>
+
+In plain HTML: paste the content of `dist/lotus.svg` (or `lotus-icon.svg`) into the page and add the `vui-lotus` class. A decorative lotus gets `aria-hidden="true"`; a lotus used as a logo gets a name:
+
+<Preview code={`<div style="width:72px">${lotusDeco}</div>
+<div style="width:72px">${lotusNamed}</div>`} shown={`<svg class="vui-lotus" aria-hidden="true" viewBox="-420 -420 840 840"><!-- dist/lotus-icon.svg --></svg>
+<svg class="vui-lotus" role="img" aria-label="Vietnam UI" viewBox="-420 -420 840 840"><!-- dist/lotus-icon.svg --></svg>`} />
+
+## Guidelines
+
+- Large (500px and up), bleeding off an edge, on a landing or welcome screen. Secondary screens: a 12% watermark.
+- Cinnabar in light, gold leaf in dark (automatic). `vui-lotus-son` keeps cinnabar.
+- Each ring of petals is filled with `--vui-lotus-ground` to hide the ring behind. It defaults to the canvas colour; set it when the lotus sits on another background, for example `--vui-lotus-ground: var(--vui-color-bg-raised)` inside a card.
+- `vui-lotus-bloom` opens it into place once on load; off with reduced motion.
+- A lotus used as a logo or with meaning: `role="img"` and `aria-label` (React `label`); otherwise `aria-hidden="true"`. As an `<img>`, `alt=""` when decorative.
+- Hidden in high-contrast mode, except a named lotus (drawn in the system text colour).
+
+## React
+
+```tsx
+import { Lotus } from '@/components/ui/lotus'
+
+<Lotus animate className='absolute -right-48 top-1/2 w-[640px] -translate-y-1/2' />
+<Lotus simple className='size-12' />
+<Lotus simple label='Vietnam UI' className='size-8' />
+```
+
+Install: `npx shadcn add @vui/lotus`. See [React](/en/react/).
+
+<PropsTable name="lotus" lang="en" />

@@ -1,0 +1,98 @@
+---
+title: "Native apps and Figma"
+description: "Vietnam UI tokens for SwiftUI, Android (XML and Compose), React Native and Figma variables, in both themes, Men ngọc and Sơn mài."
+---
+
+The tokens come in forms each platform reads, built together with the CSS from one source, `src/tokens/`: colours (semantic per theme, and the primitive hues), spacing, radius, font size. Names stay the CSS names without the prefix, in each platform's case: `--vui-color-bg-canvas` is `Color.vuiBgCanvas` in Swift, `@color/vui_bg_canvas` on Android, `colors.light.bgCanvas` in JavaScript.
+
+Install the package (`bun add @homielab/vui`) and copy the files from `node_modules/@homielab/vui/dist/`, or download the package from the releases page. Copy them again after each upgrade.
+
+| File | For |
+| --- | --- |
+| `swift/VuiTokens.swift` | SwiftUI (iOS 15+, macOS 12+): colours follow the system's light / dark |
+| `android/values/vui_colors.xml`, `android/values-night/vui_colors.xml` | Android views: the same names, light and dark values |
+| `android/values/vui_dimens.xml` | spacing, radius (dp), font size (sp) |
+| `android/VuiTokens.kt` | Jetpack Compose |
+| `tokens.js` + `tokens.d.ts` | React Native, JavaScript; with TypeScript types |
+| `figma/men-ngoc.tokens.json`, `figma/son-mai.tokens.json` | Figma variables, one mode per file |
+
+Not in these files: shadows, motion, the roof shapes and the motifs (they are CSS). Add the fonts (Be Vietnam Pro, Alegreya, JetBrains Mono) to the app the way each platform does.
+
+## SwiftUI
+
+Drag `VuiTokens.swift` into your target in Xcode.
+
+```swift
+struct GioCard: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: Vui.space2) {
+            Text("Giỗ cụ tổ").font(.system(size: Vui.fontSizeHeading, weight: .semibold))
+            Text("Mùng 10 tháng Ba âm lịch").foregroundStyle(Color.vuiTextMuted)
+        }
+        .padding(Vui.space4)
+        .background(Color.vuiBgRaised, in: RoundedRectangle(cornerRadius: Vui.radiusLg))
+        .tint(Color.vuiPrimaryDefault)
+    }
+}
+```
+
+The primitive hues are there too, the same in both themes: `Color.vuiSon600`, `Color.vuiNgoc100`…
+
+## Android (XML)
+
+Copy `values/` and `values-night/` into `app/src/main/res/`. The system picks the dark values when the device is in dark mode.
+
+```xml
+<TextView
+    android:textColor="@color/vui_text_default"
+    android:textSize="@dimen/vui_font_size_body"
+    android:padding="@dimen/vui_space_4"
+    android:background="@color/vui_bg_raised" />
+```
+
+## Jetpack Compose
+
+Copy `VuiTokens.kt` into your sources and change its `package` line to yours.
+
+```kotlin
+@Composable
+fun GioCard() {
+    val c = vuiColors() // follows the system; vuiColors(dark = true) to force it
+    Column(
+        Modifier
+            .background(c.bgRaised, RoundedCornerShape(Vui.radiusLg))
+            .padding(Vui.space4),
+        verticalArrangement = Arrangement.spacedBy(Vui.space2)
+    ) {
+        Text("Giỗ cụ tổ", color = c.textDefault, fontSize = Vui.fontSizeHeading)
+        Text("Mùng 10 tháng Ba âm lịch", color = c.textMuted, fontSize = Vui.fontSizeBody)
+    }
+}
+```
+
+Primitive hues are in `VuiPalette.son600`… With `MaterialTheme`, map the Vietnam UI colours into its `ColorScheme` once: `primary = c.primaryDefault`, `onPrimary = c.primaryOn`, `background = c.bgCanvas`, `surface = c.bgRaised`, `onSurface = c.textDefault`.
+
+## React Native and JavaScript
+
+```tsx
+import { useColorScheme, Text, View } from 'react-native'
+import { colors, fontSize, radius, space } from '@homielab/vui/tokens.js'
+
+export function GioCard() {
+  const c = colors[useColorScheme() === 'dark' ? 'dark' : 'light']
+  return (
+    <View style={{ backgroundColor: c.bgRaised, borderRadius: radius.lg, padding: space[4], gap: space[2] }}>
+      <Text style={{ color: c.textDefault, fontSize: fontSize.heading }}>Giỗ cụ tổ</Text>
+      <Text style={{ color: c.textMuted, fontSize: fontSize.body }}>Mùng 10 tháng Ba âm lịch</Text>
+    </View>
+  )
+}
+```
+
+Numbers are px (dp in React Native). The `VuiColorName` type lists the semantic colour names, so TypeScript catches a misspelt one.
+
+## Figma
+
+Two files in the W3C DTCG format, the same variable names with different values: `men-ngoc.tokens.json` (light) and `son-mai.tokens.json` (dark). In Figma's Variables panel, make a collection with two modes, Men ngọc and Sơn mài, and import each file into its mode (Import). If your Figma has no import yet, use a plugin that imports DTCG. Colours become color variables; spacing, radius and font size become number variables, grouped by name: `color/bg/canvas`, `space/4`, `font/size/body`.
+
+See [Tokens](/en/tokens/) for what each semantic colour is for.

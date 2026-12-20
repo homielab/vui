@@ -1,0 +1,48 @@
+---
+title: "Slider"
+description: "Chọn một giá trị trên khoảng, khi cảm nhận quan trọng hơn con số chính xác."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Chọn một giá trị trên khoảng, khi cảm nhận quan trọng hơn con số chính xác.
+
+<Preview stack code={`<div class="vui-field" style="width:100%;max-width:320px">
+  <div class="vui-slider-head"><label class="vui-label" for="co-chu">Cỡ chữ</label><output class="vui-slider-value" for="co-chu">110%</output></div>
+  <input class="vui-slider" id="co-chu" type="range" min="80" max="150" value="110">
+</div>`} script={`for (const slider of document.querySelectorAll('.vui-slider')) {
+  const output = slider.closest('.vui-field').querySelector('output')
+  const update = () => {
+    const fill = ((slider.value - slider.min) / (slider.max - slider.min)) * 100
+    slider.style.setProperty('--vui-slider-fill', fill + '%')
+    slider.setAttribute('aria-valuetext', slider.value + '%')
+    output.textContent = slider.value + '%'
+  }
+  slider.addEventListener('input', update)
+  update()
+}`} />
+
+## Hướng dẫn
+
+- Luôn hiện giá trị hiện tại cạnh nhãn (`<output>`).
+- Cần con số chính xác (tuổi, năm sinh) thì dùng Input.
+- `--vui-slider-fill` (0%–100%) tô phần đã chọn trên Chrome và Safari, Firefox tự tô. HTML thuần cần đoạn script ngắn ở trên để cập nhật nó và `<output>`; component React tự làm.
+- `<output>` nối với một thanh trượt có `aria-valuetext` thì thêm `aria-live="off"`, để giá trị không bị đọc hai lần khi kéo.
+- `aria-valuetext` khi giá trị có đơn vị ("110%"), để trình đọc màn hình đọc đúng như chữ đang hiện.
+- Bàn phím: mũi tên đổi theo `step`, Home/End về hai đầu.
+- Núm kéo có góc đầu đao như nút.
+
+## React
+
+```tsx
+import { Slider } from '@/components/ui/slider'
+
+<Slider label='Cỡ chữ' min={80} max={150} defaultValue={110} format={(v) => `${v}%`} />
+```
+
+Props của `<input>` (`name`, `disabled`, `ref`, `className`, `style`…) tới thẳng thanh trượt; `fieldClassName` cho khung ngoài. `onValueChange` nhận số, `onChange` nhận sự kiện gốc. `hint` và `error` như Input. Form `reset` đưa thanh trượt về `defaultValue`.
+
+Cài: `npx shadcn add @vui/slider`. Xem [React](/react/).
+
+<PropsTable name="slider" />

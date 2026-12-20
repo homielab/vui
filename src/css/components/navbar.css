@@ -1,0 +1,137 @@
+/* @requires button */
+  /* Navbar: the bar across the top of a page, the roof (mái) over every page
+     under it. Three areas: .vui-navbar-start (brand), .vui-navbar-center (the
+     main links, a <nav>) and .vui-navbar-end (search, account, theme). When the
+     bar is narrower than 36rem, everything marked .vui-navbar-collapse hides and
+     .vui-navbar-toggle shows: it opens a Drawer holding the same links. */
+  .vui-navbar {
+    container: vui-navbar / inline-size;
+    box-sizing: border-box;
+    /* size containment: it takes the width it is given, never its content's */
+    inline-size: 100%;
+    background: var(--vui-color-bg-raised);
+    color: var(--vui-color-text-default);
+    border-block-end: 1px solid var(--vui-color-border-default);
+    --vui-focus-gap: var(--vui-color-bg-raised);
+    display: flex;
+    align-items: center;
+    gap: var(--vui-space-3);
+    min-block-size: 56px;
+    padding-inline: var(--vui-space-4);
+  }
+  .vui-navbar-start,
+  .vui-navbar-end {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    gap: var(--vui-space-2);
+    min-inline-size: 0;
+  }
+  /* The end keeps its buttons whole; a long name in the start gives way */
+  .vui-navbar-end {
+    justify-content: flex-end;
+    min-inline-size: max-content;
+  }
+  .vui-navbar-center {
+    display: flex;
+    align-items: center;
+    flex: none;
+  }
+  .vui-navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--vui-space-2);
+    min-block-size: 40px;
+    color: inherit;
+    font-family: var(--vui-font-family-display);
+    font-size: var(--vui-font-size-heading);
+    font-weight: var(--vui-font-weight-semibold);
+    text-decoration: none;
+    white-space: nowrap;
+    border-radius: var(--vui-mai-radius-sm);
+    /* a long name ends in "…" on one line; the inset focus ring stays whole */
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* A plain-text name: a block, so text-overflow applies */
+  .vui-navbar-brand:not(:has(> *)) {
+    display: block;
+    line-height: 40px;
+  }
+  /* A logo and a name: the logo keeps its size, the last child truncates */
+  .vui-navbar-brand > * {
+    flex: none;
+  }
+  .vui-navbar-brand > :last-child:not(:first-child) {
+    flex: 0 1 auto;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .vui-navbar-links {
+    display: flex;
+    align-items: center;
+    gap: var(--vui-space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .vui-navbar-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 40px;
+    padding-inline: var(--vui-space-3);
+    border-radius: var(--vui-mai-radius-sm);
+    color: var(--vui-color-text-muted);
+    font-weight: var(--vui-font-weight-semibold);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .vui-navbar-link:hover {
+    color: var(--vui-color-text-default);
+  }
+  .vui-navbar-link[aria-current]:not([aria-current='false']) {
+    color: var(--vui-color-text-default);
+  }
+  /* The page you are on wears the cinnabar roof line, tips curled up, like a
+     chosen tab */
+  .vui-navbar-link[aria-current]:not([aria-current='false'])::after {
+    content: '';
+    position: absolute;
+    inset-inline: 4px;
+    inset-block-end: 0;
+    block-size: 10px;
+    background: var(--vui-color-primary-default);
+    -webkit-mask: var(--vui-mai-roof);
+    mask: var(--vui-mai-roof);
+  }
+  :is(.vui-navbar-brand, .vui-navbar-link):focus-visible {
+    outline: 2px solid var(--vui-color-focus);
+    outline-offset: -2px;
+  }
+  .vui-navbar-toggle {
+    display: none;
+  }
+  @container vui-navbar (width < 36rem) {
+    .vui-navbar-collapse {
+      display: none;
+    }
+    .vui-navbar-toggle {
+      display: inline-flex;
+    }
+  }
+  @media (forced-colors: active) {
+    .vui-navbar {
+      border-color: CanvasText;
+    }
+    /* a plain rule: the mask's curls are decoration */
+    .vui-navbar-link[aria-current]:not([aria-current='false'])::after {
+      block-size: 2px;
+      background: Highlight;
+      -webkit-mask: none;
+      mask: none;
+    }
+  }

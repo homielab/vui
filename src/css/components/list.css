@@ -1,0 +1,151 @@
+  /* List: rows of people or things on a lacquer tray with Mái đình corners, one row under the other
+     like the courses of a tiled roof.
+     <ul class="vui-list" aria-label="Con cháu đời thứ tư">
+       <li class="vui-list-item">
+         <span class="vui-list-start">(avatar or icon)</span>
+         <span class="vui-list-body"><span class="vui-list-title">Nguyễn Văn An</span>
+           <span class="vui-list-subtitle">Chi trưởng, Hà Nội</span></span>
+         <span class="vui-list-end">(a value or a button)</span>
+       </li>
+       <li><a class="vui-list-item" href="/an">…</a></li>   a row you can open
+     </ul>
+     .vui-list-item is the row: on the <li>, or on the <a> / <button> inside it when the whole row
+     is one link or button. data-variant="plain" drops the tray. */
+  .vui-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow: hidden;
+    border: 1px solid var(--vui-color-border-default);
+    border-radius: var(--vui-mai-radius-lg);
+    background: var(--vui-color-bg-raised);
+    --vui-focus-gap: var(--vui-color-bg-raised);
+  }
+  .vui-list[data-variant='plain'] {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    --vui-focus-gap: var(--vui-color-bg-canvas);
+  }
+  .vui-list > li {
+    margin: 0;
+  }
+  .vui-list > li + li {
+    border-block-start: 1px solid var(--vui-color-border-default);
+  }
+  .vui-list-item {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: var(--vui-space-3);
+    inline-size: 100%;
+    min-block-size: var(--vui-size-control-lg);
+    padding: var(--vui-space-3) var(--vui-space-4);
+    color: var(--vui-color-text-default);
+    font: inherit;
+    text-align: start;
+  }
+  .vui-list[data-variant='plain'] .vui-list-item {
+    padding-inline: 0;
+  }
+  /* A row that is one link or button */
+  :is(a, button).vui-list-item {
+    margin: 0;
+    border: 0;
+    background: none;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 120ms ease;
+  }
+  :is(a, button).vui-list-item:hover {
+    background: var(--vui-color-bg-sunken);
+  }
+  .vui-list[data-variant='plain'] :is(a, button).vui-list-item {
+    padding-inline: var(--vui-space-2);
+  }
+  :is(a, button).vui-list-item:focus-visible {
+    outline: 2px solid var(--vui-color-focus);
+    outline-offset: -2px;
+  }
+  /* The row of the page you are on: a cinnabar beam at its start, like the beam under a raised control */
+  .vui-list-item[aria-current]:not([aria-current='false']) {
+    box-shadow: inset 3px 0 0 var(--vui-color-primary-default);
+  }
+  .vui-list-item[aria-current]:not([aria-current='false']):dir(rtl) {
+    box-shadow: inset -3px 0 0 var(--vui-color-primary-default);
+  }
+  .vui-list-item[aria-current]:not([aria-current='false']) .vui-list-title {
+    font-weight: var(--vui-font-weight-semibold);
+  }
+  :is(button, a).vui-list-item:disabled,
+  .vui-list-item[aria-disabled='true'] {
+    color: var(--vui-color-text-muted);
+    cursor: not-allowed;
+  }
+  :is(button, a).vui-list-item:is(:disabled, [aria-disabled='true']):hover {
+    background: none;
+  }
+  .vui-list-start,
+  .vui-list-end {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--vui-space-2);
+  }
+  .vui-list-start > svg {
+    inline-size: 20px;
+    block-size: 20px;
+    color: var(--vui-color-text-muted);
+  }
+  .vui-list-body {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .vui-list-title {
+    font-size: var(--vui-font-size-body);
+    line-height: 1.4;
+  }
+  .vui-list-subtitle {
+    color: var(--vui-color-text-muted);
+    font-size: var(--vui-font-size-small);
+    line-height: 1.4;
+  }
+  .vui-list-end {
+    margin-inline-start: auto;
+    color: var(--vui-color-text-muted);
+    font-size: var(--vui-font-size-small);
+    font-variant-numeric: tabular-nums;
+  }
+  /* A chevron at the end of a row that opens something */
+  .vui-list-chevron {
+    flex: none;
+    inline-size: 16px;
+    block-size: 16px;
+    color: var(--vui-color-text-muted);
+  }
+  .vui-list-chevron:dir(rtl) {
+    transform: scaleX(-1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :is(a, button).vui-list-item {
+      transition: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .vui-list-item[aria-current]:not([aria-current='false']) {
+      border-inline-start: 4px solid Highlight;
+    }
+    :is(a, button).vui-list-item:focus-visible {
+      outline-color: Highlight;
+    }
+    :is(button, a).vui-list-item:disabled,
+    .vui-list-item[aria-disabled='true'] {
+      color: GrayText;
+    }
+  }

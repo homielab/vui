@@ -1,0 +1,31 @@
+---
+title: "Kbd"
+description: "Kbd shows a key or key combination, such as ⌘ K, in instructions and menus."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+A key on the keyboard.
+
+<Preview code={`<span>Find a person: <kbd class="vui-kbd">Ctrl</kbd> + <kbd class="vui-kbd">K</kbd></span>
+<span>Save: <kbd class="vui-kbd"><span aria-hidden="true">⌘</span><span class="vui-sr-only">Command</span></kbd> <kbd class="vui-kbd">S</kbd></span>`} />
+
+## Guidelines
+
+- Use a real `<kbd>` so assistive technology knows it is a key.
+- Name keys for the person's system: Ctrl on Windows and Linux, ⌘ on macOS.
+- Symbols such as ⌘ are read out oddly: hide the symbol and add the key's name for screen readers (`<span aria-hidden="true">⌘</span><span class="vui-sr-only">Command</span>`).
+- Shape: the smallest eave corners (`--vui-mai-radius-xs`); the thicker bottom border is the key's edge.
+
+## React
+
+```tsx
+import { Kbd } from '@/components/ui/kbd'
+
+<p>Find a person: <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd></p>
+```
+
+Install: `npx shadcn add @vui/kbd`. See [React](/en/react/).
+
+<PropsTable name="kbd" lang="en" />

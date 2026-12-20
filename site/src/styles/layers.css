@@ -1,0 +1,6 @@
+/* Layer order for the docs: Starlight first, Vietnam UI on top, so VUI
+   components look the same here as in any app (Starlight's reset would
+   otherwise win, e.g. margin: 0 on a centred <dialog>). The docs load
+   components.css, not vui.css, so VUI's base element styles never touch
+   Starlight's own links and headings. Must load first. */
+@layer starlight, vui;

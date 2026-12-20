@@ -1,0 +1,108 @@
+---
+// The nine primitive hues: picture, story, full scale.
+import tokens from '@homielab/vui/tokens.json'
+import HueArt from './HueArt.astro'
+
+const isEn = Astro.currentLocale === 'en'
+const steps = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950']
+const hues = [
+  ['ngoc', 'Men ngọc', 'Celadon', 'Xanh xám của gốm men ngọc thời Lý. Nền của chế độ sáng.', 'The grey-green glaze of Lý dynasty celadon. The light theme is built on it.'],
+  ['then', 'Sơn then', 'Black lacquer', 'Đen nâu của sơn mài, sâu như mặt khay đã mài. Nền của chế độ tối.', 'The brown-black of polished lacquer. The dark theme is built on it.'],
+  ['son', 'Đỏ son', 'Cinnabar', 'Đỏ của con triện trong sách gia phả. Màu thương hiệu, cho hành động chính.', 'The red of the seal in a family book. The brand colour and the main action.'],
+  ['vang', 'Vàng thếp', 'Gold leaf', 'Vàng quỳ dát lên sơn mài, sáng nhất trên nền tối. Cho điều quý và đường chỉ khảm.', 'Gold leaf laid on lacquer, brightest on dark. For precious things and inlay rules.'],
+  ['lua', 'Xanh lúa', 'Rice green', 'Ruộng bậc thang mùa lúa non. Thành công, đang bật, đã xong.', 'Terraced fields of young rice. Success, on, done.'],
+  ['cham', 'Chàm', 'Indigo', 'Vải nhuộm chàm vùng cao và men lam gốm Chu Đậu. Thông tin, liên kết, vòng focus.', 'Highland indigo cloth and blue-and-white Chu Đậu ware. Information, links, focus.'],
+  ['sen', 'Hồng sen', 'Lotus pink', 'Sen giữa đầm, thanh khiết và bình an. Dịp lễ, Tết, ngày giỗ.', 'The lotus in the pond, pure and calm. Occasions: Tết, anniversaries.'],
+  ['gach', 'Gạch nung', 'Fired brick', 'Gạch lò và tháp Chăm. Lỗi và xoá, tách khỏi đỏ son thương hiệu.', 'Kiln bricks and Cham towers. Errors and delete, kept apart from the brand red.'],
+  ['bich', 'Ngọc bích', 'Jade', 'Vòng ngọc và sông nước. Màu cyan của theme editor và terminal.', 'A jade bangle and the river. The cyan of the editor and terminal themes.']
+] as const
+const value = (hue: string, step: string) => tokens.themes.light[`vui-color-${hue}-${step}` as keyof typeof tokens.themes.light]
+---
+
+<div class='hue-gallery not-content'>
+  {
+    hues.map(([key, vi, en, storyVi, storyEn]) => (
+      <article class='hue'>
+        <HueArt hue={key} />
+        <div class='hue-body'>
+          <h3>
+            {isEn ? en : vi} <code>{key}</code>
+          </h3>
+          <p>{isEn ? storyEn : storyVi}</p>
+        </div>
+        <ol class='hue-scale' aria-label={`${vi} 50–950`}>
+          {steps.map((s) => {
+            const hex = value(key, s)
+            return (
+              <li title={`${key}-${s} ${hex}`}>
+                <span class='chip' style={`background:${hex}`} />
+                <span>{s}</span>
+              </li>
+            )
+          })}
+        </ol>
+      </article>
+    ))
+  }
+</div>
+
+<style>
+  .hue-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+  .hue {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--vui-color-border-default);
+    border-radius: var(--vui-radius-md);
+    background: var(--vui-color-bg-raised);
+  }
+  .hue-body {
+    flex: 1;
+    padding: 0.75rem 1rem 0.5rem;
+  }
+  h3 {
+    margin: 0;
+    font-family: var(--vui-font-family-display);
+    font-size: 1.25rem;
+    color: var(--vui-color-text-default);
+  }
+  h3 code {
+    margin-left: 0.25rem;
+    font-size: 0.8rem;
+    color: var(--vui-color-text-muted);
+    background: none;
+  }
+  p {
+    margin: 0.25rem 0 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--vui-color-text-muted);
+  }
+  .hue-scale {
+    display: grid;
+    grid-template-columns: repeat(11, 1fr);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .hue-scale li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    padding-bottom: 0.3rem;
+    color: var(--vui-color-text-muted);
+    font-size: 0.65rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .hue-scale .chip {
+    width: 100%;
+    height: 1.75rem;
+    margin-bottom: 0.15rem;
+  }
+</style>

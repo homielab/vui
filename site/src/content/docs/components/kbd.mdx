@@ -1,0 +1,31 @@
+---
+title: "Kbd"
+description: "Kbd hiển thị một phím hay tổ hợp phím, như ⌘ K, trong hướng dẫn và menu."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Một phím trên bàn phím.
+
+<Preview code={`<span>Tìm thành viên: <kbd class="vui-kbd">Ctrl</kbd> + <kbd class="vui-kbd">K</kbd></span>
+<span>Lưu: <kbd class="vui-kbd"><span aria-hidden="true">⌘</span><span class="vui-sr-only">Command</span></kbd> <kbd class="vui-kbd">S</kbd></span>`} />
+
+## Hướng dẫn
+
+- Dùng `<kbd>` thật để trình đọc màn hình hiểu đây là phím.
+- Ghi tên phím theo hệ điều hành của người dùng: Ctrl trên Windows và Linux, ⌘ trên macOS.
+- Ký hiệu như ⌘ được đọc thành tên lạ: ẩn ký hiệu và kèm tên phím cho trình đọc màn hình (`<span aria-hidden="true">⌘</span><span class="vui-sr-only">Command</span>`).
+- Hình dáng: góc đầu đao nhỏ nhất (`--vui-mai-radius-xs`); viền dưới dày hơn là cạnh phím.
+
+## React
+
+```tsx
+import { Kbd } from '@/components/ui/kbd'
+
+<p>Tìm thành viên: <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd></p>
+```
+
+Cài: `npx shadcn add @vui/kbd`. Xem [React](/react/).
+
+<PropsTable name="kbd" />

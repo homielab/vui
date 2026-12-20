@@ -1,0 +1,70 @@
+---
+title: "Select"
+description: "Chọn một trong danh sách dài, bằng select gốc của trình duyệt."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Chọn một trong danh sách dài, bằng select gốc của trình duyệt.
+
+<Preview stack code={`<div class="vui-field" style="width:100%;max-width:280px">
+  <label class="vui-label" for="tinh">Quê quán</label>
+  <div class="vui-select-wrap">
+    <select class="vui-select" id="tinh">
+      <option value="" disabled hidden>Chọn tỉnh, thành</option>
+      <option selected>Phú Thọ</option>
+      <option>Hà Nội</option>
+      <option>Huế</option>
+    </select>
+  </div>
+</div>
+<div class="vui-field" data-invalid style="width:100%;max-width:280px">
+  <label class="vui-label" for="doi">Đời thứ</label>
+  <div class="vui-select-wrap"><select class="vui-select" id="doi" aria-invalid="true" aria-describedby="doi-hint"><option value="" disabled hidden selected>Chọn đời</option><option>Đời 1</option><option>Đời 2</option></select></div>
+  <div class="vui-hint" id="doi-hint">Chọn đời để xếp đúng vị trí trên cây.</div>
+</div>`} />
+
+### Cỡ lớn
+
+`data-size="lg"` trên `<select>`: cao 48px, chữ 17px; mũi tên lùi vào theo khoảng đệm.
+
+<Preview stack code={`<div class="vui-field" style="width:100%;max-width:280px">
+  <label class="vui-label" for="tinh-lg">Tỉnh, thành</label>
+  <div class="vui-select-wrap">
+    <select class="vui-select" data-size="lg" id="tinh-lg" name="tinh">
+      <option>Hà Nội</option>
+      <option>Huế</option>
+      <option>Đà Nẵng</option>
+    </select>
+  </div>
+</div>`} />
+
+## Hướng dẫn
+
+- `<select>` gốc: điện thoại mở bộ chọn của hệ điều hành, bàn phím và trình đọc màn hình dùng được ngay.
+- Bọc trong `.vui-select-wrap` để có mũi tên theo màu của theme; không bọc thì select giữ mũi tên của trình duyệt.
+- Dòng đầu là gợi ý (`placeholder`): `disabled hidden`, không chọn được và không hiện trong danh sách.
+- Ít hơn khoảng 6 phương án thì dùng Radio group để người dùng thấy hết.
+- Lỗi dùng chung cách của Input: `data-invalid` trên `.vui-field`.
+- `disabled` cũng như Input: viền đứt trên nền chìm, không chỉ mờ đi.
+- Hình dáng giống ô nhập: góc đầu đao và mép dưới dày 2px.
+
+## React
+
+```tsx
+import { Select } from '@/components/ui/select'
+
+<Select label='Quê quán' placeholder='Chọn tỉnh, thành' name='province' required>
+  <option>Phú Thọ</option>
+  <option>Hà Nội</option>
+</Select>
+```
+
+Props của `<select>` (kể cả `ref`, `className`) tới thẳng select; `fieldClassName` cho khung ngoài. Không có hook nên dùng được trong server component.
+
+`size='lg'` cho select 48px. Vì thế thuộc tính `size` gốc của `<select>` (số dòng hiện) không còn nhận.
+
+Cài: `npx shadcn add @vui/select`. Xem [React](/react/).
+
+<PropsTable name="select" />

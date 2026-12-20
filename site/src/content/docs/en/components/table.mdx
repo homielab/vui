@@ -1,0 +1,214 @@
+---
+title: "Table"
+description: "Table lays out rows of data to compare, with sorting, row selection and a sticky header and column."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+Rows of data to compare.
+
+<Preview stack code={`<div class="vui-table-wrap" role="region" aria-labelledby="tbl-cap" tabindex="0" style="width:100%">
+  <table class="vui-table">
+    <caption id="tbl-cap">Branches of the Vạn family</caption>
+    <thead><tr><th scope="col">Branch</th><th scope="col">Head</th><th scope="col" data-align="end">People</th><th scope="col" data-align="end">Latest generation</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Eldest branch</th><td>Vạn Văn Minh</td><td data-align="end">48</td><td data-align="end">7</td></tr>
+      <tr><th scope="row">Second branch</th><td>Vạn Văn Hùng</td><td data-align="end">31</td><td data-align="end">6</td></tr>
+      <tr><th scope="row">Third branch</th><td class="vui-table-muted">Unknown</td><td data-align="end">12</td><td data-align="end">5</td></tr>
+    </tbody>
+  </table>
+</div>`} script={`// The frame can be focused only while it scrolls
+for (const frame of document.querySelectorAll('.vui-table-wrap')) {
+  new ResizeObserver(() => {
+    if (frame.scrollWidth > frame.clientWidth) frame.tabIndex = 0
+    else frame.removeAttribute('tabindex')
+  }).observe(frame)
+}`} />
+
+## Sorting
+
+The column header is a button; `aria-sort` on the `th` gives the order, the arrow draws it, and hidden text in the button (", ascending") reads it for screen readers that skip `aria-sort`. Unsorted columns show a faint two-way arrow. You sort the data; the script below is only an example.
+
+<Preview stack code={`<div class="vui-table-wrap" role="region" aria-labelledby="tbl-sort-cap">
+  <table class="vui-table">
+    <caption id="tbl-sort-cap">Branches of the Vạn family</caption>
+    <thead><tr><th scope="col" aria-sort="ascending"><button class="vui-table-sort" type="button">Branch<span class="vui-sr-only">, ascending</span></button></th><th scope="col">Branch head</th><th scope="col" aria-sort="none" data-align="end"><button class="vui-table-sort" type="button">People</button></th><th scope="col" aria-sort="none" data-align="end"><button class="vui-table-sort" type="button">Latest generation</button></th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Eldest branch</th><td>Vạn Văn Minh</td><td data-align="end">48</td><td data-align="end">7</td></tr>
+      <tr><th scope="row">Second branch</th><td>Vạn Văn Hùng</td><td data-align="end">31</td><td data-align="end">6</td></tr>
+      <tr><th scope="row">Third branch</th><td>Vạn Thị Lan</td><td data-align="end">12</td><td data-align="end">5</td></tr>
+    </tbody>
+  </table>
+</div>`} script={`// An example: sort the rows by the pressed column
+for (const th of document.querySelectorAll('.vui-table th[aria-sort]')) {
+  th.querySelector('button').addEventListener('click', () => {
+    const table = th.closest('table')
+    const dir = th.getAttribute('aria-sort') === 'ascending' ? 'descending' : 'ascending'
+    for (const other of table.querySelectorAll('th[aria-sort]')) {
+      other.setAttribute('aria-sort', 'none')
+      other.querySelector('.vui-sr-only')?.remove()
+    }
+    th.setAttribute('aria-sort', dir)
+    const said = document.createElement('span')
+    said.className = 'vui-sr-only'
+    said.textContent = dir === 'ascending' ? ', ascending' : ', descending'
+    th.querySelector('button').append(said)
+    const value = (row) => row.cells[th.cellIndex].textContent
+    const rows = [...table.tBodies[0].rows].sort((a, b) => {
+      const order = Number.isNaN(Number(value(a))) ? value(a).localeCompare(value(b), 'vi') : Number(value(a)) - Number(value(b))
+      return dir === 'ascending' ? order : -order
+    })
+    table.tBodies[0].append(...rows)
+  })
+}`} />
+
+## Row selection
+
+The first column holds `.vui-checkbox` boxes, each named ("Select Vạn Văn Minh"). The one in the header selects all and is mixed (`indeterminate`) while only some are. A selected row has `data-selected`: a soft cinnabar tint and a cinnabar bar at its start, so it does not rely on colour alone.
+
+<Preview stack code={`<div class="vui-table-wrap" role="region" aria-labelledby="tbl-pick-cap">
+  <table class="vui-table">
+    <caption id="tbl-pick-cap">Guests at the death anniversary</caption>
+    <thead><tr><th scope="col" class="vui-table-select"><input class="vui-checkbox" type="checkbox" aria-label="Select all"></th><th scope="col">Guest</th><th scope="col">Relation</th></tr></thead>
+    <tbody>
+      <tr data-selected><td class="vui-table-select"><input class="vui-checkbox" type="checkbox" aria-label="Select Vạn Văn Minh" checked></td><th scope="row">Vạn Văn Minh</th><td>Uncle</td></tr>
+      <tr><td class="vui-table-select"><input class="vui-checkbox" type="checkbox" aria-label="Select Vạn Thị Lan"></td><th scope="row">Vạn Thị Lan</th><td>Aunt</td></tr>
+      <tr><td class="vui-table-select"><input class="vui-checkbox" type="checkbox" aria-label="Select Nguyễn Văn Bình"></td><th scope="row">Nguyễn Văn Bình</th><td>In-law</td></tr>
+    </tbody>
+  </table>
+</div>`} script={`// Keep select all and the row tint in step with the boxes
+for (const table of document.querySelectorAll('.vui-table:has(thead .vui-table-select)')) {
+  const all = table.querySelector('thead input')
+  const boxes = [...table.querySelectorAll('tbody input')]
+  const sync = () => {
+    const count = boxes.filter((box) => box.checked).length
+    all.checked = count === boxes.length
+    all.indeterminate = count > 0 && count < boxes.length
+    for (const box of boxes) box.closest('tr').toggleAttribute('data-selected', box.checked)
+  }
+  all.addEventListener('change', () => {
+    for (const box of boxes) box.checked = all.checked
+    sync()
+  })
+  for (const box of boxes) box.addEventListener('change', sync)
+  sync()
+}`} />
+
+## Sticky header and first column
+
+`data-sticky="header"`, `"column"` or `"header column"` on the `<table>`: the header row and / or the first column (with the selection column, if any) stay put while the frame scrolls. The frame is then at most `--vui-table-max` tall (24rem by default). Long tables add `data-density="compact"` for shorter rows.
+
+<Preview stack code={`<div class="vui-table-wrap" role="region" aria-labelledby="tbl-sticky-cap" tabindex="0" style="--vui-table-max:14rem">
+  <table class="vui-table" data-sticky="header column" data-density="compact">
+    <caption id="tbl-sticky-cap">Death anniversaries this year</caption>
+    <thead><tr><th scope="col">Person</th><th scope="col">Lunar date</th><th scope="col">2027 date</th><th scope="col">Held at</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Cụ Vạn Văn Phúc</th><td>10/3</td><td>17/4</td><td>Ancestral hall, Nam Định</td></tr>
+      <tr><th scope="row">Cụ bà Trần Thị Nết</th><td>2/5</td><td>6/6</td><td>Eldest branch, Hà Nội</td></tr>
+      <tr><th scope="row">Ông Vạn Văn Lộc</th><td>15/7</td><td>21/8</td><td>Second branch, Hải Phòng</td></tr>
+      <tr><th scope="row">Bà Nguyễn Thị Hoa</th><td>28/8</td><td>3/10</td><td>Eldest branch, Hà Nội</td></tr>
+      <tr><th scope="row">Ông Vạn Văn Hải</th><td>9/10</td><td>14/11</td><td>Third branch, Thái Bình</td></tr>
+      <tr><th scope="row">Bà Lê Thị Mai</th><td>20/11</td><td>26/12</td><td>Ancestral hall, Nam Định</td></tr>
+      <tr><th scope="row">Chú Vạn Văn Tâm</th><td>3/12</td><td>8/1/2028</td><td>Second branch, Hải Phòng</td></tr>
+    </tbody>
+  </table>
+</div>`} />
+
+## Empty and loading
+
+No rows: one `.vui-table-empty` row across every column, holding an [Empty state](../empty-state/). Loading: `aria-busy="true"` on the table, `.vui-table-loading` rows of [Skeleton](../skeleton/) hidden from screen readers, and a `role="status"` saying it loads.
+
+<Preview stack code={`<div class="vui-table-wrap" role="region" aria-labelledby="tbl-empty-cap">
+  <table class="vui-table">
+    <caption id="tbl-empty-cap">Family fund gifts</caption>
+    <thead><tr><th scope="col">Given by</th><th scope="col" data-align="end">Amount</th><th scope="col">Date</th></tr></thead>
+    <tbody>
+      <tr class="vui-table-empty"><td colspan="3"><div class="vui-empty">
+        <h3 class="vui-empty-title">No gifts yet</h3>
+        <p class="vui-empty-text">The first gift shows here with the giver’s name.</p>
+        <div class="vui-empty-actions"><button class="vui-btn" data-variant="primary" type="button">Record a gift</button></div>
+      </div></td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="vui-table-wrap" role="region" aria-labelledby="tbl-load-cap">
+  <table class="vui-table" aria-busy="true">
+    <caption id="tbl-load-cap">Members</caption>
+    <thead><tr><th scope="col">Given by</th><th scope="col" data-align="end">Amount</th><th scope="col">Date</th></tr></thead>
+    <tbody>
+      <tr class="vui-table-loading" aria-hidden="true"><td><span class="vui-skeleton" data-shape="text"></span></td><td><span class="vui-skeleton" data-shape="text"></span></td><td><span class="vui-skeleton" data-shape="text"></span></td></tr>
+      <tr class="vui-table-loading" aria-hidden="true"><td><span class="vui-skeleton" data-shape="text"></span></td><td><span class="vui-skeleton" data-shape="text"></span></td><td><span class="vui-skeleton" data-shape="text"></span></td></tr>
+      <tr class="vui-table-loading" aria-hidden="true"><td><span class="vui-skeleton" data-shape="text"></span></td><td><span class="vui-skeleton" data-shape="text"></span></td><td><span class="vui-skeleton" data-shape="text"></span></td></tr>
+    </tbody>
+  </table>
+  <span class="vui-sr-only" role="status">Loading data</span>
+</div>`} />
+
+## Guidelines
+
+- Wrap it in `.vui-table-wrap`: wide tables scroll sideways on phones instead of squeezing columns.
+- Numbers align right (`data-align="end"`) with even digits, so columns compare.
+- The frame is a named `role="region"` (by the caption through `aria-labelledby`, else `aria-label`). The frame starts with `tabindex="0"`, so keyboard users can always scroll it, also before scripts run; the script above drops it while the table fits, so there is no extra Tab stop.
+- Give it a `caption` or a nearby heading; column headers are `th scope="col"`, the first cell of each row is `th scope="row"`.
+- Cells don't wrap, so columns stay straight and wide tables scroll. Long text cells (notes, addresses) take `data-wrap`.
+- Say what an empty cell means ("Unknown") rather than leaving it blank or a dash.
+- Shape: eave corners on the frame (`--vui-mai-radius-md`).
+
+## React
+
+```tsx
+import { Table } from '@/components/ui/table'
+
+<Table caption='Branches of the Vạn family'>
+  <thead><tr><th scope='col'>Branch</th><th scope='col' data-align='end'>People</th></tr></thead>
+  <tbody><tr><th scope='row'>Eldest branch</th><td data-align='end'>48</td></tr></tbody>
+</Table>
+```
+
+- Without a `caption`, give it a `label` (default "Bảng"). The frame gets `tabindex="0"` by itself while the table overflows (and on first render, before it is measured).
+- `density='compact'`: shorter rows for long tables (HTML: `data-density="compact"` on the `<table>`).
+- `className`, `ref` and other props go to the `<table>`; the frame takes `wrapClassName` and `wrapProps` (`ref` too).
+
+Sorting, row selection, empty, loading:
+
+```tsx
+import { useState } from 'react'
+import { EmptyState } from '@/components/ui/empty-state'
+import { Table, TableEmpty, TableLoadingRows, TableRow, TableSelectAll, TableSelectCell, TableSortHeader, type TableSort } from '@/components/ui/table'
+
+const [sort, setSort] = useState<TableSort>(null)
+const [selected, setSelected] = useState<string[]>([])
+const rows = sortBy(guests, sort) // you sort
+
+<Table caption='Guests at the death anniversary' sort={sort} onSortChange={setSort} selected={selected} onSelectedChange={setSelected} rowIds={rows.map((g) => g.id)} loading={loading} sticky='header'>
+  <thead>
+    <tr>
+      <TableSelectAll />
+      <TableSortHeader column='name'>Guest</TableSortHeader>
+      <th scope='col'>Relation</th>
+    </tr>
+  </thead>
+  <tbody>
+    {loading ? <TableLoadingRows columns={3} />
+      : rows.length === 0 ? <TableEmpty colSpan={3}><EmptyState title='No gifts yet' /></TableEmpty>
+      : rows.map((g) => (
+        <TableRow key={g.id} rowId={g.id}>
+          <TableSelectCell label={`Select ${g.name}`} />
+          <th scope='row'>{g.name}</th>
+          <td>{g.relation}</td>
+        </TableRow>
+      ))}
+  </tbody>
+</Table>
+```
+
+- `sort` + `onSortChange` (`{ column, direction }` or `null`) with `TableSortHeader column="..."`: the first press sorts ascending, the next descending. The table does not sort; you sort the data by `sort`.
+- `selected` + `onSelectedChange` (an array of ids), `rowIds` (ids of the rows on screen, for select all); `TableSelectAll` in the header, `TableRow rowId` + `TableSelectCell label` in each row.
+- `sticky="header" | "column" | "both"`, `maxHeight` (24rem by default).
+- `loading` marks the table busy and tells screen readers; show `TableLoadingRows columns={n}` meanwhile. No rows: `TableEmpty colSpan={n}` holding an `EmptyState`.
+- `labels` changes the hidden text (`loading`, `ascending`, `descending`, `selectAll`); Vietnamese by default.
+
+Install: `npx shadcn add @vui/table`. See [React](/en/react/).
+
+<PropsTable name="table" lang="en" />

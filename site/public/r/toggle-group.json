@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle-group",
+  "title": "Toggle group",
+  "description": "Toggle buttons joined into one block: one choice (a segmented filter) or several.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@vui/vui-lib"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/toggle-group.tsx",
+      "content": "'use client'\n\nimport { Toggle as BaseToggle } from '@base-ui/react/toggle'\nimport { ToggleGroup as BaseToggleGroup } from '@base-ui/react/toggle-group'\nimport type { ComponentProps } from 'react'\n\nimport { cx, type WithClassName } from '@/registry/vui/lib/vui'\n\nexport type ToggleGroupProps = WithClassName<ComponentProps<typeof BaseToggleGroup>> & {\n  size?: 'sm' | 'md'\n}\n\n/**\n * Toggle buttons joined into one block. One choice by default (a segmented filter);\n * `multiple` lets several stay pressed. Each item reports its state with aria-pressed.\n * Arrow keys move between items, Space or Enter presses one. Name the group:\n * <ToggleGroup aria-label='Lọc theo đời' defaultValue={['tat-ca']}>.\n * The value is always an array of the pressed items' values.\n */\nexport function ToggleGroup({ size = 'md', className, ...props }: ToggleGroupProps) {\n  return (\n    <BaseToggleGroup\n      className={cx('vui-join vui-toggle-group', className)}\n      data-size={size === 'sm' ? 'sm' : undefined}\n      {...props}\n    />\n  )\n}\n\nexport type ToggleProps = WithClassName<ComponentProps<typeof BaseToggle>>\n\n/** One item; give it a value: <Toggle value='doi-3'>Đời 3</Toggle>. */\nexport function Toggle({ className, ...props }: ToggleProps) {\n  return <BaseToggle className={cx('vui-toggle', className)} {...props} />\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

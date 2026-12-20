@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "seal",
+  "title": "Seal",
+  "description": "Con triện: the red seal for identity and generations.",
+  "registryDependencies": [
+    "@vui/vui-lib"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/seal.tsx",
+      "content": "import type { ComponentProps } from 'react'\n\nimport { cx } from '@/registry/vui/lib/vui'\n\nexport interface SealProps extends Omit<ComponentProps<'span'>, 'children'> {\n  /** One or two short lines, e.g. ['Gia', 'Phả'], '3' or {3}. */\n  children: string | number | (string | number)[]\n  size?: 'sm' | 'md' | 'lg'\n  /** Read in place of the text, e.g. 'Đời thứ 3' for '3'. */\n  label?: string\n  /** Text beside it already says the same: hide it from screen readers. */\n  decorative?: boolean\n}\n\n/** Con triện: the red seal of a family book. For identity and generations. */\nexport function Seal({ children, size = 'md', label, decorative, className, ...props }: SealProps) {\n  const lines = Array.isArray(children) ? children : [children]\n  return (\n    <span\n      className={cx('vui-seal', className)}\n      data-size={size === 'md' ? undefined : size}\n      role={label && !decorative ? 'img' : undefined}\n      aria-label={decorative ? undefined : label}\n      aria-hidden={decorative || undefined}\n      {...props}>\n      <span>\n        {lines.map((line, i) => (\n          <span key={i}>{line}</span>\n        ))}\n      </span>\n    </span>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

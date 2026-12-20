@@ -1,0 +1,104 @@
+---
+title: "Megamenu"
+description: "Megamenu: bảng liên kết nhiều cột mở ra từ một mục của Navbar."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Đình làng là một mái lớn che nhiều **gian**: các hàng cột chia lòng đình thành từng khoang, gian giữa thờ thành hoàng, các gian bên là chỗ họp việc làng. Navbar của Vietnam UI đã là mái che cho cả trang; Megamenu mở ra phần dưới mái ấy: một bảng rộng chia cột, mỗi cột một nhóm link có tên. Đây là cách điệu: đình chia gian bằng cột, bảng này chia bằng khoảng trắng và tên nhóm, không vẽ cột. Trang đang mở mang hoa thị như ở [Menu điều hướng](/components/nav-menu/). Nguồn gốc hình dáng: [Mái đình thành hình dáng component](/origins/#mái-đình-thành-hình-dáng-component).
+
+<Preview wide code={`<header class="vui-navbar">
+  <div class="vui-navbar-start"><a class="vui-navbar-brand" href="#">Họ Vạn</a></div>
+  <nav class="vui-navbar-center" aria-label="Chính">
+    <ul class="vui-navbar-links">
+      <li><a class="vui-navbar-link" href="#">Trang chủ</a></li>
+      <li>
+        <button class="vui-navbar-link vui-megamenu-trigger" type="button" popovertarget="mm-gia-pha">Gia phả <svg class="vui-megamenu-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="vui-megamenu" id="mm-gia-pha" popover>
+        <div class="vui-megamenu-group">
+          <p class="vui-megamenu-title" id="mm-gia-pha-g1">Cây gia phả</p>
+          <ul aria-labelledby="mm-gia-pha-g1">
+            <li><a class="vui-megamenu-link" href="#" aria-current="page"><span class="vui-megamenu-label">Sơ đồ</span><span class="vui-megamenu-text">Cả họ trên một trang</span></a></li>
+            <li><a class="vui-megamenu-link" href="#"><span class="vui-megamenu-label">Theo đời</span><span class="vui-megamenu-text">Từ đời thứ nhất tới đời mười bốn</span></a></li>
+          </ul>
+        </div>
+        <div class="vui-megamenu-group">
+          <p class="vui-megamenu-title" id="mm-gia-pha-g2">Các chi</p>
+          <ul aria-labelledby="mm-gia-pha-g2">
+            <li><a class="vui-megamenu-link" href="#"><span class="vui-megamenu-label">Chi trưởng</span><span class="vui-megamenu-text">48 người</span></a></li>
+            <li><a class="vui-megamenu-link" href="#"><span class="vui-megamenu-label">Chi hai</span><span class="vui-megamenu-text">31 người</span></a></li>
+            <li><a class="vui-megamenu-link" href="#"><span class="vui-megamenu-label">Chi ba</span><span class="vui-megamenu-text">27 người</span></a></li>
+          </ul>
+        </div>
+        <div class="vui-megamenu-group">
+          <p class="vui-megamenu-title" id="mm-gia-pha-g3">Tư liệu</p>
+          <ul aria-labelledby="mm-gia-pha-g3">
+            <li><a class="vui-megamenu-link" href="#"><span class="vui-megamenu-label">Gia phả chữ Hán</span><span class="vui-megamenu-text">Bản chép năm 1921</span></a></li>
+            <li><a class="vui-megamenu-link" href="#"><span class="vui-megamenu-label">Ảnh nhà thờ họ</span><span class="vui-megamenu-text">Từ 1960 tới nay</span></a></li>
+          </ul>
+        </div>
+        </div>
+      </li>
+      <li><a class="vui-navbar-link" href="#">Ngày giỗ</a></li>
+    </ul>
+  </nav>
+  <div class="vui-navbar-end"></div>
+</header>`} />
+
+Khi không đủ chỗ, các cột tự xếp chồng thành một menu dọc:
+
+<Preview code={`<div class="vui-megamenu" style="max-inline-size:20rem">
+        <div class="vui-megamenu-group">
+          <p class="vui-megamenu-title" id="mm-hep-g1">Cây gia phả</p>
+          <ul aria-labelledby="mm-hep-g1">
+            <li><a class="vui-megamenu-link" href="#" aria-current="page"><span class="vui-megamenu-label">Sơ đồ</span><span class="vui-megamenu-text">Cả họ trên một trang</span></a></li>
+            <li><a class="vui-megamenu-link" href="#"><span class="vui-megamenu-label">Theo đời</span><span class="vui-megamenu-text">Từ đời thứ nhất tới đời mười bốn</span></a></li>
+          </ul>
+        </div>
+        <div class="vui-megamenu-group">
+          <p class="vui-megamenu-title" id="mm-hep-g2">Các chi</p>
+          <ul aria-labelledby="mm-hep-g2">
+            <li><a class="vui-megamenu-link" href="#"><span class="vui-megamenu-label">Chi trưởng</span><span class="vui-megamenu-text">48 người</span></a></li>
+            <li><a class="vui-megamenu-link" href="#"><span class="vui-megamenu-label">Chi hai</span><span class="vui-megamenu-text">31 người</span></a></li>
+            <li><a class="vui-megamenu-link" href="#"><span class="vui-megamenu-label">Chi ba</span><span class="vui-megamenu-text">27 người</span></a></li>
+          </ul>
+        </div>
+</div>`} />
+
+## Hướng dẫn
+
+- Dùng khi một mục của Navbar có nhiều trang con chia được thành 2 đến 4 nhóm. Ít link thì dùng [Dropdown menu](/components/dropdown-menu/) hoặc để thẳng trên Navbar.
+- Theo mẫu disclosure navigation của WAI-ARIA, không phải `role="menu"`: một `<button class="vui-navbar-link vui-megamenu-trigger" popovertarget="…">` trong `<li>` của Navbar, ngay sau nó là `<div class="vui-megamenu" popover>`. Bên trong là link thường, Tab đi qua từng link.
+- Mỗi cột là `<div class="vui-megamenu-group">` gồm `<p class="vui-megamenu-title" id>` và `<ul aria-labelledby>`. Mỗi link `vui-megamenu-link` có tên (`vui-megamenu-label`) và nếu cần một dòng mô tả ngắn (`vui-megamenu-text`).
+- Bàn phím (thuộc tính `popover` gốc, không cần script): Enter hoặc Space trên nút mở bảng, Tab vào các link, Esc hoặc bấm ra ngoài là đóng và focus trở về nút. Trình duyệt tự báo cho trình đọc màn hình là nút đang mở hay đóng (như `aria-expanded`). Không mở khi rê chuột: bảng không bật ra ngoài ý muốn và điện thoại dùng được.
+- Trang đang mở: `aria-current="page"` trên link (nền đỏ son nhạt, tên đỏ son, hoa thị cuối dòng).
+- Màn hình hẹp: bảng không rộng quá cửa sổ, các cột xếp chồng thành một cột và bảng tự cuộn. Khi Navbar gập link vào [Drawer](/components/drawer/) (hẹp hơn 36rem), đặt cùng các link ấy vào [Menu điều hướng](/components/nav-menu/) với mục con thu mở được.
+- Vị trí: trình duyệt có CSS anchor positioning thì bảng nằm ngay dưới nút, căn giữa theo nút và không tràn mép cửa sổ; chưa có thì bảng hiện giữa màn hình (mở, đóng, focus vẫn như cũ).
+- Hình dáng: góc đầu đao lớn (`--vui-mai-radius-lg`), link dùng `-sm`.
+
+## React
+
+```tsx
+import { Megamenu, MegamenuGroup, MegamenuLink } from '@/components/ui/megamenu'
+
+<NavbarCenter>
+  <NavbarLink href='/'>Trang chủ</NavbarLink>
+  <Megamenu title='Gia phả'>
+    <MegamenuGroup title='Cây gia phả'>
+      <MegamenuLink href='/so-do' description='Cả họ trên một trang' current>Sơ đồ</MegamenuLink>
+      <MegamenuLink href='/theo-doi'>Theo đời</MegamenuLink>
+    </MegamenuGroup>
+    <MegamenuGroup title='Các chi'>
+      <MegamenuLink render={<NextLink href='/chi-truong' />}>Chi trưởng</MegamenuLink>
+    </MegamenuGroup>
+  </Megamenu>
+</NavbarCenter>
+```
+
+- `Megamenu`: `title` (chữ trên nút), `open` + `onOpenChange` (controlled), `triggerClassName` và `triggerProps` (props khác của nút: `data-*`, `aria-label`, `onClick`); `className` và props khác vào bảng. Nó tự render `<li>`, nút (có `aria-expanded`, `aria-controls`) và bảng.
+- `MegamenuGroup`: `title`. `MegamenuLink`: tên là children, `description`, `current`; link của router đặt trong `render`. Bấm một link thì bảng đóng.
+
+Cài: `npx shadcn add @vui/megamenu`. Xem [React](/react/).
+
+<PropsTable name="megamenu" />

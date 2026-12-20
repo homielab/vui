@@ -1,0 +1,39 @@
+---
+title: "Divider"
+description: "Đường kẻ mảnh, hoặc đường chỉ vàng khung một tiêu đề."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Đường kẻ mảnh, hoặc đường chỉ vàng khung một tiêu đề.
+
+<Preview stack code={`<hr class="vui-divider" style="width:100%" />
+<div class="vui-divider" data-variant="inlay" style="width:100%">
+  <span class="vui-seal" aria-hidden="true"><span>2</span></span>
+  <strong style="font-family:var(--vui-font-family-display);font-size:20px">Đời thứ 2</strong>
+</div>`} />
+
+## Hướng dẫn
+
+- `vui-divider`: kẻ mảnh trong danh sách, form.
+- `vui-divider` + `data-variant="inlay"`: hai đường chỉ vàng hai bên nội dung, cho đầu các phần lớn.
+- `<hr>` là đường phân cách có nghĩa: trình đọc màn hình báo "đường phân cách". Chỉ để trang trí thì dùng viền (`border`), không dùng `<hr>`.
+- Con triện trong divider `inlay` lặp lại tiêu đề bên cạnh: `aria-hidden="true"` (React `decorative`).
+- Hình dáng: hai đường khảm vàng cong vểnh ở đầu ngoài (đầu đao), như nửa đường mái mỗi bên; ở forced colors là đường mảnh thường.
+
+## React
+
+```tsx
+import { Divider } from '@/components/ui/divider'
+import { Seal } from '@/components/ui/seal'
+
+<Divider variant='inlay'>
+  <Seal decorative>2</Seal>
+  <h2>Đời thứ 2</h2>
+</Divider>
+```
+
+Cài: `npx shadcn add @vui/divider`. Xem [React](/react/).
+
+<PropsTable name="divider" />

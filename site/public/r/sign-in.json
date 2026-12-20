@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sign-in",
+  "title": "Sign-in screen",
+  "description": "A card with the lotus, two fields, \"remember me\" and one primary button.",
+  "registryDependencies": [
+    "@vui/vui-lib",
+    "@vui/input",
+    "@vui/checkbox",
+    "@vui/button",
+    "@vui/lotus"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/blocks/sign-in.tsx",
+      "content": "import type { ComponentProps, CSSProperties } from 'react'\n\nimport { cx } from '@/registry/vui/lib/vui'\nimport { Button } from '@/registry/vui/ui/button'\nimport { Checkbox } from '@/registry/vui/ui/checkbox'\nimport { Input } from '@/registry/vui/ui/input'\nimport { Lotus } from '@/registry/vui/ui/lotus'\n\nexport interface SignInFormProps extends ComponentProps<'form'> {\n  /** Where \"Quên mật khẩu?\" goes. */\n  forgotHref?: string\n}\n\n/** A sign-in screen: a card with the lotus, two fields, \"remember me\" and one primary button. */\nexport function SignInForm({ forgotHref = '#', className, style, ...props }: SignInFormProps) {\n  return (\n    <article className={cx('vui-card', className)} style={{ inlineSize: '100%', maxInlineSize: 400, marginInline: 'auto', ...style }}>\n      <div className='vui-card-body'>\n        <form method='post' style={{ display: 'grid', gap: 'var(--vui-space-4)' }} {...props}>\n          <div style={{ display: 'grid', justifyItems: 'center', gap: 'var(--vui-space-2)', textAlign: 'center' }}>\n            <Lotus simple width={56} height={56} style={{ '--vui-lotus-ground': 'var(--vui-color-bg-raised)' } as CSSProperties} />\n            <h2 className='vui-card-title'>Đăng nhập</h2>\n            <p className='vui-card-text'>Tiếp tục ghi chép gia phả họ Vạn.</p>\n          </div>\n          <Input label='Số điện thoại hoặc email' name='username' type='text' autoComplete='username' required />\n          <Input label='Mật khẩu' name='password' type='password' autoComplete='current-password' required />\n          <Checkbox label='Ghi nhớ đăng nhập trên máy này' name='remember' defaultChecked />\n          <Button type='submit' style={{ inlineSize: '100%' }}>\n            Đăng nhập\n          </Button>\n          <p className='vui-card-text' style={{ textAlign: 'center' }}>\n            <a href={forgotHref}>Quên mật khẩu?</a>\n          </p>\n        </form>\n      </div>\n    </article>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

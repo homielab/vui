@@ -1,0 +1,49 @@
+  /* Divider: a hairline, or with data-variant="inlay" gold rules around a seal */
+  .vui-divider {
+    margin-block: var(--vui-space-4);
+    margin-inline: 0;
+    border: 0;
+    border-block-start: 1px solid var(--vui-color-border-default);
+  }
+  .vui-divider:where([data-variant='inlay']) {
+    display: flex;
+    align-items: center;
+    gap: var(--vui-space-4);
+    margin-block: var(--vui-space-6) var(--vui-space-4);
+    border: 0;
+  }
+  /* Each rule is half a roof line: a curled tip (đầu đao) at its outer end */
+  .vui-divider:where([data-variant='inlay'])::before,
+  .vui-divider:where([data-variant='inlay'])::after {
+    content: '';
+    flex: 1;
+    block-size: 10px;
+    background: var(--vui-color-gold);
+    opacity: 0.5;
+    translate: 0 -4px;
+  }
+  .vui-divider:where([data-variant='inlay'])::before,
+  .vui-divider:where([data-variant='inlay']):dir(rtl)::after {
+    -webkit-mask: var(--vui-mai-tip-l) left bottom / 14px 10px no-repeat,
+      linear-gradient(black, black) right bottom 0.2px / calc(100% - 13px) 2.4px no-repeat;
+    mask: var(--vui-mai-tip-l) left bottom / 14px 10px no-repeat,
+      linear-gradient(black, black) right bottom 0.2px / calc(100% - 13px) 2.4px no-repeat;
+  }
+  .vui-divider:where([data-variant='inlay'])::after,
+  .vui-divider:where([data-variant='inlay']):dir(rtl)::before {
+    -webkit-mask: var(--vui-mai-tip-r) right bottom / 14px 10px no-repeat,
+      linear-gradient(black, black) left bottom 0.2px / calc(100% - 13px) 2.4px no-repeat;
+    mask: var(--vui-mai-tip-r) right bottom / 14px 10px no-repeat,
+      linear-gradient(black, black) left bottom 0.2px / calc(100% - 13px) 2.4px no-repeat;
+  }
+  /* Forced colours: plain hairlines */
+  @media (forced-colors: active) {
+    .vui-divider:where([data-variant='inlay'])::before,
+    .vui-divider:where([data-variant='inlay'])::after {
+      block-size: 1px;
+      translate: none;
+      -webkit-mask: none;
+      mask: none;
+      background: CanvasText;
+    }
+  }

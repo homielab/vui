@@ -1,0 +1,41 @@
+---
+title: "Skeleton"
+description: "Skeleton vẽ trước hình dáng nội dung đang tải, để trang không nhảy khi dữ liệu tới."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Hình dáng nội dung đang tải.
+
+<Preview stack code={`<div aria-busy="true" style="display:flex;gap:12px;align-items:center;width:100%;max-width:320px">
+  <span class="vui-sr-only">Đang tải hồ sơ</span>
+  <span class="vui-skeleton" data-shape="circle" style="width:44px" aria-hidden="true"></span>
+  <span style="flex:1" aria-hidden="true"><span class="vui-skeleton" data-shape="text" style="width:70%"></span><span class="vui-skeleton" data-shape="text" style="width:45%"></span></span>
+</div>
+<span class="vui-skeleton" style="width:100%;max-width:320px;height:120px;border-radius:var(--vui-mai-radius-lg)" aria-hidden="true"></span>`} />
+
+## Hướng dẫn
+
+- Vẽ gần đúng hình dạng nội dung thật để trang không nhảy khi dữ liệu về.
+- Ẩn với trình đọc màn hình (`aria-hidden`); vùng đang tải có `aria-busy="true"` và một dòng `vui-sr-only` nói đang tải gì.
+- Ánh sáng lướt qua chậm; tắt khi người dùng chọn giảm chuyển động.
+- Hình dáng: góc đầu đao (`--vui-mai-radius-sm`, dòng chữ `-xs`) để chỗ chờ giống component sẽ thay vào; `data-shape="circle"` vẫn tròn.
+
+## React
+
+```tsx
+import { Skeleton } from '@/components/ui/skeleton'
+
+<div aria-busy='true' className='flex items-center gap-3'>
+  <Skeleton shape='circle' width={44} />
+  <Skeleton shape='text' lines={2} width='70%' />
+</div>
+```
+
+- `shape`: `block` (mặc định), `text`, `circle`. `lines` vẽ nhiều dòng chữ, dòng cuối ngắn hơn, trong một khối bọc có class `vui-skeleton-lines`; `className` và `style` gắn vào khối bọc đó.
+- Trang viết từ phải sang trái: vệt sáng chạy từ phải sang trái.
+
+Cài: `npx shadcn add @vui/skeleton`. Xem [React](/react/).
+
+<PropsTable name="skeleton" />

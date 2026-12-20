@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text-rotate",
+  "title": "Text rotate",
+  "description": "One spot in a sentence shows its words in turn; screen readers hear them all once.",
+  "registryDependencies": [
+    "@vui/vui-lib"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/text-rotate.tsx",
+      "content": "import type { ComponentProps, CSSProperties } from 'react'\n\nimport { cx } from '@/registry/vui/lib/vui'\n\nexport interface TextRotateProps extends Omit<ComponentProps<'span'>, 'children'> {\n  /** Two to six words or short phrases, shown in turn; the first one is left on show. */\n  words: string[]\n  /** What screen readers hear, once, in place of the moving words: 'giỗ, cưới hay Tết'. Default: the words joined by ', '. */\n  label?: string\n  /** Seconds each word stays. Default 2.5. */\n  interval?: number\n  /** Rounds before the words rest on the first. Default 2. 'infinite' never rests: then give the page a way to stop it (`paused`). */\n  loops?: number | 'infinite'\n  /** Stops the words on the first one. */\n  paused?: boolean\n}\n\n/**\n * One spot in a sentence that shows its words in turn. Screen readers hear all the words once,\n * never a live region; with reduced motion every word shows, split by a slash.\n */\nexport function TextRotate({ words, label, interval, loops, paused, className, style, ...props }: TextRotateProps) {\n  const shown = words.slice(0, 6)\n  const vars: Record<string, string | number> = {}\n  if (interval) vars['--vui-text-rotate-step'] = `${interval}s`\n  if (typeof loops === 'number') vars['--vui-text-rotate-loops'] = loops\n  return (\n    <span\n      className={cx('vui-text-rotate', className)}\n      data-loops={loops === 'infinite' ? 'infinite' : undefined}\n      data-paused={paused ? '' : undefined}\n      style={{ ...(vars as CSSProperties), ...style }}\n      {...props}>\n      <span className='vui-sr-only'>{label ?? shown.join(', ')}</span>\n      <span className='vui-text-rotate-words' aria-hidden='true'>\n        {shown.map((word, index) => (\n          <span key={index}>{word}</span>\n        ))}\n      </span>\n    </span>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

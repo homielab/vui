@@ -1,0 +1,55 @@
+---
+title: "Input"
+description: "A text field with a visible label, hint and error."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+A text field with a visible label, hint and error.
+
+<Preview stack code={`<div class="vui-field">
+  <label class="vui-label" for="ten">Họ và tên <span class="vui-required" aria-hidden="true">*</span></label>
+  <input class="vui-input" id="ten" type="text" name="ten" autocomplete="name" required placeholder="Nguyễn Văn An" aria-describedby="ten-hint" />
+  <div class="vui-hint" id="ten-hint">Tên hiển thị trong cây gia phả.</div>
+</div>
+<div class="vui-field" data-invalid>
+  <label class="vui-label" for="nam">Năm sinh</label>
+  <input class="vui-input" id="nam" type="text" name="nam" inputmode="numeric" autocomplete="bday-year" value="19a0" aria-invalid="true" aria-describedby="nam-hint" />
+  <div class="vui-hint" id="nam-hint">Năm sinh gồm 4 chữ số, ví dụ 1990.</div>
+</div>`} />
+
+### Large
+
+`data-size="lg"` on the input: 48px tall with 17px text, for touch screens and sign-in pages. The label and the hint keep their size.
+
+<Preview stack code={`<div class="vui-field" style="width:100%;max-width:320px">
+  <label class="vui-label" for="email-lg">Email</label>
+  <input class="vui-input" data-size="lg" id="email-lg" type="email" name="email" autocomplete="email" placeholder="lan@hovan.vn">
+</div>`} />
+
+## Guidelines
+
+- The label is always visible; the placeholder is only an example.
+- On error: `data-invalid` on `.vui-field`, `aria-invalid` on the input, the message in `.vui-hint`. A warning mark leads the message, so errors never rely on colour alone.
+- Say what is wrong and how to fix it. When a script inserts the message, give that `.vui-hint` `role="alert"` so screen readers read it at once (the React `Input` does).
+- Always set `type`, and `autocomplete` for the user's own details (`name`, `email`, `tel`, `bday-year`…); `inputmode="numeric"` for digits only.
+- `readonly`: `bg-sunken` surface, still focusable and copyable. `disabled`: muted text, not focusable.
+- A field the browser finds invalid (`:user-invalid`, after the user has typed) gets the error border too; in forced colours the error border is thicker.
+- Use `textarea.vui-input` for long text.
+- Shape: eave corners (`--vui-mai-radius-md`) and a 2px bottom edge. A disabled input has a dashed border, so it differs by more than colour.
+
+## React
+
+```tsx
+import { Input } from '@/components/ui/input'
+
+<Input label='Họ và tên' name='ten' autoComplete='name' required hint='Tên hiển thị trong cây gia phả.' />
+<Input label='Năm sinh' name='nam' inputMode='numeric' error='Năm sinh gồm 4 chữ số, ví dụ 1990.' />
+```
+
+`size='lg'` for the 48px input. The native `size` attribute of `<input>` (a character count) is therefore not accepted; set the width in CSS.
+
+Install: `npx shadcn add @vui/input`. See [React](/en/react/).
+
+<PropsTable name="input" lang="en" />

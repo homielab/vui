@@ -1,0 +1,66 @@
+---
+title: "Radio group"
+description: "Radio group: one choice out of a few, under one question, saved with the form."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+One choice out of a few, under one question.
+
+<Preview stack code={`<fieldset class="vui-fieldset" role="radiogroup" aria-labelledby="cal-legend">
+  <legend class="vui-legend" id="cal-legend">Show dates in</legend>
+  <label class="vui-check"><input class="vui-radio" type="radio" name="cal" value="solar" checked> <span>Solar calendar</span></label>
+  <label class="vui-check"><input class="vui-radio" type="radio" name="cal" value="lunar"> <span>Lunar calendar</span></label>
+  <label class="vui-check"><input class="vui-radio" type="radio" name="cal" value="both"> <span>Both</span></label>
+</fieldset>`} />
+
+### Large
+
+`data-size="lg"` on each radio: a 24px ring with the hoa thị grown in step (12 → 14px), so the proportion holds; for touch screens.
+
+<Preview stack code={`<fieldset class="vui-fieldset" role="radiogroup" aria-labelledby="lich-lg-legend">
+  <legend class="vui-legend" id="lich-lg-legend">Nhắc ngày giỗ theo</legend>
+  <label class="vui-check"><input class="vui-radio" data-size="lg" type="radio" name="lich-lg" value="am" checked> <span>Âm lịch</span></label>
+  <label class="vui-check"><input class="vui-radio" data-size="lg" type="radio" name="lich-lg" value="duong"> <span>Dương lịch</span></label>
+</fieldset>`} />
+
+## Guidelines
+
+- Two to about six options, all visible at once. More than that, use Select.
+- Always a `fieldset` with a `legend` asking the question.
+- Preselect the most sensible option unless the choice needs thought.
+- Keyboard: Tab enters the group, arrows move between options, Space selects. The browser does this when the radios share a `name`.
+- A second line for one option: wrap it in `.vui-check-item` as in Checkbox. A hint or error for the whole group: a `.vui-hint` at the end of the `fieldset`, linked with `aria-describedby` on the `fieldset`; an error also takes `data-invalid` and `aria-invalid="true"`.
+- Required: `required` on each radio and `aria-required="true"` on the `fieldset`; add the mark `<span class="vui-required" aria-hidden="true">*</span>` in the `legend` (React adds it). A group with an error (`data-invalid` on the `fieldset`) turns every radio's border to the danger colour.
+- `data-orientation="horizontal"` for short options (Yes/No).
+- The chosen radio holds a cinnabar hoa thị (lattice flower) on its own surface; high-contrast modes use the system radio.
+
+## React
+
+```tsx
+import { RadioGroup } from '@/components/ui/radio-group'
+
+<RadioGroup
+  legend='Show dates in'
+  name='calendar'
+  defaultValue='solar'
+  options={[
+    { value: 'solar', label: 'Solar calendar' },
+    { value: 'lunar', label: 'Lunar calendar' },
+    { value: 'both', label: 'Both' }
+  ]}
+  required
+  error={errors.calendar}
+/>
+```
+
+- `name` is the field name when the form is sent; without it the group still works under a generated name.
+- `value` + `onValueChange` to control it (`onChange` gets the native event of the radio that was picked, as on an `<input>`); with only `defaultValue` the browser keeps the value and the component works in a server component.
+- `hint` and `error` are for the whole group; each option has its own `hint` and `disabled`. Other props (`id`, `disabled` for the whole group, `onBlur`, `ref`…) go to the `<fieldset>`.
+
+`size='lg'` for 24px radios (the whole group).
+
+Install: `npx shadcn add @vui/radio-group`. See [React](/en/react/).
+
+<PropsTable name="radio-group" lang="en" />

@@ -1,0 +1,37 @@
+---
+title: "Bảng màu truyền thống Việt Nam"
+description: "Chín màu truyền thống Việt Nam từ men ngọc, sơn mài, ruộng lúa, gốm Chu Đậu, đầm sen và tháp Chăm, kèm mã hex, OKLCH và nguồn gốc."
+---
+
+import TraditionalPalette from '../../components/TraditionalPalette.astro'
+
+Màu Việt Nam không nằm trong một cuốn sách màu chuẩn nào. Nó nằm trên đồ vật: lớp men xanh của chiếc đĩa thời Lý, lớp sơn son trên tượng chùa, vạt lúa non trên ruộng bậc thang, nét lam trên gốm Chu Đậu. Vietnam UI đo màu trên ảnh của chính những hiện vật và cảnh ấy, rồi dựng thành chín sắc dưới đây.
+
+Mỗi thẻ là bậc gần với màu đo được nhất. Bấm **Chép** để lấy mã hex hay OKLCH, hoặc chép cả chín màu dạng CSS ở cuối bảng. Cách đo từng màu, kèm ảnh và nguồn ảnh, ở trang [Từ chất liệu tới giao diện](/origins/).
+
+<TraditionalPalette />
+
+## Chỗ nào là màu thật, chỗ nào là cách điệu
+
+Số đo lấy trên ảnh, nên phụ thuộc ánh sáng lúc chụp và độ cũ của hiện vật. Vài màu đã được chỉnh có chủ ý, để dùng được trên màn hình:
+
+- **Men ngọc**: men thật ngả vàng ô liu (hue khoảng 97). Token xoay về xanh xám (hue khoảng 130) và giảm độ đậm, để làm nền đọc lâu không mỏi mắt.
+- **Sơn then**: sơn ở bệ tượng là nâu đỏ sẫm. Token giữ sắc, hạ độ sáng và độ đậm xuống mức nền, để chữ và màu trạng thái không bị đục.
+- **Đỏ son**: son trên tượng 400 năm đã sẫm và ngả nâu. Token lấy màu son tươi của con triện: đỏ hơn và đậm gấp đôi.
+- **Xanh lúa**: lúa ngoài đồng phủ bụi nên xỉn. Token giữ sắc, đậm gần gấp đôi để màu trạng thái đọc ra ngay.
+- **Hồng sen**: cánh sen trong ảnh ngả tím. Token xoay về phía ấm, để không lẫn với tím và tách khỏi đỏ son.
+- **Ngọc bích**: nước sông dưới nắng rất rực. Token giữ sắc, giảm độ đậm để dịu mắt trong terminal.
+
+Vàng thếp và chàm gần như trùng màu đo được; gạch nung chỉ đỏ và đậm hơn một chút.
+
+## Dùng trong dự án
+
+Mỗi màu có thang 11 bậc, từ 50 (nhạt nhất) đến 950 (đậm nhất), ở [Màu sắc](/colors/). Khi dùng Vietnam UI, đừng gọi thẳng màu gốc trong component: dùng token ngữ nghĩa như `--vui-color-primary` hay `--vui-color-danger`, vì chúng tự đổi bậc theo chế độ sáng, tối và đã được kiểm tra độ tương phản.
+
+```css
+.nut-luu {
+  background: var(--vui-color-primary); /* son-600 ở chế độ sáng, son-400 ở chế độ tối */
+}
+```
+
+Không dùng Vietnam UI vẫn chép được bảng CSS ở trên. Khi đặt chữ lên các màu này, hãy tự kiểm tra tương phản: vàng thếp và hồng sen quá sáng để làm nền cho chữ trắng.

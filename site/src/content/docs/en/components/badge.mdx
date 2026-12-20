@@ -1,0 +1,51 @@
+---
+title: "Badge"
+description: "A count or a small dot on something else: an icon, a tab, an avatar."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+A count or a small dot on something else: an icon, a tab, an avatar.
+
+<Preview code={`<span class="vui-badge"><span aria-hidden="true">3</span><span class="vui-sr-only">3 new invitations</span></span>
+<span class="vui-badge" data-tone="neutral"><span aria-hidden="true">128</span><span class="vui-sr-only">128 members</span></span>
+<span class="vui-badge-anchor"><button class="vui-btn" data-variant="secondary" data-icon type="button" aria-label="Notifications"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button><span class="vui-badge"><span aria-hidden="true">12</span><span class="vui-sr-only">12 new notifications</span></span></span>
+<span class="vui-badge-anchor"><button class="vui-btn" data-variant="secondary" data-icon type="button" aria-label="Messages"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button><span class="vui-badge" data-dot><span class="vui-sr-only">New messages</span></span></span>
+<span class="vui-badge-anchor"><button class="vui-btn" data-variant="secondary" data-icon type="button" aria-label="Activity"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button><span class="vui-badge" data-tone="neutral"><span aria-hidden="true">99+</span><span class="vui-sr-only">More than 99 activities</span></span></span>`} />
+
+## Guidelines
+
+- Counts things that need attention (notifications, invitations). For words, use Tag.
+- Always a label for screen readers in `vui-sr-only`: "12 new notifications", not just "12"; the visible number is `aria-hidden`.
+- Over 99 reads "99+". At zero, hide it rather than showing 0 (React: `showZero` when 0 means something).
+- `neutral` for plain counts that don't ask for attention.
+- Shape: scaled-down eave corners, the dot included.
+
+## React
+
+```tsx
+import { Badge } from '@/components/ui/badge'
+
+<Badge count={12} label='12 new notifications'>
+  <Button variant='secondary' icon={<Bell />} aria-label='Notifications' />
+</Badge>
+
+{/* A dot: something new, no number needed */}
+<Badge dot label='New messages'>
+  <Button variant='secondary' icon={<Mail />} aria-label='Messages' />
+</Badge>
+
+{/* Over 9 reads "9+" */}
+<Badge count={23} max={9} label='23 new invitations' />
+
+{/* A plain count that doesn't ask for attention */}
+<Badge count={128} tone='neutral' label='128 members' />
+```
+
+- With `children` the badge sits on their corner, inside a wrapper: `className` goes to the badge, `anchorClassName` to the wrapper.
+- `max` defaults to 99; at a `count` of 0 only `children` are left (unless `showZero`).
+
+Install: `npx shadcn add @vui/badge`. See [React](/en/react/).
+
+<PropsTable name="badge" lang="en" />

@@ -1,0 +1,66 @@
+---
+title: "FAB"
+description: "Nút nổi ở góc màn hình cho việc chính, đứng một mình hoặc mở ra vài hành động (speed dial)."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Bức thư pháp, tờ sắc phong hay bức tranh thuỷ mặc chỉ có một chỗ màu đỏ: **con triện son** đóng ở góc, nơi người viết ký tên. FAB là con triện ấy của màn hình: một nút đỏ son duy nhất, ở góc dưới, cho việc người dùng làm nhiều nhất ở đây. Chỗ cách điệu: nút dùng góc đầu đao và thanh xà của [Button](/components/button/) chứ không vuông như [con triện](/components/seal/), vì nó để bấm chứ không để ký. Nguồn gốc hình dáng: [Mái đình thành hình dáng component](/origins/#mái-đình-thành-hình-dáng-component).
+
+<Preview code={`<div style="max-inline-size:360px;margin-inline:auto;overflow:auto;border:1px solid var(--vui-color-border-default);background:var(--vui-color-bg-canvas);block-size:300px" role="group" aria-label="Màn hình điện thoại" tabindex="0">
+  <div style="display:grid;gap:12px;padding:16px">
+    <h3 style="margin:0">Chi trưởng</h3>
+    <p style="margin:0">48 người, 6 đời. Cụ tổ chi: Vạn Văn Phúc (1802).</p>
+    <p style="margin:0">Bấm nút đỏ ở góc để thêm người, ngày giỗ hoặc ảnh vào chi này.</p>
+    <p style="margin:0">Cuối trang, nút nằm ở hàng riêng sau dòng cuối nên không che chữ.</p>
+  </div>
+  <div class="vui-fab">
+    <button class="vui-btn vui-fab-trigger" data-variant="primary" data-icon type="button" popovertarget="fab-them" aria-label="Thêm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    <div class="vui-fab-actions" id="fab-them" popover role="group" aria-label="Thêm">
+      <button class="vui-fab-action" type="button" popovertarget="fab-them" popovertargetaction="hide"><span class="vui-fab-label">Thêm thành viên</span><span class="vui-fab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg></span></button>
+      <button class="vui-fab-action" type="button" popovertarget="fab-them" popovertargetaction="hide"><span class="vui-fab-label">Thêm ngày giỗ</span><span class="vui-fab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span></button>
+      <button class="vui-fab-action" type="button" popovertarget="fab-them" popovertargetaction="hide"><span class="vui-fab-label">Thêm ảnh</span><span class="vui-fab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/></svg></span></button>
+    </div>
+  </div>
+</div>`} />
+
+Nút đứng một mình, và bản có chữ (dùng khi còn chỗ: chữ rõ hơn icon):
+
+<Preview code={`<div class="vui-fab" style="position:static;margin:0">
+  <button class="vui-btn vui-fab-trigger" data-variant="primary" data-icon type="button" aria-label="Thêm thành viên"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+</div>
+<div class="vui-fab" style="position:static;margin:0">
+  <button class="vui-btn vui-fab-trigger" data-variant="primary" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Thêm thành viên</button>
+</div>`} />
+
+## Hướng dẫn
+
+- Mỗi màn hình nhiều nhất một FAB, cho việc chính của màn hình ấy ("Thêm thành viên"). Không dùng cho việc phá huỷ hay việc ít khi làm. Màn hình đã có nút chính rõ ràng trong trang thì không cần FAB.
+- Nút là một [Button](/components/button/) chính thêm class `vui-fab-trigger` (56px), nằm trong `<div class="vui-fab">`. Chỉ có icon thì phải có `aria-label`.
+- Speed dial: nút có `popovertarget` trỏ tới `<div class="vui-fab-actions" popover role="group" aria-label="…">`. Mỗi hành động là `<button class="vui-fab-action">` gồm nhãn chữ `vui-fab-label` (bắt buộc) và `vui-fab-icon`; thêm `popovertarget` + `popovertargetaction="hide"` để chọn xong là đóng. 2 đến 5 hành động cùng loại; nhiều hơn thì mở Drawer hoặc trang riêng.
+- Bàn phím (thuộc tính `popover` gốc, không cần script): Enter hoặc Space mở, Tab đi qua các hành động, Esc hoặc bấm ra ngoài là đóng và focus trở về nút. Khi mở, dấu cộng xoay thành dấu nhân.
+- Vị trí: `.vui-fab` là `position: sticky` ở góc cuối. Đặt nó cuối trang, ngay trước [Dock](/components/dock/) nếu có (nó tự đứng trên Dock). Nó nổi trên trang khi cuộn, và tới cuối trang thì nằm ở hàng riêng sau dòng cuối, nên không che nội dung; nó cũng tránh vùng an toàn của máy (`env(safe-area-inset-*)`).
+- Trình duyệt chưa có CSS anchor positioning: nhóm hành động hiện ở góc dưới của cửa sổ, phía trên chỗ của nút.
+- Vùng bấm: nút 56px, mỗi hành động cao 44px.
+- Hình dáng: góc đầu đao (`--vui-mai-radius-md`, nhãn dùng `-sm`), nút giữ thanh xà của Button.
+
+## React
+
+```tsx
+import { Fab, FabAction } from '@/components/ui/fab'
+
+<Fab label='Thêm'>
+  <FabAction icon={<User />} onClick={addPerson}>Thêm thành viên</FabAction>
+  <FabAction icon={<Calendar />} onClick={addAnniversary}>Thêm ngày giỗ</FabAction>
+</Fab>
+
+<Fab label='Thêm thành viên' showLabel onClick={addPerson} />
+```
+
+- `Fab`: `label` (tên của nút và của nhóm hành động), `icon` (mặc định dấu cộng), `showLabel` hiện chữ cạnh icon. Có `FabAction` bên trong thì nút mở speed dial, không thì tự làm việc qua `onClick`. `className` và props khác vào nút, `wrapClassName` vào khung.
+- `FabAction`: `icon`, nhãn là children, `onClick`; chọn xong tự đóng.
+
+Cài: `npx shadcn add @vui/fab`. Xem [React](/react/).
+
+<PropsTable name="fab" />

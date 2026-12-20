@@ -1,0 +1,55 @@
+---
+title: "Dock"
+description: "The bar at the bottom of a phone screen: 3 to 5 main places."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+The roof of a đình (communal house) has a **roof line** that sags a little and curls up at both tips. Vietnam UI already draws it under the chosen tab and under the open page's link in the Navbar; on the Dock it sits on the bar's top edge, right above where you are, like a small roof over that item. The Dock has no artefact of its own: it reuses the story of the roof. Where the shapes come from: [The communal house roof becomes the component shape](/en/origins/#the-communal-house-roof-becomes-the-component-shape).
+
+<Preview code={`<div style="max-inline-size:360px;margin-inline:auto;overflow:auto;border:1px solid var(--vui-color-border-default);background:var(--vui-color-bg-canvas);block-size:240px" role="group" aria-label="A phone screen" tabindex="0">
+  <div style="display:grid;gap:12px;padding:16px">
+    <h3 style="margin:0">The Vạn family</h3>
+    <p style="margin:0">Fourteen generations, 312 people, from a village on the Đáy river.</p>
+    <p style="margin:0">The ancestors' anniversary is on the 12th of the third lunar month; the whole clan comes home.</p>
+    <p style="margin:0">Scroll down: the bar stays at the bottom, and at the end of the page it sits after the last line instead of covering it.</p>
+  </div>
+  <nav class="vui-dock" aria-label="Main">
+    <ul class="vui-dock-list">
+      <li><a class="vui-dock-item" href="#" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v9h14v-9"/></svg><span class="vui-dock-label">Family tree</span></a></li>
+      <li><a class="vui-dock-item" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.5a3 3 0 0 1 0 5.5M21 20c0-2.6-1.6-4.8-4-5.6"/></svg><span class="vui-dock-label">Relatives</span></a></li>
+      <li><a class="vui-dock-item" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span class="vui-dock-label">Anniversaries</span></a></li>
+      <li><a class="vui-dock-item" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg><span class="vui-dock-label">Me</span></a></li>
+    </ul>
+  </nav>
+</div>`} />
+
+## Guidelines
+
+- For the 3 to 5 main places of an app on a phone, each an icon and a short label (a word or two). More than that goes behind a "More" item or in a Drawer. Wide screens use the [Navbar](/en/components/navbar/) or the [Nav menu](/en/components/nav-menu/): hide the Dock there with your page's media query.
+- `<nav class="vui-dock" aria-label="…">` holds a `<ul class="vui-dock-list">`; each item is an `<a class="vui-dock-item">` (or a `<button>` when it opens something instead of going to a page) with an `aria-hidden="true"` icon and a `<span class="vui-dock-label">`. Always with words: an icon alone is not enough.
+- Where you are: `aria-current="page"`. It differs by the cinnabar roof line, the text colour and the icon colour, not colour alone.
+- The Dock is `position: sticky`, not `fixed`: put it last in the page (or in the scrolling area) and make the page at least as tall as the screen (`min-block-size: 100dvh`, the main content `flex: 1`). It stays at the bottom while the page scrolls and sits after the last line at the end, so it never covers content.
+- The device's safe area: the Dock keeps `env(safe-area-inset-bottom)` clear; the page needs `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">` for that value to apply.
+- Each item is 56px tall and at least 44px wide. Keyboard: Tab through the items like any link.
+- Shape: the focus ring has small eave corners (`--vui-mai-radius-sm`); forced colours replace the roof line with a plain rule.
+
+## React
+
+```tsx
+import { Dock, DockItem } from '@/components/ui/dock'
+
+<Dock label='Main'>
+  <DockItem href='/' icon={<Home />} current>Family tree</DockItem>
+  <DockItem href='/relatives' icon={<Users />}>Relatives</DockItem>
+  <DockItem icon={<Menu />} onClick={openMore}>More</DockItem>
+</Dock>
+```
+
+- `Dock`: `label` names the navigation (default "Chính"); other props go to the `<nav>`.
+- `DockItem`: `icon`, `current`, the label is its children. With `href` it is a link, without one a button. Your router's link goes in `render`: `<DockItem render={<NextLink href='/' />} icon={<Home />}>Family tree</DockItem>`.
+
+Install: `npx shadcn add @vui/dock`. See [React](/en/react/).
+
+<PropsTable name="dock" lang="en" />

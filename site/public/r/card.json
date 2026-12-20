@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card",
+  "title": "Card",
+  "description": "A lacquer tray, with an optional motif band.",
+  "registryDependencies": [
+    "@vui/vui-lib",
+    "@vui/motif"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/card.tsx",
+      "content": "import type { ComponentProps, ReactNode } from 'react'\n\nimport { cx } from '@/registry/vui/lib/vui'\nimport type { MotifName } from '@/registry/vui/ui/motif'\n\nexport interface CardProps extends Omit<ComponentProps<'article'>, 'title'> {\n  /** The card's heading. (For a native tooltip, put `title` on an element inside.) */\n  title?: ReactNode\n  /** Heading level of the title, to fit the page outline. */\n  headingLevel?: 2 | 3 | 4 | 5 | 6\n  /** Optional motif band across the top. Use one motif per list. Needs @homielab/vui/patterns.css. */\n  motif?: MotifName\n  /** Colour of the motif band: only has an effect together with `motif`. */\n  tone?: 'primary' | 'accent' | 'success' | 'info' | 'highlight'\n}\n\nexport function Card({\n  title,\n  headingLevel = 3,\n  motif,\n  tone = 'primary',\n  className,\n  children,\n  ...props\n}: CardProps) {\n  const Heading = `h${headingLevel}` as const\n  return (\n    <article className={cx('vui-card', className)} {...props}>\n      {motif && (\n        <div className='vui-card-band' aria-hidden='true' data-tone={tone === 'primary' ? undefined : tone}>\n          <div className={`vui-motif vui-motif-${motif}`} />\n        </div>\n      )}\n      <div className='vui-card-body'>\n        {title && <Heading className='vui-card-title'>{title}</Heading>}\n        {children}\n      </div>\n    </article>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

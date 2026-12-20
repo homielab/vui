@@ -1,0 +1,168 @@
+/* @requires _field calendar popover */
+  /* Date picker: a date typed by hand, or picked from a Calendar in a popover.
+     Without a script, use the browser's own field in the Input frame; it sends yyyy-mm-dd:
+     <div class="vui-field">
+       <label class="vui-label" for="ngay-sinh">Ngày sinh</label>
+       <input class="vui-input" type="date" id="ngay-sinh" name="ngay-sinh" min="1900-01-01">
+     </div>
+     With a script (or React) the frame holds the typed date, a clear button and the button that
+     opens the calendar; a hidden input sends yyyy-mm-dd:
+     <div class="vui-field">
+       <label class="vui-label" for="ngay-gio">Ngày giỗ</label>
+       <div class="vui-date-picker">
+         <input class="vui-date-picker-input" id="ngay-gio" inputmode="numeric" autocomplete="off" placeholder="dd/mm/yyyy">
+         <button class="vui-date-picker-clear" type="button" aria-label="Xoá ngày">…</button>
+         <button class="vui-date-picker-trigger" type="button" aria-label="Mở lịch" popovertarget="lich-ngay-gio">
+           <span class="vui-date-picker-icon" aria-hidden="true"></span></button>
+       </div>
+       <input type="hidden" name="ngay-gio" value="2026-02-17">
+     </div>
+     <div class="vui-popover vui-date-picker-popup" id="lich-ngay-gio" popover aria-label="Chọn ngày">
+       <div class="vui-calendar">…</div></div>
+     A range has two inputs in the frame with <span class="vui-date-picker-separator">–</span> between
+     them; the frame is then role="group" named by the label. */
+  .vui-date-picker {
+    display: flex;
+    align-items: center;
+    gap: var(--vui-space-1);
+    box-sizing: border-box;
+    min-block-size: var(--vui-size-control-md);
+    padding-inline: var(--vui-space-3) var(--vui-space-1);
+    border: 1px solid var(--vui-color-border-strong);
+    /* The beam (xà), as on Input */
+    border-block-end-width: 2px;
+    border-radius: var(--vui-mai-radius-md);
+    background: var(--vui-color-bg-raised);
+    color: var(--vui-color-text-default);
+    cursor: text;
+  }
+  .vui-date-picker-input {
+    flex: 1 1 6rem;
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: 28px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    outline: 0;
+  }
+  .vui-date-picker-input::placeholder {
+    color: var(--vui-color-text-muted);
+  }
+  /* A range: the first date keeps to its own width, so the dash sits right after it */
+  .vui-date-picker-input:has(+ .vui-date-picker-separator) {
+    flex: 0 1 11ch;
+  }
+  .vui-date-picker-separator {
+    flex: none;
+    color: var(--vui-color-text-muted);
+  }
+  /* Clear and open: quiet buttons at the end of the frame */
+  .vui-date-picker-clear,
+  .vui-date-picker-trigger {
+    display: grid;
+    place-items: center;
+    flex: none;
+    inline-size: 32px;
+    block-size: 32px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--vui-mai-radius-sm);
+    background: none;
+    color: var(--vui-color-text-muted);
+    cursor: pointer;
+  }
+  :is(.vui-date-picker-clear, .vui-date-picker-trigger):hover {
+    background: var(--vui-color-bg-sunken);
+    color: var(--vui-color-text-default);
+  }
+  :is(.vui-date-picker-clear, .vui-date-picker-trigger):focus-visible {
+    outline: 2px solid var(--vui-color-focus);
+    outline-offset: -2px;
+  }
+  .vui-date-picker-trigger:disabled {
+    cursor: not-allowed;
+  }
+  .vui-date-picker-trigger:disabled:hover {
+    background: none;
+    color: var(--vui-color-text-muted);
+  }
+  /* A sheet of the block calendar with its two rings, a mask so it takes the theme's colour */
+  .vui-date-picker-icon {
+    inline-size: 16px;
+    block-size: 16px;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 3.5h9a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1zM2.5 6.5h11M5.5 2v3M10.5 2v3' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 3.5h9a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1zM2.5 6.5h11M5.5 2v3M10.5 2v3' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    pointer-events: none;
+  }
+  .vui-date-picker:has(.vui-date-picker-input:focus-visible) {
+    outline: 2px solid var(--vui-color-focus);
+    outline-offset: 0;
+    border-color: var(--vui-color-focus);
+  }
+  .vui-date-picker:has(.vui-date-picker-input[readonly]) {
+    background: var(--vui-color-bg-sunken);
+  }
+  .vui-date-picker:has(.vui-date-picker-input:disabled) {
+    border-color: var(--vui-color-border-default);
+    border-style: dashed;
+    background: var(--vui-color-bg-sunken);
+    color: var(--vui-color-text-muted);
+    cursor: not-allowed;
+  }
+  .vui-date-picker:has(.vui-date-picker-input:disabled) :is(input, button) {
+    cursor: not-allowed;
+  }
+  .vui-field[data-invalid] .vui-date-picker,
+  .vui-date-picker:has(.vui-date-picker-input:is([aria-invalid='true'], :user-invalid)) {
+    border-color: var(--vui-color-danger-default);
+  }
+
+  /* The popover: the calendar is the panel, so it drops its own frame */
+  .vui-popover.vui-date-picker-popup {
+    max-inline-size: calc(100vw - 2 * var(--vui-space-4));
+    padding: 0;
+  }
+  .vui-popover.vui-date-picker-popup > .vui-calendar {
+    border: 0;
+    background: none;
+  }
+  /* Native popover: under the end of the frame, where its button is */
+  @supports (position-area: block-end) {
+    [popover].vui-popover.vui-date-picker-popup {
+      position-area: block-end span-inline-start;
+    }
+  }
+
+  /* No script: the browser's date field. Its numbers line up, its button reads as one */
+  .vui-input[type='date'] {
+    font-variant-numeric: tabular-nums;
+  }
+  .vui-input[type='date']::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+  }
+
+  @media (forced-colors: active) {
+    .vui-date-picker-icon {
+      forced-color-adjust: none;
+      background: ButtonText;
+    }
+    .vui-date-picker-trigger:disabled .vui-date-picker-icon {
+      background: GrayText;
+    }
+    .vui-date-picker:has(.vui-date-picker-input:focus-visible),
+    :is(.vui-date-picker-clear, .vui-date-picker-trigger):focus-visible {
+      outline-color: Highlight;
+    }
+    .vui-field[data-invalid] .vui-date-picker,
+    .vui-date-picker:has(.vui-date-picker-input:is([aria-invalid='true'], :user-invalid)) {
+      border-width: 2px;
+    }
+  }

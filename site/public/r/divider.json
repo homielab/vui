@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "divider",
+  "title": "Divider",
+  "description": "A hairline, or gold inlay rules around a centre piece.",
+  "registryDependencies": [
+    "@vui/vui-lib"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/divider.tsx",
+      "content": "import type { ComponentProps } from 'react'\n\nimport { cx } from '@/registry/vui/lib/vui'\n\nexport type DividerProps =\n  | ({ variant?: 'line' } & Omit<ComponentProps<'hr'>, 'children'>)\n  /** inlay: two gold rules around a centre piece, e.g. a Seal and a heading */\n  | ({ variant: 'inlay' } & ComponentProps<'div'>)\n\nexport function Divider({ variant, className, ...rest }: DividerProps) {\n  if (variant === 'inlay') return <div className={cx('vui-divider', className)} data-variant='inlay' {...(rest as ComponentProps<'div'>)} />\n  return <hr className={cx('vui-divider', className)} {...(rest as ComponentProps<'hr'>)} />\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "motif",
+  "title": "Motif",
+  "description": "One of the seven traditional motifs tiled over a box.",
+  "registryDependencies": [
+    "@vui/vui-lib"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/motif.tsx",
+      "content": "import type { ComponentProps } from 'react'\n\nimport { cx } from '@/registry/vui/lib/vui'\n\nexport const MOTIFS = [\n  'mai-ngoi',\n  'hoa-thi',\n  'song-nuoc',\n  'hoa-sen',\n  'may',\n  'hoi-van',\n  'tre',\n  'trong-dong',\n  'trong-dong-dai',\n  'gach-bong',\n  'tho-cam'\n] as const\nexport type MotifName = (typeof MOTIFS)[number]\n\nexport interface MotifProps extends ComponentProps<'div'> {\n  name: MotifName\n  /** quiet (0.10) behind text, bold (0.35) as pure decoration */\n  strength?: 'quiet' | 'bold'\n}\n\n/**\n * A traditional motif tiled over its box, painted with the current text\n * colour (set it with a colour class). Needs @homielab/vui/patterns.css.\n */\nexport function Motif({ name, strength = 'quiet', className, ...props }: MotifProps) {\n  return (\n    <div\n      aria-hidden='true'\n      data-strength={strength}\n      className={cx('vui-motif', `vui-motif-${name}`, className)}\n      {...props}\n    />\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

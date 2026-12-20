@@ -1,0 +1,39 @@
+---
+title: "Card"
+description: "Card: a lacquer tray for grouped content, with an optional traditional motif band."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+A lacquer tray, with an optional motif band.
+
+<Preview code={`<article class="vui-card" style="max-width:250px">
+  <div class="vui-card-band"><div class="vui-motif vui-motif-mai-ngoi" aria-hidden="true"></div></div>
+  <div class="vui-card-body">
+    <h3 class="vui-card-title">Mái đình làng</h3>
+    <p class="vui-card-text">Ngói vảy cá che mưa nắng cho cả làng.</p>
+  </div>
+</article>`} />
+
+## Guidelines
+
+- Optional motif band, tone `primary`, `accent`, `success`, `info` or `highlight` (`data-tone`).
+- Use one motif across a list of cards. Motifs need `patterns.css`; without it the band stays plain.
+- Set the heading level to fit the page outline: `h2`–`h6` in HTML, `headingLevel` in React.
+- The card does not clip what overflows it (so the focus ring of a button or link at its edge stays whole); an image flush with the edge needs its own rounded corners.
+- Shape: large eave corners (`--vui-mai-radius-lg`); the band ends in a row of fish-scale tiles edged in its tone (84px tall, 72px above the tiles).
+
+## React
+
+```tsx
+import { Card } from '@/components/ui/card'
+
+<Card title='Mái đình làng' motif='mai-ngoi' tone='primary' headingLevel={2}>
+  <p className='vui-card-text'>Ngói vảy cá che mưa nắng cho cả làng.</p>
+</Card>
+```
+
+Install: `npx shadcn add @vui/card`. See [React](/en/react/).
+
+<PropsTable name="card" lang="en" />

@@ -1,0 +1,66 @@
+---
+title: "Indicator"
+description: "Put a Badge, Status or Tag on a corner or edge of another element without covering what you click."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+Indicator has no object of its own: it fixes a small tile of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape) (a dot, a count, a label) to the edge of something else, like the upturned eave at a roof's corner. The tile has a ring in the background colour to set it apart from what it sits on, and clicks pass through it.
+
+<Preview code={`<span class="vui-indicator">
+  <button class="vui-btn" data-variant="secondary" type="button">Family news<span class="vui-sr-only">, 3 new</span></button>
+  <span class="vui-indicator-item vui-badge" aria-hidden="true">3</span>
+</span>
+<span class="vui-indicator">
+  <span class="vui-avatar" data-hue="son" role="img" aria-label="Nguyễn Văn An">A</span>
+  <span class="vui-indicator-item vui-status" data-placement="bottom-end" data-tone="success"><span class="vui-status-dot" aria-hidden="true"></span><span class="vui-sr-only">Online</span></span>
+</span>
+<span class="vui-indicator">
+  <span class="vui-card" style="display: block; padding: 1rem 1.5rem">The senior branch's feast</span>
+  <span class="vui-indicator-item vui-tag" data-placement="top">New</span>
+</span>`} />
+
+### Placements
+
+<Preview code={`<span class="vui-indicator">
+  <span class="vui-card" style="display: block; inline-size: 12rem; block-size: 6rem"></span>
+  <span class="vui-indicator-item vui-badge" data-placement="top-start" aria-hidden="true">1</span>
+  <span class="vui-indicator-item vui-badge" data-placement="top" aria-hidden="true">2</span>
+  <span class="vui-indicator-item vui-badge" aria-hidden="true">3</span>
+  <span class="vui-indicator-item vui-badge" data-placement="middle-start" aria-hidden="true">4</span>
+  <span class="vui-indicator-item vui-badge" data-placement="middle-end" aria-hidden="true">5</span>
+  <span class="vui-indicator-item vui-badge" data-placement="bottom-start" aria-hidden="true">6</span>
+  <span class="vui-indicator-item vui-badge" data-placement="bottom" aria-hidden="true">7</span>
+  <span class="vui-indicator-item vui-badge" data-placement="bottom-end" aria-hidden="true">8</span>
+</span>`} />
+
+## Guidelines
+
+- Wrap both in `<span class="vui-indicator">`: the main element first, then the item (`vui-indicator-item` added to a Badge, Status or Tag), in reading order.
+- `data-placement`: `top-start`, `top`, `top-end` (default), `middle-start`, `middle-end`, `bottom-start`, `bottom`, `bottom-end`. `start` / `end` swap sides on right-to-left pages.
+- The item ignores the pointer (`pointer-events: none`): clicking it clicks the button underneath.
+- On a button or link, put the item's words inside the button (`<span class="vui-sr-only">, 3 new</span>`) and hide the item with `aria-hidden="true"`, so the button's name says it all. Elsewhere, give the item its own words in `vui-sr-only`.
+- For just a Badge on the top end corner, [Badge](/en/components/badge/)'s `vui-badge-anchor` is enough; use Indicator for other placements or to fix a Status or Tag.
+- The ring around the item takes `--vui-focus-gap`; on a Card or another surface, set it to that surface's colour.
+
+## React
+
+```tsx
+import { Badge } from '@/components/ui/badge'
+import { Indicator } from '@/components/ui/indicator'
+import { Status } from '@/components/ui/status'
+
+<Indicator item={<Badge aria-hidden='true'>3</Badge>}>
+  <Button>Family news<span className='vui-sr-only'>, 3 new</span></Button>
+</Indicator>
+<Indicator placement='bottom-end' item={<Status tone='success' hideLabel>Online</Status>}>
+  <Avatar name='Nguyễn Văn An' />
+</Indicator>
+```
+
+- `item`: the element to fix on (it gets `vui-indicator-item`), `placement` (default `'top-end'`); other props go to the wrapping `<span>`.
+
+Install: `npx shadcn add @vui/indicator`. See [React](/en/react/).
+
+<PropsTable name="indicator" lang="en" />

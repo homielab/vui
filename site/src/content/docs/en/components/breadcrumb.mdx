@@ -1,0 +1,49 @@
+---
+title: "Breadcrumb"
+description: "Breadcrumb shows where this page sits in the site, each level a link back up."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+Where this page sits in the site.
+
+<Preview code={`<nav class="vui-breadcrumb" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Vạn family</a></li>
+    <li><a href="#">Generation 5</a></li>
+    <li><span aria-current="page">Vạn Thị Lan</span></li>
+  </ol>
+</nav>`} />
+
+## Guidelines
+
+- For deep structures. A site one or two levels deep doesn't need one.
+- The last item is the current page: not a link, with `aria-current="page"`.
+- Links are underlined, so they differ from the current page by more than weight, and at least 24px tall to press (WCAG 2.5.8). The `/` is drawn by CSS and not read out: the `<ol>` already tells how many items there are.
+- On phones, keeping only the parent ("← Generation 5") is often enough.
+- Shape: the focus ring of a link has the smallest eave corners (`--vui-mai-radius-xs`).
+
+## React
+
+```tsx
+import { Breadcrumb } from '@/components/ui/breadcrumb'
+
+<Breadcrumb
+  label='Breadcrumb'
+  items={[
+    { label: 'Home', href: '/' },
+    { label: 'Vạn family', href: '/van' },
+    { label: 'Vạn Thị Lan' }
+  ]}
+  render={(props) => <Link {...props} />}
+/>
+```
+
+- `render`: your router's link (e.g. Next.js `Link`) for every item, like `render` elsewhere: a function given `href` and `children`, or an element. Default `<a>`.
+- Takes the `<nav>` props and `ref`; `label` names the navigation (default "Đường dẫn").
+
+Install: `npx shadcn add @vui/breadcrumb`. See [React](/en/react/).
+
+<PropsTable name="breadcrumb" lang="en" />

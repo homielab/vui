@@ -1,0 +1,94 @@
+  /* Hover gallery: one frame, several pictures; the picture follows the pointer across the frame.
+     Each picture has a radio under it, so the arrow keys and a tap choose one too, with no script:
+     <div class="vui-hover-gallery" role="radiogroup" aria-label="Ảnh đình Bảng">
+       <input class="vui-hover-gallery-pick" type="radio" name="dinh-bang" aria-label="Ảnh 1 trên 3: toàn cảnh" checked>
+       <input class="vui-hover-gallery-pick" type="radio" name="dinh-bang" aria-label="Ảnh 2 trên 3: bộ khung gỗ">
+       <img src="…" alt="…">
+       <img src="…" alt="…">
+     </div>
+     All the radios first, then the pictures in the same order; up to six. The picked one shows when
+     nothing is hovered, the first when none is picked. --vui-hover-gallery-ratio sets the frame. */
+  .vui-hover-gallery {
+    --vui-hover-gallery-ratio: 4 / 3;
+    --vui-hover-gallery-strip: 20px;
+    position: relative;
+    display: flex;
+    box-sizing: border-box;
+    /* A set width, so the ratio also holds as a stretched flex item */
+    inline-size: 100%;
+    aspect-ratio: var(--vui-hover-gallery-ratio);
+  }
+  .vui-hover-gallery > img {
+    position: absolute;
+    inset: 0 0 var(--vui-hover-gallery-strip);
+    box-sizing: border-box;
+    inline-size: 100%;
+    block-size: calc(100% - var(--vui-hover-gallery-strip));
+    object-fit: cover;
+    border: 1px solid var(--vui-color-border-default);
+    border-radius: var(--vui-mai-radius-lg);
+    visibility: hidden;
+    pointer-events: none;
+  }
+  /* A radio is a column of the frame, with its mark on the strip under the pictures */
+  .vui-hover-gallery-pick {
+    --vui-hover-gallery-mark: var(--vui-color-border-strong);
+    appearance: none;
+    position: relative;
+    z-index: var(--vui-layer-raised);
+    flex: 1;
+    min-inline-size: 24px;
+    block-size: 100%;
+    margin: 0;
+    border-radius: var(--vui-mai-radius-xs);
+    background: linear-gradient(var(--vui-hover-gallery-mark), var(--vui-hover-gallery-mark)) center bottom 5px / calc(100% - 8px) 2px no-repeat;
+    cursor: pointer;
+  }
+  /* Picked: a thicker mark in the brand colour, so it differs by more than colour */
+  .vui-hover-gallery-pick:checked {
+    --vui-hover-gallery-mark: var(--vui-color-primary-default);
+    background-position: center bottom 3px;
+    background-size: calc(100% - 8px) 6px;
+  }
+  .vui-hover-gallery-pick:focus-visible {
+    outline: 2px solid var(--vui-color-focus);
+    outline-offset: -2px;
+    box-shadow: inset 0 0 0 4px var(--vui-focus-gap);
+  }
+  .vui-hover-gallery:not(:has(> .vui-hover-gallery-pick:checked)) > img:first-of-type,
+  .vui-hover-gallery-pick:nth-of-type(1):checked ~ img:nth-of-type(1),
+  .vui-hover-gallery-pick:nth-of-type(2):checked ~ img:nth-of-type(2),
+  .vui-hover-gallery-pick:nth-of-type(3):checked ~ img:nth-of-type(3),
+  .vui-hover-gallery-pick:nth-of-type(4):checked ~ img:nth-of-type(4),
+  .vui-hover-gallery-pick:nth-of-type(5):checked ~ img:nth-of-type(5),
+  .vui-hover-gallery-pick:nth-of-type(6):checked ~ img:nth-of-type(6) {
+    visibility: visible;
+  }
+  /* A pointer over a column shows its picture, until it leaves */
+  @media (hover: hover) {
+    .vui-hover-gallery:has(> .vui-hover-gallery-pick:hover) > img:nth-of-type(n):nth-of-type(n) {
+      visibility: hidden;
+    }
+    .vui-hover-gallery > .vui-hover-gallery-pick:nth-of-type(1):hover ~ img:nth-of-type(1):nth-of-type(n),
+    .vui-hover-gallery > .vui-hover-gallery-pick:nth-of-type(2):hover ~ img:nth-of-type(2):nth-of-type(n),
+    .vui-hover-gallery > .vui-hover-gallery-pick:nth-of-type(3):hover ~ img:nth-of-type(3):nth-of-type(n),
+    .vui-hover-gallery > .vui-hover-gallery-pick:nth-of-type(4):hover ~ img:nth-of-type(4):nth-of-type(n),
+    .vui-hover-gallery > .vui-hover-gallery-pick:nth-of-type(5):hover ~ img:nth-of-type(5):nth-of-type(n),
+    .vui-hover-gallery > .vui-hover-gallery-pick:nth-of-type(6):hover ~ img:nth-of-type(6):nth-of-type(n) {
+      visibility: visible;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .vui-hover-gallery-pick {
+      forced-color-adjust: none;
+      --vui-hover-gallery-mark: ButtonText;
+    }
+    .vui-hover-gallery-pick:checked {
+      --vui-hover-gallery-mark: Highlight;
+    }
+    .vui-hover-gallery-pick:focus-visible {
+      outline-color: Highlight;
+      box-shadow: none;
+    }
+  }

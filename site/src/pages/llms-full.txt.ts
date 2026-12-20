@@ -1,0 +1,35 @@
+import tokens from '@homielab/vui/tokens.json'
+import type { APIRoute } from 'astro'
+import { getCollection } from 'astro:content'
+
+import light from '../../../src/tokens/semantic.light.json'
+import { propsMarkdown } from '../props.mjs'
+import { registryTable } from '../registry.mjs'
+import { paletteTable } from '../palette.mjs'
+import { hueTable, llmsFullTxt, originPhoto, originSwatches, semanticTable } from '../llms.mjs'
+
+// English demo sources, by name (what <ReactDemo name="…"> prints under the live example)
+const demos = import.meta.glob<string>('../demos/en/*.tsx', { query: '?raw', import: 'default', eager: true })
+const demo = (props: string) => {
+  const name = props.match(/name="([^"]+)"/)?.[1]
+  const source = demos[`../demos/en/${name}.tsx`]
+  if (!source) throw new Error(`llms-full: no src/demos/en/${name}.tsx`)
+  return `\`\`\`tsx\n${source.trim()}\n\`\`\``
+}
+
+const components = {
+  HueGallery: () => hueTable(tokens.themes),
+  MotifOrigin: originPhoto,
+  OriginPhoto: originPhoto,
+  OriginSwatches: originSwatches,
+  ReactDemo: demo,
+  PropsTable: (props: string) => propsMarkdown(props.match(/name="([^"]+)"/)?.[1] ?? '', /lang="en"/.test(props) ? 'en' : 'vi'),
+  RegistryTable: () => registryTable(),
+  TraditionalPalette: () => paletteTable(tokens.themes),
+  SemanticSwatches: (props: string) => semanticTable(light, tokens.themes, /group="chart"/.test(props))
+}
+
+export const GET: APIRoute = async ({ site }) =>
+  new Response(llmsFullTxt(await getCollection('docs'), site, components), {
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+  })

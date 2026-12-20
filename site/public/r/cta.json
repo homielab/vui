@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cta",
+  "title": "Call to action",
+  "description": "A call to act near the end of a page: a title, a line and the main button on a band of motif.",
+  "registryDependencies": [
+    "@vui/vui-lib",
+    "@vui/motif"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/blocks/cta.tsx",
+      "content": "import { useId, type ComponentProps, type ReactNode } from 'react'\n\nimport { buttonProps } from '@/registry/vui/lib/vui'\nimport { Motif, type MotifName } from '@/registry/vui/ui/motif'\n\nexport interface CtaAction {\n  label: ReactNode\n  href: string\n}\n\nexport interface CtaProps extends Omit<ComponentProps<'section'>, 'title'> {\n  title?: ReactNode\n  description?: ReactNode\n  /** The page's main action, said once more at the end. */\n  primary?: CtaAction\n  secondary?: CtaAction\n  /** The motif behind the band. Needs @homielab/vui/patterns.css. */\n  motif?: MotifName\n  headingLevel?: 2 | 3\n}\n\n/** A call to act near the end of a page: a short title, a line and the main button, on a band of motif. */\nexport function Cta({\n  title = 'Bắt đầu cuốn gia phả của họ bạn',\n  description = 'Miễn phí cho họ dưới 200 người. Không cần cài đặt, mời cả họ bằng một đường link.',\n  primary = { label: 'Bắt đầu ghi gia phả', href: '#' },\n  secondary = { label: 'Nói chuyện với chúng tôi', href: '#' },\n  motif = 'mai-ngoi',\n  headingLevel = 2,\n  style,\n  ...props\n}: CtaProps) {\n  const Heading = `h${headingLevel}` as const\n  const titleId = useId()\n  return (\n    <section\n      aria-labelledby={titleId}\n      style={{\n        position: 'relative',\n        overflow: 'hidden',\n        boxSizing: 'border-box',\n        inlineSize: '100%',\n        padding: 'var(--vui-space-7) var(--vui-space-5)',\n        borderRadius: 'var(--vui-mai-radius-lg)',\n        background: 'var(--vui-color-primary-soft)',\n        color: 'var(--vui-color-text-default)',\n        textAlign: 'center',\n        ...style\n      }}\n      {...props}>\n      <Motif name={motif} style={{ position: 'absolute', inset: 0, color: 'var(--vui-color-primary-default)' }} />\n      <div style={{ position: 'relative', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', justifyItems: 'center', gap: 'var(--vui-space-4)' }}>\n        <Heading\n          id={titleId}\n          style={{\n            margin: 0,\n            fontFamily: 'var(--vui-font-family-display)',\n            fontSize: 'var(--vui-font-size-title)',\n            lineHeight: 'var(--vui-font-line-height-tight)',\n            textWrap: 'balance'\n          }}>\n          {title}\n        </Heading>\n        {description && <p style={{ margin: 0, maxInlineSize: '34rem', color: 'var(--vui-color-text-muted)' }}>{description}</p>}\n        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 'var(--vui-space-3)' }}>\n          <a {...buttonProps({ variant: 'primary' })} href={primary.href}>\n            {primary.label}\n          </a>\n          {secondary && (\n            <a {...buttonProps({ variant: 'secondary' })} href={secondary.href}>\n              {secondary.label}\n            </a>\n          )}\n        </div>\n      </div>\n    </section>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

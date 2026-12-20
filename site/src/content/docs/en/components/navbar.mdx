@@ -1,0 +1,170 @@
+---
+title: "Navbar"
+description: "The bar across the top of the page: name, main links, account; folds into a Drawer on narrow screens."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+The roof is the first thing you see of a communal house (đình), and it covers every bay beneath it. The navbar is the roof of the page: on top, the same on every page under it. The bar doesn't draw a roof: it is a flat strip, and only the link of the open page wears the cinnabar **roof line** with curled tips, the same mark as a chosen tab. That line is traced from a photo of Đình Bảng communal house: see [The communal house roof becomes the component shape](/en/origins/#the-communal-house-roof-becomes-the-component-shape).
+
+When the bar is narrower than 36rem, the main links hide and a menu button shows; it opens a [Drawer](/en/components/drawer/) holding the same links. Try it below:
+
+<Preview code={`<header class="vui-navbar">
+  <div class="vui-navbar-start">
+    <button class="vui-btn vui-navbar-toggle" data-variant="quiet" data-icon type="button" aria-label="Open menu" onclick="this.closest('.vui-navbar').nextElementSibling.showModal()"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <a class="vui-navbar-brand" href="#">Vạn family</a>
+  </div>
+  <nav class="vui-navbar-center vui-navbar-collapse" aria-label="Main">
+    <ul class="vui-navbar-links">
+      <li><a class="vui-navbar-link" href="#" aria-current="page">Family tree</a></li>
+      <li><a class="vui-navbar-link" href="#">Death anniversaries</a></li>
+      <li><a class="vui-navbar-link" href="#">News</a></li>
+    </ul>
+  </nav>
+  <div class="vui-navbar-end">
+    <button class="vui-btn" data-variant="secondary" data-size="sm" type="button">Sign in</button>
+  </div>
+</header>
+<dialog class="vui-drawer" data-side="start" closedby="any" aria-labelledby="nb-title">
+  <h2 class="vui-dialog-title" id="nb-title">Vạn family</h2>
+  <nav class="vui-nav-menu" aria-label="Main menu">
+    <ul>
+    <li><a class="vui-nav-menu-item" href="#" aria-current="page"><span class="vui-nav-menu-label">Family tree</span></a></li>
+    <li><a class="vui-nav-menu-item" href="#"><span class="vui-nav-menu-label">Death anniversaries</span></a></li>
+    <li><a class="vui-nav-menu-item" href="#"><span class="vui-nav-menu-label">News</span></a></li>
+    </ul>
+  </nav>
+  <form method="dialog"><button class="vui-btn vui-dialog-close" data-variant="quiet" data-size="sm" data-icon aria-label="Close"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></form>
+</dialog>`} />
+
+## Page frame
+
+The navbar on top, a [Nav menu](/en/components/nav-menu/) on the left as the sidebar:
+
+<Preview wide code={`<div style="display:grid;grid-template-columns:auto 1fr;inline-size:100%;border:1px solid var(--vui-color-border-default);border-radius:var(--vui-mai-radius-lg);overflow:hidden;background:var(--vui-color-bg-canvas)">
+<div style="grid-column:1/-1">
+<header class="vui-navbar">
+  <div class="vui-navbar-start">
+    <button class="vui-btn vui-navbar-toggle" data-variant="quiet" data-icon type="button" aria-label="Open menu" onclick="this.closest('.vui-navbar').nextElementSibling.showModal()"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <a class="vui-navbar-brand" href="#">Vạn family</a>
+  </div>
+  <nav class="vui-navbar-center vui-navbar-collapse" aria-label="Main">
+    <ul class="vui-navbar-links">
+      <li><a class="vui-navbar-link" href="#" aria-current="page">Family tree</a></li>
+      <li><a class="vui-navbar-link" href="#">Death anniversaries</a></li>
+      <li><a class="vui-navbar-link" href="#">News</a></li>
+    </ul>
+  </nav>
+  <div class="vui-navbar-end">
+    <button class="vui-btn" data-variant="secondary" data-size="sm" type="button">Sign in</button>
+  </div>
+</header>
+<dialog class="vui-drawer" data-side="start" closedby="any" aria-labelledby="sh-title">
+  <h2 class="vui-dialog-title" id="sh-title">Vạn family</h2>
+  <nav class="vui-nav-menu" aria-label="Main menu">
+    <ul>
+    <li><a class="vui-nav-menu-item" href="#" aria-current="page"><span class="vui-nav-menu-label">Family tree</span></a></li>
+    <li><a class="vui-nav-menu-item" href="#"><span class="vui-nav-menu-label">Death anniversaries</span></a></li>
+    <li><a class="vui-nav-menu-item" href="#"><span class="vui-nav-menu-label">News</span></a></li>
+    </ul>
+  </nav>
+  <form method="dialog"><button class="vui-btn vui-dialog-close" data-variant="quiet" data-size="sm" data-icon aria-label="Close"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></form>
+</dialog>
+</div>
+<div style="padding:var(--vui-space-3);inline-size:15rem;border-inline-end:1px solid var(--vui-color-border-default)">
+<nav class="vui-nav-menu" aria-label="Vạn family tree">
+  <ul>
+    <li><a class="vui-nav-menu-item" href="#" aria-current="page"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5 8 3l5.5 4.5V13h-3.5v-3h-4v3H2.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vui-nav-menu-label">Overview</span></a></li>
+    <li><a class="vui-nav-menu-item" href="#"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11v9.5h-11zM2.5 7h11M5.5 2.5v3M10.5 2.5v3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vui-nav-menu-label">Death anniversaries</span></a></li>
+    <li><a class="vui-nav-menu-item" href="#"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h10v10H3zM5.5 6h5M5.5 8.5h5M5.5 11h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vui-nav-menu-label">News</span></a></li>
+  </ul>
+  <div>
+    <p class="vui-nav-menu-title" id="sh-chi">Branches</p>
+    <ul aria-labelledby="sh-chi">
+      <li><details class="vui-nav-menu-sub" open><summary class="vui-nav-menu-item"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v4M4 11V8.5h8V11M8 6.5v4.5M4 11v2.5M8 11v2.5M12 11v2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vui-nav-menu-label">Eldest branch</span></summary>
+        <ul>
+          <li><a class="vui-nav-menu-item" href="#"><span class="vui-nav-menu-label">Generation 4</span></a></li>
+          <li><a class="vui-nav-menu-item" href="#"><span class="vui-nav-menu-label">Generation 5</span></a></li>
+        </ul>
+      </details></li>
+      <li><details class="vui-nav-menu-sub"><summary class="vui-nav-menu-item"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v4M4 11V8.5h8V11M8 6.5v4.5M4 11v2.5M8 11v2.5M12 11v2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vui-nav-menu-label">Second branch</span></summary>
+        <ul>
+          <li><a class="vui-nav-menu-item" href="#"><span class="vui-nav-menu-label">Generation 5</span></a></li>
+          <li><a class="vui-nav-menu-item" href="#"><span class="vui-nav-menu-label">Generation 6</span></a></li>
+        </ul>
+      </details></li>
+    </ul>
+  </div>
+</nav>
+</div>
+<div style="padding:var(--vui-space-5)">
+  <h2 style="margin:0 0 var(--vui-space-2)">Overview</h2>
+  <p style="margin:0;color:var(--vui-color-text-muted)">The Vạn family: 6 generations, 3 branches, 148 people.</p>
+</div>
+</div>`} />
+
+## Long names
+
+In a narrow bar a long name shrinks and ends in "…" on one line; the buttons in `.vui-navbar-end` keep their size. Put the full name in `title` so it can still be read on hover. With a logo, wrap the name in a `<span>` after it: the logo keeps its size and only the name is cut.
+
+<Preview code={`<div style="inline-size:330px;max-inline-size:100%;border:1px solid var(--vui-color-border-default);border-radius:var(--vui-mai-radius-lg);overflow:hidden">
+<header class="vui-navbar">
+  <div class="vui-navbar-start">
+    <button class="vui-btn vui-navbar-toggle" data-variant="quiet" data-icon type="button" aria-label="Open menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <a class="vui-navbar-brand" href="#" title="The Nguyễn Phúc family register, Tuy Lý Vương branch">The Nguyễn Phúc family register, Tuy Lý Vương branch</a>
+  </div>
+  <nav class="vui-navbar-center vui-navbar-collapse" aria-label="Family tree">
+    <ul class="vui-navbar-links"><li><a class="vui-navbar-link" href="#" aria-current="page">Family tree</a></li></ul>
+  </nav>
+  <div class="vui-navbar-end">
+    <button class="vui-btn" data-variant="quiet" data-icon type="button" aria-label="Search"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 12l3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <button class="vui-btn" data-variant="secondary" data-size="sm" type="button">Sign in</button>
+  </div>
+</header>
+</div>`} />
+
+## Guidelines
+
+- Three areas: `.vui-navbar-start` (menu button, name), `.vui-navbar-center` (a `<nav aria-label>` with the list of main links), `.vui-navbar-end` (search, account, theme toggle).
+- The bar is a `<header class="vui-navbar">`, or a `<nav>` inside the page's `<header>`.
+- The open page's link has `aria-current="page"`: full-strength text (the other links are muted) and the roof line under it, not colour alone.
+- It folds by its own width (a container query), not the screen's: below 36rem, everything with `.vui-navbar-collapse` hides and `.vui-navbar-toggle` shows. The button opens a Drawer (`data-side="start"`) with the same links, usually a [Nav menu](/en/components/nav-menu/). Don't build a sliding menu of your own.
+- Five main links is plenty; the rest go in a sidebar or the account menu.
+- To keep it on top while scrolling: `position: sticky; top: 0` on the element around it.
+- Shape: links and the name have a focus ring with `--vui-mai-radius-sm` eave corners; high-contrast mode swaps the roof line for a straight rule.
+
+## React
+
+```tsx
+import { Navbar, NavbarBrand, NavbarCenter, NavbarEnd, NavbarLink, NavbarStart, NavbarToggle } from '@/components/ui/navbar'
+import { Drawer, DrawerContent, DrawerTitle, DrawerTrigger } from '@/components/ui/drawer'
+
+<Navbar>
+  <NavbarStart>
+    <Drawer>
+      <DrawerTrigger render={<NavbarToggle label='Open menu' />} />
+      <DrawerContent side='start' closeLabel='Close'>
+        <DrawerTitle>Vạn family</DrawerTitle>
+        {/* <NavMenu>… with the same links */}
+      </DrawerContent>
+    </Drawer>
+    <NavbarBrand render={<NextLink href='/' />}>Vạn family</NavbarBrand>
+  </NavbarStart>
+  <NavbarCenter label='Main'>
+    <NavbarLink render={<NextLink href='/tree' />} current>Family tree</NavbarLink>
+    <NavbarLink render={<NextLink href='/anniversaries' />}>Death anniversaries</NavbarLink>
+  </NavbarCenter>
+  <NavbarEnd>
+    <Button variant='secondary' size='sm'>Sign in</Button>
+  </NavbarEnd>
+</Navbar>
+```
+
+- `NavbarLink`, `NavbarBrand`: `render` takes your router's link (e.g. Next.js `Link`); default `<a>`. `current` sets `aria-current="page"`.
+- `NavbarCenter` is a `<nav>`; `label` names it (default "Chính"). It wraps the links in a `<ul>` itself.
+- `NavbarToggle` is a button shown only when the bar is narrow; `label` renames it (default "Mở menu").
+
+Install: `npx shadcn add @vui/navbar`. See [React](/en/react/).
+
+<PropsTable name="navbar" lang="en" />

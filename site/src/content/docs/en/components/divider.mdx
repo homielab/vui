@@ -1,0 +1,39 @@
+---
+title: "Divider"
+description: "A hairline, or gold inlay rules framing a heading."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+A hairline, or gold inlay rules framing a heading.
+
+<Preview stack code={`<hr class="vui-divider" style="width:100%" />
+<div class="vui-divider" data-variant="inlay" style="width:100%">
+  <span class="vui-seal" aria-hidden="true"><span>2</span></span>
+  <strong style="font-family:var(--vui-font-family-display);font-size:20px">Đời thứ 2</strong>
+</div>`} />
+
+## Guidelines
+
+- `vui-divider`: a hairline in lists and forms.
+- `vui-divider` + `data-variant="inlay"`: gold rules on both sides of its content, for major sections.
+- `<hr>` is a meaningful separator: screen readers announce it. For decoration only, use a border, not `<hr>`.
+- The seal in an `inlay` divider repeats the heading beside it: `aria-hidden="true"` (React `decorative`).
+- Shape: the gold inlay rules curl up at their outer ends (đầu đao), like half a roof line on each side; forced colours show plain hairlines.
+
+## React
+
+```tsx
+import { Divider } from '@/components/ui/divider'
+import { Seal } from '@/components/ui/seal'
+
+<Divider variant='inlay'>
+  <Seal decorative>2</Seal>
+  <h2>Đời thứ 2</h2>
+</Divider>
+```
+
+Install: `npx shadcn add @vui/divider`. See [React](/en/react/).
+
+<PropsTable name="divider" lang="en" />

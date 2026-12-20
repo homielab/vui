@@ -1,0 +1,55 @@
+---
+title: "Checkbox"
+description: "Checkbox for a yes/no choice saved with the form, with a hint and an error message."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+A yes/no choice, saved with the form.
+
+<Preview stack code={`<label class="vui-check"><input class="vui-checkbox" type="checkbox" checked> <span>Remind me of memorial days</span></label>
+<div class="vui-check-item">
+  <label class="vui-check"><input class="vui-checkbox" type="checkbox" aria-describedby="lunar-hint"> <span>Show lunar years</span></label>
+  <div class="vui-check-hint" id="lunar-hint">Next to the solar year in the family tree.</div>
+</div>
+<label class="vui-check"><input class="vui-checkbox" type="checkbox" disabled> <span>Sync with Google Calendar (coming soon)</span></label>
+<div class="vui-check-item" data-invalid>
+  <label class="vui-check"><input class="vui-checkbox" type="checkbox" required aria-invalid="true" aria-describedby="agree-error"> <span>I have read the family rules</span></label>
+  <div class="vui-hint" id="agree-error">Tick this box to send your request to join.</div>
+</div>`} />
+
+### Large
+
+`data-size="lg"` on the checkbox: a 24px box with the tick grown in step (12 → 14px), for touch screens. The label text keeps its size; the whole label is still the target.
+
+<Preview stack code={`<label class="vui-check"><input class="vui-checkbox" data-size="lg" type="checkbox" checked> <span>Nhận thông báo ngày giỗ</span></label>
+<label class="vui-check"><input class="vui-checkbox" data-size="lg" type="checkbox"> <span>Cho họ hàng xem số điện thoại</span></label>`} />
+
+## Guidelines
+
+- Use it when the choice takes effect on Save. If it applies at once, use Switch.
+- The label is words, clickable, and says what happens when checked. Avoid negatives ("Don't send…").
+- `indeterminate` is for a "select all" box when only some are selected.
+- The second line (`.vui-check-hint`) and the error (`.vui-hint`) sit outside the `<label>`, inside `.vui-check-item`, linked with `aria-describedby`: screen readers read the label as the name and the second line as the description.
+- Errors: `data-invalid` on `.vui-check-item` and `aria-invalid="true"` on the box; the message carries a warning mark, not just a border colour. When a script inserts the message, give it `role="alert"` (the React `Checkbox` does).
+- A 20px box; the whole label is the target. Checked in cinnabar, 3:1 against the background.
+- The box has small eave corners and keeps the tick: at 20px a tick reads better than a flower.
+
+## React
+
+```tsx
+import { Checkbox } from '@/components/ui/checkbox'
+
+<Checkbox label='Show lunar years' hint='Next to the solar year.' name='lunar' />
+<Checkbox label='Select all' indeterminate checked={false} onChange={toggleAll} />
+<Checkbox label='I have read the family rules' required error={errors.agree} />
+```
+
+`<input>` props (`ref` and `className` too) go straight to the checkbox; `fieldClassName` styles the outermost element.
+
+`size='lg'` for the 24px box.
+
+Install: `npx shadcn add @vui/checkbox`. See [React](/en/react/).
+
+<PropsTable name="checkbox" lang="en" />

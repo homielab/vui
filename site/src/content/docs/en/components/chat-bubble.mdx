@@ -1,0 +1,90 @@
+---
+title: "Chat bubble"
+description: "One message in a conversation: avatar, name and time, a bubble with an eave tip, and its delivery state."
+---
+
+import OriginPhoto from '../../../../components/OriginPhoto.astro'
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+A đầu đao is where the ridge of a communal house roof runs past the corner and curls up. Chat bubble takes that stroke as its tail, in place of the usual round one: the corner by the speaker is square, and the bottom line runs past it and curls up, pointing at the avatar. What is stylised: a real roof curls up at both ends; a bubble keeps only one, on the speaker's side. The roof and the other corners: [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape).
+
+<OriginPhoto
+  src='/origins/dau-dao.webp'
+  width={420}
+  height={560}
+  maxWidth='16rem'
+  alt='The đầu đao of Đình Bảng communal house: the red-tiled roof edge runs past the corner and sweeps straight up, its tip crowned with a stylised dragon'
+  credit='Cropped from a photo of Đình Bảng communal house (Bắc Ninh) by Bình Giang, public domain, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:%C4%90%C3%ACnh_B%E1%BA%A3ng_communal_house.JPG'
+/>
+
+<Preview stack code={`<ol class="vui-chat-list" role="list" aria-label="Conversation with Nguyễn Văn An">
+  <li><div class="vui-chat">
+    <span class="vui-avatar vui-chat-avatar" data-size="sm" data-hue="son" aria-hidden="true">A</span>
+    <div class="vui-chat-header">Nguyễn Văn An <time datetime="2027-02-04T21:14">21:14</time></div>
+    <div class="vui-chat-bubble">When are we wrapping bánh chưng this year?</div>
+  </div></li>
+  <li><div class="vui-chat" data-side="end">
+    <span class="vui-avatar vui-chat-avatar" data-size="sm" data-hue="cham" aria-hidden="true">Y</span>
+    <div class="vui-chat-header">You <time datetime="2027-02-04T21:15">21:15</time></div>
+    <div class="vui-chat-bubble">The afternoon of the 28th. I have ordered the dong leaves and the bamboo strings.</div>
+    <div class="vui-chat-footer">Seen</div>
+  </div></li>
+  <li><div class="vui-chat">
+    <span class="vui-avatar vui-chat-avatar" data-size="sm" data-hue="son" aria-hidden="true">A</span>
+    <div class="vui-chat-header">Nguyễn Văn An <time datetime="2027-02-04T21:17">21:17</time></div>
+    <div class="vui-chat-bubble">Then I will bring the sticky rice and mung beans. Remember to call the second branch over.</div>
+  </div></li>
+  <li><div class="vui-chat" data-side="end">
+    <span class="vui-avatar vui-chat-avatar" data-size="sm" data-hue="cham" aria-hidden="true">Y</span>
+    <div class="vui-chat-header">You <time datetime="2027-02-04T21:18">21:18</time></div>
+    <div class="vui-chat-bubble">Will do, I am posting in the family group now.</div>
+    <div class="vui-chat-footer">Sending…</div>
+  </div></li>
+</ol>`} />
+
+### Without avatar or name
+
+<Preview stack code={`<div class="vui-chat">
+  <div class="vui-chat-bubble">Great-grandfather's memorial is tomorrow, come home early.</div>
+</div>
+<div class="vui-chat" data-side="end">
+  <div class="vui-chat-bubble">I am on the 6 am coach.</div>
+  <div class="vui-chat-footer">Not sent. Check your connection and try again.</div>
+</div>`} />
+
+## Guidelines
+
+- `<div class="vui-chat">` holds, in order: the avatar (`vui-chat-avatar` added to an [Avatar](/en/components/avatar/)), `vui-chat-header` (name and `<time>`), `vui-chat-bubble`, `vui-chat-footer` (delivery state). Only the bubble is required.
+- `data-side="end"` for the reader's own messages: on the end side, a pale cinnabar ground, a cinnabar roof line. Sides are logical: in a right-to-left page they swap, and the tail with them.
+- Who is speaking is never told by side and colour alone: keep the name in `vui-chat-header` ("You" for your own), or put it in `vui-sr-only` when it should not show. With the name written, the avatar takes `aria-hidden="true"`.
+- Write the delivery state in words ("Sending…", "Seen", "Not sent"), not only as ticks or colour.
+- A whole conversation is `<ol class="vui-chat-list" role="list">` with one `<li>` per message. When messages arrive while the page is open, put the list in a `role="log"` region so screen readers read the new one, not the whole thread.
+- A bubble is at most 36rem wide and wraps long strings (links, codes).
+
+## React
+
+```tsx
+import { Avatar } from '@/components/ui/avatar'
+import { ChatBubble, ChatList } from '@/components/ui/chat-bubble'
+
+<ChatList aria-label='Conversation with Nguyễn Văn An'>
+  <li>
+    <ChatBubble name='Nguyễn Văn An' time='21:14' dateTime='2027-02-04T21:14' avatar={<Avatar name='Nguyễn Văn An' size='sm' decorative />}>
+      When are we wrapping bánh chưng this year?
+    </ChatBubble>
+  </li>
+  <li>
+    <ChatBubble side='end' name='You' time='21:15' status='Seen'>
+      The afternoon of the 28th.
+    </ChatBubble>
+  </li>
+</ChatList>
+```
+
+- `ChatBubble`: `side` (`'start'` default, `'end'`), `avatar`, `name`, `time`, `dateTime`, `status`; `children` is the message. `ChatList`: an `<ol>`.
+
+Install: `npx shadcn add @vui/chat-bubble`. See [React](/en/react/).
+
+<PropsTable name="chat-bubble" lang="en" />

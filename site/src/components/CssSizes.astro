@@ -1,0 +1,39 @@
+---
+// Size of each file in dist/components/ with what it imports, gzipped,
+// from the sizes.json the build writes.
+import sizes from '@homielab/vui/components/sizes.json'
+
+interface Props {
+  lang?: 'vi' | 'en'
+}
+const { lang = 'vi' } = Astro.props
+const t = {
+  vi: { file: 'File', gzip: 'Gzip, kèm phần nó import', all: 'Mọi component' },
+  en: { file: 'File', gzip: 'Gzip, with what it imports', all: 'Every component' }
+}[lang]
+const kb = (bytes: number) =>
+  `${(bytes / 1024).toLocaleString(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} KB`
+const prefix = lang === 'en' ? '/en' : ''
+const rows = Object.entries(sizes.components as Record<string, { gzip: number }>).sort(([a], [b]) =>
+  a.localeCompare(b)
+)
+---
+
+<table>
+  <thead>
+    <tr><th>{t.file}</th><th>{t.gzip}</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>tokens.css</code></td><td>{kb(sizes['tokens.css'].gzip)}</td></tr>
+    <tr><td><code>base.css</code></td><td>{kb(sizes['base.css'].gzip)}</td></tr>
+    <tr><td><code>vui.css</code> ({t.all})</td><td>{kb(sizes['vui.css'].gzip)}</td></tr>
+    {
+      rows.map(([name, size]) => (
+        <tr>
+          <td><a href={`${prefix}/components/${name}/`}><code>components/{name}.css</code></a></td>
+          <td>{kb(size.gzip)}</td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>

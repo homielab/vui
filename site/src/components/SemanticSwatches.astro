@@ -1,0 +1,101 @@
+---
+// Semantic colours, each shown in both themes.
+import tokens from '@homielab/vui/tokens.json'
+import light from '../../../src/tokens/semantic.light.json'
+import vi from '../data/token-descriptions.vi.json'
+
+interface Props {
+  /** `chart`: only the chart colours (the Chart colours page); otherwise every other semantic colour. */
+  group?: 'chart'
+}
+const chart = Astro.props.group === 'chart'
+const isEn = Astro.currentLocale === 'en'
+type Node = { [k: string]: Node | string | undefined; $value?: string; $description?: string }
+const rows: { name: string; desc: string }[] = []
+const walk = (node: Node, path: string[]) => {
+  for (const [k, v] of Object.entries(node)) {
+    if (k.startsWith('$') || typeof v !== 'object') continue
+    if ('$value' in v) rows.push({ name: `vui-${[...path, k].join('-')}`, desc: (isEn ? (v.$description as string) : (vi as Record<string, string>)[`vui-${[...path, k].join('-')}`]) ?? '' })
+    else walk(v, [...path, k])
+  }
+}
+walk(light as unknown as Node, [])
+const colours = rows.filter((r) => r.name.startsWith('vui-color-') && r.name.startsWith('vui-color-chart-') === chart)
+const L = tokens.themes.light as Record<string, string>
+const D = tokens.themes.dark as Record<string, string>
+---
+
+<div class='sw not-content'>
+  {
+    colours.map((r) => (
+      <div class='sw-row'>
+        <div class='sw-chips'>
+          <span class='sw-chip' style={`background:${L[r.name]}`} title={`Men ngọc ${L[r.name]}`} />
+          <span class='sw-chip' style={`background:${D[r.name]}`} title={`Sơn mài ${D[r.name]}`} />
+        </div>
+        <div class='sw-text'>
+          <code>--{r.name}</code>
+          <span class='sw-hex'>
+            {L[r.name]} / {D[r.name]}
+          </span>
+          {r.desc && <span class='sw-desc'>{r.desc}</span>}
+        </div>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .sw {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+  .sw-row {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    padding: 0.75rem;
+    border: 1px solid var(--vui-color-border-default);
+    border-radius: var(--vui-radius-md);
+    background: var(--vui-color-bg-raised);
+  }
+  .sw-chips {
+    display: flex;
+    flex: none;
+  }
+  .sw-chip {
+    width: 1.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--vui-color-border-default);
+  }
+  .sw-chip:first-child {
+    border-radius: 6px 0 0 6px;
+  }
+  .sw-chip:last-child {
+    border-radius: 0 6px 6px 0;
+    border-left: 0;
+  }
+  .sw-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    font-size: 0.8rem;
+    line-height: 1.45;
+  }
+  .sw-text code {
+    color: var(--vui-color-text-default);
+    background: none;
+    padding: 0;
+    font-size: 0.8rem;
+    overflow-wrap: anywhere;
+  }
+  .sw-hex {
+    color: var(--vui-color-text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .sw-desc {
+    color: var(--vui-color-text-muted);
+  }
+</style>

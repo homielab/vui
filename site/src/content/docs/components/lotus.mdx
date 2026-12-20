@@ -1,0 +1,56 @@
+---
+title: "Lotus"
+description: "Hoa sen nhìn từ trên, điểm nhấn duy nhất của một màn hình."
+---
+
+import LotusSvg from '../../../components/LotusSvg.astro'
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+import { lotusSvg } from '../../../../../src/lotus/lotus.mjs'
+
+export const lotusDeco = lotusSvg({ ink: 'var(--vui-lotus-ink)', ground: 'var(--vui-lotus-ground)', detail: 'icon', attrs: ' class="vui-lotus" aria-hidden="true"' })
+export const lotusNamed = lotusSvg({ ink: 'var(--vui-lotus-ink)', ground: 'var(--vui-lotus-ground)', detail: 'icon', attrs: ' class="vui-lotus" role="img" aria-label="Vietnam UI"' })
+
+Hoa sen nhìn từ trên, điểm nhấn duy nhất của một màn hình.
+
+<div class="not-content" style="display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--vui-color-border-default);border-radius:16px;overflow:hidden;margin-top:1.5rem">
+  <div data-theme="light" style="background:var(--vui-color-bg-canvas);padding:24px"><LotusSvg /></div>
+  <div data-theme="dark" style="background:var(--vui-color-bg-canvas);padding:24px"><LotusSvg /></div>
+</div>
+
+Bản giản lược (`simple`) cho cỡ dưới 200px, ví dụ icon và avatar:
+
+<div class="not-content" style="display:flex;gap:1.5rem;align-items:center;margin-top:1rem">
+  <div style="width:96px"><LotusSvg simple /></div>
+  <div style="width:48px"><LotusSvg simple /></div>
+  <div style="width:24px"><LotusSvg simple /></div>
+</div>
+
+Trong HTML thuần: chèn nội dung `dist/lotus.svg` (hoặc `lotus-icon.svg`) vào trang và thêm class `vui-lotus`. Hoa trang trí thì `aria-hidden="true"`; hoa làm logo thì có tên:
+
+<Preview code={`<div style="width:72px">${lotusDeco}</div>
+<div style="width:72px">${lotusNamed}</div>`} shown={`<svg class="vui-lotus" aria-hidden="true" viewBox="-420 -420 840 840"><!-- dist/lotus-icon.svg --></svg>
+<svg class="vui-lotus" role="img" aria-label="Vietnam UI" viewBox="-420 -420 840 840"><!-- dist/lotus-icon.svg --></svg>`} />
+
+## Hướng dẫn
+
+- Lớn (từ 500px), tràn ra mép, ở trang chủ hoặc màn chào. Màn phụ: hình mờ 12%.
+- Đỏ son ở chế độ sáng, vàng thếp ở chế độ tối (tự đổi). `vui-lotus-son` để giữ đỏ son.
+- Mỗi vòng cánh được tô bằng `--vui-lotus-ground` để che vòng phía sau. Mặc định là màu canvas; đặt lại khi hoa nằm trên nền khác, ví dụ `--vui-lotus-ground: var(--vui-color-bg-raised)` trong thẻ.
+- `vui-lotus-bloom` nở vào vị trí một lần khi tải trang; tắt khi người dùng chọn giảm chuyển động.
+- Hoa làm logo hoặc mang nghĩa: `role="img"` và `aria-label` (React `label`); còn lại `aria-hidden="true"`. Dùng `<img>` thì `alt=""` khi trang trí.
+- Ẩn ở chế độ tương phản cao, trừ hoa có tên (vẽ bằng màu chữ hệ thống).
+
+## React
+
+```tsx
+import { Lotus } from '@/components/ui/lotus'
+
+<Lotus animate className='absolute -right-48 top-1/2 w-[640px] -translate-y-1/2' />
+<Lotus simple className='size-12' />
+<Lotus simple label='Vietnam UI' className='size-8' />
+```
+
+Cài: `npx shadcn add @vui/lotus`. Xem [React](/react/).
+
+<PropsTable name="lotus" />

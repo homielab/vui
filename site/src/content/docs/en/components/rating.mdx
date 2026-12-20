@@ -1,0 +1,61 @@
+---
+title: "Rating"
+description: "A score from 1 to 5 as a radio group of hoa thị flowers, no script needed; and a read-only display."
+---
+
+import OriginPhoto from '../../../../components/OriginPhoto.astro'
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+Stars for a score are a convention of the web, not of Vietnam. VUI uses the **hoa thị**, the four-petal flower carved in the wooden window grilles of communal houses and pagodas, which in [Motifs](/en/motifs/) stands for plenty and harmony and also marks a chosen radio. A flower that counts is solid gilt gold; one that doesn't is only its outline. The stylised part: the flowers on a window grille were never used for counting; here each one is a point.
+
+<OriginPhoto
+  src='/origins/hoa-tiet-hoa-thi.webp'
+  width={640}
+  height={640}
+  maxWidth='16rem'
+  alt='A wall opening shaped like a flower with four round lobes, set in a lattice of square holes, in low afternoon sun'
+  credit='Photo: Ngoc Nguyen Phuong, Ho Chi Minh City, Unsplash'
+  href='https://unsplash.com/photos/intricate-sun-patterned-wall-decoration-under-a-tiled-roof-irPAXFS9_04'
+/>
+
+<Preview stack wide code={`<fieldset class="vui-fieldset">
+  <legend class="vui-legend">How was this year's anniversary feast?</legend>
+  <div class="vui-rating">
+    <label class="vui-rating-item"><input type="radio" name="feast" value="1"><span class="vui-sr-only">1 of 5</span></label>
+    <label class="vui-rating-item"><input type="radio" name="feast" value="2"><span class="vui-sr-only">2 of 5</span></label>
+    <label class="vui-rating-item"><input type="radio" name="feast" value="3"><span class="vui-sr-only">3 of 5</span></label>
+    <label class="vui-rating-item"><input type="radio" name="feast" value="4" checked><span class="vui-sr-only">4 of 5</span></label>
+    <label class="vui-rating-item"><input type="radio" name="feast" value="5"><span class="vui-sr-only">5 of 5</span></label>
+  </div>
+</fieldset>
+<p style="margin:0;display:flex;align-items:center;gap:var(--vui-space-2)">
+  <span class="vui-rating" data-size="sm" role="img" aria-label="Rated 3 out of 5">
+    <span class="vui-rating-item" data-on></span><span class="vui-rating-item" data-on></span><span class="vui-rating-item" data-on></span><span class="vui-rating-item"></span><span class="vui-rating-item"></span>
+  </span>
+  Đình Bảng restaurant, 128 reviews
+</p>`} />
+
+## Guidelines
+
+- Real radios sharing a `name`: Tab into the group, arrow keys pick the score, the form sends the number; no script. Put it in a `.vui-fieldset` whose `legend` is the question.
+- Each flower has hidden words, `<span class="vui-sr-only">4 of 5</span>`, so screen readers read the score, not a bare "radio".
+- The score shows by shape, not only colour: counted flowers are solid, the rest hollow.
+- The read-only version is one image: `role="img"` with an `aria-label` that says the score in words, flowers with `data-on` inside. Put the number of reviews next to it in words when there is one.
+- `data-size="sm"` for small flowers (lists, cards). Hints and errors as in [Fieldset](/en/components/fieldset/): in a group with an error the empty flowers take the danger colour, the chosen ones stay gold.
+
+## React
+
+```tsx
+import { Rating, RatingDisplay } from '@/components/ui/rating'
+
+<Rating legend="How was this year's anniversary feast?" name='feast' defaultValue={4} itemLabel={(v, max) => `${v} of ${max}`} />
+<RatingDisplay value={3} size='sm' label='Rated 3 out of 5' />
+```
+
+- `Rating`: `max` (default 5), `value` / `defaultValue` / `onValueChange` (numbers), `onChange` (the native event of the radio that was picked), `required`, `size`, `hint`, `error`, `itemLabel(value, max)` for each flower's spoken words (default Vietnamese, "3 trên 5").
+- `RatingDisplay`: `value`, `max`, `size`, `label` (default Vietnamese, "3 trên 5 điểm"); fractions are rounded.
+
+Install: `npx shadcn add @vui/rating`. See [React](/en/react/).
+
+<PropsTable name="rating" lang="en" />

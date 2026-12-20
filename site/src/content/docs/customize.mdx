@@ -1,0 +1,61 @@
+---
+title: "Tuỳ biến"
+description: "Chọn màu chính, màu nhấn, bo góc mái và cỡ chữ cho Vietnam UI, xem ngay ở hai theme rồi chép CSS ghi đè token."
+---
+
+import ThemeBuilder from '../../components/ThemeBuilder.astro'
+
+Chọn màu, độ cong mái và cỡ chữ cho thương hiệu của bạn; màn hình mẫu đổi ngay ở cả Men ngọc và Sơn mài. Chép đoạn CSS bên dưới dán sau `vui.css` là xong. Lựa chọn chỉ lưu trên trình duyệt này (`localStorage`).
+
+<ThemeBuilder />
+
+## Chọn được gì
+
+- **Màu chính, màu nhấn:** một trong chín màu gốc. Không có màu tự do, để giao diện vẫn mang chất liệu Việt và chữ luôn đọc được. Mỗi vai có bốn token (`default`, `hover`, `on`, `soft`); trang chọn bậc đủ đậm ở theme sáng, đủ sáng ở theme tối để chữ đạt 4.5:1 trên mọi nền.
+- **Bo góc mái:** nhân các token `--vui-mai-radius-*` với 0.5 (mái thấp) hoặc 1.5 (mái cong). Góc vẫn lệch kiểu mái đình, chỉ cong ít hay nhiều.
+- **Cỡ chữ gốc:** cỡ chữ thân bài 14–17px; tám token `--vui-font-size-*` theo cùng tỉ lệ.
+
+Trang báo khi một cặp chữ / nền rớt dưới AA, và khi màu chính trùng màu mang nghĩa khác (gạch nung là lỗi, xanh lúa là thành công, chàm là thông tin và vòng focus).
+
+## Ghi đè bằng tay
+
+Định nghĩa lại token ngữ nghĩa sau `vui.css`; style ngoài layer luôn thắng, không cần `!important`. Ghi cả ba khối để theme tối theo cả `data-theme` lẫn hệ điều hành. Ví dụ màu chính chàm:
+
+```css
+:root,
+[data-theme='light'] {
+  --vui-color-primary-default: var(--vui-color-cham-600);
+  --vui-color-primary-hover: var(--vui-color-cham-700);
+  --vui-color-primary-on: var(--vui-color-cham-50);
+  --vui-color-primary-soft: var(--vui-color-cham-100);
+}
+[data-theme='dark'] {
+  --vui-color-primary-default: var(--vui-color-cham-400);
+  --vui-color-primary-hover: var(--vui-color-cham-300);
+  --vui-color-primary-on: var(--vui-color-cham-950);
+  --vui-color-primary-soft: var(--vui-color-cham-900);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --vui-color-primary-default: var(--vui-color-cham-400);
+    --vui-color-primary-hover: var(--vui-color-cham-300);
+    --vui-color-primary-on: var(--vui-color-cham-950);
+    --vui-color-primary-soft: var(--vui-color-cham-900);
+  }
+}
+```
+
+Bo góc và cỡ chữ không đổi theo theme, đặt trong `:root`:
+
+```css
+:root {
+  --vui-mai-radius-md: 24px 4.5px 24px 4.5px / 19.5px 4.5px 19.5px 4.5px;
+  --vui-font-size-body: 16px;
+}
+```
+
+## Tailwind CSS
+
+Dán cùng đoạn CSS vào `globals.css`, sau các dòng `@import`. Đừng đặt nó trong `@theme`: giá trị trong `@theme` cố định lúc build nên không đổi theo theme; `tailwind.css` của Vietnam UI đã trỏ `bg-primary`, `text-accent`, `text-body`… tới các token này, nên tiện ích tự theo. Xem [Tailwind CSS](/tailwind/).
+
+Danh sách đủ các token: [Token](/tokens/). Theme sáng, tối và script chống nháy: [Sáng và tối](/theming/).

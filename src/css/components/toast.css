@@ -1,0 +1,99 @@
+/* @requires _tone button */
+  /* Toast: a short message that comes and goes, bottom-right on wide screens,
+     bottom-centre on phones. Built for Base UI Toast (data-starting-style, data-ending-style, data-swiping). */
+  .vui-toaster {
+    position: fixed;
+    inset-inline-end: var(--vui-space-5);
+    inset-block-end: var(--vui-space-5);
+    z-index: var(--vui-layer-toast);
+    display: flex;
+    flex-direction: column;
+    gap: var(--vui-space-2);
+    inline-size: min(380px, calc(100vw - 2 * var(--vui-space-4)));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* F6 moves focus here: show where it went */
+  .vui-toaster:focus-visible {
+    outline: 2px solid var(--vui-color-focus);
+    outline-offset: 4px;
+    border-radius: var(--vui-mai-radius-md);
+  }
+  @media (max-width: 40rem) {
+    .vui-toaster {
+      inset-inline: 0;
+      inset-block-end: var(--vui-space-4);
+      margin-inline: auto;
+    }
+  }
+  .vui-toast {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: var(--vui-space-1) var(--vui-space-3);
+    align-items: start;
+    padding: var(--vui-space-3) var(--vui-space-4);
+    border: 1px solid var(--vui-color-border-default);
+    border-inline-start: 3px solid var(--vui-tone, var(--vui-color-info-default));
+    border-radius: var(--vui-mai-radius-md);
+    background: var(--vui-color-bg-raised);
+    color: var(--vui-color-text-default);
+    box-shadow: var(--vui-shadow-md);
+  }
+  .vui-toast-title {
+    font-weight: var(--vui-font-weight-semibold);
+    padding-block-start: 2px;
+  }
+  .vui-toast-text {
+    grid-column: 2;
+    font-size: var(--vui-font-size-small);
+    color: var(--vui-color-text-muted);
+  }
+  .vui-toast-close {
+    grid-column: 3;
+    grid-row: 1;
+    color: var(--vui-color-text-muted);
+  }
+  .vui-toast-action {
+    grid-column: 2;
+    justify-self: start;
+    margin-block-start: var(--vui-space-1);
+  }
+  /* Base UI: transitions in from data-starting-style and out to data-ending-style
+     (it waits for them before removing the toast); a swipe drags it sideways */
+  .vui-toast {
+    translate: var(--toast-swipe-movement-x, 0px) 0;
+    transition:
+      opacity var(--vui-duration-normal) ease-out,
+      translate var(--vui-duration-normal) ease-out;
+  }
+  .vui-toast[data-swiping] {
+    transition: none;
+  }
+  .vui-toast[data-starting-style] {
+    opacity: 0;
+    translate: 0 8px;
+  }
+  .vui-toast[data-ending-style] {
+    opacity: 0;
+    transition-duration: var(--vui-duration-fast);
+    transition-timing-function: ease-in;
+  }
+  /* Over the limit: waits, hidden, until one closes */
+  .vui-toast[data-limited] {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .vui-toast {
+      transition: none;
+    }
+  }
+  @media (forced-colors: active) {
+    /* Shadows are dropped: the border alone sets it apart from the page */
+    .vui-toast {
+      border-color: CanvasText;
+    }
+    .vui-toaster:focus-visible {
+      outline-color: Highlight;
+    }
+  }

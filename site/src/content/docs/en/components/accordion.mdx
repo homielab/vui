@@ -1,0 +1,43 @@
+---
+title: "Accordion"
+description: "Sections that open and close: frequently asked questions, long settings."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+Sections that open and close: frequently asked questions, long settings.
+
+<Preview stack code={`<div class="vui-accordion" style="width:100%">
+  <details class="vui-accordion-item" name="faq" open><summary><h3>Who can see the family tree?</h3></summary><div class="vui-accordion-body">Only the people you invite. You choose who can edit and who can only view.</div></details>
+  <details class="vui-accordion-item" name="faq"><summary><h3>Can I print it?</h3></summary><div class="vui-accordion-body">Yes: A3 or A1, landscape or portrait.</div></details>
+  <details class="vui-accordion-item" name="faq"><summary><h3>Which calendar do memorial days use?</h3></summary><div class="vui-accordion-body">The lunar calendar, with this year's solar date beside it.</div></details>
+</div>`} />
+
+## Guidelines
+
+- Native `<details>`/`<summary>`: keyboards, screen readers and find-in-page (Ctrl+F) all work, with no script.
+- Give items the same `name` and opening one closes the others.
+- Each title is a heading inside `<summary>` (`<summary><h3>…</h3></summary>`, at the level the page needs): screen reader users jump between questions with the heading key. Only text in the heading; no links or buttons inside `<summary>`.
+- Each title is a question or section name, clear enough that people know what is inside before opening it.
+- Don't hide what everyone needs in an accordion.
+- Shape: the focus ring of an item's title has small eave corners (`--vui-mai-radius-sm`).
+
+## React
+
+```tsx
+import { Accordion, AccordionItem } from '@/components/ui/accordion'
+
+<Accordion>
+  <AccordionItem name='faq' title='Who can see the family tree?' open>
+    Only the people you invite.
+  </AccordionItem>
+  <AccordionItem name='faq' title='Can I print it?'>Yes: A3 or A1.</AccordionItem>
+</Accordion>
+```
+
+- `AccordionItem`: the `title` sits in a level 3 heading; `headingLevel` (`2` to `6`) sets the level the page needs, `headingLevel={false}` leaves the heading out. `name`, `open` and other props go to the `<details>`.
+
+Install: `npx shadcn add @vui/accordion`. See [React](/en/react/).
+
+<PropsTable name="accordion" lang="en" />

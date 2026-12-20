@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "switch",
+  "title": "Switch",
+  "description": "On/off for settings that apply at once.",
+  "registryDependencies": [
+    "@vui/vui-lib"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/switch.tsx",
+      "content": "import { useId, type ComponentProps, type ReactNode } from 'react'\n\nimport { cx } from '@/registry/vui/lib/vui'\n\nexport interface SwitchProps extends Omit<ComponentProps<'input'>, 'type' | 'role' | 'size'> {\n  label: ReactNode\n  /** A second line under the label: read as the switch's description, not its name. */\n  hint?: ReactNode\n  /** Replaces the hint, in danger colour with a warning mark, and is read out when it appears. */\n  error?: ReactNode\n  /** Called with the new state; onChange works too. */\n  onCheckedChange?: (checked: boolean) => void\n  /** lg: 52 × 28px, for touch screens. */\n  size?: 'md' | 'lg'\n  /** Classes for the outermost element; className goes on the <input>. */\n  fieldClassName?: string\n}\n\n/**\n * For settings that apply at once, without a Save button. A native checkbox with the\n * switch role: `checked` / `defaultChecked`, `name`, `disabled` and `ref` work as on any\n * checkbox, and in a form it submits `name=on` (or `value`) only while it is on.\n */\nexport function Switch({\n  label,\n  hint,\n  error,\n  onCheckedChange,\n  onChange,\n  size,\n  className,\n  fieldClassName,\n  id,\n  'aria-describedby': describedBy,\n  'aria-invalid': invalid,\n  ...props\n}: SwitchProps) {\n  const autoId = useId()\n  const inputId = id ?? autoId\n  const noteId = error || hint ? `${inputId}-note` : undefined\n\n  const control = (\n    <label className={cx('vui-switch-label', !noteId && fieldClassName)}>\n      <input\n        id={inputId}\n        type='checkbox'\n        role='switch'\n        className={cx('vui-switch', className)}\n        data-size={size === 'lg' ? 'lg' : undefined}\n        {...props}\n        aria-invalid={error ? true : invalid}\n        aria-describedby={cx(describedBy, noteId) || undefined}\n        // No handler unless one was passed, so a server component can render the switch\n        onChange={\n          onChange || onCheckedChange\n            ? (event) => {\n                onChange?.(event)\n                onCheckedChange?.(event.currentTarget.checked)\n              }\n            : undefined\n        }\n      />\n      {label}\n    </label>\n  )\n  if (!noteId) return control\n\n  return (\n    <div className={cx('vui-check-item', fieldClassName)} data-invalid={error ? '' : undefined}>\n      {control}\n      {error ? (\n        <div key='error' id={noteId} className='vui-hint' role='alert'>\n          {error}\n        </div>\n      ) : (\n        <div key='hint' id={noteId} className='vui-check-hint'>\n          {hint}\n        </div>\n      )}\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

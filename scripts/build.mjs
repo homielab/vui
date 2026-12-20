@@ -1,0 +1,291 @@
+// Builds dist/ from src/tokens/ (W3C DTCG 2025.10), src/css/ and src/patterns/.
+//
+//   dist/tokens.css    every token as a --vui-* custom property, light + dark
+//   dist/tokens.json   resolved values per theme, for tools and native apps
+//   dist/vui.css       tokens + base + components, in @layer vui.*
+//   dist/tailwind.css  Tailwind v4 theme (bg-primary, text-ink, …) + dark: variant
+//   dist/patterns.css  the motifs as CSS masks
+//   dist/components.css  tokens + components, without base element styles
+//   dist/base.css      base element styles only
+//   dist/components/<name>.css  one component and what it imports; sizes.json
+//   dist/patterns/*.svg, dist/lotus.svg, dist/lotus-icon.svg
+//   dist/swift/, dist/android/, dist/tokens.js, dist/figma/  native apps and Figma (scripts/native-tokens.mjs)
+//
+// Themes: <html data-theme="light|dark">; with no attribute, the system
+// setting decides (prefers-color-scheme).
+import { mkdir, readdir, readFile, rm, writeFile, copyFile } from 'node:fs/promises'
+import { gzipSync } from 'node:zlib'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+import StyleDictionary from 'style-dictionary'
+
+import { lotusSvg } from '../src/lotus/lotus.mjs'
+import { nativeOutputs } from './native-tokens.mjs'
+
+const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
+const dist = path.join(root, 'dist')
+const pkg = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'))
+const banner = `/*! Vietnam UI (vui) ${pkg.version} | MIT | github.com/homielab/vui */\n`
+
+const isPrimitive = (token) => token.filePath.endsWith('primitive.json')
+
+async function themeTokens(theme) {
+  const sd = new StyleDictionary({
+    source: [
+      path.join(root, 'src/tokens/primitive.json'),
+      path.join(root, `src/tokens/semantic.${theme}.json`)
+    ],
+    log: { verbosity: 'silent' },
+    platforms: {
+      css: {
+        transformGroup: 'css',
+        prefix: 'vui',
+        files: [
+          {
+            destination: 'primitive.css',
+            format: 'css/variables',
+            filter: isPrimitive,
+            options: { selector: ':root', showFileHeader: false }
+          },
+          {
+            destination: 'semantic.css',
+            format: 'css/variables',
+            filter: (t) => !isPrimitive(t),
+            options: {
+              selector: '__SELECTOR__',
+              outputReferences: true,
+              showFileHeader: false
+            }
+          }
+        ]
+      }
+    }
+  })
+  const outputs = await sd.formatPlatform('css')
+  const byFile = Object.fromEntries(
+    outputs.map((o) => [o.destination, o.output.trim()])
+  )
+  const { allTokens } = await sd.getPlatformTokens('css')
+  return { css: byFile, allTokens }
+}
+
+const light = await themeTokens('light')
+const dark = await themeTokens('dark')
+
+const body = (css) => css.slice(css.indexOf('{') + 1, css.lastIndexOf('}'))
+const lightVars = body(light.css['semantic.css'])
+const darkVars = body(dark.css['semantic.css'])
+
+const tokensCss = `${banner}/* Generated from src/tokens/ by scripts/build.mjs. Do not edit. */
+
+${light.css['primitive.css']}
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;${lightVars}}
+
+[data-theme='dark'] {
+  color-scheme: dark;${darkVars}}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;${darkVars.replaceAll('\n  ', '\n    ')}  }
+}
+
+/* More contrast on request: muted text and hairlines take the strong values.
+   :root:not([data-theme]) so it is not weaker than the dark block above when the system is dark. */
+@media (prefers-contrast: more) {
+  :root:not([data-theme]),
+  [data-theme] {
+    --vui-color-text-muted: var(--vui-color-text-default);
+    --vui-color-border-default: var(--vui-color-border-strong);
+  }
+}
+
+/* Forced colours: every focus ring takes the system's highlight colour */
+@media (forced-colors: active) {
+  :root:not([data-theme]),
+  [data-theme] {
+    --vui-color-focus: Highlight;
+  }
+}
+`
+
+// Resolved values, flat by CSS name: { light: { 'vui-color-bg-canvas': '#e4e9df', … }, dark: … }
+const flat = (tokens) =>
+  Object.fromEntries(tokens.map((t) => [t.name, t.$value ?? t.value]))
+const tokensJson = {
+  name: 'Vietnam UI',
+  slug: 'vui',
+  version: pkg.version,
+  themes: { light: flat(light.allTokens), dark: flat(dark.allTokens) }
+}
+
+// Components: one file per component in src/css/components/; files starting
+// with _ hold parts several components share. A first line
+// `/* @requires a b */` names the files a component needs; every component
+// needs _shared. vui.css takes them in that order (what a file needs comes
+// before it), so a component loaded on its own cascades as it does in vui.css.
+const read = (p) => readFile(path.join(root, p), 'utf8')
+const componentDir = path.join(root, 'src/css/components')
+const componentFiles = (await readdir(componentDir)).filter((f) => f.endsWith('.css')).sort()
+const sources = {}
+for (const file of componentFiles) {
+  const name = file.replace(/\.css$/, '')
+  const text = await read(`src/css/components/${file}`)
+  const header = text.match(/^\/\* @requires ([^*]+)\*\/\n/)
+  const requires = header ? header[1].trim().split(/\s+/) : []
+  if (name !== '_shared') requires.unshift('_shared')
+  sources[name] = { requires, css: header ? text.slice(header[0].length) : text }
+}
+const order = []
+const visit = (name, from = []) => {
+  if (!sources[name]) throw new Error(`${from.at(-1)}.css requires ${name}.css, which does not exist`)
+  if (from.includes(name)) throw new Error(`Circular @requires: ${[...from, name].join(' → ')}`)
+  if (order.includes(name)) return
+  for (const dep of sources[name].requires) visit(dep, [...from, name])
+  order.push(name)
+}
+for (const name of Object.keys(sources)) visit(name)
+const components = order.map((name) => sources[name].css).join('\n')
+const baseCss = await read('src/css/base.css')
+
+const vuiCss = `${tokensCss}
+@layer vui.base, vui.components;
+
+@layer vui.base {
+${baseCss}}
+
+@layer vui.components {
+${components}}
+`
+
+// One file per component for importing only what a page uses, after
+// tokens.css (and base.css): each imports what it needs, so a bundler that
+// skips repeated imports (Vite, Tailwind, Lightning CSS, postcss-import)
+// takes the shared parts once.
+const layerOrder = '@layer vui.base, vui.components;\n'
+const componentCss = (name) => {
+  const imports = sources[name].requires.map((dep) => `@import './${dep}.css';\n`).join('')
+  return `${banner}${layerOrder}${imports}
+@layer vui.components {
+${sources[name].css}}
+`
+}
+const closure = (name, seen = new Set()) => {
+  for (const dep of sources[name].requires) closure(dep, seen)
+  seen.add(name)
+  return seen
+}
+const size = (css) => ({ bytes: Buffer.byteLength(css), gzip: gzipSync(css).length })
+const sizes = {
+  'vui.css': size(vuiCss),
+  'tokens.css': size(tokensCss),
+  'base.css': size(baseCss),
+  // A component with everything it imports
+  components: Object.fromEntries(
+    order
+      .filter((name) => !name.startsWith('_'))
+      .map((name) => [name, size([...closure(name)].map((n) => sources[n].css).join('\n'))])
+  )
+}
+
+// Motifs: each SVG tile becomes a mask, painted with currentColor
+const patternDir = path.join(root, 'src/patterns')
+const patternFiles = (await readdir(patternDir)).filter((f) => f.endsWith('.svg')).sort()
+let patternsCss = `${banner}/* Traditional motifs as CSS masks, painted with currentColor:
+   <div class="vui-motif vui-motif-hoa-thi" aria-hidden="true"></div> */
+/* Same layer order as vui.css, so loading this file first changes nothing */
+@layer vui.base, vui.components;
+
+@layer vui.components {
+  @media (forced-colors: active) {
+    .vui-motif {
+      display: none;
+    }
+  }
+  .vui-motif {
+    background-color: currentColor;
+    -webkit-mask-image: var(--vui-motif);
+    mask-image: var(--vui-motif);
+    -webkit-mask-size: var(--vui-motif-size);
+    mask-size: var(--vui-motif-size);
+    -webkit-mask-repeat: repeat;
+    mask-repeat: repeat;
+  }
+  .vui-motif[data-strength='quiet'] {
+    opacity: var(--vui-opacity-pattern-quiet);
+  }
+  .vui-motif[data-strength='bold'] {
+    opacity: var(--vui-opacity-pattern-bold);
+  }
+`
+for (const file of patternFiles) {
+  const svg = (await read(`src/patterns/${file}`)).trim()
+  const [, w, h] = svg.match(/width="(\d+)" height="(\d+)"/)
+  const uri = 'data:image/svg+xml,' + encodeURIComponent(svg).replace(/%20/g, ' ')
+  patternsCss += `  .vui-motif-${file.replace('.svg', '')} {\n    --vui-motif: url("${uri}");\n    --vui-motif-size: ${w}px ${h}px;\n  }\n`
+}
+patternsCss += '}\n'
+
+await rm(dist, { recursive: true, force: true })
+await mkdir(path.join(dist, 'patterns'), { recursive: true })
+await mkdir(path.join(dist, 'components'), { recursive: true })
+await writeFile(path.join(dist, 'tokens.css'), tokensCss)
+await writeFile(path.join(dist, 'tokens.json'), JSON.stringify(tokensJson, null, 2) + '\n')
+await writeFile(path.join(dist, 'vui.css'), vuiCss)
+await writeFile(path.join(dist, 'base.css'), `${banner}${layerOrder}\n@layer vui.base {\n${baseCss}}\n`)
+for (const name of order) {
+  await writeFile(path.join(dist, 'components', `${name}.css`), componentCss(name))
+}
+await writeFile(path.join(dist, 'components', 'sizes.json'), JSON.stringify(sizes, null, 2) + '\n')
+// Components without the base element styles (body, a, h1-h3, focus), for
+// sites that already have their own: Starlight, Docusaurus, an existing app.
+await writeFile(
+  path.join(dist, 'components.css'),
+  `${tokensCss}
+@layer vui.base, vui.components;
+
+@layer vui.components {
+${components}}
+`
+)
+// Tailwind: the semantic block from src/css/tailwind.css, then every
+// primitive hue (son-600, ngoc-100, …) so tints are one class away.
+const primitiveColors = light.allTokens
+  .filter((t) => isPrimitive(t) && t.$type === 'color' && t.path[1] !== 'paper')
+  .map((t) => `  --color-${t.path[1]}-${t.path[2]}: var(--${t.name});`)
+const tailwindCss = `${banner}${await read('src/css/tailwind.css')}
+  /* Primitive hues */
+${primitiveColors.join('\n')}
+}
+`
+await writeFile(path.join(dist, 'tailwind.css'), tailwindCss)
+await writeFile(path.join(dist, 'patterns.css'), patternsCss)
+// Standalone lotus. Inline it to theme it: --vui-lotus-ink and
+// --vui-lotus-ground fall back to đỏ son on men ngọc when used as <img>.
+const lotusColours = {
+  ink: `var(--vui-lotus-ink, ${tokensJson.themes.light['vui-color-primary-default']})`,
+  ground: `var(--vui-lotus-ground, ${tokensJson.themes.light['vui-color-bg-canvas']})`
+}
+await writeFile(path.join(dist, 'lotus.svg'), lotusSvg(lotusColours))
+await writeFile(path.join(dist, 'lotus-icon.svg'), lotusSvg({ ...lotusColours, detail: 'icon' }))
+for (const file of patternFiles) {
+  await copyFile(path.join(patternDir, file), path.join(dist, 'patterns', file))
+}
+const native = nativeOutputs({
+  allTokens: light.allTokens,
+  isPrimitive,
+  light: tokensJson.themes.light,
+  dark: tokensJson.themes.dark,
+  version: pkg.version
+})
+for (const [file, content] of Object.entries(native)) {
+  await mkdir(path.dirname(path.join(dist, file)), { recursive: true })
+  await writeFile(path.join(dist, file), content)
+}
+
+console.log(
+  `Vietnam UI ${pkg.version}: ${light.allTokens.length} tokens, ${order.filter((n) => !n.startsWith('_')).length} component styles, ${patternFiles.length} motifs → dist/`
+)

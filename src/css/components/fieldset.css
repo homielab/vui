@@ -1,0 +1,24 @@
+/* @requires _field */
+  /* A group of choices under one question */
+  .vui-fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: var(--vui-space-2);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .vui-fieldset[data-orientation='horizontal'] {
+    flex-flow: row wrap;
+    column-gap: var(--vui-space-5);
+  }
+  /* The legend keeps its native place above the group; padding (not margin, which
+     browsers treat unevenly on a legend) sets it apart */
+  .vui-legend {
+    padding: 0;
+    padding-block-end: var(--vui-space-3);
+    font-size: var(--vui-font-size-small);
+    font-weight: var(--vui-font-weight-semibold);
+    color: var(--vui-color-text-default);
+  }

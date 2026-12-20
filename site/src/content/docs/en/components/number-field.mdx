@@ -1,0 +1,109 @@
+---
+title: "Number field"
+description: "A number input with a button to lower it and one to raise it, in one frame."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+Number field has no object of its own: its frame is the frame of [Input](/en/components/input/), with the eave corners and the heavier beam along the bottom edge of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape) shape; the two buttons sit inside the frame, parted from the number by a thin line. Inside is a real `<input type="number">`, so the ↑ ↓ keys always change the number.
+
+export const wire = `for (const field of document.querySelectorAll('.vui-number:not([data-wired])')) {
+  field.dataset.wired = ''
+  const input = field.querySelector('.vui-number-input')
+  const [down, up] = field.querySelectorAll('.vui-number-step')
+  const sync = () => {
+    down.disabled = input.disabled || (input.min !== '' && input.valueAsNumber <= Number(input.min))
+    up.disabled = input.disabled || (input.max !== '' && input.valueAsNumber >= Number(input.max))
+  }
+  const step = (button, method) =>
+    button.addEventListener('click', () => {
+      input[method]()
+      input.dispatchEvent(new Event('input', { bubbles: true }))
+    })
+  step(down, 'stepDown')
+  step(up, 'stepUp')
+  input.addEventListener('input', sync)
+  down.hidden = up.hidden = false
+  sync()
+}`
+
+<Preview stack script={wire} code={`<div class="vui-field">
+  <label class="vui-label" for="so-mam">Số mâm cỗ giỗ tổ</label>
+  <div class="vui-number">
+    <button class="vui-number-step" type="button" tabindex="-1" aria-label="Bớt một mâm" hidden><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 8h10"/></svg></button>
+    <input class="vui-number-input" id="so-mam" type="number" name="so-mam" min="1" max="40" value="12" aria-describedby="so-mam-hint">
+    <button class="vui-number-step" type="button" tabindex="-1" aria-label="Thêm một mâm" hidden><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></button>
+  </div>
+  <div class="vui-hint" id="so-mam-hint">Mỗi mâm sáu người; nhà thờ họ xếp được nhiều nhất 40 mâm.</div>
+</div>`} />
+
+The example counts the tables (mâm) for the feast on the ancestors' day: six people to a table, forty tables at most.
+
+### Step, error, disabled
+
+`step` is how much one press changes. At `min` or `max` the matching button turns off.
+
+<Preview stack script={wire} code={`<div class="vui-field">
+  <label class="vui-label" for="dong-gop">Đóng góp quỹ họ (nghìn đồng)</label>
+  <div class="vui-number">
+    <button class="vui-number-step" type="button" tabindex="-1" aria-label="Bớt 50 nghìn" hidden><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 8h10"/></svg></button>
+    <input class="vui-number-input" id="dong-gop" type="number" name="dong-gop" min="0" step="50" value="500">
+    <button class="vui-number-step" type="button" tabindex="-1" aria-label="Thêm 50 nghìn" hidden><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></button>
+  </div>
+</div>
+<div class="vui-field" data-invalid>
+  <label class="vui-label" for="so-dinh">Số đinh</label>
+  <div class="vui-number">
+    <button class="vui-number-step" type="button" tabindex="-1" aria-label="Giảm" hidden><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 8h10"/></svg></button>
+    <input class="vui-number-input" id="so-dinh" type="number" name="so-dinh" min="1" value="0" aria-invalid="true" aria-describedby="so-dinh-hint">
+    <button class="vui-number-step" type="button" tabindex="-1" aria-label="Tăng" hidden><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></button>
+  </div>
+  <div class="vui-hint" id="so-dinh-hint">Mỗi chi có ít nhất một đinh.</div>
+</div>
+<div class="vui-field">
+  <label class="vui-label" for="doi-thu">Đời thứ</label>
+  <div class="vui-number">
+    <button class="vui-number-step" type="button" tabindex="-1" aria-label="Giảm" hidden><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 8h10"/></svg></button>
+    <input class="vui-number-input" id="doi-thu" type="number" name="doi-thu" value="7" disabled>
+    <button class="vui-number-step" type="button" tabindex="-1" aria-label="Tăng" hidden><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></button>
+  </div>
+</div>`} />
+
+### Large
+
+`data-size="lg"` on `.vui-number`: 48px tall, 17px text, 48px buttons, for touch screens.
+
+<Preview stack script={wire} code={`<div class="vui-field" style="width:100%;max-width:320px">
+  <label class="vui-label" for="so-nguoi-lg">Guests</label>
+  <div class="vui-number" data-size="lg">
+    <button class="vui-number-step" type="button" tabindex="-1" aria-label="Decrease" hidden><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 8h10"/></svg></button>
+    <input class="vui-number-input" id="so-nguoi-lg" type="number" name="so-nguoi" min="1" max="200" value="24">
+    <button class="vui-number-step" type="button" tabindex="-1" aria-label="Increase" hidden><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></button>
+  </div>
+</div>`} />
+
+## Guidelines
+
+- For a number people nudge: tables, people, a quantity. Numbers that are not counted (a phone number, a birth year, a code) take [Input](/en/components/input/) with `inputmode="numeric"`; a rough pick within a range: [Slider](/en/components/slider/).
+- The two buttons are `hidden` in the markup; the script removes `hidden` when it runs, and then the browser's own arrows go. Without the script it is still the browser's number input, with no dead buttons.
+- The buttons have `tabindex="-1"`: the keyboard stops only at the number, and ↑ ↓ change it by `step`. Each button has an `aria-label` that says what it does ("Thêm một mâm", one more table).
+- Always a visible label; write the unit in it ("nghìn đồng", thousand đồng). Hint and error as on Input: `aria-describedby`, `aria-invalid="true"` on the input, `data-invalid` on `.vui-field`.
+- `<input type="number">` shows numbers the browser's way and without thousands separators. For `1.250.000` use the React component.
+
+## React
+
+```tsx
+import { NumberField } from '@/components/ui/number-field'
+
+<NumberField label='Số mâm cỗ giỗ tổ' name='so-mam' defaultValue={12} min={1} max={40} hint='Mỗi mâm sáu người.' />
+<NumberField label='Đóng góp quỹ họ' defaultValue={1250000} step={50000} min={0} format={{ style: 'currency', currency: 'VND' }} />
+```
+
+- Built on Base UI's Number Field: holding a button repeats, ↑ ↓ step by `step`, Shift + ↑ ↓ by `largeStep` (10), Home / End go to `min` / `max`; the value never passes `min` / `max`.
+- Numbers are written for `locale`, `'vi-VN'` by default: `1.250,5` (a dot between thousands, a comma for decimals). `format` takes `Intl.NumberFormat` options (currency, percent, unit).
+- `size='lg'` for the 48px field. `label`, `hint`, `error` as on Input; `value` / `defaultValue` / `onValueChange(value)` (a number, or `null` when empty); `labels={{ decrement, increment }}` rename the two buttons (Vietnamese by default); `className` for the input, `fieldClassName` for the wrapper.
+
+Install: `npx shadcn add @vui/number-field`. See [React](/en/react/).
+
+<PropsTable name="number-field" lang="en" />

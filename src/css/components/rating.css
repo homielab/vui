@@ -1,0 +1,98 @@
+/* @requires _field fieldset */
+  /* Rating: 1 to 5 as a radio group, drawn as hoa thị flowers, so it works with the keyboard
+     and in a form without a script. A chosen flower and those before it are solid gold;
+     the rest are outlines, so the value shows by shape, not only colour.
+     <fieldset class="vui-fieldset"><legend class="vui-legend">Chấm điểm mâm cỗ</legend>
+       <div class="vui-rating">
+         <label class="vui-rating-item"><input type="radio" name="diem" value="1"><span class="vui-sr-only">1 trên 5</span></label> …
+       </div></fieldset>
+     Read only: <span class="vui-rating" role="img" aria-label="4 trên 5 điểm">
+       <span class="vui-rating-item" data-on></span> … </span> */
+  .vui-rating {
+    display: inline-flex;
+    gap: var(--vui-space-1);
+    vertical-align: middle;
+  }
+  .vui-rating-item {
+    --vui-rating-size: 24px;
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    inline-size: calc(var(--vui-rating-size) + var(--vui-space-2));
+    block-size: calc(var(--vui-rating-size) + var(--vui-space-2));
+    border-radius: var(--vui-mai-radius-sm);
+  }
+  .vui-rating[data-size='sm'] > .vui-rating-item {
+    --vui-rating-size: 16px;
+    border-radius: var(--vui-mai-radius-xs);
+  }
+  /* The radio covers its flower, see-through */
+  .vui-rating-item > input {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  /* Outline: the flower with a smaller one cut out of its heart */
+  .vui-rating-item::before {
+    content: '';
+    inline-size: var(--vui-rating-size);
+    block-size: var(--vui-rating-size);
+    background: var(--vui-color-border-strong);
+    -webkit-mask:
+      var(--vui-mai-hoathi) center / 100% no-repeat,
+      var(--vui-mai-hoathi) center / 50% no-repeat;
+    -webkit-mask-composite: xor;
+    mask:
+      var(--vui-mai-hoathi) center / 100% no-repeat,
+      var(--vui-mai-hoathi) center / 50% no-repeat;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  /* Solid: the chosen one, every one before it, and data-on in a read-only rating */
+  .vui-rating-item:is([data-on], :has(> input:checked), :has(~ .vui-rating-item > input:checked))::before {
+    background: var(--vui-color-accent-default);
+    -webkit-mask: var(--vui-mai-hoathi) center / 100% no-repeat;
+    mask: var(--vui-mai-hoathi) center / 100% no-repeat;
+  }
+  /* A group with an error: the empty flowers take the danger colour, the chosen stay gold */
+  .vui-fieldset[data-invalid] .vui-rating-item::before {
+    background: var(--vui-color-danger-default);
+  }
+  .vui-rating-item:has(> input:not(:disabled)):hover {
+    background: var(--vui-color-bg-sunken);
+  }
+  .vui-rating-item:has(> input:focus-visible) {
+    outline: 2px solid transparent;
+    box-shadow:
+      0 0 0 2px var(--vui-focus-gap),
+      0 0 0 4px var(--vui-color-focus);
+  }
+  .vui-rating:has(input:disabled) {
+    opacity: 0.5;
+  }
+  .vui-rating-item:has(> input:disabled) > input {
+    cursor: not-allowed;
+  }
+
+  @media (forced-colors: active) {
+    .vui-rating-item::before,
+    .vui-fieldset[data-invalid] .vui-rating-item::before {
+      forced-color-adjust: none;
+      background: CanvasText;
+    }
+    .vui-rating-item:is([data-on], :has(> input:checked), :has(~ .vui-rating-item > input:checked))::before {
+      background: Highlight;
+    }
+    .vui-rating-item:has(> input:focus-visible) {
+      outline: 2px solid Highlight;
+      outline-offset: 2px;
+    }
+    /* Colours are the system's here: an error underlines the row of flowers */
+    .vui-fieldset[data-invalid] .vui-rating {
+      border-block-end: 2px solid CanvasText;
+    }
+  }

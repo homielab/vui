@@ -1,0 +1,95 @@
+---
+// Colours one after another, each step a change: measured → adjusted → token.
+// The OKLCH numbers are worked out here from the hex, so they cannot drift.
+interface Swatch { hex: string; name: string; note?: string }
+interface Props {
+  items: Swatch[]
+  /** A set rather than a sequence: no arrows. */
+  plain?: boolean
+}
+const { items, plain = false } = Astro.props
+
+const lin = (c: number) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)
+function lch(hex: string) {
+  const [r, g, b] = [1, 3, 5].map((i) => lin(parseInt(hex.slice(i, i + 2), 16) / 255))
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b)
+  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b)
+  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b)
+  const L = 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s
+  const A = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s
+  const B = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s
+  const C = Math.hypot(A, B)
+  // Hue means nothing on a grey
+  const H = C < 0.004 ? '–' : Math.round(((Math.atan2(B, A) * 180) / Math.PI + 360) % 360)
+  return `L ${L.toFixed(2)} · C ${C.toFixed(3)} · H ${H}`
+}
+---
+
+<ol class:list={['origin-swatches not-content', { plain }]}>
+  {
+    items.map(({ hex, name, note }) => (
+      <li>
+        <span class='chip' style={`background:${hex}`} />
+        <strong>{name}</strong>
+        <code>{hex}</code>
+        <span class='lch'>{lch(hex)}</span>
+        {note && <span class='note'>{note}</span>}
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .origin-swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 0;
+    margin: 0.75rem 0 1.25rem;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    /* three steps and their arrows fit on one line, also on a phone */
+    inline-size: clamp(5.5rem, 26%, 9.5rem);
+    font-size: var(--vui-font-size-small);
+    line-height: 1.4;
+    color: var(--vui-color-text-muted);
+  }
+  .origin-swatches.plain {
+    gap: 1rem 0.75rem;
+  }
+  /* an arrow between steps */
+  :not(.plain) > li + li {
+    position: relative;
+    margin-inline-start: 1.75rem;
+  }
+  :not(.plain) > li + li::before {
+    content: '→';
+    position: absolute;
+    inset-inline-start: -1.4rem;
+    inset-block-start: 1.6rem;
+    color: var(--vui-color-text-muted);
+  }
+  .chip {
+    block-size: 4rem;
+    margin-block-end: 0.35rem;
+    border: 1px solid var(--vui-color-border-default);
+    border-radius: var(--vui-mai-radius-sm);
+  }
+  strong {
+    color: var(--vui-color-text-default);
+  }
+  code {
+    background: none;
+    padding: 0;
+  }
+  .lch {
+    font-variant-numeric: tabular-nums;
+  }
+  .note {
+    color: var(--vui-color-text-default);
+  }
+</style>

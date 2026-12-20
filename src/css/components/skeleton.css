@@ -1,0 +1,50 @@
+  /* Skeleton: the shape of content that is on its way */
+  .vui-skeleton {
+    display: block;
+    block-size: 1em;
+    border-radius: var(--vui-mai-radius-sm);
+    background:
+      linear-gradient(
+          90deg,
+          transparent,
+          color-mix(in srgb, var(--vui-color-text-default) 7%, transparent),
+          transparent
+        )
+        -150% 0 / 60% 100% no-repeat,
+      color-mix(in srgb, var(--vui-color-text-default) 10%, transparent);
+    animation: vui-skeleton-shine 1.6s ease-in-out infinite;
+  }
+  .vui-skeleton[data-shape='text'] {
+    block-size: 0.8em;
+    border-radius: var(--vui-mai-radius-xs);
+    margin-block: 0.35em;
+  }
+  .vui-skeleton[data-shape='circle'] {
+    flex: none;
+    block-size: auto;
+    border-radius: var(--vui-radius-pill);
+    aspect-ratio: 1;
+  }
+  @keyframes vui-skeleton-shine {
+    to {
+      background-position: 250% 0, 0 0;
+    }
+  }
+  /* Right to left: the light starts off the right edge and moves left */
+  .vui-skeleton:dir(rtl) {
+    animation-direction: reverse;
+  }
+  /* Several text lines (React: lines) */
+  .vui-skeleton-lines {
+    display: block;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .vui-skeleton {
+      animation: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .vui-skeleton {
+      border: 1px solid GrayText;
+    }
+  }

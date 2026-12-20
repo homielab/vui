@@ -1,0 +1,90 @@
+---
+title: "Chat bubble"
+description: "Một tin nhắn trong cuộc trò chuyện: avatar, tên và giờ, bong bóng có đuôi đầu đao, trạng thái gửi."
+---
+
+import OriginPhoto from '../../../components/OriginPhoto.astro'
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Đầu đao là chỗ bờ mái đình vươn quá góc rồi cong vút lên. Chat bubble lấy nét ấy làm đuôi, thay cho cái đuôi tròn thường gặp: góc phía người nói để vuông, đường viền dưới chạy quá góc và cong lên, chỉ về phía avatar. Phần cách điệu: mái thật cong lên ở cả hai đầu; bong bóng chỉ giữ một đầu, phía người nói. Chuyện mái đình và các góc còn lại: [Mái đình](/origins/#mái-đình-thành-hình-dáng-component).
+
+<OriginPhoto
+  src='/origins/dau-dao.webp'
+  width={420}
+  height={560}
+  maxWidth='16rem'
+  alt='Đầu đao của đình Đình Bảng: bờ mái lợp ngói đỏ chạy quá góc rồi vút thẳng lên trời, đầu nhọn gắn hình rồng cách điệu'
+  credit='Cắt từ ảnh đình Đình Bảng (Bắc Ninh) của Bình Giang, public domain, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:%C4%90%C3%ACnh_B%E1%BA%A3ng_communal_house.JPG'
+/>
+
+<Preview stack code={`<ol class="vui-chat-list" role="list" aria-label="Trò chuyện với Nguyễn Văn An">
+  <li><div class="vui-chat">
+    <span class="vui-avatar vui-chat-avatar" data-size="sm" data-hue="son" aria-hidden="true">A</span>
+    <div class="vui-chat-header">Nguyễn Văn An <time datetime="2027-02-04T21:14">21:14</time></div>
+    <div class="vui-chat-bubble">Nhà mình năm nay gói bánh chưng hôm nào?</div>
+  </div></li>
+  <li><div class="vui-chat" data-side="end">
+    <span class="vui-avatar vui-chat-avatar" data-size="sm" data-hue="cham" aria-hidden="true">B</span>
+    <div class="vui-chat-header">Bạn <time datetime="2027-02-04T21:15">21:15</time></div>
+    <div class="vui-chat-bubble">Chiều 28 Tết anh ạ. Em đã đặt lá dong và lạt rồi.</div>
+    <div class="vui-chat-footer">Đã xem</div>
+  </div></li>
+  <li><div class="vui-chat">
+    <span class="vui-avatar vui-chat-avatar" data-size="sm" data-hue="son" aria-hidden="true">A</span>
+    <div class="vui-chat-header">Nguyễn Văn An <time datetime="2027-02-04T21:17">21:17</time></div>
+    <div class="vui-chat-bubble">Thế để anh lo gạo nếp với đỗ xanh. Nhớ gọi cả chi thứ hai sang nhé.</div>
+  </div></li>
+  <li><div class="vui-chat" data-side="end">
+    <span class="vui-avatar vui-chat-avatar" data-size="sm" data-hue="cham" aria-hidden="true">B</span>
+    <div class="vui-chat-header">Bạn <time datetime="2027-02-04T21:18">21:18</time></div>
+    <div class="vui-chat-bubble">Vâng, em nhắn trong nhóm họ ngay.</div>
+    <div class="vui-chat-footer">Đang gửi…</div>
+  </div></li>
+</ol>`} />
+
+### Không avatar, không tên
+
+<Preview stack code={`<div class="vui-chat">
+  <div class="vui-chat-bubble">Mai giỗ cụ, cả nhà về sớm nhé.</div>
+</div>
+<div class="vui-chat" data-side="end">
+  <div class="vui-chat-bubble">Con về chuyến 6 giờ sáng.</div>
+  <div class="vui-chat-footer">Chưa gửi được. Kiểm tra mạng rồi thử lại.</div>
+</div>`} />
+
+## Hướng dẫn
+
+- `<div class="vui-chat">` gồm, theo thứ tự: avatar (`vui-chat-avatar` thêm vào [Avatar](/components/avatar/)), `vui-chat-header` (tên và `<time>`), `vui-chat-bubble`, `vui-chat-footer` (trạng thái gửi). Chỉ bong bóng là bắt buộc.
+- `data-side="end"` cho tin của chính người đang đọc: nằm bên cuối, nền son nhạt, đường mái đỏ son. Hai bên là logic: trang viết từ phải sang trái thì tự đổi bên, đuôi đổi theo.
+- Ai nói không chỉ thể hiện bằng bên và màu: giữ tên trong `vui-chat-header` (tin của mình ghi "Bạn"), hoặc đặt trong `vui-sr-only` khi không muốn hiện. Tên đã viết thì avatar để `aria-hidden="true"`.
+- Trạng thái gửi viết bằng chữ ("Đang gửi…", "Đã xem", "Chưa gửi được"), không chỉ bằng dấu tích hay màu.
+- Cả cuộc trò chuyện là `<ol class="vui-chat-list" role="list">`, mỗi tin một `<li>`. Tin mới tới trong lúc đang mở: đặt danh sách trong vùng `role="log"` để trình đọc màn hình đọc tin mới, không đọc lại cả cuộc.
+- Bong bóng rộng tối đa 36rem và tự xuống dòng với chuỗi dài (link, mã).
+
+## React
+
+```tsx
+import { Avatar } from '@/components/ui/avatar'
+import { ChatBubble, ChatList } from '@/components/ui/chat-bubble'
+
+<ChatList aria-label='Trò chuyện với Nguyễn Văn An'>
+  <li>
+    <ChatBubble name='Nguyễn Văn An' time='21:14' dateTime='2027-02-04T21:14' avatar={<Avatar name='Nguyễn Văn An' size='sm' decorative />}>
+      Nhà mình năm nay gói bánh chưng hôm nào?
+    </ChatBubble>
+  </li>
+  <li>
+    <ChatBubble side='end' name='Bạn' time='21:15' status='Đã xem'>
+      Chiều 28 Tết anh ạ.
+    </ChatBubble>
+  </li>
+</ChatList>
+```
+
+- `ChatBubble`: `side` (`'start'` mặc định, `'end'`), `avatar`, `name`, `time`, `dateTime`, `status`; `children` là nội dung tin. `ChatList`: một `<ol>`.
+
+Cài: `npx shadcn add @vui/chat-bubble`. Xem [React](/react/).
+
+<PropsTable name="chat-bubble" />

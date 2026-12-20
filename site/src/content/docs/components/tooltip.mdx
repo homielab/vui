@@ -1,0 +1,55 @@
+---
+title: "Tooltip"
+description: "Nhãn ngắn hiện khi rê chuột hoặc focus bàn phím, thường để gọi tên nút icon."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Nhãn ngắn hiện khi rê chuột hoặc focus bàn phím, thường để gọi tên nút icon.
+
+<Preview code={`<span class="vui-tooltip-anchor">
+  <button class="vui-btn" data-variant="secondary" data-icon type="button" aria-labelledby="tip-sua"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+  <span class="vui-tooltip" role="tooltip" id="tip-sua">Sửa thông tin</span>
+</span>
+<span class="vui-tooltip-anchor">
+  <button class="vui-btn" data-variant="secondary" type="button" aria-describedby="tip-phim">Sửa</button>
+  <span class="vui-tooltip" role="tooltip" id="tip-phim">Phím tắt: E</span>
+</span>`} script={`// Esc hides a tooltip that is showing; it comes back on the next hover or focus
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return
+  for (const anchor of document.querySelectorAll('.vui-tooltip-anchor:is(:hover, :focus-within)')) anchor.dataset.dismissed = ''
+})
+for (const anchor of document.querySelectorAll('.vui-tooltip-anchor')) {
+  const reset = () => delete anchor.dataset.dismissed
+  anchor.addEventListener('pointerleave', reset)
+  anchor.addEventListener('focusout', reset)
+}`} />
+
+## Hướng dẫn
+
+- Vài chữ. Không đặt thông tin quan trọng hay nút bấm trong tooltip: trên điện thoại không rê chuột được.
+- Tooltip gọi tên nút icon: nút trỏ tới nó bằng `aria-labelledby`, nên tên đọc lên đúng là chữ đang hiện. Dùng `aria-label` thì phải cùng chữ với tooltip.
+- Tooltip thêm thông tin (phím tắt): nối bằng `aria-describedby`.
+- HTML thuần: bọc nút và tooltip trong `.vui-tooltip-anchor`; tooltip hiện phía trên khi rê chuột hoặc focus bàn phím, rê lên tooltip vẫn giữ nó. Đoạn script ngắn ở trên ẩn nó khi bấm Esc.
+- Màu đảo (nền chữ, chữ nền) để tách khỏi nội dung, đạt tương phản như chữ thân.
+- Hình dáng: góc đầu đao nhỏ (`--vui-mai-radius-sm`).
+
+## React
+
+```tsx
+import { Tooltip, TooltipProvider } from '@/components/ui/tooltip'
+
+<TooltipProvider delay={300}>
+  <Tooltip content='Sửa thông tin'>
+    <Button variant='secondary' icon={<Pencil />} aria-label='Sửa thông tin' />
+  </Tooltip>
+</TooltipProvider>
+```
+
+- `TooltipProvider` không bắt buộc: bọc một nhóm (thanh công cụ) thì rê từ tooltip này sang tooltip khác hiện ngay; `delay` và `closeDelay` chỉnh thời gian cho cả nhóm.
+- `delayDuration` cho từng tooltip (mặc định 600 ms); `className`, `ref`, `side`, `align`… tới chính tooltip. Hiện khi focus bàn phím, ẩn khi Esc.
+
+Cài: `npx shadcn add @vui/tooltip`. Xem [React](/react/).
+
+<PropsTable name="tooltip" />

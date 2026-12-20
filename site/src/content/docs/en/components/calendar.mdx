@@ -1,0 +1,63 @@
+---
+title: "Calendar"
+description: "A month grid to pick a day or a range of days, weeks from Monday, with the lunar calendar reckoned in Vietnam's time zone."
+---
+
+import OriginPhoto from '../../../../components/OriginPhoto.astro'
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+import { calendarMarkup, calendarScript } from '../../../../calendar-example.ts'
+
+export const tet = calendarMarkup({ id: 'tet', year: 2026, month: 2, locale: 'en', lunar: true, selected: 17, disabled: [28] })
+export const plain = calendarMarkup({ id: 'plain', year: 2026, month: 9, locale: 'en', selected: 2 })
+
+Most Vietnamese homes have hung a **tear-off block calendar** (lịch bloc): one sheet torn off each day, the solar date printed large in the middle, the lunar date small beneath it with the lunar month and the can chi year. People read it to know which day is the first of the lunar month and which is the full moon (rằm), when to burn incense, when a grandparent's death anniversary falls. Calendar lays those sheets out as a month grid: the solar number large, the lunar one small beneath, the 1st also naming its lunar month, the 1st and the 15th bold in cinnabar. The stylised part: a chosen day wears the eave corners of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape), and today has a beam under it; a real sheet calendar has no chosen day.
+
+<OriginPhoto
+  src='/origins/lich-bloc.webp'
+  width={480}
+  height={640}
+  maxWidth='16rem'
+  alt='A 2019 (Year of the Pig) tear-off calendar block, still in its plastic wrap, hanging under a red card that wishes a happy new year'
+  credit='Photo: Vietnamese Wikipedia user "Đói ăn - khát uống - có bệnh chữa - sai sửa", public domain, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:L%E1%BB%8Bch_treo_t%C6%B0%E1%BB%9Dng_2019.JPG'
+/>
+
+The lunar calendar is reckoned for Vietnam's time zone (UTC+7) with Hồ Ngọc Đức's published algorithm, so in some years Tết falls a day apart from the Chinese calendar (2007, 2030).
+
+<Preview stack wide code={tet.code} shown={tet.shown} script={calendarScript} />
+
+Without the lunar calendar the cells are shorter:
+
+<Preview stack wide code={plain.code} shown={plain.shown} />
+
+## Guidelines
+
+- A table with `role="grid"` and `aria-labelledby` pointing at the month title. Each day is a `<button class="vui-calendar-day">` in its cell; one button has `tabindex="0"` (the chosen day; with none, plain HTML puts it on the 1st, React on today or the nearest day within `min` / `max`), the others `-1`.
+- The button's `aria-label` says the whole date (weekday, day, month, year) and the lunar date; the visible lunar number is `aria-hidden`. Weekday headings carry `abbr` so screen readers say "Monday", not "Mon".
+- States: `aria-selected="true"` on the chosen cell; a range adds `data-range="start|middle|end"` on its cells and `aria-multiselectable="true"` on the table; today is `aria-current="date"`; a day that can't be picked is `aria-disabled="true"` (still reachable by keyboard, struck through).
+- Lunar: `data-lunar` on `.vui-calendar`, `<span class="vui-calendar-lunar">` in the button, `data-lunar-day="1"` or `"15"` to mark the 1st and the full moon, the lunar months and can chi year in `.vui-calendar-subtitle`.
+- Weeks start on Monday, as calendars in Vietnam do (React: `weekStartsOn` changes it).
+- Keyboard (APG date grid): arrows to the next day and the week before / after, Home / End to the start / end of the week, Enter / Space to pick. React adds PageUp / PageDown for the month, Shift + PageUp / PageDown for the year, and month / year buttons; at `min` / `max` they carry `aria-disabled`, so focus is not lost. Right to left: the left / right arrow keys swap and the arrows drawn on the buttons flip.
+- Plain HTML shows one month: the server or a template builds the grid (the lunar functions are in `lunar.ts`), the script above handles keys and picking; another month means building the grid again. To switch months in place, pick a range or set min / max, use React.
+
+## React
+
+```tsx
+import { Calendar } from '@/components/ui/calendar'
+
+<Calendar lunar locale='en' value={day} onValueChange={setDay} />
+<Calendar mode='range' locale='en' value={range} onValueChange={setRange} min={new Date()} />
+<Calendar locale='en' isDateDisabled={(d) => d.getDay() === 0} />
+```
+
+- `mode`: `'single'` (default, a `Date`) or `'range'` (`{ start, end }`, `end` is `null` after the first pick; picking a second day before the first swaps the ends).
+- `lunar`, `locale` (`'vi'` by default, or `'en'`: month and weekday names from `Intl`), `min`, `max`, `isDateDisabled`. A `value`, `min` or `max` with a time of day (like `new Date()`) still matches its cell.
+- The month shown: `defaultMonth` (where it opens) or `month` + `onMonthChange` (controlled). When a controlled `value` changes from outside (a reset, a "Today" button), the grid goes to its month.
+- `weekStartsOn`: `1` Monday (default), `0` Sunday … `6` Saturday.
+- `labels` replaces words one by one, the rest follow `locale` (`'en'` gives English): `prevYear`, `prevMonth`, `nextMonth`, `nextYear` (button names), `lunarMonth(month, leap)`, `lunarYear(year)`, `lunarTitle(months)` (the line under the title), `lunarDate(day, month)` (the spoken lunar date), `lunarFirstDay(month, leap)` (the small mark on the first day of a lunar month, e.g. "1/12").
+- The lunar functions work on their own: `toLunar({ year, month, day })`, `fromLunar({ year, month, day, leap })`, `lunarYearName(2026)` → "Bính Ngọ", `lunarMonthName(12)` → "Chạp", from `@/lib/lunar`.
+
+Install: `npx shadcn add @vui/calendar` (brings `@vui/lunar`). See [React](/en/react/).
+
+<PropsTable name="calendar" lang="en" />

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chat-bubble",
+  "title": "Chat bubble",
+  "description": "One message in a conversation: avatar, name and time, the bubble with an eave tip, and its delivery state.",
+  "registryDependencies": [
+    "@vui/vui-lib"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/chat-bubble.tsx",
+      "content": "import type { ComponentProps, ReactNode } from 'react'\n\nimport { cx } from '@/registry/vui/lib/vui'\n\nexport interface ChatBubbleProps extends ComponentProps<'div'> {\n  /** 'end' for the reader's own messages. Sides follow the writing direction. */\n  side?: 'start' | 'end'\n  /** An <Avatar decorative /> when the name is written, or one with a name when it is not. */\n  avatar?: ReactNode\n  /** Who wrote it, above the bubble. */\n  name?: ReactNode\n  /** When, beside the name, e.g. '21:14'. */\n  time?: ReactNode\n  /** Machine-readable time for the <time> element. */\n  dateTime?: string\n  /** Under the bubble, in words: 'Đã gửi', 'Đã xem', 'Chưa gửi được'. */\n  status?: ReactNode\n}\n\n/** One message in a conversation: <ChatBubble name='Nguyễn Văn An' time='21:14'>Nhà mình gói bánh chưng chưa?</ChatBubble>. */\nexport function ChatBubble({ side = 'start', avatar, name, time, dateTime, status, className, children, ...props }: ChatBubbleProps) {\n  return (\n    <div className={cx('vui-chat', className)} data-side={side === 'end' ? 'end' : undefined} {...props}>\n      {avatar ? <span className='vui-chat-avatar'>{avatar}</span> : null}\n      {name || time ? (\n        <div className='vui-chat-header'>\n          {name}\n          {time ? <time dateTime={dateTime}>{time}</time> : null}\n        </div>\n      ) : null}\n      <div className='vui-chat-bubble'>{children}</div>\n      {status ? <div className='vui-chat-footer'>{status}</div> : null}\n    </div>\n  )\n}\n\nexport type ChatListProps = ComponentProps<'ol'>\n\n/** A conversation: an ordered list of messages. Wrap each <ChatBubble> in an <li>. */\nexport function ChatList({ className, ...props }: ChatListProps) {\n  return <ol role='list' className={cx('vui-chat-list', className)} {...props} />\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

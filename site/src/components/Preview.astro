@@ -1,0 +1,52 @@
+---
+// A live example in both themes side by side, with its markup below.
+import { Code } from '@astrojs/starlight/components'
+import { format } from 'prettier'
+
+interface Props {
+  code: string
+  /** The markup to print under the preview, when it differs from what renders (e.g. a long inline SVG). */
+  shown?: string
+  /** A short script the example needs to work. Runs once for both themes and is printed under the markup. */
+  script?: string
+  stack?: boolean
+  /** One theme above the other, each the full width of the page (for whole screens). */
+  wide?: boolean
+  lang?: string
+}
+const { code, shown, script, stack = false, wide = false, lang = 'html' } = Astro.props
+const isEn = Astro.currentLocale === 'en'
+const html = code.trim()
+// The printed copy is formatted at 70 columns (the width of the code panel), so it
+// reads well whatever the example looks like in the .mdx. The live example keeps its markup.
+async function pretty(src: string, parser: 'html' | 'babel') {
+  try {
+    const out = await format(src, { parser, printWidth: 70, htmlWhitespaceSensitivity: 'ignore', bracketSameLine: true })
+    return out.trim()
+  } catch {
+    return src.trim()
+  }
+}
+const markup = lang === 'html' ? await pretty(shown ?? html, 'html') : (shown ?? html).trim()
+const printed = markup + (script ? `\n\n<script>\n${await pretty(script, 'babel')}\n</${'script'}>` : '')
+// The dark copy needs its own ids, or its labels and radio groups would
+// point at the light copy.
+const dark = html.replace(/\b(id|for|name|list|popovertarget|aria-describedby|aria-labelledby|aria-controls)="([^"]+)"/g, (_, attr, value) =>
+  `${attr}="${value.split(' ').map((v: string) => `${v}-dark`).join(' ')}"`
+)
+---
+
+<figure class='vui-preview not-content'>
+  <div class:list={['vui-preview-stage', { wide }]}>
+    <div class:list={['vui-preview-pane', { stack }]} data-theme='light'>
+      <span class='vui-preview-label'>Men ngọc</span>
+      <Fragment set:html={html} />
+    </div>
+    <div class:list={['vui-preview-pane', { stack }]} data-theme='dark'>
+      <span class='vui-preview-label'>Sơn mài</span>
+      <Fragment set:html={dark} />
+    </div>
+  </div>
+  <Code code={printed} lang={lang} title={isEn ? 'Markup' : 'Mã HTML'} />
+</figure>
+{script && <script is:inline set:html={script} />}

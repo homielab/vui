@@ -1,0 +1,81 @@
+---
+title: "Màn hình ứng dụng"
+description: "Ba màn hình app ghép sẵn: trang tổng quan, khung app có sidebar, bảng dữ liệu có tìm, lọc, sắp xếp và phân trang."
+---
+
+import Preview from '../../components/Preview.astro'
+import { appShell, appShellScript, appShellShown, dashboard, dataTable, dataTableEmpty, dataTableScript } from '../../app-screens-example.mjs'
+
+Ba màn hình cho phần bên trong của một app, ghép từ Stat, Table, Timeline, Navbar, Menu điều hướng, Drawer, ToggleGroup và Pagination. Ví dụ là app quản lý quỹ đình làng Phú Mỹ: chép về, đổi nội dung là chạy. Mỗi mẫu có bản HTML thuần và bản React cài từ registry. Màn hình đăng nhập, cài đặt, danh sách và phần trang giới thiệu ở [Màn hình mẫu](/blocks/).
+
+## Cách dùng
+
+- Mỗi màn hình đúng một `<h1>` (tiêu đề trang) và một nút primary; các phần bên trong dùng `<h2>`. Trên trang này có nhiều `<h1>` vì mỗi mẫu hiện hai lần (sáng, tối).
+- Không có CSS riêng: bố cục là vài dòng `style` dùng token, như [Màn hình mẫu](/blocks/).
+- Khung ứng dụng bọc các màn hình khác: `<AppShell><Dashboard /></AppShell>`.
+- Bản React cài vào `components/` và kéo theo các component nó dùng.
+
+## Tổng quan
+
+Stat cho bốn con số, bảng năm khoản thu gần nhất (mật độ gọn) và Timeline việc đã làm, đang làm, sắp tới. Hai cột xuống thành một khi hẹp. Điểm nhấn duy nhất là nút "Ghi khoản thu".
+
+<Preview wide stack code={dashboard} />
+
+### React
+
+```tsx
+import { Dashboard } from '@/components/dashboard'
+
+<Dashboard
+  title='Quỹ đình làng Phú Mỹ'
+  stats={[{ label: 'Quỹ hiện có', value: '128,4 triệu ₫', trend: 'up', change: '8%' }]}
+  entries={latest}
+  activity={events}
+  entriesHref='/quy/khoan-thu'
+  onAdd={openEntryDialog}
+/>
+```
+
+Cài: `npx shadcn add @vui/dashboard`. Xem [React](/react/).
+
+## Khung ứng dụng
+
+Navbar ở trên, Menu điều hướng bên cạnh thu gọn được thành cột icon (nút "Thu gọn mục lục" có `aria-pressed`), trang nằm trong `<main>`. Khung là một container tên `vui-navbar` (`container: vui-navbar / inline-size`), nên khi khung hẹp hơn 36rem, sidebar (mang `.vui-navbar-collapse`) ẩn cùng lúc với link của Navbar, và nút menu trên thanh mở cùng các link trong Drawer. Trên trang này vùng nội dung là `<div>` vì trang đã có `<main>`; mã in ra dùng `<main>`.
+
+<Preview wide stack code={appShell} shown={appShellShown} script={appShellScript} />
+
+### React
+
+```tsx
+import { AppShell } from '@/components/app-shell'
+
+<AppShell brand='Đình Phú Mỹ' links={[{ href: '/', label: 'Tổng quan', icon: <HomeIcon />, current: true }]}>
+  <Dashboard />
+</AppShell>
+```
+
+Link của router: thay `NavMenuItem` và `NavbarBrand` trong file bằng `render={<Link href='…' />}`.
+
+Cài: `npx shadcn add @vui/app-shell`. Xem [React](/react/).
+
+## Bảng dữ liệu
+
+Ô tìm (gõ không dấu vẫn ra: "binh" tìm thấy "Bình"), ToggleGroup lọc theo hội phí, cột sắp xếp được, chọn dòng để làm một việc ("Nhắc đóng hội phí"), Pagination. Tên người Việt sắp theo tên (chữ cuối) chứ không theo họ: "Trần Thị Hoa" nằm ở vần H. Số dòng và số đã chọn được báo qua `role="status"`.
+
+<Preview wide stack code={dataTable} script={dataTableScript} />
+
+Khi không ai khớp, một dòng trải hết bảng chứa Empty state với nút "Xoá bộ lọc" (nút phụ, vì "Thêm hội viên" vẫn là nút chính):
+
+<Preview wide stack code={dataTableEmpty} />
+
+### React
+
+```tsx
+import { DataTable } from '@/components/data-table'
+
+<DataTable members={members} pageSize={20} onAdd={openAddDialog} onRemind={(picked) => sendReminders(picked)} />
+```
+
+Bảng tự tìm, lọc, sắp xếp và chia trang trên dữ liệu được đưa vào. Dữ liệu ở server: chuyển các state (`query`, `filter`, `sort`, `page`) lên trên và tải theo chúng; Pagination khi đó dùng địa chỉ thật.
+
+Cài: `npx shadcn add @vui/data-table`. Xem [React](/react/).

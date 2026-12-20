@@ -1,0 +1,10 @@
+/* @requires _choice _field */
+  /* Checkbox (the shared parts are in _choice.css, with Radio group) */
+  /* A small eave; it keeps the tick, which reads better than a flower at 20px */
+  .vui-checkbox {
+    border-radius: var(--vui-mai-radius-sm);
+  }
+  .vui-checkbox::before {
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.2 4.8 9 10 3' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.2 4.8 9 10 3' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  }

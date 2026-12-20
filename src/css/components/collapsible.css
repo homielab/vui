@@ -1,0 +1,82 @@
+  /* Collapsible: one region that opens and closes under its button ("Xem thêm"). Several in a
+     row, each with a title: Accordion. Plain HTML is a native <details>, no script:
+     <details class="vui-collapsible">
+       <summary class="vui-collapsible-trigger">Xem 3 đời trước</summary>
+       <div class="vui-collapsible-panel">…</div>
+     </details>
+     React (Base UI) renders a <button> trigger with aria-expanded and a <div> panel. */
+  .vui-collapsible-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--vui-space-2);
+    min-block-size: var(--vui-size-control-md);
+    padding-block: 0;
+    padding-inline: var(--vui-space-1);
+    border: 0;
+    border-radius: var(--vui-mai-radius-sm);
+    background: none;
+    color: var(--vui-color-primary-default);
+    font: inherit;
+    font-weight: var(--vui-font-weight-semibold);
+    list-style: none;
+    cursor: pointer;
+  }
+  .vui-collapsible-trigger::-webkit-details-marker {
+    display: none;
+  }
+  /* The chevron turns when open */
+  .vui-collapsible-trigger::after {
+    content: '';
+    flex: none;
+    inline-size: 16px;
+    block-size: 16px;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: rotate var(--vui-duration-normal) ease;
+  }
+  .vui-collapsible[open] > .vui-collapsible-trigger::after,
+  .vui-collapsible-trigger[data-panel-open]::after {
+    rotate: 180deg;
+  }
+  .vui-collapsible-trigger:hover {
+    background: var(--vui-color-primary-soft);
+  }
+  .vui-collapsible-trigger:focus-visible {
+    outline: 2px solid var(--vui-color-focus);
+    outline-offset: 2px;
+  }
+  .vui-collapsible-trigger:is(:disabled, [data-disabled]) {
+    color: var(--vui-color-text-muted);
+    cursor: not-allowed;
+  }
+  .vui-collapsible-panel {
+    padding-block: var(--vui-space-2);
+    padding-inline: var(--vui-space-1);
+  }
+  /* React: the panel slides open from its measured height */
+  .vui-collapsible-panel[data-open],
+  .vui-collapsible-panel[data-closed] {
+    box-sizing: border-box;
+    block-size: var(--collapsible-panel-height);
+    overflow: hidden;
+    transition:
+      block-size var(--vui-duration-normal) ease,
+      padding-block var(--vui-duration-normal) ease;
+  }
+  .vui-collapsible-panel:is([data-starting-style], [data-ending-style]) {
+    block-size: 0;
+    padding-block: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .vui-collapsible-trigger::after,
+    .vui-collapsible-panel[data-open],
+    .vui-collapsible-panel[data-closed] {
+      transition: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .vui-collapsible-trigger::after {
+      background: CanvasText;
+    }
+  }

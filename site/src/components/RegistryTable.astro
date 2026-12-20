@@ -1,0 +1,24 @@
+---
+// Every component and helper of the shadcn registry with what it exports.
+import { registryRows } from '../registry.mjs'
+
+interface Props {
+  /** Column headings: [item, what it holds]. */
+  head: [string, string]
+}
+const { head } = Astro.props
+const code = (text: string) => text.split(/`([^`]+)`/).map((part, i) => (i % 2 ? { code: part } : { text: part }))
+---
+
+<table>
+  <thead>
+    <tr>{head.map((h) => <th>{h}</th>)}</tr>
+  </thead>
+  <tbody>
+    {
+      registryRows().map((row) => (
+        <tr>{row.map((cell) => <td>{code(cell).map((p) => (p.code ? <code>{p.code}</code> : p.text))}</td>)}</tr>
+      ))
+    }
+  </tbody>
+</table>

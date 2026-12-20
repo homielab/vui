@@ -1,0 +1,36 @@
+---
+title: "Motif"
+description: "Motif tiles a box with one of the eleven traditional Vietnamese patterns."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+One of the eleven motifs tiled over a box.
+
+<Preview stack code={`<div style="position:relative;width:100%;height:140px;border-radius:12px;overflow:hidden;border:1px solid var(--vui-color-border-default);background:var(--vui-color-bg-raised);padding:24px">
+  <div class="vui-motif vui-motif-hoa-thi" data-strength="bold" aria-hidden="true" style="position:absolute;inset:0;color:var(--vui-color-gold)"></div>
+  <strong style="position:relative;font-family:var(--vui-font-family-display);font-size:24px">Chúc mừng năm mới</strong>
+</div>`} />
+
+## Guidelines
+
+- Behind text: `data-strength="quiet"` (0.10). Pure decoration: `data-strength="bold"` (0.35).
+- Load `@homielab/vui/patterns.css` as well (`vui.css` has no motifs). Without it a motif area, the Card band included, stays plain with no error.
+- Decoration only: `aria-hidden="true"`. Hidden in high-contrast mode.
+- Meaning of each motif: see [Motifs](/en/motifs/).
+
+## React
+
+```tsx
+import { Motif } from '@/components/ui/motif'
+
+<div className='relative'>
+  <Motif name='hoa-thi' strength='quiet' className='absolute inset-0 text-gold' />
+  <h2>Chúc mừng năm mới</h2>
+</div>
+```
+
+Install: `npx shadcn add @vui/motif`. See [React](/en/react/).
+
+<PropsTable name="motif" lang="en" />

@@ -1,0 +1,316 @@
+{
+  "color": {
+    "bg": {
+      "canvas": {
+        "$type": "color",
+        "$value": "{color.then.900}",
+        "$description": "Page background: men ngọc (light), sơn mài (dark)."
+      },
+      "raised": {
+        "$type": "color",
+        "$value": "{color.then.800}",
+        "$description": "Cards, inputs, menus."
+      },
+      "sunken": {
+        "$type": "color",
+        "$value": "{color.then.950}",
+        "$description": "Sidebars, code blocks, grouped areas."
+      }
+    },
+    "border": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.then.700}",
+        "$description": "Hairlines, card borders. Decorative, not for controls."
+      },
+      "strong": {
+        "$type": "color",
+        "$value": "{color.then.500}",
+        "$description": "Input borders, switch track: 3:1 on canvas, raised and sunken."
+      }
+    },
+    "text": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.then.100}",
+        "$description": "Body and heading text on every bg."
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{color.then.300}",
+        "$description": "Secondary text, placeholders, on every bg."
+      }
+    },
+    "primary": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.son.400}",
+        "$description": "Đỏ son. Primary call to action, links, seals. Readable as text on every bg."
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{color.son.300}",
+        "$description": "Hover and pressed state of primary."
+      },
+      "on": {
+        "$type": "color",
+        "$value": "{color.son.950}",
+        "$description": "Text and icons on primary and primary.hover."
+      },
+      "soft": {
+        "$type": "color",
+        "$value": "{color.son.900}",
+        "$description": "Tinted background; text on it uses primary."
+      }
+    },
+    "accent": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.vang.300}",
+        "$description": "Vàng son. Precious things and warnings; readable as text."
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{color.vang.200}",
+        "$description": "Hover and pressed state of accent."
+      },
+      "on": {
+        "$type": "color",
+        "$value": "{color.vang.950}",
+        "$description": "Text on accent and accent.hover."
+      },
+      "soft": {
+        "$type": "color",
+        "$value": "{color.vang.900}",
+        "$description": "Tinted background; text on it uses accent."
+      }
+    },
+    "gold": {
+      "$type": "color",
+      "$value": "{color.vang.300}",
+      "$description": "Vàng thếp. Inlay hairlines, the lotus, ornament only: below 3:1 on the light canvas, never text or control borders there."
+    },
+    "success": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.lua.300}",
+        "$description": "Done, on, synced. Always with words or an icon."
+      },
+      "soft": {
+        "$type": "color",
+        "$value": "{color.lua.900}",
+        "$description": "Tinted background for success."
+      }
+    },
+    "info": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.cham.300}",
+        "$description": "Neutral information."
+      },
+      "soft": {
+        "$type": "color",
+        "$value": "{color.cham.900}",
+        "$description": "Tinted background for info."
+      }
+    },
+    "highlight": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.sen.300}",
+        "$description": "Soft accent for special occasions (Tết, anniversaries). Carries no state."
+      },
+      "soft": {
+        "$type": "color",
+        "$value": "{color.sen.900}",
+        "$description": "Tinted background for highlight."
+      }
+    },
+    "danger": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.gach.300}",
+        "$description": "Errors and delete. Fired brick, apart from the brand red. Always with an icon and words."
+      },
+      "soft": {
+        "$type": "color",
+        "$value": "{color.gach.900}",
+        "$description": "Tinted background for errors."
+      }
+    },
+    "chart": {
+      "1": {
+        "$type": "color",
+        "$value": "{color.cham.300}",
+        "$description": "Series 1 of a categorical chart (indigo). Take series in order: neighbours stay apart with red-green colour blindness; 3:1 on every bg. Carries no state."
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{color.son.300}",
+        "$description": "Series 2 of a categorical chart (cinnabar)."
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{color.bich.300}",
+        "$description": "Series 3 of a categorical chart (jade)."
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{color.vang.300}",
+        "$description": "Series 4 of a categorical chart (gold leaf)."
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{color.gach.200}",
+        "$description": "Series 5 of a categorical chart (fired brick)."
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{color.sen.300}",
+        "$description": "Series 6 of a categorical chart (lotus pink)."
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{color.lua.300}",
+        "$description": "Series 7 of a categorical chart (rice green)."
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{color.then.300}",
+        "$description": "Series 8 of a categorical chart (black lacquer). Also for \"other\"."
+      },
+      "seq": {
+        "1": {
+          "$type": "color",
+          "$value": "{color.cham.900}",
+          "$description": "Sequential scale (indigo), step 1 of 5, low to high: heat maps, choropleths."
+        },
+        "2": {
+          "$type": "color",
+          "$value": "{color.cham.700}",
+          "$description": "Sequential scale, step 2 of 5."
+        },
+        "3": {
+          "$type": "color",
+          "$value": "{color.cham.500}",
+          "$description": "Sequential scale, step 3 of 5."
+        },
+        "4": {
+          "$type": "color",
+          "$value": "{color.cham.300}",
+          "$description": "Sequential scale, step 4 of 5."
+        },
+        "5": {
+          "$type": "color",
+          "$value": "{color.cham.100}",
+          "$description": "Sequential scale, step 5 of 5."
+        }
+      },
+      "div": {
+        "1": {
+          "$type": "color",
+          "$value": "{color.gach.300}",
+          "$description": "Diverging scale, step 1 of 5: furthest below the midpoint (fired brick)."
+        },
+        "2": {
+          "$type": "color",
+          "$value": "{color.gach.600}",
+          "$description": "Diverging scale, step 2 of 5: below the midpoint."
+        },
+        "3": {
+          "$type": "color",
+          "$value": "{color.then.700}",
+          "$description": "Diverging scale, step 3 of 5: the midpoint (zero, average), neutral."
+        },
+        "4": {
+          "$type": "color",
+          "$value": "{color.cham.600}",
+          "$description": "Diverging scale, step 4 of 5: above the midpoint."
+        },
+        "5": {
+          "$type": "color",
+          "$value": "{color.cham.300}",
+          "$description": "Diverging scale, step 5 of 5: furthest above the midpoint (indigo)."
+        }
+      }
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{color.cham.300}",
+      "$description": "Keyboard focus ring: 2px gap in bg, then 2px focus. 3:1 on every bg."
+    },
+    "snow": {
+      "$type": "color",
+      "$value": "{color.paper.snow}",
+      "$description": "White that stays white: text on photos and coloured avatars."
+    },
+    "scrim": {
+      "$type": "color",
+      "$value": "{color.paper.scrim}",
+      "$description": "Modal backdrop, used with opacity; stays dark."
+    }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "sm": {
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "alpha": 0.5
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 1,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 2,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Raised cards."
+    },
+    "md": {
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "alpha": 0.6
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 8,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 24,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Menus, dialogs."
+    }
+  }
+}

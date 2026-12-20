@@ -1,0 +1,174 @@
+/* @requires button */
+  /* FAB (floating action button): the one thing people do most on this screen, in the corner
+     like the red seal (con triện) at the corner of a scroll. With a speed dial it opens a few
+     related actions, each with its words.
+     <div class="vui-fab">
+       <button class="vui-btn vui-fab-trigger" data-variant="primary" data-icon type="button"
+         popovertarget="them" aria-label="Thêm"><svg aria-hidden="true">…</svg></button>
+       <div class="vui-fab-actions" id="them" popover role="group" aria-label="Thêm">
+         <button class="vui-fab-action" type="button" popovertarget="them" popovertargetaction="hide">
+           <span class="vui-fab-label">Thêm thành viên</span>
+           <span class="vui-fab-icon"><svg aria-hidden="true">…</svg></span></button>
+       </div>
+     </div>
+     Without .vui-fab-actions it is a plain FAB. Like the Dock it is sticky: put it last in the
+     page (before the Dock when there is one) and it floats over the page while it scrolls, then
+     rests in its own row after the last line. The native popover closes on Esc and gives focus
+     back to the button. */
+  .vui-fab {
+    --vui-fab-size: 56px;
+    --vui-fab-gap: var(--vui-space-4);
+    position: sticky;
+    inset-block-end: calc(var(--vui-fab-gap) + env(safe-area-inset-bottom, 0px));
+    z-index: var(--vui-layer-raised);
+    display: flex;
+    inline-size: fit-content;
+    margin-block: var(--vui-fab-gap);
+    margin-inline: auto max(var(--vui-fab-gap), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  }
+  /* Above a Dock that follows it (the Dock already keeps clear of the home indicator) */
+  .vui-fab:has(+ .vui-dock) {
+    /* 1px: the Dock's top border */
+    inset-block-end: calc(var(--vui-dock-size, 56px) + 1px + var(--vui-fab-gap) + env(safe-area-inset-bottom, 0px));
+  }
+  .vui-fab-trigger {
+    min-block-size: var(--vui-fab-size);
+    min-inline-size: var(--vui-fab-size);
+    border-radius: var(--vui-mai-radius-md);
+    /* the beam of the button, and a shadow that lifts it off the page */
+    box-shadow:
+      var(--vui-btn-beam, 0 0 transparent),
+      var(--vui-shadow-md);
+  }
+  .vui-fab-trigger[data-icon] {
+    inline-size: var(--vui-fab-size);
+  }
+  .vui-fab-trigger > svg {
+    flex: none;
+    transition: rotate var(--vui-duration-fast) ease-out;
+  }
+  /* Open: the plus turns into a cross */
+  .vui-fab:has(.vui-fab-actions:popover-open) > .vui-fab-trigger > svg {
+    rotate: 45deg;
+  }
+
+  /* The actions: a column above the button, the nearest first to reach */
+  .vui-fab-actions {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--vui-color-text-default);
+    overflow: visible;
+    --vui-focus-gap: var(--vui-color-bg-canvas);
+  }
+  .vui-fab-actions:popover-open,
+  .vui-fab-actions:not([popover]) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--vui-space-2);
+  }
+  /* Without anchor positioning: in the corner where the button is */
+  .vui-fab-actions[popover] {
+    position: fixed;
+    inset: auto;
+    inset-block-end: calc(var(--vui-fab-size) + 2 * var(--vui-fab-gap) + env(safe-area-inset-bottom, 0px));
+    inset-inline-end: max(var(--vui-fab-gap), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+    opacity: 0;
+    translate: 0 8px;
+    transition:
+      opacity var(--vui-duration-fast) ease-in,
+      translate var(--vui-duration-fast) ease-in,
+      overlay var(--vui-duration-fast) allow-discrete,
+      display var(--vui-duration-fast) allow-discrete;
+  }
+  @supports (position-area: block-start) {
+    .vui-fab-actions[popover] {
+      inset: auto;
+      margin-block-end: var(--vui-space-3);
+      /* The anchor is the button whose popovertarget opened it */
+      position-area: block-start span-inline-start;
+    }
+  }
+  .vui-fab-actions[popover]:popover-open {
+    opacity: 1;
+    translate: 0 0;
+    transition-timing-function: ease-out;
+  }
+  @starting-style {
+    .vui-fab-actions[popover]:popover-open {
+      opacity: 0;
+      translate: 0 8px;
+    }
+  }
+  .vui-fab-action {
+    display: flex;
+    align-items: center;
+    gap: var(--vui-space-2);
+    min-block-size: 44px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--vui-mai-radius-md);
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: var(--vui-font-weight-semibold);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .vui-fab-label,
+  .vui-fab-icon {
+    box-sizing: border-box;
+    border: 1px solid var(--vui-color-border-default);
+    background: var(--vui-color-bg-raised);
+    box-shadow: var(--vui-shadow-sm);
+  }
+  .vui-fab-label {
+    padding: var(--vui-space-1) var(--vui-space-3);
+    border-radius: var(--vui-mai-radius-sm);
+    font-size: var(--vui-font-size-small);
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+  .vui-fab-icon {
+    flex: none;
+    display: grid;
+    place-content: center;
+    inline-size: 44px;
+    block-size: 44px;
+    border-radius: var(--vui-mai-radius-md);
+    color: var(--vui-color-primary-default);
+  }
+  .vui-fab-action:is(:hover, :focus-visible) > .vui-fab-icon {
+    border-color: var(--vui-color-primary-default);
+    background: var(--vui-color-primary-soft);
+  }
+  .vui-fab-action:focus-visible {
+    outline: 2px solid var(--vui-color-focus);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .vui-fab-trigger > svg,
+    .vui-fab-actions[popover] {
+      transition: none;
+    }
+    .vui-fab-actions[popover],
+    .vui-fab-actions[popover]:popover-open {
+      translate: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .vui-fab-label,
+    .vui-fab-icon {
+      border-color: CanvasText;
+    }
+    .vui-fab-action:is(:hover, :focus-visible) > .vui-fab-icon {
+      border-color: Highlight;
+    }
+    .vui-fab-action:focus-visible {
+      outline-color: Highlight;
+    }
+  }

@@ -1,0 +1,1475 @@
+{
+  "color": {
+    "ngoc": {
+      "$type": "color",
+      "$description": "Men ngọc: celadon greys of Lý dynasty ceramics. Light theme neutrals.",
+      "50": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9569,
+            0.9647,
+            0.9412
+          ],
+          "hex": "#f4f6f0"
+        }
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8941,
+            0.9137,
+            0.8745
+          ],
+          "hex": "#e4e9df"
+        }
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8471,
+            0.8745,
+            0.8235
+          ],
+          "hex": "#d8dfd2"
+        }
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7725,
+            0.8078,
+            0.7412
+          ],
+          "hex": "#c5cebd"
+        }
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6667,
+            0.7098,
+            0.6314
+          ],
+          "hex": "#aab5a1"
+        }
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.451,
+            0.4941,
+            0.4196
+          ],
+          "hex": "#737e6b"
+        }
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3412,
+            0.3804,
+            0.3216
+          ],
+          "hex": "#576152"
+        }
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2941,
+            0.3255,
+            0.2745
+          ],
+          "hex": "#4b5346"
+        }
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1765,
+            0.2,
+            0.1647
+          ],
+          "hex": "#2d332a"
+        }
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1176,
+            0.1294,
+            0.1059
+          ],
+          "hex": "#1e211b"
+        }
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0706,
+            0.0784,
+            0.0588
+          ],
+          "hex": "#12140f"
+        }
+      }
+    },
+    "then": {
+      "$type": "color",
+      "$description": "Sơn then: black-brown lacquer. Dark theme neutrals.",
+      "50": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9843,
+            0.9647,
+            0.9373
+          ],
+          "hex": "#fbf6ef"
+        }
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9608,
+            0.9255,
+            0.8824
+          ],
+          "hex": "#f5ece1"
+        }
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8235,
+            0.7569,
+            0.698
+          ],
+          "hex": "#d2c1b2"
+        }
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7333,
+            0.651,
+            0.5922
+          ],
+          "hex": "#bba697"
+        }
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.651,
+            0.5608,
+            0.502
+          ],
+          "hex": "#a68f80"
+        }
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4941,
+            0.4,
+            0.3529
+          ],
+          "hex": "#7e665a"
+        }
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3882,
+            0.298,
+            0.2549
+          ],
+          "hex": "#634c41"
+        }
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2902,
+            0.2,
+            0.1608
+          ],
+          "hex": "#4a3329"
+        }
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1647,
+            0.0941,
+            0.0745
+          ],
+          "hex": "#2a1813"
+        }
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0863,
+            0.051,
+            0.0392
+          ],
+          "hex": "#160d0a"
+        }
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0549,
+            0.0314,
+            0.0235
+          ],
+          "hex": "#0e0806"
+        }
+      }
+    },
+    "son": {
+      "$type": "color",
+      "$description": "Đỏ son: cinnabar lacquer red, the colour of family seals. Brand.",
+      "50": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9843,
+            0.9529,
+            0.9176
+          ],
+          "hex": "#fbf3ea"
+        }
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9451,
+            0.8392,
+            0.8118
+          ],
+          "hex": "#f1d6cf"
+        }
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9569,
+            0.6588,
+            0.6078
+          ],
+          "hex": "#f4a89b"
+        }
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9412,
+            0.4667,
+            0.4
+          ],
+          "hex": "#f07766"
+        }
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8902,
+            0.3647,
+            0.2941
+          ],
+          "hex": "#e35d4b"
+        }
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7725,
+            0.2549,
+            0.2
+          ],
+          "hex": "#c54133"
+        }
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6588,
+            0.1373,
+            0.102
+          ],
+          "hex": "#a8231a"
+        }
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5255,
+            0.102,
+            0.0745
+          ],
+          "hex": "#861a13"
+        }
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3569,
+            0.0941,
+            0.0745
+          ],
+          "hex": "#5b1813"
+        }
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2,
+            0.0745,
+            0.0627
+          ],
+          "hex": "#331310"
+        }
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.102,
+            0.0431,
+            0.0314
+          ],
+          "hex": "#1a0b08"
+        }
+      }
+    },
+    "vang": {
+      "$type": "color",
+      "$description": "Vàng son / vàng thếp: lacquer gold and gold leaf.",
+      "50": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9843,
+            0.9647,
+            0.902
+          ],
+          "hex": "#fbf6e6"
+        }
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9373,
+            0.8863,
+            0.749
+          ],
+          "hex": "#efe2bf"
+        }
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8941,
+            0.7922,
+            0.5647
+          ],
+          "hex": "#e4ca90"
+        }
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.851,
+            0.698,
+            0.3686
+          ],
+          "hex": "#d9b25e"
+        }
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7529,
+            0.6078,
+            0.298
+          ],
+          "hex": "#c09b4c"
+        }
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6588,
+            0.5176,
+            0.2275
+          ],
+          "hex": "#a8843a"
+        }
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5686,
+            0.4275,
+            0.1569
+          ],
+          "hex": "#916d28"
+        }
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4784,
+            0.3412,
+            0.0863
+          ],
+          "hex": "#7a5716"
+        }
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.349,
+            0.251,
+            0.0824
+          ],
+          "hex": "#594015"
+        }
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2275,
+            0.1647,
+            0.0706
+          ],
+          "hex": "#3a2a12"
+        }
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.102,
+            0.0706,
+            0.0314
+          ],
+          "hex": "#1a1208"
+        }
+      }
+    },
+    "lua": {
+      "$type": "color",
+      "$description": "Xanh lúa: young rice green.",
+      "50": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9451,
+            0.9647,
+            0.9176
+          ],
+          "hex": "#f1f6ea"
+        }
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8392,
+            0.8941,
+            0.7765
+          ],
+          "hex": "#d6e4c6"
+        }
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.698,
+            0.8235,
+            0.6
+          ],
+          "hex": "#b2d299"
+        }
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5608,
+            0.7529,
+            0.4157
+          ],
+          "hex": "#8fc06a"
+        }
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4784,
+            0.6627,
+            0.349
+          ],
+          "hex": "#7aa959"
+        }
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3961,
+            0.5765,
+            0.2863
+          ],
+          "hex": "#659349"
+        }
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3176,
+            0.4902,
+            0.2235
+          ],
+          "hex": "#517d39"
+        }
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2392,
+            0.4078,
+            0.1608
+          ],
+          "hex": "#3d6829"
+        }
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1843,
+            0.2941,
+            0.1333
+          ],
+          "hex": "#2f4b22"
+        }
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1294,
+            0.1882,
+            0.102
+          ],
+          "hex": "#21301a"
+        }
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0667,
+            0.102,
+            0.0471
+          ],
+          "hex": "#111a0c"
+        }
+      }
+    },
+    "cham": {
+      "$type": "color",
+      "$description": "Chàm: indigo dye and blue-and-white ceramics.",
+      "50": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9333,
+            0.9529,
+            0.9725
+          ],
+          "hex": "#eef3f8"
+        }
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8235,
+            0.8745,
+            0.9137
+          ],
+          "hex": "#d2dfe9"
+        }
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6745,
+            0.7922,
+            0.898
+          ],
+          "hex": "#accae5"
+        }
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5255,
+            0.7059,
+            0.8784
+          ],
+          "hex": "#86b4e0"
+        }
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4235,
+            0.5922,
+            0.7569
+          ],
+          "hex": "#6c97c1"
+        }
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3216,
+            0.4784,
+            0.6431
+          ],
+          "hex": "#527aa4"
+        }
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2275,
+            0.3725,
+            0.5294
+          ],
+          "hex": "#3a5f87"
+        }
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1333,
+            0.2706,
+            0.4196
+          ],
+          "hex": "#22456b"
+        }
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1098,
+            0.2078,
+            0.3137
+          ],
+          "hex": "#1c3550"
+        }
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0824,
+            0.1451,
+            0.2118
+          ],
+          "hex": "#152536"
+        }
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0431,
+            0.0824,
+            0.1255
+          ],
+          "hex": "#0b1520"
+        }
+      }
+    },
+    "sen": {
+      "$type": "color",
+      "$description": "Hồng sen: lotus pink.",
+      "50": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9843,
+            0.9451,
+            0.9608
+          ],
+          "hex": "#fbf1f5"
+        }
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.949,
+            0.8588,
+            0.8941
+          ],
+          "hex": "#f2dbe4"
+        }
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9412,
+            0.7176,
+            0.8
+          ],
+          "hex": "#f0b7cc"
+        }
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9216,
+            0.5765,
+            0.7059
+          ],
+          "hex": "#eb93b4"
+        }
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.851,
+            0.4902,
+            0.6275
+          ],
+          "hex": "#d97da0"
+        }
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7804,
+            0.4078,
+            0.549
+          ],
+          "hex": "#c7688c"
+        }
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7059,
+            0.3255,
+            0.4745
+          ],
+          "hex": "#b45379"
+        }
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6353,
+            0.2392,
+            0.4
+          ],
+          "hex": "#a23d66"
+        }
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4235,
+            0.1686,
+            0.2706
+          ],
+          "hex": "#6c2b45"
+        }
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2275,
+            0.102,
+            0.149
+          ],
+          "hex": "#3a1a26"
+        }
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1176,
+            0.051,
+            0.0784
+          ],
+          "hex": "#1e0d14"
+        }
+      }
+    },
+    "gach": {
+      "$type": "color",
+      "$description": "Gạch nung: fired brick. Used for danger, kept apart from the brand red.",
+      "50": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9882,
+            0.9451,
+            0.9176
+          ],
+          "hex": "#fcf1ea"
+        }
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9647,
+            0.8627,
+            0.8039
+          ],
+          "hex": "#f6dccd"
+        }
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9686,
+            0.749,
+            0.6314
+          ],
+          "hex": "#f7bfa1"
+        }
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9608,
+            0.6353,
+            0.451
+          ],
+          "hex": "#f5a273"
+        }
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8039,
+            0.5098,
+            0.349
+          ],
+          "hex": "#cd8259"
+        }
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6549,
+            0.3882,
+            0.251
+          ],
+          "hex": "#a76340"
+        }
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5098,
+            0.2745,
+            0.1569
+          ],
+          "hex": "#824628"
+        }
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3725,
+            0.1647,
+            0.0627
+          ],
+          "hex": "#5f2a10"
+        }
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.302,
+            0.1412,
+            0.0667
+          ],
+          "hex": "#4d2411"
+        }
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2314,
+            0.1137,
+            0.0627
+          ],
+          "hex": "#3b1d10"
+        }
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1216,
+            0.0588,
+            0.0275
+          ],
+          "hex": "#1f0f07"
+        }
+      }
+    },
+    "bich": {
+      "$type": "color",
+      "$description": "Ngọc bích: jade teal. The cyan of terminal and editor themes.",
+      "50": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9294,
+            0.9647,
+            0.9569
+          ],
+          "hex": "#edf6f4"
+        }
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8118,
+            0.902,
+            0.8824
+          ],
+          "hex": "#cfe6e1"
+        }
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6549,
+            0.8353,
+            0.8078
+          ],
+          "hex": "#a7d5ce"
+        }
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4863,
+            0.7686,
+            0.7333
+          ],
+          "hex": "#7cc4bb"
+        }
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3961,
+            0.6667,
+            0.6353
+          ],
+          "hex": "#65aaa2"
+        }
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.302,
+            0.5647,
+            0.5373
+          ],
+          "hex": "#4d9089"
+        }
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2157,
+            0.4667,
+            0.4471
+          ],
+          "hex": "#377772"
+        }
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1216,
+            0.3725,
+            0.3569
+          ],
+          "hex": "#1f5f5b"
+        }
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.098,
+            0.2784,
+            0.2627
+          ],
+          "hex": "#194743"
+        }
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0706,
+            0.1882,
+            0.1765
+          ],
+          "hex": "#12302d"
+        }
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0392,
+            0.102,
+            0.0941
+          ],
+          "hex": "#0a1a18"
+        }
+      }
+    },
+    "paper": {
+      "$type": "color",
+      "$description": "Fixed light and dark, for text on photos and modal backdrops; never switch with the theme.",
+      "snow": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9686,
+            0.9569,
+            0.9255
+          ],
+          "hex": "#f7f4ec"
+        }
+      },
+      "scrim": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0706,
+            0.0353,
+            0.0392
+          ],
+          "hex": "#12090a"
+        }
+      }
+    }
+  },
+  "space": {
+    "$type": "dimension",
+    "$description": "4px grid.",
+    "1": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "2": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "3": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "4": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "5": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "6": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      }
+    },
+    "7": {
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      }
+    },
+    "8": {
+      "$value": {
+        "value": 64,
+        "unit": "px"
+      }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "sm": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Tags, small controls."
+    },
+    "md": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Buttons, inputs."
+    },
+    "lg": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Cards and dialogs, like a lacquer tray."
+    },
+    "pill": {
+      "$value": {
+        "value": 999,
+        "unit": "px"
+      },
+      "$description": "Switches, pills."
+    },
+    "seal": {
+      "$value": {
+        "value": 3,
+        "unit": "px"
+      },
+      "$description": "Seals (con triện): almost square."
+    }
+  },
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "display": {
+        "$value": [
+          "Alegreya",
+          "Alegreya Variable",
+          "Noto Serif",
+          "Georgia",
+          "serif"
+        ],
+        "$description": "Headings, covers, greetings. Calligraphic serif."
+      },
+      "sans": {
+        "$value": [
+          "Be Vietnam Pro",
+          "system-ui",
+          "sans-serif"
+        ],
+        "$description": "All interface text. Drawn for Vietnamese."
+      },
+      "mono": {
+        "$value": [
+          "JetBrains Mono",
+          "ui-monospace",
+          "monospace"
+        ]
+      }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "regular": {
+        "$value": 400
+      },
+      "medium": {
+        "$value": 500
+      },
+      "semibold": {
+        "$value": 600
+      },
+      "bold": {
+        "$value": 700
+      }
+    },
+    "size": {
+      "$type": "dimension",
+      "display-xl": {
+        "$value": {
+          "value": 56,
+          "unit": "px"
+        }
+      },
+      "display": {
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        }
+      },
+      "title": {
+        "$value": {
+          "value": 28,
+          "unit": "px"
+        }
+      },
+      "heading": {
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        }
+      },
+      "body-lg": {
+        "$value": {
+          "value": 17,
+          "unit": "px"
+        }
+      },
+      "body": {
+        "$value": {
+          "value": 15,
+          "unit": "px"
+        }
+      },
+      "small": {
+        "$value": {
+          "value": 13,
+          "unit": "px"
+        }
+      },
+      "label": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      }
+    },
+    "line-height": {
+      "$type": "number",
+      "$description": "Generous: stacked Vietnamese marks (Ặ, Ễ, Ở) need room above the line.",
+      "tight": {
+        "$value": 1.2
+      },
+      "normal": {
+        "$value": 1.6
+      },
+      "relaxed": {
+        "$value": 1.7
+      }
+    }
+  },
+  "opacity": {
+    "$type": "number",
+    "pattern-quiet": {
+      "$value": 0.1,
+      "$description": "Motif behind text."
+    },
+    "pattern-bold": {
+      "$value": 0.35,
+      "$description": "Motif as pure decoration."
+    }
+  },
+  "duration": {
+    "$type": "duration",
+    "fast": {
+      "$value": {
+        "value": 150,
+        "unit": "ms"
+      }
+    },
+    "normal": {
+      "$value": {
+        "value": 200,
+        "unit": "ms"
+      }
+    },
+    "bloom": {
+      "$value": {
+        "value": 2400,
+        "unit": "ms"
+      },
+      "$description": "The lotus opens into place once."
+    }
+  },
+  "size": {
+    "$type": "dimension",
+    "$description": "Control heights. Keep touch targets at least 44px with padding around small controls.",
+    "control-sm": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      }
+    },
+    "control-md": {
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      }
+    },
+    "control-lg": {
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      }
+    }
+  },
+  "layer": {
+    "$type": "number",
+    "$description": "Stacking order (z-index) of floating layers: a later layer sits on top, so a menu or tooltip opened inside a dialog shows above it. Native <dialog> and popover use the browser's top layer and need none.",
+    "raised": {
+      "$value": 1,
+      "$description": "A control over its neighbours in a Join or ToggleGroup while focused or hovered, so its border and focus ring show."
+    },
+    "overlay": {
+      "$value": 100,
+      "$description": "Dialog, drawer and their dim layer."
+    },
+    "popover": {
+      "$value": 200,
+      "$description": "Popover and dropdown menu."
+    },
+    "tooltip": {
+      "$value": 300,
+      "$description": "Tooltip."
+    },
+    "toast": {
+      "$value": 400,
+      "$description": "Toasts, above everything."
+    }
+  },
+  "mai": {
+    "$description": "Mái đình: the shape language of the village communal house. Theme-independent; masks are drawn in black and take their colour from the element's background.",
+    "radius": {
+      "$description": "Eave corners (đầu đao): top-left and bottom-right large, the other two small. Read as border-radius: top-left, top-right, bottom-right, bottom-left.",
+      "xs": {
+        "$value": "4px 1px 4px 1px",
+        "$description": "Marks up to 16px tall: a badge dot, a slider track."
+      },
+      "sm": {
+        "$value": "8px 2px 8px 2px",
+        "$description": "Controls up to 36px tall: small buttons, tags, checkboxes, switches, page links."
+      },
+      "md": {
+        "$value": "16px 3px 16px 3px / 13px 3px 13px 3px",
+        "$description": "40px controls: buttons, inputs, selects."
+      },
+      "lg": {
+        "$value": "32px 6px 32px 6px / 26px 6px 26px 6px",
+        "$description": "Cards and dialogs."
+      }
+    },
+    "hoathi": {
+      "$value": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 7.2C10.6 6.6 10.7 2.9 8 1.4 5.3 2.9 5.4 6.6 8 7.2ZM8.8 8C9.4 10.6 13.1 10.7 14.6 8 13.1 5.3 9.4 5.4 8.8 8ZM8 8.8C5.4 9.4 5.3 13.1 8 14.6 10.7 13.1 10.6 9.4 8 8.8ZM7.2 8C6.6 5.4 2.9 5.3 1.4 8 2.9 10.7 6.6 10.6 7.2 8Z'/%3E%3C/svg%3E\")",
+      "$description": "Hoa thị of the lattice window, as a mask: the chosen radio, a switch that is on."
+    },
+    "tip-l": {
+      "$value": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10' viewBox='0 0 14 10'%3E%3Cpath d='M14 8.6C8 8.6 4.4 7 2.6 3.2 2.2 2.3 1.4 1.6.6 1.8' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E\")",
+      "$description": "Left curled tip of a roof line (mask, 14×10)."
+    },
+    "tip-r": {
+      "$value": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10' viewBox='0 0 14 10'%3E%3Cpath d='M0 8.6C6 8.6 9.6 7 11.4 3.2 11.8 2.3 12.6 1.6 13.4 1.8' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E\")",
+      "$description": "Right curled tip of a roof line (mask, 14×10)."
+    },
+    "roof": {
+      "$value": "{mai.tip-l} left bottom / 14px 10px no-repeat, {mai.tip-r} right bottom / 14px 10px no-repeat, linear-gradient(black, black) center bottom 0.2px / calc(100% - 27px) 2.4px no-repeat",
+      "$description": "A roof line with curled tips, as a mask list: crowns alerts and dialogs, marks the chosen tab. Give the element a height of 10px."
+    },
+    "scale": {
+      "$value": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M0 12A12 12 0 0 0 24 12M-12 0A12 12 0 0 0 12 0M12 0A12 12 0 0 0 36 0M-12 24A12 12 0 0 0 12 24M12 24A12 12 0 0 0 36 24' fill='none' stroke='black' stroke-width='1.4'/%3E%3C/svg%3E\")",
+      "$description": "Fish-scale roof tiles (ngói vảy cá), a 24×24 mask tile: the edge of card bands."
+    }
+  }
+}

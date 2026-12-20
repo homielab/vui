@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tag",
+  "title": "Tag",
+  "description": "One or two words of status; the tone carries meaning.",
+  "registryDependencies": [
+    "@vui/vui-lib"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/tag.tsx",
+      "content": "import type { ComponentProps } from 'react'\n\nimport { cx } from '@/registry/vui/lib/vui'\n\nexport interface TagProps extends ComponentProps<'span'> {\n  /** The tone carries meaning: success = done/on, accent = needs attention or premium, info, danger, highlight = special occasion. */\n  tone?: 'neutral' | 'primary' | 'accent' | 'success' | 'info' | 'highlight' | 'danger'\n}\n\nexport function Tag({ tone = 'neutral', className, ...props }: TagProps) {\n  return (\n    <span\n      className={cx('vui-tag', className)}\n      data-tone={tone === 'neutral' ? undefined : tone}\n      {...props}\n    />\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

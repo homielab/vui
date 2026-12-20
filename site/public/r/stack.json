@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stack",
+  "title": "Stack",
+  "description": "Lays a few things one over the next, the first on top, keeping the reading order.",
+  "registryDependencies": [
+    "@vui/vui-lib"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/stack.tsx",
+      "content": "import type { ComponentProps, CSSProperties } from 'react'\n\nimport { cx } from '@/registry/vui/lib/vui'\n\nexport interface StackProps extends ComponentProps<'div'> {\n  /** The side where the ones underneath show. Default 'down'. */\n  direction?: 'down' | 'up' | 'end' | 'start'\n  /** How much of each one underneath shows, as a CSS length. Default var(--vui-space-2). */\n  offset?: string\n}\n\n/** Lays its children one over the next, the first on top; reading order stays first to last. */\nexport function Stack({ direction = 'down', offset, className, style, ...props }: StackProps) {\n  return (\n    <div\n      className={cx('vui-stack', className)}\n      data-direction={direction === 'down' ? undefined : direction}\n      style={offset ? ({ '--vui-stack-offset': offset, ...style } as CSSProperties) : style}\n      {...props}\n    />\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

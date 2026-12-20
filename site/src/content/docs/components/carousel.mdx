@@ -1,0 +1,111 @@
+---
+title: "Carousel"
+description: "Một dải ảnh hay thẻ cuộn ngang, mỗi lần một tấm; không bao giờ tự chạy."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Carousel không có hiện vật riêng: mỗi tấm mang góc mái của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component) như Card, các chấm vị trí là những ô nhỏ cùng góc ấy. Chấm của tấm đang xem đặc và dài hơn, nên không chỉ khác màu. Dải không tự chạy: người xem tự vuốt, cuộn hay bấm.
+
+export const wire = `for (const carousel of document.querySelectorAll('.vui-carousel:not([data-wired])')) {
+  carousel.dataset.wired = ''
+  const track = carousel.querySelector('.vui-carousel-track')
+  const slides = [...track.children]
+  const dots = [...carousel.querySelectorAll('.vui-carousel-dot')]
+  const prev = carousel.querySelector('.vui-carousel-prev')
+  const next = carousel.querySelector('.vui-carousel-next')
+  let current = 0
+  const go = (i) => slides[i]?.scrollIntoView({ block: 'nearest', inline: 'start' })
+  const show = (i) => {
+    current = i
+    dots.forEach((dot, n) => dot.setAttribute('aria-current', String(n === i)))
+    prev.setAttribute('aria-disabled', String(i === 0))
+    next.setAttribute('aria-disabled', String(i === slides.length - 1))
+  }
+  prev.addEventListener('click', () => go(current - 1))
+  next.addEventListener('click', () => go(current + 1))
+  dots.forEach((dot, n) => dot.addEventListener('click', () => go(n)))
+  const seen = new IntersectionObserver(
+    (entries) => entries.forEach((entry) => entry.isIntersecting && show(slides.indexOf(entry.target))),
+    { root: track, threshold: 0.6 }
+  )
+  slides.forEach((slide) => seen.observe(slide))
+  carousel.querySelector('.vui-carousel-controls').hidden = false
+}`
+
+<Preview stack script={wire} code={`<section class="vui-carousel" aria-roledescription="carousel" aria-label="Cảnh và vật" style="max-inline-size: 26rem">
+  <div class="vui-carousel-track" tabindex="0">
+    <div class="vui-carousel-slide" role="group" aria-roledescription="slide" aria-label="1 trên 3">
+      <img src="/origins/lua-mu-cang-chai.webp" width="960" height="720" alt="Ruộng bậc thang lúa non xanh uốn theo sườn núi, xa xa có nhà sàn">
+      <p class="vui-carousel-caption">Lúa non ở Mù Cang Chải. Ảnh: Tiên Ông, CC BY-SA 3.0, Wikimedia Commons</p>
+    </div>
+    <div class="vui-carousel-slide" role="group" aria-roledescription="slide" aria-label="2 trên 3">
+      <img src="/origins/sen.webp" width="1078" height="799" loading="lazy" alt="Một bông sen hồng hé nở, cánh trắng chuyển hồng ở đầu, nền lá sen xanh sẫm">
+      <p class="vui-carousel-caption">Sen hồng. Ảnh: Vũ Hùng, CC BY-SA 3.0, Wikimedia Commons</p>
+    </div>
+    <div class="vui-carousel-slide" role="group" aria-roledescription="slide" aria-label="3 trên 3">
+      <img src="/origins/bich-nho-que.webp" width="800" height="1067" loading="lazy" alt="Sông Nho Quế xanh ngọc chảy giữa hai vách đá dựng đứng của hẻm Tu Sản, một con thuyền nhỏ ở xa">
+      <p class="vui-carousel-caption">Sông Nho Quế. Ảnh: Nguyen Huy Hoang, Unsplash</p>
+    </div>
+  </div>
+  <div class="vui-carousel-controls" hidden>
+    <button class="vui-btn vui-carousel-prev" data-variant="secondary" data-icon type="button" aria-label="Ảnh trước"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="vui-carousel-dots" role="group" aria-label="Chọn ảnh">
+      <button class="vui-carousel-dot" type="button" aria-label="Ảnh 1" aria-current="true"></button>
+      <button class="vui-carousel-dot" type="button" aria-label="Ảnh 2"></button>
+      <button class="vui-carousel-dot" type="button" aria-label="Ảnh 3"></button>
+    </div>
+    <button class="vui-btn vui-carousel-next" data-variant="secondary" data-icon type="button" aria-label="Ảnh sau"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</section>`} />
+
+### Tấm sau ló ra
+
+`--vui-carousel-size` là bề rộng một tấm. Dưới 100% thì tấm kế bên ló ra, báo rằng còn nữa. Không có script, dải vẫn cuộn được bằng vuốt, thanh cuộn và phím mũi tên.
+
+<Preview stack code={`<section class="vui-carousel" aria-roledescription="carousel" aria-label="Việc họ trong năm" style="--vui-carousel-size: 70%; max-inline-size: 26rem">
+  <div class="vui-carousel-track" tabindex="0">
+    <div class="vui-carousel-slide" role="group" aria-roledescription="slide" aria-label="1 trên 3">
+      <div class="vui-card-body"><strong>Chạp mộ</strong><p>Rằm tháng Chạp, con cháu về sửa sang mộ tổ.</p></div>
+    </div>
+    <div class="vui-carousel-slide" role="group" aria-roledescription="slide" aria-label="2 trên 3">
+      <div class="vui-card-body"><strong>Giỗ tổ</strong><p>Mười hai tháng Giêng, họp mặt ở nhà thờ họ.</p></div>
+    </div>
+    <div class="vui-carousel-slide" role="group" aria-roledescription="slide" aria-label="3 trên 3">
+      <div class="vui-card-body"><strong>Khuyến học</strong><p>Tháng Tám, trao thưởng cho các cháu học giỏi.</p></div>
+    </div>
+  </div>
+</section>`} />
+
+## Hướng dẫn
+
+- Vùng ngoài là `<section aria-roledescription="carousel" aria-label="…">`; mỗi tấm là `role="group" aria-roledescription="slide"` với tên "n trên tổng" (`aria-label="2 trên 3"`).
+- Dải `vui-carousel-track` có `tabindex="0"` để bàn phím cuộn được: Tab tới, rồi ← →. Nút trước / sau và các chấm là `<button>` thật.
+- Hàng nút `vui-carousel-controls` để `hidden` trong HTML; script bỏ `hidden` khi chạy, nên không có script thì không có nút chết. Khi hàng nút hiện, thanh cuộn ẩn đi.
+- Chấm của tấm đang xem mang `aria-current="true"`. Ở hai đầu, nút trước / sau mang `aria-disabled="true"` và vẫn giữ focus.
+- Không tự chuyển tấm. Nội dung ai cũng cần thấy thì đừng giấu trong tấm thứ hai trở đi: nhiều người không cuộn tới.
+- Chuyển động cuộn mượt tắt theo `prefers-reduced-motion`.
+- Ảnh từ tấm thứ hai dùng `loading="lazy"`; ghi nguồn ảnh trong `vui-carousel-caption`.
+- Vài ảnh của cùng một thứ trong khung nhỏ: [Hover gallery](/components/hover-gallery/). Danh sách dài: [Pagination](/components/pagination/).
+
+## React
+
+```tsx
+import { Carousel, CarouselCaption } from '@/components/ui/carousel'
+
+<Carousel label='Cảnh và vật'>
+  <>
+    <img src='/origins/sen.webp' alt='Một bông sen hồng hé nở' />
+    <CarouselCaption>Sen hồng. Ảnh: Vũ Hùng, CC BY-SA 3.0</CarouselCaption>
+  </>
+  <img src='/origins/lua-mu-cang-chai.webp' alt='Ruộng bậc thang lúa non' />
+</Carousel>
+```
+
+- `label` (tên vùng), mỗi con là một tấm; `slideSize` (ví dụ `'80%'`); `labels` để đổi chữ: `previous`, `next`, `pick`, `slide(n, total)`, `dot(n)`.
+- Nút và chấm tự hiện sau khi trang chạy script; chỉ một tấm thì không có.
+
+Cài: `npx shadcn add @vui/carousel`. Xem [React](/react/).
+
+<PropsTable name="carousel" />

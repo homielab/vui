@@ -1,0 +1,53 @@
+---
+title: "Fieldset"
+description: "Fieldset groups related form fields under one heading, read out by screen readers."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+Groups related fields under one heading.
+
+<Preview stack code={`<fieldset class="vui-fieldset">
+  <legend class="vui-legend">Remind me before a memorial day</legend>
+  <label class="vui-check"><input class="vui-checkbox" type="checkbox" checked> <span>1 week</span></label>
+  <label class="vui-check"><input class="vui-checkbox" type="checkbox" checked> <span>1 day</span></label>
+  <label class="vui-check"><input class="vui-checkbox" type="checkbox"> <span>That morning</span></label>
+</fieldset>
+<fieldset class="vui-fieldset" data-invalid aria-describedby="channel-error">
+  <legend class="vui-legend">Remind me by</legend>
+  <label class="vui-check"><input class="vui-checkbox" type="checkbox"> <span>Email</span></label>
+  <label class="vui-check"><input class="vui-checkbox" type="checkbox"> <span>Text message</span></label>
+  <div class="vui-hint" id="channel-error">Choose at least one.</div>
+</fieldset>`} />
+
+## Guidelines
+
+- Checkboxes that answer one question, or a part of a long form (Personal details, Contact).
+- Screen readers read the `legend` before each field in the group: keep it short.
+- A note for the whole group: a `.vui-hint` at the end, linked with `aria-describedby` on the `<fieldset>`.
+- An error of the whole group (nothing chosen, two fields that don't match): add `data-invalid` to the `<fieldset>`; the `.vui-hint` turns to the danger colour with a warning mark. An error of one field stays on that field.
+
+## React
+
+```tsx
+import { Checkbox } from '@/components/ui/checkbox'
+import { Fieldset } from '@/components/ui/fieldset'
+
+<Fieldset legend='Remind me before a memorial day'>
+  <Checkbox label='1 week' name='remind' value='7' defaultChecked />
+  <Checkbox label='1 day' name='remind' value='1' defaultChecked />
+</Fieldset>
+
+<Fieldset legend='Remind me by' hint='You can choose both.' error={none && 'Choose at least one.'}>
+  <Checkbox label='Email' name='channel' value='email' />
+  <Checkbox label='Text message' name='channel' value='sms' />
+</Fieldset>
+```
+
+- `hint`: a note under the fields. `error` replaces the `hint` and is read out when it appears (`role='alert'`); both are linked to the group with `aria-describedby`.
+- `orientation='horizontal'` lays the fields out in a row; other `<fieldset>` props (such as `disabled`) and `ref` go to it.
+
+Install: `npx shadcn add @vui/fieldset`. See [React](/en/react/).
+
+<PropsTable name="fieldset" lang="en" />

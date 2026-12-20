@@ -1,0 +1,53 @@
+---
+title: "Fieldset"
+description: "Fieldset gom các trường liên quan của biểu mẫu dưới một tiêu đề nhóm."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Gom các trường liên quan dưới một tiêu đề nhóm.
+
+<Preview stack code={`<fieldset class="vui-fieldset">
+  <legend class="vui-legend">Nhắc trước ngày giỗ</legend>
+  <label class="vui-check"><input class="vui-checkbox" type="checkbox" checked> <span>1 tuần</span></label>
+  <label class="vui-check"><input class="vui-checkbox" type="checkbox" checked> <span>1 ngày</span></label>
+  <label class="vui-check"><input class="vui-checkbox" type="checkbox"> <span>Sáng hôm đó</span></label>
+</fieldset>
+<fieldset class="vui-fieldset" data-invalid aria-describedby="kenh-loi">
+  <legend class="vui-legend">Nhận nhắc qua</legend>
+  <label class="vui-check"><input class="vui-checkbox" type="checkbox"> <span>Email</span></label>
+  <label class="vui-check"><input class="vui-checkbox" type="checkbox"> <span>Tin nhắn</span></label>
+  <div class="vui-hint" id="kenh-loi">Chọn ít nhất một kênh.</div>
+</fieldset>`} />
+
+## Hướng dẫn
+
+- Nhóm checkbox trả lời cùng một câu hỏi, hoặc một phần của biểu mẫu dài (Thông tin cá nhân, Liên lạc).
+- `legend` được trình đọc màn hình đọc trước mỗi trường trong nhóm: viết ngắn.
+- Ghi chú cho cả nhóm: một `.vui-hint` ở cuối, nối bằng `aria-describedby` trên `<fieldset>`.
+- Lỗi của cả nhóm (chưa chọn gì, hai trường không khớp): thêm `data-invalid` lên `<fieldset>`; `.vui-hint` chuyển màu lỗi kèm dấu cảnh báo. Lỗi của một trường thì để ở trường đó.
+
+## React
+
+```tsx
+import { Checkbox } from '@/components/ui/checkbox'
+import { Fieldset } from '@/components/ui/fieldset'
+
+<Fieldset legend='Nhắc trước ngày giỗ'>
+  <Checkbox label='1 tuần' name='remind' value='7' defaultChecked />
+  <Checkbox label='1 ngày' name='remind' value='1' defaultChecked />
+</Fieldset>
+
+<Fieldset legend='Nhận nhắc qua' hint='Có thể chọn cả hai.' error={none && 'Chọn ít nhất một kênh.'}>
+  <Checkbox label='Email' name='channel' value='email' />
+  <Checkbox label='Tin nhắn' name='channel' value='sms' />
+</Fieldset>
+```
+
+- `hint`: ghi chú dưới các trường. `error` thay cho `hint`, được đọc lên khi xuất hiện (`role='alert'`); cả hai tự nối với nhóm qua `aria-describedby`.
+- `orientation='horizontal'` xếp các trường thành hàng; các prop khác của `<fieldset>` (như `disabled`) và `ref` đi thẳng tới nó.
+
+Cài: `npx shadcn add @vui/fieldset`. Xem [React](/react/).
+
+<PropsTable name="fieldset" />

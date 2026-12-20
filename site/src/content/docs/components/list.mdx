@@ -1,0 +1,90 @@
+---
+title: "List"
+description: "Danh sách hàng: avatar hoặc icon, tên và dòng phụ, một giá trị hay nút ở cuối; hàng có thể là link hoặc nút."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+List không có hiện vật riêng: nó theo [Mái đình](/origins/#mái-đình-thành-hình-dáng-component) như mọi component khác. Các hàng xếp dưới nhau, ngăn bằng một vạch mảnh, gợi các lớp ngói trên mái đình; khay chứa có góc đầu đao. Hàng đang mở mang một thanh xà đỏ son ở đầu, giống xà dưới các nút nổi. Đây là cách điệu, không chép một vật có thật.
+
+<Preview code={`<ul class="vui-list" aria-label="Con cháu đời thứ tư" style="max-inline-size: 26rem">
+  <li class="vui-list-item">
+    <span class="vui-list-start"><span class="vui-avatar" data-hue="son" role="img" aria-label="Nguyễn Văn An">A</span></span>
+    <span class="vui-list-body"><span class="vui-list-title">Nguyễn Văn An</span><span class="vui-list-subtitle">Chi trưởng, Hà Nội</span></span>
+    <span class="vui-list-end">1948</span>
+  </li>
+  <li class="vui-list-item">
+    <span class="vui-list-start"><span class="vui-avatar" data-hue="cham" role="img" aria-label="Nguyễn Thị Lan">L</span></span>
+    <span class="vui-list-body"><span class="vui-list-title">Nguyễn Thị Lan</span><span class="vui-list-subtitle">Chi hai, Nam Định</span></span>
+    <span class="vui-list-end">1952</span>
+  </li>
+  <li class="vui-list-item">
+    <span class="vui-list-start"><span class="vui-avatar" data-hue="lua" role="img" aria-label="Nguyễn Văn Bình">B</span></span>
+    <span class="vui-list-body"><span class="vui-list-title">Nguyễn Văn Bình</span><span class="vui-list-subtitle">Chi ba, Huế</span></span>
+    <span class="vui-list-end"><button class="vui-btn" data-variant="secondary" data-size="sm" type="button">Mời giỗ</button></span>
+  </li>
+</ul>`} />
+
+### Hàng bấm được
+
+Cả hàng là một link (hoặc một nút): bấm chỗ nào trên hàng cũng được, Tab đi qua từng hàng.
+
+<Preview code={`<ul class="vui-list" aria-label="Việc chuẩn bị Tết" style="max-inline-size: 26rem">
+  <li><a class="vui-list-item" href="#" aria-current="page">
+    <span class="vui-list-body"><span class="vui-list-title">Gói bánh chưng</span><span class="vui-list-subtitle">28 Tết, ở nhà bác cả</span></span>
+    <span class="vui-list-end">40 chiếc</span>
+    <svg class="vui-list-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a></li>
+  <li><a class="vui-list-item" href="#">
+    <span class="vui-list-body"><span class="vui-list-title">Dọn bàn thờ</span><span class="vui-list-subtitle">Sau lễ ông Công ông Táo</span></span>
+    <svg class="vui-list-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a></li>
+  <li><a class="vui-list-item" href="#">
+    <span class="vui-list-body"><span class="vui-list-title">Mua hoa đào</span><span class="vui-list-subtitle">Chợ hoa Quảng Bá</span></span>
+    <svg class="vui-list-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a></li>
+</ul>`} />
+
+### Không khay, có thứ tự
+
+<Preview code={`<ol class="vui-list" data-variant="plain" aria-label="Thứ tự dâng hương" style="max-inline-size: 26rem">
+  <li class="vui-list-item">
+    <span class="vui-list-body"><span class="vui-list-title">Trưởng họ</span><span class="vui-list-subtitle">Đọc văn khấn</span></span>
+  </li>
+  <li class="vui-list-item">
+    <span class="vui-list-body"><span class="vui-list-title">Các chi theo thứ bậc</span></span>
+  </li>
+  <li class="vui-list-item">
+    <span class="vui-list-body"><span class="vui-list-title">Con cháu</span></span>
+  </li>
+</ol>`} />
+
+## Hướng dẫn
+
+- `<ul class="vui-list">`, hoặc `<ol>` khi thứ tự có nghĩa (thứ hạng, lượt). Trang có nhiều danh sách thì đặt tên bằng `aria-label`.
+- Mỗi hàng là `<li class="vui-list-item">` gồm `vui-list-start` (avatar, icon), `vui-list-body` với `vui-list-title` và `vui-list-subtitle`, `vui-list-end` (giá trị, nút).
+- Cả hàng bấm được: `<li><a class="vui-list-item" href="…">` hoặc `<li><button class="vui-list-item" type="button">`. Khi đó trong hàng không được có link hay nút khác; hàng nào cần nút riêng ở cuối thì để hàng ấy là hàng thường.
+- Hàng của trang đang mở: `aria-current="page"` trên hàng (link, nút hay `<li>` thường), thêm thanh xà đỏ son ở đầu và tên đậm.
+- Link chưa mở được: bỏ `href`, thêm `role="link" aria-disabled="true"` (chữ mờ, không bấm được, không nằm trong thứ tự Tab). Nút thì dùng `disabled`.
+- `<svg class="vui-list-chevron" aria-hidden="true">` ở cuối hàng mở sang trang khác; tự lật khi trang viết từ phải sang trái.
+- `data-variant="plain"`: bỏ khay, chỉ còn các hàng và vạch chia, khi danh sách đã nằm trong một Card.
+
+## React
+
+```tsx
+import { List, ListItem } from '@/components/ui/list'
+
+<List aria-label='Việc chuẩn bị Tết'>
+  <ListItem title='Gói bánh chưng' subtitle='28 Tết' end='40 chiếc' href='/viec/banh-chung' chevron current />
+  <ListItem title='Dọn bàn thờ' onClick={open} />
+  <ListItem start={<Avatar name='Nguyễn Văn An' />} title='Nguyễn Văn An' end='1948' />
+</List>
+```
+
+- `List`: `ordered` (dùng `<ol>`), `variant` `'tray'` (mặc định) hoặc `'plain'`; các props khác vào thẻ danh sách.
+- `ListItem`: `title`, `subtitle`, `start`, `end`, `current`, `chevron` (mũi tên ở cuối hàng mở sang trang khác). Có `href` thì hàng là link, có `onClick` thì là nút. `disabled`: nút bị tắt; link mất `href`, mang `aria-disabled` và không nhận click. Link của router đặt trong `render`: `<ListItem render={<NextLink href='/an' />} title='An' />`.
+
+Cài: `npx shadcn add @vui/list`. Xem [React](/react/).
+
+<PropsTable name="list" />

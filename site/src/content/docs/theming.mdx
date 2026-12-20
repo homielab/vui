@@ -1,0 +1,96 @@
+---
+title: "Sáng và tối"
+description: "Chế độ Men ngọc và Sơn mài, script chống nháy, Next.js, ghi đè và màu cứng."
+---
+
+import Preview from '../../components/Preview.astro'
+
+`dist/tokens.css` định nghĩa token ngữ nghĩa ba lần:
+
+1. `:root, [data-theme='light']`: Men ngọc.
+2. `[data-theme='dark']`: Sơn mài.
+3. `@media (prefers-color-scheme: dark)` khi trang không đặt theme: theo hệ điều hành.
+
+Thêm nữa, `@media (prefers-contrast: more)` đẩy chữ phụ và đường kẻ lên mức đậm.
+
+Một vùng có thể có theme riêng: `<section data-theme="dark">`.
+
+<Preview code={`<div class="vui-card" style="padding:16px;max-width:260px"><span class="vui-seal" data-size="sm" aria-hidden="true"><span>1</span></span> <strong>Cùng một mã</strong><p class="vui-card-text">Hai theme, chỉ khác data-theme.</p></div>`} />
+
+## Nhớ lựa chọn, không nháy
+
+Đặt script này trong `<head>`, trước khi trang hiển thị:
+
+```html
+<script>
+  ;(function () {
+    try {
+      var t = localStorage.getItem('vui-theme')
+      if (t !== 'light' && t !== 'dark') {
+        t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      }
+      document.documentElement.dataset.theme = t
+    } catch (e) {}
+  })()
+</script>
+```
+
+Đổi theme: `document.documentElement.dataset.theme = 'dark'` và lưu `localStorage.setItem('vui-theme', 'dark')`. Component `ThemeToggle` và hàm `setTheme` làm cả hai; `setTheme('system')` quên lựa chọn và theo hệ điều hành.
+
+## Next.js (App Router)
+
+```tsx title="app/layout.tsx"
+import { Alegreya, Be_Vietnam_Pro } from 'next/font/google'
+
+import { THEME_INIT_SCRIPT } from '@/lib/vui'
+import './globals.css'
+
+const sans = Be_Vietnam_Pro({ subsets: ['latin', 'vietnamese'], weight: ['400', '600'], variable: '--font-sans-vn' })
+const display = Alegreya({ subsets: ['latin', 'vietnamese'], variable: '--font-display-vn' })
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang='vi' suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className={`${sans.variable} ${display.variable}`}>{children}</body>
+    </html>
+  )
+}
+```
+
+```css title="app/globals.css"
+@layer theme, base, vui, components, utilities;
+@import 'tailwindcss';
+@import '@homielab/vui/vui.css';
+@import '@homielab/vui/patterns.css';
+@import '@homielab/vui/tailwind.css';
+
+:root {
+  --vui-font-family-sans: var(--font-sans-vn), system-ui, sans-serif;
+  --vui-font-family-display: var(--font-display-vn), Georgia, serif;
+}
+```
+
+## Ghi đè
+
+CSS của Vietnam UI nằm trong `@layer vui.base, vui.components`. Style của bạn ngoài layer luôn thắng, không cần `!important`. Để đổi một màu ở mọi nơi, định nghĩa lại token ngữ nghĩa:
+
+```css
+:root,
+[data-theme='light'] {
+  --vui-color-primary-default: var(--vui-color-cham-700);
+}
+```
+
+Thử chọn màu, bo góc, cỡ chữ và chép CSS ghi đè sẵn: [Tuỳ biến](/customize/).
+
+## Màu viết cứng
+
+Mã hex trong class hay style không đổi theo theme. Với SVG vẽ bằng code (d3…), đặt màu bằng `style`, không bằng thuộc tính: thuộc tính SVG không hiểu `var()`.
+
+```js
+node.style('fill', 'var(--vui-color-bg-raised)') // đổi theo theme
+node.attr('fill', 'var(--vui-color-bg-raised)') // không chạy
+```

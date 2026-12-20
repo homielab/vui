@@ -1,0 +1,62 @@
+---
+title: "Mask"
+description: "Cắt ảnh hoặc một khối theo hình dáng Mái đình: góc đầu đao, hoa thị, hàng ngói, tròn, vuông."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Các hình cắt lấy từ ngôi đình làng đã kể ở [Mái đình thành hình dáng component](/origins/#mái-đình-thành-hình-dáng-component): góc mái cong thành góc đầu đao, hàng ngói vảy cá ở mép mái, và hoa thị bốn cánh của song cửa gỗ. Đây là hình cách điệu, không phải bản vẽ đo từ hiện vật.
+
+<Preview code={`<img class="vui-mask" src="/origins/sen.webp" width="160" height="160" alt="Một bông sen hồng hé nở">
+<img class="vui-mask" data-shape="hoa-thi" src="/origins/sen.webp" width="160" height="160" alt="Một bông sen hồng hé nở">
+<img class="vui-mask" data-shape="ngoi" src="/origins/lua-mu-cang-chai.webp" width="160" height="160" alt="Ruộng bậc thang lúa non xanh">
+<img class="vui-mask" data-shape="circle" src="/origins/bich-nho-que.webp" width="160" height="160" alt="Sông Nho Quế xanh ngọc giữa hai vách đá">
+<img class="vui-mask" data-shape="square" src="/origins/bich-nho-que.webp" width="160" height="160" alt="Sông Nho Quế xanh ngọc giữa hai vách đá">`} />
+
+## Hình
+
+| `data-shape` | Hình |
+| --- | --- |
+| không ghi | Góc đầu đao: trên trái và dưới phải bo lớn (`--vui-mai-radius-lg`) |
+| `hoa-thi` | Hoa thị bốn cánh (`--vui-mai-hoathi`), khung vuông |
+| `ngoi` | Góc đầu đao ở trên, mép dưới là một hàng ngói vảy cá |
+| `circle` | Tròn, khung vuông |
+| `square` | Vuông, góc nhọn |
+
+## Trên một khối
+
+Đặt `vui-mask` lên chính phần tử cần cắt, hoặc lên khung bọc ảnh. Avatar nhận thẳng class này.
+
+<Preview code={`<span class="vui-avatar vui-mask" data-size="lg" data-shape="circle" role="img" aria-label="Nguyễn Văn An">An</span>
+<span class="vui-avatar vui-mask" data-size="lg" data-shape="hoa-thi" role="img" aria-label="Sen hồng"><img src="/origins/sen.webp" alt="" width="64" height="64" loading="lazy"></span>
+<span class="vui-mask" data-shape="ngoi" style="inline-size: 12rem; block-size: 8rem">
+  <img src="/origins/lua-mu-cang-chai.webp" width="960" height="720" alt="Ruộng bậc thang lúa non xanh uốn theo sườn núi">
+</span>`} />
+
+## Hướng dẫn
+
+- Hình cắt là trang trí: ảnh vẫn cần `alt` của nó, hoặc `alt=""` khi ảnh không mang thông tin.
+- Hoa thị cắt mất bốn góc và các khe giữa cánh: đừng dùng cho ảnh có chữ hay khuôn mặt nằm sát mép, và đừng dùng cho Avatar chỉ có chữ cái (chữ bị cắt mất); Avatar có ảnh thì được.
+- Ghi `width` và `height` cho ảnh để trang không giật khi ảnh tải xong; ảnh được phủ kín khung (`object-fit: cover`).
+- Phần bị cắt vẫn nhận cú nhấp ở vài trình duyệt: đừng đặt nút sát bên dưới một hình hoa thị.
+- Ở chế độ `forced-colors` ảnh vẫn hiện và vẫn được cắt; khối không có ảnh được tô màu chữ của hệ thống để còn thấy hình.
+
+## React
+
+```tsx
+import { Mask } from '@/components/ui/mask'
+import { Avatar } from '@/components/ui/avatar'
+
+<Mask shape='hoa-thi'>
+  <img src='/sen.webp' width={160} height={160} alt='Một bông sen hồng hé nở' />
+</Mask>
+
+<Mask shape='circle' render={<Avatar name='Nguyễn Văn An' size='lg' />} />
+```
+
+`shape`: `'dau-dao'` (mặc định), `'hoa-thi'`, `'ngoi'`, `'circle'`, `'square'`. `render` đặt hình cắt lên chính phần tử bạn đưa vào thay vì bọc thêm một `<span>`.
+
+Cài: `npx shadcn add @vui/mask`. Xem [React](/react/).
+
+<PropsTable name="mask" />

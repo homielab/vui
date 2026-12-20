@@ -1,0 +1,61 @@
+---
+title: "Text rotate"
+description: "One spot in a sentence shows its words in turn, like the paper figures of a trotting-horse lantern."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+Text rotate comes from the **đèn kéo quân**, the Mid-Autumn trotting-horse lantern with a candle inside: its heat turns a ring of paper cut-outs (a ploughman, a scholar, soldiers on horseback), and their shadows pass one after another across the paper outside. Vietnamese still say memories come back "like a trotting-horse lantern". Here words take the place of figures: one spot in a sentence shows its words in turn, the new one rising as the old one drifts off. Under the spot runs a roof line with curled tips from [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape), in gold leaf.
+
+<Preview stack code={`<div>
+  <p style="font-size: var(--vui-font-size-heading)">The calendar reminds the whole family of every
+    <span class="vui-text-rotate">
+      <span class="vui-sr-only">death anniversary, wedding or Tết</span>
+      <span class="vui-text-rotate-words" aria-hidden="true"><span>death anniversary</span><span>wedding</span><span>Tết</span></span>
+    </span>.
+  </p>
+  <button class="vui-btn" data-variant="quiet" data-size="sm" type="button" aria-pressed="false">Stop the moving words</button>
+</div>`} script={`for (const button of document.querySelectorAll('button[aria-pressed]')) {
+  const rotate = button.parentElement.querySelector('.vui-text-rotate')
+  if (!rotate) continue
+  button.addEventListener('click', () => {
+    const paused = button.getAttribute('aria-pressed') !== 'true'
+    button.setAttribute('aria-pressed', String(paused))
+    rotate.toggleAttribute('data-paused', paused)
+  })
+}`} />
+
+## Guidelines
+
+- Two to six words, short and of one kind, so the sentence reads right with any of them. The first word is the one kept when it stops: put the most important first.
+- Screen readers read the `vui-sr-only` text once (all the words as one phrase, such as "death anniversary, wedding or Tết"); the moving words are `aria-hidden="true"`. No `aria-live` or `role="status"`: words that keep changing would keep being read.
+- The words go round twice, then rest on the first (`--vui-text-rotate-loops`); each stays 2.5 seconds (`--vui-text-rotate-step`). A pointer over them pauses them.
+- Longer than 5 seconds (three words, twice round, is 15 seconds): put a stop button near it (WCAG 2.2.2). `data-paused` on `.vui-text-rotate` stops it on the first word. `data-loops="infinite"` never rests; then the stop button is a must.
+- The spot is as wide as the longest word, so the sentence never jumps; a short word leaves a gap after it.
+- `prefers-reduced-motion`: nothing moves, every word shows at once, split by " / ".
+- At most one such spot per screen, usually in a heading.
+
+## React
+
+```tsx
+import { useState } from 'react'
+
+import { Button } from '@/components/ui/button'
+import { TextRotate } from '@/components/ui/text-rotate'
+
+const [paused, setPaused] = useState(false)
+
+<p>
+  The calendar reminds the whole family of every <TextRotate words={['death anniversary', 'wedding', 'Tết']} label='death anniversary, wedding or Tết' paused={paused} />.
+</p>
+<Button variant='quiet' size='sm' aria-pressed={paused} onClick={() => setPaused(!paused)}>
+  Stop the moving words
+</Button>
+```
+
+- `words` (2 to 6), `label` (the phrase for screen readers; by default the words joined by commas), `interval` (seconds per word), `loops` (a count or `'infinite'`), `paused`.
+
+Install: `npx shadcn add @vui/text-rotate`. See [React](/en/react/).
+
+<PropsTable name="text-rotate" lang="en" />

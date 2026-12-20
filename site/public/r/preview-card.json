@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "preview-card",
+  "title": "Preview card",
+  "description": "A glance at what a link leads to, on hover or keyboard focus of the link.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@vui/vui-lib"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/preview-card.tsx",
+      "content": "'use client'\n\nimport { PreviewCard as BasePreviewCard } from '@base-ui/react/preview-card'\nimport type { ComponentProps } from 'react'\n\nimport { cx, type WithClassName } from '@/registry/vui/lib/vui'\n\nexport const PreviewCard = BasePreviewCard.Root\nexport type PreviewCardProps = ComponentProps<typeof PreviewCard>\n\nexport type PreviewCardTriggerProps = WithClassName<ComponentProps<typeof BasePreviewCard.Trigger>>\n\n/** The link it previews: renders an <a class=\"vui-link\">; the card opens after `delay` ms (600) of hover or focus. */\nexport function PreviewCardTrigger({ className, ...props }: PreviewCardTriggerProps) {\n  return <BasePreviewCard.Trigger className={cx('vui-link', className)} {...props} />\n}\n\ntype Placement = Pick<ComponentProps<typeof BasePreviewCard.Positioner>, 'side' | 'align' | 'sideOffset' | 'alignOffset' | 'collisionPadding'>\n\nexport interface PreviewCardContentProps extends WithClassName<ComponentProps<typeof BasePreviewCard.Popup>>, Placement {}\n\n/**\n * A glance at what the link leads to, for pointer and keyboard users; screen readers follow the\n * link instead, so put nothing here that the linked page does not have, and nothing to click.\n */\nexport function PreviewCardContent({ className, side, align, sideOffset = 8, alignOffset, collisionPadding, ...props }: PreviewCardContentProps) {\n  return (\n    <BasePreviewCard.Portal>\n      <BasePreviewCard.Positioner\n        side={side}\n        align={align}\n        sideOffset={sideOffset}\n        alignOffset={alignOffset}\n        collisionPadding={collisionPadding}\n        className='vui-positioner'>\n        <BasePreviewCard.Popup className={cx('vui-popover vui-preview-card', className)} {...props} />\n      </BasePreviewCard.Positioner>\n    </BasePreviewCard.Portal>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

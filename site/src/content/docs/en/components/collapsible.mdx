@@ -1,0 +1,49 @@
+---
+title: "Collapsible"
+description: "One region that opens and closes under its button; plain HTML is a <details> element."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+Collapsible has no object of its own: the button is lacquer-red text with a chevron that turns when open, and the small eave corners of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape) shape show on hover. Use it when a bit of secondary content is wanted by few ("Xem 3 đời trước", see three generations back); several sections in a row, each with a title: [Accordion](/en/components/accordion/).
+
+<Preview stack code={`<div style="max-width:30rem">
+  <p style="margin:0">Vạn Văn Minh, đời thứ 5, chi trưởng.</p>
+  <details class="vui-collapsible">
+    <summary class="vui-collapsible-trigger">Xem 3 đời trước</summary>
+    <div class="vui-collapsible-panel">
+      <ol style="margin:0;padding-inline-start:var(--vui-space-5)">
+        <li>Đời 4: cụ Vạn Văn Lộc</li>
+        <li>Đời 3: cụ Vạn Văn Phúc</li>
+        <li>Đời 2: cụ Vạn Văn Thọ</li>
+      </ol>
+    </div>
+  </details>
+</div>`} />
+
+## Guidelines
+
+- The button's words say what the region holds ("Xem 3 đời trước", "Thêm ghi chú"), not just "Xem thêm" (more). Changing the words when open is fine; `aria-expanded` already reports the state.
+- Don't hide what most people need, or form errors, in a closed region.
+- Plain HTML: `<details>` + `<summary>`, no script; the browser's Ctrl+F finds text in a closed region and opens it.
+- React: the button is a `<button aria-expanded>`, the region slides open by height (still with `prefers-reduced-motion`). `hiddenUntilFound` on `CollapsiblePanel` lets Ctrl+F find the text, as with `<details>`.
+
+## React
+
+```tsx
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from '@/components/ui/collapsible'
+
+<Collapsible>
+  <CollapsibleTrigger>Xem 3 đời trước</CollapsibleTrigger>
+  <CollapsiblePanel hiddenUntilFound>
+    <ol>…</ol>
+  </CollapsiblePanel>
+</Collapsible>
+```
+
+- Built on Base UI Collapsible: `open` / `defaultOpen` / `onOpenChange`, `disabled` on `Collapsible`; `keepMounted` on `CollapsiblePanel` keeps the content in the page while closed.
+
+Install: `npx shadcn add @vui/collapsible`. See [React](/en/react/).
+
+<PropsTable name="collapsible" lang="en" />

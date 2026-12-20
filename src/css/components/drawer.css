@@ -1,0 +1,165 @@
+/* @requires button dialog */
+  /* Drawer: a panel that slides in from an edge. data-side: end (default, the
+     right in left-to-right text), start, bottom (a sheet, the usual choice on
+     phones), or the fixed edges right and left. Title and close button reuse
+     .vui-dialog-title and .vui-dialog-close. */
+  .vui-drawer {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--vui-space-3);
+    max-inline-size: 100%;
+    max-block-size: 100dvh;
+    margin: 0;
+    padding: var(--vui-space-5);
+    overflow: auto;
+    border: 0;
+    background: var(--vui-color-bg-raised);
+    color: var(--vui-color-text-default);
+    box-shadow: var(--vui-shadow-md);
+    --vui-focus-gap: var(--vui-color-bg-raised);
+    /* Where it slides from: the edge it sits on */
+    --vui-drawer-from: 100% 0;
+  }
+  .vui-drawer:dir(rtl),
+  .vui-drawer[data-side='start'] {
+    --vui-drawer-from: -100% 0;
+  }
+  .vui-drawer[data-side='start']:dir(rtl),
+  .vui-drawer[data-side='right'] {
+    --vui-drawer-from: 100% 0;
+  }
+  .vui-drawer[data-side='left'] {
+    --vui-drawer-from: -100% 0;
+  }
+  .vui-drawer[data-side='bottom'] {
+    --vui-drawer-from: 0 100%;
+  }
+  /* A closed <dialog> stays hidden: display: flex above must not undo the
+     browser's dialog:not([open]) { display: none } */
+  dialog.vui-drawer:not([open]) {
+    display: none;
+  }
+  /* Placed only when it is a real overlay (a <dialog> or Base UI popup);
+     inline it is a plain panel, which is how the docs show it. */
+  :is(dialog.vui-drawer, .vui-drawer[data-open], .vui-drawer[data-closed]) {
+    position: fixed;
+    z-index: var(--vui-layer-overlay);
+    inset-block: 0;
+    inset-inline: auto 0;
+    inline-size: min(26rem, 100%);
+    block-size: 100dvh;
+    border-inline-start: 1px solid var(--vui-color-border-default);
+  }
+  :is(dialog.vui-drawer, .vui-drawer[data-open], .vui-drawer[data-closed])[data-side='start'] {
+    inset-inline: 0 auto;
+    border-inline-start: 0;
+    border-inline-end: 1px solid var(--vui-color-border-default);
+  }
+  /* right and left are fixed edges, whatever the writing direction */
+  :is(dialog.vui-drawer, .vui-drawer[data-open], .vui-drawer[data-closed])[data-side='right'] {
+    inset: 0 0 0 auto;
+    border: 0;
+    border-left: 1px solid var(--vui-color-border-default);
+  }
+  :is(dialog.vui-drawer, .vui-drawer[data-open], .vui-drawer[data-closed])[data-side='left'] {
+    inset: 0 auto 0 0;
+    border: 0;
+    border-right: 1px solid var(--vui-color-border-default);
+  }
+  :is(dialog.vui-drawer, .vui-drawer[data-open], .vui-drawer[data-closed])[data-side='bottom'] {
+    inset: auto 0 0;
+    inline-size: 100%;
+    block-size: auto;
+    max-block-size: 85dvh;
+    border: 0;
+    border-block-start: 1px solid var(--vui-color-border-default);
+  }
+  /* Eave corners (--vui-mai-radius-lg) on the free edge only: the corners on the
+     attached edge are square. They follow the edge it sits on. */
+  :is(dialog.vui-drawer, .vui-drawer[data-open], .vui-drawer[data-closed]):is(
+      :not([data-side]):dir(ltr),
+      [data-side='end']:dir(ltr),
+      [data-side='start']:dir(rtl),
+      [data-side='right']
+    ) {
+    border-radius: var(--vui-mai-radius-lg);
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+  :is(dialog.vui-drawer, .vui-drawer[data-open], .vui-drawer[data-closed]):is(
+      :not([data-side]):dir(rtl),
+      [data-side='end']:dir(rtl),
+      [data-side='start']:dir(ltr),
+      [data-side='left']
+    ) {
+    border-radius: var(--vui-mai-radius-lg);
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+  .vui-drawer[data-side='bottom'] {
+    border-radius: var(--vui-mai-radius-lg);
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+  .vui-drawer:not(dialog, [data-open], [data-closed]) {
+    border: 1px solid var(--vui-color-border-default);
+    border-radius: var(--vui-mai-radius-lg);
+  }
+  .vui-drawer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--vui-space-2);
+    margin-block-start: auto;
+    padding-block-start: var(--vui-space-4);
+  }
+
+  /* Opening and closing: slides in from its edge and back out. Native <dialog>:
+     transitions (see dialog.css); Base UI: animations. */
+  dialog.vui-drawer {
+    translate: var(--vui-drawer-from);
+    transition:
+      translate var(--vui-duration-fast) ease-in,
+      overlay var(--vui-duration-fast) allow-discrete,
+      display var(--vui-duration-fast) allow-discrete;
+  }
+  dialog.vui-drawer[open] {
+    translate: 0 0;
+    transition-duration: var(--vui-duration-normal);
+    transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  @starting-style {
+    dialog.vui-drawer[open] {
+      translate: var(--vui-drawer-from);
+    }
+  }
+  .vui-drawer[data-open] {
+    animation: vui-drawer-in var(--vui-duration-normal) cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .vui-drawer[data-closed] {
+    animation: vui-drawer-out var(--vui-duration-fast) ease-in forwards;
+  }
+  @keyframes vui-drawer-in {
+    from {
+      translate: var(--vui-drawer-from);
+    }
+  }
+  @keyframes vui-drawer-out {
+    to {
+      translate: var(--vui-drawer-from);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    dialog.vui-drawer {
+      transition: none;
+    }
+    .vui-drawer:is([data-open], [data-closed]) {
+      animation: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .vui-drawer {
+      border-color: CanvasText;
+    }
+  }

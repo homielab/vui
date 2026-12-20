@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "context-menu",
+  "title": "Context menu",
+  "description": "The actions for one thing, opened on it by right click, long press or the menu key; items as in Dropdown menu.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@vui/vui-lib",
+    "@vui/dropdown-menu"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/context-menu.tsx",
+      "content": "'use client'\n\nimport { ContextMenu as BaseContextMenu } from '@base-ui/react/context-menu'\nimport type { ComponentProps } from 'react'\n\nimport { cx, type WithClassName } from '@/registry/vui/lib/vui'\n\nexport {\n  DropdownMenuCheckboxItem as ContextMenuCheckboxItem,\n  DropdownMenuGroup as ContextMenuGroup,\n  DropdownMenuItem as ContextMenuItem,\n  DropdownMenuLabel as ContextMenuLabel,\n  DropdownMenuRadioGroup as ContextMenuRadioGroup,\n  DropdownMenuRadioItem as ContextMenuRadioItem,\n  DropdownMenuSeparator as ContextMenuSeparator\n} from '@/registry/vui/ui/dropdown-menu'\n\nexport const ContextMenu = BaseContextMenu.Root\nexport type ContextMenuProps = ComponentProps<typeof ContextMenu>\n\nexport type ContextMenuTriggerProps = WithClassName<ComponentProps<typeof BaseContextMenu.Trigger>>\n\n/**\n * The area that opens the menu: right click, a long press on touch screens, or the menu key /\n * Shift+F10 when it has focus. Renders a <div>; render={<article />} for your own element.\n */\nexport function ContextMenuTrigger({ className, ...props }: ContextMenuTriggerProps) {\n  return <BaseContextMenu.Trigger className={cx('vui-context-area', className)} {...props} />\n}\n\nexport type ContextMenuContentProps = WithClassName<ComponentProps<typeof BaseContextMenu.Popup>>\n\n/** The menu, at the pointer. Arrow keys move, typing jumps to an item, Esc closes. */\nexport function ContextMenuContent({ className, ...props }: ContextMenuContentProps) {\n  return (\n    <BaseContextMenu.Portal>\n      <BaseContextMenu.Positioner className='vui-positioner'>\n        <BaseContextMenu.Popup className={cx('vui-menu', className)} {...props} />\n      </BaseContextMenu.Positioner>\n    </BaseContextMenu.Portal>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

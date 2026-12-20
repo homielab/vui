@@ -1,0 +1,132 @@
+/* @requires combobox dialog dropdown-menu spinner */
+  /* Command palette: a dialog with a search field over a grouped list of commands.
+     It sits high on the screen, so the list grows downwards as results come in.
+     Plain HTML is a native <dialog> with the APG combobox + listbox roles; a short
+     script (see the docs) filters, moves the highlight and runs the chosen row:
+     <dialog class="vui-dialog vui-command" aria-label="Bảng lệnh">
+       <div class="vui-command-search">
+         <input class="vui-command-input" role="combobox" aria-expanded="true"
+                aria-controls="lenh" aria-autocomplete="list" aria-label="Tìm lệnh">
+       </div>
+       <div class="vui-command-list" id="lenh" role="listbox" aria-label="Lệnh">
+         <div role="group" aria-labelledby="nhom-1">
+           <div class="vui-menu-label" id="nhom-1">Gia phả</div>
+           <div class="vui-menu-item vui-command-item" role="option" id="lenh-1">
+             Thêm người <span class="vui-menu-shortcut"><kbd class="vui-kbd">Ctrl</kbd><kbd class="vui-kbd">N</kbd></span>
+           </div>
+         </div>
+       </div>
+       <p class="vui-command-empty" hidden>Không thấy lệnh nào</p>
+     </dialog>
+     The highlighted row carries aria-selected="true" (and data-highlighted, which colours it). */
+  .vui-dialog.vui-command {
+    inline-size: min(36rem, 100% - 2 * var(--vui-space-4));
+    padding: 0;
+    padding-block-start: 22px;
+    overflow: hidden;
+  }
+  /* High, not centred */
+  dialog.vui-dialog.vui-command,
+  .vui-dialog.vui-command:is([data-open], [data-closed]) {
+    margin-block-start: min(12vh, 6rem);
+  }
+  .vui-dialog.vui-command:is(dialog, [data-open], [data-closed]) {
+    display: flex;
+    flex-direction: column;
+    max-block-size: min(32rem, 100dvh - 2 * min(12vh, 6rem));
+  }
+  dialog.vui-dialog.vui-command:not([open]) {
+    display: none;
+  }
+  .vui-command-search {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--vui-space-2);
+    padding-inline: var(--vui-space-4);
+    /* The beam (xà) under the field, as on Input */
+    border-block-end: 2px solid var(--vui-color-border-strong);
+    color: var(--vui-color-text-muted);
+  }
+  .vui-command-search:focus-within {
+    border-block-end-color: var(--vui-color-primary-default);
+  }
+  .vui-command-icon {
+    flex: none;
+  }
+  .vui-command-input {
+    flex: 1;
+    box-sizing: border-box;
+    min-inline-size: 0;
+    min-block-size: var(--vui-size-control-lg);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--vui-color-text-default);
+    font: inherit;
+    font-size: var(--vui-font-size-body-lg);
+    /* The beam turns primary instead of a ring around the field */
+    outline: 0;
+  }
+  .vui-command-input::placeholder {
+    color: var(--vui-color-text-muted);
+  }
+  .vui-command-list {
+    flex: 1 1 auto;
+    min-block-size: 0;
+    padding: var(--vui-space-2);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: var(--vui-space-2);
+  }
+  .vui-command-list:empty {
+    display: none;
+  }
+  .vui-command-item {
+    cursor: pointer;
+  }
+  .vui-command-shortcut {
+    display: inline-flex;
+    gap: 2px;
+  }
+  .vui-command-status:not(:empty),
+  .vui-command-empty:not(:empty) {
+    padding: var(--vui-space-5) var(--vui-space-4);
+    color: var(--vui-color-text-muted);
+    text-align: center;
+  }
+  .vui-command-status:not(:empty) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--vui-space-2);
+  }
+  /* The plain HTML script hides rows that don't match; the row's own display would show them */
+  .vui-command-item[hidden],
+  .vui-command-empty[hidden] {
+    display: none;
+  }
+  .vui-command-hints {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    gap: var(--vui-space-2) var(--vui-space-4);
+    padding: var(--vui-space-2) var(--vui-space-4);
+    border-block-start: 1px solid var(--vui-color-border-default);
+    font-size: var(--vui-font-size-small);
+    color: var(--vui-color-text-muted);
+  }
+  .vui-command-hints .vui-kbd + .vui-kbd {
+    margin-inline-start: 2px;
+  }
+
+  @media (forced-colors: active) {
+    .vui-command-search:focus-within {
+      border-block-end-color: Highlight;
+    }
+    .vui-command-item[aria-selected='true'] {
+      background: Highlight;
+      color: HighlightText;
+    }
+  }

@@ -1,0 +1,63 @@
+/* @requires _floating */
+  /* Tooltip: a short label in reverse colours */
+  .vui-tooltip {
+    z-index: var(--vui-layer-tooltip);
+    box-sizing: border-box;
+    max-inline-size: 16rem;
+    padding-block: var(--vui-space-1);
+    padding-inline: var(--vui-space-2);
+    border-radius: var(--vui-mai-radius-sm);
+    background: var(--vui-color-text-default);
+    color: var(--vui-color-bg-canvas);
+    font-size: var(--vui-font-size-small);
+    line-height: 1.4;
+  }
+  /* Base UI places the arrow along the edge; this puts it outside the edge, pointing
+     at the trigger */
+  .vui-tooltip-arrow {
+    display: flex;
+    fill: var(--vui-color-text-default);
+  }
+  .vui-tooltip-arrow[data-side='top'] {
+    top: 100%;
+  }
+  .vui-tooltip-arrow[data-side='bottom'] {
+    bottom: 100%;
+    rotate: 180deg;
+  }
+  .vui-tooltip-arrow[data-side='left'] {
+    left: calc(100% - 2.5px);
+    rotate: -90deg;
+  }
+  .vui-tooltip-arrow[data-side='right'] {
+    right: calc(100% - 2.5px);
+    rotate: 90deg;
+  }
+  /* Plain HTML: the anchor wraps the control and its tooltip, which shows above it on
+     hover and keyboard focus. A short script hides it on Esc (data-dismissed).
+     <span class="vui-tooltip-anchor"><button aria-labelledby="t">…</button><span class="vui-tooltip" role="tooltip" id="t">…</span></span> */
+  .vui-tooltip-anchor {
+    position: relative;
+    display: inline-flex;
+  }
+  .vui-tooltip-anchor > .vui-tooltip {
+    position: absolute;
+    inset-block-end: calc(100% + 6px);
+    /* Centring reads the same in both writing directions */
+    left: 50%;
+    translate: -50% 0;
+    inline-size: max-content;
+    display: none;
+  }
+  /* Bridges the gap, so the pointer can move onto the tooltip without it closing */
+  .vui-tooltip-anchor > .vui-tooltip::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 100%;
+    block-size: 6px;
+  }
+  .vui-tooltip-anchor:is(:hover, :has(:focus-visible)):not([data-dismissed]) > .vui-tooltip {
+    display: block;
+    animation: vui-pop-in var(--vui-duration-fast) ease-out;
+  }

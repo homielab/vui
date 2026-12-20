@@ -1,0 +1,42 @@
+  :where(html) {
+    -webkit-text-size-adjust: 100%;
+  }
+  :where(body) {
+    margin: 0;
+    background: var(--vui-color-bg-canvas);
+    color: var(--vui-color-text-default);
+    font-family: var(--vui-font-family-sans);
+    font-size: var(--vui-font-size-body);
+    line-height: var(--vui-font-line-height-normal);
+  }
+  :where(h1, h2, h3) {
+    font-family: var(--vui-font-family-display);
+    line-height: var(--vui-font-line-height-tight);
+  }
+  /* Links in running text: always underlined, so they differ from the words
+     around them by more than colour (WCAG 1.4.1). Same look as .vui-link. */
+  :where(a) {
+    color: var(--vui-color-primary-default);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+    text-underline-offset: 0.2em;
+  }
+  :where(a:visited) {
+    color: var(--vui-color-highlight-default);
+  }
+  :where(a:hover) {
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 2px;
+  }
+  :where(a:focus-visible) {
+    border-radius: var(--vui-mai-radius-xs);
+  }
+  :where(:focus-visible) {
+    outline: 2px solid var(--vui-color-focus);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--vui-color-primary-default);
+    color: var(--vui-color-primary-on);
+  }

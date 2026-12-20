@@ -1,0 +1,71 @@
+---
+title: "Toggle group"
+description: "Hàng nút bật / tắt ghép liền: chọn một (bộ lọc dạng phân đoạn) hoặc chọn nhiều."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Mặt trước nhiều ngôi đình là một dãy **cửa bức bàn**: những tấm cửa gỗ đứng sát nhau suốt chiều ngang gian, ngày thường đóng, ngày hội mở từng tấm hay mở hết. Toggle group là một dãy như thế: các nút đứng liền nhau trong một [Join](/components/join/), nút đang bật được tô đỏ son như tấm cửa đã mở ra sân. Phần cách điệu: hai đầu dãy giữ góc đầu đao của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component), cửa bức bàn thật thì vuông.
+
+### Chọn một
+
+HTML thuần dùng radio cùng `name`: phím mũi tên vừa chuyển vừa chọn như mọi nhóm radio, và form gửi đi giá trị đang chọn.
+
+<Preview stack wide code={`<div class="vui-join vui-toggle-group" role="radiogroup" aria-label="Lọc theo đời">
+  <label class="vui-toggle"><input type="radio" name="doi" value="tat-ca" checked> Tất cả</label>
+  <label class="vui-toggle"><input type="radio" name="doi" value="doi-1-3"> Đời 1–3</label>
+  <label class="vui-toggle"><input type="radio" name="doi" value="doi-4-6"> Đời 4–6</label>
+  <label class="vui-toggle"><input type="radio" name="doi" value="doi-7"> Đời 7 trở đi</label>
+</div>
+<div class="vui-join vui-toggle-group" data-size="sm" role="radiogroup" aria-label="Lịch">
+  <label class="vui-toggle"><input type="radio" name="lich" value="am" checked> Âm lịch</label>
+  <label class="vui-toggle"><input type="radio" name="lich" value="duong"> Dương lịch</label>
+</div>`} />
+
+### Chọn nhiều
+
+Nút có `aria-pressed`, bấm thì đảo `true` / `false`.
+
+<Preview wide code={`<div class="vui-join vui-toggle-group" role="group" aria-label="Hiện trên cây gia phả">
+  <button class="vui-toggle" type="button" aria-pressed="true">Ngày giỗ</button>
+  <button class="vui-toggle" type="button" aria-pressed="false">Năm sinh</button>
+  <button class="vui-toggle" type="button" aria-pressed="true">Nơi an táng</button>
+</div>`} script={`for (const button of document.querySelectorAll('.vui-toggle[aria-pressed]')) {
+  button.addEventListener('click', () => {
+    button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'))
+  })
+}`} />
+
+## Hướng dẫn
+
+- Nhóm là một `.vui-join` thêm class `.vui-toggle-group`; mỗi nút là `.vui-toggle`. `data-orientation="vertical"` xếp dọc, `data-size="sm"` cho nút cao 32px.
+- Chọn một: `role="radiogroup"` và `aria-label` cho nhóm, mỗi nút là `<label class="vui-toggle">` bọc một `<input type="radio">`. Radio phủ kín nút nhưng trong suốt, nên bấm, chạm, đọc màn hình và phím mũi tên đều đi vào radio thật.
+- Chọn nhiều: `role="group"` và `aria-label`, mỗi nút là `<button aria-pressed>`. Đừng đổi chữ trên nút khi bật / tắt; `aria-pressed` đã báo trạng thái.
+- Nút đang bật tô đỏ son (chữ `primary-on` trên `primary-default`), khác nút thường ở cả nền lẫn viền, không chỉ ở màu chữ.
+- Hai đến năm lựa chọn ngắn. Nhiều hơn, hoặc chữ dài: dùng [Radio group](/components/radio-group/) hay [Select](/components/select/). Chuyển giữa các khung nội dung: dùng [Tabs](/components/tabs/).
+- Chế độ tương phản cao: nút đang bật dùng màu Highlight của hệ thống.
+
+## React
+
+```tsx
+import { Toggle, ToggleGroup } from '@/components/ui/toggle-group'
+
+<ToggleGroup aria-label='Lọc theo đời' defaultValue={['tat-ca']}>
+  <Toggle value='tat-ca'>Tất cả</Toggle>
+  <Toggle value='doi-1-3'>Đời 1–3</Toggle>
+</ToggleGroup>
+
+<ToggleGroup multiple aria-label='Hiện trên cây gia phả' value={shown} onValueChange={setShown}>
+  <Toggle value='gio'>Ngày giỗ</Toggle>
+  <Toggle value='sinh'>Năm sinh</Toggle>
+</ToggleGroup>
+```
+
+- Dựng trên ToggleGroup của Base UI: mỗi nút báo trạng thái bằng `aria-pressed`. Phím mũi tên chuyển giữa các nút, Space hoặc Enter bật nút. Cần form gửi giá trị và phím mũi tên chọn luôn thì dùng bản HTML với radio ở trên.
+- `value` / `defaultValue` luôn là mảng các `value` đang bật. `multiple` cho bật nhiều nút.
+- `size`: `'md'` (mặc định) hoặc `'sm'`. `orientation`: `'horizontal'` hoặc `'vertical'`.
+
+Cài: `npx shadcn add @vui/toggle-group`. Xem [React](/react/).
+
+<PropsTable name="toggle-group" />

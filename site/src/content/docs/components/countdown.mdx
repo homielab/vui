@@ -1,0 +1,79 @@
+---
+title: "Countdown"
+description: "Đếm ngược ngày, giờ, phút, giây tới một mốc: Giao thừa, giờ mở bán, hạn nộp."
+---
+
+import OriginPhoto from '../../../components/OriginPhoto.astro'
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Cuốn lịch bloc treo tường xé mỗi ngày một tờ; cuối năm, nhiều nhà đếm số tờ còn lại tới Tết. Countdown xếp các con số như những tờ lịch ấy: mỗi đơn vị một tờ, mép trên có dải đỏ son như gáy lịch đóng ghim, và khi số đổi, số mới hạ xuống như tờ lịch kế tiếp vừa lộ ra. Phần cách điệu: lịch bloc chỉ đếm ngày; giờ, phút, giây là thêm vào. Góc tờ là góc đầu đao của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component).
+
+<OriginPhoto
+  src='/origins/lich-bloc.webp'
+  width={480}
+  height={640}
+  maxWidth='16rem'
+  alt='Cuốn lịch bloc năm Kỷ Hợi 2019 còn bọc nilon, treo dưới tấm bìa đỏ in chữ Chúc mừng năm mới'
+  credit='Ảnh: thành viên Wikipedia tiếng Việt "Đói ăn - khát uống - có bệnh chữa - sai sửa", public domain, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:L%E1%BB%8Bch_treo_t%C6%B0%E1%BB%9Dng_2019.JPG'
+/>
+
+export const tick = `for (const timer of document.querySelectorAll('.vui-countdown[data-to]:not([data-ticking])')) {
+  timer.dataset.ticking = ''
+  const to = Date.parse(timer.dataset.to)
+  const tick = () => {
+    const s = Math.max(0, Math.floor((to - Date.now()) / 1000))
+    const parts = [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60]
+    timer.querySelectorAll('.vui-countdown-value').forEach((el, i) => {
+      const text = i ? String(parts[i]).padStart(2, '0') : String(parts[i])
+      // A new node replays the turn of the sheet
+      if (el.textContent !== text) { const next = el.cloneNode(); next.textContent = text; el.replaceWith(next) }
+    })
+    if (s > 0) setTimeout(tick, 1000 - (Date.now() % 1000))
+  }
+  tick()
+}`
+
+<Preview wide script={tick} code={`<div class="vui-countdown" role="timer" aria-label="Còn tới Giao thừa Đinh Mùi" data-to="2027-02-06T00:00:00+07:00">
+  <span class="vui-countdown-unit"><span class="vui-countdown-value">0</span><span class="vui-countdown-label">ngày</span></span>
+  <span class="vui-countdown-unit"><span class="vui-countdown-value">00</span><span class="vui-countdown-label">giờ</span></span>
+  <span class="vui-countdown-unit"><span class="vui-countdown-value">00</span><span class="vui-countdown-label">phút</span></span>
+  <span class="vui-countdown-unit"><span class="vui-countdown-value">00</span><span class="vui-countdown-label">giây</span></span>
+</div>`} />
+
+### Trong dòng chữ
+
+<Preview script={tick} code={`<p>Còn
+  <span class="vui-countdown" data-variant="inline" role="timer" aria-label="Còn tới Giao thừa Đinh Mùi" data-to="2027-02-06T00:00:00+07:00">
+    <span class="vui-countdown-unit"><span class="vui-countdown-value">0</span><span class="vui-countdown-label">ngày</span></span>
+    <span class="vui-countdown-unit"><span class="vui-countdown-value">00</span><span class="vui-countdown-label">giờ</span></span>
+    <span class="vui-countdown-unit"><span class="vui-countdown-value">00</span><span class="vui-countdown-label">phút</span></span>
+    <span class="vui-countdown-unit"><span class="vui-countdown-value">00</span><span class="vui-countdown-label">giây</span></span>
+  </span>
+  là tới Giao thừa.</p>`} />
+
+## Hướng dẫn
+
+- `<div class="vui-countdown" role="timer" aria-label="…">`, mỗi đơn vị một `vui-countdown-unit` gồm `vui-countdown-value` và `vui-countdown-label`. Nhãn nói đếm tới đâu ("Còn tới Giao thừa").
+- `role="timer"` không được đọc mỗi khi số đổi (nó ngầm có `aria-live="off"`); đừng thêm `aria-live`. Người dùng tự đọc tới khi cần. Mốc quan trọng (còn 5 phút, đã hết giờ) thì báo riêng bằng [Toast](/components/toast/).
+- Script cập nhật số; thay phần tử số bằng một bản mới để tờ lịch lật lại. Bật giảm chuyển động thì số đổi tại chỗ, không trượt.
+- Đơn vị đầu chứa hết phần lớn hơn: bỏ "ngày" thì giờ có thể quá 24. Các đơn vị sau có hai chữ số; chữ số cùng bề rộng (`tabular-nums`) nên hàng không nhảy.
+- `data-variant="inline"` để đặt trong câu, không có tờ.
+
+## React
+
+```tsx
+import { Countdown, useCountdown } from '@/components/ui/countdown'
+
+<Countdown to={new Date('2027-02-06T00:00:00+07:00')} label='Còn tới Giao thừa Đinh Mùi' />
+
+const { days, hours, minutes, seconds, done } = useCountdown(deadline)
+```
+
+- `to` (Date hay mili giây), `label`, `units` (mặc định cả bốn), `labels` (đổi chữ "ngày", "giờ"…), `variant` (`'sheets'`, `'inline'`), `onDone`.
+- `useCountdown(to)` trả về các phần còn lại, cập nhật mỗi giây tròn và dừng ở 0; dùng khi tự vẽ.
+
+Cài: `npx shadcn add @vui/countdown`. Xem [React](/react/).
+
+<PropsTable name="countdown" />

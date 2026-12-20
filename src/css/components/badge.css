@@ -1,0 +1,56 @@
+  /* Badge: a count or a dot on something else (an icon, a tab, an avatar).
+     For words, use Tag. */
+  .vui-badge {
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: 20px;
+    min-block-size: 20px;
+    padding-inline: 6px;
+    /* A small eave */
+    border-radius: var(--vui-mai-radius-sm);
+    background: var(--vui-color-primary-default);
+    color: var(--vui-color-primary-on);
+    font-size: var(--vui-font-size-label);
+    font-weight: var(--vui-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+  .vui-badge[data-tone='neutral'] {
+    background: var(--vui-color-bg-sunken);
+    color: var(--vui-color-text-default);
+    box-shadow: inset 0 0 0 1px var(--vui-color-border-default);
+  }
+  .vui-badge[data-dot] {
+    min-inline-size: 10px;
+    inline-size: 10px;
+    min-block-size: 10px;
+    block-size: 10px;
+    padding: 0;
+    border-radius: var(--vui-mai-radius-xs);
+  }
+  /* On a corner of something: wrap both in .vui-badge-anchor */
+  .vui-badge-anchor {
+    position: relative;
+    display: inline-flex;
+  }
+  .vui-badge-anchor > .vui-badge {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    translate: 40% -40%;
+    box-shadow: 0 0 0 2px var(--vui-focus-gap);
+  }
+  /* Both the border and the gap ring: one box-shadow would replace the other */
+  .vui-badge-anchor > .vui-badge[data-tone='neutral'] {
+    box-shadow:
+      inset 0 0 0 1px var(--vui-color-border-default),
+      0 0 0 2px var(--vui-focus-gap);
+  }
+  .vui-badge-anchor > .vui-badge:dir(rtl) {
+    translate: -40% -40%;
+  }
+  @media (forced-colors: active) {
+    .vui-badge {
+      border: 1px solid CanvasText;
+    }
+  }

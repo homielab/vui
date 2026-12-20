@@ -1,0 +1,53 @@
+---
+title: "Pagination"
+description: "Pagination moves through a long list one page at a time, with previous and next."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+Moves through a long list one page at a time.
+
+<Preview code={`<nav class="vui-pagination" aria-label="Pagination">
+  <ul>
+    <li><a class="vui-page" data-step href="#" rel="prev"><span class="vui-page-arrow" aria-hidden="true">←</span> Previous</a></li>
+    <li><a class="vui-page" href="#" aria-label="Page 1">1</a></li>
+    <li><span class="vui-page-gap" aria-hidden="true">…</span></li>
+    <li><a class="vui-page" href="#" aria-label="Page 4">4</a></li>
+    <li><a class="vui-page" href="#" aria-label="Page 5" aria-current="page">5</a></li>
+    <li><a class="vui-page" href="#" aria-label="Page 6">6</a></li>
+    <li><span class="vui-page-gap" aria-hidden="true">…</span></li>
+    <li><a class="vui-page" href="#" aria-label="Page 20">20</a></li>
+    <li><a class="vui-page" data-step href="#" rel="next">Next <span class="vui-page-arrow" aria-hidden="true">→</span></a></li>
+  </ul>
+</nav>`} />
+
+## Guidelines
+
+- Real links (`<a href>`), so pages open in new tabs and can be shared.
+- Always the first page, the last page and one page either side of the current one.
+- Arrows stay out of the name that is read (`aria-hidden`); the links carry `rel="prev"` / `rel="next"`. On the first (or last) page, Previous (or Next) is not a link: `<span class="vui-page" data-step data-disabled aria-hidden="true">` keeps its place for the eye and is skipped by screen readers.
+- Page numbers carry `aria-label="Page 5"`; the current page has `aria-current="page"`.
+- When people look for one thing, prefer search and filters; for timelines and feeds, use "Show more".
+- Shape: small eave corners on each page link (`--vui-mai-radius-sm`).
+
+## React
+
+```tsx
+import { Pagination } from '@/components/ui/pagination'
+
+<Pagination
+  page={5}
+  total={20}
+  href={(n) => `/people?page=${n}`}
+  labels={{ nav: 'Pagination', previous: 'Previous', next: 'Next', page: (n) => `Page ${n}` }}
+  render={(props) => <Link {...props} />}
+/>
+```
+
+- `page` is kept between 1 and `total`; with `total` below 1 nothing shows.
+- `render`: your router's link for every page, like `render` elsewhere: a function given `href`, `className`, `rel`, `data-step`, `aria-label`, `aria-current`, `children` (pass them all on to the `<a>`), or an element. `labels` change the words (Vietnamese by default).
+
+Install: `npx shadcn add @vui/pagination`. See [React](/en/react/).
+
+<PropsTable name="pagination" lang="en" />

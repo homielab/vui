@@ -1,0 +1,49 @@
+---
+title: "Tokens"
+description: "W3C DTCG 2025.10 tokens: Vietnamese primitive hues, English semantic names."
+---
+
+import { FileTree } from '@astrojs/starlight/components'
+import SemanticSwatches from '../../../components/SemanticSwatches.astro'
+
+Tokens are the single source of every colour, space and size. They follow [Design Tokens (DTCG) 2025.10](https://www.designtokens.org/tr/2025.10/) and are built with Style Dictionary.
+
+<FileTree>
+- src/tokens/
+  - primitive.json hues, space, radius, type, motion
+  - semantic.light.json Men ngọc
+  - semantic.dark.json Sơn mài
+</FileTree>
+
+## Two tiers
+
+- **Primitive hues** keep Vietnamese names: `ngoc`, `then`, `son`, `vang`, `lua`, `cham`, `sen`, `gach`, `bich`, each with 11 steps from 50 to 950. They never change with the theme.
+- **Semantic tokens** have English role names (`bg-canvas`, `text-muted`, `primary-default`…) and point at primitives. Components use only these.
+
+In CSS: `var(--vui-color-bg-canvas)`, `var(--vui-space-4)`, `var(--vui-radius-lg)`.
+
+## Outputs
+
+| File | For |
+| --- | --- |
+| `dist/tokens.css` | any CSS: `--vui-*` variables, light, dark, system and high-contrast |
+| `dist/tokens.json` | tools and native apps: resolved values per theme |
+| `dist/tailwind.css` | Tailwind v4 |
+| `dist/swift/`, `dist/android/` | SwiftUI, Android XML and Compose ([Native apps and Figma](/en/native/)) |
+| `dist/tokens.js` | React Native, JavaScript, with TypeScript types |
+| `dist/figma/` | Figma variables, two modes: Men ngọc and Sơn mài |
+
+## All semantic colours
+
+<SemanticSwatches />
+
+## Space and radius
+
+| Token | Value |
+| --- | --- |
+| `--vui-space-1` … `--vui-space-8` | 4, 8, 12, 16, 24, 32, 48, 64px |
+| `--vui-radius-sm` / `md` / `lg` / `pill` / `seal` | 4, 8, 16, 999, 3px |
+| `--vui-size-control-sm` / `md` / `lg` | 32, 40, 48px |
+| `--vui-opacity-pattern-quiet` / `bold` | 0.10, 0.35 |
+| `--vui-duration-fast` / `normal` / `bloom` | 150, 200, 2400ms |
+| `--vui-layer-raised` / `overlay` / `popover` / `tooltip` / `toast` | 1, 100, 200, 300, 400 (z-index) |

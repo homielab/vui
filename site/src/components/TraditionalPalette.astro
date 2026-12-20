@@ -1,0 +1,118 @@
+---
+// The nine traditional colours: swatch, name, origin, use, hex and OKLCH with
+// a copy button each, then all nine as CSS to copy (src/palette.mjs).
+import { Code } from '@astrojs/starlight/components'
+import tokens from '@homielab/vui/tokens.json'
+
+import { paletteCss, paletteRows } from '../palette.mjs'
+
+const lang = Astro.currentLocale === 'en' ? 'en' : 'vi'
+const rows = paletteRows(tokens.themes, lang)
+const t = lang === 'en' ? { copy: 'Copy', copied: 'Copied', from: 'Story' } : { copy: 'Chép', copied: 'Đã chép', from: 'Câu chuyện' }
+---
+
+<div class='palette not-content'>
+  {
+    rows.map((r) => (
+      <article class='colour'>
+        <span class='swatch' style={`background:${r.hex}`} />
+        <div class='body'>
+          <h3>
+            {r.name} <code>{`${r.hue}-${r.step}`}</code>
+          </h3>
+          <p>{r.origin}. {r.use}. <a href={r.href}>{t.from}</a></p>
+          <dl>
+            {[['Hex', r.hex], ['OKLCH', r.oklch]].map(([k, v]) => (
+              <div>
+                <dt>{k}</dt>
+                <dd>
+                  <code>{v}</code>
+                  <button class='vui-btn' data-variant='quiet' data-size='sm' type='button' data-copy={v} data-copied={t.copied} aria-label={`${t.copy} ${k} ${r.name}`}>
+                    {t.copy}
+                  </button>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </article>
+    ))
+  }
+</div>
+
+<Code code={paletteCss(tokens.themes)} lang='css' title='vietnamese-colors.css' />
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('.palette [data-copy]')) {
+    const label = button.textContent
+    button.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(button.dataset.copy ?? '')
+      button.textContent = button.dataset.copied ?? ''
+      setTimeout(() => (button.textContent = label), 1500)
+    })
+  }
+</script>
+
+<style>
+  .palette {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+    gap: 1rem;
+    margin-block: 1.5rem;
+  }
+  .colour {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--vui-color-border-default);
+    border-radius: var(--vui-radius-md);
+    background: var(--vui-color-bg-raised);
+  }
+  .swatch {
+    height: 5rem;
+    border-bottom: 1px solid var(--vui-color-border-default);
+  }
+  .body {
+    padding: 0.75rem 1rem;
+  }
+  h3 {
+    margin: 0;
+    font-family: var(--vui-font-family-display);
+    font-size: 1.25rem;
+    color: var(--vui-color-text-default);
+  }
+  h3 code {
+    margin-left: 0.25rem;
+    font-size: 0.8rem;
+    color: var(--vui-color-text-muted);
+    background: none;
+  }
+  p {
+    margin: 0.25rem 0 0.5rem;
+    font-size: var(--vui-font-size-small);
+    color: var(--vui-color-text-muted);
+  }
+  dl {
+    margin: 0;
+  }
+  dl div {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr;
+    align-items: center;
+  }
+  dt {
+    font-size: var(--vui-font-size-label);
+    color: var(--vui-color-text-muted);
+  }
+  dd {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin: 0;
+  }
+  dd code {
+    font-size: var(--vui-font-size-small);
+    white-space: nowrap;
+  }
+</style>

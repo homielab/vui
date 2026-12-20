@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge",
+  "title": "Badge",
+  "description": "A count or a dot on something else.",
+  "registryDependencies": [
+    "@vui/vui-lib"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/badge.tsx",
+      "content": "import type { ComponentProps, ReactNode } from 'react'\n\nimport { cx } from '@/registry/vui/lib/vui'\n\nexport interface BadgeProps extends Omit<ComponentProps<'span'>, 'children'> {\n  /** The number to show. Leave out with dot. */\n  count?: number\n  /** Above this, shows \"99+\". */\n  max?: number\n  /** Show the badge when count is 0. */\n  showZero?: boolean\n  /** A dot instead of a number: \"something new\". */\n  dot?: boolean\n  tone?: 'primary' | 'neutral'\n  /** Read by screen readers in place of the number, e.g. \"3 thông báo mới\". Required: the number alone means nothing. */\n  label: string\n  /** Put the badge on the corner of this element. */\n  children?: ReactNode\n  /** Class of the wrapper that holds children and badge (className goes to the badge itself). */\n  anchorClassName?: string\n}\n\n/** A count or a dot on something else. For words, use Tag. */\nexport function Badge({ count, max = 99, showZero, dot, tone = 'primary', label, className, anchorClassName, children, ...props }: BadgeProps) {\n  const n = count ?? 0\n  const show = dot || (count !== undefined && (n > 0 || (showZero && n === 0)))\n  if (!show) return <>{children}</>\n  const badge = (\n    <span\n      className={cx('vui-badge', className)}\n      data-tone={tone === 'primary' ? undefined : tone}\n      data-dot={dot ? '' : undefined}\n      {...props}>\n      {!dot && <span aria-hidden='true'>{n > max ? `${max}+` : n}</span>}\n      <span className='vui-sr-only'>{label}</span>\n    </span>\n  )\n  return children ? (\n    <span className={cx('vui-badge-anchor', anchorClassName)}>\n      {children}\n      {badge}\n    </span>\n  ) : (\n    badge\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,156 @@
+// Docs sections in sidebar order, shared by the Starlight sidebar and
+// /llms.txt. An item is [slug, vi label, en label]; without labels the page
+// title is used. A page appears once its .mdx exists, so the list can lead
+// the work.
+const COMPONENT_GROUPS = [
+  [['Cơ bản', 'Basics'], ['button', 'swap', 'tag', 'badge', 'card', 'hover-3d', 'stack', 'scroll-area', 'divider', 'avatar', 'kbd', 'text-rotate', 'mockup', 'theme-toggle']],
+  [['Form', 'Forms'], ['input', 'number-field', 'textarea', 'select', 'combobox', 'checkbox', 'radio-group', 'switch', 'slider', 'fieldset', 'join', 'toggle-group', 'otp', 'file-input', 'rating', 'calendar', 'date-picker']],
+  [['Phản hồi', 'Feedback'], ['alert', 'toast', 'progress', 'radial-progress', 'spinner', 'skeleton', 'status', 'indicator', 'countdown', 'empty-state']],
+  [['Lớp phủ', 'Overlays'], ['dialog', 'drawer', 'popover', 'tooltip', 'dropdown-menu', 'context-menu', 'command', 'preview-card']],
+  [['Điều hướng và dữ liệu', 'Navigation and data'], ['navbar', 'megamenu', 'nav-menu', 'dock', 'fab', 'link', 'tabs', 'accordion', 'collapsible', 'steps', 'breadcrumb', 'pagination', 'table', 'tree', 'stat', 'list', 'timeline', 'chat-bubble', 'carousel', 'diff', 'hover-gallery']],
+  [['Bản sắc', 'Signature'], ['seal', 'lotus', 'aura', 'motif', 'mask']]
+]
+
+export const NAV = [
+  {
+    label: ['Bắt đầu', 'Start'],
+    items: [
+      ['getting-started', 'Cài đặt', 'Installation'],
+      ['principles', 'Nguyên tắc', 'Principles']
+    ]
+  },
+  {
+    label: ['Nền tảng', 'Foundations'],
+    items: [
+      ['origins', 'Từ chất liệu tới giao diện', 'From material to UI'],
+      ['colors', 'Màu sắc', 'Colours'],
+      ['chart-colors', 'Màu biểu đồ', 'Chart colours'],
+      ['typography', 'Chữ', 'Typography'],
+      ['tokens', 'Token', 'Tokens'],
+      ['theming', 'Sáng và tối', 'Light and dark'],
+      ['customize', 'Tuỳ biến', 'Customise'],
+      ['motifs', 'Họa tiết', 'Motifs']
+    ]
+  },
+  {
+    label: ['Hướng dẫn', 'Guides'],
+    items: [
+      ['vietnamese-colors', 'Bảng màu truyền thống Việt Nam', 'Traditional Vietnamese colours'],
+      ['vietnamese-text', 'Giao diện cho tiếng Việt', 'UI for Vietnamese text']
+    ]
+  },
+  {
+    label: ['Quy ước', 'Conventions'],
+    items: [['conventions', 'Quy ước của component', 'Component conventions']]
+  },
+  ...COMPONENT_GROUPS.map(([label, slugs]) => ({ label, items: slugs.map((slug) => [`components/${slug}`]) })),
+  {
+    label: ['Mẫu ghép sẵn', 'Blocks'],
+    items: [
+      ['blocks', 'Màn hình mẫu', 'Screens'],
+      ['landing', 'Trang giới thiệu', 'Landing page'],
+      ['app-screens', 'Màn hình ứng dụng', 'App screens']
+    ]
+  },
+  {
+    label: ['Tích hợp', 'Integrations'],
+    items: [
+      ['tailwind', 'Tailwind CSS', 'Tailwind CSS'],
+      ['react', 'React', 'React'],
+      ['native', 'App native và Figma', 'Native apps and Figma'],
+      ['editor-themes', 'VS Code, Zed và Terminal', 'VS Code, Zed and terminals'],
+      ['ai-skill', 'Skill cho AI', 'AI skill']
+    ]
+  }
+]
+
+// The "Related" section at the end of each component page
+// (src/components/MarkdownContent.astro): three components often used with it
+// or chosen instead of it, most useful first.
+export const RELATED = {
+  button: ['join', 'toggle-group', 'fab'],
+  swap: ['theme-toggle', 'switch', 'toggle-group'],
+  tag: ['badge', 'status', 'indicator'],
+  badge: ['tag', 'indicator', 'avatar'],
+  card: ['stat', 'hover-3d', 'motif'],
+  'hover-3d': ['card', 'aura', 'hover-gallery'],
+  stack: ['card', 'carousel', 'avatar'],
+  'scroll-area': ['table', 'list', 'tree'],
+  divider: ['fieldset', 'list', 'motif'],
+  avatar: ['badge', 'indicator', 'chat-bubble'],
+  kbd: ['command', 'tooltip', 'dropdown-menu'],
+  'text-rotate': ['aura', 'countdown', 'swap'],
+  mockup: ['diff', 'carousel', 'mask'],
+  'theme-toggle': ['swap', 'switch', 'navbar'],
+  input: ['textarea', 'number-field', 'fieldset'],
+  'number-field': ['input', 'slider', 'join'],
+  textarea: ['input', 'fieldset', 'file-input'],
+  select: ['combobox', 'radio-group', 'dropdown-menu'],
+  combobox: ['select', 'command', 'input'],
+  checkbox: ['switch', 'radio-group', 'fieldset'],
+  'radio-group': ['checkbox', 'select', 'toggle-group'],
+  switch: ['checkbox', 'swap', 'theme-toggle'],
+  slider: ['number-field', 'progress', 'rating'],
+  fieldset: ['input', 'checkbox', 'radio-group'],
+  join: ['button', 'input', 'toggle-group'],
+  'toggle-group': ['radio-group', 'tabs', 'join'],
+  otp: ['input', 'number-field', 'join'],
+  'file-input': ['input', 'progress', 'empty-state'],
+  rating: ['radio-group', 'slider', 'stat'],
+  calendar: ['date-picker', 'countdown', 'timeline'],
+  'date-picker': ['calendar', 'input', 'popover'],
+  alert: ['toast', 'status', 'empty-state'],
+  toast: ['alert', 'progress', 'spinner'],
+  progress: ['radial-progress', 'steps', 'spinner'],
+  'radial-progress': ['progress', 'stat', 'countdown'],
+  spinner: ['skeleton', 'progress', 'button'],
+  skeleton: ['spinner', 'card', 'list'],
+  status: ['indicator', 'tag', 'badge'],
+  indicator: ['badge', 'status', 'avatar'],
+  countdown: ['radial-progress', 'calendar', 'stat'],
+  'empty-state': ['alert', 'skeleton', 'list'],
+  dialog: ['drawer', 'popover', 'alert'],
+  drawer: ['dialog', 'nav-menu', 'navbar'],
+  popover: ['tooltip', 'preview-card', 'dropdown-menu'],
+  tooltip: ['popover', 'kbd', 'preview-card'],
+  'dropdown-menu': ['context-menu', 'select', 'command'],
+  'context-menu': ['dropdown-menu', 'command', 'popover'],
+  command: ['combobox', 'dropdown-menu', 'kbd'],
+  'preview-card': ['popover', 'tooltip', 'link'],
+  navbar: ['megamenu', 'nav-menu', 'drawer'],
+  megamenu: ['navbar', 'nav-menu', 'dropdown-menu'],
+  'nav-menu': ['navbar', 'megamenu', 'tree'],
+  dock: ['fab', 'navbar', 'tooltip'],
+  fab: ['button', 'dock', 'dropdown-menu'],
+  link: ['button', 'breadcrumb', 'preview-card'],
+  tabs: ['toggle-group', 'accordion', 'steps'],
+  accordion: ['collapsible', 'tabs', 'tree'],
+  collapsible: ['accordion', 'tree', 'drawer'],
+  steps: ['progress', 'timeline', 'tabs'],
+  breadcrumb: ['navbar', 'pagination', 'link'],
+  pagination: ['table', 'list', 'breadcrumb'],
+  table: ['pagination', 'list', 'diff'],
+  tree: ['nav-menu', 'collapsible', 'list'],
+  stat: ['card', 'radial-progress', 'table'],
+  list: ['table', 'tree', 'timeline'],
+  timeline: ['steps', 'list', 'chat-bubble'],
+  'chat-bubble': ['avatar', 'timeline', 'list'],
+  carousel: ['hover-gallery', 'stack', 'mask'],
+  diff: ['mockup', 'table', 'carousel'],
+  'hover-gallery': ['carousel', 'hover-3d', 'mask'],
+  seal: ['lotus', 'motif', 'avatar'],
+  lotus: ['seal', 'aura', 'motif'],
+  aura: ['lotus', 'hover-3d', 'text-rotate'],
+  motif: ['mask', 'card', 'divider'],
+  mask: ['motif', 'hover-gallery', 'avatar']
+}
+
+export const COMPONENTS = COMPONENT_GROUPS.flatMap(([, slugs]) => slugs)
+
+/** Related component slugs of a docs entry id ('components/button', 'en/components/button'); [] for other pages. */
+export function relatedSlugs(id) {
+  const slug = id.replace(/^en\//, '').match(/^components\/(.+)$/)?.[1]
+  return (slug && RELATED[slug]) || []
+}
+
+export const relatedTitle = (lang) => (lang === 'en' ? 'Related' : 'Liên quan')

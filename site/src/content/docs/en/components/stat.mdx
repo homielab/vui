@@ -1,0 +1,80 @@
+---
+title: "Stat"
+description: "One figure read at a glance: a label, a big value, a trend up or down in words; a group of figures with dividers."
+---
+
+import OriginPhoto from '../../../../components/OriginPhoto.astro'
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+In many Vietnamese communal houses and pagodas, a merit board (bảng công đức) lists each family and what it gave towards the repairs, hung where the whole village can read it: everyone who comes to worship stops to see how much the village raised this year. Stat keeps that habit: a small label, a big figure, one line more beneath. The stylised part: real boards are red lacquered wood or stone tablets with gold letters, ruled into columns of names and amounts; Stat uses the theme's colours and sets the figures on a tray with the eave corners of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape), with dividers between them.
+
+<OriginPhoto
+  src='/origins/bang-cong-duc.webp'
+  width={960}
+  height={720}
+  maxWidth='28rem'
+  alt='A black stone tablet carved in gold: "List of donors to build the Đình Thôn village temple, Mỹ Đình commune (2008)", then columns of names and amounts'
+  credit='Photo: Phan Minh Tuấn, Đức Thánh Cả shrine (Mỹ Đình, Hà Nội), CC BY-SA 4.0, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:Bia_c%C3%B4ng_%C4%91%E1%BB%A9c_mi%E1%BA%BFu_th%E1%BB%9D_%C4%90%E1%BB%A9c_Th%C3%A1nh_C%E1%BA%A3,_M%E1%BB%B9_%C4%90%C3%ACnh,_H%C3%A0_N%E1%BB%99i_005.JPG'
+/>
+
+<Preview wide code={`<dl class="vui-stats">
+  <div class="vui-stat">
+    <dt class="vui-stat-label">Festival visitors</dt>
+    <dd class="vui-stat-value">12,480</dd>
+    <dd class="vui-stat-desc"><span class="vui-stat-trend" data-trend="up">Up 8%</span> on last year</dd>
+  </div>
+  <div class="vui-stat">
+    <dt class="vui-stat-label">Merit donations</dt>
+    <dd class="vui-stat-value">186 million ₫</dd>
+    <dd class="vui-stat-desc"><span class="vui-stat-trend" data-trend="up">Up 12%</span> on last year</dd>
+  </div>
+  <div class="vui-stat">
+    <dt class="vui-stat-label">Feast trays</dt>
+    <dd class="vui-stat-value">64</dd>
+    <dd class="vui-stat-desc"><span class="vui-stat-trend" data-trend="down">Down 4 trays</span> because it rained on the main day</dd>
+  </div>
+</dl>`} />
+
+### With icons, stacked
+
+<Preview code={`<dl class="vui-stats" data-orientation="vertical" style="max-inline-size: 22rem">
+  <div class="vui-stat">
+    <dt class="vui-stat-label">People in the family register<svg class="vui-stat-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2 17c0-3 2.2-5 5-5s5 2 5 5M13.5 9a2.5 2.5 0 1 0 0-5M15 12c1.8.5 3 2.2 3 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></dt>
+    <dd class="vui-stat-value">348</dd>
+    <dd class="vui-stat-desc"><span class="vui-stat-trend" data-trend="up">Up 9 people</span> since last year's ancestor day</dd>
+  </div>
+  <div class="vui-stat">
+    <dt class="vui-stat-label">Generations recorded<svg class="vui-stat-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h9l3 3v11H4zM7 8h6M7 11h6M7 14h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></dt>
+    <dd class="vui-stat-value">14</dd>
+    <dd class="vui-stat-desc"><span class="vui-stat-trend" data-trend="flat">No change</span></dd>
+  </div>
+</dl>`} />
+
+## Guidelines
+
+- The group is `<dl class="vui-stats">`, each figure a `<div class="vui-stat">` holding a `<dt class="vui-stat-label">` and `<dd>`s: `vui-stat-value` (the figure) and `vui-stat-desc` (the line beneath). A figure on its own is `<dl class="vui-stat">`. Screen readers read the label with its value.
+- The group runs across and wraps when narrow (each figure at least 11rem wide); `data-orientation="vertical"` stacks it.
+- Trend: `<span class="vui-stat-trend" data-trend="up">` (green, arrow up), `"down"` (red, arrow down), `"flat"` (a dash). Always write "Up", "Down" or "No change" in it: the colour and the arrow only repeat the words, so people who can't tell the colours apart or use a screen reader still get it.
+- Up isn't always good (costs up, cancellations up): then leave out `data-trend` and just write the words, so the green doesn't say the wrong thing.
+- An icon (`<svg class="vui-stat-icon" aria-hidden="true">` inside the label) is decoration only; it sits at the top end of the figure.
+- Figures use even-width digits (`tabular-nums`); put the unit in the value ("186 million ₫").
+
+## React
+
+```tsx
+import { Stat, Stats } from '@/components/ui/stat'
+
+<Stats>
+  <Stat label='Festival visitors' value='12,480' trend='up' change='8%' trendText='Up' description='on last year' />
+  <Stat label='Feast trays' value='64' trend='down' change='4 trays' trendText='Down' />
+</Stats>
+```
+
+- `Stats`: `orientation` `'horizontal'` (default) or `'vertical'`; other props go on the `<dl>`.
+- `Stat`: `label`, `value`, `description`, `icon`, `trend` (`'up'`, `'down'`, `'flat'`), `change` (read after the trend word: "Up 8%"), `trendText` for the trend word (Vietnamese by default: "Tăng", "Giảm", "Không đổi"). Outside `Stats` it is a `<dl>` itself.
+
+Install: `npx shadcn add @vui/stat`. See [React](/en/react/).
+
+<PropsTable name="stat" lang="en" />

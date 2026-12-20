@@ -1,0 +1,51 @@
+---
+title: "Scroll area"
+description: "Khung cuộn có thanh cuộn mảnh theo màu của theme, vẫn cuộn được bằng bàn phím."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Scroll area (khung cuộn) không có hiện vật riêng: khung mang góc đầu đao của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component), thanh cuộn mảnh màu viền, rê lên thì sang đỏ son. Dùng cho một danh sách dài trong một chỗ hẹp (thanh bên, thẻ, hộp thoại) mà không muốn cả trang dài ra.
+
+<Preview stack code={`<div class="vui-scroll-area" role="region" aria-label="Con cháu đời thứ 6" tabindex="0" style="--vui-scroll-area-max: 12rem; max-width: 280px">
+  <ul style="margin:0;padding:var(--vui-space-2) var(--vui-space-4);line-height:2">
+    <li>Vạn Văn An</li>
+    <li>Vạn Thị Bình</li>
+    <li>Vạn Văn Cường</li>
+    <li>Vạn Thị Dung</li>
+    <li>Vạn Văn Đức</li>
+    <li>Vạn Thị Hà</li>
+    <li>Vạn Văn Hùng</li>
+    <li>Vạn Thị Lan</li>
+    <li>Vạn Văn Long</li>
+    <li>Vạn Thị Mai</li>
+    <li>Vạn Văn Nam</li>
+    <li>Vạn Thị Oanh</li>
+  </ul>
+</div>`} />
+
+## Hướng dẫn
+
+- Khung cuộn phải tới được bằng bàn phím: bản HTML có `tabindex="0"`, `role="region"` và `aria-label` nói nó chứa gì; focus vào rồi ↓ ↑, Page Up / Page Down để cuộn. Bản React chỉ nhận focus khi nội dung tràn.
+- Chiều cao tối đa: biến `--vui-scroll-area-max` (HTML) hoặc prop `maxHeight` (React); không đặt thì cao bằng chỗ cha cho.
+- Không lồng khung cuộn trong khung cuộn, không dùng cho nội dung chính của trang: để trang tự cuộn.
+- Đừng giấu thông tin quan trọng ở cuối khung: người ta không biết còn gì bên dưới. Danh sách dài cần tìm thì dùng [Combobox](/components/combobox/) hoặc phân trang.
+- HTML thuần dùng thanh cuộn của trình duyệt, chỉ đổi màu (`scrollbar-color`); bản React giấu thanh của trình duyệt và tự vẽ thanh mảnh, hiện khi rê chuột hoặc đang cuộn. Chế độ tương phản cao dùng màu hệ thống.
+
+## React
+
+```tsx
+import { ScrollArea } from '@/components/ui/scroll-area'
+
+<ScrollArea label='Con cháu đời thứ 6' maxHeight='12rem'>
+  <ul>{conChau.map((nguoi) => <li key={nguoi.id}>{nguoi.ten}</li>)}</ul>
+</ScrollArea>
+<ScrollArea label='Cây gia phả' orientation='both'>…</ScrollArea>
+```
+
+- Dựng trên ScrollArea của Base UI. `label` đặt tên vùng (`role="region"`); `orientation` là `'vertical'` (mặc định), `'horizontal'` hoặc `'both'`.
+
+Cài: `npx shadcn add @vui/scroll-area`. Xem [React](/react/).
+
+<PropsTable name="scroll-area" />

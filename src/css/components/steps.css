@@ -1,0 +1,153 @@
+  /* Steps: where a task of several steps has got to, like the terraced fields of
+     Mù Cang Chải climbing the hill one level at a time. It only shows progress.
+     <ol class="vui-steps" aria-label="Đăng ký giỗ họ">
+       <li class="vui-step" data-status="done"><span class="vui-step-marker" aria-hidden="true"></span>
+         <span class="vui-step-body"><span class="vui-step-title">Chọn chi họ</span><span class="vui-sr-only">, đã xong</span>
+         <span class="vui-step-hint">Chi trưởng</span></span></li>
+       <li class="vui-step" aria-current="step">…</li>
+       <li class="vui-step">…</li></ol>
+     data-status="done" | "error"; the current step has aria-current="step" (an error on it: both); the rest are not
+     reached yet. data-orientation="vertical" lists them top to bottom. */
+  .vui-steps {
+    counter-reset: vui-step;
+    display: flex;
+    gap: var(--vui-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .vui-steps[data-orientation='vertical'] {
+    flex-direction: column;
+    gap: 0;
+  }
+  .vui-step {
+    --vui-step-marker: 32px;
+    counter-increment: vui-step;
+    position: relative;
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--vui-space-2);
+    min-inline-size: 0;
+    color: var(--vui-color-text-muted);
+  }
+  .vui-steps[data-orientation='vertical'] > .vui-step {
+    flex-direction: row;
+    gap: var(--vui-space-3);
+    padding-block-end: var(--vui-space-5);
+  }
+  .vui-steps[data-orientation='vertical'] > .vui-step:last-child {
+    padding-block-end: 0;
+  }
+  /* The marker: a plot with eave corners, numbered until it is done */
+  .vui-step-marker {
+    flex: none;
+    box-sizing: border-box;
+    display: grid;
+    place-content: center;
+    inline-size: var(--vui-step-marker);
+    block-size: var(--vui-step-marker);
+    border: 1.5px solid var(--vui-color-border-strong);
+    border-radius: var(--vui-mai-radius-sm);
+    background: var(--vui-color-bg-raised);
+    color: var(--vui-color-text-muted);
+    font-size: var(--vui-font-size-small);
+    font-weight: var(--vui-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+  .vui-step-marker::before {
+    content: counter(vui-step);
+  }
+  /* The bank between two plots: from this marker to the next */
+  .vui-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    inset-block-start: calc(var(--vui-step-marker) / 2 - 1px);
+    inset-inline: calc(var(--vui-step-marker) + var(--vui-space-2)) 0;
+    border-block-start: 2px solid var(--vui-color-border-strong);
+  }
+  .vui-steps[data-orientation='vertical'] > .vui-step:not(:last-child)::after {
+    inset-block: calc(var(--vui-step-marker) + var(--vui-space-1)) var(--vui-space-1);
+    inset-inline: calc(var(--vui-step-marker) / 2 - 1px) auto;
+    border-block-start: 0;
+    border-inline-start: 2px solid var(--vui-color-border-strong);
+  }
+  .vui-step-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--vui-space-1);
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .vui-steps[data-orientation='vertical'] .vui-step-body {
+    padding-block-start: calc((var(--vui-step-marker) - 1.4em) / 2);
+  }
+  .vui-step-title {
+    font-size: var(--vui-font-size-body);
+    line-height: 1.4;
+  }
+  .vui-step-hint {
+    font-size: var(--vui-font-size-small);
+    color: var(--vui-color-text-muted);
+  }
+
+  /* Done: green rice and a tick; the bank to the next plot turns green too */
+  .vui-step[data-status='done'] {
+    color: var(--vui-color-text-default);
+  }
+  .vui-step[data-status='done'] > .vui-step-marker {
+    border-color: var(--vui-color-success-default);
+    background: var(--vui-color-success-default);
+  }
+  .vui-step[data-status='done'] > .vui-step-marker::before {
+    content: '';
+    inline-size: 14px;
+    block-size: 14px;
+    background: var(--vui-color-bg-raised);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.2 4.8 9 10 3' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.2 4.8 9 10 3' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  .vui-step[data-status='done']:not(:last-child)::after {
+    border-color: var(--vui-color-success-default);
+  }
+  /* Current: cinnabar, the one plot being worked */
+  .vui-step[aria-current='step'] {
+    color: var(--vui-color-text-default);
+  }
+  .vui-step[aria-current='step'] > .vui-step-marker {
+    border-color: var(--vui-color-primary-default);
+    background: var(--vui-color-primary-default);
+    color: var(--vui-color-primary-on);
+  }
+  .vui-step[aria-current='step'] .vui-step-title {
+    font-weight: var(--vui-font-weight-semibold);
+  }
+  /* Error: a danger border and a mark, so it is not told by colour alone */
+  .vui-step[data-status='danger'] > .vui-step-marker {
+    border-color: var(--vui-color-danger-default);
+    color: var(--vui-color-danger-default);
+  }
+  .vui-step[data-status='danger'] > .vui-step-marker::before {
+    content: '!';
+    font-weight: var(--vui-font-weight-bold);
+  }
+  /* An error on the step you are on (data-status="danger" + aria-current="step"): the error look wins */
+  .vui-step[data-status='danger'][aria-current='step'] > .vui-step-marker {
+    background: var(--vui-color-bg-raised);
+  }
+  .vui-step[data-status='danger'] .vui-step-title {
+    color: var(--vui-color-danger-default);
+    font-weight: var(--vui-font-weight-semibold);
+  }
+
+  @media (forced-colors: active) {
+    .vui-step[data-status='done'] > .vui-step-marker::before {
+      forced-color-adjust: none;
+      background: CanvasText;
+    }
+    .vui-step[aria-current='step'] > .vui-step-marker {
+      border-width: 3px;
+      border-color: Highlight;
+    }
+  }

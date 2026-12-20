@@ -1,0 +1,53 @@
+---
+title: "Hover gallery"
+description: "Một khung, vài tấm ảnh: ảnh đổi theo chỗ con trỏ, chạm hay phím mũi tên."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Hover gallery không có hiện vật riêng: khung ảnh mang góc mái của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component), dưới khung là một hàng vạch, mỗi vạch một ảnh. Vạch của ảnh đang hiện dày hơn và đổi màu, nên không chỉ khác màu.
+
+Đưa con trỏ ngang qua khung để xem từng ảnh. Mỗi ảnh là một ô radio thật: chạm vào một phần khung, hoặc Tab tới rồi bấm ← →, cũng chọn được ảnh. Không cần script.
+
+<Preview stack code={`<div class="vui-hover-gallery" role="radiogroup" aria-label="Ảnh đình Bảng" style="--vui-hover-gallery-ratio: 16 / 9; max-inline-size: 28rem">
+  <input class="vui-hover-gallery-pick" type="radio" name="dinh-bang" aria-label="Ảnh 1 trên 3: toàn cảnh" checked>
+  <input class="vui-hover-gallery-pick" type="radio" name="dinh-bang" aria-label="Ảnh 2 trên 3: mép mái">
+  <input class="vui-hover-gallery-pick" type="radio" name="dinh-bang" aria-label="Ảnh 3 trên 3: ngói vảy cá">
+  <img src="/origins/dinh-bang.webp" width="1280" height="960" alt="Đình làng mái ngói nâu đỏ, đầu đao vút cao ở góc gần, mép mái cong vểnh ở đầu xa">
+  <img src="/origins/dinh-bang-xa.webp" width="780" height="390" alt="Cận cảnh mép mái: hàng ngói, bên dưới là dải gỗ sẫm chạy dọc theo mái">
+  <img src="/origins/dinh-bang-ngoi.webp" width="600" height="320" alt="Cận cảnh mái ngói vảy cá: những hàng đầu ngói tròn xếp so le">
+</div>`} />
+
+Ảnh: Bình Giang, public domain, Wikimedia Commons; hai ảnh sau cắt từ ảnh đầu.
+
+## Hướng dẫn
+
+- Trong khung: tất cả ô radio trước, rồi tất cả ảnh, cùng thứ tự; tối đa sáu ảnh. Các radio chung một `name`.
+- Khung là `role="radiogroup"` có tên (`aria-label`); mỗi radio có tên "Ảnh n trên tổng", thêm vài chữ nói ảnh ấy là gì.
+- Ảnh của radio đang chọn hiện khi không có con trỏ trên khung; chưa chọn gì thì ảnh đầu hiện. Ảnh đang ẩn không được đọc lên.
+- Mỗi ảnh có `alt` riêng. Ảnh nào cũng được tải ngay từ đầu, nên giữ ảnh nhẹ và đừng quá sáu tấm.
+- `--vui-hover-gallery-ratio` là tỉ lệ khung (mặc định `4 / 3`); ảnh được cắt cho vừa.
+- Dùng cho vài ảnh của cùng một thứ trong khung nhỏ (một món hàng, một ngôi đình). Ảnh cần xem lớn kèm chú thích: [Carousel](/components/carousel/).
+
+## React
+
+```tsx
+import { HoverGallery } from '@/components/ui/hover-gallery'
+
+<HoverGallery
+  label='Ảnh đình Bảng'
+  ratio='16 / 9'
+  images={[
+    { src: '/origins/dinh-bang.webp', alt: 'Đình làng mái ngói nâu đỏ', name: 'toàn cảnh' },
+    { src: '/origins/dinh-bang-xa.webp', alt: 'Cận cảnh mép mái', name: 'mép mái' },
+    { src: '/origins/dinh-bang-ngoi.webp', alt: 'Cận cảnh mái ngói vảy cá', name: 'ngói vảy cá' }
+  ]}
+/>
+```
+
+- `label` (tên khung), `images` (`src`, `alt`, `name` và mọi thuộc tính của `<img>`), `ratio`, `pickLabel(n, total, name)` để đổi chữ.
+
+Cài: `npx shadcn add @vui/hover-gallery`. Xem [React](/react/).
+
+<PropsTable name="hover-gallery" />

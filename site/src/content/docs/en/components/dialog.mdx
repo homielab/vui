@@ -1,0 +1,104 @@
+---
+title: "Dialog"
+description: "A box in the middle of the screen that blocks the rest until the person answers."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+import ReactDemo from '../../../../components/ReactDemo.astro'
+import DialogDemo from '../../../../demos/en/dialog.tsx'
+
+A box in the middle of the screen that blocks the rest until the person answers.
+
+<Preview stack code={`<div class="vui-dialog" role="dialog" aria-labelledby="dlg-t" aria-describedby="dlg-d" style="width:100%">
+  <h2 class="vui-dialog-title" id="dlg-t">Remove Vạn Văn Minh from the tree?</h2>
+  <p class="vui-dialog-text" id="dlg-d">His 2 children and 5 grandchildren move up a generation. You can restore him for 30 days.</p>
+  <div class="vui-dialog-actions"><button class="vui-btn" data-variant="secondary" type="button">Keep</button><button class="vui-btn" data-variant="danger" type="button">Remove person</button></div>
+  <button class="vui-btn vui-dialog-close" data-variant="quiet" data-size="sm" data-icon type="button" aria-label="Close"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+</div>`} />
+
+Live, with the browser's own `<dialog>`:
+
+<Preview code={`<button class="vui-btn" data-variant="secondary" type="button" onclick="this.nextElementSibling.showModal()">Open dialog</button>
+<dialog class="vui-dialog" closedby="any" aria-labelledby="dlg-live" aria-describedby="dlg-live-d">
+  <h2 class="vui-dialog-title" id="dlg-live">Rename the family</h2>
+  <p class="vui-dialog-text" id="dlg-live-d">The new name shows at the top of the tree and on every print.</p>
+  <form method="dialog" class="vui-dialog-actions"><button class="vui-btn" data-variant="secondary">Cancel</button><button class="vui-btn" data-variant="primary">Save name</button></form>
+  <form method="dialog"><button class="vui-btn vui-dialog-close" data-variant="quiet" data-size="sm" data-icon aria-label="Close"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></form>
+</dialog>`} />
+
+## Alert dialog
+
+A delete or another step that cannot be undone asks with `role="alertdialog"`: screen readers announce it as an alert and read the description at once. A click outside does not close it and there is no corner button: the person picks an answer. Focus starts on the safe one.
+
+<Preview code={`<button class="vui-btn" data-variant="danger" type="button" onclick="this.nextElementSibling.showModal()">Delete the tree</button>
+<dialog class="vui-dialog" role="alertdialog" aria-labelledby="adlg-t" aria-describedby="adlg-d">
+  <h2 class="vui-dialog-title" id="adlg-t">Delete the Vạn family tree?</h2>
+  <p class="vui-dialog-text" id="adlg-d">All 128 people and their photos are deleted for good. This cannot be undone.</p>
+  <form method="dialog" class="vui-dialog-actions"><button class="vui-btn" data-variant="secondary" autofocus>Keep the tree</button><button class="vui-btn" data-variant="danger" value="remove">Delete the tree</button></form>
+</dialog>`} />
+
+- Native `<dialog>`: `role="alertdialog"`, no `closedby` (only Esc and the buttons close it), `aria-describedby` is required, and `autofocus` on the safe button.
+- The safe answer comes first and takes focus, so Enter pressed out of habit keeps the data; Esc is the same answer.
+- Use it only for what cannot be undone. Where an undo is possible, do the action and offer the undo in a Toast.
+
+## Guidelines
+
+- Only when a decision is needed now (confirm a delete, a few short fields). Long or unhurried content: a page or a Drawer.
+- The title is a question or the task. Buttons say what they do ("Remove person"), never "OK".
+- The main action is last, on the right; on phones the buttons stack with the main one on top.
+- Focus moves in on open and back to the trigger on close. Esc and the close button always work.
+- A native `<dialog>` with `showModal()`: its name comes from `aria-labelledby` (the title), its description from `aria-describedby`; `closedby="any"` also closes it on a click on the backdrop (where a browser lacks it, Esc and the close button remain). The page behind does not scroll while it is open; it fades in and out.
+- Built from `role="dialog"` instead of `<dialog>`: add `aria-modal="true"`, keep focus inside and lock the page's scroll with a script. The static example above has no `aria-modal` because it sits in the middle of a docs page.
+- The close button comes last in the DOM: first focus lands on the content and the answer buttons; the corner button is a shortcut.
+- The React version (Base UI Dialog) uses the same classes. Popovers, menus and tooltips opened inside always sit above it (the `--vui-layer-*` tokens).
+- Shape: large eave corners (`--vui-mai-radius-lg`) and a cinnabar roof line centred on the top edge; 14px more padding on top keeps it clear of the title and the close button.
+
+## React
+
+<ReactDemo name="dialog">
+  <DialogDemo client:visible />
+</ReactDemo>
+
+```tsx
+import { Button } from '@/components/ui/button'
+import { Dialog, DialogActions, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
+
+<Dialog>
+  <DialogTrigger render={<Button variant='danger'>Remove person</Button>} />
+  <DialogContent closeLabel='Close'>
+    <DialogTitle>Remove Vạn Văn Minh from the tree?</DialogTitle>
+    <DialogDescription>His 2 children and 5 grandchildren move up a generation.</DialogDescription>
+    <DialogActions>
+      <DialogClose render={<Button variant='secondary'>Keep</Button>} />
+      <Button variant='danger' onClick={remove}>Remove person</Button>
+    </DialogActions>
+  </DialogContent>
+</Dialog>
+```
+
+- Always a `DialogTitle`; `DialogDescription` is optional.
+- `DialogTrigger` and `DialogClose` take your own button through `render`.
+- The default label is Vietnamese: `closeLabel` renames the close button (default "Đóng"); `null` leaves it out. `DialogActions` takes any `<div>` props.
+
+An alert dialog (Base UI AlertDialog) comes from the same file. It has no close button and a click outside does not close it; the first button in `AlertDialogActions` takes focus, so put the safe answer there:
+
+```tsx
+import { AlertDialog, AlertDialogActions, AlertDialogClose, AlertDialogContent, AlertDialogDescription, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/dialog'
+
+<AlertDialog>
+  <AlertDialogTrigger render={<Button variant='danger'>Delete the tree</Button>} />
+  <AlertDialogContent>
+    <AlertDialogTitle>Delete the Vạn family tree?</AlertDialogTitle>
+    <AlertDialogDescription>All 128 people and their photos are deleted for good.</AlertDialogDescription>
+    <AlertDialogActions>
+      <AlertDialogClose render={<Button variant='secondary'>Keep the tree</Button>} />
+      <AlertDialogClose render={<Button variant='danger' onClick={remove}>Delete the tree</Button>} />
+    </AlertDialogActions>
+  </AlertDialogContent>
+</AlertDialog>
+```
+
+Install: `npx shadcn add @vui/dialog`. See [React](/en/react/).
+
+<PropsTable name="dialog" lang="en" />

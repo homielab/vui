@@ -1,0 +1,22 @@
+/* @requires _floating */
+  /* Popover: a small panel next to its button (the surface it shares with Dropdown menu
+     and Tooltip is in _floating.css) */
+  .vui-popover {
+    inline-size: max-content;
+    max-inline-size: min(20rem, calc(100vw - 2 * var(--vui-space-4)));
+    padding: var(--vui-space-4);
+  }
+  /* Inline (docs, mocks): stay inside the parent */
+  .vui-popover:not([popover], [data-open], [data-closed]) {
+    max-inline-size: min(20rem, 100%);
+  }
+  .vui-popover-title {
+    margin: 0;
+    margin-block-end: var(--vui-space-1);
+    font-weight: var(--vui-font-weight-semibold);
+  }
+  .vui-popover-text {
+    margin: 0;
+    font-size: var(--vui-font-size-small);
+    color: var(--vui-color-text-muted);
+  }

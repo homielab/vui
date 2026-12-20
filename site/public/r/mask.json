@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "mask",
+  "title": "Mask",
+  "description": "Cuts a picture or a block to a Mái đình shape: eave corners, hoa thị, fish-scale tiles, circle or square.",
+  "registryDependencies": [
+    "@vui/vui-lib"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/mask.tsx",
+      "content": "'use client'\n\nimport { mergeProps } from '@base-ui/react/merge-props'\nimport { useRender } from '@base-ui/react/use-render'\nimport type { ComponentProps } from 'react'\n\nimport { cx, type WithClassName } from '@/registry/vui/lib/vui'\n\nexport type MaskProps = WithClassName<useRender.ComponentProps<'span'>> & {\n  /**\n   * 'dau-dao' (default): eave corners. 'hoa-thi': the four-petal flower of the lattice window.\n   * 'ngoi': eave corners on top, a row of fish-scale tiles as the bottom edge. Or a plain circle / square.\n   */\n  shape?: 'dau-dao' | 'hoa-thi' | 'ngoi' | 'circle' | 'square'\n}\n\n/**\n * Cuts what is inside to a Mái đình shape: <Mask shape='hoa-thi'><img … /></Mask>.\n * To mask an element itself, pass it as render: <Mask shape='circle' render={<Avatar name='…' />} />.\n * The shape is decoration: the picture keeps its own alt text.\n */\nexport function Mask({ shape = 'dau-dao', render, className, ...props }: MaskProps) {\n  return useRender({\n    defaultTagName: 'span',\n    render,\n    props: mergeProps<'span'>(\n      {\n        className: cx('vui-mask', className),\n        'data-shape': shape === 'dau-dao' ? undefined : shape\n      } as ComponentProps<'span'>,\n      props\n    )\n  })\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

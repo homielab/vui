@@ -1,0 +1,147 @@
+  /* Button: one primary (đỏ son) per screen.
+     Kind, size and shape are attributes: data-variant, data-size, data-icon.
+     :where() keeps each of them as light as the bare .vui-btn, so a class of
+     your own and the off state still win. */
+  .vui-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--vui-space-2);
+    box-sizing: border-box;
+    min-block-size: var(--vui-size-control-md);
+    padding-block: 0;
+    padding-inline: var(--vui-space-4);
+    /* The transparent border becomes the button's outline in forced colours */
+    border: 1px solid transparent;
+    border-radius: var(--vui-mai-radius-md);
+    /* The beam (xà) under the button; each kind sets --vui-btn-beam */
+    box-shadow: var(--vui-btn-beam, 0 0 transparent);
+    font: inherit;
+    font-size: var(--vui-font-size-body);
+    font-weight: var(--vui-font-weight-semibold);
+    line-height: 1;
+    cursor: pointer;
+    text-decoration: none;
+    transition:
+      background-color var(--vui-duration-fast) ease,
+      border-color var(--vui-duration-fast) ease,
+      color var(--vui-duration-fast) ease;
+    white-space: nowrap;
+  }
+  .vui-btn:where([data-size='sm']) {
+    min-block-size: var(--vui-size-control-sm);
+    padding-inline: var(--vui-space-3);
+    border-radius: var(--vui-mai-radius-sm);
+    font-size: var(--vui-font-size-small);
+  }
+  /* Large: touch screens, sign-in pages, a hero. 48px keeps the 40px eave */
+  .vui-btn:where([data-size='lg']) {
+    min-block-size: var(--vui-size-control-lg);
+    padding-inline: var(--vui-space-5);
+    font-size: var(--vui-font-size-body-lg);
+  }
+  .vui-btn:where([data-variant='primary']) {
+    --vui-btn-beam: inset 0 -3px 0 var(--vui-color-primary-hover);
+    background: var(--vui-color-primary-default);
+    color: var(--vui-color-primary-on);
+  }
+  .vui-btn:where([data-variant='primary']):hover,
+  .vui-btn:where([data-variant='primary']):active {
+    --vui-btn-beam: inset 0 -3px 0 color-mix(in oklab, var(--vui-color-primary-hover) 70%, black);
+    background: var(--vui-color-primary-hover);
+  }
+  .vui-btn:where([data-variant='secondary']) {
+    --vui-btn-beam: inset 0 -2px 0 var(--vui-color-border-strong);
+    background: var(--vui-color-bg-raised);
+    border-color: var(--vui-color-border-strong);
+    color: var(--vui-color-text-default);
+  }
+  .vui-btn:where([data-variant='secondary']):hover,
+  .vui-btn:where([data-variant='secondary']):active {
+    background: var(--vui-color-bg-sunken);
+  }
+  .vui-btn:where([data-variant='quiet']) {
+    background: transparent;
+    color: var(--vui-color-primary-default);
+  }
+  .vui-btn:where([data-variant='quiet']):hover,
+  .vui-btn:where([data-variant='quiet']):active {
+    background: var(--vui-color-primary-soft);
+  }
+  .vui-btn:where([data-variant='accent']) {
+    --vui-btn-beam: inset 0 -3px 0 color-mix(in oklab, var(--vui-color-accent-default) 70%, black);
+    background: var(--vui-color-accent-default);
+    color: var(--vui-color-accent-on);
+  }
+  .vui-btn:where([data-variant='accent']):hover,
+  .vui-btn:where([data-variant='accent']):active {
+    --vui-btn-beam: inset 0 -3px 0 color-mix(in oklab, var(--vui-color-accent-hover) 70%, black);
+    background: var(--vui-color-accent-hover);
+  }
+  .vui-btn:where([data-variant='danger']) {
+    --vui-btn-beam: inset 0 -2px 0 var(--vui-color-danger-default);
+    background: transparent;
+    border-color: var(--vui-color-danger-default);
+    color: var(--vui-color-danger-default);
+  }
+  .vui-btn:where([data-variant='danger']):hover,
+  .vui-btn:where([data-variant='danger']):active {
+    background: var(--vui-color-danger-soft);
+  }
+  /* Icon-only: data-icon, square; give it an aria-label */
+  .vui-btn:where([data-icon]) {
+    inline-size: var(--vui-size-control-md);
+    padding-inline: 0;
+  }
+  .vui-btn[data-icon]:where([data-size='sm']) {
+    inline-size: var(--vui-size-control-sm);
+  }
+  .vui-btn[data-icon]:where([data-size='lg']) {
+    inline-size: var(--vui-size-control-lg);
+  }
+  /* Off: `disabled`, or `aria-disabled="true"` to keep the button in the tab order
+     (a busy button, a link). A link also drops its href. */
+  .vui-btn:disabled,
+  .vui-btn[aria-disabled='true'] {
+    --vui-btn-beam: 0 0 transparent;
+    background: var(--vui-color-bg-sunken);
+    border-color: var(--vui-color-border-default);
+    color: var(--vui-color-text-muted);
+    cursor: not-allowed;
+  }
+  a.vui-btn[aria-disabled='true'] {
+    pointer-events: none;
+  }
+  /* Busy: aria-busy="true" aria-disabled="true" with a .vui-spinner inside; it keeps focus */
+  .vui-btn[aria-busy='true'] {
+    cursor: progress;
+  }
+  .vui-btn > .vui-spinner {
+    color: inherit;
+  }
+  /* Pressed: the beam is gone, as if the eave settled */
+  .vui-btn:active:not(:disabled, [aria-disabled='true']) {
+    --vui-btn-beam: 0 0 transparent;
+  }
+  .vui-btn:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow:
+      var(--vui-btn-beam, 0 0 transparent),
+      0 0 0 2px var(--vui-focus-gap),
+      0 0 0 4px var(--vui-color-focus);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .vui-btn {
+      transition: none;
+    }
+  }
+  /* Forced colours grey out :disabled by themselves, but not aria-disabled */
+  @media (forced-colors: active) {
+    .vui-btn:focus-visible {
+      outline-color: Highlight;
+    }
+    .vui-btn[aria-disabled='true'] {
+      border-color: GrayText;
+      color: GrayText;
+    }
+  }

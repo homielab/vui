@@ -1,0 +1,36 @@
+---
+title: "Link"
+description: "Liên kết trong đoạn văn: luôn gạch chân, đã xem thì sang hồng sen."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Link không có hình riêng: nó nằm giữa dòng chữ nên phải giống chữ hơn giống mái. Nó mượn hai màu đã có câu chuyện: **đỏ son** của đồ sơn son thếp vàng cho link chưa mở, **hồng sen** của đầm sen cho link đã xem (xem [Màu sắc](/colors/)). Chỉ vòng focus mang góc đầu đao nhỏ nhất của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component).
+
+<Preview code={`<p style="margin:0;max-width:34rem">Ngày giỗ cụ tổ là mồng 10 tháng Ba âm lịch. Xem <a class="vui-link" href="#">gia phả chi trưởng</a> để biết ai giữ việc hương hoả năm nay, hoặc <a class="vui-link" href="https://vi.wikipedia.org/wiki/Gia_ph%E1%BA%A3">đọc thêm về gia phả</a>.</p>`} />
+
+## Hướng dẫn
+
+- `vui.css` đã tô mọi `<a>` như vậy. Class `.vui-link` cho khi chỉ nạp `components.css`, hoặc để trả lại kiểu link bên trong một component.
+- Luôn gạch chân, để link khác chữ quanh nó không chỉ ở màu (WCAG 1.4.1). Rê chuột: gạch chân đậm hơn và rõ màu hơn.
+- Đã xem: chữ hồng sen (`highlight-default`). Focus: viền focus quanh chữ.
+- Chữ của link nói nó dẫn tới đâu ("gia phả chi trưởng"), không viết "bấm vào đây".
+- Link trong thanh điều hướng, nút hay thẻ đã có kiểu riêng ([Navbar](/components/navbar/), [Menu điều hướng](/components/nav-menu/), [Breadcrumb](/components/breadcrumb/)); link trông như nút dùng `buttonProps()`.
+- Chế độ tương phản cao dùng màu LinkText và VisitedText của hệ thống.
+
+## React
+
+```tsx
+import { Link } from '@/components/ui/link'
+
+<Link href='/chi-truong'>gia phả chi trưởng</Link>
+<Link render={<NextLink href='/chi-truong' />}>gia phả chi trưởng</Link>
+```
+
+- `render`: thay `<a>` bằng link của router (vd. `Link` của Next.js); class và props được ghép vào.
+- Nhận mọi props của `<a>` và `ref`.
+
+Cài: `npx shadcn add @vui/link`. Xem [React](/react/).
+
+<PropsTable name="link" />

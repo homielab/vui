@@ -1,0 +1,48 @@
+  /* Seal: con triện đỏ son, for identity and generations */
+  .vui-seal {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: 44px;
+    block-size: 44px;
+    padding: 3px;
+    border-radius: var(--vui-radius-seal);
+    background: var(--vui-color-primary-default);
+    transform: rotate(-4deg);
+    font-size: var(--vui-font-size-heading);
+  }
+  .vui-seal > span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    inline-size: 100%;
+    block-size: 100%;
+    border: 1px solid var(--vui-color-primary-on);
+    border-radius: calc(var(--vui-radius-seal) - 1px);
+    color: var(--vui-color-primary-on);
+    font-family: var(--vui-font-family-display);
+    font-weight: var(--vui-font-weight-bold);
+    font-variant-numeric: lining-nums;
+    line-height: 1.05;
+    text-align: center;
+  }
+  .vui-seal:where([data-size='sm']) {
+    inline-size: 32px;
+    block-size: 32px;
+    padding: 2px;
+    font-size: var(--vui-font-size-body);
+  }
+  /* Large seals usually hold two lines (Gia / Phả), so the type stays small */
+  .vui-seal:where([data-size='lg']) {
+    inline-size: 64px;
+    block-size: 64px;
+    padding: 4px;
+    font-size: var(--vui-font-size-body);
+  }
+  @media (forced-colors: active) {
+    .vui-seal {
+      border: 2px solid CanvasText;
+    }
+  }

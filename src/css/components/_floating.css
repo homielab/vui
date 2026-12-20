@@ -1,0 +1,78 @@
+  /* Popover, menu and tooltip: small floating layers. Works with the native
+     popover attribute and with Base UI (which places them). */
+  .vui-popover,
+  .vui-menu {
+    box-sizing: border-box;
+    margin: 0;
+    border: 1px solid var(--vui-color-border-default);
+    border-radius: var(--vui-mai-radius-md);
+    background: var(--vui-color-bg-raised);
+    color: var(--vui-color-text-default);
+    box-shadow: var(--vui-shadow-md);
+    --vui-focus-gap: var(--vui-color-bg-raised);
+  }
+  /* Native popover: centred by default; next to its button where the
+     browser supports anchor positioning (popovertarget sets the anchor) */
+  [popover]:is(.vui-popover, .vui-menu) {
+    margin: auto;
+  }
+  @supports (position-area: block-end) {
+    [popover]:is(.vui-popover, .vui-menu) {
+      inset: auto;
+      margin: 6px 0;
+      /* The anchor is the button whose popovertarget opened it */
+      position-area: block-end span-inline-end;
+      position-try-fallbacks: flip-block, flip-inline;
+    }
+  }
+  /* Native popover: transitions both ways (allow-discrete keeps it in the top layer
+     while it fades out); Base UI: animations */
+  :is(.vui-popover, .vui-menu)[popover] {
+    opacity: 0;
+    scale: 0.97;
+    transition:
+      opacity var(--vui-duration-fast) ease-in,
+      scale var(--vui-duration-fast) ease-in,
+      overlay var(--vui-duration-fast) allow-discrete,
+      display var(--vui-duration-fast) allow-discrete;
+  }
+  :is(.vui-popover, .vui-menu)[popover]:popover-open {
+    opacity: 1;
+    scale: 1;
+    transition-timing-function: ease-out;
+  }
+  @starting-style {
+    :is(.vui-popover, .vui-menu)[popover]:popover-open {
+      opacity: 0;
+      scale: 0.97;
+    }
+  }
+  :is(.vui-popover, .vui-menu, .vui-tooltip)[data-open] {
+    animation: vui-pop-in var(--vui-duration-fast) ease-out;
+  }
+  :is(.vui-popover, .vui-menu, .vui-tooltip)[data-closed] {
+    animation: vui-fade-out var(--vui-duration-fast) ease-in forwards;
+  }
+  @keyframes vui-pop-in {
+    from {
+      opacity: 0;
+      scale: 0.97;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :is(.vui-popover, .vui-menu, .vui-tooltip):is([data-open], [data-closed]),
+    .vui-tooltip-anchor > .vui-tooltip {
+      animation: none;
+    }
+    :is(.vui-popover, .vui-menu)[popover] {
+      transition: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .vui-popover,
+    .vui-menu,
+    .vui-tooltip {
+      border: 1px solid CanvasText;
+    }
+  }

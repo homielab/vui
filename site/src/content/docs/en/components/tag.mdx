@@ -1,0 +1,37 @@
+---
+title: "Tag"
+description: "One or two words of status; the tone carries meaning."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+One or two words of status; the tone carries meaning.
+
+<Preview code={`<span class="vui-tag">Bản nháp</span>
+<span class="vui-tag" data-tone="primary">Mới</span>
+<span class="vui-tag" data-tone="accent">Cao cấp</span>
+<span class="vui-tag" data-tone="success">Đã đồng bộ</span>
+<span class="vui-tag" data-tone="info">Beta</span>
+<span class="vui-tag" data-tone="highlight">Tết 2027</span>
+<span class="vui-tag" data-tone="danger">Lỗi</span>`} />
+
+## Guidelines
+
+- `success` (rice): done, on. `accent` (gold): needs attention, premium. `info` (indigo). `danger` (brick): error. `highlight` (lotus): special occasion.
+- Text on its own soft tint, 4.5:1 in both themes.
+- Never use a tag colour as decoration.
+- Forced colours drop the background: the tag shows as an outline instead.
+- Shape: small eave corners (`--vui-mai-radius-sm`).
+
+## React
+
+```tsx
+import { Tag } from '@/components/ui/tag'
+
+<Tag tone='success'>Đã đồng bộ</Tag>
+```
+
+Install: `npx shadcn add @vui/tag`. See [React](/en/react/).
+
+<PropsTable name="tag" lang="en" />

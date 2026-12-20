@@ -1,0 +1,63 @@
+---
+title: "Calendar"
+description: "Lưới tháng chọn một ngày hoặc một khoảng ngày, tuần bắt đầu thứ Hai, kèm âm lịch tính theo giờ Việt Nam."
+---
+
+import OriginPhoto from '../../../components/OriginPhoto.astro'
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+import { calendarMarkup, calendarScript } from '../../../calendar-example.ts'
+
+export const tet = calendarMarkup({ id: 'lich-tet', year: 2026, month: 2, locale: 'vi', lunar: true, selected: 17, disabled: [28] })
+export const plain = calendarMarkup({ id: 'lich-thuong', year: 2026, month: 9, locale: 'vi', selected: 2 })
+
+Nhà nào cũng từng treo một **tờ lịch bloc**: mỗi ngày xé một tờ, ngày dương in to ở giữa, ngày âm in nhỏ bên dưới cùng tháng âm và năm can chi. Người ta nhìn tờ lịch để biết hôm nào mùng một, hôm nào rằm mà thắp hương, hôm nào giỗ ông bà. Calendar xếp những tờ lịch ấy thành lưới tháng: số dương to, số âm nhỏ dưới, mùng một ghi kèm tháng âm, mùng một và rằm in đậm màu son. Phần cách điệu: mỗi ô chọn mang góc đầu đao của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component), hôm nay có một xà gạch dưới; tờ lịch thật không có ô nào được chọn.
+
+<OriginPhoto
+  src='/origins/lich-bloc.webp'
+  width={480}
+  height={640}
+  maxWidth='16rem'
+  alt='Cuốn lịch bloc năm Kỷ Hợi 2019 còn bọc nilon, treo dưới tấm bìa đỏ in chữ Chúc mừng năm mới'
+  credit='Ảnh: thành viên Wikipedia tiếng Việt "Đói ăn - khát uống - có bệnh chữa - sai sửa", public domain, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:L%E1%BB%8Bch_treo_t%C6%B0%E1%BB%9Dng_2019.JPG'
+/>
+
+Âm lịch tính theo giờ Việt Nam (UTC+7) bằng thuật toán công khai của Hồ Ngọc Đức, nên có năm Tết khác lịch Trung Quốc một ngày (2007, 2030).
+
+<Preview stack wide code={tet.code} shown={tet.shown} script={calendarScript} />
+
+Không bật âm lịch, ô thấp hơn:
+
+<Preview stack wide code={plain.code} shown={plain.shown} />
+
+## Hướng dẫn
+
+- Bảng `role="grid"` có `aria-labelledby` trỏ tới tiêu đề tháng. Mỗi ngày là một `<button class="vui-calendar-day">` trong ô; chỉ một nút có `tabindex="0"` (ngày đang chọn; chưa chọn thì HTML thuần đặt ở ngày 1, bản React đặt ở hôm nay hoặc ngày gần nhất trong `min` / `max`), các nút khác `-1`.
+- `aria-label` của nút đọc đủ ngày (thứ, ngày, tháng, năm) và ngày âm; số âm nhìn thấy để `aria-hidden`. Tiêu đề thứ dùng `abbr` để trình đọc đọc "Thứ Hai" chứ không đọc "T2".
+- Trạng thái: `aria-selected="true"` trên ô đã chọn; khoảng ngày thêm `data-range="start|middle|end"` trên các ô và `aria-multiselectable="true"` trên bảng; hôm nay `aria-current="date"`; ngày không chọn được `aria-disabled="true"` (vẫn đến được bằng bàn phím, có gạch ngang).
+- Âm lịch: `data-lunar` trên `.vui-calendar`, `<span class="vui-calendar-lunar">` trong nút, `data-lunar-day="1"` hoặc `"15"` để đánh dấu mùng một và rằm, tháng âm và năm can chi trong `.vui-calendar-subtitle`.
+- Tuần bắt đầu từ thứ Hai, như lịch Việt Nam (React: `weekStartsOn` để đổi).
+- Bàn phím (mẫu APG date grid): mũi tên sang ngày bên cạnh và tuần trước / sau, Home / End về đầu / cuối tuần, Enter / Space chọn. Bản React thêm PageUp / PageDown đổi tháng, Shift + PageUp / PageDown đổi năm, và các nút đổi tháng / năm; tới `min` / `max` các nút này mang `aria-disabled` nên không mất focus. Trang viết phải sang trái: mũi tên trái / phải đổi chiều, hình mũi tên trên nút lật theo.
+- HTML thuần hiện một tháng: lưới do server hoặc template sinh (hàm âm lịch ở `lunar.ts`), script trên lo bàn phím và chọn ngày; đổi tháng thì dựng lại lưới. Cần đổi tháng tại chỗ, chọn khoảng ngày, min / max: dùng bản React.
+
+## React
+
+```tsx
+import { Calendar } from '@/components/ui/calendar'
+
+<Calendar lunar value={ngay} onValueChange={setNgay} />
+<Calendar mode='range' value={khoang} onValueChange={setKhoang} min={new Date()} />
+<Calendar locale='en' isDateDisabled={(d) => d.getDay() === 0} />
+```
+
+- `mode`: `'single'` (mặc định, giá trị `Date`) hoặc `'range'` (giá trị `{ start, end }`, `end` là `null` khi mới chọn ngày đầu; bấm ngày thứ hai trước ngày đầu thì hai đầu đổi chỗ).
+- `lunar`, `locale` (`'vi'` mặc định hoặc `'en'`: tên tháng, thứ theo `Intl`), `min`, `max`, `isDateDisabled`. `value`, `min`, `max` có giờ trong ngày (như `new Date()`) vẫn khớp đúng ô.
+- Tháng đang hiện: `defaultMonth` (tháng mở đầu) hoặc `month` + `onMonthChange` (controlled). `value` controlled đổi từ ngoài (reset, nút "Hôm nay") thì lưới sang tháng của nó.
+- `weekStartsOn`: `1` thứ Hai (mặc định), `0` Chủ nhật … `6` thứ Bảy.
+- `labels` ghi đè từng chuỗi, phần còn lại theo `locale`: `prevYear`, `prevMonth`, `nextMonth`, `nextYear` (tên nút), `lunarMonth(month, leap)`, `lunarYear(year)`, `lunarTitle(months)` (dòng dưới tiêu đề), `lunarDate(day, month)` (câu đọc ngày âm), `lunarFirstDay(month, leap)` (chữ nhỏ ở mùng một, vd. "1/12").
+- Hàm âm lịch dùng riêng được: `toLunar({ year, month, day })`, `fromLunar({ year, month, day, leap })`, `lunarYearName(2026)` → "Bính Ngọ", `lunarMonthName(12)` → "Chạp" trong `@/lib/lunar`.
+
+Cài: `npx shadcn add @vui/calendar` (kèm `@vui/lunar`). Xem [React](/react/).
+
+<PropsTable name="calendar" />

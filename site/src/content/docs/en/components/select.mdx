@@ -1,0 +1,70 @@
+---
+title: "Select"
+description: "Pick one from a long list, with the browser's own select."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+Pick one from a long list, with the browser's own select.
+
+<Preview stack code={`<div class="vui-field" style="width:100%;max-width:280px">
+  <label class="vui-label" for="prov">Home province</label>
+  <div class="vui-select-wrap">
+    <select class="vui-select" id="prov">
+      <option value="" disabled hidden>Choose a province</option>
+      <option selected>Phú Thọ</option>
+      <option>Hà Nội</option>
+      <option>Huế</option>
+    </select>
+  </div>
+</div>
+<div class="vui-field" data-invalid style="width:100%;max-width:280px">
+  <label class="vui-label" for="gen">Generation</label>
+  <div class="vui-select-wrap"><select class="vui-select" id="gen" aria-invalid="true" aria-describedby="gen-hint"><option value="" disabled hidden selected>Choose a generation</option><option>1st</option><option>2nd</option></select></div>
+  <div class="vui-hint" id="gen-hint">Pick a generation to place the person in the tree.</div>
+</div>`} />
+
+### Large
+
+`data-size="lg"` on the `<select>`: 48px tall with 17px text; the chevron moves in with the padding.
+
+<Preview stack code={`<div class="vui-field" style="width:100%;max-width:280px">
+  <label class="vui-label" for="tinh-lg">Tỉnh, thành</label>
+  <div class="vui-select-wrap">
+    <select class="vui-select" data-size="lg" id="tinh-lg" name="tinh">
+      <option>Hà Nội</option>
+      <option>Huế</option>
+      <option>Đà Nẵng</option>
+    </select>
+  </div>
+</div>`} />
+
+## Guidelines
+
+- A native `<select>`: phones open the system picker; keyboards and screen readers work out of the box.
+- Wrap it in `.vui-select-wrap` for a chevron in the theme's colour; without the wrap the select keeps the browser's arrow.
+- The first line is a prompt (`placeholder`): `disabled hidden`, so it cannot be chosen and is not in the list.
+- Fewer than about six options: use a Radio group so all are visible.
+- Errors work like Input: `data-invalid` on `.vui-field`.
+- `disabled` looks as on Input: a dashed border on the sunken surface, not only faded.
+- Shape as the input: eave corners and a 2px bottom edge.
+
+## React
+
+```tsx
+import { Select } from '@/components/ui/select'
+
+<Select label='Home province' placeholder='Choose a province' name='province' required>
+  <option>Phú Thọ</option>
+  <option>Hà Nội</option>
+</Select>
+```
+
+`<select>` props (`ref` and `className` too) go straight to the select; `fieldClassName` styles the wrapper. No hooks, so it works in a server component.
+
+`size='lg'` for the 48px select. The native `size` attribute of `<select>` (rows shown) is therefore not accepted.
+
+Install: `npx shadcn add @vui/select`. See [React](/en/react/).
+
+<PropsTable name="select" lang="en" />

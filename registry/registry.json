@@ -1,0 +1,1480 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "vui",
+  "homepage": "https://github.com/homielab/vui",
+  "items": [
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "One primary (đỏ son) per screen; secondary, quiet, accent and outlined danger.",
+      "files": [
+        {
+          "path": "registry/vui/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "tag",
+      "type": "registry:ui",
+      "title": "Tag",
+      "description": "One or two words of status; the tone carries meaning.",
+      "files": [
+        {
+          "path": "registry/vui/ui/tag.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "motif",
+      "type": "registry:ui",
+      "title": "Motif",
+      "description": "One of the seven traditional motifs tiled over a box.",
+      "files": [
+        {
+          "path": "registry/vui/ui/motif.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "A lacquer tray, with an optional motif band.",
+      "files": [
+        {
+          "path": "registry/vui/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib",
+        "@vui/motif"
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Text field with a visible label, hint and error.",
+      "files": [
+        {
+          "path": "registry/vui/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "On/off for settings that apply at once.",
+      "files": [
+        {
+          "path": "registry/vui/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "seal",
+      "type": "registry:ui",
+      "title": "Seal",
+      "description": "Con triện: the red seal for identity and generations.",
+      "files": [
+        {
+          "path": "registry/vui/ui/seal.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "divider",
+      "type": "registry:ui",
+      "title": "Divider",
+      "description": "A hairline, or gold inlay rules around a centre piece.",
+      "files": [
+        {
+          "path": "registry/vui/ui/divider.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "lotus",
+      "type": "registry:ui",
+      "title": "Lotus",
+      "description": "Hoa sen seen from above, the one bold element of a screen.",
+      "files": [
+        {
+          "path": "registry/vui/ui/lotus.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/vui/ui/lotus-paths.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "A yes/no choice saved with the form.",
+      "files": [
+        {
+          "path": "registry/vui/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "RadioGroup",
+      "description": "One choice out of a few, under one question.",
+      "files": [
+        {
+          "path": "registry/vui/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "A native select with a label, hint and error.",
+      "files": [
+        {
+          "path": "registry/vui/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Several lines of text, with an optional character count.",
+      "files": [
+        {
+          "path": "registry/vui/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "A value along a range, with its reading next to the label.",
+      "files": [
+        {
+          "path": "registry/vui/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "fieldset",
+      "type": "registry:ui",
+      "title": "Fieldset",
+      "description": "Groups related fields under one legend.",
+      "files": [
+        {
+          "path": "registry/vui/ui/fieldset.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "join",
+      "type": "registry:ui",
+      "title": "Join",
+      "description": "Buttons, inputs and selects side by side as one block; only the ends keep the eave corners.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/vui/ui/join.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle group",
+      "description": "Toggle buttons joined into one block: one choice (a segmented filter) or several.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/vui/ui/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "otp",
+      "type": "registry:ui",
+      "title": "OTP input",
+      "description": "A one-time code in boxes: one real input, so paste and SMS autofill work.",
+      "files": [
+        {
+          "path": "registry/vui/ui/otp.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "file-input",
+      "type": "registry:ui",
+      "title": "File input",
+      "description": "The native file input with a button like Button, and an optional drop zone.",
+      "files": [
+        {
+          "path": "registry/vui/ui/file-input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "Rating",
+      "description": "A score from 1 to 5 as a radio group of hoa thị flowers, and a read-only display.",
+      "files": [
+        {
+          "path": "registry/vui/ui/rating.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "number-field",
+      "type": "registry:ui",
+      "title": "Number field",
+      "description": "A number input with decrease and increase buttons, min / max / step, written the vi-VN way (1.250,5) by default.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/vui/ui/number-field.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "Type to narrow a list and choose one or several; matching ignores Vietnamese marks, with empty and loading states.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/vui/ui/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "description": "A command palette: ⌘K / Ctrl+K opens a dialog to search grouped commands, ignoring Vietnamese marks, with shortcuts, empty and loading states.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/vui/ui/command.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib",
+        "@vui/combobox"
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "A month grid to pick a day or a range (APG date grid), weeks from Monday, with an optional Vietnamese lunar calendar.",
+      "files": [
+        {
+          "path": "registry/vui/ui/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib",
+        "@vui/lunar"
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date picker",
+      "description": "A date typed by hand (dd/mm/yyyy) or picked from a Calendar in a popover, one day or a range; the form gets yyyy-mm-dd.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/vui/ui/date-picker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib",
+        "@vui/calendar",
+        "@vui/popover"
+      ]
+    },
+    {
+      "name": "lunar",
+      "type": "registry:lib",
+      "title": "Lunar calendar",
+      "description": "The Vietnamese lunar calendar (UTC+7, Hồ Ngọc Đức's algorithm): toLunar, fromLunar, lunarYearName, lunarMonthName.",
+      "files": [
+        {
+          "path": "registry/vui/lib/lunar.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "A message that stays on the page, with a tone and an icon.",
+      "files": [
+        {
+          "path": "registry/vui/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Short messages that come and go; toast() and a Toaster.",
+      "files": [
+        {
+          "path": "registry/vui/ui/toast.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "How far along a task is.",
+      "files": [
+        {
+          "path": "registry/vui/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "radial-progress",
+      "type": "registry:ui",
+      "title": "Radial progress",
+      "description": "A ring that fills with progress, the value in the middle; a real progressbar.",
+      "files": [
+        {
+          "path": "registry/vui/ui/radial-progress.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "countdown",
+      "type": "registry:ui",
+      "title": "Countdown",
+      "description": "Days, hours, minutes and seconds left, with a useCountdown hook; not read aloud every second.",
+      "files": [
+        {
+          "path": "registry/vui/ui/countdown.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "status",
+      "type": "registry:ui",
+      "title": "Status",
+      "description": "The state of something in words with a coloured tile.",
+      "files": [
+        {
+          "path": "registry/vui/ui/status.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "indicator",
+      "type": "registry:ui",
+      "title": "Indicator",
+      "description": "Puts a Badge, Status or Tag on a corner or edge of something, letting clicks through.",
+      "files": [
+        {
+          "path": "registry/vui/ui/indicator.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "chat-bubble",
+      "type": "registry:ui",
+      "title": "Chat bubble",
+      "description": "One message in a conversation: avatar, name and time, the bubble with an eave tip, and its delivery state.",
+      "files": [
+        {
+          "path": "registry/vui/ui/chat-bubble.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "stack",
+      "type": "registry:ui",
+      "title": "Stack",
+      "description": "Lays a few things one over the next, the first on top, keeping the reading order.",
+      "files": [
+        {
+          "path": "registry/vui/ui/stack.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "swap",
+      "type": "registry:ui",
+      "title": "Swap",
+      "description": "A button that shows one of two faces (menu / close, sound on / off) and says which with aria-pressed.",
+      "files": [
+        {
+          "path": "registry/vui/ui/swap.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Slides in a row that scrolls sideways and snaps, with previous / next buttons and dots. It never moves by itself.",
+      "files": [
+        {
+          "path": "registry/vui/ui/carousel.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "diff",
+      "type": "registry:ui",
+      "title": "Diff",
+      "description": "Two pictures or blocks one over the other, with a bar to drag between them; the bar is a real range input.",
+      "files": [
+        {
+          "path": "registry/vui/ui/diff.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "hover-gallery",
+      "type": "registry:ui",
+      "title": "Hover gallery",
+      "description": "One frame, several pictures: the picture follows the pointer, and radios let a tap or the arrow keys choose.",
+      "files": [
+        {
+          "path": "registry/vui/ui/hover-gallery.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "hover-3d",
+      "type": "registry:ui",
+      "title": "Hover 3D",
+      "description": "A card that tilts towards the pointer, with no script; its links and buttons still take clicks.",
+      "files": [
+        {
+          "path": "registry/vui/ui/hover-3d.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "aura",
+      "type": "registry:ui",
+      "title": "Aura",
+      "description": "A gold-leaf ring and a soft glow around one block, the single accent of a screen.",
+      "files": [
+        {
+          "path": "registry/vui/ui/aura.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "text-rotate",
+      "type": "registry:ui",
+      "title": "Text rotate",
+      "description": "One spot in a sentence shows its words in turn; screen readers hear them all once.",
+      "files": [
+        {
+          "path": "registry/vui/ui/text-rotate.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "Something is loading, with words for screen readers.",
+      "files": [
+        {
+          "path": "registry/vui/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "The shape of content on its way.",
+      "files": [
+        {
+          "path": "registry/vui/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:ui",
+      "title": "EmptyState",
+      "description": "Nothing here yet, and what to do about it.",
+      "files": [
+        {
+          "path": "registry/vui/ui/empty-state.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib",
+        "@vui/lotus"
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A count or a dot on something else.",
+      "files": [
+        {
+          "path": "registry/vui/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context menu",
+      "description": "The actions for one thing, opened on it by right click, long press or the menu key; items as in Dropdown menu.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/vui/ui/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib",
+        "@vui/dropdown-menu"
+      ]
+    },
+    {
+      "name": "preview-card",
+      "type": "registry:ui",
+      "title": "Preview card",
+      "description": "A glance at what a link leads to, on hover or keyboard focus of the link.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/vui/ui/preview-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll area",
+      "description": "A box that scrolls with thin bars drawn from the tokens, and still scrolls by keyboard.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/vui/ui/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "One region that opens and closes under its button; plain HTML is <details>.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/vui/ui/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A modal dialog box on Base UI Dialog, and an alert dialog (confirm a delete) on Base UI AlertDialog.",
+      "files": [
+        {
+          "path": "registry/vui/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "A panel that slides in from an edge.",
+      "files": [
+        {
+          "path": "registry/vui/ui/drawer.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "A small floating layer next to its trigger.",
+      "files": [
+        {
+          "path": "registry/vui/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "A short label on hover and focus.",
+      "files": [
+        {
+          "path": "registry/vui/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "DropdownMenu",
+      "description": "A list of actions behind a button.",
+      "files": [
+        {
+          "path": "registry/vui/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Views of the same thing, one at a time.",
+      "files": [
+        {
+          "path": "registry/vui/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Sections that open and close, on native details.",
+      "files": [
+        {
+          "path": "registry/vui/ui/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "navbar",
+      "type": "registry:ui",
+      "title": "Navbar",
+      "description": "The bar across the top of a page; folds its links into a Drawer on narrow screens.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/vui/ui/navbar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "nav-menu",
+      "type": "registry:ui",
+      "title": "Nav menu",
+      "description": "A vertical list of links for a sidebar: groups, sub-lists that open and close, an icon-only rail.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/vui/ui/nav-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "megamenu",
+      "type": "registry:ui",
+      "title": "Megamenu",
+      "description": "A wide panel of links in columns, opened from an item of the Navbar.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/vui/ui/megamenu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "dock",
+      "type": "registry:ui",
+      "title": "Dock",
+      "description": "The bar of main places at the bottom of a phone screen.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/vui/ui/dock.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "fab",
+      "type": "registry:ui",
+      "title": "FAB",
+      "description": "A floating action button, alone or opening a speed dial of actions.",
+      "files": [
+        {
+          "path": "registry/vui/ui/fab.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "link",
+      "type": "registry:ui",
+      "title": "Link",
+      "description": "A link in running text, underlined, with a render prop for your router.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/vui/ui/link.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "steps",
+      "type": "registry:ui",
+      "title": "Steps",
+      "description": "Where a task of several steps has got to: done, current, not yet, error.",
+      "files": [
+        {
+          "path": "registry/vui/ui/steps.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "stat",
+      "type": "registry:ui",
+      "title": "Stat",
+      "description": "One figure at a glance: a label, a big value, a trend in words; a group with dividers.",
+      "files": [
+        {
+          "path": "registry/vui/ui/stat.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "list",
+      "type": "registry:ui",
+      "title": "List",
+      "description": "Rows of people or things: avatar or icon, title and subtitle, a value or action; rows can be links or buttons.",
+      "files": [
+        {
+          "path": "registry/vui/ui/list.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "timeline",
+      "type": "registry:ui",
+      "title": "Timeline",
+      "description": "Events in order, vertical or horizontal, on one side or alternating; passed and current marks.",
+      "files": [
+        {
+          "path": "registry/vui/ui/timeline.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Where this page sits in the site.",
+      "files": [
+        {
+          "path": "registry/vui/ui/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Page numbers for long lists.",
+      "files": [
+        {
+          "path": "registry/vui/ui/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Rows of data, scrolling on small screens.",
+      "files": [
+        {
+          "path": "registry/vui/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "tree",
+      "type": "registry:ui",
+      "title": "Tree view",
+      "description": "Nested items that open and close (a family tree, folders), with single or multiple selection and the full WAI-ARIA tree keyboard.",
+      "files": [
+        {
+          "path": "registry/vui/ui/tree.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "A photo or initials of a Vietnamese name on one of the nine hues.",
+      "files": [
+        {
+          "path": "registry/vui/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "A key on the keyboard.",
+      "files": [
+        {
+          "path": "registry/vui/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "mask",
+      "type": "registry:ui",
+      "title": "Mask",
+      "description": "Cuts a picture or a block to a Mái đình shape: eave corners, hoa thị, fish-scale tiles, circle or square.",
+      "files": [
+        {
+          "path": "registry/vui/ui/mask.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "mockup",
+      "type": "registry:ui",
+      "title": "Mockup",
+      "description": "Frames that present something: a browser, a window, a phone, lines of code.",
+      "files": [
+        {
+          "path": "registry/vui/ui/mockup.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "vui-lib",
+      "type": "registry:lib",
+      "title": "VUI helpers",
+      "description": "cx() and the theme helpers: THEME_INIT_SCRIPT, getTheme, setTheme.",
+      "files": [
+        {
+          "path": "registry/vui/lib/vui.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "theme-toggle",
+      "type": "registry:ui",
+      "title": "Theme toggle",
+      "description": "Switches between Men ngọc (light) and Sơn mài (dark).",
+      "files": [
+        {
+          "path": "registry/vui/ui/theme-toggle.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "sign-in",
+      "type": "registry:block",
+      "title": "Sign-in screen",
+      "description": "A card with the lotus, two fields, \"remember me\" and one primary button.",
+      "files": [
+        {
+          "path": "registry/vui/blocks/sign-in.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib",
+        "@vui/input",
+        "@vui/checkbox",
+        "@vui/button",
+        "@vui/lotus"
+      ]
+    },
+    {
+      "name": "account-settings",
+      "type": "registry:block",
+      "title": "Account settings screen",
+      "description": "A warning, personal details in a fieldset, notification switches, Save and Cancel.",
+      "files": [
+        {
+          "path": "registry/vui/blocks/account-settings.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/input",
+        "@vui/select",
+        "@vui/switch",
+        "@vui/fieldset",
+        "@vui/alert",
+        "@vui/button"
+      ]
+    },
+    {
+      "name": "member-list",
+      "type": "registry:block",
+      "title": "Member list screen",
+      "description": "A table with status tags, an actions menu per row and pages; an empty state when there is nobody.",
+      "files": [
+        {
+          "path": "registry/vui/blocks/member-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/table",
+        "@vui/tag",
+        "@vui/pagination",
+        "@vui/empty-state",
+        "@vui/dropdown-menu",
+        "@vui/button"
+      ]
+    },
+    {
+      "name": "hero",
+      "type": "registry:block",
+      "title": "Hero",
+      "description": "The opening of a landing page: a title, a line of text, one primary and one secondary button, and the lotus; a motif behind the words as an option.",
+      "files": [
+        {
+          "path": "registry/vui/blocks/hero.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib",
+        "@vui/lotus",
+        "@vui/motif"
+      ]
+    },
+    {
+      "name": "footer",
+      "type": "registry:block",
+      "title": "Footer",
+      "description": "The end of a page: the name with its seal, columns of links in one named nav, and the copyright line.",
+      "files": [
+        {
+          "path": "registry/vui/blocks/footer.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/link",
+        "@vui/seal"
+      ]
+    },
+    {
+      "name": "dashboard",
+      "type": "registry:block",
+      "title": "Dashboard screen",
+      "description": "An overview: a row of figures, the latest entries in a table and a timeline of what happened.",
+      "files": [
+        {
+          "path": "registry/vui/blocks/dashboard.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/button",
+        "@vui/link",
+        "@vui/stat",
+        "@vui/table",
+        "@vui/timeline"
+      ]
+    },
+    {
+      "name": "app-shell",
+      "type": "registry:block",
+      "title": "App shell",
+      "description": "A top bar, a side menu that folds to icons and becomes a drawer on narrow screens, and the page in main.",
+      "files": [
+        {
+          "path": "registry/vui/blocks/app-shell.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/avatar",
+        "@vui/button",
+        "@vui/drawer",
+        "@vui/nav-menu",
+        "@vui/navbar"
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:block",
+      "title": "Data table screen",
+      "description": "Search, a filter, sortable columns, row selection with one action, pages, and an empty row when nothing matches.",
+      "files": [
+        {
+          "path": "registry/vui/blocks/data-table.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/button",
+        "@vui/empty-state",
+        "@vui/input",
+        "@vui/pagination",
+        "@vui/table",
+        "@vui/tag",
+        "@vui/toggle-group"
+      ]
+    },
+    {
+      "name": "features",
+      "type": "registry:block",
+      "title": "Features",
+      "description": "What a product does: a title, then a grid of three to six points, each with an icon or a numbered seal.",
+      "files": [
+        {
+          "path": "registry/vui/blocks/features.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/seal"
+      ]
+    },
+    {
+      "name": "pricing",
+      "type": "registry:block",
+      "title": "Pricing",
+      "description": "Two or three plans side by side, one picked out, and a table that compares them, readable by screen readers.",
+      "files": [
+        {
+          "path": "registry/vui/blocks/pricing.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib",
+        "@vui/table",
+        "@vui/tag"
+      ]
+    },
+    {
+      "name": "testimonials",
+      "type": "registry:block",
+      "title": "Testimonials",
+      "description": "Quotes in figure and blockquote, each signed with an avatar, a name and who they are.",
+      "files": [
+        {
+          "path": "registry/vui/blocks/testimonials.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/avatar"
+      ]
+    },
+    {
+      "name": "cta",
+      "type": "registry:block",
+      "title": "Call to action",
+      "description": "A call to act near the end of a page: a title, a line and the main button on a band of motif.",
+      "files": [
+        {
+          "path": "registry/vui/blocks/cta.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib",
+        "@vui/motif"
+      ]
+    },
+    {
+      "name": "landing",
+      "type": "registry:block",
+      "title": "Landing page",
+      "description": "A whole landing page: Navbar, Hero, Features, Testimonials, Pricing, a call to act and Footer.",
+      "files": [
+        {
+          "path": "registry/vui/blocks/landing.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib",
+        "@vui/drawer",
+        "@vui/nav-menu",
+        "@vui/navbar",
+        "@vui/hero",
+        "@vui/features",
+        "@vui/testimonials",
+        "@vui/pricing",
+        "@vui/cta",
+        "@vui/footer"
+      ]
+    }
+  ]
+}

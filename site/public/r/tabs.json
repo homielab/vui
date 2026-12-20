@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tabs",
+  "title": "Tabs",
+  "description": "Views of the same thing, one at a time.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@vui/vui-lib"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/tabs.tsx",
+      "content": "'use client'\n\nimport { Tabs as BaseTabs } from '@base-ui/react/tabs'\nimport type { ComponentProps } from 'react'\n\nimport { cx, type WithClassName } from '@/registry/vui/lib/vui'\n\nexport type TabsProps = WithClassName<ComponentProps<typeof BaseTabs.Root>>\n\n/**\n * Views of the same thing, one at a time. Arrow keys move between tabs (the panel follows),\n * Home / End jump to the first / last, Tab goes into the panel.\n * Name the list: <TabsList aria-label='…'>.\n * orientation='vertical': the list stands beside the panel and the up / down arrows move.\n */\nexport function Tabs({ className, ...props }: TabsProps) {\n  return <BaseTabs.Root className={cx('vui-tabs', className)} {...props} />\n}\n\nexport type TabsListProps = WithClassName<ComponentProps<typeof BaseTabs.List>>\n\n/** activateOnFocus={false}: arrow keys only move focus, Enter or Space picks the tab. */\nexport function TabsList({ className, activateOnFocus = true, ...props }: TabsListProps) {\n  return <BaseTabs.List className={cx('vui-tablist', className)} activateOnFocus={activateOnFocus} {...props} />\n}\n\nexport type TabsTriggerProps = WithClassName<ComponentProps<typeof BaseTabs.Tab>>\n\nexport function TabsTrigger({ className, ...props }: TabsTriggerProps) {\n  return <BaseTabs.Tab className={cx('vui-tab', className)} {...props} />\n}\n\nexport type TabsContentProps = WithClassName<ComponentProps<typeof BaseTabs.Panel>>\n\nexport function TabsContent({ className, ...props }: TabsContentProps) {\n  return <BaseTabs.Panel className={cx('vui-tabpanel', className)} {...props} />\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

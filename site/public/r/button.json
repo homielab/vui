@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "title": "Button",
+  "description": "One primary (đỏ son) per screen; secondary, quiet, accent and outlined danger.",
+  "registryDependencies": [
+    "@vui/vui-lib"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/button.tsx",
+      "content": "'use client'\n\nimport type { ComponentProps, ReactNode } from 'react'\n\nimport { buttonProps, cx } from '@/registry/vui/lib/vui'\n\ntype ButtonBase = Omit<ComponentProps<'button'>, 'children'> & {\n  /** primary: đỏ son, once per screen. danger: outlined, for delete. */\n  variant?: 'primary' | 'secondary' | 'quiet' | 'accent' | 'danger'\n  /** sm 32px, md 40px, lg 48px (touch screens, sign-in pages, a hero). */\n  size?: 'sm' | 'md' | 'lg'\n  icon?: ReactNode\n  /**\n   * Shows a spinner in place of the icon and ignores clicks. The button stays\n   * focusable (aria-disabled, not disabled), so focus is not lost while it works.\n   * `aria-disabled` alone also ignores clicks and keeps the button focusable.\n   */\n  loading?: boolean\n}\n\n/** Icon-only buttons must have an aria-label. */\nexport type ButtonProps = ButtonBase &\n  ({ children: ReactNode } | { children?: undefined; 'aria-label': string })\n\nexport function Button({\n  variant = 'primary',\n  size = 'md',\n  icon,\n  loading = false,\n  className,\n  children,\n  type = 'button',\n  onClick,\n  'aria-disabled': ariaDisabled,\n  ...props\n}: ButtonProps) {\n  const iconOnly = children === undefined || children === null\n  const off = loading || ariaDisabled === true || ariaDisabled === 'true'\n  return (\n    <button\n      type={type}\n      {...buttonProps({ variant, size, iconOnly })}\n      className={cx('vui-btn', className)}\n      {...props}\n      aria-disabled={off || ariaDisabled}\n      aria-busy={loading || undefined}\n      // preventDefault also stops a submit button from sending its form\n      onClick={off ? (event) => event.preventDefault() : onClick}>\n      {loading ? (\n        <span className='vui-spinner' data-size='sm' aria-hidden='true' />\n      ) : (\n        icon && <span aria-hidden='true'>{icon}</span>\n      )}\n      {children}\n    </button>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

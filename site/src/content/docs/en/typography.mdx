@@ -1,0 +1,35 @@
+---
+title: "Typography"
+description: "Be Vietnam Pro for the interface, Alegreya for headings, and rules for Vietnamese text."
+---
+
+import Preview from '../../../components/Preview.astro'
+
+- **Be Vietnam Pro**: all interface text. Drawn for Vietnamese, so stacked marks (Ặ, Ễ, Ở) sit well, even in capitals.
+- **Alegreya**: headings, covers, greetings. A calligraphic serif that reads like a hand-kept family book.
+- **JetBrains Mono**: code and token values.
+
+<Preview stack code={`<p style="font-family:var(--vui-font-family-display);font-size:var(--vui-font-size-display);line-height:1.15;font-weight:700">Uống nước nhớ nguồn</p>
+<p style="font-family:var(--vui-font-family-display);font-size:var(--vui-font-size-title);line-height:1.25">Ặ Ễ Ở Ữ: stacked marks need room</p>
+<p style="font-size:var(--vui-font-size-body-lg);line-height:1.7;max-width:36em">Be Vietnam Pro for all interface text. Alegreya for headings.</p>`} />
+
+## Type scale
+
+| Token | Size | Use |
+| --- | --- | --- |
+| `--vui-font-size-display-xl` | 56px | cover titles, once per screen |
+| `--vui-font-size-display` | 40px | page titles |
+| `--vui-font-size-title` | 28px | section titles |
+| `--vui-font-size-heading` | 20px | card and dialog titles |
+| `--vui-font-size-body-lg` | 17px | long reading |
+| `--vui-font-size-body` | 15px | default interface text |
+| `--vui-font-size-small` | 13px | captions, hints |
+| `--vui-font-size-label` | 12px | small labels |
+
+Line height: `--vui-font-line-height-tight` (1.2) for headings, `normal` (1.6) for body, `relaxed` (1.7) for reading.
+
+## Vietnamese text
+
+- Never set line height below 1.2, even on large headings.
+- Avoid all-caps sentences; accented capitals get crushed.
+- Never clip text with `overflow: hidden` close to a line.

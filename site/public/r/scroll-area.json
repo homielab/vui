@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-area",
+  "title": "Scroll area",
+  "description": "A box that scrolls with thin bars drawn from the tokens, and still scrolls by keyboard.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@vui/vui-lib"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/scroll-area.tsx",
+      "content": "'use client'\n\nimport { ScrollArea as BaseScrollArea } from '@base-ui/react/scroll-area'\nimport type { ComponentProps, CSSProperties } from 'react'\n\nimport { cx, type WithClassName } from '@/registry/vui/lib/vui'\n\nexport interface ScrollAreaProps extends WithClassName<ComponentProps<typeof BaseScrollArea.Root>> {\n  /**\n   * Name of the region, read when keyboard focus lands on it to scroll with the arrow keys\n   * (\"Danh sách con cháu\"). Leave it out only when nothing inside can overflow.\n   */\n  label?: string\n  /** Largest height before it scrolls (any CSS length). Default: as tall as its parent lets it. */\n  maxHeight?: string\n  /** Which bars to draw. Default 'vertical'. */\n  orientation?: 'vertical' | 'horizontal' | 'both'\n}\n\n/**\n * A box that scrolls with thin bars drawn from the tokens. It still scrolls the usual ways:\n * wheel, touch, and the arrow keys once it has focus (it takes focus only when it overflows).\n */\nexport function ScrollArea({ label, maxHeight, orientation = 'vertical', className, style, children, ...props }: ScrollAreaProps) {\n  const bars = orientation === 'both' ? (['vertical', 'horizontal'] as const) : [orientation]\n  return (\n    <BaseScrollArea.Root\n      className={cx('vui-scroll-area', className)}\n      style={(state) => ({ ...(maxHeight ? ({ '--vui-scroll-area-max': maxHeight } as CSSProperties) : null), ...(typeof style === 'function' ? style(state) : style) })}\n      {...props}>\n      <BaseScrollArea.Viewport className='vui-scroll-area-viewport' role={label ? 'region' : undefined} aria-label={label}>\n        <BaseScrollArea.Content className='vui-scroll-area-content'>{children}</BaseScrollArea.Content>\n      </BaseScrollArea.Viewport>\n      {bars.map((bar) => (\n        <BaseScrollArea.Scrollbar key={bar} orientation={bar} className='vui-scroll-area-bar'>\n          <BaseScrollArea.Thumb className='vui-scroll-area-thumb' />\n        </BaseScrollArea.Scrollbar>\n      ))}\n      {orientation === 'both' && <BaseScrollArea.Corner className='vui-scroll-area-corner' />}\n    </BaseScrollArea.Root>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

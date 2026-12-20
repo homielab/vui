@@ -1,0 +1,162 @@
+/* @requires button */
+  /* Dialog: a native <dialog> (showModal) or Base UI Dialog.Popup.
+     .vui-dialog is the look; the element type decides how it is placed. */
+  .vui-dialog {
+    box-sizing: border-box;
+    inline-size: min(32rem, 100% - 2 * var(--vui-space-4));
+    max-block-size: calc(100dvh - 2 * var(--vui-space-5));
+    margin: 0;
+    padding: var(--vui-space-5);
+    /* room for the roof line over the title */
+    padding-block-start: calc(var(--vui-space-5) + 14px);
+    overflow: auto;
+    border: 1px solid var(--vui-color-border-default);
+    border-radius: var(--vui-mai-radius-lg);
+    background: var(--vui-color-bg-raised);
+    color: var(--vui-color-text-default);
+    box-shadow: var(--vui-shadow-md);
+    --vui-focus-gap: var(--vui-color-bg-raised);
+  }
+  /* Centred in the viewport (100% is the viewport without its scrollbar) */
+  dialog.vui-dialog,
+  .vui-dialog:is([data-open], [data-closed]) {
+    inset: 0;
+    block-size: fit-content;
+    margin: auto;
+  }
+  .vui-dialog:is([data-open], [data-closed]) {
+    position: fixed;
+    z-index: var(--vui-layer-overlay);
+  }
+  /* A roof line (đường mái) crowns the box, centred, clear of the close button */
+  .vui-dialog::before {
+    content: '';
+    position: absolute;
+    inset: 12px 30% auto;
+    block-size: 10px;
+    background: var(--vui-color-primary-default);
+    -webkit-mask: var(--vui-mai-roof);
+    mask: var(--vui-mai-roof);
+    pointer-events: none;
+  }
+  .vui-dialog-title {
+    margin: 0;
+    margin-block-end: var(--vui-space-2);
+    margin-inline-end: var(--vui-space-6);
+    font-family: var(--vui-font-family-display);
+    font-size: var(--vui-font-size-heading);
+    font-weight: var(--vui-font-weight-bold);
+    line-height: var(--vui-font-line-height-tight);
+  }
+  .vui-dialog-text {
+    margin: 0;
+    color: var(--vui-color-text-muted);
+  }
+  .vui-dialog-body {
+    margin-block-start: var(--vui-space-4);
+  }
+  .vui-dialog-actions {
+    display: flex;
+    flex-wrap: wrap-reverse;
+    justify-content: flex-end;
+    gap: var(--vui-space-2);
+    margin-block-start: var(--vui-space-5);
+  }
+  .vui-dialog-close {
+    position: absolute;
+    inset-block-start: var(--vui-space-3);
+    inset-inline-end: var(--vui-space-3);
+    color: var(--vui-color-text-muted);
+  }
+  /* Shown inline (docs, a static mock): give the close button a frame */
+  :is(.vui-dialog, .vui-drawer):not(dialog, [data-open], [data-closed]) {
+    position: relative;
+  }
+  /* The dim layer behind */
+  dialog:is(.vui-dialog, .vui-drawer)::backdrop,
+  .vui-overlay {
+    background: color-mix(in srgb, var(--vui-color-scrim) 55%, transparent);
+  }
+  .vui-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: var(--vui-layer-overlay);
+  }
+  /* The page behind a native modal does not scroll (Base UI locks it by itself) */
+  :root:has(dialog:is(.vui-dialog, .vui-drawer):modal) {
+    overflow: hidden;
+  }
+
+  /* Opening and closing. Native <dialog>: transitions, with @starting-style for the
+     way in and allow-discrete so it stays in the top layer while it fades out. */
+  dialog.vui-dialog,
+  dialog:is(.vui-dialog, .vui-drawer)::backdrop {
+    opacity: 0;
+    transition:
+      opacity var(--vui-duration-fast) ease-in,
+      scale var(--vui-duration-fast) ease-in,
+      overlay var(--vui-duration-fast) allow-discrete,
+      display var(--vui-duration-fast) allow-discrete;
+  }
+  dialog.vui-dialog {
+    scale: 0.96;
+  }
+  dialog.vui-dialog[open],
+  dialog:is(.vui-dialog, .vui-drawer)[open]::backdrop {
+    opacity: 1;
+    scale: 1;
+    transition-duration: var(--vui-duration-normal);
+    transition-timing-function: ease-out;
+  }
+  @starting-style {
+    dialog.vui-dialog[open],
+    dialog:is(.vui-dialog, .vui-drawer)[open]::backdrop {
+      opacity: 0;
+    }
+    dialog.vui-dialog[open] {
+      scale: 0.96;
+    }
+  }
+  /* Base UI: animations (it waits for them before unmounting) */
+  .vui-dialog[data-open] {
+    animation: vui-dialog-in var(--vui-duration-normal) ease-out;
+  }
+  .vui-dialog[data-closed] {
+    animation: vui-dialog-out var(--vui-duration-fast) ease-in forwards;
+  }
+  .vui-overlay[data-open] {
+    animation: vui-fade-in var(--vui-duration-normal) ease-out;
+  }
+  .vui-overlay[data-closed] {
+    animation: vui-fade-out var(--vui-duration-fast) ease-in forwards;
+  }
+  @keyframes vui-dialog-in {
+    from {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+  @keyframes vui-dialog-out {
+    to {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    dialog.vui-dialog,
+    dialog:is(.vui-dialog, .vui-drawer)::backdrop {
+      transition: none;
+    }
+    .vui-dialog:is([data-open], [data-closed]),
+    .vui-overlay:is([data-open], [data-closed]) {
+      animation: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .vui-dialog {
+      border-color: CanvasText;
+    }
+    .vui-dialog::before {
+      display: none;
+    }
+  }

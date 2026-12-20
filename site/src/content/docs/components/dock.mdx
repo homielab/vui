@@ -1,0 +1,55 @@
+---
+title: "Dock"
+description: "Thanh điều hướng dưới cùng của màn hình điện thoại: 3 đến 5 nơi chính."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Mái đình có **đường mái** võng nhẹ, hai đầu cong vểnh. Vietnam UI đã vẽ đường ấy dưới tab đang chọn và dưới link của trang đang mở trên Navbar; ở Dock, nó nằm trên mép thanh, ngay phía trên chỗ bạn đang đứng, như một mái nhỏ che cho mục ấy. Dock không có hiện vật riêng: nó dùng lại câu chuyện của mái đình. Nguồn gốc hình dáng: [Mái đình thành hình dáng component](/origins/#mái-đình-thành-hình-dáng-component).
+
+<Preview code={`<div style="max-inline-size:360px;margin-inline:auto;overflow:auto;border:1px solid var(--vui-color-border-default);background:var(--vui-color-bg-canvas);block-size:240px" role="group" aria-label="Màn hình điện thoại" tabindex="0">
+  <div style="display:grid;gap:12px;padding:16px">
+    <h3 style="margin:0">Họ Vạn</h3>
+    <p style="margin:0">Mười bốn đời, 312 người, từ làng ven sông Đáy.</p>
+    <p style="margin:0">Giỗ tổ ngày 12 tháng Ba âm lịch, cả họ về nhà thờ.</p>
+    <p style="margin:0">Kéo xuống: thanh điều hướng ở lại đáy, và tới cuối trang nó nằm sau dòng cuối chứ không che.</p>
+  </div>
+  <nav class="vui-dock" aria-label="Chính">
+    <ul class="vui-dock-list">
+      <li><a class="vui-dock-item" href="#" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v9h14v-9"/></svg><span class="vui-dock-label">Gia phả</span></a></li>
+      <li><a class="vui-dock-item" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.5a3 3 0 0 1 0 5.5M21 20c0-2.6-1.6-4.8-4-5.6"/></svg><span class="vui-dock-label">Họ hàng</span></a></li>
+      <li><a class="vui-dock-item" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span class="vui-dock-label">Ngày giỗ</span></a></li>
+      <li><a class="vui-dock-item" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg><span class="vui-dock-label">Tôi</span></a></li>
+    </ul>
+  </nav>
+</div>`} />
+
+## Hướng dẫn
+
+- Cho 3 đến 5 nơi chính của app trên điện thoại, mỗi nơi một icon và một nhãn ngắn (một hai từ). Nhiều hơn thì đưa phần còn lại vào mục "Thêm" hoặc Drawer. Màn hình rộng dùng [Navbar](/components/navbar/) hoặc [Menu điều hướng](/components/nav-menu/): tự ẩn Dock bằng media query của trang.
+- `<nav class="vui-dock" aria-label="…">` chứa `<ul class="vui-dock-list">`; mỗi mục là `<a class="vui-dock-item">` (hoặc `<button>` khi nó mở thứ gì đó thay vì sang trang) gồm icon `aria-hidden="true"` và `<span class="vui-dock-label">`. Luôn có nhãn chữ: icon đứng một mình không đủ.
+- Nơi đang đứng: `aria-current="page"`. Nó khác các mục kia ở đường mái đỏ son, màu chữ và màu icon, không chỉ ở màu.
+- Dock là `position: sticky`, không phải `fixed`: đặt nó cuối trang (hoặc cuối vùng cuộn), trang cao ít nhất bằng màn hình (`min-block-size: 100dvh` và nội dung chính `flex: 1`). Nó ở lại đáy khi cuộn và nằm sau dòng cuối khi hết trang, nên không che nội dung.
+- Vùng an toàn của máy: Dock tự chừa `env(safe-area-inset-bottom)`; trang cần `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">` để giá trị ấy có hiệu lực.
+- Mỗi mục cao 56px, rộng ít nhất 44px. Bàn phím: Tab qua từng mục như mọi link.
+- Hình dáng: vòng focus có góc đầu đao nhỏ (`--vui-mai-radius-sm`); chế độ tương phản cao thay đường mái bằng một vạch thẳng.
+
+## React
+
+```tsx
+import { Dock, DockItem } from '@/components/ui/dock'
+
+<Dock>
+  <DockItem href='/' icon={<Home />} current>Gia phả</DockItem>
+  <DockItem href='/ho-hang' icon={<Users />}>Họ hàng</DockItem>
+  <DockItem icon={<Menu />} onClick={openMore}>Thêm</DockItem>
+</Dock>
+```
+
+- `Dock`: `label` đặt tên vùng điều hướng (mặc định "Chính"); các props khác vào `<nav>`.
+- `DockItem`: `icon`, `current`, nhãn là children. Có `href` thì là link, không thì là nút. Link của router đặt trong `render`: `<DockItem render={<NextLink href='/' />} icon={<Home />}>Gia phả</DockItem>`.
+
+Cài: `npx shadcn add @vui/dock`. Xem [React](/react/).
+
+<PropsTable name="dock" />

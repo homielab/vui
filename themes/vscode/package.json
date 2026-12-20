@@ -1,0 +1,51 @@
+{
+  "name": "vietnam-ui",
+  "displayName": "Vietnam UI Themes",
+  "description": "Men Ngọc (light) and Sơn Mài (dark): VS Code themes from Vietnam UI, a design system from Vietnamese celadon, lacquer and the lotus.",
+  "version": "0.3.0",
+  "publisher": "homielab",
+  "private": true,
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "homepage": "https://vui.homielab.com/en/editor-themes/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/homielab/vui.git"
+  },
+  "bugs": "https://github.com/homielab/vui/issues",
+  "galleryBanner": {
+    "color": "#160d0a",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "vietnam",
+    "light",
+    "dark",
+    "lacquer",
+    "celadon"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Vietnam UI Men Ngọc",
+        "uiTheme": "vs",
+        "path": "./themes/vui-men-ngoc-color-theme.json"
+      },
+      {
+        "label": "Vietnam UI Sơn Mài",
+        "uiTheme": "vs-dark",
+        "path": "./themes/vui-son-mai-color-theme.json"
+      }
+    ]
+  },
+  "scripts": {
+    "package": "bunx @vscode/vsce@4.1.1 package --no-dependencies --allow-missing-repository"
+  }
+}

@@ -1,0 +1,122 @@
+  /* Checkbox and radio: native inputs, drawn in VUI.
+     <label class="vui-check"><input class="vui-checkbox" type="checkbox"> Nhắc ngày giỗ</label> */
+  .vui-check {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: var(--vui-space-2);
+    min-block-size: 24px;
+    color: var(--vui-color-text-default);
+    cursor: pointer;
+  }
+  .vui-check:has(:disabled) {
+    color: var(--vui-color-text-muted);
+    cursor: not-allowed;
+  }
+  .vui-checkbox,
+  .vui-radio {
+    appearance: none;
+    flex: none;
+    display: grid;
+    place-content: center;
+    inline-size: 20px;
+    block-size: 20px;
+    margin: 0;
+    margin-block-start: 2px;
+    border: 1.5px solid var(--vui-color-border-strong);
+    background: var(--vui-color-bg-raised);
+    cursor: inherit;
+    transition:
+      background-color var(--vui-duration-fast) ease,
+      border-color var(--vui-duration-fast) ease;
+  }
+  .vui-checkbox::before,
+  .vui-radio::before {
+    content: '';
+    inline-size: 12px;
+    block-size: 12px;
+    background: var(--vui-color-primary-on);
+    transform: scale(0);
+    transition: transform var(--vui-duration-fast) ease;
+  }
+  .vui-checkbox:indeterminate::before {
+    -webkit-mask: none;
+    mask: none;
+    block-size: 2px;
+    border-radius: var(--vui-radius-pill);
+  }
+  /* The chosen radio holds a hoa thị on its own surface */
+  .vui-radio::before {
+    background: var(--vui-color-primary-default);
+    -webkit-mask: var(--vui-mai-hoathi) center / contain no-repeat;
+    mask: var(--vui-mai-hoathi) center / contain no-repeat;
+  }
+  /* Large: data-size="lg" on the input. A 24px box, the mark grown in step (12 → 14px) */
+  :is(.vui-checkbox, .vui-radio)[data-size='lg'] {
+    inline-size: 24px;
+    block-size: 24px;
+    margin-block-start: 0;
+  }
+  :is(.vui-checkbox, .vui-radio)[data-size='lg']::before {
+    inline-size: 14px;
+    block-size: 14px;
+  }
+  .vui-checkbox[data-size='lg']:indeterminate::before {
+    block-size: 2px;
+  }
+  .vui-checkbox:is(:checked, :indeterminate) {
+    border-color: var(--vui-color-primary-default);
+    background: var(--vui-color-primary-default);
+  }
+  .vui-radio:checked {
+    border-color: var(--vui-color-primary-default);
+  }
+  .vui-checkbox:is(:checked, :indeterminate)::before,
+  .vui-radio:checked::before {
+    transform: scale(1);
+  }
+  .vui-checkbox:disabled,
+  .vui-radio:disabled {
+    opacity: 0.5;
+  }
+  .vui-checkbox:focus-visible,
+  .vui-radio:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow:
+      0 0 0 2px var(--vui-focus-gap),
+      0 0 0 4px var(--vui-color-focus);
+  }
+  /* Invalid: the control itself, or every radio of a group that carries the error */
+  :is(.vui-checkbox, .vui-radio):is([aria-invalid='true'], :user-invalid),
+  .vui-fieldset[data-invalid] .vui-radio {
+    border-color: var(--vui-color-danger-default);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vui-checkbox,
+    .vui-radio,
+    .vui-checkbox::before,
+    .vui-radio::before {
+      transition: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .vui-checkbox,
+    .vui-radio {
+      appearance: auto;
+    }
+    .vui-checkbox::before,
+    .vui-radio::before {
+      display: none;
+    }
+    .vui-checkbox:focus-visible,
+    .vui-radio:focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: 2px;
+    }
+    /* Invalid can't recolour a system control: a ring around it instead */
+    :is(.vui-checkbox, .vui-radio):is([aria-invalid='true'], :user-invalid):not(:focus-visible),
+    .vui-fieldset[data-invalid] .vui-radio:not(:focus-visible) {
+      outline: 1px solid CanvasText;
+      outline-offset: 2px;
+    }
+  }

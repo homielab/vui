@@ -1,0 +1,23 @@
+{
+  "name": "Vietnam UI Men Ngọc",
+  "background": "#e4e9df",
+  "foreground": "#1e211b",
+  "cursorColor": "#a8231a",
+  "selectionBackground": "#f1d6cf",
+  "black": "#1e211b",
+  "red": "#a8231a",
+  "green": "#3d6829",
+  "yellow": "#7a5716",
+  "blue": "#22456b",
+  "purple": "#a23d66",
+  "cyan": "#1f5f5b",
+  "white": "#576152",
+  "brightBlack": "#4b5346",
+  "brightRed": "#861a13",
+  "brightGreen": "#2f4b22",
+  "brightYellow": "#594015",
+  "brightBlue": "#1c3550",
+  "brightPurple": "#6c2b45",
+  "brightCyan": "#194743",
+  "brightWhite": "#2d332a"
+}

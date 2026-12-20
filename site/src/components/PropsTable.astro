@@ -1,0 +1,52 @@
+---
+// The props of every part a component file exports, generated from its types
+// (site/src/props.mjs). Props passed on to the element or to Base UI are named, not listed.
+import { LABELS, inheritsLine, propRow, propsOf } from '../props.mjs'
+
+interface Props {
+  /** File name of the component in registry/vui/ui, without .tsx. */
+  name: string
+  /** Language of the headings. */
+  lang?: 'vi' | 'en'
+}
+const { name, lang = 'vi' } = Astro.props
+const t = LABELS[lang]
+const parts = propsOf(name)
+const code = (text: string) => text.split(/`([^`]+)`/).map((part, i) => (i % 2 ? { code: part } : { text: part }))
+---
+
+<h3 id="props">{t.title}</h3>
+{
+  parts.map((part) => (
+    <>
+      <h4>
+        <code>{part.name}</code>
+      </h4>
+      {part.props.length > 0 && (
+        <table tabindex="0">
+          <thead>
+            <tr>{t.head.map((h) => <th>{h}</th>)}</tr>
+          </thead>
+          <tbody>
+            {part.props.map((prop) => {
+              const [prop_, type, fallback, description] = propRow(prop, lang)
+              return (
+                <tr>
+                  <td>
+                    <code>{prop_}</code>
+                  </td>
+                  <td>
+                    <code>{type}</code>
+                  </td>
+                  <td>{prop.default === undefined ? fallback || '–' : <code>{fallback}</code>}</td>
+                  <td>{description ? code(description).map((p) => (p.code ? <code>{p.code}</code> : p.text)) : '–'}</td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+      )}
+      {inheritsLine(part, lang) && <p>{code(inheritsLine(part, lang)).map((p) => (p.code ? <code>{p.code}</code> : p.text))}</p>}
+    </>
+  ))
+}

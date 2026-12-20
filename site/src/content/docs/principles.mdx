@@ -1,0 +1,65 @@
+---
+title: "Nguyên tắc"
+description: "Một điểm nhấn mỗi màn hình, màu có nghĩa, chữ Việt có khoảng thở."
+---
+
+## Từ đâu mà có
+
+| Nguồn | Vietnam UI lấy gì | Ở đâu |
+| --- | --- | --- |
+| Gốm men ngọc thời Lý | xanh xám dịu của men | nền chế độ sáng (`ngoc`) |
+| Sơn mài | đen sâu, đỏ son, vàng thếp sáng trên nền tối | chế độ tối (`then`), `son`, `gold` |
+| Đạo sắc, sách gia phả | ấn son ([từ đạo sắc tới con triện](/origins/#ấn-son-thành-con-triện)) | `Seal`, số đời |
+| Hoa sen, song cửa gỗ | cánh sen nhiều lớp, hoa thị bốn cánh | `Lotus`, họa tiết `hoa-sen`, `hoa-thi` |
+| Đình làng, chùa | ngói vảy cá, hồi văn, vân mây | họa tiết `mai-ngoi`, `hoi-van`, `may` |
+| Trống đồng, nhà phố, vải vùng cao | sao và chim Lạc, gạch bông, hình trám dệt | họa tiết `trong-dong`, `gach-bong`, `tho-cam` |
+| Ruộng, sông, đầm, luỹ tre | xanh lúa, chàm, hồng sen, sóng, tre | `lua`, `cham`, `sen`, họa tiết |
+
+## Một điểm nhấn mỗi màn hình
+
+- **Hoa sen** là điểm nhấn: lớn (từ 500px), tràn ra mép, ở trang chủ hoặc màn chào. Ở màn phụ chỉ làm hình mờ khoảng 12%.
+- **Con triện** là dấu lặp lại: nhỏ, đỏ son, nghiêng −4° như đóng tay. Logo, số đời, một mục quan trọng.
+- **Đường chỉ vàng** khung tiêu đề các phần. Vàng không bao giờ là màu chữ ở chế độ sáng.
+- Mọi thứ khác yên tĩnh về màu: nền trơn, một nút chính, nhiều khoảng trắng. Hình dáng component thì có chữ ký riêng (Mái đình, bên dưới), nhưng không thêm màu hay hoạ tiết.
+
+## Hình dáng: Mái đình
+
+Component lấy dáng từ mái đình làng, chỉ bằng `border-radius` và mask, không ảnh, không chuyển động. Từng bước từ ảnh đình thật tới hình dáng: [Từ chất liệu tới giao diện](/origins/#mái-đình-thành-hình-dáng-component).
+
+- **Góc đầu đao:** góc trên trái và dưới phải bo lớn, hai góc kia nhỏ (`--vui-mai-radius-xs` cho dấu nhỏ tới 16px, `-sm` cho control cao tới 36px, `-md` cho 40px, `-lg` cho thẻ và hộp thoại). Góc là hình vẽ, không đảo chiều ở trang phải sang trái.
+- **Đường xà:** nút có một đường đậm ở mép dưới; ô nhập và ô chọn có mép dưới dày hơn. Khi nhấn, xà biến mất như mái vừa hạ xuống.
+- **Hoa thị** của song cửa đánh dấu radio được chọn và công tắc đang bật. Checkbox giữ dấu tích vì ở cỡ 20px dấu tích dễ đọc hơn.
+- **Đường mái** cong vểnh hai đầu và **ngói vảy cá** dành cho thẻ, thông báo, hộp thoại, tab và màn trống.
+- Chế độ tương phản cao bỏ phần trang trí, giữ viền và chữ.
+
+## Tránh
+
+Những thứ khiến giao diện nào trông cũng như nhau:
+
+- nền kem ấm, tiêu đề serif và điểm nhấn đỏ đất (chế độ sáng của Vietnam UI cố ý là men ngọc);
+- đốm màu mờ, gradient loang;
+- hàng thẻ giống hệt nhau cùng một bóng đổ;
+- nhãn VIẾT HOA trên mọi tiêu đề;
+- emoji làm trang trí;
+- gradient đỏ vàng kiểu cờ, rồng phượng vẽ chi tiết.
+
+## Màu có nghĩa
+
+- `primary` (đỏ son): hành động chính và thương hiệu. Một nút chính đặc mỗi màn hình.
+- `danger` (gạch nung): lỗi và xoá. Cố ý khác đỏ son, cả về độ sáng, để người mù màu đỏ lục vẫn phân biệt Lưu với Xoá. Nút xoá là nút viền, chữ rõ nghĩa.
+- `success` (lúa), `info` (chàm), `accent` (vàng): trạng thái, luôn kèm chữ hoặc icon.
+- `highlight` (sen): dịp đặc biệt như Tết, ngày giỗ. Không mang nghĩa trạng thái.
+
+## Chữ tiếng Việt
+
+- Line-height chữ thân từ 1.5, tiêu đề từ 1.2: dấu chồng (Ặ, Ễ, Ở) cần khoảng trên dòng. Không cắt chữ bằng `overflow: hidden` sát dòng.
+- Tránh VIẾT HOA cả câu: dấu bị nén.
+- Không thu hẹp khoảng cách chữ ở chữ thân.
+- Không chặn `compositionstart`/`compositionend` trong ô nhập: gõ Telex, VNI cần chúng.
+
+## Giọng văn
+
+- Thân thiện, lễ phép, ngắn gọn. Xưng “bạn”.
+- Nút bắt đầu bằng động từ: “Lưu thay đổi”, “Thêm thành viên”.
+- Lỗi nói rõ sai gì và sửa thế nào: “Năm sinh gồm 4 chữ số, ví dụ 1990.”
+- Ca dao, tục ngữ chỉ ở màn chào, trạng thái trống và lời chúc, không ở thông báo lỗi.

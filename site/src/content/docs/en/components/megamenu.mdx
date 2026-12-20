@@ -1,0 +1,104 @@
+---
+title: "Megamenu"
+description: "A wide panel of links in columns, opened from an item of the Navbar."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+A đình (communal house) is one large roof over several **bays** (gian): rows of columns divide the hall, the middle bay for the village's guardian spirit, the side bays for village meetings. The Navbar is already Vietnam UI's roof over the page; the Megamenu opens what is under it: a wide panel in columns, each a named group of links. This is a stylisation: a đình divides its bays with columns, the panel with space and group names, no drawn columns. The page you are on wears a hoa thị, as in the [Nav menu](/en/components/nav-menu/). Where the shapes come from: [The communal house roof becomes the component shape](/en/origins/#the-communal-house-roof-becomes-the-component-shape).
+
+<Preview wide code={`<header class="vui-navbar">
+  <div class="vui-navbar-start"><a class="vui-navbar-brand" href="#">Vạn family</a></div>
+  <nav class="vui-navbar-center" aria-label="Main">
+    <ul class="vui-navbar-links">
+      <li><a class="vui-navbar-link" href="#">Home</a></li>
+      <li>
+        <button class="vui-navbar-link vui-megamenu-trigger" type="button" popovertarget="mm-gia-pha">Family tree <svg class="vui-megamenu-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="vui-megamenu" id="mm-gia-pha" popover>
+        <div class="vui-megamenu-group">
+          <p class="vui-megamenu-title" id="mm-gia-pha-g1">The tree</p>
+          <ul aria-labelledby="mm-gia-pha-g1">
+            <li><a class="vui-megamenu-link" href="#" aria-current="page"><span class="vui-megamenu-label">Chart</span><span class="vui-megamenu-text">The whole clan on one page</span></a></li>
+            <li><a class="vui-megamenu-link" href="#"><span class="vui-megamenu-label">By generation</span><span class="vui-megamenu-text">From the first to the fourteenth</span></a></li>
+          </ul>
+        </div>
+        <div class="vui-megamenu-group">
+          <p class="vui-megamenu-title" id="mm-gia-pha-g2">Branches</p>
+          <ul aria-labelledby="mm-gia-pha-g2">
+            <li><a class="vui-megamenu-link" href="#"><span class="vui-megamenu-label">Eldest branch</span><span class="vui-megamenu-text">48 people</span></a></li>
+            <li><a class="vui-megamenu-link" href="#"><span class="vui-megamenu-label">Second branch</span><span class="vui-megamenu-text">31 people</span></a></li>
+            <li><a class="vui-megamenu-link" href="#"><span class="vui-megamenu-label">Third branch</span><span class="vui-megamenu-text">27 people</span></a></li>
+          </ul>
+        </div>
+        <div class="vui-megamenu-group">
+          <p class="vui-megamenu-title" id="mm-gia-pha-g3">Archive</p>
+          <ul aria-labelledby="mm-gia-pha-g3">
+            <li><a class="vui-megamenu-link" href="#"><span class="vui-megamenu-label">The Hán genealogy</span><span class="vui-megamenu-text">The 1921 copy</span></a></li>
+            <li><a class="vui-megamenu-link" href="#"><span class="vui-megamenu-label">Photos of the clan house</span><span class="vui-megamenu-text">From 1960 to today</span></a></li>
+          </ul>
+        </div>
+        </div>
+      </li>
+      <li><a class="vui-navbar-link" href="#">Anniversaries</a></li>
+    </ul>
+  </nav>
+  <div class="vui-navbar-end"></div>
+</header>`} />
+
+With no room, the columns stack into one vertical menu:
+
+<Preview code={`<div class="vui-megamenu" style="max-inline-size:20rem">
+        <div class="vui-megamenu-group">
+          <p class="vui-megamenu-title" id="mm-hep-g1">The tree</p>
+          <ul aria-labelledby="mm-hep-g1">
+            <li><a class="vui-megamenu-link" href="#" aria-current="page"><span class="vui-megamenu-label">Chart</span><span class="vui-megamenu-text">The whole clan on one page</span></a></li>
+            <li><a class="vui-megamenu-link" href="#"><span class="vui-megamenu-label">By generation</span><span class="vui-megamenu-text">From the first to the fourteenth</span></a></li>
+          </ul>
+        </div>
+        <div class="vui-megamenu-group">
+          <p class="vui-megamenu-title" id="mm-hep-g2">Branches</p>
+          <ul aria-labelledby="mm-hep-g2">
+            <li><a class="vui-megamenu-link" href="#"><span class="vui-megamenu-label">Eldest branch</span><span class="vui-megamenu-text">48 people</span></a></li>
+            <li><a class="vui-megamenu-link" href="#"><span class="vui-megamenu-label">Second branch</span><span class="vui-megamenu-text">31 people</span></a></li>
+            <li><a class="vui-megamenu-link" href="#"><span class="vui-megamenu-label">Third branch</span><span class="vui-megamenu-text">27 people</span></a></li>
+          </ul>
+        </div>
+</div>`} />
+
+## Guidelines
+
+- For a Navbar item with many pages under it that fall into 2 to 4 groups. A few links: use a [Dropdown menu](/en/components/dropdown-menu/) or put them on the Navbar.
+- It follows the WAI-ARIA disclosure navigation pattern, not `role="menu"`: a `<button class="vui-navbar-link vui-megamenu-trigger" popovertarget="…">` in a Navbar `<li>`, followed by `<div class="vui-megamenu" popover>`. Plain links inside; Tab walks through them.
+- Each column is a `<div class="vui-megamenu-group">` with a `<p class="vui-megamenu-title" id>` and a `<ul aria-labelledby>`. Each `vui-megamenu-link` has a name (`vui-megamenu-label`) and, when it helps, one short line of description (`vui-megamenu-text`).
+- Keyboard (the native `popover` attribute, no script): Enter or Space on the button opens the panel, Tab goes into the links, Esc or a click outside closes it and focus goes back to the button. The browser tells screen readers whether the button is expanded (as `aria-expanded` would). It does not open on hover: nothing pops up by accident, and it works on phones.
+- The page you are on: `aria-current="page"` on its link (a pale cinnabar fill, a cinnabar name, a hoa thị at the end).
+- Narrow screens: the panel is never wider than the window, its columns stack into one and it scrolls. When the Navbar folds its links into a [Drawer](/en/components/drawer/) (narrower than 36rem), put the same links in a [Nav menu](/en/components/nav-menu/) with sub-lists that open and close.
+- Place: with CSS anchor positioning the panel sits right under the button, centred on it and kept inside the window; without, it shows in the middle of the screen (opening, closing and focus work the same).
+- Shape: large eave corners (`--vui-mai-radius-lg`), `-sm` on the links.
+
+## React
+
+```tsx
+import { Megamenu, MegamenuGroup, MegamenuLink } from '@/components/ui/megamenu'
+
+<NavbarCenter label='Main'>
+  <NavbarLink href='/'>Home</NavbarLink>
+  <Megamenu title='Family tree'>
+    <MegamenuGroup title='The tree'>
+      <MegamenuLink href='/chart' description='The whole clan on one page' current>Chart</MegamenuLink>
+      <MegamenuLink href='/generations'>By generation</MegamenuLink>
+    </MegamenuGroup>
+    <MegamenuGroup title='Branches'>
+      <MegamenuLink render={<NextLink href='/eldest' />}>Eldest branch</MegamenuLink>
+    </MegamenuGroup>
+  </Megamenu>
+</NavbarCenter>
+```
+
+- `Megamenu`: `title` (the words on the button), `open` + `onOpenChange` (controlled), `triggerClassName` and `triggerProps` (other props of the button: `data-*`, `aria-label`, `onClick`); `className` and other props go to the panel. It renders the `<li>`, the button (with `aria-expanded`, `aria-controls`) and the panel.
+- `MegamenuGroup`: `title`. `MegamenuLink`: the name is its children, `description`, `current`; your router's link goes in `render`. Following a link closes the panel.
+
+Install: `npx shadcn add @vui/megamenu`. See [React](/en/react/).
+
+<PropsTable name="megamenu" lang="en" />

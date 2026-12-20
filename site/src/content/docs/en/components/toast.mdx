@@ -1,0 +1,53 @@
+---
+title: "Toast"
+description: "A short message after an action, that shows and then hides itself."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+import ReactDemo from '../../../../components/ReactDemo.astro'
+import ToastDemo from '../../../../demos/en/toast.tsx'
+
+A short message after an action, that shows and then hides itself.
+
+<Preview stack code={`<div role="status" style="display:grid;gap:8px;width:100%;max-width:360px"><div class="vui-toast" data-tone="success"><div class="vui-toast-title">Vạn Thị Lan added</div><div class="vui-toast-text">5th generation, child of Vạn Văn Minh.</div><button class="vui-btn vui-toast-action" data-variant="secondary" data-size="sm" type="button">Undo</button><button class="vui-btn vui-toast-close" data-variant="quiet" data-size="sm" data-icon type="button" aria-label="Close"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+<div class="vui-toast" data-tone="info"><div class="vui-toast-title">Syncing photos</div><button class="vui-btn vui-toast-close" data-variant="quiet" data-size="sm" data-icon type="button" aria-label="Close"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div></div>`} />
+
+## Guidelines
+
+- Feedback on what the person just did: saved, deleted, sent. Anything that must stay on screen is an Alert.
+- Hides after 5 seconds; 10 with an action (Undo). Pauses on hover and focus.
+- At most one action. There is always a close button.
+- Bottom end corner on wide screens (bottom-right, bottom-left in right-to-left pages), bottom-centre on phones. Swipe towards the end to dismiss (React follows `<html dir>` by itself; `dir` on `Toaster` overrides it).
+- Without React: the `<div class="vui-toaster" role="status">` region must be on the page from the start; insert each `.vui-toast` into it. A toast inserted together with its region is not read.
+- Keyboard: F6 jumps to the notification region.
+- Shape: eave corners (`--vui-mai-radius-md`); the tone is on the starting edge.
+
+## React
+
+<ReactDemo name="toast">
+  <ToastDemo client:visible />
+</ReactDemo>
+
+```tsx
+import { Toaster, toast } from '@/components/ui/toast'
+
+// Once, near the root:
+<Toaster closeLabel='Close' label='Notifications (F6)' />
+
+// Anywhere:
+toast({
+  tone: 'success',
+  title: 'Vạn Thị Lan added',
+  description: '5th generation, child of Vạn Văn Minh.',
+  action: { label: 'Undo', altText: 'Remove the person just added', onClick: undo }
+})
+```
+
+- The default labels are Vietnamese: `closeLabel` (default "Đóng") names the close button and `label` (default "Vùng thông báo (F6)") the region.
+- `limit` (default 3) is how many show at once; `className` goes to the region. `duration` per toast: 5 s by default, 10 s with an action.
+- The tone colours come with the toast styles: a page without Alert still shows them.
+
+Install: `npx shadcn add @vui/toast`. See [React](/en/react/).
+
+<PropsTable name="toast" lang="en" />

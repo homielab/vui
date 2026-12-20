@@ -1,0 +1,384 @@
+---
+title: "Màn hình mẫu"
+description: "Ba màn hình, một Hero và một Footer ghép sẵn từ các component: chép về, đổi nội dung là chạy."
+---
+
+import Preview from '../../components/Preview.astro'
+import { lotusSvg } from '../../../../src/lotus/lotus.mjs'
+
+export const lotus = lotusSvg({ ink: 'currentColor', ground: 'var(--vui-lotus-ground)', detail: 'icon', attrs: ' class="vui-lotus" aria-hidden="true"' })
+export const lotusFull = lotusSvg({ ink: 'currentColor', ground: 'var(--vui-lotus-ground)', attrs: ' class="vui-lotus" aria-hidden="true" style="display:block"' })
+
+Ba màn hình và hai phần của trang (Hero, Footer) ghép sẵn từ các component: chép về, đổi nội dung là chạy. Mỗi mẫu có bản HTML thuần và bản React cài từ registry. Màn hình bên trong một app (tổng quan, khung có sidebar, bảng dữ liệu) ở [Màn hình ứng dụng](/app-screens/). Phần giữa của trang giới thiệu (tính năng, bảng giá, cảm nhận, kêu gọi) và một trang ghép đủ ở [Trang giới thiệu](/landing/).
+
+## Cách dùng
+
+- Không có CSS hay token riêng: bố cục là vài dòng `style` dùng token (`--vui-space-*`, `--vui-font-*`), nên chuyển sang Tailwind hay CSS của bạn đều được.
+- Mỗi màn hình một nút primary và tối đa một điểm nhấn lớn (hoa sen).
+- Hoa sen trong HTML: chèn nội dung `dist/lotus-icon.svg` của gói (như [Lotus](/components/lotus/)); trên thẻ, đặt `--vui-lotus-ground: var(--vui-color-bg-raised)`. Bản React dùng `<Lotus simple />`.
+- Bản React cài vào `components/` và kéo theo các component nó dùng.
+
+## Đăng nhập
+
+Card, Input, Checkbox, Button và một hoa sen. Hai ô có `autocomplete` để trình duyệt điền sẵn; tab đi theo thứ tự: tên đăng nhập, mật khẩu, ghi nhớ, Đăng nhập, Quên mật khẩu.
+
+<Preview wide stack code={`<article class="vui-card" style="width:100%;max-width:400px;margin-inline:auto">
+  <div class="vui-card-body">
+    <form method="post" style="display:grid;gap:var(--vui-space-4)">
+      <div style="display:grid;justify-items:center;gap:var(--vui-space-2);text-align:center">
+        <div style="width:56px;--vui-lotus-ground:var(--vui-color-bg-raised)">${lotus}</div>
+        <h2 class="vui-card-title">Đăng nhập</h2>
+        <p class="vui-card-text">Tiếp tục ghi chép gia phả họ Vạn.</p>
+      </div>
+      <div class="vui-field">
+        <label class="vui-label" for="si-user">Số điện thoại hoặc email <span class="vui-required" aria-hidden="true">*</span></label>
+        <input class="vui-input" id="si-user" name="username" type="text" autocomplete="username" required>
+      </div>
+      <div class="vui-field">
+        <label class="vui-label" for="si-pass">Mật khẩu <span class="vui-required" aria-hidden="true">*</span></label>
+        <input class="vui-input" id="si-pass" name="password" type="password" autocomplete="current-password" required>
+      </div>
+      <label class="vui-check"><input class="vui-checkbox" type="checkbox" name="remember" checked> <span>Ghi nhớ đăng nhập trên máy này</span></label>
+      <button class="vui-btn" data-variant="primary" type="submit" style="width:100%">Đăng nhập</button>
+      <p class="vui-card-text" style="text-align:center"><a href="#">Quên mật khẩu?</a></p>
+    </form>
+  </div>
+</article>`} shown={`<article class="vui-card" style="width:100%;max-width:400px;margin-inline:auto">
+  <div class="vui-card-body">
+    <form method="post" style="display:grid;gap:var(--vui-space-4)">
+      <div style="display:grid;justify-items:center;gap:var(--vui-space-2);text-align:center">
+        <div style="width:56px;--vui-lotus-ground:var(--vui-color-bg-raised)"><!-- dist/lotus-icon.svg, inline --></div>
+        <h2 class="vui-card-title">Đăng nhập</h2>
+        <p class="vui-card-text">Tiếp tục ghi chép gia phả họ Vạn.</p>
+      </div>
+      <div class="vui-field">
+        <label class="vui-label" for="si-user">Số điện thoại hoặc email <span class="vui-required" aria-hidden="true">*</span></label>
+        <input class="vui-input" id="si-user" name="username" type="text" autocomplete="username" required>
+      </div>
+      <div class="vui-field">
+        <label class="vui-label" for="si-pass">Mật khẩu <span class="vui-required" aria-hidden="true">*</span></label>
+        <input class="vui-input" id="si-pass" name="password" type="password" autocomplete="current-password" required>
+      </div>
+      <label class="vui-check"><input class="vui-checkbox" type="checkbox" name="remember" checked> <span>Ghi nhớ đăng nhập trên máy này</span></label>
+      <button class="vui-btn" data-variant="primary" type="submit" style="width:100%">Đăng nhập</button>
+      <p class="vui-card-text" style="text-align:center"><a href="#">Quên mật khẩu?</a></p>
+    </form>
+  </div>
+</article>`} />
+
+### React
+
+```tsx
+import { SignInForm } from '@/components/sign-in'
+
+<SignInForm action='/dang-nhap' forgotHref='/quen-mat-khau' />
+```
+
+Cài: `npx shadcn add @vui/sign-in`. Xem [React](/react/).
+
+## Cài đặt tài khoản
+
+Alert, Fieldset, Input, Select, Switch và Button. Các switch ở đây lưu cùng biểu mẫu khi bấm "Lưu thay đổi"; muốn bật là có hiệu lực ngay thì lưu trong `onCheckedChange`.
+
+<Preview wide stack code={`<form method="post" style="display:grid;gap:var(--vui-space-5);width:100%;max-width:560px">
+  <h2 style="margin:0;font-family:var(--vui-font-family-display);font-size:var(--vui-font-size-title);line-height:var(--vui-font-line-height-tight)">Cài đặt tài khoản</h2>
+  <div class="vui-alert" data-tone="accent">
+    <p class="vui-alert-title"><span class="vui-sr-only">Cảnh báo: </span>Email chưa được xác minh</p>
+    <p class="vui-alert-text">Mở thư gửi tới hang.nguyen@example.com. Chưa xác minh thì bạn chưa nhận được lời nhắc ngày giỗ qua email.</p>
+    <div class="vui-alert-actions"><button class="vui-btn" data-variant="secondary" data-size="sm" type="button">Gửi lại thư xác minh</button></div>
+  </div>
+  <fieldset class="vui-fieldset">
+    <legend class="vui-legend">Thông tin cá nhân</legend>
+    <div class="vui-field">
+      <label class="vui-label" for="st-name">Họ và tên <span class="vui-required" aria-hidden="true">*</span></label>
+      <input class="vui-input" id="st-name" name="name" type="text" autocomplete="name" value="Nguyễn Thị Hằng" required>
+    </div>
+    <div class="vui-field">
+      <label class="vui-label" for="st-email">Email</label>
+      <input class="vui-input" id="st-email" name="email" type="email" autocomplete="email" value="hang.nguyen@example.com">
+    </div>
+    <div class="vui-field">
+      <label class="vui-label" for="st-prov">Quê quán</label>
+      <div class="vui-select-wrap">
+        <select class="vui-select" id="st-prov" name="province">
+          <option value="" disabled hidden>Chọn tỉnh, thành</option>
+          <option selected>Phú Thọ</option>
+          <option>Hà Nội</option>
+          <option>Nghệ An</option>
+          <option>Huế</option>
+          <option>Cần Thơ</option>
+        </select>
+      </div>
+    </div>
+  </fieldset>
+  <fieldset class="vui-fieldset">
+    <legend class="vui-legend">Thông báo</legend>
+    <label class="vui-switch-label"><input class="vui-switch" type="checkbox" role="switch" name="remind" checked> Nhắc ngày giỗ trước một tuần</label>
+    <label class="vui-switch-label"><input class="vui-switch" type="checkbox" role="switch" name="added" checked> Báo khi có người được thêm vào cây</label>
+    <label class="vui-switch-label"><input class="vui-switch" type="checkbox" role="switch" name="digest"> Thư tổng hợp hằng tháng</label>
+  </fieldset>
+  <div style="display:flex;flex-wrap:wrap;gap:var(--vui-space-3)">
+    <button class="vui-btn" data-variant="primary" type="submit">Lưu thay đổi</button>
+    <button class="vui-btn" data-variant="secondary" type="reset">Huỷ</button>
+  </div>
+</form>`} />
+
+### React
+
+```tsx
+import { AccountSettings } from '@/components/account-settings'
+
+<AccountSettings action='/tai-khoan' unverifiedEmail='hang.nguyen@example.com' />
+```
+
+Cài: `npx shadcn add @vui/account-settings`. Xem [React](/react/).
+
+## Danh sách
+
+Table, Tag, DropdownMenu, Pagination; chưa có ai thì EmptyState thay cho bảng. Nút thao tác mỗi hàng có tên riêng ("Thao tác cho Vạn Văn Minh"); "Xoá khỏi cây" nên mở Dialog xác nhận.
+
+<Preview wide stack code={`<section aria-labelledby="ml-title" style="display:grid;gap:var(--vui-space-4);width:100%">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--vui-space-3)">
+    <h2 id="ml-title" style="margin:0;font-family:var(--vui-font-family-display);font-size:var(--vui-font-size-title);line-height:var(--vui-font-line-height-tight)">Thành viên chi trưởng</h2>
+    <button class="vui-btn" data-variant="primary" type="button">Thêm thành viên</button>
+  </div>
+  <div class="vui-table-wrap" role="region" aria-labelledby="ml-title" tabindex="0">
+    <table class="vui-table">
+      <thead><tr><th scope="col">Họ và tên</th><th scope="col" data-align="end">Đời</th><th scope="col" data-align="end">Năm sinh</th><th scope="col">Trạng thái</th><th scope="col"><span class="vui-sr-only">Thao tác</span></th></tr></thead>
+      <tbody>
+      <tr>
+        <th scope="row">Vạn Văn Minh</th><td data-align="end">4</td><td data-align="end">1928</td><td><span class="vui-tag" data-tone="success">Đã xác minh</span></td>
+        <td data-align="end">
+          <button class="vui-btn" data-variant="quiet" data-size="sm" data-icon type="button" popovertarget="ml-menu-1" aria-label="Thao tác cho Vạn Văn Minh"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+          <div class="vui-menu" id="ml-menu-1" popover role="group" aria-label="Thao tác cho Vạn Văn Minh">
+            <button class="vui-menu-item" type="button">Sửa thông tin</button>
+            <hr class="vui-menu-separator">
+            <button class="vui-menu-item" data-tone="danger" type="button">Xoá khỏi cây</button>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">Vạn Đức Hùng</th><td data-align="end">5</td><td data-align="end">1961</td><td><span class="vui-tag" data-tone="accent">Chờ duyệt</span></td>
+        <td data-align="end">
+          <button class="vui-btn" data-variant="quiet" data-size="sm" data-icon type="button" popovertarget="ml-menu-2" aria-label="Thao tác cho Vạn Đức Hùng"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+          <div class="vui-menu" id="ml-menu-2" popover role="group" aria-label="Thao tác cho Vạn Đức Hùng">
+            <button class="vui-menu-item" type="button">Sửa thông tin</button>
+            <hr class="vui-menu-separator">
+            <button class="vui-menu-item" data-tone="danger" type="button">Xoá khỏi cây</button>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">Vạn Thị Ánh</th><td data-align="end">6</td><td data-align="end" class="vui-table-muted">Chưa rõ</td><td><span class="vui-tag">Thiếu thông tin</span></td>
+        <td data-align="end">
+          <button class="vui-btn" data-variant="quiet" data-size="sm" data-icon type="button" popovertarget="ml-menu-3" aria-label="Thao tác cho Vạn Thị Ánh"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+          <div class="vui-menu" id="ml-menu-3" popover role="group" aria-label="Thao tác cho Vạn Thị Ánh">
+            <button class="vui-menu-item" type="button">Sửa thông tin</button>
+            <hr class="vui-menu-separator">
+            <button class="vui-menu-item" data-tone="danger" type="button">Xoá khỏi cây</button>
+          </div>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+  <nav class="vui-pagination" aria-label="Phân trang">
+    <ul>
+      <li><span class="vui-page" data-step data-disabled aria-hidden="true"><span class="vui-page-arrow" aria-hidden="true">←</span> Trước</span></li>
+      <li><a class="vui-page" href="#" aria-label="Trang 1" aria-current="page">1</a></li>
+      <li><a class="vui-page" href="#" aria-label="Trang 2">2</a></li>
+      <li><span class="vui-page-gap" aria-hidden="true">…</span></li>
+      <li><a class="vui-page" href="#" aria-label="Trang 5">5</a></li>
+      <li><a class="vui-page" data-step href="#" rel="next">Sau <span class="vui-page-arrow" aria-hidden="true">→</span></a></li>
+    </ul>
+  </nav>
+</section>`} script={`// The frame can be focused only while it scrolls
+for (const frame of document.querySelectorAll('.vui-table-wrap')) {
+  new ResizeObserver(() => {
+    if (frame.scrollWidth > frame.clientWidth) frame.tabIndex = 0
+    else frame.removeAttribute('tabindex')
+  }).observe(frame)
+}`} />
+
+Khi chưa có ai:
+
+<Preview wide stack code={`<section aria-labelledby="ml-empty-title" style="display:grid;gap:var(--vui-space-4);width:100%">
+  <h2 id="ml-empty-title" style="margin:0;font-family:var(--vui-font-family-display);font-size:var(--vui-font-size-title);line-height:var(--vui-font-line-height-tight)">Thành viên chi thứ ba</h2>
+  <div class="vui-empty">
+    <div class="vui-empty-art" aria-hidden="true">${lotus}</div>
+    <h3 class="vui-empty-title">Chi này chưa có ai</h3>
+    <p class="vui-empty-text">"Cây có cội, nước có nguồn." Bắt đầu từ người đời trước nhất mà bạn biết.</p>
+    <div class="vui-empty-actions"><button class="vui-btn" data-variant="primary" type="button">Thêm người đầu tiên</button></div>
+  </div>
+</section>`} shown={`<section aria-labelledby="ml-empty-title" style="display:grid;gap:var(--vui-space-4);width:100%">
+  <h2 id="ml-empty-title" style="margin:0;font-family:var(--vui-font-family-display);font-size:var(--vui-font-size-title);line-height:var(--vui-font-line-height-tight)">Thành viên chi thứ ba</h2>
+  <div class="vui-empty">
+    <div class="vui-empty-art" aria-hidden="true"><!-- dist/lotus-icon.svg, inline --></div>
+    <h3 class="vui-empty-title">Chi này chưa có ai</h3>
+    <p class="vui-empty-text">"Cây có cội, nước có nguồn." Bắt đầu từ người đời trước nhất mà bạn biết.</p>
+    <div class="vui-empty-actions"><button class="vui-btn" data-variant="primary" type="button">Thêm người đầu tiên</button></div>
+  </div>
+</section>`} />
+
+### React
+
+```tsx
+import { MemberList } from '@/components/member-list'
+
+<MemberList
+  members={members}
+  page={page}
+  pages={5}
+  href={(n) => `/thanh-vien?trang=${n}`}
+  onAdd={openAddDialog}
+  onEdit={(m) => router.push(`/thanh-vien/${m.id}`)}
+  onRemove={confirmRemove}
+/>
+```
+
+Cài: `npx shadcn add @vui/member-list`. Xem [React](/react/).
+
+## Hero
+
+Phần mở đầu của trang chủ: tiêu đề, một câu mô tả, một nút chính và một nút phụ. Hoa sen là điểm nhấn duy nhất: lớn, tràn ra mép cuối; màn hình hẹp thì nó xuống dưới chữ chứ không nằm sau chữ. Hai nút là link mang class của Button (`<a class="vui-btn …">`) vì chúng dẫn sang trang khác. Trong trang thật, tiêu đề là `<h1>`.
+
+<Preview wide stack code={`<section aria-labelledby="hero-title" style="position:relative;overflow:hidden;box-sizing:border-box;width:100%;padding:var(--vui-space-7) var(--vui-space-5);border:1px solid var(--vui-color-border-default);border-radius:var(--vui-mai-radius-lg);background:var(--vui-color-bg-raised);--vui-lotus-ground:var(--vui-color-bg-raised)">
+  <div style="position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:var(--vui-space-6)">
+    <div style="flex:1 1 20rem;display:grid;justify-items:start;gap:var(--vui-space-4)">
+      <h2 id="hero-title" style="margin:0;font-family:var(--vui-font-family-display);font-size:var(--vui-font-size-display);line-height:var(--vui-font-line-height-tight);text-wrap:balance">Cây có cội, nước có nguồn</h2>
+      <p style="margin:0;max-width:34rem;font-size:var(--vui-font-size-body-lg);color:var(--vui-color-text-muted)">Ghi lại mười bốn đời họ Vạn, từ cụ tổ ở làng ven sông Đáy tới các cháu sinh năm nay, để con cháu biết mình từ đâu tới.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:var(--vui-space-3)">
+        <a class="vui-btn" data-variant="primary" data-size="lg" href="#">Bắt đầu ghi gia phả</a>
+        <a class="vui-btn" data-variant="secondary" data-size="lg" href="#">Xem cây mẫu</a>
+      </div>
+    </div>
+    <div style="flex:0 1 300px;min-width:160px;margin-inline:auto calc(var(--vui-space-6) * -1)">${lotusFull}</div>
+  </div>
+</section>`} shown={`<section aria-labelledby="hero-title" style="position:relative;overflow:hidden;box-sizing:border-box;width:100%;padding:var(--vui-space-7) var(--vui-space-5);border:1px solid var(--vui-color-border-default);border-radius:var(--vui-mai-radius-lg);background:var(--vui-color-bg-raised);--vui-lotus-ground:var(--vui-color-bg-raised)">
+  <div style="position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:var(--vui-space-6)">
+    <div style="flex:1 1 20rem;display:grid;justify-items:start;gap:var(--vui-space-4)">
+      <h2 id="hero-title" style="margin:0;font-family:var(--vui-font-family-display);font-size:var(--vui-font-size-display);line-height:var(--vui-font-line-height-tight);text-wrap:balance">Cây có cội, nước có nguồn</h2>
+      <p style="margin:0;max-width:34rem;font-size:var(--vui-font-size-body-lg);color:var(--vui-color-text-muted)">Ghi lại mười bốn đời họ Vạn, từ cụ tổ ở làng ven sông Đáy tới các cháu sinh năm nay, để con cháu biết mình từ đâu tới.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:var(--vui-space-3)">
+        <a class="vui-btn" data-variant="primary" data-size="lg" href="#">Bắt đầu ghi gia phả</a>
+        <a class="vui-btn" data-variant="secondary" data-size="lg" href="#">Xem cây mẫu</a>
+      </div>
+    </div>
+    <div style="flex:0 1 300px;min-width:160px;margin-inline:auto calc(var(--vui-space-6) * -1)"><!-- dist/lotus.svg, inline, with class="vui-lotus" aria-hidden="true" --></div>
+  </div>
+</section>`} />
+
+Bản có hoạ tiết nền: một [Motif](/components/motif/) `data-strength="quiet"` phủ kín phía sau chữ (cần `patterns.css`). Muốn dùng ảnh thì thay hoa sen bằng ảnh cắt góc đầu đao với [Mask](/components/mask/); đã có ảnh thì bỏ hoa sen, vì mỗi màn hình chỉ một điểm nhấn.
+
+<Preview wide stack code={`<section aria-labelledby="hero-motif-title" style="position:relative;overflow:hidden;box-sizing:border-box;width:100%;padding:var(--vui-space-7) var(--vui-space-5);border:1px solid var(--vui-color-border-default);border-radius:var(--vui-mai-radius-lg);background:var(--vui-color-bg-raised);--vui-lotus-ground:var(--vui-color-bg-raised)">
+  <div class="vui-motif vui-motif-song-nuoc" data-strength="quiet" aria-hidden="true" style="position:absolute;inset:0"></div>
+  <div style="position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:var(--vui-space-6)">
+    <div style="flex:1 1 20rem;display:grid;justify-items:start;gap:var(--vui-space-4)">
+      <h2 id="hero-motif-title" style="margin:0;font-family:var(--vui-font-family-display);font-size:var(--vui-font-size-display);line-height:var(--vui-font-line-height-tight);text-wrap:balance">Cây có cội, nước có nguồn</h2>
+      <p style="margin:0;max-width:34rem;font-size:var(--vui-font-size-body-lg);color:var(--vui-color-text-muted)">Ghi lại mười bốn đời họ Vạn, từ cụ tổ ở làng ven sông Đáy tới các cháu sinh năm nay, để con cháu biết mình từ đâu tới.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:var(--vui-space-3)">
+        <a class="vui-btn" data-variant="primary" data-size="lg" href="#">Bắt đầu ghi gia phả</a>
+        <a class="vui-btn" data-variant="secondary" data-size="lg" href="#">Xem cây mẫu</a>
+      </div>
+    </div>
+    <div style="flex:0 1 300px;min-width:160px;margin-inline:auto calc(var(--vui-space-6) * -1)">${lotusFull}</div>
+  </div>
+</section>`} shown={`<section aria-labelledby="hero-motif-title" style="position:relative;overflow:hidden;box-sizing:border-box;width:100%;padding:var(--vui-space-7) var(--vui-space-5);border:1px solid var(--vui-color-border-default);border-radius:var(--vui-mai-radius-lg);background:var(--vui-color-bg-raised);--vui-lotus-ground:var(--vui-color-bg-raised)">
+  <div class="vui-motif vui-motif-song-nuoc" data-strength="quiet" aria-hidden="true" style="position:absolute;inset:0"></div>
+  <div style="position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:var(--vui-space-6)">
+    <div style="flex:1 1 20rem;display:grid;justify-items:start;gap:var(--vui-space-4)">
+      <h2 id="hero-motif-title" style="margin:0;font-family:var(--vui-font-family-display);font-size:var(--vui-font-size-display);line-height:var(--vui-font-line-height-tight);text-wrap:balance">Cây có cội, nước có nguồn</h2>
+      <p style="margin:0;max-width:34rem;font-size:var(--vui-font-size-body-lg);color:var(--vui-color-text-muted)">Ghi lại mười bốn đời họ Vạn, từ cụ tổ ở làng ven sông Đáy tới các cháu sinh năm nay, để con cháu biết mình từ đâu tới.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:var(--vui-space-3)">
+        <a class="vui-btn" data-variant="primary" data-size="lg" href="#">Bắt đầu ghi gia phả</a>
+        <a class="vui-btn" data-variant="secondary" data-size="lg" href="#">Xem cây mẫu</a>
+      </div>
+    </div>
+    <div style="flex:0 1 300px;min-width:160px;margin-inline:auto calc(var(--vui-space-6) * -1)"><!-- dist/lotus.svg, inline, with class="vui-lotus" aria-hidden="true" --></div>
+  </div>
+</section>`} />
+
+### React
+
+```tsx
+import { Hero } from '@/components/hero'
+
+<Hero
+  title='Cây có cội, nước có nguồn'
+  description='Ghi lại mười bốn đời họ Vạn…'
+  primary={{ label: 'Bắt đầu ghi gia phả', href: '/dang-ky' }}
+  secondary={{ label: 'Xem cây mẫu', href: '/cay-mau' }}
+  motif='song-nuoc'
+/>
+```
+
+- `title`, `description`, `primary` và `secondary` (`{ label, href }`), `motif` (tên hoạ tiết), `media` (thay hoa sen), `headingLevel` (1 mặc định, hoặc 2); các props khác vào `<section>`.
+
+Cài: `npx shadcn add @vui/hero`. Xem [React](/react/).
+
+## Footer
+
+Phần cuối trang. Bức thư pháp kết thúc bằng lạc khoản: tên người viết và con triện son; chân trang cũng vậy, tên trang đứng cạnh [con triện](/components/seal/). Bên cạnh là các cột liên kết trong một `<nav aria-label="Chân trang">` (mỗi cột có tiêu đề đặt tên cho danh sách của nó), dưới cùng là dòng bản quyền. Liên kết dùng kiểu [Link](/components/link/): luôn gạch chân. Con triện ở đây `aria-hidden` vì tên trang đã nằm ngay cạnh. Các cột tự xuống hàng khi hẹp.
+
+<Preview wide stack code={`<footer style="display:grid;gap:var(--vui-space-6);box-sizing:border-box;width:100%;padding:var(--vui-space-6) var(--vui-space-5);border-block-start:1px solid var(--vui-color-border-default)">
+  <div style="display:flex;flex-wrap:wrap;gap:var(--vui-space-6) var(--vui-space-7)">
+    <div style="flex:1 1 16rem;display:grid;align-content:start;gap:var(--vui-space-3)">
+      <div style="display:flex;align-items:center;gap:var(--vui-space-3)">
+        <span class="vui-seal" aria-hidden="true"><span><span>Vạn</span></span></span>
+        <strong style="font-family:var(--vui-font-family-display);font-size:var(--vui-font-size-heading)">Gia phả họ Vạn</strong>
+      </div>
+      <p style="margin:0;font-size:var(--vui-font-size-small);color:var(--vui-color-text-muted)">Mười bốn đời, một cuốn sổ chung cho cả họ.</p>
+    </div>
+    <nav aria-label="Chân trang" style="flex:2 1 24rem;display:flex;flex-wrap:wrap;gap:var(--vui-space-5) var(--vui-space-6)">
+      <div style="flex:1 1 9rem;display:grid;align-content:start;gap:var(--vui-space-3)">
+        <h2 id="ft-1" style="margin:0;font-size:var(--vui-font-size-label);font-weight:var(--vui-font-weight-semibold)">Gia phả</h2>
+        <ul aria-labelledby="ft-1" style="display:grid;gap:var(--vui-space-2);margin:0;padding:0;list-style:none">
+          <li><a class="vui-link" href="#">Sơ đồ cả họ</a></li>
+          <li><a class="vui-link" href="#">Các chi</a></li>
+          <li><a class="vui-link" href="#">Ngày giỗ</a></li>
+        </ul>
+      </div>
+      <div style="flex:1 1 9rem;display:grid;align-content:start;gap:var(--vui-space-3)">
+        <h2 id="ft-2" style="margin:0;font-size:var(--vui-font-size-label);font-weight:var(--vui-font-weight-semibold)">Tư liệu</h2>
+        <ul aria-labelledby="ft-2" style="display:grid;gap:var(--vui-space-2);margin:0;padding:0;list-style:none">
+          <li><a class="vui-link" href="#">Gia phả chữ Hán</a></li>
+          <li><a class="vui-link" href="#">Ảnh nhà thờ họ</a></li>
+          <li><a class="vui-link" href="#">Văn tế</a></li>
+        </ul>
+      </div>
+      <div style="flex:1 1 9rem;display:grid;align-content:start;gap:var(--vui-space-3)">
+        <h2 id="ft-3" style="margin:0;font-size:var(--vui-font-size-label);font-weight:var(--vui-font-weight-semibold)">Liên hệ</h2>
+        <ul aria-labelledby="ft-3" style="display:grid;gap:var(--vui-space-2);margin:0;padding:0;list-style:none">
+          <li><a class="vui-link" href="#">Ban liên lạc họ</a></li>
+          <li><a class="vui-link" href="#">Góp tư liệu</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--vui-space-2) var(--vui-space-5);padding-block-start:var(--vui-space-4);border-block-start:1px solid var(--vui-color-border-default)">
+    <p style="margin:0;font-size:var(--vui-font-size-small);color:var(--vui-color-text-muted)">© 2026 Họ Vạn, làng Đại Phùng.</p>
+    <ul style="display:flex;flex-wrap:wrap;gap:var(--vui-space-2) var(--vui-space-4);margin:0;padding:0;list-style:none;font-size:var(--vui-font-size-small)">
+      <li><a class="vui-link" href="#">Quyền riêng tư</a></li>
+      <li><a class="vui-link" href="#">Điều khoản</a></li>
+    </ul>
+  </div>
+</footer>`} />
+
+### React
+
+```tsx
+import { Footer } from '@/components/footer'
+
+<Footer
+  name='Gia phả họ Vạn'
+  seal='Vạn'
+  groups={[
+    { title: 'Gia phả', links: [{ label: 'Sơ đồ cả họ', href: '/so-do' }, { label: 'Các chi', render: <NextLink href='/chi' /> }] }
+  ]}
+  copyright='© 2026 Họ Vạn, làng Đại Phùng.'
+/>
+```
+
+- `name`, `seal` (một hai dòng ngắn), `tagline`, `groups` (`{ title, links }`, mỗi link `{ label, href }` hoặc `render` cho link của router), `copyright`, `legal` (các link trên dòng bản quyền), `label` (tên của `<nav>`, mặc định "Chân trang"); các props khác vào `<footer>`.
+
+Cài: `npx shadcn add @vui/footer`. Xem [React](/react/).

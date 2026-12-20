@@ -1,0 +1,80 @@
+---
+title: "Stat"
+description: "Một con số đọc trong nháy mắt: nhãn, giá trị lớn, xu hướng tăng giảm bằng chữ; nhóm nhiều số có vạch chia."
+---
+
+import OriginPhoto from '../../../components/OriginPhoto.astro'
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Ở nhiều đình chùa, bảng công đức ghi tên từng nhà và số tiền góp trùng tu, treo nơi cả làng đọc được: ai đi lễ cũng dừng lại xem năm nay làng góp được bao nhiêu. Stat giữ thói quen ấy: nhãn nhỏ, con số to, một dòng nói thêm ở dưới. Phần cách điệu: bảng thật là gỗ sơn đỏ hoặc bia đá, chữ vàng, kẻ thành cột tên, cột tiền; Stat dùng màu của theme, đặt các con số trên một khay có góc đầu đao của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component), vạch chia giữa các ô.
+
+<OriginPhoto
+  src='/origins/bang-cong-duc.webp'
+  width={960}
+  height={720}
+  maxWidth='28rem'
+  alt='Bia đá đen khắc chữ vàng "Danh sách công đức xây dựng đền thôn Đình Thôn, xã Mỹ Đình (2008)", bên dưới là các cột tên và số tiền'
+  credit='Ảnh: Phan Minh Tuấn, miếu thờ Đức Thánh Cả (Mỹ Đình, Hà Nội), CC BY-SA 4.0, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:Bia_c%C3%B4ng_%C4%91%E1%BB%A9c_mi%E1%BA%BFu_th%E1%BB%9D_%C4%90%E1%BB%A9c_Th%C3%A1nh_C%E1%BA%A3,_M%E1%BB%B9_%C4%90%C3%ACnh,_H%C3%A0_N%E1%BB%99i_005.JPG'
+/>
+
+<Preview wide code={`<dl class="vui-stats">
+  <div class="vui-stat">
+    <dt class="vui-stat-label">Khách về lễ hội</dt>
+    <dd class="vui-stat-value">12.480</dd>
+    <dd class="vui-stat-desc"><span class="vui-stat-trend" data-trend="up">Tăng 8%</span> so với năm ngoái</dd>
+  </div>
+  <div class="vui-stat">
+    <dt class="vui-stat-label">Tiền công đức</dt>
+    <dd class="vui-stat-value">186 triệu ₫</dd>
+    <dd class="vui-stat-desc"><span class="vui-stat-trend" data-trend="up">Tăng 12%</span> so với năm ngoái</dd>
+  </div>
+  <div class="vui-stat">
+    <dt class="vui-stat-label">Mâm cỗ</dt>
+    <dd class="vui-stat-value">64</dd>
+    <dd class="vui-stat-desc"><span class="vui-stat-trend" data-trend="down">Giảm 4 mâm</span> vì mưa ngày chính hội</dd>
+  </div>
+</dl>`} />
+
+### Có icon, xếp dọc
+
+<Preview code={`<dl class="vui-stats" data-orientation="vertical" style="max-inline-size: 22rem">
+  <div class="vui-stat">
+    <dt class="vui-stat-label">Thành viên trong gia phả<svg class="vui-stat-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2 17c0-3 2.2-5 5-5s5 2 5 5M13.5 9a2.5 2.5 0 1 0 0-5M15 12c1.8.5 3 2.2 3 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></dt>
+    <dd class="vui-stat-value">348</dd>
+    <dd class="vui-stat-desc"><span class="vui-stat-trend" data-trend="up">Tăng 9 người</span> từ giỗ tổ năm ngoái</dd>
+  </div>
+  <div class="vui-stat">
+    <dt class="vui-stat-label">Số đời đã chép<svg class="vui-stat-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h9l3 3v11H4zM7 8h6M7 11h6M7 14h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></dt>
+    <dd class="vui-stat-value">14</dd>
+    <dd class="vui-stat-desc"><span class="vui-stat-trend" data-trend="flat">Không đổi</span></dd>
+  </div>
+</dl>`} />
+
+## Hướng dẫn
+
+- Nhóm là `<dl class="vui-stats">`, mỗi ô là `<div class="vui-stat">` chứa `<dt class="vui-stat-label">` và các `<dd>`: `vui-stat-value` (con số), `vui-stat-desc` (dòng dưới). Một ô đứng riêng thì dùng `<dl class="vui-stat">`. Trình đọc màn hình đọc nhãn đi liền giá trị.
+- Nhóm nằm ngang và tự xuống hàng khi hẹp (mỗi ô rộng ít nhất 11rem); `data-orientation="vertical"` xếp dọc.
+- Xu hướng: `<span class="vui-stat-trend" data-trend="up">` (xanh, mũi tên lên), `"down"` (đỏ, mũi tên xuống), `"flat"` (gạch ngang). Luôn viết chữ "Tăng", "Giảm", "Không đổi" trong đó: màu và mũi tên chỉ nhắc lại, người không phân biệt màu hay dùng trình đọc màn hình vẫn hiểu.
+- Tăng không phải lúc nào cũng tốt (chi phí tăng, khách huỷ tăng): khi đó đừng dùng `data-trend`, chỉ viết chữ, để màu xanh không nói sai.
+- Icon (`<svg class="vui-stat-icon" aria-hidden="true">` đặt trong nhãn) chỉ để trang trí, nằm ở góc trên cuối ô.
+- Con số dùng chữ số đều cột (`tabular-nums`); viết đơn vị ngay trong giá trị ("186 triệu ₫").
+
+## React
+
+```tsx
+import { Stat, Stats } from '@/components/ui/stat'
+
+<Stats>
+  <Stat label='Khách về lễ hội' value='12.480' trend='up' change='8%' description='so với năm ngoái' />
+  <Stat label='Mâm cỗ' value='64' trend='down' change='4 mâm' />
+</Stats>
+```
+
+- `Stats`: `orientation` `'horizontal'` (mặc định) hoặc `'vertical'`; các props khác vào `<dl>`.
+- `Stat`: `label`, `value`, `description`, `icon`, `trend` (`'up'`, `'down'`, `'flat'`), `change` (đọc sau chữ xu hướng: "Tăng 8%"), `trendText` để đổi chữ "Tăng" / "Giảm" / "Không đổi". Ngoài `Stats` nó tự là một `<dl>`.
+
+Cài: `npx shadcn add @vui/stat`. Xem [React](/react/).
+
+<PropsTable name="stat" />

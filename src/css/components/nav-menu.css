@@ -1,0 +1,195 @@
+  /* Nav menu: a vertical list of links for a sidebar, in a <nav aria-label>.
+     Not the dropdown .vui-menu (actions in a popover) and never role="menu":
+     plain lists of links, read and tabbed through like any links.
+     - .vui-nav-menu-item: a link, or the <summary> of a sub-list in
+       <details class="vui-nav-menu-sub">; the page you are on has
+       aria-current="page";
+     - .vui-nav-menu-title with an id names the <ul> after it (aria-labelledby);
+     - an icon (svg or .vui-nav-menu-icon) before the label (.vui-nav-menu-label);
+     - data-collapsed on the menu keeps the icons only: labels stay for screen
+       readers (as do titles); an item without an icon shows the first letter
+       of its label. Give each item a title (or a Tooltip) for mouse users. */
+  .vui-nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: var(--vui-space-3);
+    font-size: var(--vui-font-size-body);
+  }
+  .vui-nav-menu ul {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .vui-nav-menu-title {
+    margin: 0;
+    padding-block: var(--vui-space-1) 0;
+    padding-inline: var(--vui-space-3);
+    font-size: var(--vui-font-size-label);
+    font-weight: var(--vui-font-weight-semibold);
+    color: var(--vui-color-text-muted);
+  }
+  .vui-nav-menu-item {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: var(--vui-space-2);
+    inline-size: 100%;
+    min-block-size: var(--vui-size-control-md);
+    padding-block: var(--vui-space-1);
+    padding-inline: var(--vui-space-3);
+    border-radius: var(--vui-mai-radius-sm);
+    color: var(--vui-color-text-default);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .vui-nav-menu-item:hover {
+    background: var(--vui-color-bg-sunken);
+  }
+  .vui-nav-menu-item:focus-visible {
+    outline: 2px solid var(--vui-color-focus);
+    outline-offset: -2px;
+  }
+  .vui-nav-menu-item > svg,
+  .vui-nav-menu-icon {
+    flex: none;
+    display: inline-flex;
+    color: var(--vui-color-text-muted);
+  }
+  .vui-nav-menu-label {
+    flex: 1;
+    min-inline-size: 0;
+  }
+  /* The page you are on: cinnabar on its soft tint, bolder, and the hoa thị of
+     the lattice window at the end, the mark of a chosen radio */
+  .vui-nav-menu-item[aria-current]:not([aria-current='false']) {
+    background: var(--vui-color-primary-soft);
+    color: var(--vui-color-primary-default);
+    font-weight: var(--vui-font-weight-semibold);
+  }
+  .vui-nav-menu-item[aria-current]:not([aria-current='false']) > :is(svg, .vui-nav-menu-icon) {
+    color: inherit;
+  }
+  .vui-nav-menu-item[aria-current]:not([aria-current='false'])::after {
+    content: '';
+    flex: none;
+    inline-size: 10px;
+    block-size: 10px;
+    margin-inline-start: auto;
+    background: currentColor;
+    -webkit-mask: var(--vui-mai-hoathi) center / contain no-repeat;
+    mask: var(--vui-mai-hoathi) center / contain no-repeat;
+  }
+  /* A sub-list that opens and closes: native <details>, so Enter and Space work */
+  .vui-nav-menu-sub > summary {
+    list-style: none;
+    user-select: none;
+  }
+  .vui-nav-menu-sub > summary::-webkit-details-marker {
+    display: none;
+  }
+  .vui-nav-menu-sub > summary::after {
+    content: '';
+    flex: none;
+    inline-size: 14px;
+    block-size: 14px;
+    margin-inline-start: auto;
+    background: var(--vui-color-text-muted);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    rotate: -90deg;
+    transition: rotate var(--vui-duration-fast) ease;
+  }
+  .vui-nav-menu-sub > summary:dir(rtl)::after {
+    rotate: 90deg;
+  }
+  .vui-nav-menu-sub[open] > summary::after {
+    rotate: 0deg;
+  }
+  /* Sub-items hang from a thin line, one step in */
+  .vui-nav-menu-sub > ul {
+    margin-block-start: 2px;
+    margin-inline-start: calc(var(--vui-space-3) + 7px);
+    padding-inline-start: var(--vui-space-2);
+    border-inline-start: 1px solid var(--vui-color-border-default);
+  }
+
+  /* Icons only: a narrow rail */
+  .vui-nav-menu[data-collapsed] {
+    inline-size: max-content;
+  }
+  .vui-nav-menu[data-collapsed] .vui-nav-menu-item {
+    justify-content: center;
+    inline-size: 40px;
+    min-block-size: 40px;
+    padding: 0;
+  }
+  .vui-nav-menu[data-collapsed] :is(.vui-nav-menu-label, .vui-nav-menu-title) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  /* No icon (often a sub-item): the first letter of the label stands in. The
+     whole label is still there for screen readers, only drawn at size 0. */
+  .vui-nav-menu[data-collapsed] .vui-nav-menu-item:not(:has(> svg, > .vui-nav-menu-icon)) > .vui-nav-menu-label {
+    position: static;
+    flex: none;
+    inline-size: auto;
+    block-size: auto;
+    margin: 0;
+    overflow: visible;
+    clip-path: none;
+    font-size: 0;
+  }
+  .vui-nav-menu[data-collapsed] .vui-nav-menu-item:not(:has(> svg, > .vui-nav-menu-icon)) > .vui-nav-menu-label::first-letter {
+    font-size: var(--vui-font-size-body);
+    font-weight: var(--vui-font-weight-semibold);
+    text-transform: uppercase;
+  }
+  .vui-nav-menu[data-collapsed] .vui-nav-menu-item::after {
+    display: none;
+  }
+  /* the current page still differs by more than colour: a cinnabar ring */
+  .vui-nav-menu[data-collapsed] .vui-nav-menu-item[aria-current]:not([aria-current='false']) {
+    box-shadow: inset 0 0 0 2px var(--vui-color-primary-default);
+  }
+  .vui-nav-menu[data-collapsed] .vui-nav-menu-sub > ul {
+    margin-inline-start: 0;
+    padding-inline-start: 0;
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--vui-color-border-default);
+    padding-block-start: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vui-nav-menu-sub > summary::after {
+      transition: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .vui-nav-menu-item[aria-current]:not([aria-current='false']) {
+      background: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+    }
+    .vui-nav-menu-item[aria-current]:not([aria-current='false'])::after {
+      background: HighlightText;
+    }
+    .vui-nav-menu-item > :is(svg, .vui-nav-menu-icon) {
+      color: inherit;
+    }
+    .vui-nav-menu-sub > summary::after {
+      background: CanvasText;
+    }
+    .vui-nav-menu-sub > ul {
+      border-color: CanvasText;
+    }
+  }

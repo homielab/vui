@@ -1,0 +1,59 @@
+---
+title: "Button"
+description: "Nút cho một hành động. Một nút chính đỏ son mỗi màn hình."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Nút cho một hành động. Một nút chính đỏ son mỗi màn hình.
+
+<Preview code={`<button class="vui-btn" data-variant="primary" type="button">Lưu thay đổi</button>
+<button class="vui-btn" data-variant="secondary" type="button">Xem trước</button>
+<button class="vui-btn" data-variant="quiet" type="button">Bỏ qua</button>
+<button class="vui-btn" data-variant="accent" type="button">Nâng cấp</button>
+<button class="vui-btn" data-variant="danger" data-size="sm" type="button">Xoá thành viên</button>
+<button class="vui-btn" data-variant="secondary" data-icon type="button" aria-label="Thêm"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2"/></svg></button>
+<button class="vui-btn" data-variant="secondary" type="button" aria-busy="true" aria-disabled="true"><span class="vui-spinner" data-size="sm" aria-hidden="true"></span> Đang lưu</button>
+<button class="vui-btn" type="button" disabled>Chưa dùng được</button>
+<a class="vui-btn" data-variant="quiet" role="link" aria-disabled="true">Xem gia phả</a>`} />
+
+### Cỡ lớn
+
+`data-size="lg"` cao 48px, chữ 17px, cho màn hình cảm ứng, trang đăng nhập và hero; góc đầu đao giữ như cỡ `md`. Icon trong nút lớn vẽ 20px.
+
+<Preview code={`<button class="vui-btn" data-variant="primary" data-size="lg" type="button">Đăng nhập</button>
+<button class="vui-btn" data-variant="secondary" data-size="lg" type="button">Tạo gia phả mới</button>
+<button class="vui-btn" data-variant="secondary" data-size="lg" data-icon type="button" aria-label="Thêm thành viên"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></button>`} />
+
+## Hướng dẫn
+
+- `primary`: đỏ son, một lần mỗi màn hình, cho việc chính của màn hình.
+- `secondary`: viền `border-strong`. `quiet`: chữ đỏ son, không nền. `accent`: nền vàng cho nâng cấp, điều quý.
+- `danger`: nút viền màu gạch nung, luôn kèm hộp xác nhận.
+- `data-icon`: nút vuông chỉ có icon, bắt buộc `aria-label`.
+- Chữ trên nút bắt đầu bằng động từ, viết hoa chữ đầu: “Lưu thay đổi”.
+- Cỡ `md` cao tối thiểu 40px, `sm` 32px, `lg` 48px. Trên màn hình cảm ứng dùng `lg`, hoặc giữ vùng chạm 44px bằng khoảng đệm.
+- Đang xử lý: `aria-busy="true"` và `aria-disabled="true"` (không dùng `disabled`, để nút giữ focus), kèm một `.vui-spinner` trong nút. Trình duyệt vẫn phát sự kiện click trên nút `aria-disabled`: mã của bạn phải bỏ qua nó. `Button` của React tự làm việc này khi có `loading` hoặc `aria-disabled`.
+- Tắt hẳn: `disabled`. Với liên kết trông như nút: bỏ `href`, thêm `role="link"` và `aria-disabled="true"`.
+- Chế độ tương phản cao (forced colors): nút có viền, vòng focus và trạng thái tắt bằng màu hệ thống.
+- Hình dáng: góc đầu đao (`--vui-mai-radius-md`, cỡ `sm` dùng `-sm` cho đỡ lệch) và đường xà ở mép dưới của nút `primary`, `secondary`, `accent`, `danger`. Khi nhấn hoặc tắt thì xà biến mất.
+
+## React
+
+```tsx
+import { Button } from '@/components/ui/button'
+import { buttonProps } from '@/lib/vui'
+
+<Button>Lưu thay đổi</Button>
+<Button variant='danger' size='sm'>Xoá thành viên</Button>
+<Button variant='secondary' icon={<Plus />} aria-label='Thêm' />
+<Button loading>Đang lưu</Button>
+<Link href='/gia-pha' {...buttonProps({ variant: 'quiet' })}>Xem gia phả</Link>
+```
+
+`size='lg'` cho nút 48px: `<Button size='lg'>Đăng nhập</Button>`; `{...buttonProps({ size: 'lg' })}` cho liên kết.
+
+Cài: `npx shadcn add @vui/button`. Xem [React](/react/).
+
+<PropsTable name="button" />

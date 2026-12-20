@@ -1,0 +1,191 @@
+---
+title: "Họa tiết"
+description: "Mười một họa tiết truyền thống và hoa sen: ý nghĩa, cách dùng, nguồn gốc."
+---
+
+import LotusSvg from '../../components/LotusSvg.astro'
+import MotifOrigin from '../../components/MotifOrigin.astro'
+
+Mỗi họa tiết là hình vẽ mới, phỏng theo hoa văn truyền thống ([xem từ hiện vật tới họa tiết](#từ-hiện-vật-tới-họa-tiết)). Chọn theo nội dung màn hình, không chọn ngẫu nhiên.
+
+<div class="not-content" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));gap:1rem;margin-top:1rem">
+  {[['mai-ngoi','primary'],['hoa-thi','gold'],['song-nuoc','info'],['hoa-sen','highlight'],['may','info'],['hoi-van','primary'],['tre','success'],['trong-dong','gold'],['trong-dong-dai','gold'],['gach-bong','primary'],['tho-cam','info']].map(([m, tone]) => (
+    <figure style="margin:0">
+      <div style={`height:120px;border-radius:8px;border:1px solid var(--vui-color-border-default);position:relative;overflow:hidden;background:var(--vui-color-bg-raised)`}>
+        <div class={`vui-motif vui-motif-${m}`} style={`position:absolute;inset:0;color:var(--vui-color-${tone === 'gold' ? 'gold' : tone + '-default'});opacity:.55`} />
+      </div>
+      <figcaption style="font-size:.8rem;margin-top:.3rem"><code>{m}</code></figcaption>
+    </figure>
+  ))}
+</div>
+
+- **Mái ngói vảy cá** `vui-motif-mai-ngoi`: Che chở, cộng đồng (phỏng theo ngói đình làng); hợp với trang chủ, hồ sơ, gia đình.
+- **Hoa thị** `vui-motif-hoa-thi`: Sung túc, hài hoà (phỏng theo hoa thị bốn cánh trên song cửa gỗ); hợp với bìa, thành tựu, Tết.
+- **Sóng nước** `vui-motif-song-nuoc`: Dòng chảy, hành trình (phỏng theo sông ngòi đồng bằng); hợp với du lịch, tiến trình.
+- **Hoa sen** `vui-motif-hoa-sen`: Thanh khiết, bình an (phỏng theo hoa sen); hợp với sức khoẻ, lời chúc.
+- **Vân mây** `vui-motif-may`: Nhẹ nhàng, may mắn (phỏng theo mây cuộn chạm khắc đình chùa); hợp với màn chào, trạng thái trống.
+- **Hồi văn** `vui-motif-hoi-van`: Trật tự, liên tục (phỏng theo diềm cột, khung cửa); hợp với diềm, khung viền.
+- **Thân tre** `vui-motif-tre`: Bền bỉ, ngay thẳng (phỏng theo luỹ tre làng); hợp với mục tiêu, thói quen.
+- **Trống đồng** `vui-motif-trong-dong`: Cội nguồn, lễ hội (phỏng theo mặt trống đồng Đông Sơn); hợp với giới thiệu, lịch sử, ngày lễ. Dạng dải `vui-motif-trong-dong-dai` (vành chim Lạc) làm diềm, băng của thẻ.
+- **Gạch bông** `vui-motif-gach-bong`: Nếp nhà, ấm cúng (phỏng theo gạch xi măng lát nền nhà phố); hợp với nhà cửa, ẩm thực, quán xá.
+- **Thổ cẩm** `vui-motif-tho-cam`: Khéo tay, sắc màu vùng cao (phỏng theo hình trám dệt trên chăn thổ cẩm); hợp với đồ thủ công, du lịch vùng cao.
+
+## Từ hiện vật tới họa tiết
+
+Mỗi họa tiết bắt đầu từ một thứ có thật: mái ngói, ô cửa, mặt nước, búp sen, bức chạm, luỹ tre, mặt trống, nền gạch, tấm vải. Ảnh bên trái là hiện vật, bên phải là họa tiết vẽ theo nó. Cách vẽ giống nhau cho tất cả: giữ nhịp lặp và đường nét chính, bỏ màu, bóng và chi tiết nhỏ, để họa tiết còn đọc được khi mờ tới 10% sau chữ.
+
+### Mái ngói vảy cá
+
+<MotifOrigin
+  motif='mai-ngoi'
+  tone='primary'
+  src='/origins/hoa-tiet-mai-ngoi.webp'
+  alt='Mái ngói đất nung đầu tròn xếp chồng lên nhau như vảy cá, phủ rêu'
+  credit='Ảnh: Ngoc Nguyen Phuong, Ninh Phước (Ninh Thuận), Unsplash'
+  href='https://unsplash.com/photos/close-up-of-weathered-terracotta-roof-tiles-nw8OJtgH80o'
+/>
+
+Ngói vảy cá là viên ngói đất nung mỏng, đầu uốn tròn. Hàng trên lợp chồng lên hàng dưới và lệch nửa viên, nên mỗi đầu ngói che đúng mạch nối của hàng dưới và nước mưa không lọt xuống. Đình, chùa và nhà cổ ở miền Bắc, miền Trung lợp kiểu này; mái ngói đình làng là nơi cả làng trú dưới. Họa tiết giữ đúng cách lợp: mỗi viên thành một nửa vòng tròn, hàng sau lệch nửa viên, vòng mờ bên trong là hàng ngói phía sau. Bỏ màu đất, rêu và độ cong của mái.
+
+### Hoa thị
+
+<MotifOrigin
+  motif='hoa-thi'
+  tone='gold'
+  src='/origins/hoa-tiet-hoa-thi.webp'
+  alt='Ô cửa trên tường hình bông hoa bốn thuỳ tròn, đặt giữa một tấm song đục lỗ ô vuông, nắng chiều chiếu xiên'
+  credit='Ảnh: Ngoc Nguyen Phuong, TP. Hồ Chí Minh, Unsplash'
+  href='https://unsplash.com/photos/intricate-sun-patterned-wall-decoration-under-a-tiled-roof-irPAXFS9_04'
+/>
+
+Hoa thị là bông hoa bốn cánh tròn, xếp đối xứng quanh một tâm. Nó có mặt trên song cửa gỗ, ô thoáng trên tường, gạch hoa và vải; ô cửa sổ khoét theo dáng bốn cánh ấy gọi là cửa sổ hoa thị. Trong ảnh, khung bốn thuỳ ôm một bông hoa, nằm giữa tấm song ô vuông. Họa tiết giữ bốn cánh quanh một chấm tâm, đặt thành lưới như các ô song, và lấy hình thoi nhỏ ở góc mỗi ô làm mối nối. Bỏ bông hoa chạm bên trong và các lớp viền.
+
+### Sóng nước
+
+<MotifOrigin
+  motif='song-nuoc'
+  tone='info'
+  src='/origins/hoa-tiet-song-nuoc.webp'
+  alt='Mặt nước xanh xám gợn những lớp sóng nhỏ song song'
+  credit='Ảnh: Pete Walls, Hội An, Unsplash'
+  href='https://unsplash.com/photos/gentle-ripples-on-dark-green-water-surface-PYZPFx6bGQU'
+/>
+
+Làng Việt mọc ven sông, chợ họp ở bến, đồng ruộng sống nhờ nước phù sa; sóng nước là hoa văn quen trên chân bia đá, diềm áo và men gốm. Mặt nước trong ảnh cho thấy cái nhịp ấy: những con sóng dài nối nhau, giữa chúng là gợn nhỏ hơn. Họa tiết giữ hai lớp đó: đường sóng đậm chạy liền, đường gợn mờ nằm giữa, hàng sau lệch nửa nhịp. Bỏ độ phản chiếu và những gợn li ti.
+
+### Hoa sen
+
+<MotifOrigin
+  motif='hoa-sen'
+  tone='highlight'
+  src='/origins/hoa-tiet-hoa-sen.webp'
+  alt='Một búp sen hồng đang hé nở giữa lá sen xanh'
+  credit='Ảnh: Tien Do, Unsplash'
+  href='https://unsplash.com/photos/a-pink-lotus-flower-blossoms-beautifully-amidst-green-leaves-OgkK0pGJhF0'
+/>
+
+Đầm sen nở rộ vào hè, người ta hái búp sen dâng lên chùa và ướp trà bằng hoa; tượng Phật ngồi trên đài sen. Họa tiết lấy búp sen lúc mới hé, không phải bông nở bung: một cánh giữa cao, hai cánh bên ôm lấy, một nét cong dưới chân là mặt nước. Bỏ lá, cuống và màu chuyển trên cánh. Gương mặt hoa sen nhìn từ trên xuống ở [cuối trang](#hoa-sen-1).
+
+### Vân mây
+
+<MotifOrigin
+  motif='may'
+  tone='info'
+  src='/origins/hoa-tiet-may.webp'
+  alt='Phù điêu chim phượng vàng trên tường trắng, quanh là những cụm mây cuộn màu xám xanh'
+  credit='Ảnh: Minh Nghia, chùa Giác Uyên (TP. Hồ Chí Minh), Unsplash'
+  href='https://unsplash.com/photos/golden-phoenix-relief-on-white-wall-pXbkPcFGoTk'
+/>
+
+Trên vì kèo đình và tường chùa, rồng và phượng luôn bay giữa mây cuộn: mây nâng con vật thiêng lên trời và báo điềm lành. Mỗi cụm mây trong bức chạm là vài vòng tròn chồng nhau, đuôi xoắn vào trong. Họa tiết bỏ con phượng, chỉ giữ một dải mây: các bướu tròn liền nhau, đầu dải cuộn thành vòng xoắn. Mây đứng một mình nên nhẹ, hợp với màn chào và trạng thái trống.
+
+### Hồi văn
+
+<MotifOrigin
+  motif='hoi-van'
+  tone='primary'
+  src='/origins/hoa-tiet-hoi-van.webp'
+  alt='Ô thông gió chạm gỗ, nắng xuyên qua, giữa là chữ Thọ, quanh viền là các nét gấp khúc vuông góc'
+  credit='Ảnh: Phương Huy, chùa Vạn Đức (TP. Hồ Chí Minh), CC BY-SA 4.0, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:Ch%C3%B9a_V%E1%BA%A1n_%C4%90%E1%BB%A9c_%E1%BB%9F_B%C3%ACnh_T%C3%A2n,_th%C3%A1ng_12_n%C4%83m_2021_(th%C3%B4ng_gi%C3%B3_v%C3%A0_n%E1%BA%AFng)_(4).jpg'
+/>
+
+Hồi văn là một nét liền gấp khúc vuông góc rồi quay vào trong, lặp mãi không đứt. Nó viền bia đá, khung cửa, chân cột và miệng gốm; ở ô thông gió chùa Vạn Đức, nó bao quanh chữ Thọ (sống lâu). Họa tiết chỉ giữ vòng gấp vuông, nối thành dải liền, vì thế hợp làm diềm và khung viền. Bỏ chữ Thọ và các hoa lá chạm xen.
+
+### Thân tre
+
+<MotifOrigin
+  motif='tre'
+  tone='success'
+  src='/origins/hoa-tiet-tre.webp'
+  alt='Nhìn từ gốc lên một bụi tre lớn, các thân tre có đốt toả ra giữa tán lá xanh'
+  credit='Ảnh: Markus Blüthner, Unsplash'
+  href='https://unsplash.com/photos/a-view-looking-up-at-a-bamboo-tree-RPDsh7SxCyw'
+/>
+
+Luỹ tre bao quanh làng, chắn gió bão và chia làng với đồng; tre làm nhà, làm rổ rá, đòn gánh. Chuyện Thánh Gióng nhổ bụi tre đánh giặc, và tre thành hình ảnh của sự bền bỉ, ngay thẳng. Ảnh nhìn từ gốc lên cho thấy cái đặc trưng nhất: thân thẳng, chia đốt đều nhau. Họa tiết giữ thân thẳng, vòng đốt kép và một chiếc lá vươn ra. Bỏ tán lá dày và độ cong của thân.
+
+### Trống đồng
+
+<MotifOrigin
+  motif='trong-dong'
+  tone='gold'
+  src='/origins/hoa-tiet-trong-dong.webp'
+  alt='Mặt một trống đồng Đông Sơn nhỏ: ngôi sao tám cánh ở tâm, quanh là nhiều vòng hoa văn khắc chìm'
+  credit='Ảnh: Daderot, Bảo tàng Mỹ thuật Việt Nam (Hà Nội), CC0, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:Drum_-_Vietnam_National_Museum_of_Fine_Arts_-_Hanoi,_Vietnam_-_DSC04732.JPG'
+/>
+
+Trống đồng Đông Sơn được đúc hơn hai nghìn năm trước, đánh trong lễ hội, khi cầu mưa và lúc ra trận. Mặt trống nào cũng có ngôi sao nhiều cánh ở tâm, quanh là những vòng hoa văn đồng tâm. Trống Ngọc Lũ (Hà Nam), chiếc đẹp nhất còn lại, có sao mười bốn cánh và một vành mười tám chim Lạc mỏ dài bay ngược chiều kim đồng hồ; chiếc trống nhỏ trong ảnh chỉ có sao tám cánh. Họa tiết `trong-dong` lấy sao mười bốn cánh theo Ngọc Lũ, giữ hai vòng chỉ và một vòng chấm, bỏ các vành người, nhà sàn và thuyền. Họa tiết `trong-dong-dai` trải vành chim thành một dải: chim Lạc mỏ dài, có mào và đuôi dài, bay giữa hai đường chỉ răng lược. Phần cách điệu: trên trống chim bay vòng quanh tâm, ở đây bay thẳng một hàng.
+
+### Gạch bông
+
+<MotifOrigin
+  motif='gach-bong'
+  tone='primary'
+  src='/origins/hoa-tiet-gach-bong.webp'
+  alt='Sàn lát gạch bông trắng đen: các vòng tròn mở ra ở chỗ bốn viên gạch gặp nhau, giữa vòng là bông chữ thập, quanh là lá'
+  credit='Ảnh: Nguyensonca, CC BY-SA 4.0, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:G%E1%BA%A1ch_b%C3%B4ng_c%E1%BB%95_%C4%91i%E1%BB%83n.jpg'
+/>
+
+Gạch bông là gạch xi măng ép: hoa văn không vẽ lên mặt mà là một lớp xi măng màu dày vài li đổ vào khuôn, nên đi mòn vẫn còn hình. Người Pháp mang kiểu gạch này sang cuối thế kỷ 19; nhà phố, nhà cổ, chùa ở Hà Nội, Sài Gòn, Hội An lát nó suốt thế kỷ 20, và giờ quán cà phê lát lại. Nhiều mẫu, như mẫu trong ảnh, chia hình ở góc viên: bốn viên ghép lại mới thành một vòng tròn trọn, nên cả nền nhà là một tấm hoa lớn. Họa tiết giữ đúng cách ghép đó: vòng tròn mở ra ở góc viên, giữa vòng là bốn lá chéo, giữa viên là bông bốn cánh. Bỏ màu, các lá cong và đường viền quanh sàn.
+
+### Thổ cẩm
+
+<MotifOrigin
+  motif='tho-cam'
+  tone='info'
+  src='/origins/hoa-tiet-tho-cam.webp'
+  alt='Tấm chăn thổ cẩm dệt tay nền chàm sẫm, hoa văn trắng ngà: những hình trám lồng nhau viền bậc thang và các dải gấp khúc'
+  credit='Ảnh: Hà Nghĩa VN, bản Phe (Quan Sơn, Thanh Hoá), CC BY-SA 4.0, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:Ch%C4%83n_th%E1%BB%95_c%E1%BA%A9m_%C4%91%C6%B0%E1%BB%A3c_d%E1%BB%87t_tay_t%E1%BB%AB_nh%E1%BB%AFng_n%C4%83m_1980_(%E1%BA%A3nh_ch%E1%BB%A5p_n%C4%83m_2019_t%E1%BA%A1i_b%E1%BA%A3n_Phe).jpg'
+/>
+
+Thổ cẩm là vải dệt tay trên khung cửi của các dân tộc vùng cao. Hoa văn không in mà dệt bằng sợi màu luồn qua từng nhóm sợi dọc, nên mọi đường chéo đều thành bậc thang. Tấm chăn trong ảnh dệt từ những năm 1980 và vẫn được dùng, chụp năm 2019 ở bản Phe (Quan Sơn, Thanh Hoá); người chụp không ghi dân tộc nào dệt nó, ở Quan Sơn người Thái đông nhất. Họa tiết `tho-cam` lấy theo mẫu trám của tấm chăn này: hai hình trám bậc thang lồng nhau quanh một chấm, chữ thập nhỏ ở chỗ bốn ô gặp nhau. Bỏ màu, các dải gấp khúc và những hình dệt xen.
+
+## Cách dùng
+
+```html
+<div class="vui-motif vui-motif-hoa-sen"
+     style="color: var(--vui-color-highlight-default); opacity: var(--vui-opacity-pattern-quiet)"></div>
+```
+
+Họa tiết là CSS mask tô bằng `currentColor`, nên nhận mọi màu và cả hai theme.
+
+- Sau chữ: `--vui-opacity-pattern-quiet` (0.10). Trang trí thuần: `--vui-opacity-pattern-bold` (0.35).
+- Một họa tiết mỗi màn hình, cùng lắm thêm diềm `hoi-van`.
+- Không đặt sau đoạn văn dài, bảng hay ô nhập.
+- Trong content script của extension, CSP của trang có thể chặn `data:`: dùng tệp SVG qua `chrome.runtime.getURL`.
+
+## Hoa sen
+
+<div class="not-content" style="max-width:420px;margin:1rem auto"><LotusSvg /></div>
+
+Hoa sen nhìn từ trên, vẽ bằng hình học đơn giản:
+
+- **Ba vòng cánh**, mỗi vòng 8 cánh: vòng ngoài lớn nhất, vòng giữa xoay lệch 22,5° nằm giữa các cánh ngoài, vòng trong nhỏ nhất. Mỗi cánh có gân giữa và hai gân cong theo dáng cánh.
+- **Nhị sen**: một vòng sợi nhị ngắn quanh đài.
+- **Đài sen**: 19 hạt, xếp 1, 6 và 12.
+
+Sen mọc trong bùn mà không nhuốm mùi bùn: thanh khiết, bền bỉ, gần gũi với mọi miền đất Việt. Dùng hoa sen làm gương mặt của màn hình, không cắt vụn, không kéo méo. Hình học sinh bằng `src/lotus/lotus.mjs`.

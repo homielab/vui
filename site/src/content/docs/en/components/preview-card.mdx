@@ -1,0 +1,59 @@
+---
+title: "Preview card"
+description: "A glance at what a link leads to, shown on hover or keyboard focus of the link."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+Preview card has no object of its own: it is the panel of [Popover](/en/components/popover/), with the eave corners of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape) shape. Hover over a person's name in a paragraph and the card tells you who they are without opening the page. The card only repeats what that page has, so screen reader users lose nothing by following the link straight away.
+
+<Preview stack code={`<p style="margin:0;max-width:34rem">
+  <span class="vui-preview-anchor">
+    <a class="vui-link" href="#">Vạn Văn Minh</a><span class="vui-popover vui-preview-card" aria-hidden="true">
+      <span class="vui-avatar vui-preview-card-media" data-hue="son">M</span>
+      <span class="vui-preview-card-title">Vạn Văn Minh</span>
+      <span class="vui-preview-card-text">Đời thứ 5, chi trưởng. Sinh năm Nhâm Thân (1932).</span>
+      <span class="vui-preview-card-text">Con trưởng của cụ Vạn Văn Lộc.</span>
+    </span></span>, cháu đích tôn của chi trưởng, giữ việc hương hoả năm nay.
+</p>`} script={`// Esc hides a card that is showing; it comes back on the next hover or focus
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return
+  for (const anchor of document.querySelectorAll('.vui-preview-anchor:is(:hover, :focus-within)')) anchor.dataset.dismissed = ''
+})
+for (const anchor of document.querySelectorAll('.vui-preview-anchor')) {
+  const reset = () => delete anchor.dataset.dismissed
+  anchor.addEventListener('pointerleave', reset)
+  anchor.addEventListener('focusout', reset)
+}`} />
+
+## Guidelines
+
+- Put only what the target page already has in the card (name, year of birth, relation), and no buttons or links: phones have no hover, and screen readers don't go into the card. Information or actions found only here: use [Popover](/en/components/popover/).
+- The link's words still say where it goes; the card only saves opening the page.
+- The card shows after about half a second, so moving the pointer past does not flash it; moving onto the card keeps it, Esc hides it (WCAG 1.4.13).
+- The card: a picture or [Avatar](/en/components/avatar/) on the left (`.vui-preview-card-media`), the name (`.vui-preview-card-title`), a line or two (`.vui-preview-card-text`); without a picture the words take the whole width.
+- Plain HTML: wrap the link and the card in `.vui-preview-anchor`, the card carries `aria-hidden="true"`; the short script above hides it on Esc, as for [Tooltip](/en/components/tooltip/).
+
+## React
+
+```tsx
+import { Avatar } from '@/components/ui/avatar'
+import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from '@/components/ui/preview-card'
+
+<PreviewCard>
+  <PreviewCardTrigger href='/nguoi/van-van-minh'>Vạn Văn Minh</PreviewCardTrigger>
+  <PreviewCardContent>
+    <Avatar name='Vạn Văn Minh' decorative className='vui-preview-card-media' />
+    <p className='vui-preview-card-title'>Vạn Văn Minh</p>
+    <p className='vui-preview-card-text'>Đời thứ 5, chi trưởng. Sinh năm Nhâm Thân (1932).</p>
+  </PreviewCardContent>
+</PreviewCard>
+```
+
+- Built on Base UI PreviewCard. `PreviewCardTrigger` is an `<a class="vui-link">`; `delay` (600 ms) and `closeDelay` (300 ms) go on it; `render={<NextLink href=… />}` for a router's link.
+- `PreviewCardContent` takes `side`, `align`, `sideOffset` (8), `alignOffset`, `collisionPadding`.
+
+Install: `npx shadcn add @vui/preview-card`. See [React](/en/react/).
+
+<PropsTable name="preview-card" lang="en" />

@@ -1,0 +1,198 @@
+---
+// A VS Code window and a terminal, drawn with the generated theme colours.
+import tokens from '@homielab/vui/tokens.json'
+import { palette, syntax, useTokens } from '../../../src/themes/themes.mjs'
+
+interface Props {
+  theme: 'light' | 'dark'
+}
+const { theme } = Astro.props
+useTokens(tokens)
+const s = syntax(theme)
+const p = palette(theme)
+const T = tokens.themes[theme] as Record<string, string>
+const v = (n: string) => T[`vui-color-${n}`]
+const name = theme === 'light' ? 'Vietnam UI Men Ngọc' : 'Vietnam UI Sơn Mài'
+
+// [text, role] pairs, one array per line
+type Seg = [string, keyof typeof s | 'plain']
+const code: Seg[][] = [
+  [['// Gia phả họ Vạn: mỗi đời một con triện', 'comment']],
+  [['import', 'keyword'], [' { ', 'punctuation'], ['Seal', 'type'], [' } ', 'punctuation'], ['from', 'keyword'], [" '@/components/ui/seal'", 'string']],
+  [],
+  [['export function', 'keyword'], [' Generation', 'function'], ['({ ', 'punctuation'], ['level', 'variable'], [' }: { ', 'punctuation'], ['level', 'property'], [': ', 'punctuation'], ['number', 'type'], [' }) {', 'punctuation']],
+  [['  const', 'keyword'], [' label ', 'variable'], ['= ', 'operator'], ['`Đời thứ ${', 'string'], ['level', 'variable'], ['}`', 'string']],
+  [['  if', 'keyword'], [' (level ', 'variable'], ['< ', 'operator'], ['1', 'number'], [') ', 'punctuation'], ['return', 'keyword'], [' null', 'constant']],
+  [['  return', 'keyword'], [' <', 'punctuation'], ['Seal', 'tag'], [' label', 'attribute'], ['={label}>', 'punctuation'], ['{String(level)}', 'variable'], ['</', 'punctuation'], ['Seal', 'tag'], ['>', 'punctuation']],
+  [['}', 'punctuation']]
+]
+const color = (role: Seg[1]) => (role === 'plain' ? v('text-default') : s[role])
+const ansi = p.ansi
+---
+
+<div class='tp not-content' style={`--bg:${v('bg-canvas')};--raised:${v('bg-raised')};--line:${v('border-default')};--ink:${v('text-default')};--muted:${v('text-muted')};--son:${v('primary-default')};--soft:${v('primary-soft')}`}>
+  <div class='tp-window'>
+    <div class='tp-title'>
+      <span class='tp-dots'><i></i><i></i><i></i></span>
+      <span>generation.tsx — {name}</span>
+    </div>
+    <div class='tp-body'>
+      <div class='tp-activity'><i class='on'></i><i></i><i></i></div>
+      <div class='tp-side'>
+        <div class='tp-side-h'>GIAPHA-OS</div>
+        <div class='tp-file'>components</div>
+        <div class='tp-file sel'>generation.tsx</div>
+        <div class='tp-file'>seal.tsx</div>
+        <div class='tp-file' style={`color:${v('success-default')}`}>family-tree.tsx</div>
+      </div>
+      <div class='tp-editor'>
+        <div class='tp-tabs'>
+          <span class='tp-tab active'>generation.tsx</span>
+          <span class='tp-tab'>seal.tsx</span>
+        </div>
+        <pre class='tp-code' tabindex='0' aria-label={`generation.tsx, ${name}`}>{code.map((line, i) => (
+          <div class='tp-line'><span class='tp-ln' style={i === 4 ? `color:${v('primary-default')}` : undefined}>{i + 1}</span>{line.map(([text, role]) => <span style={`color:${color(role)}${role === 'comment' ? ';font-style:italic' : ''}`}>{text}</span>)}</div>
+        ))}</pre>
+      </div>
+    </div>
+    <div class='tp-term' style={`background:${p.background};color:${p.foreground}`}>
+      <div><span style={`color:${ansi.green}`}>➜</span> <span style={`color:${ansi.cyan}`}>giapha-os</span> <span style={`color:${ansi.blue}`}>git:(</span><span style={`color:${ansi.red}`}>main</span><span style={`color:${ansi.blue}`}>)</span> npm test</div>
+      <div><span style={`color:${ansi.green}`}>✓</span> tokens: 26 passed <span style={`color:${ansi.yellow}`}>(1.2s)</span></div>
+      <div><span style={`color:${ansi.red}`}>✗</span> <span style={`color:${ansi.magenta}`}>seal.test.tsx</span> <span style={`color:${ansi.white}`}>expected 'Đời thứ 3'</span></div>
+      <div class='tp-ansi'>{Object.values(ansi).map((c) => <i style={`background:${c}`} title={c}></i>)}</div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .tp {
+    margin-top: 1rem;
+  }
+  .tp-window {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 12.5px;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.15);
+  }
+  .tp-title {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+  }
+  .tp-dots i {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 5px;
+    border-radius: 50%;
+    background: var(--line);
+  }
+  .tp-body {
+    display: flex;
+  }
+  .tp-activity {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 12px 10px;
+    border-right: 1px solid var(--line);
+  }
+  .tp-activity i {
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+    background: var(--muted);
+    opacity: 0.5;
+  }
+  .tp-activity i.on {
+    opacity: 1;
+    box-shadow: -10px 0 0 -7px var(--son);
+  }
+  .tp-side {
+    width: 150px;
+    padding: 8px 0;
+    border-right: 1px solid var(--line);
+  }
+  .tp-side-h {
+    padding: 2px 12px 6px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .tp-file {
+    padding: 2px 12px 2px 20px;
+  }
+  .tp-file.sel {
+    background: var(--soft);
+  }
+  .tp-editor {
+    flex: 1;
+    min-width: 0;
+    background: var(--raised);
+  }
+  .tp-tabs {
+    display: flex;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .tp-tab {
+    padding: 7px 14px;
+    color: var(--muted);
+    border-right: 1px solid var(--line);
+  }
+  .tp-tab.active {
+    background: var(--raised);
+    color: var(--ink);
+    box-shadow: inset 0 2px 0 var(--son);
+  }
+  .tp-code {
+    margin: 0;
+    padding: 10px 0;
+    overflow-x: auto;
+    background: none;
+    border: 0;
+    font-family: var(--vui-font-family-mono);
+    font-size: 12.5px;
+    line-height: 1.65;
+  }
+  .tp-line {
+    white-space: pre;
+    min-height: 1.65em;
+  }
+  .tp-ln {
+    display: inline-block;
+    width: 3em;
+    padding-right: 1em;
+    text-align: right;
+    color: var(--muted);
+    opacity: 0.8;
+  }
+  .tp-term {
+    padding: 10px 14px;
+    border-top: 1px solid var(--line);
+    font-family: var(--vui-font-family-mono);
+    line-height: 1.6;
+  }
+  .tp-ansi {
+    display: flex;
+    gap: 4px;
+    margin-top: 8px;
+  }
+  .tp-ansi i {
+    width: 18px;
+    height: 10px;
+    border-radius: 2px;
+  }
+  @media (max-width: 50rem) {
+    .tp-side,
+    .tp-activity {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tooltip",
+  "title": "Tooltip",
+  "description": "A short label on hover and focus.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@vui/vui-lib"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/tooltip.tsx",
+      "content": "'use client'\n\nimport { Tooltip as BaseTooltip } from '@base-ui/react/tooltip'\nimport type { ComponentProps, ReactElement, ReactNode } from 'react'\n\nimport { cx, type WithClassName } from '@/registry/vui/lib/vui'\n\n/** Optional: wrap a group of tooltips so that moving between them shows the next one at once. */\nexport const TooltipProvider = BaseTooltip.Provider\nexport type TooltipProviderProps = ComponentProps<typeof TooltipProvider>\n\ntype Placement = Pick<ComponentProps<typeof BaseTooltip.Positioner>, 'side' | 'align' | 'sideOffset' | 'alignOffset'>\n\nexport interface TooltipProps extends Omit<WithClassName<ComponentProps<typeof BaseTooltip.Popup>>, 'content' | 'children'>, Placement {\n  /** A short label, a few words. Never the only place important information lives. */\n  content: ReactNode\n  /** One focusable element: a button or a link. If the tooltip names it, its aria-label must be the same words. */\n  children: ReactElement\n  /** Milliseconds before it shows; overrides the provider's. */\n  delayDuration?: number\n  open?: boolean\n  defaultOpen?: boolean\n  onOpenChange?: (open: boolean) => void\n}\n\n/**\n * A short label on hover and keyboard focus, often naming an icon button. Esc hides it.\n * Other props (className, ref, side, align…) go to the tooltip itself.\n */\nexport function Tooltip({\n  content,\n  children,\n  delayDuration,\n  open,\n  defaultOpen,\n  onOpenChange,\n  side = 'top',\n  align,\n  sideOffset = 6,\n  alignOffset,\n  className,\n  ...props\n}: TooltipProps) {\n  return (\n    <BaseTooltip.Root open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>\n      <BaseTooltip.Trigger delay={delayDuration} render={children} />\n      <BaseTooltip.Portal>\n        <BaseTooltip.Positioner\n          side={side}\n          align={align}\n          sideOffset={sideOffset}\n          alignOffset={alignOffset}\n          className='vui-positioner'\n          data-layer='tooltip'>\n          <BaseTooltip.Popup className={cx('vui-tooltip', className)} {...props}>\n            {content}\n            <BaseTooltip.Arrow className='vui-tooltip-arrow'>\n              <svg width='10' height='5' viewBox='0 0 10 5' aria-hidden='true'>\n                <path d='M0 0h10L5 5z' />\n              </svg>\n            </BaseTooltip.Arrow>\n          </BaseTooltip.Popup>\n        </BaseTooltip.Positioner>\n      </BaseTooltip.Portal>\n    </BaseTooltip.Root>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

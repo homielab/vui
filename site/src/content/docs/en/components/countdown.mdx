@@ -1,0 +1,83 @@
+---
+title: "Countdown"
+description: "Days, hours, minutes and seconds left until a moment: New Year's Eve, a sale opening, a deadline."
+---
+
+import OriginPhoto from '../../../../components/OriginPhoto.astro'
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+A Vietnamese tear-off wall calendar (lịch bloc) loses one sheet a day; at the end of the year, many households count the sheets left until Tết. Countdown sets its numbers like those sheets: one sheet per unit, a cinnabar band across the top like the stapled binding, and when a number changes the new one comes down like the next sheet coming into view. The stylised part: a lịch bloc counts only days; hours, minutes and seconds are added. The sheet corners are the eave corners of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape).
+
+<OriginPhoto
+  src='/origins/lich-bloc.webp'
+  width={480}
+  height={640}
+  maxWidth='16rem'
+  alt='A 2019 (Year of the Pig) tear-off calendar block, still in its plastic wrap, hanging under a red card that wishes a happy new year'
+  credit='Photo: Vietnamese Wikipedia user "Đói ăn - khát uống - có bệnh chữa - sai sửa", public domain, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:L%E1%BB%8Bch_treo_t%C6%B0%E1%BB%9Dng_2019.JPG'
+/>
+
+export const tick = `for (const timer of document.querySelectorAll('.vui-countdown[data-to]:not([data-ticking])')) {
+  timer.dataset.ticking = ''
+  const to = Date.parse(timer.dataset.to)
+  const tick = () => {
+    const s = Math.max(0, Math.floor((to - Date.now()) / 1000))
+    const parts = [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60]
+    timer.querySelectorAll('.vui-countdown-value').forEach((el, i) => {
+      const text = i ? String(parts[i]).padStart(2, '0') : String(parts[i])
+      // A new node replays the turn of the sheet
+      if (el.textContent !== text) { const next = el.cloneNode(); next.textContent = text; el.replaceWith(next) }
+    })
+    if (s > 0) setTimeout(tick, 1000 - (Date.now() % 1000))
+  }
+  tick()
+}`
+
+<Preview wide script={tick} code={`<div class="vui-countdown" role="timer" aria-label="Time left until Lunar New Year's Eve" data-to="2027-02-06T00:00:00+07:00">
+  <span class="vui-countdown-unit"><span class="vui-countdown-value">0</span><span class="vui-countdown-label">days</span></span>
+  <span class="vui-countdown-unit"><span class="vui-countdown-value">00</span><span class="vui-countdown-label">hours</span></span>
+  <span class="vui-countdown-unit"><span class="vui-countdown-value">00</span><span class="vui-countdown-label">minutes</span></span>
+  <span class="vui-countdown-unit"><span class="vui-countdown-value">00</span><span class="vui-countdown-label">seconds</span></span>
+</div>`} />
+
+### In running text
+
+<Preview script={tick} code={`<p>
+  <span class="vui-countdown" data-variant="inline" role="timer" aria-label="Time left until Lunar New Year's Eve" data-to="2027-02-06T00:00:00+07:00">
+    <span class="vui-countdown-unit"><span class="vui-countdown-value">0</span><span class="vui-countdown-label">days</span></span>
+    <span class="vui-countdown-unit"><span class="vui-countdown-value">00</span><span class="vui-countdown-label">hours</span></span>
+    <span class="vui-countdown-unit"><span class="vui-countdown-value">00</span><span class="vui-countdown-label">minutes</span></span>
+    <span class="vui-countdown-unit"><span class="vui-countdown-value">00</span><span class="vui-countdown-label">seconds</span></span>
+  </span>
+  until Lunar New Year's Eve.</p>`} />
+
+## Guidelines
+
+- `<div class="vui-countdown" role="timer" aria-label="…">`, each unit a `vui-countdown-unit` holding `vui-countdown-value` and `vui-countdown-label`. The label says what it counts down to ("Time left until Lunar New Year's Eve").
+- `role="timer"` is not read out each time the number changes (it implies `aria-live="off"`); don't add `aria-live`. People read it when they want. For moments that matter (5 minutes left, time is up), tell them separately with a [Toast](/en/components/toast/).
+- The script updates the numbers; replace the number element with a new copy so the sheet turns again. With reduced motion, numbers change in place without sliding.
+- The first unit holds everything larger: drop "days" and hours can pass 24. Later units have two digits; digits share one width (`tabular-nums`), so the row does not jump.
+- `data-variant="inline"` sets it in a sentence, without sheets.
+
+## React
+
+```tsx
+import { Countdown, useCountdown } from '@/components/ui/countdown'
+
+<Countdown
+  to={new Date('2027-02-06T00:00:00+07:00')}
+  label="Time left until Lunar New Year's Eve"
+  labels={{ days: 'days', hours: 'hours', minutes: 'minutes', seconds: 'seconds' }}
+/>
+
+const { days, hours, minutes, seconds, done } = useCountdown(deadline)
+```
+
+- `to` (a Date or milliseconds), `label`, `units` (all four by default), `labels` (Vietnamese "ngày", "giờ"… by default), `variant` (`'sheets'`, `'inline'`), `onDone`.
+- `useCountdown(to)` returns what is left, updates on each whole second and stops at 0; use it to draw your own.
+
+Install: `npx shadcn add @vui/countdown`. See [React](/en/react/).
+
+<PropsTable name="countdown" lang="en" />

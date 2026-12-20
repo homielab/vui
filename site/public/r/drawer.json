@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "drawer",
+  "title": "Drawer",
+  "description": "A panel that slides in from an edge.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@vui/vui-lib"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/drawer.tsx",
+      "content": "'use client'\n\nimport { Dialog as BaseDialog } from '@base-ui/react/dialog'\nimport type { ComponentProps } from 'react'\n\nimport { cx, type WithClassName } from '@/registry/vui/lib/vui'\n\n// A side panel without swipe gestures is a dialog placed at an edge (Base UI's advice),\n// so Drawer is built on Base UI Dialog.\nexport const Drawer = BaseDialog.Root\nexport type DrawerProps = ComponentProps<typeof Drawer>\n/** Renders a <button>; to use your own, pass it as render: <DrawerTrigger render={<Button />}>. */\nexport const DrawerTrigger = BaseDialog.Trigger\nexport type DrawerTriggerProps = ComponentProps<typeof DrawerTrigger>\nexport const DrawerClose = BaseDialog.Close\nexport type DrawerCloseProps = ComponentProps<typeof DrawerClose>\n\nexport type DrawerTitleProps = WithClassName<ComponentProps<typeof BaseDialog.Title>>\n\n/** Uses .vui-dialog-title, like Dialog. */\nexport function DrawerTitle({ className, ...props }: DrawerTitleProps) {\n  return <BaseDialog.Title className={cx('vui-dialog-title', className)} {...props} />\n}\n\nexport type DrawerDescriptionProps = WithClassName<ComponentProps<typeof BaseDialog.Description>>\n\nexport function DrawerDescription({ className, ...props }: DrawerDescriptionProps) {\n  return <BaseDialog.Description className={cx('vui-dialog-text', className)} {...props} />\n}\n\nexport interface DrawerContentProps extends WithClassName<ComponentProps<typeof BaseDialog.Popup>> {\n  /**\n   * Edge it slides from. end (the right in left-to-right text) and start follow the writing\n   * direction; right and left stay put; bottom is a sheet, the usual choice on phones.\n   */\n  side?: 'end' | 'start' | 'bottom' | 'right' | 'left'\n  /** Screen-reader name of the corner close button. Pass null to leave it out. */\n  closeLabel?: string | null\n}\n\n/**\n * A panel from an edge: filters, details of a row, settings on a phone. Focus is trapped inside;\n * Esc and a click outside close it. A DrawerDescription is linked when there is one.\n */\nexport function DrawerContent({ side = 'end', closeLabel = 'Đóng', className, children, ...props }: DrawerContentProps) {\n  return (\n    <BaseDialog.Portal>\n      <BaseDialog.Backdrop className='vui-overlay' />\n      <BaseDialog.Popup data-side={side} className={cx('vui-drawer', className)} {...props}>\n        {children}\n        {closeLabel !== null && (\n          <BaseDialog.Close className='vui-btn vui-dialog-close' data-variant='quiet' data-size='sm' data-icon aria-label={closeLabel}>\n            <svg width='14' height='14' viewBox='0 0 16 16' aria-hidden='true'>\n              <path d='M4 4l8 8M12 4l-8 8' stroke='currentColor' strokeWidth='1.8' strokeLinecap='round' />\n            </svg>\n          </BaseDialog.Close>\n        )}\n      </BaseDialog.Popup>\n    </BaseDialog.Portal>\n  )\n}\n\nexport type DrawerActionsProps = ComponentProps<'div'>\n\n/** Buttons kept in view at the bottom. */\nexport function DrawerActions({ className, ...props }: DrawerActionsProps) {\n  return <div className={cx('vui-drawer-actions', className)} {...props} />\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,5 @@
+/* @requires _choice _field fieldset */
+  /* Radio group: the round box (the rest is in _choice.css, with Checkbox) */
+  .vui-radio {
+    border-radius: var(--vui-radius-pill);
+  }

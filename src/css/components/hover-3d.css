@@ -1,0 +1,101 @@
+  /* Hover 3D: the card tilts towards the pointer, the way a lacquer tray is tipped under a lamp
+     to catch its gold. Nine empty zones lie under the card in a 3 × 3 grid; the one under the
+     pointer sets the tilt, so no script. The card lets the pointer through to them, but its
+     links, buttons and fields still take clicks.
+     <div class="vui-hover-3d">
+       <article class="vui-card">…</article>
+       <span></span><span></span><span></span>
+       <span></span><span></span><span></span>
+       <span></span><span></span><span></span>
+     </div>
+     The card first, then exactly nine spans. A card that is one link: make .vui-hover-3d the <a>.
+     --vui-hover-3d-tilt sets the largest angle (8deg). */
+  .vui-hover-3d {
+    --vui-hover-3d-tilt: 8deg;
+    --vui-hover-3d-x: 0deg;
+    --vui-hover-3d-y: 0deg;
+    --vui-hover-3d-shine-x: 50%;
+    --vui-hover-3d-shine-y: 50%;
+    position: relative;
+    display: grid;
+    grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+    border-radius: var(--vui-mai-radius-lg);
+    perspective: 900px;
+  }
+  a.vui-hover-3d {
+    color: inherit;
+    text-decoration: none;
+  }
+  a.vui-hover-3d:focus-visible {
+    outline: 2px solid var(--vui-color-focus);
+    outline-offset: 2px;
+  }
+  /* The card covers the whole grid, above the zones, but lets the pointer through */
+  .vui-hover-3d > :first-child {
+    position: relative;
+    grid-area: 1 / 1 / -1 / -1;
+    pointer-events: none;
+    transform: rotateX(var(--vui-hover-3d-x)) rotateY(var(--vui-hover-3d-y));
+  }
+  .vui-hover-3d > :first-child :is(a[href], button, input, select, textarea, label, summary, [tabindex], [contenteditable]) {
+    pointer-events: auto;
+  }
+  .vui-hover-3d > :nth-child(2) { grid-area: 1 / 1; }
+  .vui-hover-3d > :nth-child(3) { grid-area: 1 / 2; }
+  .vui-hover-3d > :nth-child(4) { grid-area: 1 / 3; }
+  .vui-hover-3d > :nth-child(5) { grid-area: 2 / 1; }
+  .vui-hover-3d > :nth-child(6) { grid-area: 2 / 2; }
+  .vui-hover-3d > :nth-child(7) { grid-area: 2 / 3; }
+  .vui-hover-3d > :nth-child(8) { grid-area: 3 / 1; }
+  .vui-hover-3d > :nth-child(9) { grid-area: 3 / 2; }
+  .vui-hover-3d > :nth-child(10) { grid-area: 3 / 3; }
+  /* A glint of gold over the card, where the pointer is; it tilts with the card */
+  .vui-hover-3d::after {
+    content: '';
+    position: relative;
+    grid-area: 1 / 1 / -1 / -1;
+    border-radius: inherit;
+    background: radial-gradient(circle at var(--vui-hover-3d-shine-x) var(--vui-hover-3d-shine-y), color-mix(in oklab, var(--vui-color-gold) 22%, transparent), transparent 60%);
+    opacity: 0;
+    pointer-events: none;
+    transform: rotateX(var(--vui-hover-3d-x)) rotateY(var(--vui-hover-3d-y));
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .vui-hover-3d > :first-child,
+    .vui-hover-3d::after {
+      transition:
+        transform var(--vui-duration-normal) ease-out,
+        opacity var(--vui-duration-normal) ease-out,
+        box-shadow var(--vui-duration-normal) ease-out;
+    }
+    .vui-hover-3d:hover > :first-child {
+      box-shadow: var(--vui-shadow-md);
+    }
+    .vui-hover-3d:hover::after {
+      opacity: 1;
+    }
+    /* Under the pointer the card dips: top row tips the top edge away, left column the left edge */
+    .vui-hover-3d:has(> :nth-child(2):hover) { --vui-hover-3d-x: var(--vui-hover-3d-tilt); --vui-hover-3d-y: calc(-1 * var(--vui-hover-3d-tilt)); --vui-hover-3d-shine-x: 0%; --vui-hover-3d-shine-y: 0%; }
+    .vui-hover-3d:has(> :nth-child(3):hover) { --vui-hover-3d-x: var(--vui-hover-3d-tilt); --vui-hover-3d-shine-y: 0%; }
+    .vui-hover-3d:has(> :nth-child(4):hover) { --vui-hover-3d-x: var(--vui-hover-3d-tilt); --vui-hover-3d-y: var(--vui-hover-3d-tilt); --vui-hover-3d-shine-x: 100%; --vui-hover-3d-shine-y: 0%; }
+    .vui-hover-3d:has(> :nth-child(5):hover) { --vui-hover-3d-y: calc(-1 * var(--vui-hover-3d-tilt)); --vui-hover-3d-shine-x: 0%; }
+    .vui-hover-3d:has(> :nth-child(7):hover) { --vui-hover-3d-y: var(--vui-hover-3d-tilt); --vui-hover-3d-shine-x: 100%; }
+    .vui-hover-3d:has(> :nth-child(8):hover) { --vui-hover-3d-x: calc(-1 * var(--vui-hover-3d-tilt)); --vui-hover-3d-y: calc(-1 * var(--vui-hover-3d-tilt)); --vui-hover-3d-shine-x: 0%; --vui-hover-3d-shine-y: 100%; }
+    .vui-hover-3d:has(> :nth-child(9):hover) { --vui-hover-3d-x: calc(-1 * var(--vui-hover-3d-tilt)); --vui-hover-3d-shine-y: 100%; }
+    .vui-hover-3d:has(> :nth-child(10):hover) { --vui-hover-3d-x: calc(-1 * var(--vui-hover-3d-tilt)); --vui-hover-3d-y: var(--vui-hover-3d-tilt); --vui-hover-3d-shine-x: 100%; --vui-hover-3d-shine-y: 100%; }
+  }
+  /* Reduced motion and touch screens: the card stays flat (the rules above never apply) */
+  @media (prefers-reduced-motion: reduce) {
+    .vui-hover-3d > :first-child,
+    .vui-hover-3d::after {
+      transition: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .vui-hover-3d::after {
+      display: none;
+    }
+    a.vui-hover-3d:focus-visible {
+      outline-color: Highlight;
+    }
+  }

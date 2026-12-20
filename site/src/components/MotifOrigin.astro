@@ -1,0 +1,85 @@
+---
+// A photo of the real thing next to the motif drawn after it, both square.
+interface Props {
+  motif: string
+  /** Semantic colour of the motif: primary, info, success, highlight or gold. */
+  tone: string
+  src: string
+  alt: string
+  /** Photographer, source and licence, shown under the pair. */
+  credit: string
+  href: string
+}
+import { responsive } from '../images.mjs'
+
+const { motif, tone, src, alt, credit, href } = Astro.props
+const { srcset } = await responsive(src)
+const color = tone === 'gold' ? 'var(--vui-color-gold)' : `var(--vui-color-${tone}-default)`
+---
+
+<figure class='motif-origin not-content'>
+  <div class='pair'>
+    <img src={src} srcset={srcset} sizes='min(16rem, 45vw)' width='640' height='640' alt={alt} loading='lazy' decoding='async' />
+    <span class='arrow' aria-hidden='true'>→</span>
+    <div class='tile'>
+      <div class={`vui-motif vui-motif-${motif}`} style={`color:${color}`}></div>
+    </div>
+  </div>
+  <figcaption>
+    <code>{motif}</code>
+    <a href={href} rel='noopener'>{credit}</a>
+  </figcaption>
+</figure>
+
+<style>
+  .motif-origin {
+    margin: 1rem 0 1.25rem;
+    max-inline-size: 34rem;
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  img,
+  .tile {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 1;
+    border-radius: var(--vui-mai-radius-md);
+  }
+  .tile {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--vui-color-border-default);
+    background: var(--vui-color-bg-raised);
+  }
+  .tile .vui-motif {
+    position: absolute;
+    inset: 0;
+    opacity: 0.6;
+  }
+  .arrow {
+    color: var(--vui-color-text-muted);
+  }
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    margin-top: 0.5rem;
+    font-size: var(--vui-font-size-small);
+    color: var(--vui-color-text-muted);
+  }
+  figcaption a {
+    color: inherit;
+  }
+  @media (forced-colors: active) {
+    .tile .vui-motif {
+      opacity: 1;
+      color: CanvasText !important;
+    }
+  }
+</style>

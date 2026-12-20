@@ -1,0 +1,55 @@
+  /* Lotus: hoa sen seen from above, the one bold element of a screen.
+     Each ring of petals is filled with --vui-lotus-ground so it hides the
+     ring behind; set it to the colour of whatever the lotus sits on. */
+  /* Ink follows the nearest themed ancestor: a light panel inside a dark
+     page still gets đỏ son. A custom property inherits from the closest
+     declaration, which a [data-theme] .vui-lotus selector would not. */
+  :root,
+  [data-theme='light'] {
+    --vui-lotus-ink: var(--vui-color-primary-default);
+  }
+  [data-theme='dark'] {
+    --vui-lotus-ink: var(--vui-color-gold);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+      --vui-lotus-ink: var(--vui-color-gold);
+    }
+  }
+  .vui-lotus {
+    --vui-lotus-ground: var(--vui-color-bg-canvas);
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+    color: var(--vui-lotus-ink);
+  }
+  .vui-lotus-son {
+    color: var(--vui-color-primary-default);
+  }
+  .vui-lotus-bloom {
+    transform-origin: center;
+    animation: vui-lotus-bloom var(--vui-duration-bloom) cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  @keyframes vui-lotus-bloom {
+    from {
+      opacity: 0;
+      transform: scale(0.88) rotate(-22.5deg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .vui-lotus-bloom {
+      animation: none;
+    }
+  }
+  /* Decoration: leave it out in Windows high contrast. A named lotus
+     (a logo, role="img") stays, drawn in the system text colour. */
+  @media (forced-colors: active) {
+    .vui-lotus:not([role='img']) {
+      display: none;
+    }
+    .vui-lotus[role='img'] {
+      --vui-lotus-ink: CanvasText;
+      --vui-lotus-ground: Canvas;
+      color: CanvasText;
+    }
+  }

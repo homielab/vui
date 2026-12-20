@@ -1,0 +1,51 @@
+---
+title: "Scroll area"
+description: "A box that scrolls with thin bars in the theme's colours, and still scrolls by keyboard."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+Scroll area has no object of its own: the frame has the eave corners of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape) shape, the bar is thin and border-coloured, lacquer red under the pointer. Use it for a long list in a narrow place (a sidebar, a card, a dialog) when the whole page should not grow.
+
+<Preview stack code={`<div class="vui-scroll-area" role="region" aria-label="Con cháu đời thứ 6" tabindex="0" style="--vui-scroll-area-max: 12rem; max-width: 280px">
+  <ul style="margin:0;padding:var(--vui-space-2) var(--vui-space-4);line-height:2">
+    <li>Vạn Văn An</li>
+    <li>Vạn Thị Bình</li>
+    <li>Vạn Văn Cường</li>
+    <li>Vạn Thị Dung</li>
+    <li>Vạn Văn Đức</li>
+    <li>Vạn Thị Hà</li>
+    <li>Vạn Văn Hùng</li>
+    <li>Vạn Thị Lan</li>
+    <li>Vạn Văn Long</li>
+    <li>Vạn Thị Mai</li>
+    <li>Vạn Văn Nam</li>
+    <li>Vạn Thị Oanh</li>
+  </ul>
+</div>`} />
+
+## Guidelines
+
+- The keyboard must reach the box: the HTML version has `tabindex="0"`, `role="region"` and an `aria-label` saying what it holds; focus it, then ↓ ↑, Page Up / Page Down scroll. The React version takes focus only when its content overflows.
+- Largest height: the `--vui-scroll-area-max` variable (HTML) or the `maxHeight` prop (React); without it, as tall as the parent allows.
+- No scroll box inside a scroll box, and not for the page's main content: let the page scroll.
+- Don't hide important information at the bottom: people can't tell what is below. A long list people search: [Combobox](/en/components/combobox/) or pagination.
+- Plain HTML keeps the browser's own bars and only colours them (`scrollbar-color`); React hides the browser's bars and draws thin ones, shown on hover or while scrolling. High contrast mode uses system colours.
+
+## React
+
+```tsx
+import { ScrollArea } from '@/components/ui/scroll-area'
+
+<ScrollArea label='Con cháu đời thứ 6' maxHeight='12rem'>
+  <ul>{conChau.map((nguoi) => <li key={nguoi.id}>{nguoi.ten}</li>)}</ul>
+</ScrollArea>
+<ScrollArea label='Cây gia phả' orientation='both'>…</ScrollArea>
+```
+
+- Built on Base UI ScrollArea. `label` names the region (`role="region"`); `orientation` is `'vertical'` (default), `'horizontal'` or `'both'`.
+
+Install: `npx shadcn add @vui/scroll-area`. See [React](/en/react/).
+
+<PropsTable name="scroll-area" lang="en" />

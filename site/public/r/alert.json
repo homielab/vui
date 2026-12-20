@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert",
+  "title": "Alert",
+  "description": "A message that stays on the page, with a tone and an icon.",
+  "registryDependencies": [
+    "@vui/vui-lib"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/alert.tsx",
+      "content": "import type { ComponentProps, ReactNode } from 'react'\n\nimport { cx } from '@/registry/vui/lib/vui'\n\ntype Tone = 'info' | 'success' | 'accent' | 'danger'\n\nconst toneWords: Record<Tone, string> = { info: 'Thông tin', success: 'Thành công', accent: 'Cảnh báo', danger: 'Lỗi' }\n\nexport interface AlertProps extends Omit<ComponentProps<'div'>, 'title'> {\n  /** info (default), success, accent (a warning) or danger. Each has its own icon. */\n  tone?: Tone\n  title?: ReactNode\n  /** Buttons or links under the text. */\n  actions?: ReactNode\n  /**\n   * The alert appears while the page is open (after saving, on an error) and should be read out:\n   * role=\"alert\" for danger, role=\"status\" otherwise. Leave off for alerts that are there on load.\n   */\n  live?: boolean\n  /** Read before the message in place of the icon, e.g. \"Lỗi\". Default by tone; null for none. */\n  toneLabel?: string | null\n}\n\n/** A message that stays on the page. */\nexport function Alert({ tone = 'info', title, actions, live, toneLabel, className, children, ...props }: AlertProps) {\n  const words = toneLabel === undefined ? toneWords[tone] : toneLabel\n  const hidden = words ? <span className='vui-sr-only'>{words}: </span> : null\n  const Text = typeof children === 'string' || typeof children === 'number' ? 'p' : 'div'\n  return (\n    <div\n      role={live ? (tone === 'danger' ? 'alert' : 'status') : undefined}\n      data-tone={tone}\n      className={cx('vui-alert', className)}\n      {...props}>\n      {title && (\n        <p className='vui-alert-title'>\n          {hidden}\n          {title}\n        </p>\n      )}\n      {children != null && children !== false && (\n        <Text className='vui-alert-text'>\n          {!title && hidden}\n          {children}\n        </Text>\n      )}\n      {actions && <div className='vui-alert-actions'>{actions}</div>}\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

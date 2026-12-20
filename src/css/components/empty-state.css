@@ -1,0 +1,52 @@
+/* @requires lotus */
+  /* Empty state: nothing here yet, and what to do about it */
+  .vui-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--vui-space-2);
+    max-inline-size: 28rem;
+    margin-inline: auto;
+    padding: var(--vui-space-7) var(--vui-space-4);
+    text-align: center;
+  }
+  .vui-empty-art {
+    inline-size: 72px;
+    margin-block-end: var(--vui-space-2);
+    color: var(--vui-color-primary-default);
+  }
+  /* A roof line (đường mái) over the title */
+  .vui-empty-title::before {
+    content: '';
+    display: block;
+    inline-size: 96px;
+    block-size: 10px;
+    margin: 0 auto var(--vui-space-3);
+    background: var(--vui-color-primary-default);
+    -webkit-mask: var(--vui-mai-roof);
+    mask: var(--vui-mai-roof);
+  }
+  .vui-empty-title {
+    margin: 0;
+    font-family: var(--vui-font-family-display);
+    font-size: var(--vui-font-size-heading);
+    font-weight: var(--vui-font-weight-bold);
+    line-height: var(--vui-font-line-height-tight);
+    color: var(--vui-color-text-default);
+  }
+  .vui-empty-text {
+    margin: 0;
+    color: var(--vui-color-text-muted);
+  }
+  .vui-empty-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--vui-space-2);
+    margin-block-start: var(--vui-space-3);
+  }
+  @media (forced-colors: active) {
+    .vui-empty-title::before {
+      display: none;
+    }
+  }

@@ -1,0 +1,60 @@
+  /* Mask: cuts a picture or a block to one of the Mái đình shapes. Put it on the element itself
+     (<img class="vui-mask" data-shape="hoa-thi">) or on a wrapper around it. No data-shape: eave corners. */
+  .vui-mask {
+    overflow: hidden;
+    border-radius: var(--vui-mai-radius-lg);
+    object-fit: cover;
+  }
+  /* :where() so a component that carries the class (an Avatar) keeps its own layout */
+  :where(.vui-mask) {
+    display: inline-block;
+    vertical-align: middle;
+  }
+  /* A wrapper: what is inside keeps its own size when the wrapper has none, and covers the wrapper when it has one */
+  .vui-mask > :is(img, video, picture, svg) {
+    display: block;
+    min-inline-size: 100%;
+    max-inline-size: 100%;
+    min-block-size: 100%;
+    block-size: auto;
+    object-fit: cover;
+  }
+  .vui-mask[data-shape='circle'] {
+    border-radius: var(--vui-radius-pill);
+    aspect-ratio: 1;
+  }
+  .vui-mask[data-shape='square'] {
+    border-radius: 0;
+    aspect-ratio: 1;
+  }
+  /* Hoa thị of the lattice window: four petals and the knot that ties them */
+  .vui-mask[data-shape='hoa-thi'] {
+    border-radius: 0;
+    aspect-ratio: 1;
+    -webkit-mask:
+      var(--vui-mai-hoathi) center / 100% 100% no-repeat,
+      radial-gradient(circle closest-side, black 11%, transparent 12%);
+    mask:
+      var(--vui-mai-hoathi) center / 100% 100% no-repeat,
+      radial-gradient(circle closest-side, black 11%, transparent 12%);
+  }
+  /* Ngói: eave corners on top, the lowest row of fish-scale tiles (24px wide, 12px deep) as the bottom edge */
+  .vui-mask[data-shape='ngoi'] {
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+    -webkit-mask:
+      linear-gradient(black, black) top / 100% calc(100% - 12px) no-repeat,
+      radial-gradient(circle at 50% 0, black 12px, transparent 12.4px) bottom / 24px 12px round no-repeat;
+    mask:
+      linear-gradient(black, black) top / 100% calc(100% - 12px) no-repeat,
+      radial-gradient(circle at 50% 0, black 12px, transparent 12.4px) bottom / 24px 12px round no-repeat;
+  }
+  /* Forced colours keep pictures as they are; a masked block without a picture has lost its
+     background, so it gets one back */
+  @media (forced-colors: active) {
+    .vui-mask:not(img, video, picture, svg):not(:has(> :is(img, video, picture, svg))) {
+      forced-color-adjust: none;
+      background: CanvasText;
+      color: Canvas;
+    }
+  }

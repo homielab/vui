@@ -1,0 +1,101 @@
+---
+name: vui
+description: Design and build interfaces with Vietnam UI (vui), the HomieLab design system from Vietnamese celadon, lacquer and the lotus. Use whenever a project imports @homielab/vui, uses vui-* classes or --vui-* tokens, or the user asks for a Vietnam UI / VUI look, the Men ngọc or Sơn mài theme, the lotus or seal.
+---
+
+# Vietnam UI (vui)
+
+Vietnam UI is a design system from Vietnamese nature, culture, architecture and symbols. Code name and slug: `vui`. Display name: **Vietnam UI**. Two themes from one set of tokens: **Men ngọc** (light, celadon) and **Sơn mài** (dark, black lacquer).
+
+Read this file before designing or writing UI with it. For exact token values read `references/tokens.md`; for component markup read `references/components.md`; for whole screens (sign in, account settings, a list) start from `references/blocks.md`; for the naming rules every component follows (classes, `data-*` variants, states, tones, focus, React props) read `references/conventions.md`.
+
+## 1. Set up
+
+Check what the project already has before adding anything.
+
+- Package: `@homielab/vui` (not on npm yet: `npm install github:homielab/vui`, `#<tag>` to pin a release).
+- CSS: `@homielab/vui/vui.css` (tokens + base + components) and `@homielab/vui/patterns.css` (motifs). On a site with its own base styles (Starlight, Docusaurus, an existing app) use `@homielab/vui/components.css` instead: no element styles for body, links or headings.
+- Tailwind v4: in the main CSS file, in this order. The first line keeps Tailwind utilities above Vietnam UI:
+
+  ```css
+  @layer theme, base, vui, components, utilities;
+  @import 'tailwindcss';
+  @import '@homielab/vui/vui.css';
+  @import '@homielab/vui/patterns.css';
+  @import '@homielab/vui/tailwind.css';
+  ```
+
+- React: components come from the shadcn registry `@vui` (`npx shadcn add @vui/button`); they render the same `vui-*` markup. See `references/components.md`.
+- Components (63), by job; pick the plainest that fits:
+  - Basics: Button, Swap (one button, two faces, `aria-pressed`; the name never changes), Tag (words), Badge (counts/dots), Card, Stack (things laid one over the next, first on top), Divider, Avatar (initial of the *given* name, the last word), Kbd, Mockup (a browser, window, phone or code frame around real content; the bar is `aria-hidden`).
+  - Forms: Input, NumberField (a number nudged by buttons or ↑ ↓; not for phone numbers or codes), Textarea, Select (native), Combobox (a long list you type to narrow; plain HTML is `<input list>` + `<datalist>`, React ignores Vietnamese marks), Checkbox (saved with the form), RadioGroup (2 to 6 options), Switch (applies at once), Slider, Fieldset, Join (controls side by side as one block), ToggleGroup (segmented one choice as radios, or several with `aria-pressed`), OTP (one input drawn as boxes), File input (native, optional drop zone), Rating (radios as hoa thị; read-only `role="img"`), Calendar (month grid, optional lunar calendar; lunar dates only from `lunar.ts`), DatePicker (a typed `dd/mm/yyyy` date plus a Calendar in a popover, sends `yyyy-mm-dd`; plain HTML is `<input type="date" class="vui-input">`).
+  - Feedback: Alert (stays), Toast (comes and goes, after an action), Progress (known amount), RadialProgress (a ring with the value inside, never turns), Spinner (under 2 s), Skeleton (known shape), Status (a state in words with a tile; not Badge), Indicator (fixes a Badge/Status/Tag on a corner or edge), Countdown (`role="timer"`, never `aria-live`), EmptyState.
+  - Overlays: Dialog (decide now; to confirm what cannot be undone, `role="alertdialog"` / React `AlertDialog*` from `@vui/dialog`: no close on outside click, focus on the safe answer), Drawer (side or bottom sheet), Popover, Tooltip (a few words, never essential), DropdownMenu (actions).
+  - Navigation and data: Navbar (top bar; folds its links into a Drawer when narrow), NavMenu (sidebar of links, `aria-current="page"`, never `role="menu"`), Link (`.vui-link`, always underlined), Tabs, Accordion (native details), Steps (progress only, `aria-current="step"`), Breadcrumb, Pagination, Table (in a focusable scrolling frame), Stat (`dl`; trend in words, colour only repeats it), List (`ul`/`ol` rows; a whole row is one link or button), Timeline (`ol`, vertical or horizontal, `aria-current` for now), ChatBubble (a message; `data-side="end"` for your own, delivery state in words), Carousel (scroll-snap row, never on a timer; slides named "n of total"), Diff (two layers and a real range input), HoverGallery (one frame, pictures as radios; no script).
+  - Signature: Seal, Lotus, Motif, Mask (cuts a picture to eave corners, hoa thị, a row of tiles, circle or square).
+- Overlays and tabs use native HTML (`<dialog>`, `popover`, `<details>`) in plain markup and Base UI in React, with the same classes.
+- Fonts are not bundled. Use Be Vietnam Pro (UI) and Alegreya (headings): `next/font/google` in Next.js, or `@fontsource/be-vietnam-pro` and `@fontsource-variable/alegreya`. Set `--vui-font-family-sans` / `--vui-font-family-display` if the font variable names differ.
+- Theme: `<html data-theme="light|dark">`. Add the no-flash init script in `<head>` (`THEME_INIT_SCRIPT` from `@vui/vui-lib`, storage key `vui-theme`) and `suppressHydrationWarning` on `<html>` in React frameworks.
+
+## 2. Use tokens, never raw colours
+
+- Colours: semantic tokens only. CSS `var(--vui-color-bg-canvas)`; Tailwind `bg-canvas`, `bg-raised`, `bg-sunken`, `text-ink`, `text-ink-muted`, `border-line`, `border-line-strong`, `bg-primary`, `text-on-primary`, `hover:bg-primary-hover`, `bg-primary-soft`, `bg-accent`, `hover:bg-accent-hover`, `text-accent`, `text-success`, `text-info`, `text-highlight`, `text-danger` (+ `-soft`), `ring-focus`, `text-gold`, `text-snow`, `bg-scrim/40`.
+- Primitive hues (`son-600`, `ngoc-100`…) only for illustration or when no semantic role fits; never for text, surfaces or states.
+- No hex values in classes, `style`, or SVG attributes: they do not switch theme. In SVG drawn by code (d3), set colours with `.style('fill', 'var(--vui-…)')`, not `.attr`: SVG attributes do not resolve `var()`.
+- Space: `--vui-space-1…8` (4px grid; Tailwind `p-(--vui-space-5)`, not `p-5`). Radius: `sm` 4, `md` 8 (controls), `lg` 16 (cards), `pill`, `seal` 3 (Tailwind `rounded-md`… use these, not `rounded-xl`). Control heights: `--vui-size-control-sm/md/lg` (32/40/48; Tailwind `h-control-md`). Type in Tailwind: `text-display-xl`, `text-display`, `text-title`, `text-heading`, `text-body-lg`, `text-body`, `text-small`, `text-label` (size with line height), `font-regular…bold`, `leading-tight/normal/relaxed`, `shadow-sm/md`. Duration and layers: `duration-(--vui-duration-fast)`, `z-(--vui-layer-popover)`.
+- Never use `#fff` or `#000`; text on photos and coloured avatars uses `snow`, modal backdrops `scrim`.
+
+## 3. Meaning of colour
+
+| Role | Token | Use |
+| --- | --- | --- |
+| primary (đỏ son, cinnabar) | `primary-*` | the main action and brand; **one filled primary button per screen**; links |
+| accent (vàng, gold) | `accent-*` | premium, precious, warnings |
+| success (lúa, rice) | `success-*` | done, on, synced |
+| info (chàm, indigo) | `info-*` | information; also `focus` |
+| highlight (sen, lotus) | `highlight-*` | occasions (Tết, anniversaries); carries no state |
+| danger (gạch, fired brick) | `danger-*` | errors and delete; deliberately not the brand red |
+| gold (vàng thếp) | `gold` | inlay rules and the lotus only; never text or control borders on light |
+
+State is never colour alone: pair it with words or an icon.
+
+## 4. The signature: one bold element per screen
+
+- **Lotus** (`Lotus`, `.vui-lotus`): a lotus seen from above. Large (500px+), bleeding off an edge, on landing or welcome screens only. Cinnabar in light, gold leaf in dark (automatic). Set `--vui-lotus-ground` to the background it sits on (default canvas). Secondary screens: a ~12% watermark at most. Under 200px use `simple` (`dist/lotus-icon.svg`). Never cropped into pieces or stretched.
+- **Seal** (`Seal`, `.vui-seal`): the cinnabar seal (con triện). Small, repeated: logo, generation numbers, one key item. One or two short lines.
+- **Gold inlay rules** (`.vui-divider` with `data-variant="inlay"`): frame section headings.
+- **Motifs** (`.vui-motif-*`): one per screen (plus `hoi-van` as a border at most), `pattern-quiet` 0.10 behind text, `pattern-bold` 0.35 as pure decoration, never behind paragraphs, tables or inputs. Pick by meaning: `mai-ngoi` home/family, `hoa-thi` covers/Tết, `song-nuoc` journeys, `hoa-sen` greetings/wellbeing, `may` welcome/empty, `hoi-van` borders, `tre` goals/habits, `trong-dong` about/history/holidays (`trong-dong-dai` as a band), `gach-bong` homes/food/cafés, `tho-cam` handmade/upland travel.
+
+Everything else stays quiet: plain surfaces, generous space, one primary action.
+
+## 5. Avoid
+
+- a cream background with serif headline and clay-red accent (the light theme is celadon on purpose);
+- blurred colour blobs, gradient washes, red-and-gold flag gradients, detailed dragons or phoenixes;
+- rows of identical cards with the same shadow;
+- an all-caps label above every heading; emoji as decoration;
+- more than one lotus or one filled primary button per screen.
+
+## 6. Vietnamese text and voice
+
+- Body line height ≥ 1.5, headings ≥ 1.2; never clip text near a line with `overflow: hidden` (stacked marks Ặ, Ễ, Ở).
+- No all-caps sentences; no negative letter spacing on body text.
+- Inputs: never block `compositionstart`/`compositionend` (Telex, VNI).
+- Copy: friendly, polite, short; address the user as “bạn”. Buttons start with a verb (“Lưu thay đổi”). Errors say what is wrong and how to fix it (“Năm sinh gồm 4 chữ số, ví dụ 1990.”). Proverbs only on welcome, empty and greeting screens.
+- Headings use the display font (`font-display`), UI text the sans.
+
+## 7. Accessibility
+
+- Text 4.5:1, control borders and focus 3:1: the tokens already pass in both themes; keep them in their roles (e.g. `text-muted` is fine on any bg, `gold` is not text).
+- Keep the focus ring (`--vui-color-focus`); set `--vui-focus-gap` to the surface a control sits on when it is not the canvas.
+- Icon-only buttons need `aria-label`; inputs need a visible `<label>`; errors use `aria-invalid` + `aria-describedby` (the CSS adds a warning mark).
+- Touch targets ≥ 44px including padding.
+- Motion only answers user actions, except the lotus opening once on load; respect `prefers-reduced-motion` (the CSS does for VUI parts).
+
+## 8. Before handing over
+
+1. No hex colours or primitive hues used for text, surfaces or states; grep for `#[0-9a-f]{3,8}` in what you wrote.
+2. Look at every screen in both themes (`data-theme="light"` and `"dark"`).
+3. One bold element and at most one filled primary button per screen.
+4. Vietnamese text with marks renders without clipping.
+5. Keyboard: every control reachable, focus visible.

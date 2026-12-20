@@ -1,0 +1,56 @@
+  /* Indicator: puts a Badge, a Status dot or a Tag on an edge or corner of something else. Wrap both:
+     <span class="vui-indicator">
+       <button class="vui-btn" data-variant="secondary" type="button">Tin họ<span class="vui-sr-only">, 3 tin mới</span></button>
+       <span class="vui-indicator-item vui-badge" aria-hidden="true">3</span>
+     </span>
+     data-placement: top-start | top | top-end (default) | middle-start | middle-end | bottom-start | bottom | bottom-end.
+     The item comes after in reading order and lets clicks through to what it sits on. On a button, put its words
+     in the button and hide the item; elsewhere give it words (vui-sr-only). */
+  .vui-indicator {
+    position: relative;
+    display: inline-flex;
+    inline-size: fit-content;
+  }
+  .vui-indicator > .vui-indicator-item {
+    --vui-indicator-x: 50%;
+    --vui-indicator-y: -50%;
+    position: absolute;
+    z-index: var(--vui-layer-raised);
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    translate: var(--vui-indicator-x) var(--vui-indicator-y);
+    pointer-events: none;
+    box-shadow: 0 0 0 2px var(--vui-focus-gap);
+    white-space: nowrap;
+  }
+  .vui-indicator > .vui-indicator-item:dir(rtl) {
+    --vui-indicator-x: -50%;
+  }
+  .vui-indicator > .vui-indicator-item[data-placement$='start'] {
+    inset-inline: 0 auto;
+    --vui-indicator-x: -50%;
+  }
+  .vui-indicator > .vui-indicator-item[data-placement$='start']:dir(rtl) {
+    --vui-indicator-x: 50%;
+  }
+  .vui-indicator > .vui-indicator-item:is([data-placement='top'], [data-placement='bottom']) {
+    inset-inline: 50% auto;
+    --vui-indicator-x: -50%;
+  }
+  .vui-indicator > .vui-indicator-item:is([data-placement='top'], [data-placement='bottom']):dir(rtl) {
+    --vui-indicator-x: 50%;
+  }
+  .vui-indicator > .vui-indicator-item[data-placement^='middle'] {
+    inset-block-start: 50%;
+  }
+  .vui-indicator > .vui-indicator-item[data-placement^='bottom'] {
+    inset-block: auto 0;
+    --vui-indicator-y: 50%;
+  }
+  /* A Status on an edge: just its tile, ringed by the surface */
+  .vui-indicator > .vui-status.vui-indicator-item {
+    box-shadow: none;
+  }
+  .vui-indicator > .vui-status.vui-indicator-item > .vui-status-dot {
+    box-shadow: 0 0 0 2px var(--vui-focus-gap);
+  }

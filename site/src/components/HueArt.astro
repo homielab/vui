@@ -1,0 +1,180 @@
+---
+// One small picture per primitive hue: where the colour comes from.
+// Painted only with that hue's own scale (and paper), so each tile reads
+// as a swatch and a story at once.
+interface Props {
+  hue: 'ngoc' | 'then' | 'son' | 'vang' | 'lua' | 'cham' | 'sen' | 'gach' | 'bich'
+  label?: string
+}
+const { hue, label } = Astro.props
+const c = (step: number | string, h: string = hue) => `var(--vui-color-${h}-${step})`
+---
+
+<svg viewBox='0 0 240 150' class='hue-art' role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
+  {
+    hue === 'ngoc' && (
+      <g>
+        <rect width='240' height='150' fill={c(100)} />
+        <rect y='112' width='240' height='38' fill={c(200)} />
+        {/* Lý dynasty celadon bowl with lotus-petal relief */}
+        <path d='M58 62 Q120 58 182 62 Q178 104 138 116 L102 116 Q62 104 58 62 Z' fill={c(300)} />
+        <path d='M58 62 Q120 58 182 62 Q120 72 58 62 Z' fill={c(500)} />
+        <path d='M62 70 Q120 80 178 70' fill='none' stroke={c(200)} stroke-width='2' />
+        {[78, 94, 110, 126, 142, 158].map((x) => (
+          <path d={`M${x} 76 Q${x + 8} 98 ${x + 4} 110`} fill='none' stroke={c(400)} stroke-width='2' stroke-linecap='round' />
+        ))}
+        <rect x='100' y='116' width='40' height='8' rx='2' fill={c(500)} />
+        <path d='M84 90 l6 -4 M150 96 l-5 -5 M122 104 l4 -6' stroke={c(500)} stroke-width='1' />
+        <circle cx='196' cy='34' r='10' fill={c(50)} />
+      </g>
+    )
+  }
+  {
+    hue === 'then' && (
+      <g>
+        <rect width='240' height='150' fill={c(800)} />
+        {/* Lacquer box with gold inlay and eggshell */}
+        <rect x='50' y='52' width='140' height='70' rx='6' fill={c(950)} />
+        <rect x='44' y='36' width='152' height='26' rx='6' fill={c(900)} />
+        <rect x='50' y='42' width='140' height='14' rx='3' fill='none' stroke={c(300, 'vang')} stroke-width='1.5' />
+        <path d='M60 92 Q90 72 120 92 T180 92' fill='none' stroke={c(300, 'vang')} stroke-width='2' />
+        <path d='M60 104 Q90 84 120 104 T180 104' fill='none' stroke={c(500, 'vang')} stroke-width='1.2' />
+        {[[72, 70], [84, 76], [96, 68], [150, 72], [162, 66], [168, 78]].map(([x, y]) => (
+          <rect x={x} y={y} width='5' height='4' fill={c(50)} transform={`rotate(${x % 30} ${x} ${y})`} />
+        ))}
+        <circle cx='120' cy='49' r='4' fill={c(300, 'vang')} />
+      </g>
+    )
+  }
+  {
+    hue === 'son' && (
+      <g>
+        <rect width='240' height='150' fill={c(50)} />
+        {/* A family seal and its stamp */}
+        <g transform='rotate(-5 92 80)'>
+          <rect x='52' y='40' width='80' height='80' rx='4' fill={c(600)} />
+          <rect x='60' y='48' width='64' height='64' rx='2' fill='none' stroke={c(50)} stroke-width='3' />
+          <path d='M74 64 h36 M92 64 v34 M76 82 h32 M78 98 h28' stroke={c(50)} stroke-width='5' stroke-linecap='square' />
+        </g>
+        <rect x='160' y='70' width='34' height='50' rx='4' fill={c(800)} />
+        <rect x='156' y='112' width='42' height='12' rx='2' fill={c(700)} />
+        <circle cx='177' cy='62' r='12' fill={c(900)} />
+        <circle cx='214' cy='34' r='5' fill={c(300)} />
+        <circle cx='30' cy='128' r='3' fill={c(300)} />
+      </g>
+    )
+  }
+  {
+    hue === 'vang' && (
+      <g>
+        <rect width='240' height='150' fill={c(950)} />
+        {/* Sheets of gold leaf, slightly crumpled, and their glow */}
+        <circle cx='120' cy='75' r='56' fill={c(900)} />
+        <path d='M70 52 L118 44 L124 92 L76 100 Z' fill={c(500)} />
+        <path d='M100 40 L152 46 L146 96 L96 90 Z' fill={c(300)} />
+        <path d='M128 60 L178 66 L170 112 L122 104 Z' fill={c(200)} />
+        <path d='M100 40 L126 70 L96 90' fill='none' stroke={c(100)} stroke-width='1.5' />
+        <path d='M128 60 L150 86 L122 104' fill='none' stroke={c(400)} stroke-width='1.5' />
+        {[[52, 120], [190, 40], [200, 120], [40, 36]].map(([x, y]) => (
+          <path d={`M${x} ${y - 5} L${x + 2} ${y} L${x} ${y + 5} L${x - 2} ${y} Z`} fill={c(300)} />
+        ))}
+      </g>
+    )
+  }
+  {
+    hue === 'lua' && (
+      <g>
+        <rect width='240' height='150' fill={c(50)} />
+        {/* Terraced rice fields on a hillside */}
+        <path d='M0 60 Q60 40 120 52 T240 44 V150 H0 Z' fill={c(200)} />
+        <path d='M0 80 Q70 62 130 74 T240 66 V150 H0 Z' fill={c(300)} />
+        <path d='M0 100 Q60 84 120 96 T240 88 V150 H0 Z' fill={c(500)} />
+        <path d='M0 120 Q70 106 130 116 T240 110 V150 H0 Z' fill={c(700)} />
+        {[40, 56, 72, 168, 184, 200].map((x) => (
+          <path d={`M${x} 146 Q${x + 2} 128 ${x + 10} 118`} fill='none' stroke={c(900)} stroke-width='2' stroke-linecap='round' />
+        ))}
+        <circle cx='196' cy='26' r='12' fill={c(100)} />
+      </g>
+    )
+  }
+  {
+    hue === 'cham' && (
+      <g>
+        <rect width='240' height='150' fill={c(50)} />
+        {/* Indigo-dyed cloth on a line, and a blue-and-white plate */}
+        <path d='M10 22 H150' stroke={c(800)} stroke-width='2' />
+        <path d='M22 22 H86 V120 Q70 112 54 120 Q38 112 22 120 Z' fill={c(700)} />
+        <path d='M30 22 V112 M46 22 V116 M62 22 V112 M78 22 V116' stroke={c(800)} stroke-width='1.5' />
+        <path d='M94 22 H140 V100 Q126 94 117 100 Q108 94 94 100 Z' fill={c(500)} />
+        <circle cx='184' cy='96' r='40' fill={c(100)} />
+        <circle cx='184' cy='96' r='40' fill='none' stroke={c(700)} stroke-width='3' />
+        <circle cx='184' cy='96' r='30' fill='none' stroke={c(500)} stroke-width='1.5' />
+        <path d='M164 104 Q174 84 184 98 T204 92' fill='none' stroke={c(700)} stroke-width='3' stroke-linecap='round' />
+        <circle cx='184' cy='96' r='4' fill={c(700)} />
+      </g>
+    )
+  }
+  {
+    hue === 'sen' && (
+      <g>
+        <rect width='240' height='150' fill={c(50)} />
+        <rect y='112' width='240' height='38' fill={c(100)} />
+        {/* A lotus rising from the pond */}
+        <ellipse cx='60' cy='120' rx='40' ry='10' fill={c(700)} opacity='0.35' />
+        <path d='M120 116 V96' stroke={c(800)} stroke-width='3' />
+        <path d='M120 96 C110 76 110 56 120 36 C130 56 130 76 120 96 Z' fill={c(500)} />
+        <path d='M120 96 C98 92 86 74 84 54 C100 60 114 76 120 96 Z' fill={c(300)} />
+        <path d='M120 96 C142 92 154 74 156 54 C140 60 126 76 120 96 Z' fill={c(300)} />
+        <path d='M120 96 C96 98 78 88 70 72 C88 72 108 82 120 96 Z' fill={c(200)} />
+        <path d='M120 96 C144 98 162 88 170 72 C152 72 132 82 120 96 Z' fill={c(200)} />
+        <path d='M120 36 C126 52 126 70 120 90' fill='none' stroke={c(700)} stroke-width='1.5' />
+        <ellipse cx='186' cy='124' rx='30' ry='8' fill={c(700)} opacity='0.35' />
+      </g>
+    )
+  }
+  {
+    hue === 'gach' && (
+      <g>
+        <rect width='240' height='150' fill={c(100)} />
+        {/* Fired-brick courses and an arch, as in old kilns and Cham towers */}
+        {Array.from({ length: 6 }, (_, row) =>
+          Array.from({ length: 7 }, (_, i) => (
+            <rect
+              x={(row % 2 ? -18 : 0) + i * 36 + 2}
+              y={40 + row * 18}
+              width='32'
+              height='14'
+              rx='1'
+              fill={c([500, 600, 700, 600, 500, 700][(row + i) % 6])}
+            />
+          ))
+        )}
+        <path d='M96 150 V104 Q120 74 144 104 V150 Z' fill={c(900)} />
+        <path d='M104 150 V108 Q120 88 136 108 V150 Z' fill={c(300)} opacity='0.5' />
+        <rect y='26' width='240' height='10' fill={c(800)} />
+      </g>
+    )
+  }
+  {
+    hue === 'bich' && (
+      <g>
+        <rect width='240' height='150' fill={c(50)} />
+        {/* A jade bangle over a river */}
+        <path d='M0 112 Q40 100 80 112 T160 112 T240 112 V150 H0 Z' fill={c(300)} />
+        <path d='M0 126 Q40 114 80 126 T160 126 T240 126 V150 H0 Z' fill={c(500)} />
+        <circle cx='120' cy='68' r='42' fill='none' stroke={c(500)} stroke-width='18' />
+        <path d='M86 46 A42 42 0 0 1 150 40' fill='none' stroke={c(200)} stroke-width='6' stroke-linecap='round' />
+        <path d='M96 102 A42 42 0 0 0 158 86' fill='none' stroke={c(700)} stroke-width='6' stroke-linecap='round' />
+      </g>
+    )
+  }
+</svg>
+
+<style>
+  .hue-art {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--vui-radius-md) var(--vui-radius-md) 0 0;
+  }
+</style>

@@ -1,0 +1,55 @@
+---
+title: "Checkbox"
+description: "Checkbox cho lựa chọn có hoặc không, lưu cùng biểu mẫu, kèm gợi ý và thông báo lỗi."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Lựa chọn có hoặc không, lưu cùng biểu mẫu.
+
+<Preview stack code={`<label class="vui-check"><input class="vui-checkbox" type="checkbox" checked> <span>Nhận thông báo ngày giỗ</span></label>
+<div class="vui-check-item">
+  <label class="vui-check"><input class="vui-checkbox" type="checkbox" aria-describedby="nam-am-hint"> <span>Hiện năm âm lịch</span></label>
+  <div class="vui-check-hint" id="nam-am-hint">Bên cạnh năm dương lịch trong cây gia phả.</div>
+</div>
+<label class="vui-check"><input class="vui-checkbox" type="checkbox" disabled> <span>Đồng bộ với Google Calendar (sắp có)</span></label>
+<div class="vui-check-item" data-invalid>
+  <label class="vui-check"><input class="vui-checkbox" type="checkbox" required aria-invalid="true" aria-describedby="dong-y-error"> <span>Tôi đã đọc quy ước của dòng họ</span></label>
+  <div class="vui-hint" id="dong-y-error">Đánh dấu ô này để gửi yêu cầu tham gia.</div>
+</div>`} />
+
+### Cỡ lớn
+
+`data-size="lg"` trên ô checkbox: ô 24px, dấu tích lớn theo (12 → 14px), cho màn hình cảm ứng. Chữ của nhãn giữ nguyên cỡ; cả nhãn vẫn là vùng bấm.
+
+<Preview stack code={`<label class="vui-check"><input class="vui-checkbox" data-size="lg" type="checkbox" checked> <span>Nhận thông báo ngày giỗ</span></label>
+<label class="vui-check"><input class="vui-checkbox" data-size="lg" type="checkbox"> <span>Cho họ hàng xem số điện thoại</span></label>`} />
+
+## Hướng dẫn
+
+- Dùng khi lựa chọn chỉ có hiệu lực lúc bấm Lưu. Có hiệu lực ngay thì dùng Switch.
+- Nhãn là chữ, bấm được, nói rõ điều sẽ xảy ra khi chọn. Không viết dạng phủ định ("Không gửi…").
+- Trạng thái dở dang (`indeterminate`) cho ô "chọn tất cả" khi chỉ một phần được chọn.
+- Dòng phụ (`.vui-check-hint`) và câu lỗi (`.vui-hint`) nằm ngoài `<label>`, trong `.vui-check-item`, nối với ô bằng `aria-describedby`: trình đọc màn hình đọc nhãn làm tên, dòng phụ làm mô tả.
+- Lỗi: `data-invalid` trên `.vui-check-item` và `aria-invalid="true"` trên ô; câu lỗi có dấu cảnh báo, không chỉ đổi màu viền. Khi script chèn câu lỗi, thêm `role="alert"` (`Checkbox` của React tự làm).
+- Ô 20px, vùng bấm cả dòng nhãn. Đánh dấu đỏ son, đạt 3:1 với nền.
+- Ô có góc đầu đao nhỏ và giữ dấu tích: ở cỡ 20px dấu tích dễ nhận ra hơn hoa thị.
+
+## React
+
+```tsx
+import { Checkbox } from '@/components/ui/checkbox'
+
+<Checkbox label='Hiện năm âm lịch' hint='Bên cạnh năm dương lịch.' name='lunar' />
+<Checkbox label='Chọn tất cả' indeterminate checked={false} onChange={toggleAll} />
+<Checkbox label='Tôi đã đọc quy ước của dòng họ' required error={errors.agree} />
+```
+
+Props của `<input>` (kể cả `ref`, `className`) tới thẳng ô checkbox; `fieldClassName` cho phần tử ngoài cùng.
+
+`size='lg'` cho ô 24px.
+
+Cài: `npx shadcn add @vui/checkbox`. Xem [React](/react/).
+
+<PropsTable name="checkbox" />

@@ -1,0 +1,116 @@
+/* VUI for Tailwind CSS v4 (4.0 or newer; tested with 4.3).
+ *
+ *   @layer theme, base, vui, components, utilities;
+ *   @import 'tailwindcss';
+ *   @import '@homielab/vui/vui.css';
+ *   @import '@homielab/vui/tailwind.css';
+ *
+ * The first line puts VUI's layers below Tailwind's utilities, so a utility
+ * class on a VUI component (`vui-btn px-8`) wins without !important.
+ *
+ * Every key below uses a Tailwind namespace with the VUI token's own name
+ * (rounded-md = --vui-radius-md, text-body = --vui-font-size-body), so
+ * utilities and components share one scale. `inline` writes the --vui-*
+ * variable into each utility, so it follows the theme. `dark:` follows
+ * <html data-theme="dark">.
+ *
+ * Tokens without a Tailwind namespace: use the variable directly, e.g.
+ * p-(--vui-space-5), duration-(--vui-duration-fast), z-(--vui-layer-overlay),
+ * opacity-(--vui-opacity-pattern-quiet). The space scale (4, 8, 12, 16, 24,
+ * 32, 48, 64 px) is not mapped to --spacing-*: its steps differ from
+ * Tailwind's (p-5 would turn 24px), which would change every p-*, m-*, gap-*.
+ */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@theme inline {
+  --color-canvas: var(--vui-color-bg-canvas);
+  --color-raised: var(--vui-color-bg-raised);
+  --color-sunken: var(--vui-color-bg-sunken);
+  --color-line: var(--vui-color-border-default);
+  --color-line-strong: var(--vui-color-border-strong);
+  --color-ink: var(--vui-color-text-default);
+  --color-ink-muted: var(--vui-color-text-muted);
+  --color-primary: var(--vui-color-primary-default);
+  --color-primary-hover: var(--vui-color-primary-hover);
+  --color-on-primary: var(--vui-color-primary-on);
+  --color-primary-soft: var(--vui-color-primary-soft);
+  --color-accent: var(--vui-color-accent-default);
+  --color-accent-hover: var(--vui-color-accent-hover);
+  --color-on-accent: var(--vui-color-accent-on);
+  --color-accent-soft: var(--vui-color-accent-soft);
+  --color-gold: var(--vui-color-gold);
+  --color-success: var(--vui-color-success-default);
+  --color-success-soft: var(--vui-color-success-soft);
+  --color-info: var(--vui-color-info-default);
+  --color-info-soft: var(--vui-color-info-soft);
+  --color-highlight: var(--vui-color-highlight-default);
+  --color-highlight-soft: var(--vui-color-highlight-soft);
+  --color-danger: var(--vui-color-danger-default);
+  --color-danger-soft: var(--vui-color-danger-soft);
+  --color-focus: var(--vui-color-focus);
+  --color-snow: var(--vui-color-snow);
+  --color-scrim: var(--vui-color-scrim);
+  /* charts: fill-chart-1 … fill-chart-8, bg-chart-seq-1 … 5, bg-chart-div-1 … 5 */
+  --color-chart-1: var(--vui-color-chart-1);
+  --color-chart-2: var(--vui-color-chart-2);
+  --color-chart-3: var(--vui-color-chart-3);
+  --color-chart-4: var(--vui-color-chart-4);
+  --color-chart-5: var(--vui-color-chart-5);
+  --color-chart-6: var(--vui-color-chart-6);
+  --color-chart-7: var(--vui-color-chart-7);
+  --color-chart-8: var(--vui-color-chart-8);
+  --color-chart-seq-1: var(--vui-color-chart-seq-1);
+  --color-chart-seq-2: var(--vui-color-chart-seq-2);
+  --color-chart-seq-3: var(--vui-color-chart-seq-3);
+  --color-chart-seq-4: var(--vui-color-chart-seq-4);
+  --color-chart-seq-5: var(--vui-color-chart-seq-5);
+  --color-chart-div-1: var(--vui-color-chart-div-1);
+  --color-chart-div-2: var(--vui-color-chart-div-2);
+  --color-chart-div-3: var(--vui-color-chart-div-3);
+  --color-chart-div-4: var(--vui-color-chart-div-4);
+  --color-chart-div-5: var(--vui-color-chart-div-5);
+
+  --font-sans: var(--vui-font-family-sans);
+  --font-display: var(--vui-font-family-display);
+  --font-mono: var(--vui-font-family-mono);
+
+  --font-weight-regular: var(--vui-font-weight-regular);
+  --font-weight-medium: var(--vui-font-weight-medium);
+  --font-weight-semibold: var(--vui-font-weight-semibold);
+  --font-weight-bold: var(--vui-font-weight-bold);
+
+  /* text-display-xl … text-label: size with its line height */
+  --text-display-xl: var(--vui-font-size-display-xl);
+  --text-display-xl--line-height: var(--vui-font-line-height-tight);
+  --text-display: var(--vui-font-size-display);
+  --text-display--line-height: var(--vui-font-line-height-tight);
+  --text-title: var(--vui-font-size-title);
+  --text-title--line-height: var(--vui-font-line-height-tight);
+  --text-heading: var(--vui-font-size-heading);
+  --text-heading--line-height: var(--vui-font-line-height-tight);
+  --text-body-lg: var(--vui-font-size-body-lg);
+  --text-body-lg--line-height: var(--vui-font-line-height-normal);
+  --text-body: var(--vui-font-size-body);
+  --text-body--line-height: var(--vui-font-line-height-normal);
+  --text-small: var(--vui-font-size-small);
+  --text-small--line-height: var(--vui-font-line-height-normal);
+  --text-label: var(--vui-font-size-label);
+  --text-label--line-height: var(--vui-font-line-height-normal);
+
+  --leading-tight: var(--vui-font-line-height-tight);
+  --leading-normal: var(--vui-font-line-height-normal);
+  --leading-relaxed: var(--vui-font-line-height-relaxed);
+
+  --radius-sm: var(--vui-radius-sm);
+  --radius-md: var(--vui-radius-md);
+  --radius-lg: var(--vui-radius-lg);
+  --radius-pill: var(--vui-radius-pill);
+  --radius-seal: var(--vui-radius-seal);
+
+  --shadow-sm: var(--vui-shadow-sm);
+  --shadow-md: var(--vui-shadow-md);
+
+  /* h-control-md, min-h-control-md, size-control-sm: control heights */
+  --spacing-control-sm: var(--vui-size-control-sm);
+  --spacing-control-md: var(--vui-size-control-md);
+  --spacing-control-lg: var(--vui-size-control-lg);

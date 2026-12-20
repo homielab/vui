@@ -1,0 +1,133 @@
+---
+title: "Command"
+description: "Bảng lệnh mở bằng ⌘K / Ctrl+K: gõ vài chữ, không cần dấu, rồi Enter để chạy lệnh."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Command (bảng lệnh) không có hiện vật riêng: nó là một [Dialog](/components/dialog/), có đường mái trên đỉnh, góc đầu đao lấy từ [Mái đình](/origins/#mái-đình-thành-hình-dáng-component), ô tìm có thanh xà dày ở mép dưới như [Input](/components/input/), mỗi dòng là một dòng của [Dropdown menu](/components/dropdown-menu/). Người quen bàn phím mở nó bằng ⌘K (Mac) hoặc Ctrl+K, gõ vài chữ rồi Enter, khỏi tìm nút trong menu. Gõ không dấu vẫn ra: "ha noi" tìm thấy "Hà Nội".
+
+<Preview stack code={`<div class="vui-command-demo">
+  <button class="vui-btn" data-variant="secondary" type="button">Mở bảng lệnh</button>
+  <p>Đã chạy: <output>chưa có</output></p>
+  <dialog class="vui-dialog vui-command" aria-label="Bảng lệnh">
+    <div class="vui-command-search">
+      <input class="vui-command-input" role="combobox" aria-expanded="true" aria-controls="lenh" aria-autocomplete="list" aria-label="Tìm lệnh" placeholder="Gõ lệnh hoặc tên cần tìm…" autocomplete="off">
+    </div>
+    <div class="vui-command-list" id="lenh" role="listbox" aria-label="Lệnh">
+      <div role="group" aria-labelledby="lenh-nhom-1">
+        <div class="vui-menu-label" id="lenh-nhom-1">Gia phả</div>
+        <div class="vui-menu-item vui-command-item" role="option" id="lenh-them">Thêm người vào cây <span class="vui-menu-shortcut vui-command-shortcut"><kbd class="vui-kbd">Ctrl</kbd><kbd class="vui-kbd">N</kbd></span></div>
+        <div class="vui-menu-item vui-command-item" role="option" id="lenh-gio" data-keywords="ngày giỗ âm lịch">Ghi ngày giỗ</div>
+        <div class="vui-menu-item vui-command-item" role="option" id="lenh-in">In cây gia phả <span class="vui-menu-shortcut vui-command-shortcut"><kbd class="vui-kbd">Ctrl</kbd><kbd class="vui-kbd">P</kbd></span></div>
+      </div>
+      <div role="group" aria-labelledby="lenh-nhom-2">
+        <div class="vui-menu-label" id="lenh-nhom-2">Tìm chi họ</div>
+        <div class="vui-menu-item vui-command-item" role="option" id="lenh-hn">Chi họ ở Hà Nội</div>
+        <div class="vui-menu-item vui-command-item" role="option" id="lenh-hue" data-keywords="cố đô">Chi họ ở Huế</div>
+        <div class="vui-menu-item vui-command-item" role="option" id="lenh-pt" data-keywords="đất tổ">Chi họ ở Phú Thọ</div>
+      </div>
+    </div>
+    <p class="vui-command-empty" hidden>Không thấy lệnh nào</p>
+    <div class="vui-command-hints" aria-hidden="true">
+      <span><kbd class="vui-kbd">↑</kbd><kbd class="vui-kbd">↓</kbd> chọn</span>
+      <span><kbd class="vui-kbd">Enter</kbd> chạy</span>
+      <span><kbd class="vui-kbd">Esc</kbd> đóng</span>
+    </div>
+  </dialog>
+</div>`} script={`const fold = (text) => text.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase()
+for (const demo of document.querySelectorAll('.vui-command-demo')) {
+  const dialog = demo.querySelector('dialog')
+  const input = dialog.querySelector('[role="combobox"]')
+  const options = [...dialog.querySelectorAll('[role="option"]')]
+  const visible = () => options.filter((o) => !o.hidden)
+  const highlight = (option) => {
+    for (const o of options) {
+      o.setAttribute('aria-selected', String(o === option))
+      o.toggleAttribute('data-highlighted', o === option)
+    }
+    if (option) {
+      input.setAttribute('aria-activedescendant', option.id)
+      option.scrollIntoView({ block: 'nearest' })
+    } else input.removeAttribute('aria-activedescendant')
+  }
+  const filter = () => {
+    const query = fold(input.value.trim())
+    for (const o of options) o.hidden = !fold(o.firstChild.textContent + ' ' + (o.dataset.keywords || '')).includes(query)
+    for (const group of dialog.querySelectorAll('[role="group"]')) group.hidden = !group.querySelector('[role="option"]:not([hidden])')
+    dialog.querySelector('.vui-command-empty').hidden = visible().length > 0
+    highlight(visible()[0])
+  }
+  const run = (option) => {
+    demo.querySelector('output').value = option.firstChild.textContent.trim()
+    dialog.close()
+  }
+  demo.querySelector('button').addEventListener('click', () => {
+    input.value = ''
+    filter()
+    dialog.showModal()
+  })
+  input.addEventListener('input', filter)
+  input.addEventListener('keydown', (event) => {
+    const list = visible()
+    const at = list.findIndex((o) => o.hasAttribute('data-highlighted'))
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault()
+      const step = event.key === 'ArrowDown' ? 1 : -1
+      highlight(list[Math.min(Math.max(at + step, 0), list.length - 1)])
+    } else if (event.key === 'Enter' && list[at]) {
+      event.preventDefault()
+      run(list[at])
+    }
+  })
+  for (const o of options) o.addEventListener('click', () => run(o))
+}`} />
+
+Trang này không mở bằng Ctrl+K vì phím đó đã mở ô tìm của trang docs. Trong app của bạn, thêm vào script trên:
+
+```js
+addEventListener('keydown', (event) => {
+  const mac = /Mac|iPhone|iPad/.test(navigator.platform)
+  if (event.key.toLowerCase() === 'k' && (mac ? event.metaKey : event.ctrlKey)) {
+    event.preventDefault()
+    document.querySelector('.vui-command-demo button').click()
+  }
+})
+```
+
+## Hướng dẫn
+
+- Bàn phím theo mẫu combobox + listbox của APG: focus luôn ở ô tìm, ↓ ↑ chuyển dòng được tô (`aria-activedescendant`), Enter chạy dòng ấy, Esc đóng và focus về chỗ cũ. Dòng đầu được tô sẵn, nên gõ rồi Enter là chạy.
+- Lọc bỏ qua hoa thường và dấu tiếng Việt, đọc cả nhãn lẫn từ khoá thêm (`data-keywords` ở bản HTML, `keywords` ở React): "co do" ra "Chi họ ở Huế".
+- Bảng lệnh là lối tắt, không thay menu: mọi lệnh trong đó vẫn phải có nút hoặc mục menu ở đâu đó cho người dùng chuột hay màn hình cảm ứng. Có thêm một nút mở (như trên) để người không biết phím tắt cũng thấy.
+- Phím tắt in bên phải dòng (`.vui-menu-shortcut` với [Kbd](/components/kbd/)) chỉ để chỉ cho người dùng; tự gắn phím ấy trong app.
+- Tên nhóm ngắn (Gia phả, Tìm chi họ), mỗi nhóm vài dòng, lệnh viết bằng động từ: "Thêm người vào cây", không phải "Người mới".
+- Kết quả tải từ máy chủ: báo "Đang tải…" trong lúc chờ, "Không thấy lệnh nào" khi không có gì; cả hai được đọc lên.
+
+## React
+
+```tsx
+import { Button } from '@/components/ui/button'
+import { Command, CommandTrigger } from '@/components/ui/command'
+
+const lenh = [
+  { value: 'them', label: 'Thêm người vào cây', group: 'Gia phả', shortcut: ['Ctrl', 'N'], onSelect: moFormThem },
+  { value: 'gio', label: 'Ghi ngày giỗ', group: 'Gia phả', keywords: ['âm lịch'] },
+  { value: 'ha-noi', label: 'Chi họ ở Hà Nội', group: 'Tìm chi họ' },
+  { value: 'hue', label: 'Chi họ ở Huế', group: 'Tìm chi họ', keywords: ['cố đô'] }
+]
+
+<Command items={lenh} onSelect={(item) => router.push('/' + item.value)}>
+  <CommandTrigger render={<Button variant='secondary' />}>Mở bảng lệnh</CommandTrigger>
+</Command>
+```
+
+- Dựng trên Dialog và Autocomplete của Base UI; ⌘K / Ctrl+K mở và đóng (`hotkey='k'`, `hotkey={null}` để tắt). `open` / `defaultOpen` / `onOpenChange` để tự điều khiển.
+- `items`: mảng `{ value, label, group?, keywords?, shortcut?, icon?, disabled?, onSelect? }`. Nhóm theo `group`, giữ thứ tự xuất hiện. Chọn một dòng thì chạy `onSelect` của dòng, rồi `onSelect` của Command, rồi đóng; mở lại thì ô tìm trống.
+- Tải kết quả theo chữ gõ: `query` / `onQueryChange` cho chữ trong ô, `loading` khi đang chờ. `filter={(item, query) => …}` để tự lọc; mặc định là `matchCommand` (xuất kèm).
+- `placeholder`; `labels={{ title, input, empty, loading, hints }}` để đổi chữ (`hints: null` bỏ dòng gợi ý phím); `className` cho hộp.
+
+Cài: `npx shadcn add @vui/command`. Xem [React](/react/).
+
+<PropsTable name="command" />

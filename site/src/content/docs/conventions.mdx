@@ -1,0 +1,109 @@
+---
+title: "Quy ước của component"
+description: "Cách mọi component của Vietnam UI đặt tên class, biến thể, trạng thái và prop React, để component mới khớp với phần còn lại."
+---
+
+Mọi component theo cùng vài quy tắc. Biết một lần là đoán được markup của component chưa từng dùng; khi tự viết component mới thì làm theo đúng như vậy.
+
+## Class
+
+- Một khối là `vui-<khối>`: `vui-card`, `vui-dialog`, `vui-nav-menu`.
+- Một phần của nó là `vui-<khối>-<phần>`: `vui-card-title`, `vui-dialog-actions`, `vui-nav-menu-item`.
+- Không có class cho biến thể hay trạng thái: đó là thuộc tính (bên dưới).
+- Tất cả nằm trong `@layer vui.components`, nên CSS của bạn thắng mà không cần `!important`.
+
+## Biến thể: `data-*`
+
+| Thuộc tính | Giá trị | Ghi chú |
+| --- | --- | --- |
+| `data-size` | `sm`, `lg` | Không có thuộc tính là cỡ giữa (control 40px). Đặt trên chính control: `.vui-btn`, `.vui-input`, `.vui-select`, `.vui-checkbox`… |
+| `data-tone` | xem [Tone](#tone) | Không có thuộc tính là tone mặc định của component. |
+| `data-orientation` | `horizontal`, `vertical` | |
+| `data-status` | `done`, `current`, `danger` | Một bước hay một mục đã tới đâu. |
+| `data-variant` | tên riêng từng component (`primary`, `quiet`, `plain`, `inline`…) | Một dáng khác của cùng một thứ. |
+| `data-icon` | không có giá trị | Nút chỉ có icon: vuông, bắt buộc `aria-label`. |
+| `data-side`, `data-align` | `start`, `end`, `top`, `bottom`… | Nằm ở đâu. `start` / `end` theo chiều viết. |
+
+## Trạng thái: thuộc tính gốc và ARIA
+
+Trạng thái là thuộc tính mà trình duyệt và trình đọc màn hình vốn đã hiểu; CSS đọc đúng thuộc tính đó, nên hình và nghĩa không lệch nhau.
+
+| Trạng thái | Markup |
+| --- | --- |
+| Tắt | `disabled`; `aria-disabled="true"` cho thứ không nhận `disabled` (link) |
+| Lỗi | `aria-invalid="true"` trên control (cả `:user-invalid`); `data-invalid` trên `.vui-field` hoặc `.vui-fieldset` bọc ngoài, biến `.vui-hint` của nó thành dòng lỗi |
+| Trang hay bước hiện tại | `aria-current="page"` / `"step"` |
+| Được chọn, đang nhấn, đã tích | `aria-selected`, `aria-pressed`, `:checked` |
+| Đang mở | `[open]` trên `<details>` và `<dialog>`, `aria-expanded` trên nút mở thứ khác |
+| Đang bận | `aria-busy="true"` |
+
+Không có `.is-active`, không có `data-state`.
+
+## Tone
+
+Một bộ tên dùng ở mọi nơi:
+
+| Tone | Nghĩa |
+| --- | --- |
+| `neutral` | không mang nghĩa, yên tĩnh |
+| `primary` | đỏ son của thương hiệu: việc chính |
+| `accent` | cảnh báo, thứ cần nhìn |
+| `success` | xong, đang bật, đã đồng bộ |
+| `info` | thông tin trung tính |
+| `highlight` | dịp đặc biệt (Tết, ngày kỷ niệm); không mang trạng thái |
+| `danger` | lỗi, xoá |
+
+Không có `warning` (dùng `accent`), không có `error` (dùng `danger`). Mỗi component chỉ nhận những tone có nghĩa với nó. Màu không bao giờ mang nghĩa một mình: luôn kèm icon hoặc chữ.
+
+## Focus
+
+Focus bàn phím luôn là 2px màu `--vui-color-focus`, theo một trong ba dáng:
+
+| Dáng | CSS | Dùng cho |
+| --- | --- | --- |
+| Viền | `outline: 2px solid var(--vui-color-focus); outline-offset: 2px` | link, chữ, thứ không có nền riêng |
+| Vòng đôi | `box-shadow: 0 0 0 2px var(--vui-focus-gap), 0 0 0 4px var(--vui-color-focus)` kèm `outline: 2px solid transparent` | control có nền: nút, checkbox, công tắc |
+| Viền lùi vào | `outline-offset: -2px` | mục nằm trong khung cắt: mục menu, tab, link điều hướng |
+
+Ô nhập (Input, Select, Textarea) đặt viền ngay trên đường viền của ô (`outline-offset: 0`). Khi control không nằm trên nền trang, đặt `--vui-focus-gap` bằng màu bề mặt bên dưới nó. Ở chế độ forced colors (tương phản cao của Windows) mọi vòng focus là màu `Highlight` của hệ thống.
+
+## Mọi file CSS
+
+- Màu, cỡ, góc và lớp lấy từ token: không hex, radius hay `z-index` viết tay.
+- Chỉ thuộc tính logic (`margin-inline-start`, `inset-inline-end`), để trang viết từ phải sang trái chạy đúng.
+- Có khối `forced-colors` khi nền hay bóng mang nghĩa, và khối `prefers-reduced-motion` khi có chuyển động.
+
+## Prop React
+
+| Prop | Quy tắc |
+| --- | --- |
+| `size`, `tone`, `orientation` | cùng tên và giá trị với thuộc tính `data-*` |
+| `className` | gộp với class của component; các prop còn lại và `ref` đi tới phần tử gốc |
+| `fieldClassName` | class của khung bọc, khi component vẽ cả nhãn và ghi chú quanh control (`.vui-field`). Khung bọc khác thì prop mang tên khung đó: `wrapClassName` (Table, FAB), `anchorClassName` (Badge) |
+| `render` | thay phần tử bằng của bạn, như link của router: `<Link render={<NextLink href='/' />}>` |
+| `onChange` | ở component là một input gốc (Input, Textarea, Select, Checkbox, Switch): sự kiện gốc |
+| `onValueChange` | ở control ghép (RadioGroup, Rating, Calendar): giá trị mới. RadioGroup, Rating và Slider nhận cả `onChange`; Switch có thêm `onCheckedChange` |
+| `label`, `hint`, `error` | nhãn của trường, ghi chú, và lỗi thay cho ghi chú (được đọc lên khi xuất hiện) |
+| `label`, `labels`, `closeLabel`, `moreLabel`… | chữ cho trình đọc màn hình, không hiện trên màn hình |
+
+Các phần đặt tên phẳng (`DialogTitle`, `TabsList`), mỗi file xuất kiểu props của từng component (`DialogTitleProps`), id lấy từ `useId`.
+
+## Mặc định tiếng Việt
+
+Chữ mà component tự viết hay tự đọc ("Đóng", "Đang tải", "và 3 người khác") mặc định là tiếng Việt. Mỗi chữ có prop để đổi: một prop `…Label` cho một cụm, `labels` cho nhiều cụm.
+
+```tsx
+<DialogContent closeLabel='Close'>…</DialogContent>
+<AvatarGroup moreLabel={(n) => `and ${n} others`}>…</AvatarGroup>
+<Pagination labels={{ nav: 'Pages', previous: 'Previous', next: 'Next' }} … />
+```
+
+## Trang docs của một component
+
+Theo thứ tự này, bản tiếng Việt và tiếng Anh giống nhau, cùng ví dụ:
+
+1. Một câu: nó dùng để làm gì.
+2. `<Preview>` chạy thật của bản HTML thuần.
+3. **Hướng dẫn**: khi nào dùng, khi nào không, accessibility, hình dáng.
+4. **React**: dòng import và một ví dụ, rồi ghi chú về prop.
+5. Dòng cài đặt.

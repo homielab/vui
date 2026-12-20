@@ -1,0 +1,71 @@
+---
+title: "Toggle group"
+description: "A joined row of on / off buttons: one choice (a segmented filter) or several."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+The front of many communal houses (đình) is a row of **panel doors** (cửa bức bàn): wooden leaves standing close together across the whole bay, shut on ordinary days, opened one by one or all together for a festival. A toggle group is such a row: buttons side by side in a [Join](/en/components/join/), and the one that is on turns cinnabar, like a leaf opened onto the yard. The stylised part: the two ends of the row keep the eave corners of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape); real panel doors are square.
+
+### One choice
+
+Plain HTML uses radios sharing one `name`: arrow keys move and pick like any radio group, and the form sends the chosen value.
+
+<Preview stack wide code={`<div class="vui-join vui-toggle-group" role="radiogroup" aria-label="Filter by generation">
+  <label class="vui-toggle"><input type="radio" name="gen" value="all" checked> All</label>
+  <label class="vui-toggle"><input type="radio" name="gen" value="gen-1-3"> Gen 1–3</label>
+  <label class="vui-toggle"><input type="radio" name="gen" value="gen-4-6"> Gen 4–6</label>
+  <label class="vui-toggle"><input type="radio" name="gen" value="gen-7"> Gen 7 on</label>
+</div>
+<div class="vui-join vui-toggle-group" data-size="sm" role="radiogroup" aria-label="Calendar">
+  <label class="vui-toggle"><input type="radio" name="cal" value="lunar" checked> Lunar</label>
+  <label class="vui-toggle"><input type="radio" name="cal" value="solar"> Solar</label>
+</div>`} />
+
+### Several choices
+
+Buttons with `aria-pressed`; a click flips it between `true` and `false`.
+
+<Preview wide code={`<div class="vui-join vui-toggle-group" role="group" aria-label="Show on the family tree">
+  <button class="vui-toggle" type="button" aria-pressed="true">Death anniversary</button>
+  <button class="vui-toggle" type="button" aria-pressed="false">Year of birth</button>
+  <button class="vui-toggle" type="button" aria-pressed="true">Resting place</button>
+</div>`} script={`for (const button of document.querySelectorAll('.vui-toggle[aria-pressed]')) {
+  button.addEventListener('click', () => {
+    button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'))
+  })
+}`} />
+
+## Guidelines
+
+- The group is a `.vui-join` with `.vui-toggle-group`; each button is a `.vui-toggle`. `data-orientation="vertical"` stacks them, `data-size="sm"` makes them 32px tall.
+- One choice: `role="radiogroup"` and `aria-label` on the group, each item a `<label class="vui-toggle">` around an `<input type="radio">`. The radio covers the item but is see-through, so clicks, touch, screen readers and arrow keys all reach the real radio.
+- Several choices: `role="group"` and `aria-label`, each item a `<button aria-pressed>`. Don't change the button's words when it flips; `aria-pressed` already tells its state.
+- An item that is on turns cinnabar (`primary-on` text on `primary-default`): it differs from the others in fill and border, not only text colour.
+- Two to five short choices. More, or long words: use [Radio group](/en/components/radio-group/) or [Select](/en/components/select/). To switch between panels of content, use [Tabs](/en/components/tabs/).
+- High contrast mode: an item that is on takes the system Highlight colour.
+
+## React
+
+```tsx
+import { Toggle, ToggleGroup } from '@/components/ui/toggle-group'
+
+<ToggleGroup aria-label='Filter by generation' defaultValue={['all']}>
+  <Toggle value='all'>All</Toggle>
+  <Toggle value='gen-1-3'>Gen 1–3</Toggle>
+</ToggleGroup>
+
+<ToggleGroup multiple aria-label='Show on the family tree' value={shown} onValueChange={setShown}>
+  <Toggle value='anniversary'>Death anniversary</Toggle>
+  <Toggle value='birth'>Year of birth</Toggle>
+</ToggleGroup>
+```
+
+- Built on Base UI ToggleGroup: each item tells its state with `aria-pressed`. Arrow keys move between items, Space or Enter presses one. When the form must send the value and arrow keys must pick at once, use the HTML version with radios above.
+- `value` / `defaultValue` are always an array of the pressed items' values. `multiple` lets several stay pressed.
+- `size`: `'md'` (default) or `'sm'`. `orientation`: `'horizontal'` or `'vertical'`.
+
+Install: `npx shadcn add @vui/toggle-group`. See [React](/en/react/).
+
+<PropsTable name="toggle-group" lang="en" />

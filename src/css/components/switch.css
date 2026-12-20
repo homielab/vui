@@ -1,0 +1,127 @@
+/* @requires _field */
+  /* Switch: a native checkbox with the switch role.
+     <label class="vui-switch-label"><input class="vui-switch" type="checkbox" role="switch"> Nhắc ngày giỗ</label> */
+  .vui-switch-label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--vui-space-3);
+    color: var(--vui-color-text-default);
+    cursor: pointer;
+  }
+  .vui-switch-label:has(:disabled) {
+    color: var(--vui-color-text-muted);
+    cursor: not-allowed;
+  }
+  .vui-switch {
+    appearance: none;
+    position: relative;
+    flex: none;
+    box-sizing: border-box;
+    inline-size: 44px;
+    block-size: 24px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--vui-mai-radius-sm);
+    background: var(--vui-color-border-strong);
+    cursor: pointer;
+    transition: background-color var(--vui-duration-normal) ease;
+  }
+  .vui-switch:checked {
+    background: var(--vui-color-success-default);
+  }
+  /* The knob */
+  .vui-switch::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 3px;
+    inset-inline-start: 3px;
+    inline-size: 18px;
+    block-size: 18px;
+    border-radius: var(--vui-radius-pill);
+    background: var(--vui-color-bg-raised);
+    box-shadow: var(--vui-shadow-sm);
+    transition: inset-inline-start var(--vui-duration-normal) ease;
+  }
+  /* On: the knob opens into a hoa thị */
+  .vui-switch:checked::before {
+    inset-inline-start: 23px;
+    border-radius: 0;
+    box-shadow: none;
+    rotate: 45deg;
+    -webkit-mask: var(--vui-mai-hoathi) center / 120% no-repeat;
+    mask: var(--vui-mai-hoathi) center / 120% no-repeat;
+  }
+  /* Large: data-size="lg" on the input. 52 × 28px, the knob grown in step (18 → 22px) */
+  .vui-switch[data-size='lg'] {
+    inline-size: 52px;
+    block-size: 28px;
+  }
+  .vui-switch[data-size='lg']::before {
+    inline-size: 22px;
+    block-size: 22px;
+  }
+  .vui-switch[data-size='lg']:checked::before {
+    inset-inline-start: 27px;
+  }
+  .vui-switch:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  /* With a hint or an error: the same wrapper as a checkbox, the second line under the label
+     <div class="vui-check-item"><label class="vui-switch-label">…</label><div class="vui-check-hint" id="…">…</div></div> */
+  .vui-check-item:has(> .vui-switch-label) > :is(.vui-check-hint, .vui-hint) {
+    padding-inline-start: calc(44px + var(--vui-space-3));
+  }
+  .vui-check-item:has(> .vui-switch-label > [data-size='lg']) > :is(.vui-check-hint, .vui-hint) {
+    padding-inline-start: calc(52px + var(--vui-space-3));
+  }
+  .vui-switch:is([aria-invalid='true'], :user-invalid) {
+    outline: 2px solid var(--vui-color-danger-default);
+    outline-offset: 1px;
+  }
+  .vui-switch:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow:
+      0 0 0 2px var(--vui-focus-gap),
+      0 0 0 4px var(--vui-color-focus);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .vui-switch,
+    .vui-switch::before {
+      transition: none;
+    }
+  }
+  /* Windows high contrast: backgrounds are dropped, so draw the parts with system colours */
+  @media (forced-colors: active) {
+    .vui-switch:focus-visible {
+      outline-color: Highlight;
+    }
+    .vui-switch {
+      border: 1px solid ButtonText;
+      background: Canvas;
+    }
+    .vui-switch::before {
+      inset-block-start: 2px;
+      forced-color-adjust: none;
+      background: ButtonText;
+    }
+    .vui-switch:checked {
+      forced-color-adjust: none;
+      background: Highlight;
+    }
+    .vui-switch:checked::before {
+      border-radius: var(--vui-radius-pill);
+      rotate: none;
+      -webkit-mask: none;
+      mask: none;
+      background: HighlightText;
+    }
+    .vui-switch:disabled {
+      border-color: GrayText;
+      opacity: 1;
+    }
+    .vui-switch:disabled::before {
+      background: GrayText;
+    }
+  }

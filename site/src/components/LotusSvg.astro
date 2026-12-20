@@ -1,0 +1,20 @@
+---
+// Hoa sen (src/lotus/lotus.mjs), inline so it takes the theme colours.
+import { lotusSvg } from '../../../src/lotus/lotus.mjs'
+
+interface Props {
+  class?: string
+  animate?: boolean
+  simple?: boolean
+}
+const { class: className = '', animate = false, simple = false } = Astro.props
+const classes = ['vui-lotus', animate && 'vui-lotus-bloom', className].filter(Boolean).join(' ')
+const svg = lotusSvg({
+  ink: 'currentColor',
+  ground: 'var(--vui-lotus-ground)',
+  detail: simple ? 'icon' : 'full',
+  attrs: ` class="${classes}" aria-hidden="true" focusable="false"`
+})
+---
+
+<Fragment set:html={svg} />

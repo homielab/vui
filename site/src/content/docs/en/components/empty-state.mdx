@@ -1,0 +1,53 @@
+---
+title: "Empty state"
+description: "Empty state for a place with no data yet: why it is empty and how to start."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+import { lotusSvg } from '../../../../../../src/lotus/lotus.mjs'
+
+export const lotus = lotusSvg({ ink: 'currentColor', ground: 'var(--vui-lotus-ground)', detail: 'icon', attrs: ' class="vui-lotus" aria-hidden="true"' })
+
+Nothing here yet, and how to start.
+
+<Preview code={`<div class="vui-empty">
+  <div class="vui-empty-art" aria-hidden="true">${lotus}</div>
+  <h3 class="vui-empty-title">Your family tree is empty</h3>
+  <p class="vui-empty-text">"A tree has roots, a river has a source." Start with the earliest ancestor you know.</p>
+  <div class="vui-empty-actions"><button class="vui-btn" data-variant="primary" type="button">Add the first person</button><button class="vui-btn" data-variant="quiet" type="button">Import a file</button></div>
+</div>`} shown={`<div class="vui-empty">
+  <div class="vui-empty-art" aria-hidden="true"><!-- dist/lotus-icon.svg, inline --></div>
+  <h3 class="vui-empty-title">Your family tree is empty</h3>
+  <p class="vui-empty-text">"A tree has roots, a river has a source." Start with the earliest ancestor you know.</p>
+  <div class="vui-empty-actions"><button class="vui-btn" data-variant="primary" type="button">Add the first person</button><button class="vui-btn" data-variant="quiet" type="button">Import a file</button></div>
+</div>`} />
+
+## Guidelines
+
+- Say why it is empty and the first thing to do. One primary button, at most one more.
+- A small lotus (the simple version) is the default art; swap in a motif that suits the content. It is decoration only: `.vui-empty-art` has `aria-hidden="true"`.
+- Proverbs belong here (empty and welcome screens), not in error messages.
+- Empty search results: say what was searched and suggest another way to look.
+- Shape: a short cinnabar roof line above the title (decoration; forced colours drop it).
+
+## React
+
+```tsx
+import { Button } from '@/components/ui/button'
+import { EmptyState } from '@/components/ui/empty-state'
+
+<EmptyState
+  title='Your family tree is empty'
+  description='"A tree has roots, a river has a source." Start with the earliest ancestor you know.'
+  actions={<Button>Add the first person</Button>}
+/>
+```
+
+- `headingLevel` (2, 3 or 4; default 3) sets the title's heading level to fit the page outline.
+- `art` replaces the small lotus (decoration, hidden from screen readers); `null` shows none.
+- It has no words of its own: nothing to translate.
+
+Install: `npx shadcn add @vui/empty-state`. See [React](/en/react/).
+
+<PropsTable name="empty-state" lang="en" />

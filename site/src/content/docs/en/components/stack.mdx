@@ -1,0 +1,58 @@
+---
+title: "Stack"
+description: "Lays a few things one over the next, the first on top; the reading order stays as written."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+The fish-scale tiles of a communal house roof are laid over one another: each covers most of the one below and leaves one curved edge showing. Stack lays things the same way: the first on top, an edge of each one under it. What is stylised: tiles are staggered in rows; Stack is one straight pile and shows four layers. The roof: [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape).
+
+<Preview code={`<div class="vui-stack">
+  <div class="vui-card" style="padding: 1rem 1.5rem; inline-size: 14rem"><strong>Founder's memorial</strong><br>12th of the first lunar month</div>
+  <div class="vui-card" aria-hidden="true" style="padding: 1rem 1.5rem; inline-size: 14rem"><strong>New year clan meeting</strong><br>15th of the first lunar month</div>
+  <div class="vui-card" aria-hidden="true" style="padding: 1rem 1.5rem; inline-size: 14rem"><strong>Tomb sweeping</strong><br>Thanh minh</div>
+</div>`} />
+
+### Direction and offset
+
+<Preview code={`<div class="vui-stack" data-direction="up">
+  <div class="vui-card" style="padding: 1rem 1.5rem; inline-size: 14rem"><strong>Founder's memorial</strong><br>12th of the first lunar month</div>
+  <div class="vui-card" aria-hidden="true" style="padding: 1rem 1.5rem; inline-size: 14rem"><strong>New year clan meeting</strong><br>15th of the first lunar month</div>
+  <div class="vui-card" aria-hidden="true" style="padding: 1rem 1.5rem; inline-size: 14rem"><strong>Tomb sweeping</strong><br>Thanh minh</div>
+</div>
+<div class="vui-stack" data-direction="end" style="--vui-stack-offset: 1rem">
+  <div class="vui-card" style="padding: 1rem 1.5rem; inline-size: 14rem"><strong>Founder's memorial</strong><br>12th of the first lunar month</div>
+  <div class="vui-card" aria-hidden="true" style="padding: 1rem 1.5rem; inline-size: 14rem"><strong>New year clan meeting</strong><br>15th of the first lunar month</div>
+  <div class="vui-card" aria-hidden="true" style="padding: 1rem 1.5rem; inline-size: 14rem"><strong>Tomb sweeping</strong><br>Thanh minh</div>
+</div>
+<div class="vui-stack" data-direction="end" style="--vui-stack-offset: 1.5rem" role="group" aria-label="Three members of the ceremony committee">
+  <span class="vui-avatar" data-hue="son" role="img" aria-label="Nguyễn Văn An">A</span>
+  <span class="vui-avatar" data-hue="cham" role="img" aria-label="Trần Thị Bình">B</span>
+  <span class="vui-avatar" data-hue="lua" role="img" aria-label="Lê Văn Cường">C</span>
+</div>`} />
+
+## Guidelines
+
+- `<div class="vui-stack">` with its direct children. The first in the markup is on top; screen readers and the keyboard still go first to last, as written.
+- `data-direction`: the side where the lower layers show: `down` (default), `up`, `end`, `start` (`end` / `start` follow the writing direction). `--vui-stack-offset` is how much of each shows (8px by default).
+- Four layers show at most; from the fifth on they hide under the fourth.
+- When lower layers only hint at "more", give them `aria-hidden="true"` and keep buttons and links out of them: what is covered cannot be clicked. When they hold something to read, Stack is the wrong tool; use a [List](/en/components/list/).
+- Children should be the same size. The usual overlapping row of avatars is `vui-avatar-group` of [Avatar](/en/components/avatar/).
+
+## React
+
+```tsx
+import { Stack } from '@/components/ui/stack'
+
+<Stack direction='end' offset='1rem'>
+  <Card>…</Card>
+  <Card aria-hidden='true'>…</Card>
+</Stack>
+```
+
+- `direction` (`'down'` default, `'up'`, `'end'`, `'start'`), `offset` (a CSS length); other props go to the `<div>`.
+
+Install: `npx shadcn add @vui/stack`. See [React](/en/react/).
+
+<PropsTable name="stack" lang="en" />

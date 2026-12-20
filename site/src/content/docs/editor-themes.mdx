@@ -1,0 +1,61 @@
+---
+title: "VS Code, Zed và Terminal"
+description: "Theme Men Ngọc và Sơn Mài cho VS Code, Zed, Ghostty, Kitty, Alacritty, WezTerm, Windows Terminal và iTerm2."
+---
+
+import ThemePreview from '../../components/ThemePreview.astro'
+
+Hai theme cho VS Code, Zed và sáu terminal, sinh từ chính token của Vietnam UI. Từ khoá đỏ son, chuỗi xanh lúa, số vàng, hàm chàm, kiểu ngọc bích; tab đang mở có vạch đỏ son như con dấu. Mọi màu cú pháp đạt 4.5:1 trên nền editor.
+
+## Vietnam UI Men Ngọc
+
+<ThemePreview theme="light" />
+
+## Vietnam UI Sơn Mài
+
+<ThemePreview theme="dark" />
+
+## VS Code
+
+Tìm **Vietnam UI** trong mục Extensions, hoặc cài từ [Marketplace](https://marketplace.visualstudio.com/items?itemName=homielab.vietnam-ui):
+
+```sh
+code --install-extension homielab.vietnam-ui
+```
+
+Chọn **Preferences: Color Theme**. Để theo hệ điều hành:
+
+```json title="settings.json"
+{
+  "window.autoDetectColorScheme": true,
+  "workbench.preferredLightColorTheme": "Vietnam UI Men Ngọc",
+  "workbench.preferredDarkColorTheme": "Vietnam UI Sơn Mài"
+}
+```
+
+## Zed
+
+Chép `themes/zed/vietnam-ui.json` vào `~/.config/zed/themes/`, rồi chạy **theme selector: toggle** và chọn theme. Để theo hệ điều hành:
+
+```json title="settings.json"
+{
+  "theme": {
+    "mode": "system",
+    "light": "Vietnam UI Men Ngọc",
+    "dark": "Vietnam UI Sơn Mài"
+  }
+}
+```
+
+## Terminal
+
+Tệp nằm trong `themes/terminal/`:
+
+- **Ghostty** (`ghostty/vui-men-ngoc`, `vui-son-mai`): chép vào `~/.config/ghostty/themes/`, rồi `theme = light:vui-men-ngoc,dark:vui-son-mai`
+- **Kitty** (`kitty/*.conf`): chép vào `~/.config/kitty/themes/`, rồi `kitty +kitten themes`
+- **Alacritty** (`alacritty/*.toml`): trong `alacritty.toml`, thêm `import = ["~/.config/alacritty/vui-son-mai.toml"]` vào mục `[general]`
+- **WezTerm** (`wezterm/*.toml`): chép vào `~/.config/wezterm/colors/`, rồi `config.color_scheme = 'Vietnam UI Sơn Mài'`
+- **Windows Terminal** (`windows-terminal/*.json`): thêm vào `"schemes"` trong `settings.json`
+- **iTerm2** (`iterm2/*.itermcolors`): Settings → Profiles → Colors → Color Presets → Import
+
+Màu ANSI: đỏ son, lúa, vàng, chàm, sen, ngọc bích. Mọi màu trừ black đạt 4.5:1 trên nền terminal.

@@ -1,0 +1,39 @@
+---
+title: "Card"
+description: "Thẻ như một khay sơn mài, với băng họa tiết tuỳ chọn."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Thẻ như một khay sơn mài, với băng họa tiết tuỳ chọn.
+
+<Preview code={`<article class="vui-card" style="max-width:250px">
+  <div class="vui-card-band"><div class="vui-motif vui-motif-mai-ngoi" aria-hidden="true"></div></div>
+  <div class="vui-card-body">
+    <h3 class="vui-card-title">Mái đình làng</h3>
+    <p class="vui-card-text">Ngói vảy cá che mưa nắng cho cả làng.</p>
+  </div>
+</article>`} />
+
+## Hướng dẫn
+
+- Băng họa tiết tuỳ chọn, tông `primary`, `accent`, `success`, `info` hoặc `highlight` (`data-tone`).
+- Một danh sách thẻ dùng chung một họa tiết. Họa tiết cần `patterns.css`; thiếu nó băng hiện trơn.
+- Cấp tiêu đề theo dàn ý trang: `h2`–`h6` trong HTML, `headingLevel` trong React.
+- Thẻ không cắt phần tràn ra ngoài (để vòng focus của nút, liên kết sát mép không bị cắt); ảnh đặt sát mép thẻ cần tự bo góc.
+- Hình dáng: góc đầu đao lớn (`--vui-mai-radius-lg`); băng họa tiết kết thúc bằng một hàng ngói vảy cá viền theo tông của băng (băng cao 84px, phần trơn 72px).
+
+## React
+
+```tsx
+import { Card } from '@/components/ui/card'
+
+<Card title='Mái đình làng' motif='mai-ngoi' tone='primary' headingLevel={2}>
+  <p className='vui-card-text'>Ngói vảy cá che mưa nắng cho cả làng.</p>
+</Card>
+```
+
+Cài: `npx shadcn add @vui/card`. Xem [React](/react/).
+
+<PropsTable name="card" />

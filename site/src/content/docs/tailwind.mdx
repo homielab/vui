@@ -1,0 +1,70 @@
+---
+title: "Tailwind CSS"
+description: "Dùng Vietnam UI với Tailwind CSS v4: class theo token, biến thể dark: theo data-theme."
+head:
+  - tag: title
+    content: "Tailwind CSS: class theo token | Vietnam UI"
+---
+
+```css title="app.css"
+@layer theme, base, vui, components, utilities;
+@import 'tailwindcss';
+@import '@homielab/vui/vui.css';
+@import '@homielab/vui/patterns.css';
+@import '@homielab/vui/tailwind.css';
+```
+
+Cần Tailwind CSS 4.0 trở lên (đã thử với 4.3). Dòng `@layer` đầu tiên đặt các layer của Vietnam UI dưới `utilities`, để `class="vui-btn px-8"` ghi đè được mà không cần `!important`.
+
+## Class
+
+| Class | Token |
+| --- | --- |
+| `bg-canvas` `bg-raised` `bg-sunken` | `--vui-color-bg-*` |
+| `text-ink` `text-ink-muted` | `--vui-color-text-*` |
+| `border-line` `border-line-strong` | `--vui-color-border-*` |
+| `bg-primary` `hover:bg-primary-hover` `text-on-primary` `bg-primary-soft` | `--vui-color-primary-*` |
+| `bg-accent` `hover:bg-accent-hover` `text-on-accent` `bg-accent-soft` | `--vui-color-accent-*` |
+| `text-success` `text-info` `text-highlight` `text-danger` (+ `-soft`) | trạng thái |
+| `fill-chart-1` … `fill-chart-8`, `bg-chart-seq-1` … `5`, `bg-chart-div-1` … `5` | biểu đồ: [Màu biểu đồ](/chart-colors/) |
+| `ring-focus` `text-gold` `text-snow` `bg-scrim/40` | focus, gold, snow, scrim |
+| `bg-son-600` `text-lua-700` `bg-ngoc-100`… | sắc gốc / primitives 50–950 |
+| `font-sans` `font-display` `font-mono` | Be Vietnam Pro, Alegreya, JetBrains Mono (`--vui-font-family-*`) |
+| `font-regular` `font-medium` `font-semibold` `font-bold` | `--vui-font-weight-*` |
+| `text-display-xl` `text-display` `text-title` `text-heading` | `--vui-font-size-*`, kèm line-height `tight` |
+| `text-body-lg` `text-body` `text-small` `text-label` | `--vui-font-size-*`, kèm line-height `normal` |
+| `leading-tight` `leading-normal` `leading-relaxed` | `--vui-font-line-height-*` |
+| `rounded-sm` `rounded-md` `rounded-lg` `rounded-pill` `rounded-seal` | `--vui-radius-*`: 4, 8, 16, 999, 3px |
+| `shadow-sm` `shadow-md` | `--vui-shadow-*`, đổi theo theme |
+| `h-control-sm` `min-h-control-md` `size-control-lg`… | `--vui-size-control-*`: 32, 40, 48px |
+
+Biến thể `dark:` theo `<html data-theme="dark">`, không theo `prefers-color-scheme`.
+
+Mỗi khoá trùng tên token (`rounded-md` = `--vui-radius-md`), nên utility và component dùng chung một thang. Các khoá Tailwind không có trong Vietnam UI (`rounded-xl`, `shadow-lg`, `text-2xl`…) vẫn giữ giá trị mặc định của Tailwind; trong giao diện Vietnam UI nên dùng các khoá ở bảng trên. `shadow-sm` và `shadow-md` đọc nguyên biến của token, nên màu bóng kiểu `shadow-son-600` không áp được.
+
+## Token không có namespace trong Tailwind
+
+Dùng thẳng biến bằng cú pháp `(--…)`:
+
+| Token | Ví dụ |
+| --- | --- |
+| `--vui-space-1…8` (4, 8, 12, 16, 24, 32, 48, 64px) | `p-(--vui-space-5)` `gap-(--vui-space-3)` |
+| `--vui-duration-fast` `-normal` `-bloom` | `duration-(--vui-duration-fast)` |
+| `--vui-layer-overlay` `-popover` `-tooltip` `-toast` | `z-(--vui-layer-popover)` |
+| `--vui-opacity-pattern-quiet` `-bold` | `opacity-(--vui-opacity-pattern-quiet)` |
+
+Thang khoảng cách không ánh xạ vào `--spacing-*`: bước của nó khác Tailwind (`p-5` sẽ thành 24px thay vì 20px), nên mọi `p-*`, `m-*`, `gap-*` sẵn có sẽ đổi theo. Hoạ tiết dùng class `vui-motif vui-motif-<tên>` của `patterns.css`, không có utility riêng.
+
+Chế độ tương phản cao theo media query của trình duyệt, nên dùng biến thể sẵn có của Tailwind: `forced-colors:` và `contrast-more:`.
+
+```html
+<section class="rounded-lg border border-line bg-raised p-6 dark:shadow-none">
+  <h2 class="font-display text-title text-ink">Gia phả họ Vạn</h2>
+  <p class="text-ink-muted">27 thành viên, 6 đời</p>
+  <a class="mt-4 inline-flex rounded-md bg-primary px-4 py-2 text-on-primary hover:bg-primary-hover">Xem cây</a>
+</section>
+```
+
+## Chuyển dự án Tailwind sẵn có
+
+Nếu dự án đang dùng `stone`, `amber`… khắp nơi, có thể ánh xạ lại bảng màu Tailwind sang token Vietnam UI trong một tệp CSS thay vì sửa từng class: đặt `--color-stone-*` trỏ tới sắc `ngoc` ở chế độ sáng và `then` ở chế độ tối. Gia Phả OS đã thử theo cách này.

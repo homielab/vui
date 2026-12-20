@@ -1,0 +1,55 @@
+---
+title: "Tooltip"
+description: "A short label on hover or keyboard focus, often naming an icon button."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+A short label on hover or keyboard focus, often naming an icon button.
+
+<Preview code={`<span class="vui-tooltip-anchor">
+  <button class="vui-btn" data-variant="secondary" data-icon type="button" aria-labelledby="tip-sua"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+  <span class="vui-tooltip" role="tooltip" id="tip-sua">Edit details</span>
+</span>
+<span class="vui-tooltip-anchor">
+  <button class="vui-btn" data-variant="secondary" type="button" aria-describedby="tip-phim">Edit</button>
+  <span class="vui-tooltip" role="tooltip" id="tip-phim">Shortcut: E</span>
+</span>`} script={`// Esc hides a tooltip that is showing; it comes back on the next hover or focus
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return
+  for (const anchor of document.querySelectorAll('.vui-tooltip-anchor:is(:hover, :focus-within)')) anchor.dataset.dismissed = ''
+})
+for (const anchor of document.querySelectorAll('.vui-tooltip-anchor')) {
+  const reset = () => delete anchor.dataset.dismissed
+  anchor.addEventListener('pointerleave', reset)
+  anchor.addEventListener('focusout', reset)
+}`} />
+
+## Guidelines
+
+- A few words. Nothing important and nothing clickable inside: phones cannot hover.
+- A tooltip that names an icon button: the button points at it with `aria-labelledby`, so the name read out is the text on screen. With `aria-label`, use the same words as the tooltip.
+- A tooltip that adds information (a shortcut): link it with `aria-describedby`.
+- Plain HTML: wrap the button and its tooltip in `.vui-tooltip-anchor`; the tooltip shows above on hover and keyboard focus, and stays while the pointer is on it. The short script above hides it on Esc.
+- Reverse colours (text on ink) set it apart, with the contrast of body text.
+- Shape: small eave corners (`--vui-mai-radius-sm`).
+
+## React
+
+```tsx
+import { Tooltip, TooltipProvider } from '@/components/ui/tooltip'
+
+<TooltipProvider delay={300}>
+  <Tooltip content='Edit details'>
+    <Button variant='secondary' icon={<Pencil />} aria-label='Edit details' />
+  </Tooltip>
+</TooltipProvider>
+```
+
+- `TooltipProvider` is optional: around a group (a toolbar), moving from one tooltip to the next shows it at once; `delay` and `closeDelay` set the timing for the group.
+- `delayDuration` per tooltip (default 600 ms); `className`, `ref`, `side`, `align`… go to the tooltip itself. It shows on keyboard focus and hides on Esc.
+
+Install: `npx shadcn add @vui/tooltip`. See [React](/en/react/).
+
+<PropsTable name="tooltip" lang="en" />

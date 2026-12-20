@@ -1,0 +1,209 @@
+  /* Tree view: nested items that open and close (a family tree, folders). The line down from
+     each open item to its children is the line of a phả đồ (the drawn family tree of a gia phả).
+     Plain HTML without script: nested <details>, every row a summary or a plain row:
+     <ul class="vui-tree">
+       <li class="vui-tree-item">
+         <details open>
+           <summary class="vui-tree-row"><span class="vui-tree-toggle"></span><span class="vui-tree-label">Vạn Văn Lộc</span></summary>
+           <ul class="vui-tree-group">
+             <li class="vui-tree-item"><span class="vui-tree-row"><span class="vui-tree-toggle"></span><span class="vui-tree-label">Vạn Văn Minh</span></span></li>
+           </ul>
+         </details>
+       </li>
+     </ul>
+     Full keyboard (WAI-ARIA tree pattern): role="tree" on the list, role="treeitem" with
+     aria-expanded / aria-selected on each <li>, role="group" on nested lists, and a script (see
+     the docs); a closed item (aria-expanded="false") hides its group. React renders the same. */
+  .vui-tree,
+  .vui-tree-group {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .vui-tree-group {
+    /* Under the middle of the parent's arrow */
+    margin-inline-start: calc(var(--vui-space-2) + 12px);
+    border-inline-start: 1px solid var(--vui-color-border-default);
+    padding-inline-start: var(--vui-space-1);
+  }
+  .vui-tree-item {
+    margin: 0;
+  }
+  .vui-tree-item[aria-expanded='false'] > .vui-tree-group {
+    display: none;
+  }
+  .vui-tree-item:focus {
+    outline: none;
+  }
+  .vui-tree-row {
+    display: flex;
+    align-items: center;
+    gap: var(--vui-space-2);
+    min-block-size: var(--vui-size-control-sm);
+    padding-inline: var(--vui-space-2);
+    border-radius: var(--vui-mai-radius-sm);
+    color: var(--vui-color-text-default);
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+  }
+  /* Plain rows of the <details> version do nothing when pressed */
+  .vui-tree:not([role='tree']) span.vui-tree-row {
+    cursor: auto;
+  }
+  .vui-tree:not([role='tree']) span.vui-tree-row:hover {
+    background: none;
+  }
+  .vui-tree-row::-webkit-details-marker {
+    display: none;
+  }
+  .vui-tree-row:hover {
+    background: var(--vui-color-bg-sunken);
+  }
+  /* The ring sits on the row, not around the open item with all its children */
+  .vui-tree-item:focus-visible > .vui-tree-row,
+  summary.vui-tree-row:focus-visible {
+    outline: 2px solid var(--vui-color-focus);
+    outline-offset: -2px;
+  }
+  /* A 24px box keeps the arrow an easy target; leaves keep the box empty so labels line up */
+  .vui-tree-toggle {
+    flex: none;
+    display: grid;
+    place-content: center;
+    inline-size: 24px;
+    block-size: 24px;
+    margin-inline-start: calc(-1 * var(--vui-space-1));
+  }
+  .vui-tree-item[aria-expanded] > .vui-tree-row > .vui-tree-toggle::before,
+  summary.vui-tree-row > .vui-tree-toggle::before {
+    content: '';
+    inline-size: 16px;
+    block-size: 16px;
+    background: var(--vui-color-text-muted);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m6 4 4 4-4 4' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m6 4 4 4-4 4' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: rotate var(--vui-duration-fast) ease;
+  }
+  .vui-tree-toggle:dir(rtl)::before {
+    scale: -1 1;
+  }
+  .vui-tree-item[aria-expanded='true'] > .vui-tree-row > .vui-tree-toggle::before,
+  details[open] > summary.vui-tree-row > .vui-tree-toggle::before {
+    rotate: 90deg;
+  }
+  .vui-tree-icon {
+    flex: none;
+    display: inline-flex;
+    color: var(--vui-color-text-muted);
+  }
+  .vui-tree-icon > svg {
+    inline-size: 16px;
+    block-size: 16px;
+  }
+  .vui-tree-label {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .vui-tree-count {
+    margin-inline-start: auto;
+    padding-inline-start: var(--vui-space-2);
+    font-size: var(--vui-font-size-small);
+    font-variant-numeric: tabular-nums;
+    color: var(--vui-color-text-muted);
+  }
+  /* Selected (one at a time): cinnabar on its pale wash and a hoa thị, as the current page in
+     the Nav menu, so it does not rest on colour alone */
+  .vui-tree:not([aria-multiselectable='true']) .vui-tree-item[aria-selected='true'] > .vui-tree-row {
+    background: var(--vui-color-primary-soft);
+    color: var(--vui-color-primary-default);
+    font-weight: var(--vui-font-weight-semibold);
+  }
+  .vui-tree:not([aria-multiselectable='true']) .vui-tree-item[aria-selected='true'] > .vui-tree-row::after {
+    content: '';
+    flex: none;
+    order: 9;
+    inline-size: 10px;
+    block-size: 10px;
+    margin-inline-start: auto;
+    background: currentColor;
+    -webkit-mask: var(--vui-mai-hoathi) center / contain no-repeat;
+    mask: var(--vui-mai-hoathi) center / contain no-repeat;
+  }
+  .vui-tree-item[aria-selected='true'] > .vui-tree-row > .vui-tree-count {
+    margin-inline-start: auto;
+  }
+  .vui-tree-item[aria-selected='true'] > .vui-tree-row:has(> .vui-tree-count)::after {
+    margin-inline-start: 0;
+  }
+  /* Several at a time: a check box per row, as Checkbox */
+  .vui-tree-check {
+    flex: none;
+    display: grid;
+    place-content: center;
+    inline-size: 18px;
+    block-size: 18px;
+    box-sizing: border-box;
+    border: 1.5px solid var(--vui-color-border-strong);
+    border-radius: var(--vui-mai-radius-xs);
+    background: var(--vui-color-bg-raised);
+  }
+  .vui-tree-check::before {
+    content: '';
+    inline-size: 12px;
+    block-size: 12px;
+    background: var(--vui-color-primary-on);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.2 4.8 9 10 3' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.2 4.8 9 10 3' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    transform: scale(0);
+    transition: transform var(--vui-duration-fast) ease;
+  }
+  .vui-tree-item[aria-selected='true'] > .vui-tree-row > .vui-tree-check {
+    border-color: var(--vui-color-primary-default);
+    background: var(--vui-color-primary-default);
+  }
+  .vui-tree-item[aria-selected='true'] > .vui-tree-row > .vui-tree-check::before {
+    transform: scale(1);
+  }
+  .vui-tree-item[aria-disabled='true'] > .vui-tree-row {
+    color: var(--vui-color-text-muted);
+    cursor: not-allowed;
+  }
+  .vui-tree-item[aria-disabled='true'] > .vui-tree-row > .vui-tree-check {
+    opacity: 0.5;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .vui-tree-toggle::before,
+    .vui-tree-check::before {
+      transition: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .vui-tree-group {
+      border-inline-start-color: CanvasText;
+    }
+    .vui-tree-toggle::before {
+      background: CanvasText;
+    }
+    .vui-tree .vui-tree-item[aria-selected='true'] > .vui-tree-row {
+      background: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+    }
+    .vui-tree .vui-tree-item[aria-selected='true'] > .vui-tree-row > :is(.vui-tree-count, .vui-tree-icon) {
+      color: HighlightText;
+    }
+    .vui-tree .vui-tree-item[aria-selected='true'] > .vui-tree-row > .vui-tree-toggle::before {
+      background: HighlightText;
+    }
+    .vui-tree-check {
+      border-color: CanvasText;
+    }
+    .vui-tree-item[aria-selected='true'] > .vui-tree-row > .vui-tree-check {
+      border-color: HighlightText;
+      background: Highlight;
+    }
+    .vui-tree-check::before {
+      background: HighlightText;
+    }
+  }

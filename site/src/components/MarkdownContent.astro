@@ -1,0 +1,45 @@
+---
+// Starlight's page content, plus a "Related" section at the end of each
+// component page, from the RELATED table in src/navigation.mjs.
+import { LinkCard } from '@astrojs/starlight/components'
+import Default from '@astrojs/starlight/components/MarkdownContent.astro'
+import { getEntry } from 'astro:content'
+
+import { relatedSlugs, relatedTitle } from '../navigation.mjs'
+
+const { entry, lang } = Astro.locals.starlightRoute
+const prefix = lang === 'en' ? 'en/' : ''
+const related = await Promise.all(
+  relatedSlugs(entry.id).map(async (slug) => {
+    const page = await getEntry('docs', `${prefix}components/${slug}`)
+    if (!page) throw new Error(`Related: no ${prefix}components/${slug}.mdx (src/navigation.mjs RELATED)`)
+    return { href: `/${prefix}components/${slug}/`, title: page.data.title, description: page.data.description }
+  })
+)
+---
+
+<Default>
+  <slot />
+  {
+    related.length > 0 && (
+      <>
+        <h2 id='related'>{relatedTitle(lang)}</h2>
+        <div class='related'>
+          {related.map((r) => (
+            <LinkCard {...r} />
+          ))}
+        </div>
+      </>
+    )
+  }
+</Default>
+
+<style>
+  .related {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .related > :global(*) {
+    margin-top: 0;
+  }
+</style>

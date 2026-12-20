@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kbd",
+  "title": "Kbd",
+  "description": "A key on the keyboard.",
+  "registryDependencies": [
+    "@vui/vui-lib"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/kbd.tsx",
+      "content": "import type { ComponentProps } from 'react'\n\nimport { cx } from '@/registry/vui/lib/vui'\n\nexport type KbdProps = ComponentProps<'kbd'>\n\n/** A key on the keyboard: <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd> */\nexport function Kbd({ className, ...props }: KbdProps) {\n  return <kbd className={cx('vui-kbd', className)} {...props} />\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

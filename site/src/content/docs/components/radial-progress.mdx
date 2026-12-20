@@ -1,0 +1,42 @@
+---
+title: "Radial progress"
+description: "Tiến độ dạng vòng tròn đầy dần, số ở giữa; cho thẻ thống kê, ô nhỏ, bảng điều khiển."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Nhìn từ trên xuống, chiếc nón lá là những vòng tròn đồng tâm quanh chóp: khung nón uốn từ mười sáu vành tre, lá phủ lên, rồi khâu chỉ theo từng vành. Radial progress mượn hình ấy: con số ở chóp, quanh là một vành đầy dần theo chiều kim đồng hồ, bên trong thêm một vành mảnh. Phần cách điệu: nón không có vành nào "đầy dần"; vui chỉ lấy hình các vành đồng tâm.
+
+<Preview code={`<div class="vui-radial-progress" role="progressbar" aria-label="Chép gia phả" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" style="--vui-value: 70">70%</div>
+<div class="vui-radial-progress" role="progressbar" aria-label="Góp quỹ trùng tu" aria-valuenow="7" aria-valuemin="0" aria-valuemax="10" aria-valuetext="7 trên 10 chi" style="--vui-value: 70">7/10</div>
+<div class="vui-radial-progress" data-tone="success" role="progressbar" aria-label="Sắm lễ Tết" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" style="--vui-value: 100">100%</div>`} />
+
+### Cỡ
+
+<Preview code={`<div class="vui-radial-progress" data-size="sm" role="progressbar" aria-label="Tải ảnh" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" style="--vui-value: 40">40</div>
+<div class="vui-radial-progress" role="progressbar" aria-label="Tải ảnh" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" style="--vui-value: 40">40%</div>
+<div class="vui-radial-progress" data-size="lg" role="progressbar" aria-label="Tải ảnh" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" style="--vui-value: 40">40%</div>
+<div class="vui-radial-progress" role="progressbar" aria-label="Tải ảnh" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" style="--vui-value: 40; --vui-radial-size: 120px; --vui-radial-thickness: 14px">40%</div>`} />
+
+## Hướng dẫn
+
+- `<div class="vui-radial-progress" role="progressbar">` với `aria-label` (hay `aria-labelledby`), `aria-valuenow`, `aria-valuemin`, `aria-valuemax`. Số không phải phần trăm thì thêm `aria-valuetext` ("7 trên 10 chi").
+- `--vui-value` (0–100) vẽ vòng; khi giá trị đổi, đổi cả biến này và `aria-valuenow`. Chữ ở giữa luôn có, nên tiến độ không chỉ nằm ở màu.
+- Cỡ: `data-size="sm"` (40px), mặc định 64px, `lg` (96px); hoặc tự đặt `--vui-radial-size` và `--vui-radial-thickness`. `data-tone="success"` khi đã xong.
+- Vòng không quay. Chưa biết còn bao lâu thì dùng [Spinner](/components/spinner/); thanh ngang trong form hay danh sách thì dùng [Progress](/components/progress/).
+
+## React
+
+```tsx
+import { RadialProgress } from '@/components/ui/radial-progress'
+
+<RadialProgress value={70} label='Chép gia phả' />
+<RadialProgress value={7} max={10} label='Góp quỹ trùng tu' valueText='7 trên 10 chi'>7/10</RadialProgress>
+```
+
+- `value`, `max` (mặc định 100), `label`, `valueText`, `size` (`'sm'`, `'md'`, `'lg'`), `tone` (`'primary'`, `'success'`); `children` thay số phần trăm ở giữa.
+
+Cài: `npx shadcn add @vui/radial-progress`. Xem [React](/react/).
+
+<PropsTable name="radial-progress" />

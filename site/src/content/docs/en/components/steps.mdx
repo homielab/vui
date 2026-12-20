@@ -1,0 +1,77 @@
+---
+title: "Steps"
+description: "Where a task of several steps has got to: done, current, not yet, error."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+The Hmong of Mù Cang Chải cut the mountainsides into [rice terraces](/en/origins/#rice-green-the-terraces-of-mù-cang-chải): one plot at a time, each joined to the next by an earth bank, the young rice turning green through the season. Steps draws a task of several steps the same way: each step is a plot, a step that is done turns rice green and so does the bank to the next one, the step being worked is cinnabar. The stylised part: each plot wears the small eave corners of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape); real terraces follow the contour of the hill.
+
+<Preview wide code={`<ol class="vui-steps" aria-label="Register for the clan anniversary">
+  <li class="vui-step" data-status="done">
+    <span class="vui-step-marker" aria-hidden="true"></span>
+    <span class="vui-step-body"><span class="vui-step-title">Branch<span class="vui-sr-only">, done</span></span><span class="vui-step-hint">Eldest branch</span></span>
+  </li>
+  <li class="vui-step" aria-current="step">
+    <span class="vui-step-marker" aria-hidden="true"></span>
+    <span class="vui-step-body"><span class="vui-step-title">Anniversary date</span><span class="vui-step-hint">10th of the 3rd lunar month</span></span>
+  </li>
+  <li class="vui-step">
+    <span class="vui-step-marker" aria-hidden="true"></span>
+    <span class="vui-step-body"><span class="vui-step-title">Contribution</span></span>
+  </li>
+  <li class="vui-step">
+    <span class="vui-step-marker" aria-hidden="true"></span>
+    <span class="vui-step-body"><span class="vui-step-title">Confirm</span></span>
+  </li>
+</ol>`} />
+
+### Vertical
+
+<Preview code={`<ol class="vui-steps" data-orientation="vertical" aria-label="Repair the ancestral hall">
+  <li class="vui-step" data-status="done">
+    <span class="vui-step-marker" aria-hidden="true"></span>
+    <span class="vui-step-body"><span class="vui-step-title">Clan council meeting<span class="vui-sr-only">, done</span></span><span class="vui-step-hint">Full moon of the 1st lunar month</span></span>
+  </li>
+  <li class="vui-step" data-status="danger">
+    <span class="vui-step-marker" aria-hidden="true"></span>
+    <span class="vui-step-body"><span class="vui-step-title">Collect donations<span class="vui-sr-only">, has an error</span></span><span class="vui-step-hint">The third branch's ledger is missing</span></span>
+  </li>
+  <li class="vui-step" aria-current="step">
+    <span class="vui-step-marker" aria-hidden="true"></span>
+    <span class="vui-step-body"><span class="vui-step-title">Choose the carpenters</span></span>
+  </li>
+  <li class="vui-step">
+    <span class="vui-step-marker" aria-hidden="true"></span>
+    <span class="vui-step-body"><span class="vui-step-title">Ridge-raising ceremony</span></span>
+  </li>
+</ol>`} />
+
+## Guidelines
+
+- `<ol class="vui-steps">` with `aria-label`, each step an `<li class="vui-step">`. Numbers count themselves.
+- Status: `data-status="done"` (a tick on rice green), `data-status="danger"` (a danger border and `!`), the current step has `aria-current="step"` (cinnabar). Nothing: not reached yet. An error on the step you are on carries both: `data-status="danger" aria-current="step"`.
+- The numbered marker is only seen (`aria-hidden`), so a step that is done or has an error adds hidden words after its title: `<span class="vui-sr-only">, done</span>`. The current step is already read as "current step" through `aria-current`.
+- Steps only shows progress; moving between steps and checking data is the page's job. To let people go back to a step, wrap its title in an `<a>`.
+- Horizontal for 3 to 5 steps with short titles; many steps, long titles or narrow screens: `data-orientation="vertical"`.
+- `vui-step-hint`: a second line under the title (a date, who does it, what went wrong).
+
+## React
+
+```tsx
+import { Step, Steps } from '@/components/ui/steps'
+
+<Steps aria-label='Register for the clan anniversary' labels={{ done: 'done', danger: 'has an error' }}>
+  <Step status='done' title='Branch' hint='Eldest branch' />
+  <Step status='current' title='Anniversary date' />
+  <Step title='Contribution' />
+</Steps>
+```
+
+- `Steps`: `orientation` `'horizontal'` (default) or `'vertical'`; `labels={{ done, danger }}` sets the hidden words of every step at once (default "đã xong", "có lỗi"); other props go to the `<ol>`.
+- `Step`: `title`, `hint`, `status` (`'done'`, `'current'`, `'upcoming'` by default, `'danger'`), `current` for the step you are on when its status is something else (`<Step status='danger' current />`). Hidden words for screen readers are added for you; `statusText` changes one step.
+
+Install: `npx shadcn add @vui/steps`. See [React](/en/react/).
+
+<PropsTable name="steps" lang="en" />

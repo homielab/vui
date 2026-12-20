@@ -1,0 +1,93 @@
+'use client'
+
+import { createContext, useContext, type ComponentProps, type ReactNode } from 'react'
+
+import { cx } from '@/registry/vui/lib/vui'
+
+const InGroup = createContext(false)
+
+export interface StatsProps extends ComponentProps<'dl'> {
+  orientation?: 'horizontal' | 'vertical'
+}
+
+/** A row of Stat on one tray, with dividers; it wraps on narrow screens. */
+export function Stats({ orientation = 'horizontal', className, ...props }: StatsProps) {
+  return (
+    <InGroup.Provider value={true}>
+      <dl
+        className={cx('vui-stats', className)}
+        data-orientation={orientation === 'vertical' ? 'vertical' : undefined}
+        {...props}
+      />
+    </InGroup.Provider>
+  )
+}
+
+export type StatTrend = 'up' | 'down' | 'flat'
+
+const TREND_TEXT: Record<StatTrend, string> = { up: 'Tăng', down: 'Giảm', flat: 'Không đổi' }
+
+export interface StatProps extends Omit<ComponentProps<'div'>, 'title'> {
+  label: ReactNode
+  value: ReactNode
+  /** A line under the value; it follows the trend when there is one. */
+  description?: ReactNode
+  trend?: StatTrend
+  /** How much it changed, read after the trend word: '8%' → "Tăng 8%". */
+  change?: ReactNode
+  /** The word for the trend; defaults to "Tăng", "Giảm", "Không đổi". */
+  trendText?: string
+  /** Decoration at the top end; hidden from screen readers. */
+  icon?: ReactNode
+}
+
+/** One figure: a label, a big value, an optional trend in words and a line under it. */
+export function Stat({
+  label,
+  value,
+  description,
+  trend,
+  change,
+  trendText,
+  icon,
+  className,
+  ...props
+}: StatProps) {
+  const inGroup = useContext(InGroup)
+  const body = (
+    <>
+      <dt className='vui-stat-label'>
+        {label}
+        {icon && (
+          <span className='vui-stat-icon' aria-hidden='true'>
+            {icon}
+          </span>
+        )}
+      </dt>
+      <dd className='vui-stat-value'>{value}</dd>
+      {(trend || description) && (
+        <dd className='vui-stat-desc'>
+          {trend && (
+            <span className='vui-stat-trend' data-trend={trend}>
+              {trendText ?? TREND_TEXT[trend]}
+              {change != null && <> {change}</>}
+            </span>
+          )}
+          {trend && description && ' '}
+          {description}
+        </dd>
+      )}
+    </>
+  )
+  if (inGroup)
+    return (
+      <div className={cx('vui-stat', className)} {...props}>
+        {body}
+      </div>
+    )
+  return (
+    <dl className={cx('vui-stat', className)} {...(props as ComponentProps<'dl'>)}>
+      {body}
+    </dl>
+  )
+}

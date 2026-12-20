@@ -1,0 +1,48 @@
+---
+title: "Avatar"
+description: "A photo, or the initial of a name on one of the nine hues."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+A photo, or the initial of a name on one of the nine hues.
+
+<Preview code={`<span class="vui-avatar" data-size="sm" data-hue="cham" role="img" aria-label="Vạn Thị Lan">L</span>
+<span class="vui-avatar" data-hue="son" role="img" aria-label="Nguyễn Văn An">A</span>
+<span class="vui-avatar" data-size="lg" data-hue="lua" role="img" aria-label="Đặng Thị Ánh">Á</span>
+<span class="vui-avatar-group">
+  <span class="vui-avatar" data-hue="sen" role="img" aria-label="Vạn Văn Minh">M</span>
+  <span class="vui-avatar" data-hue="bich" role="img" aria-label="Vạn Văn Hùng">H</span>
+  <span class="vui-avatar" data-hue="gach" role="img" aria-label="Vạn Thị Hoa">H</span>
+  <span class="vui-avatar" data-more role="img" aria-label="and 9 others">+9</span>
+</span>`} />
+
+## Guidelines
+
+- The initial comes from the **given name** (the last word): Vietnamese people go by their given name, so "Nguyễn Văn An" is "A", not "N". With two letters, the family name joins: "NA".
+- The colour follows the name: the same name always gets the same hue. The 700 step of each primitive keeps white at 5.6:1 or more.
+- When the name is written right beside it, mark it `decorative` so screen readers don't read it twice.
+- Photos: `<img src="…" alt="" width="40" height="40" loading="lazy">` inside `.vui-avatar` (the name is already the frame's `aria-label`). The size is set so the page does not jump when the photo arrives.
+- Groups: a few people, then "+N". `data-size="sm"` / `"lg"` on `.vui-avatar-group` sizes every avatar in it, the "+N" tile too.
+- Shape: eave corners (`--vui-mai-radius-md`; size `sm` uses `-sm`).
+
+## React
+
+```tsx
+import { Avatar, AvatarGroup } from '@/components/ui/avatar'
+
+<Avatar name='Nguyễn Văn An' />
+<Avatar name='Vạn Thị Lan' src='/photos/lan.jpg' size='lg' />
+<AvatarGroup max={3} size='sm' moreLabel={(n) => `and ${n} others`}>
+  {people.map((p) => <Avatar key={p.id} name={p.name} size='sm' />)}
+</AvatarGroup>
+```
+
+- A photo that fails to load falls back to the initials. Photos load lazily (`loading='lazy'`) with `width` / `height` set.
+- `size` on `AvatarGroup` is the size of the whole row, the "+N" tile included; give photos inside the same `size` so `width` / `height` match.
+- `Avatar` and `AvatarGroup` take the `<span>` props and `ref`; `AvatarGroup` takes one child or many.
+
+Install: `npx shadcn add @vui/avatar`. See [React](/en/react/).
+
+<PropsTable name="avatar" lang="en" />

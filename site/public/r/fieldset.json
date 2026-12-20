@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "fieldset",
+  "title": "Fieldset",
+  "description": "Groups related fields under one legend.",
+  "registryDependencies": [
+    "@vui/vui-lib"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/fieldset.tsx",
+      "content": "import { useId, type ComponentProps, type ReactNode } from 'react'\n\nimport { cx } from '@/registry/vui/lib/vui'\n\nexport interface FieldsetProps extends ComponentProps<'fieldset'> {\n  /** The question or section name. */\n  legend: ReactNode\n  orientation?: 'vertical' | 'horizontal'\n  /** A note under the fields, for the whole group. */\n  hint?: ReactNode\n  /** Replaces the hint, in danger colour with a warning mark, and is read out when it appears. */\n  error?: ReactNode\n}\n\n/** Groups related fields (or checkboxes) under one legend. */\nexport function Fieldset({\n  legend,\n  orientation = 'vertical',\n  hint,\n  error,\n  className,\n  children,\n  'aria-describedby': describedBy,\n  ...props\n}: FieldsetProps) {\n  const autoId = useId()\n  const noteId = error || hint ? `${autoId}-note` : undefined\n  return (\n    <fieldset\n      className={cx('vui-fieldset', className)}\n      data-orientation={orientation}\n      data-invalid={error ? '' : undefined}\n      {...props}\n      aria-describedby={cx(describedBy, noteId) || undefined}>\n      <legend className='vui-legend'>{legend}</legend>\n      {children}\n      {error ? (\n        <div key='error' id={noteId} className='vui-hint' role='alert'>\n          {error}\n        </div>\n      ) : (\n        hint && (\n          <div key='hint' id={noteId} className='vui-hint'>\n            {hint}\n          </div>\n        )\n      )}\n    </fieldset>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

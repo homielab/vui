@@ -1,0 +1,49 @@
+  /* Stack: a few things (cards, photos, avatars) laid one over the next like roof tiles, each
+     showing an edge of the one under it.
+     <div class="vui-stack">
+       <div class="vui-card">…</div>   the first is on top
+       <div class="vui-card">…</div>
+     </div>
+     data-direction: down (default) | up | end | start: the side where the ones underneath show.
+     --vui-stack-offset is how much of each shows. Four layers show; more hide under the fourth.
+     Painting follows `order`, so the DOM (and reading) order stays first to last. */
+  .vui-stack {
+    --vui-stack-offset: var(--vui-space-2);
+    display: inline-grid;
+    isolation: isolate;
+  }
+  .vui-stack > * {
+    --vui-stack-i: 3;
+    grid-area: 1 / 1;
+    align-self: start;
+    margin-block-start: calc(var(--vui-stack-offset) * var(--vui-stack-i));
+  }
+  .vui-stack > :nth-child(1) {
+    --vui-stack-i: 0;
+    order: 4;
+  }
+  .vui-stack > :nth-child(2) {
+    --vui-stack-i: 1;
+    order: 3;
+  }
+  .vui-stack > :nth-child(3) {
+    --vui-stack-i: 2;
+    order: 2;
+  }
+  .vui-stack > :nth-child(4) {
+    order: 1;
+  }
+  .vui-stack[data-direction='up'] > * {
+    align-self: end;
+    margin-block: 0 calc(var(--vui-stack-offset) * var(--vui-stack-i));
+  }
+  .vui-stack[data-direction='end'] > * {
+    justify-self: start;
+    margin-block-start: 0;
+    margin-inline-start: calc(var(--vui-stack-offset) * var(--vui-stack-i));
+  }
+  .vui-stack[data-direction='start'] > * {
+    justify-self: end;
+    margin-block-start: 0;
+    margin-inline-end: calc(var(--vui-stack-offset) * var(--vui-stack-i));
+  }

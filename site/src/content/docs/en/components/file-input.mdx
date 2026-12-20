@@ -1,0 +1,67 @@
+---
+title: "File input"
+description: "Pick files with the browser's own file input, its button drawn like Button, with an optional drop zone."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+In many villages, royal decrees, family registers and important deeds are kept in a cinnabar-lacquered **decree chest** (hòm sắc) in the communal house or the ancestral hall, opened only on festival days. The drop zone is that chest with its lid open, waiting for papers: a dashed edge while it waits, a solid cinnabar edge when a file is dragged over it. The stylised part: the chest wears the large eave corners of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape), and the file button follows [Button](/en/components/button/).
+
+<Preview stack wide code={`<div class="vui-field">
+  <label class="vui-label" for="portrait">Portrait</label>
+  <input class="vui-file" type="file" id="portrait" accept="image/*" aria-describedby="portrait-hint">
+  <div class="vui-hint" id="portrait-hint">JPG or PNG, up to 5 MB.</div>
+</div>
+<div class="vui-field" data-invalid>
+  <label class="vui-label" for="scan">Scan of the family register</label>
+  <input class="vui-file" type="file" id="scan" data-size="sm" aria-invalid="true" aria-describedby="scan-hint">
+  <div class="vui-hint" id="scan-hint">The file is over 20 MB. Choose a smaller scan.</div>
+</div>
+<div class="vui-field">
+  <label class="vui-label" for="records">Family records</label>
+  <div class="vui-dropzone">
+    <p class="vui-dropzone-text">Drag photos and scans here, or</p>
+    <input class="vui-file" type="file" id="records" multiple aria-describedby="records-hint">
+  </div>
+  <div class="vui-hint" id="records-hint">Images or PDF, several at once.</div>
+</div>`} script={`for (const zone of document.querySelectorAll('.vui-dropzone')) {
+  const input = zone.querySelector('input[type=file]')
+  zone.addEventListener('dragover', (event) => {
+    event.preventDefault()
+    zone.setAttribute('data-dragging', '')
+  })
+  zone.addEventListener('dragleave', (event) => {
+    if (!zone.contains(event.relatedTarget)) zone.removeAttribute('data-dragging')
+  })
+  zone.addEventListener('drop', (event) => {
+    event.preventDefault()
+    zone.removeAttribute('data-dragging')
+    if (input.disabled || !event.dataTransfer.files.length) return
+    input.files = event.dataTransfer.files
+    input.dispatchEvent(new Event('change', { bubbles: true }))
+  })
+}`} />
+
+## Guidelines
+
+- `<input type="file" class="vui-file">`: still the native file input, so keyboard, screen readers and taking a photo on a phone work as before. The browser shows the chosen file names.
+- `data-size="sm"` for a small button. Off: `disabled`. Errors: `data-invalid` on `.vui-field` or `aria-invalid="true"`, naming the limit (file type, size).
+- Say in the hint which types and sizes are accepted; `accept` only filters the picker, so check files again when they arrive.
+- The `.vui-dropzone` wraps the real input, it doesn't replace it. Dropping onto the input itself needs no script; dropping anywhere on the zone needs the few lines above (set `data-dragging`, hand the files to the input). People who can't drag still press the button.
+
+## React
+
+```tsx
+import { FileInput } from '@/components/ui/file-input'
+
+<FileInput label='Portrait' accept='image/*' hint='JPG or PNG, up to 5 MB.' />
+<FileInput label='Family records' multiple dropzone='Drag photos and scans here, or' onChange={upload} />
+```
+
+- `dropzone`: the words in the drop zone; with it, files dropped on the zone go to the input and its `change` event fires as if they were picked. Dropped files follow `accept` and `multiple` like files picked in the dialog: the wrong kind is left out, without `multiple` only the first is kept; the zone of a `disabled` input takes none.
+- `size`, `hint`, `error`, `fieldClassName`; other props (`accept`, `multiple`, `name`, `ref`…) go to the `<input>`.
+
+Install: `npx shadcn add @vui/file-input`. See [React](/en/react/).
+
+<PropsTable name="file-input" lang="en" />

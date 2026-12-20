@@ -1,0 +1,58 @@
+---
+title: "Stack"
+description: "Xếp vài phần tử chồng lệch lên nhau, cái đầu tiên nằm trên cùng; thứ tự đọc giữ nguyên."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Ngói vảy cá trên mái đình lợp chồng lên nhau: viên trên che phần lớn viên dưới, chỉ để lộ một mép cong. Stack xếp các phần tử theo đúng cách ấy: cái đầu tiên nằm trên cùng, mỗi cái bên dưới lộ ra một mép. Phần cách điệu: ngói lợp so le thành hàng; Stack xếp thẳng một chồng và chỉ hiện bốn lớp. Chuyện mái đình: [Mái đình](/origins/#mái-đình-thành-hình-dáng-component).
+
+<Preview code={`<div class="vui-stack">
+  <div class="vui-card" style="padding: 1rem 1.5rem; inline-size: 14rem"><strong>Giỗ cụ tổ</strong><br>12 tháng Giêng</div>
+  <div class="vui-card" aria-hidden="true" style="padding: 1rem 1.5rem; inline-size: 14rem"><strong>Họp họ đầu năm</strong><br>15 tháng Giêng</div>
+  <div class="vui-card" aria-hidden="true" style="padding: 1rem 1.5rem; inline-size: 14rem"><strong>Tảo mộ</strong><br>Thanh minh</div>
+</div>`} />
+
+### Hướng và độ lệch
+
+<Preview code={`<div class="vui-stack" data-direction="up">
+  <div class="vui-card" style="padding: 1rem 1.5rem; inline-size: 14rem"><strong>Giỗ cụ tổ</strong><br>12 tháng Giêng</div>
+  <div class="vui-card" aria-hidden="true" style="padding: 1rem 1.5rem; inline-size: 14rem"><strong>Họp họ đầu năm</strong><br>15 tháng Giêng</div>
+  <div class="vui-card" aria-hidden="true" style="padding: 1rem 1.5rem; inline-size: 14rem"><strong>Tảo mộ</strong><br>Thanh minh</div>
+</div>
+<div class="vui-stack" data-direction="end" style="--vui-stack-offset: 1rem">
+  <div class="vui-card" style="padding: 1rem 1.5rem; inline-size: 14rem"><strong>Giỗ cụ tổ</strong><br>12 tháng Giêng</div>
+  <div class="vui-card" aria-hidden="true" style="padding: 1rem 1.5rem; inline-size: 14rem"><strong>Họp họ đầu năm</strong><br>15 tháng Giêng</div>
+  <div class="vui-card" aria-hidden="true" style="padding: 1rem 1.5rem; inline-size: 14rem"><strong>Tảo mộ</strong><br>Thanh minh</div>
+</div>
+<div class="vui-stack" data-direction="end" style="--vui-stack-offset: 1.5rem" role="group" aria-label="Ba người trong ban khánh tiết">
+  <span class="vui-avatar" data-hue="son" role="img" aria-label="Nguyễn Văn An">A</span>
+  <span class="vui-avatar" data-hue="cham" role="img" aria-label="Trần Thị Bình">B</span>
+  <span class="vui-avatar" data-hue="lua" role="img" aria-label="Lê Văn Cường">C</span>
+</div>`} />
+
+## Hướng dẫn
+
+- `<div class="vui-stack">` với các phần tử con trực tiếp. Phần tử đầu tiên trong mã nằm trên cùng; trình đọc màn hình và bàn phím vẫn đi từ đầu tới cuối như trong mã.
+- `data-direction`: phía các lớp dưới lộ ra: `down` (mặc định), `up`, `end`, `start` (`end` / `start` theo chiều viết). `--vui-stack-offset` là phần lộ ra của mỗi lớp (mặc định 8px).
+- Hiện tối đa bốn lớp; từ lớp thứ năm nằm khuất dưới lớp thứ tư.
+- Lớp dưới chỉ để gợi "còn nữa" thì cho `aria-hidden="true"` và đừng đặt nút, link trong đó: phần bị che không bấm được. Lớp dưới có nội dung cần đọc thì Stack không hợp, dùng [List](/components/list/).
+- Các phần tử nên cùng kích thước. Hàng avatar chồng mép thông thường đã có `vui-avatar-group` của [Avatar](/components/avatar/).
+
+## React
+
+```tsx
+import { Stack } from '@/components/ui/stack'
+
+<Stack direction='end' offset='1rem'>
+  <Card>…</Card>
+  <Card aria-hidden='true'>…</Card>
+</Stack>
+```
+
+- `direction` (`'down'` mặc định, `'up'`, `'end'`, `'start'`), `offset` (độ dài CSS); các props khác vào `<div>`.
+
+Cài: `npx shadcn add @vui/stack`. Xem [React](/react/).
+
+<PropsTable name="stack" />

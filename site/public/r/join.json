@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "join",
+  "title": "Join",
+  "description": "Buttons, inputs and selects side by side as one block; only the ends keep the eave corners.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@vui/vui-lib"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/join.tsx",
+      "content": "'use client'\n\nimport { mergeProps } from '@base-ui/react/merge-props'\nimport { useRender } from '@base-ui/react/use-render'\nimport type { ComponentProps } from 'react'\n\nimport { cx, type WithClassName } from '@/registry/vui/lib/vui'\n\nexport type JoinProps = WithClassName<useRender.ComponentProps<'div'>> & {\n  orientation?: 'horizontal' | 'vertical'\n}\n\n/**\n * Buttons, inputs and selects side by side as one block: only the two ends keep the eave\n * corners, neighbours share one border, the focused one sits on top. Put the VUI controls\n * straight inside (Button, Input, Select). The label of an Input or Select is kept for\n * screen readers and not shown. Controls that belong together get a name:\n * <Join role='group' aria-label='Tìm trong gia phả'>.\n */\nexport function Join({ orientation = 'horizontal', render, className, ...props }: JoinProps) {\n  return useRender({\n    defaultTagName: 'div',\n    render,\n    props: mergeProps<'div'>(\n      {\n        className: cx('vui-join', className),\n        'data-orientation': orientation === 'vertical' ? 'vertical' : undefined\n      } as ComponentProps<'div'>,\n      props\n    )\n  })\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

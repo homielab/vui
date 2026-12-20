@@ -1,0 +1,170 @@
+---
+title: "Navbar"
+description: "Thanh trên cùng của trang: tên, các link chính, nút tài khoản; co vào Drawer trên màn hẹp."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Mái là thứ nhìn thấy đầu tiên của ngôi đình và che cho mọi gian bên dưới. Navbar là mái của trang: ở trên cùng, giống nhau ở mọi trang con. Thanh không vẽ lại mái: nó là một dải phẳng, chỉ link của trang đang mở mang **đường mái** đỏ son cong vểnh hai đầu, cùng dấu với tab đang chọn. Đường mái ấy đồ từ ảnh đình Đình Bảng: xem [Mái đình thành hình dáng component](/origins/#mái-đình-thành-hình-dáng-component).
+
+Thanh hẹp hơn 36rem thì các link chính ẩn đi và hiện nút menu; nút mở một [Drawer](/components/drawer/) chứa đúng các link đó. Bấm thử ở ví dụ dưới:
+
+<Preview code={`<header class="vui-navbar">
+  <div class="vui-navbar-start">
+    <button class="vui-btn vui-navbar-toggle" data-variant="quiet" data-icon type="button" aria-label="Mở menu" onclick="this.closest('.vui-navbar').nextElementSibling.showModal()"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <a class="vui-navbar-brand" href="#">Họ Vạn</a>
+  </div>
+  <nav class="vui-navbar-center vui-navbar-collapse" aria-label="Chính">
+    <ul class="vui-navbar-links">
+      <li><a class="vui-navbar-link" href="#" aria-current="page">Gia phả</a></li>
+      <li><a class="vui-navbar-link" href="#">Ngày giỗ</a></li>
+      <li><a class="vui-navbar-link" href="#">Tin họ</a></li>
+    </ul>
+  </nav>
+  <div class="vui-navbar-end">
+    <button class="vui-btn" data-variant="secondary" data-size="sm" type="button">Đăng nhập</button>
+  </div>
+</header>
+<dialog class="vui-drawer" data-side="start" closedby="any" aria-labelledby="nb-title">
+  <h2 class="vui-dialog-title" id="nb-title">Họ Vạn</h2>
+  <nav class="vui-nav-menu" aria-label="Menu chính">
+    <ul>
+    <li><a class="vui-nav-menu-item" href="#" aria-current="page"><span class="vui-nav-menu-label">Gia phả</span></a></li>
+    <li><a class="vui-nav-menu-item" href="#"><span class="vui-nav-menu-label">Ngày giỗ</span></a></li>
+    <li><a class="vui-nav-menu-item" href="#"><span class="vui-nav-menu-label">Tin họ</span></a></li>
+    </ul>
+  </nav>
+  <form method="dialog"><button class="vui-btn vui-dialog-close" data-variant="quiet" data-size="sm" data-icon aria-label="Đóng"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></form>
+</dialog>`} />
+
+## Khung trang
+
+Navbar ở trên, [Menu điều hướng](/components/nav-menu/) bên trái làm sidebar:
+
+<Preview wide code={`<div style="display:grid;grid-template-columns:auto 1fr;inline-size:100%;border:1px solid var(--vui-color-border-default);border-radius:var(--vui-mai-radius-lg);overflow:hidden;background:var(--vui-color-bg-canvas)">
+<div style="grid-column:1/-1">
+<header class="vui-navbar">
+  <div class="vui-navbar-start">
+    <button class="vui-btn vui-navbar-toggle" data-variant="quiet" data-icon type="button" aria-label="Mở menu" onclick="this.closest('.vui-navbar').nextElementSibling.showModal()"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <a class="vui-navbar-brand" href="#">Họ Vạn</a>
+  </div>
+  <nav class="vui-navbar-center vui-navbar-collapse" aria-label="Chính">
+    <ul class="vui-navbar-links">
+      <li><a class="vui-navbar-link" href="#" aria-current="page">Gia phả</a></li>
+      <li><a class="vui-navbar-link" href="#">Ngày giỗ</a></li>
+      <li><a class="vui-navbar-link" href="#">Tin họ</a></li>
+    </ul>
+  </nav>
+  <div class="vui-navbar-end">
+    <button class="vui-btn" data-variant="secondary" data-size="sm" type="button">Đăng nhập</button>
+  </div>
+</header>
+<dialog class="vui-drawer" data-side="start" closedby="any" aria-labelledby="sh-title">
+  <h2 class="vui-dialog-title" id="sh-title">Họ Vạn</h2>
+  <nav class="vui-nav-menu" aria-label="Menu chính">
+    <ul>
+    <li><a class="vui-nav-menu-item" href="#" aria-current="page"><span class="vui-nav-menu-label">Gia phả</span></a></li>
+    <li><a class="vui-nav-menu-item" href="#"><span class="vui-nav-menu-label">Ngày giỗ</span></a></li>
+    <li><a class="vui-nav-menu-item" href="#"><span class="vui-nav-menu-label">Tin họ</span></a></li>
+    </ul>
+  </nav>
+  <form method="dialog"><button class="vui-btn vui-dialog-close" data-variant="quiet" data-size="sm" data-icon aria-label="Đóng"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></form>
+</dialog>
+</div>
+<div style="padding:var(--vui-space-3);inline-size:15rem;border-inline-end:1px solid var(--vui-color-border-default)">
+<nav class="vui-nav-menu" aria-label="Gia phả họ Vạn">
+  <ul>
+    <li><a class="vui-nav-menu-item" href="#" aria-current="page"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5 8 3l5.5 4.5V13h-3.5v-3h-4v3H2.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vui-nav-menu-label">Tổng quan</span></a></li>
+    <li><a class="vui-nav-menu-item" href="#"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11v9.5h-11zM2.5 7h11M5.5 2.5v3M10.5 2.5v3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vui-nav-menu-label">Ngày giỗ</span></a></li>
+    <li><a class="vui-nav-menu-item" href="#"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h10v10H3zM5.5 6h5M5.5 8.5h5M5.5 11h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vui-nav-menu-label">Tin họ</span></a></li>
+  </ul>
+  <div>
+    <p class="vui-nav-menu-title" id="sh-chi">Các chi</p>
+    <ul aria-labelledby="sh-chi">
+      <li><details class="vui-nav-menu-sub" open><summary class="vui-nav-menu-item"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v4M4 11V8.5h8V11M8 6.5v4.5M4 11v2.5M8 11v2.5M12 11v2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vui-nav-menu-label">Chi trưởng</span></summary>
+        <ul>
+          <li><a class="vui-nav-menu-item" href="#"><span class="vui-nav-menu-label">Đời thứ 4</span></a></li>
+          <li><a class="vui-nav-menu-item" href="#"><span class="vui-nav-menu-label">Đời thứ 5</span></a></li>
+        </ul>
+      </details></li>
+      <li><details class="vui-nav-menu-sub"><summary class="vui-nav-menu-item"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v4M4 11V8.5h8V11M8 6.5v4.5M4 11v2.5M8 11v2.5M12 11v2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vui-nav-menu-label">Chi thứ</span></summary>
+        <ul>
+          <li><a class="vui-nav-menu-item" href="#"><span class="vui-nav-menu-label">Đời thứ 5</span></a></li>
+          <li><a class="vui-nav-menu-item" href="#"><span class="vui-nav-menu-label">Đời thứ 6</span></a></li>
+        </ul>
+      </details></li>
+    </ul>
+  </div>
+</nav>
+</div>
+<div style="padding:var(--vui-space-5)">
+  <h2 style="margin:0 0 var(--vui-space-2)">Tổng quan</h2>
+  <p style="margin:0;color:var(--vui-color-text-muted)">Họ Vạn có 6 đời, 3 chi, 148 người.</p>
+</div>
+</div>`} />
+
+## Tên dài
+
+Thanh hẹp mà tên dài thì tên co lại, cắt bằng "…" trên một dòng; các nút ở `.vui-navbar-end` giữ nguyên cỡ. Đặt tên đầy đủ vào `title` để rê chuột vẫn đọc được. Có logo thì bọc tên trong `<span>` sau logo: logo giữ cỡ, chỉ tên bị cắt.
+
+<Preview code={`<div style="inline-size:330px;max-inline-size:100%;border:1px solid var(--vui-color-border-default);border-radius:var(--vui-mai-radius-lg);overflow:hidden">
+<header class="vui-navbar">
+  <div class="vui-navbar-start">
+    <button class="vui-btn vui-navbar-toggle" data-variant="quiet" data-icon type="button" aria-label="Mở menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <a class="vui-navbar-brand" href="#" title="Gia phả họ Nguyễn Phúc, chi Tuy Lý Vương">Gia phả họ Nguyễn Phúc, chi Tuy Lý Vương</a>
+  </div>
+  <nav class="vui-navbar-center vui-navbar-collapse" aria-label="Gia phả">
+    <ul class="vui-navbar-links"><li><a class="vui-navbar-link" href="#" aria-current="page">Gia phả</a></li></ul>
+  </nav>
+  <div class="vui-navbar-end">
+    <button class="vui-btn" data-variant="quiet" data-icon type="button" aria-label="Tìm kiếm"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 12l3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <button class="vui-btn" data-variant="secondary" data-size="sm" type="button">Đăng nhập</button>
+  </div>
+</header>
+</div>`} />
+
+## Hướng dẫn
+
+- Ba vùng: `.vui-navbar-start` (nút menu, tên), `.vui-navbar-center` (`<nav aria-label>` với danh sách link chính), `.vui-navbar-end` (tìm kiếm, tài khoản, đổi theme).
+- Thanh là `<header class="vui-navbar">`, hoặc một `<nav>` nằm trong `<header>` của trang.
+- Link của trang đang mở có `aria-current="page"`: chữ màu thường (link khác màu nhạt hơn) và đường mái bên dưới, không chỉ khác màu.
+- Co gọn theo bề rộng của chính thanh (container query), không theo màn hình: dưới 36rem, mọi thứ có `.vui-navbar-collapse` ẩn đi và `.vui-navbar-toggle` hiện ra. Nút mở Drawer (`data-side="start"`) chứa cùng các link, thường là một [Menu điều hướng](/components/nav-menu/). Không tự làm menu trượt riêng.
+- Năm link chính là nhiều; còn lại cho vào sidebar hay menu tài khoản.
+- Muốn thanh dính trên cùng khi cuộn: `position: sticky; top: 0` trên phần tử bọc ngoài.
+- Hình dáng: link và tên có vòng focus góc đầu đao `--vui-mai-radius-sm`; chế độ tương phản cao thay đường mái bằng vạch thẳng.
+
+## React
+
+```tsx
+import { Navbar, NavbarBrand, NavbarCenter, NavbarEnd, NavbarLink, NavbarStart, NavbarToggle } from '@/components/ui/navbar'
+import { Drawer, DrawerContent, DrawerTitle, DrawerTrigger } from '@/components/ui/drawer'
+
+<Navbar>
+  <NavbarStart>
+    <Drawer>
+      <DrawerTrigger render={<NavbarToggle />} />
+      <DrawerContent side='start'>
+        <DrawerTitle>Họ Vạn</DrawerTitle>
+        {/* <NavMenu>… cùng các link */}
+      </DrawerContent>
+    </Drawer>
+    <NavbarBrand render={<NextLink href='/' />}>Họ Vạn</NavbarBrand>
+  </NavbarStart>
+  <NavbarCenter>
+    <NavbarLink render={<NextLink href='/gia-pha' />} current>Gia phả</NavbarLink>
+    <NavbarLink render={<NextLink href='/ngay-gio' />}>Ngày giỗ</NavbarLink>
+  </NavbarCenter>
+  <NavbarEnd>
+    <Button variant='secondary' size='sm'>Đăng nhập</Button>
+  </NavbarEnd>
+</Navbar>
+```
+
+- `NavbarLink`, `NavbarBrand`: `render` nhận link của router (vd. `Link` của Next.js); mặc định là `<a>`. `current` đặt `aria-current="page"`.
+- `NavbarCenter` là `<nav>`, `label` đặt tên cho vùng (mặc định "Chính"); nó tự bọc các link trong `<ul>`.
+- `NavbarToggle` là nút chỉ hiện khi thanh hẹp; `label` đổi tên (mặc định "Mở menu").
+
+Cài: `npx shadcn add @vui/navbar`. Xem [React](/react/).
+
+<PropsTable name="navbar" />

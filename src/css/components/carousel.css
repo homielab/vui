@@ -1,0 +1,133 @@
+  /* Carousel: slides in a row that scrolls sideways and snaps, one at a time. It never moves by itself.
+     <section class="vui-carousel" aria-roledescription="carousel" aria-label="Chất liệu">
+       <div class="vui-carousel-track" tabindex="0">
+         <div class="vui-carousel-slide" role="group" aria-roledescription="slide" aria-label="1 trên 3">
+           <img src="…" alt="…">
+           <p class="vui-carousel-caption">…</p>
+         </div>
+       </div>
+       <div class="vui-carousel-controls" hidden>      a script shows them and makes them work
+         <button class="vui-btn vui-carousel-prev" data-variant="secondary" data-icon type="button" aria-label="Ảnh trước">…</button>
+         <div class="vui-carousel-dots" role="group" aria-label="Chọn ảnh">
+           <button class="vui-carousel-dot" type="button" aria-label="Ảnh 1" aria-current="true"></button>
+         </div>
+         <button class="vui-btn vui-carousel-next" data-variant="secondary" data-icon type="button" aria-label="Ảnh sau">…</button>
+       </div>
+     </section>
+     Without the script it still scrolls: swipe, the scrollbar, or the arrow keys once the track has focus.
+     --vui-carousel-size is the width of a slide (100%; 80% lets the next one peek), --vui-carousel-ratio the picture's. */
+  .vui-carousel {
+    --vui-carousel-size: 100%;
+    --vui-carousel-ratio: 4 / 3;
+    display: grid;
+    gap: var(--vui-space-3);
+    min-inline-size: 0;
+  }
+  .vui-carousel-track {
+    position: relative;
+    display: flex;
+    gap: var(--vui-space-3);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    border-radius: var(--vui-mai-radius-lg);
+  }
+  /* The dots say where you are, so the scrollbar can go once they are there */
+  .vui-carousel:has(> .vui-carousel-controls:not([hidden])) > .vui-carousel-track {
+    scrollbar-width: none;
+  }
+  .vui-carousel-track:focus-visible {
+    outline: 2px solid var(--vui-color-focus);
+    outline-offset: 2px;
+  }
+  .vui-carousel-slide {
+    flex: 0 0 var(--vui-carousel-size);
+    box-sizing: border-box;
+    min-inline-size: 0;
+    margin: 0;
+    overflow: hidden;
+    scroll-snap-align: start;
+    border: 1px solid var(--vui-color-border-default);
+    border-radius: var(--vui-mai-radius-lg);
+    background: var(--vui-color-bg-raised);
+    color: var(--vui-color-text-default);
+  }
+  .vui-carousel-slide > img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: var(--vui-carousel-ratio);
+    object-fit: cover;
+  }
+  .vui-carousel-caption {
+    margin: 0;
+    padding: var(--vui-space-2) var(--vui-space-4) var(--vui-space-3);
+    color: var(--vui-color-text-muted);
+    font-size: var(--vui-font-size-small);
+  }
+  .vui-carousel-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--vui-space-3);
+  }
+  .vui-carousel-controls[hidden] {
+    display: none;
+  }
+  .vui-carousel-dots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  /* A dot is a 24px target round a small tile: hollow, or filled and wider for the slide in view */
+  .vui-carousel-dot {
+    display: grid;
+    place-items: center;
+    inline-size: 24px;
+    block-size: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--vui-mai-radius-xs);
+    background: none;
+    cursor: pointer;
+  }
+  .vui-carousel-dot::before {
+    content: '';
+    box-sizing: border-box;
+    inline-size: 10px;
+    block-size: 10px;
+    border: 2px solid var(--vui-color-border-strong);
+    border-radius: var(--vui-mai-radius-xs);
+  }
+  .vui-carousel-dot:hover::before {
+    border-color: var(--vui-color-primary-default);
+  }
+  .vui-carousel-dot[aria-current='true']::before {
+    inline-size: 18px;
+    border-color: var(--vui-color-primary-default);
+    background: var(--vui-color-primary-default);
+  }
+  .vui-carousel-dot:focus-visible {
+    outline: 2px solid var(--vui-color-focus);
+    outline-offset: -2px;
+  }
+  /* Arrows point the way the row moves */
+  .vui-carousel-controls > .vui-btn:dir(rtl) > svg {
+    scale: -1 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .vui-carousel-track {
+      scroll-behavior: smooth;
+    }
+  }
+  @media (forced-colors: active) {
+    .vui-carousel-dot::before {
+      border-color: ButtonText;
+    }
+    .vui-carousel-dot[aria-current='true']::before {
+      forced-color-adjust: none;
+      border-color: Highlight;
+      background: Highlight;
+    }
+  }

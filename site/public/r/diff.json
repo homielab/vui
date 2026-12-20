@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "diff",
+  "title": "Diff",
+  "description": "Two pictures or blocks one over the other, with a bar to drag between them; the bar is a real range input.",
+  "registryDependencies": [
+    "@vui/vui-lib"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/diff.tsx",
+      "content": "'use client'\n\nimport { useState, type ComponentProps, type CSSProperties, type ReactNode } from 'react'\n\nimport { cx } from '@/registry/vui/lib/vui'\n\nexport interface DiffProps extends Omit<ComponentProps<'div'>, 'children'> {\n  /** Shows on the start side: an <img> or any block. */\n  before: ReactNode\n  /** Shows on the end side. Give both the same size. */\n  after: ReactNode\n  /** The name of the bar: 'Kéo để so ảnh màu với ảnh đen trắng'. */\n  label: string\n  /** Optional names in the top corners: 'Ảnh màu', 'Đen trắng'. */\n  beforeLabel?: ReactNode\n  afterLabel?: ReactNode\n  /** Where the bar is, 0–100: how much of `before` shows. */\n  value?: number\n  defaultValue?: number\n  onValueChange?: (value: number) => void\n}\n\n/** Two pictures or blocks, one over the other, with a bar to drag between them. The bar is a real range input. */\nexport function Diff({ before, after, label, beforeLabel, afterLabel, value, defaultValue = 50, onValueChange, className, style, ...props }: DiffProps) {\n  const [inner, setInner] = useState(defaultValue)\n  const current = Math.min(Math.max(value ?? inner, 0), 100)\n  return (\n    <div className={cx('vui-diff', className)} style={{ '--vui-diff': current, ...style } as CSSProperties} {...props}>\n      <div className='vui-diff-before'>\n        {before}\n        {beforeLabel ? <span className='vui-diff-label'>{beforeLabel}</span> : null}\n      </div>\n      <div className='vui-diff-after'>\n        {after}\n        {afterLabel ? <span className='vui-diff-label'>{afterLabel}</span> : null}\n      </div>\n      <input\n        className='vui-diff-range'\n        type='range'\n        min={0}\n        max={100}\n        value={current}\n        aria-label={label}\n        onChange={(event) => {\n          const next = Number(event.target.value)\n          if (value === undefined) setInner(next)\n          onValueChange?.(next)\n        }}\n      />\n      <span className='vui-diff-handle' aria-hidden='true' />\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

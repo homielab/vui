@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "empty-state",
+  "title": "EmptyState",
+  "description": "Nothing here yet, and what to do about it.",
+  "registryDependencies": [
+    "@vui/vui-lib",
+    "@vui/lotus"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/empty-state.tsx",
+      "content": "import type { ComponentProps, ReactNode } from 'react'\n\nimport { cx } from '@/registry/vui/lib/vui'\nimport { Lotus } from '@/registry/vui/ui/lotus'\n\nexport interface EmptyStateProps extends Omit<ComponentProps<'div'>, 'title'> {\n  title: ReactNode\n  description?: ReactNode\n  /** One or two buttons: the way out of the empty state. */\n  actions?: ReactNode\n  /** Replaces the small lotus. Decoration only: hidden from screen readers. Pass null for none. */\n  art?: ReactNode\n  /** Heading level of the title. */\n  headingLevel?: 2 | 3 | 4\n}\n\n/** Nothing here yet, and what to do about it. */\nexport function EmptyState({ title, description, actions, art, headingLevel = 3, className, ...props }: EmptyStateProps) {\n  const Heading = `h${headingLevel}` as const\n  return (\n    <div className={cx('vui-empty', className)} {...props}>\n      {art !== null && (\n        <div className='vui-empty-art' aria-hidden='true'>\n          {art ?? <Lotus simple />}\n        </div>\n      )}\n      <Heading className='vui-empty-title'>{title}</Heading>\n      {description && <p className='vui-empty-text'>{description}</p>}\n      {actions && <div className='vui-empty-actions'>{actions}</div>}\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

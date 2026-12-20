@@ -1,0 +1,42 @@
+---
+title: "Radial progress"
+description: "Progress as a ring that fills, with the value in the middle; for stat cards, small tiles and dashboards."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+Seen from above, a nón lá (the Vietnamese conical hat) is a set of rings round its tip: the frame is bent from sixteen bamboo rings, leaves are laid over it and stitched along each ring. Radial progress borrows that shape: the number at the tip, a ring around it that fills clockwise, and a thin ring inside. The stylised part: no ring on a hat "fills"; vui takes only the shape of the rings.
+
+<Preview code={`<div class="vui-radial-progress" role="progressbar" aria-label="Copying the family register" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" style="--vui-value: 70">70%</div>
+<div class="vui-radial-progress" role="progressbar" aria-label="Restoration fund" aria-valuenow="7" aria-valuemin="0" aria-valuemax="10" aria-valuetext="7 of 10 branches" style="--vui-value: 70">7/10</div>
+<div class="vui-radial-progress" data-tone="success" role="progressbar" aria-label="Tết offerings" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" style="--vui-value: 100">100%</div>`} />
+
+### Sizes
+
+<Preview code={`<div class="vui-radial-progress" data-size="sm" role="progressbar" aria-label="Uploading photos" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" style="--vui-value: 40">40</div>
+<div class="vui-radial-progress" role="progressbar" aria-label="Uploading photos" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" style="--vui-value: 40">40%</div>
+<div class="vui-radial-progress" data-size="lg" role="progressbar" aria-label="Uploading photos" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" style="--vui-value: 40">40%</div>
+<div class="vui-radial-progress" role="progressbar" aria-label="Uploading photos" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" style="--vui-value: 40; --vui-radial-size: 120px; --vui-radial-thickness: 14px">40%</div>`} />
+
+## Guidelines
+
+- `<div class="vui-radial-progress" role="progressbar">` with `aria-label` (or `aria-labelledby`), `aria-valuenow`, `aria-valuemin`, `aria-valuemax`. When the number is not a percentage, add `aria-valuetext` ("7 of 10 branches").
+- `--vui-value` (0–100) draws the ring; when the value changes, change it and `aria-valuenow` together. The text in the middle is always there, so progress is not in colour alone.
+- Sizes: `data-size="sm"` (40px), 64px by default, `lg` (96px); or set `--vui-radial-size` and `--vui-radial-thickness` yourself. `data-tone="success"` once it is done.
+- The ring does not turn. When you don't know how long is left, use [Spinner](/en/components/spinner/); for a bar in a form or list, use [Progress](/en/components/progress/).
+
+## React
+
+```tsx
+import { RadialProgress } from '@/components/ui/radial-progress'
+
+<RadialProgress value={70} label='Copying the family register' />
+<RadialProgress value={7} max={10} label='Restoration fund' valueText='7 of 10 branches'>7/10</RadialProgress>
+```
+
+- `value`, `max` (default 100), `label`, `valueText`, `size` (`'sm'`, `'md'`, `'lg'`), `tone` (`'primary'`, `'success'`); `children` replaces the percentage in the middle.
+
+Install: `npx shadcn add @vui/radial-progress`. See [React](/en/react/).
+
+<PropsTable name="radial-progress" lang="en" />

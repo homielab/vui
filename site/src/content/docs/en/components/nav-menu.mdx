@@ -1,0 +1,92 @@
+---
+title: "Nav menu"
+description: "A vertical list of links for a sidebar: titled groups, sub-lists that open and close, an icon-only rail."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+The window grilles of village communal houses are often carved with **hoa thị**, a four-petal flower repeated in a wooden frame. Vietnam UI already uses it to mark a chosen radio; in the menu, a small hoa thị at the end of the row marks the page you are on, with a pale cinnabar fill and bold text. The rest of the menu stays quiet: no borders, no shadows, only eave corners on hover and focus. Where the shapes come from: [The communal house roof becomes the component shape](/en/origins/#the-communal-house-roof-becomes-the-component-shape).
+
+<Preview code={`<nav class="vui-nav-menu" aria-label="Vạn family tree" style="max-width:260px">
+  <ul>
+    <li><a class="vui-nav-menu-item" href="#" aria-current="page"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5 8 3l5.5 4.5V13h-3.5v-3h-4v3H2.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vui-nav-menu-label">Overview</span></a></li>
+    <li><a class="vui-nav-menu-item" href="#"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11v9.5h-11zM2.5 7h11M5.5 2.5v3M10.5 2.5v3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vui-nav-menu-label">Death anniversaries</span></a></li>
+    <li><a class="vui-nav-menu-item" href="#"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h10v10H3zM5.5 6h5M5.5 8.5h5M5.5 11h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vui-nav-menu-label">News</span></a></li>
+  </ul>
+  <div>
+    <p class="vui-nav-menu-title" id="nm-chi">Branches</p>
+    <ul aria-labelledby="nm-chi">
+      <li><details class="vui-nav-menu-sub" open><summary class="vui-nav-menu-item"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v4M4 11V8.5h8V11M8 6.5v4.5M4 11v2.5M8 11v2.5M12 11v2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vui-nav-menu-label">Eldest branch</span></summary>
+        <ul>
+          <li><a class="vui-nav-menu-item" href="#"><span class="vui-nav-menu-label">Generation 4</span></a></li>
+          <li><a class="vui-nav-menu-item" href="#"><span class="vui-nav-menu-label">Generation 5</span></a></li>
+        </ul>
+      </details></li>
+      <li><details class="vui-nav-menu-sub"><summary class="vui-nav-menu-item"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v4M4 11V8.5h8V11M8 6.5v4.5M4 11v2.5M8 11v2.5M12 11v2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vui-nav-menu-label">Second branch</span></summary>
+        <ul>
+          <li><a class="vui-nav-menu-item" href="#"><span class="vui-nav-menu-label">Generation 5</span></a></li>
+          <li><a class="vui-nav-menu-item" href="#"><span class="vui-nav-menu-label">Generation 6</span></a></li>
+        </ul>
+      </details></li>
+    </ul>
+  </div>
+</nav>`} />
+
+Icons only, for a narrowed sidebar (`data-collapsed`):
+
+<Preview code={`<nav class="vui-nav-menu" aria-label="Contents" data-collapsed>
+  <ul>
+    <li><a class="vui-nav-menu-item" href="#" aria-current="page" title="Overview"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5 8 3l5.5 4.5V13h-3.5v-3h-4v3H2.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vui-nav-menu-label">Overview</span></a></li>
+    <li><a class="vui-nav-menu-item" href="#" title="Death anniversaries"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11v9.5h-11zM2.5 7h11M5.5 2.5v3M10.5 2.5v3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vui-nav-menu-label">Death anniversaries</span></a></li>
+    <li><a class="vui-nav-menu-item" href="#" title="News"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h10v10H3zM5.5 6h5M5.5 8.5h5M5.5 11h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vui-nav-menu-label">News</span></a></li>
+    <li>
+      <details class="vui-nav-menu-sub" open>
+        <summary class="vui-nav-menu-item" title="Branches"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v4M8 6.5H4v3M8 6.5h4v3M2.5 9.5h3v3h-3zM10.5 9.5h3v3h-3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vui-nav-menu-label">Branches</span></summary>
+        <ul>
+          <li><a class="vui-nav-menu-item" href="#" title="Senior branch"><span class="vui-nav-menu-label">Senior branch</span></a></li>
+          <li><a class="vui-nav-menu-item" href="#" title="Second branch"><span class="vui-nav-menu-label">Second branch</span></a></li>
+        </ul>
+      </details>
+    </li>
+  </ul>
+</nav>`} />
+
+## Guidelines
+
+- A `<nav aria-label>` holding `<ul>` lists of links. Not the [Dropdown menu](/en/components/dropdown-menu/) (action buttons in a popover): no `role="menu"`; people Tab through the links like any others.
+- The page you are on has `aria-current="page"` on its link: a `primary-soft` fill, bold text and the hoa thị, not colour alone.
+- A titled group: `<p class="vui-nav-menu-title" id>` then `<ul aria-labelledby>`, so screen readers read the group's name.
+- Sub-lists use `<details class="vui-nav-menu-sub">` with `<summary class="vui-nav-menu-item">` as the row that opens it; Enter and Space work out of the box. Add `open` to the group holding the current page.
+- An icon (`svg` or `.vui-nav-menu-icon`) goes before the label `.vui-nav-menu-label`, with `aria-hidden="true"`.
+- `data-collapsed`: icons only; labels and titles are still read out. An item without an icon (often a sub-item) shows the first letter of its label; the current page also gets a cinnabar frame. Mouse users can't see the labels: set `title` to the label on each item (React does it), or add a [Tooltip](/en/components/tooltip/).
+- On phones, put the menu in the [Drawer](/en/components/drawer/) that the [Navbar](/en/components/navbar/) opens.
+- Shape: items have `--vui-mai-radius-sm` eave corners; high-contrast mode fills the current page with the system Highlight colour.
+
+## React
+
+```tsx
+import { NavMenu, NavMenuGroup, NavMenuItem, NavMenuSub } from '@/components/ui/nav-menu'
+
+<NavMenu label='Vạn family tree'>
+  <NavMenuGroup>
+    <NavMenuItem render={<NextLink href='/' />} icon={<HomeIcon />} current>Overview</NavMenuItem>
+    <NavMenuItem render={<NextLink href='/anniversaries' />} icon={<CalendarIcon />}>Death anniversaries</NavMenuItem>
+  </NavMenuGroup>
+  <NavMenuGroup title='Branches'>
+    <NavMenuSub label='Eldest branch' icon={<TreeIcon />} open>
+      <NavMenuItem href='/eldest/4'>Generation 4</NavMenuItem>
+      <NavMenuItem href='/eldest/5'>Generation 5</NavMenuItem>
+    </NavMenuSub>
+  </NavMenuGroup>
+</NavMenu>
+```
+
+- `NavMenu`: `label` names it (default "Mục lục"), `collapsed` keeps the icons only (an item without one shows its first letter; labels become `title`).
+- `NavMenuGroup`: one `<ul>`; `title` adds a title that names the list.
+- `NavMenuItem`: `render` takes your router's link, default `<a>`; `current` sets `aria-current="page"`; `icon` is hidden from screen readers.
+- `NavMenuSub`: a `<details>` with `label`, `icon`; `open` starts it open.
+
+Install: `npx shadcn add @vui/nav-menu`. See [React](/en/react/).
+
+<PropsTable name="nav-menu" lang="en" />

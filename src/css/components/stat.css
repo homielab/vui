@@ -1,0 +1,126 @@
+  /* Stat: one figure to read at a glance, like an amount on the merit board (bảng công đức)
+     of a đình: a small label, a big number, a line under it.
+     <dl class="vui-stats">
+       <div class="vui-stat">
+         <dt class="vui-stat-label">Khách về lễ hội</dt>
+         <dd class="vui-stat-value">12 480</dd>
+         <dd class="vui-stat-desc"><span class="vui-stat-trend" data-trend="up">Tăng 8%</span> so với năm ngoái</dd>
+       </div>
+     </dl>
+     A lone stat is <dl class="vui-stat">. The trend says up or down in words; the arrow and the
+     colour only repeat it. data-orientation="vertical" stacks the group. */
+  .vui-stats {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--vui-color-border-default);
+    border-radius: var(--vui-mai-radius-lg);
+    background: var(--vui-color-bg-raised);
+    --vui-focus-gap: var(--vui-color-bg-raised);
+  }
+  .vui-stats[data-orientation='vertical'] {
+    flex-direction: column;
+  }
+  /* Dividers: every stat draws its start and top edge 1px outside itself; the group clips the
+     ones on its own edge, so a wrapped row gets a line above it and none at the sides */
+  .vui-stats > .vui-stat {
+    flex: 1 1 11rem;
+    margin-block-start: -1px;
+    margin-inline-start: -1px;
+    border-block-start: 1px solid var(--vui-color-border-default);
+    border-inline-start: 1px solid var(--vui-color-border-default);
+  }
+  .vui-stats[data-orientation='vertical'] > .vui-stat {
+    flex: none;
+  }
+  .vui-stat {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--vui-space-1);
+    min-inline-size: 0;
+    margin: 0;
+    padding: var(--vui-space-4) var(--vui-space-5);
+    overflow-wrap: anywhere;
+  }
+  .vui-stat > dd {
+    margin: 0;
+  }
+  .vui-stat-label {
+    color: var(--vui-color-text-muted);
+    font-size: var(--vui-font-size-small);
+    font-weight: var(--vui-font-weight-medium);
+  }
+  /* An icon in the label sits at the top end of the stat */
+  .vui-stat:has(.vui-stat-icon) {
+    padding-inline-end: calc(var(--vui-space-5) + 40px);
+  }
+  .vui-stat-icon {
+    position: absolute;
+    inset-block-start: var(--vui-space-4);
+    inset-inline-end: var(--vui-space-5);
+    box-sizing: border-box;
+    inline-size: 32px;
+    block-size: 32px;
+    padding: 6px;
+    border-radius: var(--vui-mai-radius-sm);
+    background: var(--vui-color-primary-soft);
+    color: var(--vui-color-primary-default);
+  }
+  .vui-stat-icon > svg {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  .vui-stat-value {
+    color: var(--vui-color-text-default);
+    font-family: var(--vui-font-family-display);
+    font-size: var(--vui-font-size-display);
+    font-weight: var(--vui-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+  }
+  .vui-stat-desc {
+    color: var(--vui-color-text-muted);
+    font-size: var(--vui-font-size-small);
+  }
+  /* Trend: the words carry it ("Tăng 8%"), an arrow and the colour repeat it */
+  .vui-stat-trend {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--vui-space-1);
+    font-weight: var(--vui-font-weight-semibold);
+    color: var(--vui-color-text-default);
+  }
+  .vui-stat-trend[data-trend='up'] {
+    color: var(--vui-color-success-default);
+  }
+  .vui-stat-trend[data-trend='down'] {
+    color: var(--vui-color-danger-default);
+  }
+  .vui-stat-trend::before {
+    content: '';
+    flex: none;
+    inline-size: 12px;
+    block-size: 12px;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6h8' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6h8' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  .vui-stat-trend[data-trend='up']::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 10.5V2M2.5 5.5 6 2l3.5 3.5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 10.5V2M2.5 5.5 6 2l3.5 3.5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+  .vui-stat-trend[data-trend='down']::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 1.5V10M2.5 6.5 6 10l3.5-3.5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 1.5V10M2.5 6.5 6 10l3.5-3.5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+
+  @media (forced-colors: active) {
+    .vui-stat-trend::before {
+      forced-color-adjust: none;
+      background: CanvasText;
+    }
+  }

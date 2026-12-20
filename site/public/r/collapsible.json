@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "collapsible",
+  "title": "Collapsible",
+  "description": "One region that opens and closes under its button; plain HTML is <details>.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@vui/vui-lib"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/collapsible.tsx",
+      "content": "'use client'\n\nimport { Collapsible as BaseCollapsible } from '@base-ui/react/collapsible'\nimport type { ComponentProps } from 'react'\n\nimport { cx, type WithClassName } from '@/registry/vui/lib/vui'\n\nexport type CollapsibleProps = WithClassName<ComponentProps<typeof BaseCollapsible.Root>>\n\n/** One region that opens and closes under its button. Several in a row: use Accordion. */\nexport function Collapsible({ className, ...props }: CollapsibleProps) {\n  return <BaseCollapsible.Root className={cx('vui-collapsible', className)} {...props} />\n}\n\nexport type CollapsibleTriggerProps = WithClassName<ComponentProps<typeof BaseCollapsible.Trigger>>\n\n/** The button that opens and closes it (aria-expanded); a chevron turns at its end. */\nexport function CollapsibleTrigger({ className, ...props }: CollapsibleTriggerProps) {\n  return <BaseCollapsible.Trigger className={cx('vui-collapsible-trigger', className)} {...props} />\n}\n\nexport type CollapsiblePanelProps = WithClassName<ComponentProps<typeof BaseCollapsible.Panel>>\n\n/**\n * What opens. hiddenUntilFound lets the browser's find-in-page (Ctrl+F) reach the text and open\n * the panel by itself.\n */\nexport function CollapsiblePanel({ className, ...props }: CollapsiblePanelProps) {\n  return <BaseCollapsible.Panel className={cx('vui-collapsible-panel', className)} {...props} />\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

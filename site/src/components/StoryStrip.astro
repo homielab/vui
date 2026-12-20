@@ -1,0 +1,114 @@
+---
+// Home page: four real objects and what Vietnam UI took from each, linking to the story.
+import { responsive } from '../images.mjs'
+
+interface Props {
+  lang: 'vi' | 'en'
+}
+const { lang } = Astro.props
+const vi = lang === 'vi'
+const origins = vi ? '/origins/' : '/en/origins/'
+const motifs = vi ? '/motifs/' : '/en/motifs/'
+const items = [
+  {
+    src: '/origins/men-ngoc.webp',
+    pos: '50% 40%',
+    href: `${origins}#${vi ? 'men-ngọc-thành-nền-chế-độ-sáng' : 'celadon-becomes-the-light-theme'}`,
+    title: vi ? 'Gốm men ngọc thời Lý' : 'Lý dynasty celadon',
+    text: vi ? 'Màu men xanh của gốm cung đình thành nền chế độ sáng.' : 'The green glaze of court ware becomes the light theme.',
+    alt: vi ? 'Đĩa gốm men ngọc thời Lý–Trần' : 'A Lý–Trần celadon dish'
+  },
+  {
+    src: '/origins/son-son-thep-vang.webp',
+    pos: '50% 30%',
+    href: `${origins}#${vi ? 'sơn-son-thếp-vàng-thành-chế-độ-tối' : 'red-and-gold-lacquer-become-the-dark-theme'}`,
+    title: vi ? 'Sơn son thếp vàng' : 'Red lacquer and gold leaf',
+    text: vi ? 'Đen sơn then, đỏ son, vàng thếp thành chế độ tối.' : 'Black lacquer, cinnabar and gold leaf become the dark theme.',
+    alt: vi ? 'Tượng gỗ sơn son thếp vàng thế kỷ 17' : 'A 17th-century statue in red lacquer and gold leaf'
+  },
+  {
+    src: '/origins/dinh-bang.webp',
+    pos: '75% 30%',
+    href: `${origins}#${vi ? 'mái-đình-thành-hình-dáng-component' : 'the-communal-house-roof-becomes-the-component-shape'}`,
+    title: vi ? 'Mái đình Đình Bảng' : 'The roof of Đình Bảng',
+    text: vi ? 'Đầu đao cong vút thành góc bo của nút và thẻ.' : 'Its upswept eaves become the corners of buttons and cards.',
+    alt: vi ? 'Mái đình Đình Bảng với đầu đao cong' : 'The upswept eaves of Đình Bảng communal house'
+  },
+  {
+    src: '/origins/hoa-tiet-mai-ngoi.webp',
+    pos: '50% 50%',
+    href: `${motifs}#${vi ? 'từ-hiện-vật-tới-họa-tiết' : 'from-the-real-thing-to-the-motif'}`,
+    title: vi ? 'Ngói, tre, sen, mây' : 'Tiles, bamboo, lotus, clouds',
+    text: vi ? 'Mười một họa tiết vẽ lại từ mái ngói, song cửa, trống đồng, thổ cẩm.' : 'Eleven motifs drawn from roofs, window grilles, bronze drums and brocade.',
+    alt: vi ? 'Mái ngói vảy cá' : 'A fish-scale tiled roof'
+  }
+]
+const photos = await Promise.all(items.map((it) => responsive(it.src)))
+---
+
+<ul class='story-strip not-content'>
+  {
+    items.map((it, i) => (
+      <li>
+        <a href={it.href}>
+          <img
+            src={it.src}
+            srcset={photos[i].srcset}
+            sizes='(min-width: 50rem) 12rem, 45vw'
+            width={photos[i].width}
+            height={photos[i].height}
+            alt={it.alt}
+            loading='lazy'
+            decoding='async'
+            style={`object-position:${it.pos}`}
+          />
+          <strong>{it.title}</strong>
+          <span>{it.text}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .story-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 1rem;
+    margin: 1rem 0 2rem;
+    padding: 0;
+    list-style: none;
+  }
+  a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    block-size: 100%;
+    color: var(--vui-color-text-default);
+    text-decoration: none;
+  }
+  img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--vui-mai-radius-md);
+    margin-block-end: 0.35rem;
+  }
+  strong {
+    font-size: var(--vui-font-size-body-lg);
+  }
+  span {
+    font-size: var(--vui-font-size-small);
+    color: var(--vui-color-text-muted);
+  }
+  a:hover strong {
+    text-decoration: underline;
+  }
+  a:focus-visible {
+    outline: 2px solid var(--vui-color-focus);
+    outline-offset: 4px;
+    border-radius: var(--vui-mai-radius-xs);
+  }
+</style>

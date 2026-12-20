@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "landing",
+  "title": "Landing page",
+  "description": "A whole landing page: Navbar, Hero, Features, Testimonials, Pricing, a call to act and Footer.",
+  "registryDependencies": [
+    "@vui/vui-lib",
+    "@vui/drawer",
+    "@vui/nav-menu",
+    "@vui/navbar",
+    "@vui/hero",
+    "@vui/features",
+    "@vui/testimonials",
+    "@vui/pricing",
+    "@vui/cta",
+    "@vui/footer"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/blocks/landing.tsx",
+      "content": "'use client'\n\nimport { useState, type ComponentProps, type ReactNode } from 'react'\n\nimport { buttonProps } from '@/registry/vui/lib/vui'\nimport { Drawer, DrawerContent, DrawerTitle, DrawerTrigger } from '@/registry/vui/ui/drawer'\nimport { NavMenu, NavMenuItem } from '@/registry/vui/ui/nav-menu'\nimport { Navbar, NavbarBrand, NavbarCenter, NavbarEnd, NavbarLink, NavbarStart, NavbarToggle } from '@/registry/vui/ui/navbar'\n\nimport { Cta } from './cta'\nimport { Features } from './features'\nimport { Footer } from './footer'\nimport { Hero } from './hero'\nimport { Pricing } from './pricing'\nimport { Testimonials } from './testimonials'\n\nexport interface LandingLink {\n  href: string\n  label: string\n}\n\nexport interface LandingProps extends ComponentProps<'div'> {\n  brand?: ReactNode\n  brandHref?: string\n  /** Links of the bar; on a phone they open in a Drawer. In-page anchors by default. */\n  links?: LandingLink[]\n  /** The end of the bar. */\n  end?: ReactNode\n  /** Names the bar's navigation and the drawer's menu. */\n  navLabel?: string\n  /** The sections between Hero and Footer. Default: Features, Testimonials, Pricing, Cta. */\n  children?: ReactNode\n}\n\nconst LINKS: LandingLink[] = [\n  { href: '#tinh-nang', label: 'Tính năng' },\n  { href: '#cam-nhan', label: 'Cảm nhận' },\n  { href: '#bang-gia', label: 'Bảng giá' }\n]\n\n// Anchored sections stop below the sticky bar.\nconst anchor = { scrollMarginBlockStart: 'var(--vui-space-8)' }\n\nconst band = { boxSizing: 'border-box', inlineSize: '100%', maxInlineSize: '72rem', marginInline: 'auto', paddingInline: 'var(--vui-space-5)' } as const\n\n/**\n * A whole landing page: Navbar, Hero (the one h1 and the one lotus), Features, Testimonials,\n * Pricing, a call to act, Footer. Section titles are h2, their points h3.\n */\nexport function Landing({\n  brand = 'Gia phả họ Vạn',\n  brandHref = '/',\n  links = LINKS,\n  end = (\n    <a {...buttonProps({ variant: 'secondary', size: 'sm' })} href='#'>\n      Đăng nhập\n    </a>\n  ),\n  navLabel = 'Chính',\n  style,\n  children,\n  ...props\n}: LandingProps) {\n  const [open, setOpen] = useState(false)\n  return (\n    <div style={{ display: 'flex', flexDirection: 'column', minBlockSize: '100dvh', background: 'var(--vui-color-bg-canvas)', ...style }} {...props}>\n      <Navbar style={{ position: 'sticky', insetBlockStart: 0, zIndex: 'var(--vui-layer-raised)' }}>\n        <NavbarStart>\n          <Drawer open={open} onOpenChange={setOpen}>\n            <DrawerTrigger render={<NavbarToggle />} />\n            <DrawerContent side='start'>\n              <DrawerTitle>{brand}</DrawerTitle>\n              <NavMenu label={navLabel}>\n                {links.map((link) => (\n                  <NavMenuItem key={link.href} href={link.href} onClick={() => setOpen(false)}>\n                    {link.label}\n                  </NavMenuItem>\n                ))}\n              </NavMenu>\n            </DrawerContent>\n          </Drawer>\n          <NavbarBrand href={brandHref}>{brand}</NavbarBrand>\n        </NavbarStart>\n        <NavbarCenter label={navLabel}>\n          {links.map((link) => (\n            <NavbarLink key={link.href} href={link.href}>\n              {link.label}\n            </NavbarLink>\n          ))}\n        </NavbarCenter>\n        <NavbarEnd>{end}</NavbarEnd>\n      </Navbar>\n      <main style={{ flex: 1, display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 'var(--vui-space-8)', paddingBlock: 'var(--vui-space-6) var(--vui-space-8)' }}>\n        <div style={band}>\n          <Hero />\n        </div>\n        {children ?? (\n          <>\n            <div style={band}>\n              <Features id='tinh-nang' style={anchor} />\n            </div>\n            <div style={band}>\n              <Testimonials id='cam-nhan' style={anchor} />\n            </div>\n            <div style={band}>\n              <Pricing id='bang-gia' style={anchor} />\n            </div>\n            <div style={band}>\n              <Cta />\n            </div>\n          </>\n        )}\n      </main>\n      <div style={band}>\n        <Footer />\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

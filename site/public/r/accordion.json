@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accordion",
+  "title": "Accordion",
+  "description": "Sections that open and close, on native details.",
+  "registryDependencies": [
+    "@vui/vui-lib"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/accordion.tsx",
+      "content": "import type { ComponentProps, ReactNode } from 'react'\n\nimport { cx } from '@/registry/vui/lib/vui'\n\nexport type AccordionProps = ComponentProps<'div'>\n\n/** A list of sections that open and close: FAQs, long settings. Native <details>, no script. */\nexport function Accordion({ className, ...props }: AccordionProps) {\n  return <div className={cx('vui-accordion', className)} {...props} />\n}\n\nexport interface AccordionItemProps extends Omit<ComponentProps<'details'>, 'title'> {\n  title: ReactNode\n  /** Items with the same name: opening one closes the others. */\n  name?: string\n  /**\n   * The title is a heading of this level (default 3), so the item shows in the page outline:\n   * pick the level the page needs. false: plain text, no heading.\n   */\n  headingLevel?: 2 | 3 | 4 | 5 | 6 | false\n}\n\nexport function AccordionItem({ title, headingLevel = 3, className, children, ...props }: AccordionItemProps) {\n  const Heading = headingLevel ? (`h${headingLevel}` as const) : null\n  return (\n    <details className={cx('vui-accordion-item', className)} {...props}>\n      <summary>{Heading ? <Heading>{title}</Heading> : title}</summary>\n      <div className='vui-accordion-body'>{children}</div>\n    </details>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

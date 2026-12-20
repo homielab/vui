@@ -1,0 +1,45 @@
+---
+title: "Status"
+description: "Trạng thái của một thứ bằng chữ, kèm một viên màu: đang mở, tạm nghỉ, có lỗi."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Status không có hiện vật riêng: nó là viên ngói nhỏ có góc đầu đao của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component), giống chấm của Badge, đặt cạnh một dòng chữ. Chữ nói trạng thái; màu viên ngói chỉ nhắc lại, còn trạng thái trung tính là viên rỗng, nên không phân biệt màu vẫn đọc được.
+
+<Preview code={`<span class="vui-status" data-tone="success"><span class="vui-status-dot" aria-hidden="true"></span>Đình mở cửa</span>
+<span class="vui-status" data-tone="accent"><span class="vui-status-dot" aria-hidden="true"></span>Đang trùng tu</span>
+<span class="vui-status" data-tone="danger"><span class="vui-status-dot" aria-hidden="true"></span>Đóng do bão</span>
+<span class="vui-status" data-tone="info"><span class="vui-status-dot" aria-hidden="true"></span>Có lễ tối nay</span>
+<span class="vui-status"><span class="vui-status-dot" aria-hidden="true"></span>Chưa có lịch</span>`} />
+
+### Chỉ viên màu
+
+Khi chỗ hẹp (một ô bảng, góc avatar), chữ vẫn phải có, chỉ ẩn khỏi mắt.
+
+<Preview code={`<span class="vui-status" data-tone="success"><span class="vui-status-dot" aria-hidden="true"></span><span class="vui-sr-only">Đang trực tuyến</span></span>
+<span class="vui-status" data-size="lg" data-tone="danger"><span class="vui-status-dot" aria-hidden="true"></span>Mất kết nối</span>`} />
+
+## Hướng dẫn
+
+- `<span class="vui-status">` gồm `<span class="vui-status-dot" aria-hidden="true">` và chữ. Luôn có chữ; chỉ hiện viên màu thì đặt chữ trong `vui-sr-only`.
+- `data-tone` theo Alert: không có (trung tính, viên rỗng), `info`, `success`, `accent` (cảnh báo), `danger`. `data-size="lg"` cho chữ cỡ thường.
+- Status nói một trạng thái; báo có cái mới (chấm `data-dot`) hay đếm số (3 tin mới) thì dùng [Badge](/components/badge/), nhãn để lọc thì dùng [Tag](/components/tag/).
+- Trạng thái đổi trong lúc xem và người dùng cần biết ngay (mất kết nối) thì báo thêm bằng [Toast](/components/toast/) hay vùng `aria-live`; Status không tự đọc khi đổi.
+- Đặt lên góc một phần tử khác bằng [Indicator](/components/indicator/).
+
+## React
+
+```tsx
+import { Status } from '@/components/ui/status'
+
+<Status tone='success'>Đình mở cửa</Status>
+<Status tone='success' hideLabel>Đang trực tuyến</Status>
+```
+
+- `tone` (`'neutral'` mặc định, `'info'`, `'success'`, `'accent'`, `'danger'`), `size` (`'md'`, `'lg'`), `hideLabel` (chữ chỉ cho trình đọc màn hình).
+
+Cài: `npx shadcn add @vui/status`. Xem [React](/react/).
+
+<PropsTable name="status" />

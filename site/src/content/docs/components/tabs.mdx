@@ -1,0 +1,81 @@
+---
+title: "Tabs"
+description: "Tabs: các góc nhìn của cùng một thứ, xem từng cái một, chuyển bằng phím mũi tên."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Các góc nhìn của cùng một thứ, xem từng cái một.
+
+<Preview stack code={`<div class="vui-tabs" style="width:100%">
+  <div class="vui-tablist" role="tablist" aria-label="Hồ sơ thành viên">
+    <button class="vui-tab" role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1" type="button">Thông tin</button>
+    <button class="vui-tab" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" tabindex="-1" type="button">Con cháu <span class="vui-badge" data-tone="neutral">7</span></button>
+    <button class="vui-tab" role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3" tabindex="-1" type="button">Ảnh</button>
+  </div>
+  <div class="vui-tabpanel" role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0">Vạn Văn Minh, đời thứ 4. Sinh năm Mậu Thìn (1928) tại Phú Thọ.</div>
+  <div class="vui-tabpanel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" tabindex="0" hidden>7 người con cháu, 3 đời: 2 con, 4 cháu, 1 chắt.</div>
+  <div class="vui-tabpanel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" tabindex="0" hidden>Chưa có ảnh. Thêm ảnh để cả họ cùng xem.</div>
+</div>`} script={`// Arrow keys, Home and End move between tabs and the panel follows (WAI-ARIA tabs pattern)
+for (const list of document.querySelectorAll('.vui-tablist[role=tablist]')) {
+  const tabs = [...list.querySelectorAll('[role=tab]')]
+  const select = (tab) => {
+    for (const t of tabs) {
+      const on = t === tab
+      t.setAttribute('aria-selected', on)
+      t.tabIndex = on ? 0 : -1
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on
+    }
+    tab.focus()
+  }
+  list.addEventListener('click', (event) => {
+    const tab = event.target.closest('[role=tab]')
+    if (tab) select(tab)
+  })
+  list.addEventListener('keydown', (event) => {
+    const i = tabs.indexOf(document.activeElement)
+    // a column of tabs (aria-orientation="vertical") takes up / down
+    const upright = list.getAttribute('aria-orientation') === 'vertical'
+    const rtl = getComputedStyle(list).direction === 'rtl'
+    const back = upright ? 'ArrowUp' : rtl ? 'ArrowRight' : 'ArrowLeft'
+    const next = upright ? 'ArrowDown' : rtl ? 'ArrowLeft' : 'ArrowRight'
+    const to = { Home: 0, End: tabs.length - 1, [back]: i - 1, [next]: i + 1 }[event.key]
+    if (to === undefined || i < 0) return
+    event.preventDefault()
+    select(tabs[(to + tabs.length) % tabs.length])
+  })
+}`} />
+
+## Hướng dẫn
+
+- Các tab là ngang hàng, cùng một đối tượng. Các bước nối tiếp nhau thì không dùng tab.
+- Nhãn ngắn, danh từ. Có thể kèm Badge đếm.
+- Tab đang chọn: chữ đậm màu thường và đường mái đỏ son bên dưới (hai đầu cong vểnh như mái đình), không chỉ dựa vào màu.
+- Bàn phím theo mẫu tabs của WAI-ARIA: mũi tên trái/phải chuyển tab (nội dung đổi theo), Home/End về tab đầu/cuối, Tab đi vào nội dung. Chỉ tab đang chọn nằm trong thứ tự Tab (`tabindex="-1"` cho các tab khác). HTML thuần cần đoạn script ở trên; bản React (Base UI) có sẵn.
+- Mỗi tab trỏ tới panel của nó (`aria-controls`), panel ẩn bằng `hidden`; đặt tên cho `tablist` bằng `aria-label`.
+- Nhiều tab trên điện thoại: thanh tab cuộn ngang, có thanh cuộn mảnh để biết còn tab.
+- Tab chưa dùng được: `disabled` (React: Base UI đặt `aria-disabled`), chữ mờ, con trỏ `not-allowed`; nó vẫn nhận focus bằng mũi tên để người dùng biết là có.
+- Tab dọc: `data-orientation="vertical"` trên `.vui-tabs` và `aria-orientation="vertical"` trên `tablist`. Cột tab đứng ở đầu dòng, đường mái xoay sang cạnh giáp nội dung; mũi tên lên / xuống chuyển tab (script ở trên đọc `aria-orientation` nên tự đổi phím). Dùng cho trang cài đặt rộng, không dùng trên điện thoại.
+
+## React
+
+```tsx
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+
+<Tabs defaultValue='info'>
+  <TabsList aria-label='Hồ sơ thành viên'>
+    <TabsTrigger value='info'>Thông tin</TabsTrigger>
+    <TabsTrigger value='children'>Con cháu</TabsTrigger>
+  </TabsList>
+  <TabsContent value='info'>…</TabsContent>
+  <TabsContent value='children'>…</TabsContent>
+</Tabs>
+```
+
+- `Tabs` có class `vui-tabs`; mọi phần nhận `className` và props của Base UI: `value` + `onValueChange` (controlled), `orientation='vertical'`, `disabled` trên `TabsTrigger`.
+- `TabsList` mặc định `activateOnFocus`: mũi tên chuyển luôn tab. `activateOnFocus={false}` khi nội dung tab nặng (phải tải): mũi tên chỉ dời focus, Enter hoặc Space mới chọn.
+
+Cài: `npx shadcn add @vui/tabs`. Xem [React](/react/).
+
+<PropsTable name="tabs" />

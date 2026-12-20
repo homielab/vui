@@ -1,0 +1,437 @@
+---
+title: "Từ chất liệu tới giao diện"
+description: "Màu và hình dáng của Vietnam UI đi từ ảnh hiện vật thật tới token, từng bước một."
+---
+
+import { Steps } from '@astrojs/starlight/components'
+import OriginPhoto from '../../components/OriginPhoto.astro'
+import OriginSwatches from '../../components/OriginSwatches.astro'
+import RoofDiagram from '../../components/RoofDiagram.astro'
+import Preview from '../../components/Preview.astro'
+
+Màu và hình dáng của Vietnam UI bắt đầu từ hiện vật có thật. Trang này đi từng bước, từ ảnh tới token. Số đo lấy trên chính các ảnh dưới đây: mỗi ô đánh số là một vùng pixel được lấy trung bình, rồi đổi sang OKLCH: L là độ sáng (0–1), C là độ đậm, H là sắc độ (0–360°).
+
+## Men ngọc thành nền chế độ sáng
+
+Thời Lý–Trần, các lò gốm ở châu thổ sông Hồng phủ lên đồ gốm một lớp men tro có chút sắt. Nung trong lò kín, thiếu ô-xy, sắt chuyển sang sắc xanh; lớp men dày và trong như ngọc, nên gọi là men ngọc. Đó là đồ dùng của cung đình và nhà chùa, và là nền của chế độ sáng.
+
+<Steps>
+
+1. **Ảnh.** Đĩa men ngọc thời Lý–Trần (thế kỷ 11–14), Bảo tàng Lịch sử Quốc gia. Ô 1–3 nằm trên men, ô 4 trên vải trưng bày.
+
+   <OriginPhoto
+     src='/origins/men-ngoc.webp'
+     width={1280}
+     height={1030}
+     alt='Đĩa gốm men ngọc màu xanh vàng, miệng lượn sóng, khắc hoa văn cánh sen, đặt trên vải trắng'
+     boxes={[
+       { x: 560, y: 330, w: 80, h: 60, n: '1' },
+       { x: 400, y: 560, w: 60, h: 60, n: '2' },
+       { x: 800, y: 700, w: 60, h: 60, n: '3' },
+       { x: 40, y: 950, w: 200, h: 60, n: '4' }
+     ]}
+     credit='Ảnh: Daderot, CC0, Wikimedia Commons'
+     href='https://commons.wikimedia.org/wiki/File:Dish_for_domestic_use,_Ly-Tran_dynasty,_11th-14th_century_AD,_celadon_glazed_ceramic_-_National_Museum_of_Vietnamese_History_-_Hanoi,_Vietnam_-_DSC05519.JPG'
+   />
+
+2. **Cân bằng trắng.** Vải trưng bày (ô 4) gần như không màu (C 0,007), nên đèn gần như không làm lệch màu; chỉ cần chỉnh rất nhẹ. Men đo được là xanh vàng ô liu:
+
+   <OriginSwatches
+     items={[
+       { hex: '#b6ad83', name: 'Ô 1' },
+       { hex: '#b1a46d', name: 'Ô 2' },
+       { hex: '#ab9e64', name: 'Ô 3' }
+     ]}
+   />
+
+3. **Hạ độ đậm.** Nền phải lùi lại để chữ và màu trạng thái nổi lên. Giữ nguyên hue, đưa độ sáng lên mức nền (L 0,93) và hạ độ đậm xuống 0,014. Kết quả là màu kem ấm: thứ mọi giao diện "ấm áp" đang dùng, và Vietnam UI cố ý tránh ([Nguyên tắc](/principles/#tránh)).
+
+4. **Xoay hue sang xanh.** Xoay hue sang 129 để nền vẫn đọc là men ngọc. Đây là bước cách điệu: men thật vàng hơn, nhưng khi đã nhạt tới mức làm nền thì chỉ phía xanh còn giữ được cảm giác men.
+
+   <OriginSwatches
+     items={[
+       { hex: '#b1a46d', name: 'Mẫu (ô 2)' },
+       { hex: '#e9e7dd', name: 'Hạ độ đậm', note: 'thành kem ấm' },
+       { hex: '#e4e9df', name: 'Xoay hue', note: 'ngoc-100' }
+     ]}
+   />
+
+5. **Thang và vai.** Giữ hue quanh 130, thang `ngoc` có 11 bậc từ L 0,97 xuống 0,19, độ đậm không quá 0,031. Mỗi vai trong giao diện lấy một bậc:
+
+   <OriginSwatches
+     plain
+     items={[
+       { hex: '#f4f6f0', name: 'ngoc-50', note: 'bg-raised' },
+       { hex: '#e4e9df', name: 'ngoc-100', note: 'bg-canvas' },
+       { hex: '#c5cebd', name: 'ngoc-300', note: 'border-default' },
+       { hex: '#737e6b', name: 'ngoc-500', note: 'border-strong' },
+       { hex: '#1e211b', name: 'ngoc-900', note: 'text-default' }
+     ]}
+   />
+
+</Steps>
+
+## Sơn son thếp vàng thành chế độ tối
+
+Sơn ta là nhựa của cây sơn, trồng nhiều ở Phú Thọ. Nhựa sơn được chế thành sơn then đen nâu; trộn thêm son (bột thần sa) thành sơn son đỏ; trên cùng thếp vàng quỳ, thứ vàng dát mỏng như giấy của làng Kiêu Kỵ (Gia Lâm). Mỗi lớp sơn phải ủ cho khô rồi mài, có món đồ qua hàng chục lớp. Tượng, đồ thờ, hoành phi câu đối trong đình chùa phủ sơn son thếp vàng; từ thập niên 1930, hoạ sĩ trường Mỹ thuật Đông Dương đưa sơn mài thành chất liệu hội hoạ. Chế độ tối lấy cả ba màu đó.
+
+<Steps>
+
+1. **Ảnh.** Tượng hoàng hậu Trịnh Thị Ngọc Trúc, chùa Mật (Thanh Hoá), đầu thế kỷ 17, gỗ sơn son thếp vàng, Bảo tàng Mỹ thuật Việt Nam. Ô 1 trên tường trắng, ô 2 vàng thếp, ô 3 sơn son, ô 4 sơn then ở bệ.
+
+   <OriginPhoto
+     src='/origins/son-son-thep-vang.webp'
+     width={1280}
+     height={1920}
+     maxWidth='26rem'
+     alt='Tượng gỗ ngồi, áo đỏ son, mũ và chuỗi hạt thếp vàng, bệ sơn nâu sẫm, trong tủ kính bảo tàng'
+     boxes={[
+       { x: 1160, y: 840, w: 90, h: 90, n: '1' },
+       { x: 660, y: 330, w: 44, h: 44, n: '2' },
+       { x: 1050, y: 1570, w: 90, h: 70, n: '3' },
+       { x: 500, y: 1770, w: 120, h: 50, n: '4' }
+     ]}
+     credit='Ảnh: Hoangkid, public domain, Wikimedia Commons'
+     href='https://commons.wikimedia.org/wiki/File:Queen_Trinh_Thi_Ngoc_Truc,_Mat_pagoda,_Thanh_Hoa_province,_early_17th_century_AD,_lacquered_wood_-_Vietnam_National_Museum_of_Fine_Arts_-_Hanoi,_Vietnam_-_DSC04915.JPG'
+   />
+
+2. **Cân bằng trắng.** Tường trắng đo ra màu vàng nhạt: đèn bảo tàng ánh vàng. Nhân từng kênh đỏ, lục, lam (ở dạng tuyến tính) cho tường về xám trung tính, rồi chỉnh mọi ô khác theo đúng hệ số đó.
+
+   <OriginSwatches
+     items={[
+       { hex: '#fbf1d6', name: 'Tường, ảnh gốc' },
+       { hex: '#ececec', name: 'Tường, sau chỉnh' }
+     ]}
+   />
+
+3. **Sơn then thành nền tối.** Sơn ở bệ là nâu đỏ sẫm. Hạ độ sáng xuống mức nền (L 0,17), rồi hạ độ đậm xuống 0,017: nền đậm màu làm chữ và các màu trạng thái (lúa, chàm) đục đi. Hue giữ nguyên.
+
+   <OriginSwatches
+     items={[
+       { hex: '#532b1d', name: 'Mẫu (ô 4)' },
+       { hex: '#210601', name: 'Hạ độ sáng' },
+       { hex: '#160d0a', name: 'Hạ độ đậm', note: 'then-900, bg-canvas' }
+     ]}
+   />
+
+4. **Vàng thếp thành điểm nhấn.** Sau cân bằng trắng, vàng thếp gần như trùng `vang-400`, nên giữ nguyên. Chế độ tối dùng `vang-300`, sáng hơn một bậc, để đủ tương phản trên nền then.
+
+   <OriginSwatches
+     items={[
+       { hex: '#bc9f60', name: 'Mẫu (ô 2)' },
+       { hex: '#c09b4c', name: 'vang-400' },
+       { hex: '#d9b25e', name: 'vang-300', note: 'accent, gold ở chế độ tối' }
+     ]}
+   />
+
+5. **Sơn son thành màu thương hiệu.** Lớp son trên tượng đã 400 năm nên sẫm và ngả nâu (H 42). Token lấy màu son tươi của con triện: đỏ hơn (H 29) và đậm gấp đôi (C 0,17). Chế độ sáng dùng `son-600`; chế độ tối dùng `son-400`, sáng hơn để đủ tương phản trên nền then.
+
+   <OriginSwatches
+     items={[
+       { hex: '#6b3926', name: 'Mẫu (ô 3)' },
+       { hex: '#a8231a', name: 'son-600', note: 'primary, chế độ sáng' },
+       { hex: '#e35d4b', name: 'son-400', note: 'primary, chế độ tối' }
+     ]}
+   />
+
+6. **Kiểm tra.** `bun run test` đo tương phản mọi cặp chữ và nền ở cả hai chế độ ([Màu sắc](/colors/#độ-tương-phản)).
+
+</Steps>
+
+## Năm sắc từ đồng ruộng, gốm, đầm sen, tháp Chăm và sông núi
+
+Năm sắc còn lại dành cho trạng thái, dịp đặc biệt và theme editor. Mỗi sắc lấy từ một nơi có thật; token giữ hue của mẫu khi có thể và chỉnh độ sáng, độ đậm cho đủ tương phản; chỗ nào xoay hue thì nói rõ vì sao. Ảnh chụp ngoài trời không có vật trắng để cân bằng trắng, nên số đo lấy từ ảnh gốc; riêng đĩa Chu Đậu được cân bằng theo phông chụp.
+
+### Xanh lúa: ruộng bậc thang Mù Cang Chải
+
+Người H'Mông ở Mù Cang Chải (Yên Bái) đã khai phá những sườn núi này thành ruộng bậc thang qua nhiều thế hệ; năm 2007 nơi đây được xếp hạng di tích quốc gia. Đổ nước tháng 5, lúa non xanh mướt tháng 7–8, chín vàng tháng 9–10. Xanh lúa non là màu của thành công: đã lưu, đang bật, đã xong.
+
+<OriginPhoto
+  src='/origins/lua-mu-cang-chai.webp'
+  width={1280}
+  height={960}
+  alt='Ruộng bậc thang lúa non xanh uốn theo sườn núi, xa xa có nhà sàn'
+  boxes={[
+    { x: 440, y: 700, w: 80, h: 60, n: '1' },
+    { x: 760, y: 620, w: 80, h: 60, n: '2' },
+    { x: 1120, y: 580, w: 60, h: 50, n: '3' }
+  ]}
+  credit='Ảnh: Tiên Ông, CC BY-SA 3.0, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:Ch%E1%BA%BF_Cu_Nha,_M%C3%B9_Cang_Ch%E1%BA%A3i,_Y%C3%AAn_B%C3%A1i,_Vietnam_-_panoramio_(1).jpg'
+/>
+
+<OriginSwatches
+  items={[
+    { hex: '#94af85', name: 'Mẫu (ô 2)' },
+    { hex: '#8fc06a', name: 'lua-300', note: 'cùng hue, đậm gần gấp đôi' },
+    { hex: '#3d6829', name: 'lua-700', note: 'success, chế độ sáng' }
+  ]}
+/>
+
+Ba ô cùng ra H 135, đúng hue của thang `lua`. Lúa ngoài đồng phủ bụi và bóng lá nên xỉn; token đậm gần gấp đôi để màu trạng thái đọc ra ngay. Chế độ sáng dùng `lua-700` cho đủ tương phản với chữ, chế độ tối dùng `lua-300`.
+
+### Chàm: gốm hoa lam Chu Đậu
+
+Thế kỷ 15–16, làng Chu Đậu (Nam Sách, Hải Dương) vẽ hoa văn bằng ô-xít cô-ban dưới lớp men trong, rồi đưa gốm theo thuyền buôn đi Nhật Bản, Đông Nam Á và Trung Đông. Cùng sắc lam ấy là vải nhuộm chàm của người H'Mông, người Dao. Chàm là màu của thông tin, liên kết và vòng focus. Đĩa dưới đây, vẽ đôi cá chép giữa hoa lá, làm khoảng năm 1440–1460.
+
+<OriginPhoto
+  src='/origins/cham-chu-dau.webp'
+  width={1280}
+  height={1332}
+  maxWidth='30rem'
+  alt='Đĩa gốm hoa lam Chu Đậu: đôi cá chép giữa lòng đĩa, viền hoa dây'
+  boxes={[
+    { x: 648, y: 686, w: 12, h: 12, n: '1' },
+    { x: 400, y: 780, w: 10, h: 40, n: '2' },
+    { x: 40, y: 40, w: 120, h: 120, n: '3' }
+  ]}
+  credit='Ảnh: British Museum, public domain, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:Vietnam_ca_1440_1460_-_dish_British_Museum.jpg'
+/>
+
+Ô 3 là phông chụp, gần như trung tính (C 0,004), dùng để cân bằng trắng. Ô 1 là nét cô-ban đậm, ô 2 là nét loãng:
+
+<OriginSwatches
+  plain
+  items={[
+    { hex: '#273b5b', name: 'Ô 1, nét đậm', note: 'gần cham-700' },
+    { hex: '#687f9e', name: 'Ô 2, nét loãng', note: 'gần cham-500' }
+  ]}
+/>
+
+<OriginSwatches
+  items={[
+    { hex: '#273b5b', name: 'Mẫu (ô 1)' },
+    { hex: '#22456b', name: 'cham-700', note: 'info, focus, chế độ sáng' },
+    { hex: '#86b4e0', name: 'cham-300', note: 'info, focus, chế độ tối' }
+  ]}
+/>
+
+Nét đậm và nét loãng của men lam gần như trùng hai bậc của thang `cham` (H 252–260). Chế độ tối cần lam sáng hơn nhiều để nổi trên nền then, nên dùng `cham-300`.
+
+### Hồng sen: đầm sen mùa hạ
+
+Sen (Nelumbo nucifera) nở trong đầm từ cuối xuân tới hết hạ, "gần bùn mà chẳng hôi tanh mùi bùn" như câu ca dao. Sen gắn với chùa chiền, với trà ướp sen Hồ Tây, và là hình ảnh quen thuộc nhất khi nhắc tới Việt Nam. Hồng sen dành cho dịp đặc biệt: Tết, ngày giỗ, ngày cưới. Nó không mang nghĩa trạng thái.
+
+<OriginPhoto
+  src='/origins/sen.webp'
+  width={1078}
+  height={799}
+  alt='Một bông sen hồng hé nở, cánh trắng chuyển hồng ở đầu, nền lá sen xanh sẫm'
+  boxes={[
+    { x: 464, y: 244, w: 50, h: 50, n: '1' },
+    { x: 104, y: 504, w: 50, h: 30, n: '2' },
+    { x: 664, y: 534, w: 40, h: 30, n: '3' }
+  ]}
+  credit='Ảnh: Vũ Hùng, CC BY-SA 3.0, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:M%C3%99A_SEN_-_panoramio.jpg'
+/>
+
+<OriginSwatches
+  items={[
+    { hex: '#d792ca', name: 'Mẫu (ô 1)' },
+    { hex: '#eb93b4', name: 'sen-300', note: 'xoay về phía ấm' },
+    { hex: '#a23d66', name: 'sen-700', note: 'highlight, chế độ sáng' }
+  ]}
+/>
+
+Đầu cánh sen trong ảnh đo được H 333–348, ngả tím. Token xoay hue về 351–358 cho ấm hơn, để hồng sen không lẫn với tím cánh sen trên màn hình và tách hẳn khỏi đỏ son. Chế độ sáng dùng `sen-700`, chế độ tối dùng `sen-300`.
+
+### Gạch nung: tháp Chăm Mỹ Sơn
+
+Từ thế kỷ 4 tới 13, người Chăm dựng ở thung lũng Mỹ Sơn (Quảng Nam) hàng chục đền tháp bằng gạch nung, các viên gạch ghép khít tới mức gần như không thấy mạch vữa. Mỹ Sơn được UNESCO công nhận di sản thế giới năm 1999. Màu gạch đã qua lửa và nắng mưa nhiều thế kỷ dành cho lỗi và thao tác xoá, cố ý khác đỏ son thương hiệu.
+
+<OriginPhoto
+  src='/origins/gach-my-son.webp'
+  width={1280}
+  height={1707}
+  maxWidth='26rem'
+  alt='Tháp gạch Chăm ở Mỹ Sơn, gạch nâu đỏ phủ rêu, có tượng đứng trong khám'
+  boxes={[
+    { x: 720, y: 1020, w: 40, h: 60, n: '1' },
+    { x: 825, y: 1010, w: 24, h: 50, n: '2' }
+  ]}
+  credit='Ảnh: lumoplank, CC0, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:My_Son_Sanctuary_-_MySon10248.jpg'
+/>
+
+<OriginSwatches
+  items={[
+    { hex: '#8f5e3f', name: 'Mẫu (ô 2)' },
+    { hex: '#a76340', name: 'gach-500', note: 'đỏ hơn một chút, đậm hơn' },
+    { hex: '#5f2a10', name: 'gach-700', note: 'danger, chế độ sáng' }
+  ]}
+/>
+
+Gạch đo được H 52–53, gần như trùng thang `gach` (H 44–50). Token đỏ hơn một chút và đậm hơn để lỗi đọc ra ngay, nhưng vẫn cách xa đỏ son (H 29) cả về hue lẫn độ sáng, để người mù màu đỏ lục vẫn phân biệt Lưu với Xoá. Chế độ sáng dùng `gach-700`, chế độ tối dùng `gach-300`.
+
+### Ngọc bích: sông Nho Quế
+
+Sông Nho Quế chảy từ Vân Nam vào Hà Giang, khoét hẻm Tu Sản sâu hàng trăm mét dưới đèo Mã Pì Lèng; mùa khô nước trong và xanh như ngọc bích. Ngọc bích là sắc cyan của theme editor và terminal.
+
+<OriginPhoto
+  src='/origins/bich-nho-que.webp'
+  width={1280}
+  height={1707}
+  maxWidth='26rem'
+  alt='Sông Nho Quế xanh ngọc chảy giữa hai vách đá dựng đứng của hẻm Tu Sản, một con thuyền nhỏ ở xa'
+  boxes={[
+    { x: 200, y: 1450, w: 120, h: 100, n: '1' },
+    { x: 950, y: 1450, w: 120, h: 100, n: '2' },
+    { x: 450, y: 1250, w: 100, h: 60, n: '3' }
+  ]}
+  credit='Ảnh: Nguyen Huy Hoang, Unsplash'
+  href='https://unsplash.com/photos/a-boat-traveling-down-a-river-surrounded-by-mountains-7Sj9X8NqNAk'
+/>
+
+<OriginSwatches
+  items={[
+    { hex: '#009c8d', name: 'Mẫu (ô 1)' },
+    { hex: '#4d9089', name: 'bich-500', note: 'cùng hue, dịu hơn' },
+    { hex: '#7cc4bb', name: 'bich-300', note: 'cyan, theme tối' }
+  ]}
+/>
+
+Ba ô đo được H 177–194, trùng hue của thang `bich` (H 181–189). Nước dưới nắng rực tới C 0,11; token giữ hue, hạ độ đậm còn khoảng 0,07 để cyan trong terminal dịu mắt khi nhìn lâu, và vẫn tách hẳn chàm (H 252).
+
+## Mái đình thành hình dáng component
+
+Đình là nơi thờ thành hoàng, nơi cả làng họp việc và mở hội. Mái đình lớn, phủ ngói vảy cá, các góc cong vút thành đầu đao. Đình Đình Bảng (Từ Sơn, Bắc Ninh), dựng đầu thế kỷ 18, là một trong những ngôi đình cổ đẹp nhất còn lại.
+
+<Steps>
+
+1. **Ảnh.** Đình Đình Bảng (Bắc Ninh, thế kỷ 18). Đường trắng đồ theo mép mái của cánh bên phải: từ đầu đao ở gần (A), xuống dọc mép ngói, tới đầu mái ở xa (B).
+
+   <OriginPhoto
+     src='/origins/dinh-bang.webp'
+     width={1280}
+     height={960}
+     alt='Đình làng mái ngói nâu đỏ, đầu đao vút cao ở góc gần, mép mái cong vểnh ở đầu xa'
+     paths={['M752 92C756 93 768 92 774 100C780 108 783 123 786 140C789 157 792 180 794 200C796 220 795 240 796 260C797 280 797 303 798 320C799 337 802 347 804 360C806 373 808 387 812 400C816 413 820 428 825 440C830 452 835 464 842 475C849 486 851 493 865 505C879 517 901 533 925 545C949 557 979 567 1010 575C1041 583 1081 591 1110 595C1139 599 1168 599 1185 597C1202 595 1207 593 1215 585C1223 577 1229 558 1232 548C1235 538 1234 529 1234 525']}
+     marks={[
+       { x: 752, y: 92, n: 'A' },
+       { x: 1234, y: 525, n: 'B' }
+     ]}
+     credit='Ảnh: Bình Giang, public domain, Wikimedia Commons'
+     href='https://commons.wikimedia.org/wiki/File:%C4%90%C3%ACnh_B%E1%BA%A3ng_communal_house.JPG'
+   />
+
+2. **Giữ lại đường mái.** Bỏ ảnh đi, còn một đường võng ở giữa và cong lên ở hai đầu: A vút cao, B vểnh nhẹ. Hai đầu nằm chéo nhau: A ở trên trái, B ở dưới phải.
+
+   <RoofDiagram step='trace' label='Đường mái đồ từ ảnh: đầu A vút cao ở trên trái, đầu B vểnh nhẹ ở dưới phải' />
+
+3. **Đặt lên khung chữ nhật.** Giao diện cần khối chữ nhật, nên chỉ giữ hai đầu cong và đặt vào đúng hai góc đó: trên trái và dưới phải bo lớn, hai góc kia gần vuông. Đây là bước cách điệu: vị trí lấy từ ảnh, độ cong rút gọn thành một cung elip.
+
+   <RoofDiagram step='flatten' label='Hai đầu A và B của đường mái thành hai góc bo lớn ở trên trái và dưới phải của một khung chữ nhật' />
+
+4. **Thành token.** Cung rộng hơn cao, như mái vươn ra xa hơn là vút lên. Nút cao 40px dùng `--vui-mai-radius-md`: hai góc lớn 16 × 13px, hai góc nhỏ 3px. Có bốn cỡ, từ `xs` (4px và 1px) cho dấu nhỏ tới `lg` (32 × 26px và 6px) cho thẻ và hộp thoại. Góc là hình vẽ nên không đảo chiều ở trang viết từ phải sang trái.
+
+5. **Xà.** Ngay dưới mép ngói là một dải gỗ sẫm chạy suốt chiều dài mái. Nút có một vạch 3px màu đậm hơn ở mép dưới; khi nhấn, vạch biến mất như mái vừa hạ xuống.
+
+   <OriginPhoto
+     src='/origins/dinh-bang-xa.webp'
+     width={780}
+     height={390}
+     alt='Cận cảnh mép mái: hàng ngói, bên dưới là dải gỗ sẫm chạy dọc theo mái'
+     paths={['M0 240C33 236 133 222 200 213C267 204 340 195 400 184C460 173 513 162 560 148C607 134 643 115 680 98C717 81 763 56 780 48']}
+     credit='Cắt từ ảnh trên'
+     href='https://commons.wikimedia.org/wiki/File:%C4%90%C3%ACnh_B%E1%BA%A3ng_communal_house.JPG'
+   />
+
+6. **Ngói vảy cá.** Đầu viên ngói tròn, xếp so le từng hàng. Băng trên đầu thẻ kết thúc bằng một hàng vảy như thế, và phần đã chạy của thanh tiến trình là một hàng ngói.
+
+   <OriginPhoto
+     src='/origins/dinh-bang-ngoi.webp'
+     width={600}
+     height={320}
+     maxWidth='30rem'
+     alt='Cận cảnh mái ngói vảy cá: những hàng đầu ngói tròn xếp so le'
+     credit='Cắt từ ảnh trên'
+     href='https://commons.wikimedia.org/wiki/File:%C4%90%C3%ACnh_B%E1%BA%A3ng_communal_house.JPG'
+   />
+
+7. **Kết quả.** Nút với góc đầu đao và xà (nhấn thử để thấy xà mất), thẻ với băng kết thúc bằng hàng ngói.
+
+   <Preview
+     code={`<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+     <button class="vui-btn" data-variant="primary">Lưu thay đổi</button>
+     <button class="vui-btn" data-variant="secondary">Huỷ</button>
+     <article class="vui-card" style="max-width:220px">
+       <div class="vui-card-band"><div class="vui-motif vui-motif-mai-ngoi" aria-hidden="true"></div></div>
+       <div class="vui-card-body">
+         <h3 class="vui-card-title">Đình Bảng</h3>
+         <p class="vui-card-text">Mái cong, ngói vảy cá.</p>
+       </div>
+     </article>
+   </div>`}
+   />
+
+</Steps>
+
+
+## Ấn son thành con triện
+
+Đạo sắc là văn bản triều đình phong chức cho người có công hay phong thần cho làng. Dòng họ, làng xã cất sắc trong hòm, chỉ mở ra vào ngày giỗ, ngày hội. Ấn "Sắc mệnh chi bảo" đóng đè lên dòng ngày tháng, để không ai sửa được ngày ban sắc. Gia phả, văn tự, tranh và thư pháp cũng đóng triện son: con triện là chữ ký của người xưa. Đạo sắc dưới đây ban ngày 15 tháng 9 năm Cảnh Hưng thứ 40 (1779), phong Minh Nghị Tướng Quân Trần Doãn Ngạn ở Nghệ An, viết trên giấy long đằng vàng. Họ Trần Doãn đã giữ nó 247 năm.
+
+<Steps>
+
+1. **Ảnh.** Đạo sắc năm 1779. Ô 1 là ấn son, đóng trên dòng niên hiệu ở cuối văn bản (chữ Hán đọc từ phải sang trái).
+
+   <OriginPhoto
+     src='/origins/sac-phong.webp'
+     width={1280}
+     height={505}
+     alt='Đạo sắc giấy vàng viết chữ Hán theo cột dọc, bên trái có ấn vuông màu đỏ đóng trên dòng ngày tháng'
+     boxes={[{ x: 213, y: 91, w: 114, h: 114, n: '1' }]}
+     credit='Ảnh: gia đình họ Trần Doãn, public domain, Wikimedia Commons'
+     href='https://commons.wikimedia.org/wiki/File:Dao_sac_Tran_Doan_Ngan_-_Canh_Hung_40_-_1779-09-15.jpg'
+   />
+
+2. **Phóng to ấn.** Khung vuông viền dày, bên trong bốn chữ triện xếp hai cột, đọc cột phải trước: 敕命 (sắc mệnh), rồi 之寶 (chi bảo). Nét chữ và khung in màu son, nền là giấy: kiểu triện này gọi là chu văn (chữ đỏ). Mực loang làm góc khung hơi tròn. Chữ đen của dòng ngày tháng chạy xuyên qua giữa ấn.
+
+   <OriginPhoto
+     src='/origins/an-son.webp'
+     width={580}
+     height={580}
+     maxWidth='20rem'
+     alt='Ấn vuông màu son: khung viền dày, bốn chữ triện xếp hai cột, chữ đen của dòng ngày tháng chạy dọc giữa ấn'
+     credit='Cắt từ ảnh trên'
+     href='https://commons.wikimedia.org/wiki/File:Dao_sac_Tran_Doan_Ngan_-_Canh_Hung_40_-_1779-09-15.jpg'
+   />
+
+3. **Màu son.** Lấy trung bình các điểm đỏ nhất trong ấn: đỏ cam, H 36. Sau 247 năm mực đã phai và nhuốm màu giấy vàng, nên đậm nhạt kém màu son lúc mới đóng. Con triện dùng lại `son-600`, màu đã lấy từ [sơn son](#sơn-son-thếp-vàng-thành-chế-độ-tối): hue gần như nhau (29 so với 36), độ đậm cao hơn, như mực son mới.
+
+   <OriginSwatches
+     items={[
+       { hex: '#a8513a', name: 'Mực son (ô 1)' },
+       { hex: '#a8231a', name: 'son-600', note: 'nền con triện' }
+     ]}
+   />
+
+4. **Đảo chữ đỏ thành khối đỏ.** Con triện trên màn hình chỉ rộng 32–64px. Nét đỏ mảnh trên nền sáng ở cỡ đó vừa mờ vừa khó đọc, nên Vietnam UI đảo lại: khối son đặc, chữ sáng. Kiểu này cũng có thật, gọi là bạch văn (chữ trắng): chữ khắc lõm nên khi đóng thì để lộ màu giấy. Khung viền của ấn còn lại thành một đường mảnh màu sáng bên trong khối, cách mép 3px. Góc bo `--vui-radius-seal` 3px theo góc khung mực loang.
+
+5. **Nghiêng −4°.** Khung ấn trong ảnh gần như thẳng hàng với cột chữ, lệch dưới 1°: ấn triều đình được đóng cẩn thận. Đây là bước cách điệu: một ô vuông thẳng tắp trông như nút hay icon, lệch dưới 2° trông như lỗi hiển thị, còn 4° thì mắt đọc ngay ra là dấu đóng tay.
+
+6. **Kết quả.** Con triện ba cỡ: số đời 32px và 44px, chữ "Gia Phả" 64px.
+
+   <Preview code={`<div style="display:flex;gap:20px;align-items:center">
+     <span class="vui-seal" data-size="sm" role="img" aria-label="Đời thứ 3"><span>3</span></span>
+     <span class="vui-seal" role="img" aria-label="Đời thứ 1"><span>1</span></span>
+     <span class="vui-seal" data-size="lg"><span><span>Gia</span><span>Phả</span></span></span>
+   </div>`} />
+
+</Steps>
+
+## Từ hiện vật tới component
+
+Ngoài màu, mái đình và con triện, một số component có hiện vật riêng. Mỗi trang dưới đây mở đầu bằng ảnh thật và nói rõ phần nào là cách điệu.
+
+- [Calendar](/components/calendar/), cũng là lịch mở ra trong Date picker: tờ lịch bloc, ngày dương to, ngày âm và năm can chi nhỏ bên dưới.
+- [Countdown](/components/countdown/): cuốn lịch bloc xé mỗi ngày một tờ, đếm tới Tết.
+- [Rating](/components/rating/): hoa thị bốn cánh trên song cửa gỗ thay cho ngôi sao.
+- [Chat bubble](/components/chat-bubble/): đầu đao, mép mái vươn quá góc rồi cong lên, thành đuôi bong bóng.
+- [Progress](/components/progress/): hàng ngói vảy cá, mái phủ tới đâu là việc xong tới đó.
+- [Stat](/components/stat/): bảng công đức ở đình chùa, nhãn nhỏ, con số to.
+- [Timeline](/components/timeline/): gia phả chép từng đời nối nhau.
+
+Các component khác không có hiện vật riêng: hình dáng của chúng đi từ [Mái đình](#mái-đình-thành-hình-dáng-component), [Mask](/components/mask/) cũng vậy.

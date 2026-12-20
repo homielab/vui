@@ -1,0 +1,13 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+site/dist/
+site/.astro/
+themes/vscode/*.vsix
+.DS_Store
+site/.cloudflare/
+site/public/fonts/
+site/public/origins/480/
+site/public/origins/800/
+site/src/styles/fonts.css

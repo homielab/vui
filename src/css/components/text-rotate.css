@@ -1,0 +1,117 @@
+  /* Text rotate: one spot in a sentence shows its words in turn, like the paper figures of a
+     đèn kéo quân passing one after another. Screen readers hear every word once, from the
+     hidden text; the moving words are hidden from them, and nothing is a live region.
+     <p>Lịch nhắc ngày
+       <span class="vui-text-rotate">
+         <span class="vui-sr-only">giỗ, cưới hay Tết</span>
+         <span class="vui-text-rotate-words" aria-hidden="true"><span>giỗ</span><span>cưới</span><span>Tết</span></span>
+       </span>.
+     </p>
+     Two to six words. They go round --vui-text-rotate-loops times (2), then rest on the first;
+     --vui-text-rotate-step is each word's time (2.5s). The pointer over it pauses them;
+     data-paused on .vui-text-rotate stops them on the first word; data-loops="infinite" never rests. */
+  .vui-text-rotate {
+    --vui-text-rotate-step: 2.5s;
+    --vui-text-rotate-loops: 2;
+  }
+  /* Every word in one grid cell: the spot is as wide as the longest, so the sentence never jumps */
+  .vui-text-rotate-words {
+    --vui-text-rotate-n: 1;
+    position: relative;
+    display: inline-grid;
+    color: var(--vui-color-primary-default);
+    font-weight: var(--vui-font-weight-semibold);
+  }
+  .vui-text-rotate-words > * {
+    grid-area: 1 / 1;
+    --vui-text-rotate-i: 0;
+  }
+  .vui-text-rotate-words > :not(:first-child) {
+    opacity: 0;
+  }
+  /* A roof line with curled tips under the spot */
+  .vui-text-rotate-words::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -8px;
+    block-size: 10px;
+    background: var(--vui-color-gold);
+    -webkit-mask: var(--vui-mai-roof);
+    mask: var(--vui-mai-roof);
+  }
+  .vui-text-rotate-words > :nth-child(2) { --vui-text-rotate-i: 1; }
+  .vui-text-rotate-words > :nth-child(3) { --vui-text-rotate-i: 2; }
+  .vui-text-rotate-words > :nth-child(4) { --vui-text-rotate-i: 3; }
+  .vui-text-rotate-words > :nth-child(5) { --vui-text-rotate-i: 4; }
+  .vui-text-rotate-words > :nth-child(6) { --vui-text-rotate-i: 5; }
+  .vui-text-rotate-words:has(> :nth-child(2):last-child) { --vui-text-rotate-n: 2; --vui-text-rotate-name: vui-text-rotate-2; }
+  .vui-text-rotate-words:has(> :nth-child(3):last-child) { --vui-text-rotate-n: 3; --vui-text-rotate-name: vui-text-rotate-3; }
+  .vui-text-rotate-words:has(> :nth-child(4):last-child) { --vui-text-rotate-n: 4; --vui-text-rotate-name: vui-text-rotate-4; }
+  .vui-text-rotate-words:has(> :nth-child(5):last-child) { --vui-text-rotate-n: 5; --vui-text-rotate-name: vui-text-rotate-5; }
+  .vui-text-rotate-words:has(> :nth-child(6):last-child) { --vui-text-rotate-n: 6; --vui-text-rotate-name: vui-text-rotate-6; }
+  /* Word i is shown in slot i of each round. Every word starts one round early (a negative delay) and
+     runs a fraction of a round more, so all of them end together after the last round, and the
+     first word, which nothing animates then, is left on show. */
+  @media (prefers-reduced-motion: no-preference) {
+    .vui-text-rotate-words > * {
+      animation-name: var(--vui-text-rotate-name, none);
+      animation-duration: calc(var(--vui-text-rotate-n) * var(--vui-text-rotate-step));
+      animation-timing-function: ease-in-out;
+      animation-delay: calc((var(--vui-text-rotate-i) - var(--vui-text-rotate-n)) * var(--vui-text-rotate-step));
+      animation-iteration-count: calc(var(--vui-text-rotate-loops) + (var(--vui-text-rotate-n) - var(--vui-text-rotate-i)) / var(--vui-text-rotate-n));
+    }
+    .vui-text-rotate[data-loops='infinite'] .vui-text-rotate-words > * {
+      animation-iteration-count: infinite;
+    }
+    .vui-text-rotate:hover .vui-text-rotate-words > * {
+      animation-play-state: paused;
+    }
+    .vui-text-rotate[data-paused] .vui-text-rotate-words > * {
+      animation: none;
+    }
+  }
+  @keyframes vui-text-rotate-2 {
+    0% { opacity: 0; translate: 0 0.4em; }
+    5%, 45% { opacity: 1; translate: 0 0; }
+    50%, 100% { opacity: 0; translate: 0 -0.4em; }
+  }
+  @keyframes vui-text-rotate-3 {
+    0% { opacity: 0; translate: 0 0.4em; }
+    3.333%, 30% { opacity: 1; translate: 0 0; }
+    33.333%, 100% { opacity: 0; translate: 0 -0.4em; }
+  }
+  @keyframes vui-text-rotate-4 {
+    0% { opacity: 0; translate: 0 0.4em; }
+    2.5%, 22.5% { opacity: 1; translate: 0 0; }
+    25%, 100% { opacity: 0; translate: 0 -0.4em; }
+  }
+  @keyframes vui-text-rotate-5 {
+    0% { opacity: 0; translate: 0 0.4em; }
+    2%, 18% { opacity: 1; translate: 0 0; }
+    20%, 100% { opacity: 0; translate: 0 -0.4em; }
+  }
+  @keyframes vui-text-rotate-6 {
+    0% { opacity: 0; translate: 0 0.4em; }
+    1.667%, 15% { opacity: 1; translate: 0 0; }
+    16.667%, 100% { opacity: 0; translate: 0 -0.4em; }
+  }
+  /* Reduced motion: nothing moves, and every word shows, split by a slash */
+  @media (prefers-reduced-motion: reduce) {
+    .vui-text-rotate-words {
+      display: inline;
+    }
+    .vui-text-rotate-words > :not(:first-child) {
+      opacity: 1;
+    }
+    .vui-text-rotate-words > :not(:first-child)::before {
+      content: ' / ';
+      color: var(--vui-color-text-muted);
+      font-weight: var(--vui-font-weight-regular);
+    }
+  }
+  @media (forced-colors: active) {
+    .vui-text-rotate-words::after {
+      forced-color-adjust: none;
+      background: CanvasText;
+    }
+  }

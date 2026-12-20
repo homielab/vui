@@ -1,0 +1,81 @@
+---
+title: "App screens"
+description: "Three ready app screens: an overview, an app frame with a sidebar, and a data table with search, filter, sorting and pages."
+---
+
+import Preview from '../../../components/Preview.astro'
+import { appShell, appShellScript, appShellShown, dashboard, dataTable, dataTableEmpty, dataTableScript } from '../../../app-screens-example.mjs'
+
+Three screens for the inside of an app, built from Stat, Table, Timeline, Navbar, Navigation menu, Drawer, ToggleGroup and Pagination. The example is an app for the fund of a village communal house (đình) in Phú Mỹ: copy one, change the content, and it runs. Each comes as plain HTML and as a React block from the registry. The sample text is Vietnamese, as in the React blocks. Sign in, settings, a list and the parts of a landing page are in [Screens](/en/blocks/).
+
+## How to use them
+
+- Each screen has exactly one `<h1>` (the page title) and one primary button; parts inside use `<h2>`. This page has several `<h1>` because each sample shows twice (light, dark).
+- No CSS of their own: the layout is a few `style` lines on tokens, as in [Screens](/en/blocks/).
+- The app shell wraps the other screens: `<AppShell><Dashboard /></AppShell>`.
+- The React blocks install into `components/` and bring the components they use.
+
+## Overview
+
+Stat for four figures, a table of the five latest entries (compact) and a Timeline of what was done, is under way and comes next. The two columns become one when narrow. The only accent is the "Ghi khoản thu" (record an entry) button.
+
+<Preview wide stack code={dashboard} />
+
+### React
+
+```tsx
+import { Dashboard } from '@/components/dashboard'
+
+<Dashboard
+  title='Quỹ đình làng Phú Mỹ'
+  stats={[{ label: 'Quỹ hiện có', value: '128,4 triệu ₫', trend: 'up', change: '8%' }]}
+  entries={latest}
+  activity={events}
+  entriesHref='/fund/entries'
+  onAdd={openEntryDialog}
+/>
+```
+
+Install: `npx shadcn add @vui/dashboard`. See [React](/en/react/).
+
+## App shell
+
+A Navbar on top, a Navigation menu at the side that folds to a rail of icons (the "Thu gọn mục lục" button has `aria-pressed`), the page in `<main>`. The frame is a container named `vui-navbar` (`container: vui-navbar / inline-size`), so below 36rem the sidebar (it has `.vui-navbar-collapse`) hides together with the Navbar's links, and the bar's menu button opens the same links in a Drawer. On this page the content area is a `<div>` because the page already has a `<main>`; the printed code uses `<main>`.
+
+<Preview wide stack code={appShell} shown={appShellShown} script={appShellScript} />
+
+### React
+
+```tsx
+import { AppShell } from '@/components/app-shell'
+
+<AppShell brand='Đình Phú Mỹ' links={[{ href: '/', label: 'Tổng quan', icon: <HomeIcon />, current: true }]}>
+  <Dashboard />
+</AppShell>
+```
+
+Your router's links: in the file, give `NavMenuItem` and `NavbarBrand` a `render={<Link href='…' />}`.
+
+Install: `npx shadcn add @vui/app-shell`. See [React](/en/react/).
+
+## Data table
+
+Search (typing without Vietnamese marks still matches: "binh" finds "Bình"), a ToggleGroup filter on dues, sortable columns, rows to select for one action ("Nhắc đóng hội phí", remind to pay), Pagination. Vietnamese names sort by the given name, the last word, not the family name: "Trần Thị Hoa" files under H. The row count and the selection are told through `role="status"`.
+
+<Preview wide stack code={dataTable} script={dataTableScript} />
+
+When nothing matches, one row across the table holds an Empty state with a "Xoá bộ lọc" (clear filters) button, a secondary one since "Thêm hội viên" stays the primary:
+
+<Preview wide stack code={dataTableEmpty} />
+
+### React
+
+```tsx
+import { DataTable } from '@/components/data-table'
+
+<DataTable members={members} pageSize={20} onAdd={openAddDialog} onRemind={(picked) => sendReminders(picked)} />
+```
+
+It searches, filters, sorts and pages the members it is given. Data on a server: lift the state (`query`, `filter`, `sort`, `page`) up and fetch by it; Pagination then uses real addresses.
+
+Install: `npx shadcn add @vui/data-table`. See [React](/en/react/).

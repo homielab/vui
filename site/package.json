@@ -1,0 +1,34 @@
+{
+  "name": "vui-site",
+  "private": true,
+  "type": "module",
+  "description": "Documentation site of Vietnam UI (vui).",
+  "scripts": {
+    "fonts": "node scripts/fonts.mjs",
+    "predev": "node scripts/fonts.mjs && node scripts/images.mjs",
+    "prebuild": "node scripts/fonts.mjs && node scripts/images.mjs",
+    "dev": "astro dev",
+    "build": "astro build && node scripts/page-css.mjs",
+    "check:seo": "node scripts/check-seo.mjs",
+    "preview": "astro preview --port 4321 --ignore-lock",
+    "deploy": "bun run build && cf deploy ./dist",
+    "deploy:dry": "bun run build && cf deploy ./dist --dry-run"
+  },
+  "dependencies": {
+    "@astrojs/react": "7.1.10",
+    "@astrojs/starlight": "0.43.3",
+    "@fontsource/alegreya": "5.3.1",
+    "@fontsource/be-vietnam-pro": "5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@homielab/vui": "file:..",
+    "astro": "7.5.2",
+    "fontkitten": "1.0.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "cf": "^1.2.0",
+    "prettier": "^3.10.3"
+  }
+}

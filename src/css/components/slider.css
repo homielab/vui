@@ -1,0 +1,101 @@
+/* @requires _field */
+  /* Slider: a native range input. Chrome and Safari colour the filled part from
+     --vui-slider-fill (0%–100%): set it from a script, or let the React component do it.
+     Firefox fills by itself. */
+  .vui-slider {
+    --vui-slider-fill: 0%;
+    appearance: none;
+    inline-size: 100%;
+    block-size: 24px;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  .vui-slider::-webkit-slider-runnable-track {
+    block-size: 6px;
+    border-radius: var(--vui-mai-radius-xs);
+    background: linear-gradient(
+      to right,
+      var(--vui-color-primary-default) var(--vui-slider-fill),
+      var(--vui-color-border-strong) var(--vui-slider-fill)
+    );
+  }
+  /* Gradients have no logical direction: right-to-left fills from the right */
+  .vui-slider:dir(rtl)::-webkit-slider-runnable-track {
+    background: linear-gradient(
+      to left,
+      var(--vui-color-primary-default) var(--vui-slider-fill),
+      var(--vui-color-border-strong) var(--vui-slider-fill)
+    );
+  }
+  .vui-slider::-moz-range-track {
+    block-size: 6px;
+    border-radius: var(--vui-mai-radius-xs);
+    background: var(--vui-color-border-strong);
+  }
+  .vui-slider::-moz-range-progress {
+    block-size: 6px;
+    border-radius: var(--vui-mai-radius-xs);
+    background: var(--vui-color-primary-default);
+  }
+  /* The thumb is 20px in every browser: border-box, since the engines' defaults differ */
+  .vui-slider::-webkit-slider-thumb {
+    appearance: none;
+    box-sizing: border-box;
+    inline-size: 20px;
+    block-size: 20px;
+    margin-block-start: -7px;
+    border: 2px solid var(--vui-color-primary-default);
+    /* An eave-cornered thumb, like the buttons */
+    border-radius: var(--vui-mai-radius-sm);
+    background: var(--vui-color-bg-raised);
+    box-shadow: var(--vui-shadow-sm);
+  }
+  .vui-slider::-moz-range-thumb {
+    box-sizing: border-box;
+    inline-size: 20px;
+    block-size: 20px;
+    border: 2px solid var(--vui-color-primary-default);
+    /* An eave-cornered thumb, like the buttons */
+    border-radius: var(--vui-mai-radius-sm);
+    background: var(--vui-color-bg-raised);
+    box-shadow: var(--vui-shadow-sm);
+  }
+  /* The ring goes round the thumb; the transparent outline is the ring in forced colours */
+  .vui-slider:focus-visible {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+  }
+  .vui-slider:focus-visible::-webkit-slider-thumb {
+    box-shadow:
+      0 0 0 2px var(--vui-focus-gap),
+      0 0 0 4px var(--vui-color-focus);
+  }
+  .vui-slider:focus-visible::-moz-range-thumb {
+    box-shadow:
+      0 0 0 2px var(--vui-focus-gap),
+      0 0 0 4px var(--vui-color-focus);
+  }
+  .vui-slider:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  /* The value next to the label */
+  .vui-slider-head {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--vui-space-3);
+  }
+  .vui-slider-value {
+    font-size: var(--vui-font-size-small);
+    font-variant-numeric: tabular-nums;
+    color: var(--vui-color-text-muted);
+  }
+  @media (forced-colors: active) {
+    .vui-slider {
+      appearance: auto;
+    }
+    .vui-slider:focus-visible {
+      outline-color: Highlight;
+    }
+  }

@@ -1,0 +1,139 @@
+---
+title: "Timeline"
+description: "Events in the order they happened, vertical or horizontal, on one side or alternating; passed and current marks."
+---
+
+import OriginPhoto from '../../../../components/OriginPhoto.astro'
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+A Vietnamese family register (gia phả) records a clan one generation at a time: the first is the founding ancestor, and each one after gives names, years of birth and where they lived, following on from the one before. A communal house keeps its history in order too, on stone steles and in the record of its guardian spirit: the year it was built, each time it was restored. Timeline draws such events, top to bottom or left to right. The stylised part: each mark is a tile with the eave corners of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape) and the line between marks is like a beam; marks that have passed are cinnabar, the current one has a ring around it.
+
+<OriginPhoto
+  src='/origins/gia-pha.webp'
+  width={960}
+  height={873}
+  maxWidth='24rem'
+  alt='Two handwritten pages of a family register in Nôm script, in vertical columns on dó paper, each name marked in vermilion'
+  credit='Photo: author unknown, public domain, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:GiaPhaNom.jpg'
+/>
+
+<Preview code={`<ol class="vui-timeline" aria-label="Generations of the Nguyễn clan" style="max-inline-size: 30rem">
+  <li class="vui-timeline-item" data-status="done">
+    <span class="vui-timeline-marker" aria-hidden="true"></span>
+    <div class="vui-timeline-content">
+      <time class="vui-timeline-time">1802</time>
+      <p class="vui-timeline-title">First generation: Nguyễn Văn Phúc<span class="vui-sr-only">, passed</span></p>
+      <p class="vui-timeline-text">Came from Thanh Hoá to settle in a riverside village and built a three-bay ancestral hall.</p>
+    </div>
+  </li>
+  <li class="vui-timeline-item" data-status="done">
+    <span class="vui-timeline-marker" aria-hidden="true"></span>
+    <div class="vui-timeline-content">
+      <time class="vui-timeline-time">1835</time>
+      <p class="vui-timeline-title">Second generation: three branches<span class="vui-sr-only">, passed</span></p>
+      <p class="vui-timeline-text">Three sons founded the eldest, second and third branches.</p>
+    </div>
+  </li>
+  <li class="vui-timeline-item" aria-current="true">
+    <span class="vui-timeline-marker" aria-hidden="true"></span>
+    <div class="vui-timeline-content">
+      <time class="vui-timeline-time">2026</time>
+      <p class="vui-timeline-title">Fourteenth generation</p>
+      <p class="vui-timeline-text">348 people, added to the register at every ancestor day.</p>
+    </div>
+  </li>
+</ol>`} />
+
+### Alternating
+
+The content takes each side of the line in turn; narrower than 32rem it goes back to one side. The village and the years here are an example.
+
+<Preview wide code={`<ol class="vui-timeline" data-align="alternate" aria-label="History of the communal house">
+  <li class="vui-timeline-item" data-status="done">
+    <span class="vui-timeline-marker" aria-hidden="true"></span>
+    <div class="vui-timeline-content">
+      <time class="vui-timeline-time">1685</time>
+      <p class="vui-timeline-title">Built<span class="vui-sr-only">, passed</span></p>
+      <p class="vui-timeline-text">An ironwood frame, a roof of local tiles with curved eave tips.</p>
+    </div>
+  </li>
+  <li class="vui-timeline-item" data-status="done">
+    <span class="vui-timeline-marker" aria-hidden="true"></span>
+    <div class="vui-timeline-content">
+      <time class="vui-timeline-time">1821</time>
+      <p class="vui-timeline-title">First restoration<span class="vui-sr-only">, passed</span></p>
+      <p class="vui-timeline-text">New pillars in the sanctuary, a stele carved with the names of the donors.</p>
+    </div>
+  </li>
+  <li class="vui-timeline-item" aria-current="true">
+    <span class="vui-timeline-marker" aria-hidden="true"></span>
+    <div class="vui-timeline-content">
+      <time class="vui-timeline-time">2026</time>
+      <p class="vui-timeline-title">Re-roofing</p>
+      <p class="vui-timeline-text">Broken tiles are being replaced; the eave tips stay as they are.</p>
+    </div>
+  </li>
+  <li class="vui-timeline-item">
+    <span class="vui-timeline-marker" aria-hidden="true"></span>
+    <div class="vui-timeline-content">
+      <time class="vui-timeline-time">2027</time>
+      <p class="vui-timeline-title">Reopening</p>
+      <p class="vui-timeline-text">A palanquin procession round the village on the full moon of the first month.</p>
+    </div>
+  </li>
+</ol>`} />
+
+### Horizontal
+
+<Preview wide code={`<ol class="vui-timeline" data-orientation="horizontal" aria-label="The days of Tết">
+  <li class="vui-timeline-item" data-status="done">
+    <span class="vui-timeline-marker" aria-hidden="true"></span>
+    <div class="vui-timeline-content"><span class="vui-timeline-time">23rd, last month</span><p class="vui-timeline-title">See off the Kitchen Gods<span class="vui-sr-only">, passed</span></p></div>
+  </li>
+  <li class="vui-timeline-item" data-status="done">
+    <span class="vui-timeline-marker" aria-hidden="true"></span>
+    <div class="vui-timeline-content"><span class="vui-timeline-time">Last day</span><p class="vui-timeline-title">Year-end meal<span class="vui-sr-only">, passed</span></p></div>
+  </li>
+  <li class="vui-timeline-item" aria-current="true">
+    <span class="vui-timeline-marker" aria-hidden="true"></span>
+    <div class="vui-timeline-content"><span class="vui-timeline-time">Midnight</span><p class="vui-timeline-title">New Year's Eve</p></div>
+  </li>
+  <li class="vui-timeline-item">
+    <span class="vui-timeline-marker" aria-hidden="true"></span>
+    <div class="vui-timeline-content"><span class="vui-timeline-time">1st day</span><p class="vui-timeline-title">First visitor, greetings</p></div>
+  </li>
+  <li class="vui-timeline-item">
+    <span class="vui-timeline-marker" aria-hidden="true"></span>
+    <div class="vui-timeline-content"><span class="vui-timeline-time">3rd day</span><p class="vui-timeline-title">Burning votive paper</p></div>
+  </li>
+</ol>`} />
+
+## Guidelines
+
+- `<ol class="vui-timeline" aria-label="…">`, each event a `<li class="vui-timeline-item">` with `<span class="vui-timeline-marker" aria-hidden="true">` and `<div class="vui-timeline-content">` holding `vui-timeline-time`, `vui-timeline-title` and `vui-timeline-text`. The reading order is the HTML order, which is the order in time.
+- A date a machine can read goes in `<time datetime="1821">`; a lunar date or "Midnight" stays a `<span>`.
+- Passed: `data-status="done"` (a cinnabar tile; the line to the next event turns cinnabar too). Now: `aria-current="true"` (a cinnabar tile with a ring, a cinnabar title), read as "current" by screen readers. Nothing: still to come.
+- The marker is only seen (`aria-hidden`), so a passed event adds hidden words after its title: `<span class="vui-sr-only">, passed</span>`, as Steps does.
+- `data-align="alternate"`: both sides in turn, for wide pages with a lot of text; narrower than 32rem it goes back to one side.
+- `data-orientation="horizontal"`: events across, sharing the width, text wrapping. For 3 to 6 events with short names; use the vertical one for more. Horizontal alternates too (content above and below). Narrower than 32rem it stands up as a vertical one.
+- Timeline is for reading. An event that opens details gets an `<a>` in `vui-timeline-title`.
+
+## React
+
+```tsx
+import { Timeline, TimelineItem } from '@/components/ui/timeline'
+
+<Timeline aria-label='Generations of the Nguyễn clan' labels={{ done: 'passed' }}>
+  <TimelineItem status='done' time='1802' dateTime='1802' title='First generation' description='Settled in a riverside village.' />
+  <TimelineItem status='current' time='2026' title='Fourteenth generation' />
+</Timeline>
+```
+
+- `Timeline`: `orientation` `'vertical'` (default) or `'horizontal'`, `align` `'start'` (default) or `'alternate'`; other props go on the `<ol>`.
+- `TimelineItem`: `time` (a `<time>` with `dateTime`, a `<span>` without), `title`, `description` (or children), `status` (`'done'`, `'current'`, `'upcoming'` by default). A `'done'` item adds the hidden words "đã qua"; set your own language once with `labels={{ done: 'passed' }}` on `Timeline`, or per item with `statusText`.
+
+Install: `npx shadcn add @vui/timeline`. See [React](/en/react/).
+
+<PropsTable name="timeline" lang="en" />

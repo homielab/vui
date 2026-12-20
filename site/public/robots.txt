@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vui.homielab.com/sitemap-index.xml

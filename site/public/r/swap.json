@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "swap",
+  "title": "Swap",
+  "description": "A button that shows one of two faces (menu / close, sound on / off) and says which with aria-pressed.",
+  "registryDependencies": [
+    "@vui/vui-lib"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/swap.tsx",
+      "content": "'use client'\n\nimport { useState, type ComponentProps, type ReactNode } from 'react'\n\nimport { cx } from '@/registry/vui/lib/vui'\n\nexport interface SwapProps extends Omit<ComponentProps<'button'>, 'children'> {\n  /** Shown while pressed. */\n  on: ReactNode\n  /** Shown while not pressed. */\n  off: ReactNode\n  /** The name, which stays the same in both states: 'Tắt tiếng', not 'Bật tiếng' / 'Tắt tiếng'. */\n  label: string\n  pressed?: boolean\n  defaultPressed?: boolean\n  onPressedChange?: (pressed: boolean) => void\n}\n\n/**\n * A button that shows one of two faces and says which through aria-pressed.\n * Its look comes from Button: className='vui-btn' data-variant='quiet' data-icon.\n */\nexport function Swap({ on, off, label, pressed, defaultPressed = false, onPressedChange, className, onClick, ...props }: SwapProps) {\n  const [inner, setInner] = useState(defaultPressed)\n  const isPressed = pressed ?? inner\n  return (\n    <button\n      type='button'\n      aria-label={label}\n      aria-pressed={isPressed}\n      className={cx('vui-swap', className)}\n      onClick={(event) => {\n        onClick?.(event)\n        if (event.defaultPrevented) return\n        if (pressed === undefined) setInner(!isPressed)\n        onPressedChange?.(!isPressed)\n      }}\n      {...props}>\n      <span className='vui-swap-off' aria-hidden='true'>\n        {off}\n      </span>\n      <span className='vui-swap-on' aria-hidden='true'>\n        {on}\n      </span>\n    </button>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

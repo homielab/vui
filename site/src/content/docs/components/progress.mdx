@@ -1,0 +1,47 @@
+---
+title: "Progress"
+description: "Công việc đã xong bao nhiêu: tải ảnh lên, nhập dữ liệu, các bước của biểu mẫu."
+---
+
+import OriginPhoto from '../../../components/OriginPhoto.astro'
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Công việc đã xong bao nhiêu: tải ảnh lên, nhập dữ liệu, các bước của biểu mẫu. Thợ lợp mái đình đặt ngói vảy cá từng viên, hàng nọ gối lên hàng kia, nhìn phần mái đã phủ ngói là biết việc đi được bao xa. Progress lấp đầy như thế: phần đã xong có vạch ngói vảy cá. Phần cách điệu: mái thật có nhiều hàng ngói chồng lên nhau; thanh tiến trình chỉ giữ một hàng và đầy theo chiều đọc.
+
+<OriginPhoto
+  src='/origins/dinh-bang-ngoi.webp'
+  width={600}
+  height={320}
+  maxWidth='24rem'
+  alt='Cận cảnh mái ngói vảy cá: những hàng đầu ngói tròn xếp so le'
+  credit='Cắt từ ảnh đình Đình Bảng (Bắc Ninh) của Bình Giang, public domain, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:%C4%90%C3%ACnh_B%E1%BA%A3ng_communal_house.JPG'
+/>
+
+<Preview stack code={`<div style="width:100%"><div class="vui-progress-head"><label for="up">Đang tải ảnh lên</label><span class="vui-progress-value">12 / 40 ảnh</span></div><progress class="vui-progress" id="up" value="12" max="40" aria-valuetext="12 / 40 ảnh"></progress></div>
+<div style="width:100%"><div class="vui-progress-head"><label for="imp">Đang đọc tệp GEDCOM</label></div><progress class="vui-progress" id="imp"></progress></div>`} />
+
+## Hướng dẫn
+
+- Biết tổng khối lượng thì cho giá trị; chưa biết thì bỏ `value` để thanh chạy.
+- Hiện con số người dùng hiểu (12 / 40 ảnh) thay vì chỉ phần trăm, và đặt chữ đó vào `aria-valuetext` để trình đọc màn hình đọc giống vậy (React tự làm).
+- Khi người dùng chọn giảm chuyển động, thanh chưa biết giá trị không chạy mà nhạt màu cả thanh.
+- `data-tone`: mặc định đỏ son; `success` khi xong, `info`, `accent` (cảnh báo: sắp đầy) và `danger` (lỗi, vượt giới hạn). Luôn nói bằng chữ nữa, không chỉ bằng màu.
+- Dưới khoảng 2 giây thì không cần thanh tiến độ.
+- Hình dáng: hàng ngói: phần đã đầy có vạch ngói vảy cá, góc đầu đao nhỏ (`--vui-mai-radius-sm`); cao 14px.
+
+## React
+
+```tsx
+import { Progress } from '@/components/ui/progress'
+
+<Progress label='Đang tải ảnh lên' value={12} max={40} format={(v, m) => `${v} / ${m} ảnh`} />
+<Progress label='Đang đọc tệp GEDCOM' />
+```
+
+- `tone`: `primary` (mặc định), `success`, `info`, `accent`, `danger`. `format` viết giá trị; `wrapProps` là props của khối bọc.
+
+Cài: `npx shadcn add @vui/progress`. Xem [React](/react/).
+
+<PropsTable name="progress" />

@@ -1,0 +1,23 @@
+{
+  "name": "Vietnam UI Sơn Mài",
+  "background": "#160d0a",
+  "foreground": "#f5ece1",
+  "cursorColor": "#e35d4b",
+  "selectionBackground": "#331310",
+  "black": "#2a1813",
+  "red": "#e35d4b",
+  "green": "#8fc06a",
+  "yellow": "#d9b25e",
+  "blue": "#86b4e0",
+  "purple": "#eb93b4",
+  "cyan": "#7cc4bb",
+  "white": "#d2c1b2",
+  "brightBlack": "#a68f80",
+  "brightRed": "#f07766",
+  "brightGreen": "#b2d299",
+  "brightYellow": "#e4ca90",
+  "brightBlue": "#accae5",
+  "brightPurple": "#f0b7cc",
+  "brightCyan": "#a7d5ce",
+  "brightWhite": "#fbf6ef"
+}

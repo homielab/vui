@@ -1,0 +1,51 @@
+---
+title: "Badge"
+description: "Con số hoặc chấm nhỏ trên một thứ khác: icon, tab, avatar."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Con số hoặc chấm nhỏ trên một thứ khác: icon, tab, avatar.
+
+<Preview code={`<span class="vui-badge"><span aria-hidden="true">3</span><span class="vui-sr-only">3 lời mời mới</span></span>
+<span class="vui-badge" data-tone="neutral"><span aria-hidden="true">128</span><span class="vui-sr-only">128 thành viên</span></span>
+<span class="vui-badge-anchor"><button class="vui-btn" data-variant="secondary" data-icon type="button" aria-label="Thông báo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button><span class="vui-badge"><span aria-hidden="true">12</span><span class="vui-sr-only">12 thông báo mới</span></span></span>
+<span class="vui-badge-anchor"><button class="vui-btn" data-variant="secondary" data-icon type="button" aria-label="Tin nhắn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button><span class="vui-badge" data-dot><span class="vui-sr-only">Có tin nhắn mới</span></span></span>
+<span class="vui-badge-anchor"><button class="vui-btn" data-variant="secondary" data-icon type="button" aria-label="Hoạt động"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button><span class="vui-badge" data-tone="neutral"><span aria-hidden="true">99+</span><span class="vui-sr-only">Hơn 99 hoạt động</span></span></span>`} />
+
+## Hướng dẫn
+
+- Đếm thứ cần chú ý (thông báo, lời mời). Chữ thì dùng Tag.
+- Luôn có nhãn cho trình đọc màn hình trong `vui-sr-only`: "12 thông báo mới", không chỉ "12"; con số thấy được thì `aria-hidden`.
+- Trên 99 hiện "99+". Không có gì thì ẩn hẳn, không hiện số 0 (React: `showZero` khi số 0 có nghĩa).
+- `neutral` cho số đếm thông thường, không đòi chú ý.
+- Hình dáng: góc đầu đao thu nhỏ, kể cả chấm.
+
+## React
+
+```tsx
+import { Badge } from '@/components/ui/badge'
+
+<Badge count={12} label='12 thông báo mới'>
+  <Button variant='secondary' icon={<Bell />} aria-label='Thông báo' />
+</Badge>
+
+{/* Chấm: có cái mới, không cần số */}
+<Badge dot label='Có tin nhắn mới'>
+  <Button variant='secondary' icon={<Mail />} aria-label='Tin nhắn' />
+</Badge>
+
+{/* Trên 9 hiện "9+" */}
+<Badge count={23} max={9} label='23 lời mời mới' />
+
+{/* Số đếm thường, không đòi chú ý */}
+<Badge count={128} tone='neutral' label='128 thành viên' />
+```
+
+- Có `children` thì badge nằm ở góc của nó, trong một khung bọc: `className` vào badge, `anchorClassName` vào khung bọc.
+- `max` mặc định 99; `count` bằng 0 thì chỉ còn `children` (trừ khi có `showZero`).
+
+Cài: `npx shadcn add @vui/badge`. Xem [React](/react/).
+
+<PropsTable name="badge" />

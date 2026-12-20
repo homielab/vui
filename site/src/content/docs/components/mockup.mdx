@@ -1,0 +1,84 @@
+---
+title: "Mockup"
+description: "Khung trình bày: trình duyệt, cửa sổ, điện thoại, khối mã."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Khung để trình bày một màn hình hay vài dòng lệnh. Khung mang góc đầu đao của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component); chỗ cửa sổ thường có ba nút tròn là ba bông hoa thị của song cửa gỗ, chỉ để trang trí, không bấm được.
+
+## Khối mã
+
+<Preview stack code={`<div class="vui-mockup" data-variant="code">
+  <div class="vui-mockup-bar" aria-hidden="true"><span class="vui-mockup-title">Cài đặt</span></div>
+  <pre class="vui-mockup-body" tabindex="0" role="group" aria-label="Lệnh cài đặt"><code><span class="vui-mockup-line" data-prefix="$">bun add vietnam-ui</span>
+<span class="vui-mockup-line" data-prefix=">">đang cài…</span>
+<span class="vui-mockup-line" data-prefix=">" data-highlight>Xong: thêm 1 gói</span>
+<span class="vui-mockup-line" data-prefix="$">bun run dev --host 0.0.0.0 --port 4321 --open /gia-pha/ho-nguyen/doi-thu-nam/chi-truong</span></code></pre>
+</div>`} />
+
+Số dòng cũng là một tiền tố:
+
+<Preview stack code={`<div class="vui-mockup" data-variant="code">
+  <pre class="vui-mockup-body" tabindex="0" role="group" aria-label="Mã CSS của nút"><code><span class="vui-mockup-line" data-prefix="1">.nut-cung-tien {</span>
+<span class="vui-mockup-line" data-prefix="2" data-highlight>  border-radius: var(--vui-mai-radius-md);</span>
+<span class="vui-mockup-line" data-prefix="3">}</span></code></pre>
+</div>`} />
+
+## Trình duyệt và cửa sổ
+
+<Preview stack code={`<div class="vui-mockup" data-variant="browser">
+  <div class="vui-mockup-bar" aria-hidden="true"><span class="vui-mockup-address">https://dinhlang.example/le-hoi</span></div>
+  <div class="vui-mockup-body" style="padding: var(--vui-space-5)">
+    <strong>Hội làng tháng Giêng</strong>
+    <p>Rước kiệu từ đình ra bến sông lúc 7 giờ sáng mồng Mười.</p>
+  </div>
+</div>
+<div class="vui-mockup" data-variant="window">
+  <div class="vui-mockup-bar" aria-hidden="true"><span class="vui-mockup-title">Gia phả họ Nguyễn</span></div>
+  <div class="vui-mockup-body" style="padding: var(--vui-space-5)">
+    <p>Đời thứ năm: 12 người, 3 chi.</p>
+  </div>
+</div>`} />
+
+## Điện thoại
+
+<Preview code={`<div class="vui-mockup" data-variant="phone">
+  <div class="vui-mockup-body" style="padding: var(--vui-space-4)">
+    <strong>Lịch Tết</strong>
+    <p>29 tháng Chạp: gói bánh chưng.</p>
+    <p>Mồng Một: chúc Tết ông bà.</p>
+  </div>
+</div>`} />
+
+## Hướng dẫn
+
+- Thanh trên cùng là trang trí: luôn kèm `aria-hidden="true"`. Tiêu đề hay địa chỉ cần cho người đọc thì viết thêm ở phần chữ quanh khung.
+- Nội dung trong `vui-mockup-body` là nội dung thật: chữ đọc được, ảnh có `alt`. Khung không tự thêm lề: đặt `padding` theo nội dung của bạn.
+- Khối mã: thân là `<pre class="vui-mockup-body" tabindex="0" role="group" aria-label="…">` chứa `<code>`. `tabindex="0"` để bàn phím cuộn ngang được khi dòng dài; `aria-label` cho biết khối đó là gì.
+- Mỗi dòng là một `vui-mockup-line`. Tiền tố (`$`, `>`, số dòng) ghi ở `data-prefix`: nó không bị chép theo khi người dùng sao chép lệnh.
+- `data-highlight` chỉ là dấu nhìn bằng mắt: nói rõ trong phần chữ dòng nào đáng chú ý.
+- Khối mã không tô màu cú pháp; cần thì bọc từng phần bằng `<span>` với màu của bạn.
+- Điện thoại rộng 280px, tỉ lệ 9:19; nội dung dài thì cuộn bên trong.
+
+## React
+
+```tsx
+import { MockupBrowser, MockupCode, MockupLine, MockupPhone, MockupWindow } from '@/components/ui/mockup'
+
+<MockupCode title='Cài đặt' label='Lệnh cài đặt'>
+  <MockupLine prefix='$'>bun add vietnam-ui</MockupLine>
+  <MockupLine prefix='>' highlight>Xong: thêm 1 gói</MockupLine>
+</MockupCode>
+
+<MockupBrowser url='https://dinhlang.example/le-hoi'>…</MockupBrowser>
+<MockupWindow title='Gia phả họ Nguyễn'>…</MockupWindow>
+<MockupPhone>…</MockupPhone>
+```
+
+`MockupCode`: `title` (bỏ trống thì không có thanh), `label` (tên cho trình đọc màn hình, mặc định "Mã nguồn"). `MockupLine`: `prefix`, `highlight`.
+
+Cài: `npx shadcn add @vui/mockup`. Xem [React](/react/).
+
+<PropsTable name="mockup" />

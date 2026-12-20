@@ -1,0 +1,238 @@
+/* Starlight, dressed in Vietnam UI. Starlight and VUI share <html data-theme>. */
+:root,
+:root[data-theme='dark'] {
+  --sl-font: var(--vui-font-family-sans);
+  --sl-font-heading: var(--vui-font-family-display);
+  --sl-color-accent-low: var(--vui-color-son-900);
+  --sl-color-accent: var(--vui-color-son-400);
+  --sl-color-accent-high: var(--vui-color-son-200);
+  --sl-color-white: var(--vui-color-then-50);
+  --sl-color-gray-1: var(--vui-color-then-100);
+  --sl-color-gray-2: var(--vui-color-then-200);
+  --sl-color-gray-3: var(--vui-color-then-300);
+  --sl-color-gray-4: var(--vui-color-then-500);
+  --sl-color-gray-5: var(--vui-color-then-700);
+  --sl-color-gray-6: var(--vui-color-then-800);
+  --sl-color-black: var(--vui-color-then-900);
+  --sl-color-bg-nav: var(--vui-color-then-900);
+  --sl-color-bg-sidebar: var(--vui-color-then-900);
+  --sl-color-hairline-light: var(--vui-color-then-700);
+  --sl-color-hairline: var(--vui-color-then-800);
+  --sl-font-mono: var(--vui-font-family-mono);
+  /* Starlight's accent hues (cards, badges, asides) mapped to the VUI palette */
+  --sl-color-orange-low: var(--vui-color-vang-900);
+  --sl-color-orange: var(--vui-color-vang-300);
+  --sl-color-orange-high: var(--vui-color-vang-100);
+  --sl-color-green-low: var(--vui-color-lua-900);
+  --sl-color-green: var(--vui-color-lua-300);
+  --sl-color-green-high: var(--vui-color-lua-100);
+  --sl-color-blue-low: var(--vui-color-cham-900);
+  --sl-color-blue: var(--vui-color-cham-300);
+  --sl-color-blue-high: var(--vui-color-cham-100);
+  --sl-color-purple-low: var(--vui-color-sen-900);
+  --sl-color-purple: var(--vui-color-sen-300);
+  --sl-color-purple-high: var(--vui-color-sen-100);
+  --sl-color-red-low: var(--vui-color-gach-900);
+  --sl-color-red: var(--vui-color-gach-300);
+  --sl-color-red-high: var(--vui-color-gach-100);
+}
+:root[data-theme='light'] {
+  --sl-color-accent-low: var(--vui-color-son-100);
+  --sl-color-accent: var(--vui-color-son-600);
+  --sl-color-accent-high: var(--vui-color-son-800);
+  --sl-color-white: var(--vui-color-ngoc-900);
+  --sl-color-gray-1: var(--vui-color-ngoc-800);
+  --sl-color-gray-2: var(--vui-color-ngoc-700);
+  --sl-color-gray-3: var(--vui-color-ngoc-600);
+  --sl-color-gray-4: var(--vui-color-ngoc-500);
+  --sl-color-gray-5: var(--vui-color-ngoc-300);
+  --sl-color-gray-6: var(--vui-color-ngoc-100);
+  --sl-color-gray-7: var(--vui-color-ngoc-50);
+  --sl-color-black: var(--vui-color-ngoc-50);
+  --sl-color-bg-nav: var(--vui-color-ngoc-100);
+  --sl-color-bg-sidebar: var(--vui-color-ngoc-100);
+  --sl-color-hairline-light: var(--vui-color-ngoc-200);
+  --sl-color-hairline: var(--vui-color-ngoc-300);
+  --sl-color-orange-low: var(--vui-color-vang-100);
+  --sl-color-orange: var(--vui-color-vang-700);
+  --sl-color-orange-high: var(--vui-color-vang-900);
+  --sl-color-green-low: var(--vui-color-lua-100);
+  --sl-color-green: var(--vui-color-lua-700);
+  --sl-color-green-high: var(--vui-color-lua-900);
+  --sl-color-blue-low: var(--vui-color-cham-100);
+  --sl-color-blue: var(--vui-color-cham-700);
+  --sl-color-blue-high: var(--vui-color-cham-900);
+  --sl-color-purple-low: var(--vui-color-sen-100);
+  --sl-color-purple: var(--vui-color-sen-700);
+  --sl-color-purple-high: var(--vui-color-sen-900);
+  --sl-color-red-low: var(--vui-color-gach-100);
+  --sl-color-red: var(--vui-color-gach-700);
+  --sl-color-red-high: var(--vui-color-gach-900);
+}
+
+/* Headings in Alegreya; content headings get a gold inlay rule */
+.sl-markdown-content :is(h1, h2, h3) {
+  font-family: var(--vui-font-family-display);
+  font-weight: 700;
+}
+.sl-markdown-content h2 {
+  border: 0;
+  padding-bottom: 0;
+}
+/* The rule sits on the heading's block wrapper, not the (inline) h2, so a
+   heading that wraps keeps one clean line underneath. */
+.sl-markdown-content .sl-heading-wrapper.level-h2 {
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid color-mix(in srgb, var(--vui-color-gold) 50%, transparent);
+}
+h1#_top {
+  font-family: var(--vui-font-family-display);
+  font-weight: 700;
+}
+.site-title {
+  font-family: var(--vui-font-family-display);
+  font-weight: 700;
+}
+.site-title img {
+  height: 2rem;
+}
+
+/* VUI components keep their own type inside docs */
+.sl-markdown-content :is(.vui-btn, .vui-tag, .vui-input, .vui-label, .vui-hint, .vui-seal, .vui-card-title) {
+  margin: 0;
+}
+.sl-markdown-content .vui-card-title {
+  border: 0;
+  padding: 0;
+}
+
+/* Live previews */
+.vui-preview {
+  margin-top: 1.5rem;
+  border: 1px solid var(--vui-color-border-default);
+  border-radius: var(--vui-radius-lg);
+  overflow: hidden;
+}
+.vui-preview-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.vui-preview-stage.wide {
+  grid-template-columns: minmax(0, 1fr);
+}
+.vui-preview-pane {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--vui-space-3);
+  padding: var(--vui-space-6) var(--vui-space-5);
+  background: var(--vui-color-bg-canvas);
+  color: var(--vui-color-text-default);
+  font-family: var(--vui-font-family-sans);
+  font-size: var(--vui-font-size-body);
+  --vui-focus-gap: var(--vui-color-bg-canvas);
+}
+.vui-preview-pane > :not(dialog, [popover]) {
+  margin: 0 !important;
+}
+.vui-preview-pane.stack {
+  flex-direction: column;
+  align-items: stretch;
+}
+.vui-preview-label {
+  position: absolute;
+  top: var(--vui-space-2);
+  right: var(--vui-space-3);
+  color: var(--vui-color-text-muted);
+  font-size: var(--vui-font-size-label);
+}
+.vui-preview-pane {
+  position: relative;
+}
+.vui-preview .expressive-code {
+  margin: 0 !important;
+}
+.vui-preview .expressive-code .frame {
+  border-radius: 0 !important;
+  border: 0 !important;
+  border-top: 1px solid var(--vui-color-border-default) !important;
+}
+.vui-react-demo figcaption {
+  padding: var(--vui-space-2) var(--vui-space-5);
+  border-top: 1px solid var(--vui-color-border-default);
+  color: var(--vui-color-text-muted);
+  font-size: var(--vui-font-size-label);
+}
+@media (max-width: 50rem) {
+  .vui-preview-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Decorations that bleed off the edge (the hero lotus) must never make the
+   page scroll sideways. `clip` keeps sticky headers working. */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Code shows the characters typed: `!==` stays three characters. */
+code,
+kbd,
+pre,
+.expressive-code {
+  font-variant-ligatures: none;
+  font-feature-settings: 'liga' 0, 'calt' 0;
+}
+
+/* Landing: nine hues, three by three, each with its name */
+.vui-hue-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem 0.75rem;
+  margin-top: 1rem;
+}
+.vui-hue-grid figure {
+  margin: 0;
+}
+.vui-hue-grid .hue-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--vui-radius-md);
+}
+@media (min-width: 50rem) {
+  .vui-hue-grid {
+    grid-template-columns: repeat(9, 1fr);
+  }
+}
+.vui-hue-grid figcaption {
+  margin-top: 0.4rem;
+  font-size: var(--sl-text-sm);
+  color: var(--vui-color-text-muted);
+}
+
+/* Tables on small screens: scroll sideways as a whole instead of squeezing
+   each column to a word per line. Not the tables inside live examples (a calendar grid). */
+@media (max-width: 50rem) {
+  .sl-markdown-content table:not(.not-content table) {
+    display: block;
+    overflow-x: auto;
+    max-width: 100%;
+  }
+  .sl-markdown-content :is(th, td):not(.not-content *) {
+    min-width: 7.5rem;
+  }
+  .sl-markdown-content td code {
+    white-space: nowrap;
+  }
+}
+
+/* Header selects: Starlight sizes them for English labels; "Tự động" and
+   "Tiếng Việt" need more room or they get cut. */
+starlight-theme-select label {
+  --sl-select-width: 7.25em !important;
+}
+starlight-lang-select label {
+  --sl-select-width: 8.25em !important;
+}

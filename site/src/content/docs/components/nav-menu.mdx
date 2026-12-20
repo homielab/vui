@@ -1,0 +1,92 @@
+---
+title: "Menu điều hướng"
+description: "Danh sách link dọc làm sidebar: nhóm có tiêu đề, mục con thu mở được, bản chỉ có icon."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Song cửa đình làng hay chạm **hoa thị**: bông hoa bốn cánh lặp lại trong khung gỗ. Vietnam UI đã dùng nó để đánh dấu radio được chọn; ở menu, hoa thị nhỏ cuối dòng đánh dấu trang đang mở, cùng nền đỏ son nhạt và chữ đậm. Phần còn lại của menu yên lặng: không viền, không bóng, chỉ góc đầu đao khi rê chuột hay focus. Nguồn gốc hình dáng: [Mái đình thành hình dáng component](/origins/#mái-đình-thành-hình-dáng-component).
+
+<Preview code={`<nav class="vui-nav-menu" aria-label="Gia phả họ Vạn" style="max-width:260px">
+  <ul>
+    <li><a class="vui-nav-menu-item" href="#" aria-current="page"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5 8 3l5.5 4.5V13h-3.5v-3h-4v3H2.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vui-nav-menu-label">Tổng quan</span></a></li>
+    <li><a class="vui-nav-menu-item" href="#"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11v9.5h-11zM2.5 7h11M5.5 2.5v3M10.5 2.5v3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vui-nav-menu-label">Ngày giỗ</span></a></li>
+    <li><a class="vui-nav-menu-item" href="#"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h10v10H3zM5.5 6h5M5.5 8.5h5M5.5 11h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vui-nav-menu-label">Tin họ</span></a></li>
+  </ul>
+  <div>
+    <p class="vui-nav-menu-title" id="nm-chi">Các chi</p>
+    <ul aria-labelledby="nm-chi">
+      <li><details class="vui-nav-menu-sub" open><summary class="vui-nav-menu-item"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v4M4 11V8.5h8V11M8 6.5v4.5M4 11v2.5M8 11v2.5M12 11v2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vui-nav-menu-label">Chi trưởng</span></summary>
+        <ul>
+          <li><a class="vui-nav-menu-item" href="#"><span class="vui-nav-menu-label">Đời thứ 4</span></a></li>
+          <li><a class="vui-nav-menu-item" href="#"><span class="vui-nav-menu-label">Đời thứ 5</span></a></li>
+        </ul>
+      </details></li>
+      <li><details class="vui-nav-menu-sub"><summary class="vui-nav-menu-item"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v4M4 11V8.5h8V11M8 6.5v4.5M4 11v2.5M8 11v2.5M12 11v2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vui-nav-menu-label">Chi thứ</span></summary>
+        <ul>
+          <li><a class="vui-nav-menu-item" href="#"><span class="vui-nav-menu-label">Đời thứ 5</span></a></li>
+          <li><a class="vui-nav-menu-item" href="#"><span class="vui-nav-menu-label">Đời thứ 6</span></a></li>
+        </ul>
+      </details></li>
+    </ul>
+  </div>
+</nav>`} />
+
+Bản chỉ có icon, cho sidebar thu hẹp (`data-collapsed`):
+
+<Preview code={`<nav class="vui-nav-menu" aria-label="Mục lục" data-collapsed>
+  <ul>
+    <li><a class="vui-nav-menu-item" href="#" aria-current="page" title="Tổng quan"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5 8 3l5.5 4.5V13h-3.5v-3h-4v3H2.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vui-nav-menu-label">Tổng quan</span></a></li>
+    <li><a class="vui-nav-menu-item" href="#" title="Ngày giỗ"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11v9.5h-11zM2.5 7h11M5.5 2.5v3M10.5 2.5v3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vui-nav-menu-label">Ngày giỗ</span></a></li>
+    <li><a class="vui-nav-menu-item" href="#" title="Tin họ"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h10v10H3zM5.5 6h5M5.5 8.5h5M5.5 11h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vui-nav-menu-label">Tin họ</span></a></li>
+    <li>
+      <details class="vui-nav-menu-sub" open>
+        <summary class="vui-nav-menu-item" title="Các chi"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v4M8 6.5H4v3M8 6.5h4v3M2.5 9.5h3v3h-3zM10.5 9.5h3v3h-3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vui-nav-menu-label">Các chi</span></summary>
+        <ul>
+          <li><a class="vui-nav-menu-item" href="#" title="Chi trưởng"><span class="vui-nav-menu-label">Chi trưởng</span></a></li>
+          <li><a class="vui-nav-menu-item" href="#" title="Chi thứ hai"><span class="vui-nav-menu-label">Chi thứ hai</span></a></li>
+        </ul>
+      </details>
+    </li>
+  </ul>
+</nav>`} />
+
+## Hướng dẫn
+
+- Là `<nav aria-label>` chứa các `<ul>` link. Khác [Dropdown menu](/components/dropdown-menu/) (nút hành động trong popover): không dùng `role="menu"`, người dùng Tab qua từng link như mọi link khác.
+- Trang đang mở có `aria-current="page"` trên link: nền `primary-soft`, chữ đậm và hoa thị, không chỉ khác màu.
+- Nhóm có tiêu đề: `<p class="vui-nav-menu-title" id>` rồi `<ul aria-labelledby>` để trình đọc màn hình đọc tên nhóm.
+- Mục con thu mở dùng `<details class="vui-nav-menu-sub">`, `<summary class="vui-nav-menu-item">` là dòng mở; Enter và Space mở, đóng sẵn. Thêm `open` để mở sẵn nhóm chứa trang hiện tại.
+- Icon (`svg` hay `.vui-nav-menu-icon`) đứng trước nhãn `.vui-nav-menu-label`, có `aria-hidden="true"`.
+- `data-collapsed`: chỉ còn icon, nhãn và tiêu đề vẫn được đọc lên. Mục không có icon (thường là mục con) hiện chữ cái đầu của nhãn; trang đang mở có thêm khung đỏ son. Người dùng chuột không thấy nhãn: đặt `title` bằng nhãn trên từng mục (React tự đặt), hoặc kèm [Tooltip](/components/tooltip/).
+- Trên điện thoại, đặt menu vào [Drawer](/components/drawer/) mà [Navbar](/components/navbar/) mở.
+- Hình dáng: mục có góc đầu đao `--vui-mai-radius-sm`; chế độ tương phản cao tô trang đang mở bằng màu Highlight của hệ thống.
+
+## React
+
+```tsx
+import { NavMenu, NavMenuGroup, NavMenuItem, NavMenuSub } from '@/components/ui/nav-menu'
+
+<NavMenu label='Gia phả họ Vạn'>
+  <NavMenuGroup>
+    <NavMenuItem render={<NextLink href='/' />} icon={<HomeIcon />} current>Tổng quan</NavMenuItem>
+    <NavMenuItem render={<NextLink href='/ngay-gio' />} icon={<CalendarIcon />}>Ngày giỗ</NavMenuItem>
+  </NavMenuGroup>
+  <NavMenuGroup title='Các chi'>
+    <NavMenuSub label='Chi trưởng' icon={<TreeIcon />} open>
+      <NavMenuItem href='/chi-truong/doi-4'>Đời thứ 4</NavMenuItem>
+      <NavMenuItem href='/chi-truong/doi-5'>Đời thứ 5</NavMenuItem>
+    </NavMenuSub>
+  </NavMenuGroup>
+</NavMenu>
+```
+
+- `NavMenu`: `label` đặt tên vùng (mặc định "Mục lục"), `collapsed` để chỉ còn icon (mục không icon hiện chữ cái đầu, nhãn thành `title`).
+- `NavMenuGroup`: một `<ul>`; `title` thêm tiêu đề đặt tên cho danh sách.
+- `NavMenuItem`: `render` nhận link của router, mặc định `<a>`; `current` đặt `aria-current="page"`; `icon` được ẩn khỏi trình đọc màn hình.
+- `NavMenuSub`: `<details>` với `label`, `icon`; `open` để mở sẵn.
+
+Cài: `npx shadcn add @vui/nav-menu`. Xem [React](/react/).
+
+<PropsTable name="nav-menu" />

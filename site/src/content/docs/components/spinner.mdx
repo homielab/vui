@@ -1,0 +1,38 @@
+---
+title: "Spinner"
+description: "Spinner báo đang tải cho việc sẽ xong ngay; việc lâu hơn nên dùng Progress."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Đang tải, sẽ xong ngay.
+
+<Preview code={`<span class="vui-spinner-wrap" role="status"><span class="vui-spinner" data-size="sm" aria-hidden="true"></span><span class="vui-sr-only">Đang tải</span></span>
+<span class="vui-spinner-wrap" role="status"><span class="vui-spinner" aria-hidden="true"></span><span class="vui-sr-only">Đang tải</span></span>
+<span class="vui-spinner-wrap" role="status"><span class="vui-spinner" data-size="lg" aria-hidden="true"></span><span class="vui-sr-only">Đang tải</span></span>
+<button class="vui-btn" data-variant="secondary" type="button" aria-busy="true" aria-disabled="true"><span class="vui-spinner" data-size="sm" aria-hidden="true"></span> Đang lưu</button>`} />
+
+## Hướng dẫn
+
+- Luôn kèm chữ cho trình đọc màn hình (`vui-sr-only`) trong `<span class="vui-spinner-wrap" role="status">`.
+- Vùng `role="status"` chỉ được đọc khi chữ bên trong đổi: đặt vùng sẵn rồi mới điền chữ, không chèn cả vùng lẫn chữ một lúc (React `Spinner` tự làm).
+- Chờ trên khoảng 2 giây: dùng Skeleton (biết hình dạng nội dung) hoặc Progress (biết khối lượng).
+- Trong nút đang bận: `aria-busy="true"` và `aria-disabled="true"`, không dùng `disabled`, để nút giữ focus (xem [Button](/components/button/)).
+- Khi người dùng chọn giảm chuyển động, vòng không quay mà nhạt dần rồi đậm lại.
+- Hình dáng: vẫn là vòng tròn: hình bất đối xứng khi quay sẽ lắc, không đọc ra là đang chạy.
+
+## React
+
+```tsx
+import { Spinner } from '@/components/ui/spinner'
+
+<Spinner />
+<Spinner size='lg' label='Đang tải cây gia phả' />
+```
+
+- Nhãn mặc định là tiếng Việt ("Đang tải"): đổi bằng `label`. `size`: `sm`, `md`, `lg`.
+
+Cài: `npx shadcn add @vui/spinner`. Xem [React](/react/).
+
+<PropsTable name="spinner" />

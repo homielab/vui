@@ -1,0 +1,50 @@
+  /* Spinner: something is loading. Put the words in .vui-sr-only beside it. */
+  /* The status region around a spinner and its words */
+  .vui-spinner-wrap {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+  }
+  .vui-spinner {
+    display: inline-block;
+    flex: none;
+    inline-size: 20px;
+    block-size: 20px;
+    border: 2px solid color-mix(in srgb, currentColor 22%, transparent);
+    border-block-start-color: currentColor;
+    border-radius: var(--vui-radius-pill);
+    color: var(--vui-color-primary-default);
+    vertical-align: middle;
+    animation: vui-spin 0.8s linear infinite;
+  }
+  .vui-spinner[data-size='sm'] {
+    inline-size: 14px;
+    block-size: 14px;
+  }
+  .vui-spinner[data-size='lg'] {
+    inline-size: 32px;
+    block-size: 32px;
+    border-width: 3px;
+  }
+  @keyframes vui-spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+  /* Reduced motion: no turning, a slow breath instead */
+  @media (prefers-reduced-motion: reduce) {
+    .vui-spinner {
+      animation: vui-breathe 2s ease-in-out infinite;
+    }
+    @keyframes vui-breathe {
+      50% {
+        opacity: 0.4;
+      }
+    }
+  }
+  @media (forced-colors: active) {
+    .vui-spinner {
+      border-color: CanvasText;
+      border-block-start-color: Highlight;
+    }
+  }

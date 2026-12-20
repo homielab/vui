@@ -1,0 +1,37 @@
+---
+title: "Traditional Vietnamese colours"
+description: "Nine traditional Vietnamese colours, from celadon, lacquer, rice fields, Chu Đậu ware, lotus ponds and Cham towers, with hex, OKLCH and their origin."
+---
+
+import TraditionalPalette from '../../../components/TraditionalPalette.astro'
+
+Vietnamese colours are not written down in any standard colour book. They live on objects: the green glaze of a Lý dynasty dish, the red lacquer on a pagoda statue, young rice on terraced fields, the cobalt brushwork on Chu Đậu ware. Vietnam UI measured colours on photos of those objects and places, and built the nine hues below from them.
+
+Each card shows the step closest to the measured colour. Press **Copy** for its hex or OKLCH value, or copy all nine as CSS under the cards. How each colour was measured, with the photos and their credits, is on [From material to UI](/en/origins/).
+
+<TraditionalPalette />
+
+## What is measured and what is stylised
+
+The numbers come from photos, so they depend on the light and on the age of each object. A few colours were changed on purpose to work on a screen:
+
+- **Celadon**: the real glaze leans olive yellow (hue about 97). The token turns it to grey-green (hue about 130) and lowers the chroma, so it makes a calm background for long reading.
+- **Black lacquer**: the lacquer on the statue's base is a dark red-brown. The token keeps the hue and lowers lightness and chroma to background level, so text and status colours stay clear on it.
+- **Cinnabar**: the red on a 400-year-old statue has darkened towards brown. The token takes the fresh red of a seal instead: redder and twice the chroma.
+- **Rice green**: rice in the field is dulled by dust and shade. The token keeps the hue with nearly twice the chroma, so a status reads at once.
+- **Lotus pink**: the petals in the photo lean violet. The token turns warmer, so it does not read as purple and stays apart from cinnabar.
+- **Jade**: river water in sunlight is very bright. The token keeps the hue and lowers the chroma to rest the eyes in a terminal.
+
+Gold leaf and indigo are close to the measured colours; fired brick is only slightly redder and deeper.
+
+## Using them
+
+Each colour has an 11-step scale, from 50 (lightest) to 950 (darkest), on [Colours](/en/colors/). With Vietnam UI, don't use these hues directly in components: use semantic tokens such as `--vui-color-primary` or `--vui-color-danger`, which switch steps between light and dark and are contrast-tested.
+
+```css
+.save-button {
+  background: var(--vui-color-primary); /* son-600 in light, son-400 in dark */
+}
+```
+
+The CSS above works without Vietnam UI too. Check contrast yourself when you put text on these colours: gold leaf and lotus pink are too light for white text.

@@ -1,0 +1,48 @@
+---
+title: "Avatar"
+description: "Ảnh đại diện, hoặc chữ cái đầu của tên trên một trong chín sắc."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Ảnh đại diện, hoặc chữ cái đầu của tên trên một trong chín sắc.
+
+<Preview code={`<span class="vui-avatar" data-size="sm" data-hue="cham" role="img" aria-label="Vạn Thị Lan">L</span>
+<span class="vui-avatar" data-hue="son" role="img" aria-label="Nguyễn Văn An">A</span>
+<span class="vui-avatar" data-size="lg" data-hue="lua" role="img" aria-label="Đặng Thị Ánh">Á</span>
+<span class="vui-avatar-group">
+  <span class="vui-avatar" data-hue="sen" role="img" aria-label="Vạn Văn Minh">M</span>
+  <span class="vui-avatar" data-hue="bich" role="img" aria-label="Vạn Văn Hùng">H</span>
+  <span class="vui-avatar" data-hue="gach" role="img" aria-label="Vạn Thị Hoa">H</span>
+  <span class="vui-avatar" data-more role="img" aria-label="và 9 người khác">+9</span>
+</span>`} />
+
+## Hướng dẫn
+
+- Chữ cái đầu lấy từ **tên** (chữ cuối): người Việt gọi nhau bằng tên, nên "Nguyễn Văn An" là "A", không phải "N". Hai chữ thì thêm họ: "NA".
+- Màu nền chọn theo tên, cùng một tên luôn cùng màu. Dùng bậc 700 của sắc gốc: chữ trắng đạt từ 5,6:1.
+- Tên đã viết ngay bên cạnh thì đánh dấu `decorative` để trình đọc màn hình không đọc hai lần.
+- Ảnh: `<img src="…" alt="" width="40" height="40" loading="lazy">` trong `.vui-avatar` (tên đã nằm ở `aria-label` của khung). Kích thước ghi sẵn để trang không giật khi ảnh tải xong.
+- Nhóm: tối đa vài người, phần còn lại thành "+N". `data-size="sm"` / `"lg"` trên `.vui-avatar-group` đặt cỡ cho mọi avatar trong nhóm, kể cả ô "+N".
+- Hình dáng: góc đầu đao (`--vui-mai-radius-md`; cỡ `sm` dùng `-sm`).
+
+## React
+
+```tsx
+import { Avatar, AvatarGroup } from '@/components/ui/avatar'
+
+<Avatar name='Nguyễn Văn An' />
+<Avatar name='Vạn Thị Lan' src='/anh/lan.jpg' size='lg' />
+<AvatarGroup max={3} size='sm'>
+  {people.map((p) => <Avatar key={p.id} name={p.name} size='sm' />)}
+</AvatarGroup>
+```
+
+- Ảnh lỗi thì tự quay về chữ cái đầu. Ảnh tải lười (`loading='lazy'`), có sẵn `width` / `height`.
+- `size` của `AvatarGroup` là cỡ của cả hàng, kể cả ô "+N"; ảnh trong nhóm nên có cùng `size` để `width` / `height` khớp.
+- `Avatar` và `AvatarGroup` nhận props của `<span>` và `ref`; `AvatarGroup` nhận một hay nhiều con.
+
+Cài: `npx shadcn add @vui/avatar`. Xem [React](/react/).
+
+<PropsTable name="avatar" />

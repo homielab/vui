@@ -1,0 +1,2554 @@
+# Vietnam UI components
+
+Each component is CSS classes in `@homielab/vui/vui.css`; the React versions (`npx shadcn add @vui/<name>`) render the same markup. Use React when the project already uses the registry; otherwise use the markup.
+
+Shapes follow Mái đình (the communal-house roof), built into the classes: eave corners (`--vui-mai-radius-xs|sm|md|lg`: large top-left and bottom-right, on avatars too), a beam under buttons and a thicker bottom edge on inputs and selects, a hoa thị for the chosen radio and a switch that is on (checkboxes keep the tick); roof lines (đường mái) crown alerts and dialogs and mark the chosen tab, card bands end in fish-scale tiles, and progress bars fill with a row of roof tiles. Don't override `border-radius` on components with a plain value: it removes the signature. For your own elements, use the same tokens (`border-radius: var(--vui-mai-radius-md)`).
+
+## Button
+
+```html
+<button class="vui-btn" data-variant="primary" type="button">Lưu thay đổi</button>
+<button class="vui-btn" data-variant="secondary" type="button">Xem trước</button>
+<button class="vui-btn" data-variant="quiet" type="button">Bỏ qua</button>
+<button class="vui-btn" data-variant="accent" type="button">Nâng cấp</button>
+<button class="vui-btn" data-variant="danger" data-size="sm" type="button">Xoá thành viên</button>
+<button class="vui-btn" data-variant="secondary" data-icon type="button" aria-label="Thêm">…svg…</button>
+```
+
+```tsx
+<Button>Lưu thay đổi</Button>
+<Button variant='danger' size='sm'>Xoá</Button>
+<Button variant='secondary' icon={<Plus />} aria-label='Thêm' />
+<Button loading>Đang lưu</Button>
+<Link href='/x' {...buttonProps({ variant: 'quiet' })}>Xem</Link>
+```
+
+Variants: `primary` (once per screen), `secondary`, `quiet`, `accent`, `danger` (outlined, behind a confirmation). Sizes `md` 40px, `sm` 32px (`data-size="sm"`), `lg` 48px (`data-size="lg"`; touch screens, sign-in pages, a hero); `data-icon` makes it square. Busy: `aria-busy="true" aria-disabled="true"` with `<span class="vui-spinner" data-size="sm" aria-hidden="true"></span>` inside (not `disabled`: the button keeps focus; ignore its clicks; React `loading` does both, and a React `Button` with `aria-disabled` ignores clicks too). A link that is off: no `href`, `role="link" aria-disabled="true"`.
+
+## Tag
+
+```html
+<span class="vui-tag" data-tone="success">Đã đồng bộ</span>
+```
+
+Tones: none (neutral), `primary`, `accent`, `success`, `info`, `highlight`, `danger`. React: `<Tag tone='success'>`.
+
+## Input
+
+```html
+<div class="vui-field">
+  <label class="vui-label" for="ten">Họ và tên <span class="vui-required" aria-hidden="true">*</span></label>
+  <input class="vui-input" id="ten" type="text" name="ten" autocomplete="name" required aria-describedby="ten-hint" />
+  <div class="vui-hint" id="ten-hint">Tên hiển thị trong cây gia phả.</div>
+</div>
+
+<div class="vui-field" data-invalid>
+  <label class="vui-label" for="nam">Năm sinh</label>
+  <input class="vui-input" id="nam" type="text" name="nam" inputmode="numeric" aria-invalid="true" aria-describedby="nam-hint" />
+  <div class="vui-hint" id="nam-hint">Năm sinh gồm 4 chữ số, ví dụ 1990.</div>
+</div>
+```
+
+`textarea.vui-input` for long text. Large controls for touch screens and sign-in pages: `data-size="lg"` on the control itself (`.vui-input`, `.vui-select`: 48px, 17px text; `.vui-checkbox`, `.vui-radio`: 24px; `.vui-switch`: 52 × 28px), React `size='lg'` (so the native `size` attribute of Input and Select is not accepted). Always set `type` and, for the user's own details, `autocomplete`. An error inserted by script gets `role="alert"`. React: `<Input label='Năm sinh' required error='…' />` (`className` goes on the input, `fieldClassName` on the wrapper).
+
+## Switch
+
+```html
+<label class="vui-switch-label"><input class="vui-switch" type="checkbox" role="switch" checked /> Tự động cập nhật</label>
+```
+
+For settings that apply at once. A native checkbox: the state is `checked`, Space toggles it, a form gets `name=on` only while it is on. React: `<Switch label='…' defaultChecked name='auto' onCheckedChange={…} />` (`className` on the input, `fieldClassName` on the outermost element; `hint` and `error` as on Checkbox).
+
+## Card
+
+```html
+<article class="vui-card">
+  <div class="vui-card-band" data-tone="info"><div class="vui-motif vui-motif-song-nuoc" aria-hidden="true"></div></div>
+  <div class="vui-card-body">
+    <h3 class="vui-card-title">Sông nước</h3>
+    <p class="vui-card-text">…</p>
+  </div>
+</article>
+```
+
+Band optional; `data-tone`: none (primary), `accent`, `success`, `info`, `highlight`. One motif across a list; the motif needs `patterns.css` (without it the band stays plain). The band ends in a row of fish-scale tiles edged in its tone (84px tall). React: `<Card title='…' motif='song-nuoc' tone='info' headingLevel={2}>`.
+
+## Seal
+
+```html
+<span class="vui-seal" role="img" aria-label="Đời thứ 3"><span>3</span></span>
+<span class="vui-seal" data-size="lg"><span><span>Gia</span><span>Phả</span></span></span>
+```
+
+Sizes `data-size="sm"` 32, default 44, `data-size="lg"` 64. Its text is read like any text; a number alone gets `role="img" aria-label="Đời thứ 3"`; when text beside it says the same, `aria-hidden="true"`. React: `<Seal size='lg'>{['Gia', 'Phả']}</Seal>`, `<Seal label='Đời thứ 3'>3</Seal>`, `<Seal decorative>2</Seal>`. Shape: it stays a square stamp (con triện), slightly tilted; like the lotus it is an accent, not a frame.
+
+## Divider
+
+```html
+<hr class="vui-divider" />
+<div class="vui-divider" data-variant="inlay">
+  <span class="vui-seal" aria-hidden="true"><span>1</span></span>
+  <h2>Đời thứ 1</h2>
+</div>
+```
+
+`<hr>` is announced as a separator: for decoration only, use a border. React: `<Divider />`, `<Divider variant='inlay'><Seal decorative>1</Seal><h2>Đời thứ 1</h2></Divider>`. The gold inlay rules curl up at their outer ends (đầu đao), like half a roof line on each side; forced colours show plain hairlines.
+
+## Lotus
+
+React: `<Lotus animate className='absolute -right-48 top-1/2 w-[640px] -translate-y-1/2' />`, `<Lotus simple className='size-12' />` for icons, `label='…'` when it is a logo. Plain: inline `dist/lotus.svg` (or `lotus-icon.svg`) with class `vui-lotus` and `aria-hidden="true"` (as a logo: `role="img" aria-label="…"`, kept in high contrast) (add `vui-lotus-bloom` to animate once, `vui-lotus-son` to stay cinnabar in dark); it reads `--vui-lotus-ink` and `--vui-lotus-ground`. As `<img>` it is cinnabar on men ngọc.
+
+## Motif
+
+```html
+<div class="vui-motif vui-motif-hoa-thi" data-strength="quiet" aria-hidden="true"
+     style="color: var(--vui-color-gold)"></div>
+```
+
+React: `<Motif name='hoa-sen' strength='quiet' className='absolute inset-0 text-highlight' />`. Names: `mai-ngoi`, `hoa-thi`, `song-nuoc`, `hoa-sen`, `may`, `hoi-van`, `tre`, `trong-dong`, `trong-dong-dai`, `gach-bong`, `tho-cam`. Needs `@homielab/vui/patterns.css` (not in `vui.css`); without it the area stays plain, silently. `data-strength`: `quiet` (0.10) behind text, `bold` (0.35).
+
+## Theme toggle
+
+React: `<ThemeToggle />` (Vietnamese names by default; `toDarkLabel` / `toLightLabel` to change them; `className` is merged, `<button>` props and `ref` pass through). The name says what a press does; no `title` repeating it. Plain HTML: a `class="vui-btn" data-variant="secondary" data-size="sm" data-icon` button with `aria-label`, whose script toggles `<html data-theme>`, saves `localStorage['vui-theme']` and updates the label (docs › Theme toggle). Helpers from `vui-lib`: `THEME_INIT_SCRIPT`, `getTheme()`, `setTheme('light' | 'dark' | 'system')`, `followSystemTheme()`, `buttonProps()`, `cx()`.
+
+## Checkbox
+
+A yes/no choice, saved with the form.
+
+```html
+<label class="vui-check"><input class="vui-checkbox" type="checkbox" checked> <span>Remind me of memorial days</span></label>
+<div class="vui-check-item">
+  <label class="vui-check"><input class="vui-checkbox" type="checkbox" aria-describedby="lunar-hint"> <span>Show lunar years</span></label>
+  <div class="vui-check-hint" id="lunar-hint">Next to the solar year in the family tree.</div>
+</div>
+<div class="vui-check-item" data-invalid>
+  <label class="vui-check"><input class="vui-checkbox" type="checkbox" required aria-invalid="true" aria-describedby="agree-error"> <span>I have read the family rules</span></label>
+  <div class="vui-hint" id="agree-error">Tick this box to send your request to join.</div>
+</div>
+<label class="vui-check"><input class="vui-checkbox" type="checkbox" disabled> <span>Sync with Google Calendar (coming soon)</span></label>
+```
+
+- Use it when the choice takes effect on Save. If it applies at once, use Switch.
+- The label is words, clickable, and says what happens when checked. Avoid negatives ("Don't send…").
+- `indeterminate` is for a "select all" box when only some are selected.
+- A second line or an error goes outside the `<label>`, in `.vui-check-item`, linked with `aria-describedby`. Errors: `data-invalid` on the item, `aria-invalid="true"` on the box, `role="alert"` when a script inserts the message.
+- React: `className` and `ref` go to the `<input>`, `fieldClassName` to the outermost element; `error` replaces `hint`.
+
+React (`npx shadcn add @vui/checkbox`):
+
+```tsx
+import { Checkbox } from '@/components/ui/checkbox'
+
+<Checkbox label='Show lunar years' hint='Next to the solar year.' name='lunar' />
+<Checkbox label='Select all' indeterminate checked={false} onChange={toggleAll} />
+```
+
+## Radio group
+
+One choice out of a few, under one question.
+
+```html
+<fieldset class="vui-fieldset" role="radiogroup" aria-labelledby="cal-legend">
+  <legend class="vui-legend" id="cal-legend">Show dates in</legend>
+  <label class="vui-check"><input class="vui-radio" type="radio" name="cal" value="solar" checked> <span>Solar calendar</span></label>
+  <label class="vui-check"><input class="vui-radio" type="radio" name="cal" value="lunar"> <span>Lunar calendar</span></label>
+  <label class="vui-check"><input class="vui-radio" type="radio" name="cal" value="both"> <span>Both</span></label>
+</fieldset>
+```
+
+- Two to about six options, all visible at once. More than that, use Select.
+- Always a `fieldset` with a `legend` asking the question.
+- Preselect the most sensible option unless the choice needs thought.
+- A hint or error for the group: a `.vui-hint` at the end of the `fieldset`, linked with `aria-describedby` on the `fieldset` (errors: `data-invalid` + `aria-invalid="true"`). Required: `required` on each radio, `aria-required="true"` on the `fieldset`.
+- React: `hint`, `error`, `required`; `value` + `onValueChange` or `defaultValue`; `onChange` gets the native event of the radio that was picked; other props go to the `<fieldset>`. No hooks beyond `useId`: fine in a server component.
+
+React (`npx shadcn add @vui/radio-group`):
+
+```tsx
+import { RadioGroup } from '@/components/ui/radio-group'
+
+<RadioGroup
+  legend='Show dates in'
+  name='calendar'
+  defaultValue='solar'
+  options={[
+    { value: 'solar', label: 'Solar calendar' },
+    { value: 'lunar', label: 'Lunar calendar' },
+    { value: 'both', label: 'Both' }
+  ]}
+/>
+```
+
+## Select
+
+Pick one from a long list, with the browser's own select.
+
+```html
+<div class="vui-field" style="width:100%;max-width:280px">
+  <label class="vui-label" for="prov">Home province</label>
+  <div class="vui-select-wrap">
+    <select class="vui-select" id="prov">
+      <option value="" disabled hidden>Choose a province</option>
+      <option selected>Phú Thọ</option>
+      <option>Hà Nội</option>
+      <option>Huế</option>
+    </select>
+  </div>
+</div>
+<div class="vui-field" data-invalid style="width:100%;max-width:280px">
+  <label class="vui-label" for="gen">Generation</label>
+  <div class="vui-select-wrap"><select class="vui-select" id="gen" aria-invalid="true" aria-describedby="gen-hint"><option value="" disabled hidden selected>Choose a generation</option><option>1st</option><option>2nd</option></select></div>
+  <div class="vui-hint" id="gen-hint">Pick a generation to place the person in the tree.</div>
+</div>
+```
+
+- A native `<select>`: phones open the system picker; keyboards and screen readers work out of the box.
+- Wrap it in `.vui-select-wrap` for a chevron in the theme's colour; without the wrap the select keeps the browser's arrow.
+- The first line is a prompt (`placeholder`): `disabled hidden`.
+- Fewer than about six options: use a Radio group so all are visible.
+
+React (`npx shadcn add @vui/select`):
+
+```tsx
+import { Select } from '@/components/ui/select'
+
+<Select label='Home province' placeholder='Choose a province' name='province' required>
+  <option>Phú Thọ</option>
+  <option>Hà Nội</option>
+</Select>
+```
+
+## Textarea
+
+A multi-line box: notes, a biography, a message.
+
+```html
+<div class="vui-field" style="width:100%">
+  <label class="vui-label" for="bio">Biography</label>
+  <textarea class="vui-input" id="bio" maxlength="500" aria-describedby="bio-hint bio-count">He opened the first school in the village.</textarea>
+  <div class="vui-field-foot"><div class="vui-hint" id="bio-hint">A few lines about their life.</div><span class="vui-field-count" id="bio-count">42 / 500</span></div>
+  <span class="vui-sr-only" role="status"></span>
+</div>
+```
+
+- At least 96px tall; people can resize it vertically.
+- With a character limit, show the count (`showCount`) rather than cutting text silently.
+- Hints and errors work like Input.
+- Plain HTML: a script updates `.vui-field-count` on `input` and writes "12 characters left" into the `role="status"` element only near the limit (never on every key). The React `Textarea` does both, controlled or not; `remainingLabel` overrides the Vietnamese default.
+
+React (`npx shadcn add @vui/textarea`):
+
+```tsx
+import { Textarea } from '@/components/ui/textarea'
+
+<Textarea label='Biography' name='bio' maxLength={500} showCount />
+```
+
+## Slider
+
+A value along a range, when the feel matters more than the exact number.
+
+```html
+<div class="vui-field" style="width:100%;max-width:320px">
+  <div class="vui-slider-head"><label class="vui-label" for="size">Text size</label><output class="vui-slider-value" for="size">110%</output></div>
+  <input class="vui-slider" id="size" type="range" min="80" max="150" value="110" style="--vui-slider-fill:43%">
+</div>
+```
+
+- Always show the current value next to the label (`<output>`).
+- When the exact number matters (age, birth year), use Input.
+- `--vui-slider-fill` (0%–100%) paints the filled part in Chrome and Safari; in plain HTML a script sets it and the `<output>` on `input`: `slider.style.setProperty('--vui-slider-fill', ((value - min) / (max - min)) * 100 + '%')`. The React component does it, passes native `<input>` props through, takes `hint` / `error` like Input and goes back to `defaultValue` on a form reset.
+
+React (`npx shadcn add @vui/slider`):
+
+```tsx
+import { Slider } from '@/components/ui/slider'
+
+<Slider label='Text size' min={80} max={150} defaultValue={110} format={(v) => `${v}%`} />
+```
+
+## Fieldset
+
+Groups related fields under one heading.
+
+```html
+<fieldset class="vui-fieldset">
+  <legend class="vui-legend">Remind me before a memorial day</legend>
+  <label class="vui-check"><input class="vui-checkbox" type="checkbox" checked> <span>1 week</span></label>
+  <label class="vui-check"><input class="vui-checkbox" type="checkbox" checked> <span>1 day</span></label>
+  <label class="vui-check"><input class="vui-checkbox" type="checkbox"> <span>That morning</span></label>
+</fieldset>
+```
+
+- Checkboxes that answer one question, or a part of a long form (Personal details, Contact).
+- Screen readers read the `legend` before each field in the group: keep it short.
+
+React (`npx shadcn add @vui/fieldset`):
+
+```tsx
+import { Checkbox } from '@/components/ui/checkbox'
+import { Fieldset } from '@/components/ui/fieldset'
+
+<Fieldset legend='Remind me before a memorial day'>
+  <Checkbox label='1 week' name='remind' value='7' defaultChecked />
+  <Checkbox label='1 day' name='remind' value='1' defaultChecked />
+</Fieldset>
+```
+
+- `hint` is a note for the whole group; `error` replaces it (danger colour, warning mark, `role='alert'`); both are linked with `aria-describedby`. Plain HTML: `data-invalid` on the `<fieldset>`, a `.vui-hint` as its last child, `aria-describedby` pointing at it.
+
+## Join
+
+Buttons, inputs and selects side by side as one block: only the two ends keep the eave corners, neighbours share one border.
+
+```html
+<div class="vui-join" role="group" aria-label="Search the family tree">
+  <input class="vui-input" type="search" aria-label="Name to find">
+  <div class="vui-select-wrap"><select class="vui-select" aria-label="Branch"><option>Every branch</option><option>Eldest branch</option></select></div>
+  <button class="vui-btn" data-variant="primary" type="button">Search</button>
+</div>
+```
+
+- Put VUI controls straight inside (`.vui-btn`, `.vui-input`, `.vui-select-wrap`); their classes stay. Inputs and selects take the room left.
+- `data-orientation="vertical"` stacks them. The focused or hovered control sits on top (`--vui-layer-raised`), so its ring is never covered.
+- Buttons that belong together: `role="group"` + `aria-label`. One primary button per block.
+
+React (`npx shadcn add @vui/join`):
+
+```tsx
+import { Join } from '@/components/ui/join'
+
+<Join role='group' aria-label='Search the family tree'>
+  <Input label='Name to find' type='search' />
+  <Button>Search</Button>
+</Join>
+```
+
+- `orientation`: `'horizontal'` (default) or `'vertical'`; `render` swaps the `<div>`.
+
+## Toggle group
+
+A joined row of on / off buttons: one choice (a segmented filter) or several. Two to five short choices; more → RadioGroup or Select; switching panels → Tabs.
+
+```html
+<!-- One choice: radios sharing a name, so arrow keys move and pick, and the form sends the value -->
+<div class="vui-join vui-toggle-group" role="radiogroup" aria-label="Filter by generation">
+  <label class="vui-toggle"><input type="radio" name="gen" value="all" checked> All</label>
+  <label class="vui-toggle"><input type="radio" name="gen" value="gen-1-3"> Gen 1–3</label>
+</div>
+<!-- Several: buttons with aria-pressed; a click flips it -->
+<div class="vui-join vui-toggle-group" role="group" aria-label="Show on the family tree">
+  <button class="vui-toggle" type="button" aria-pressed="true">Death anniversary</button>
+  <button class="vui-toggle" type="button" aria-pressed="false">Year of birth</button>
+</div>
+```
+
+- The pressed item is cinnabar (`primary-on` on `primary-default`). `data-size="sm"` for 32px items, `data-orientation="vertical"` to stack.
+- The radio covers its label, see-through: clicks, touch, screen readers and arrow keys reach the real radio. Don't change a button's words when it flips.
+
+React (`npx shadcn add @vui/toggle-group`), on Base UI ToggleGroup (aria-pressed; arrows move, Space / Enter press):
+
+```tsx
+import { Toggle, ToggleGroup } from '@/components/ui/toggle-group'
+
+<ToggleGroup aria-label='Filter by generation' defaultValue={['all']}>
+  <Toggle value='all'>All</Toggle>
+  <Toggle value='gen-1-3'>Gen 1–3</Toggle>
+</ToggleGroup>
+<ToggleGroup multiple aria-label='Show on the family tree' value={shown} onValueChange={setShown}>…</ToggleGroup>
+```
+
+- `value` / `defaultValue` are arrays. `size`: `'md'` | `'sm'`; `orientation`. Need form submission and arrows that pick → the HTML radio version.
+
+## OTP
+
+A one-time code of 4 to 8 characters, drawn as a row of boxes. One real input, so paste, SMS autofill and screen readers all see one field.
+
+```html
+<div class="vui-field">
+  <label class="vui-label" for="code">Verification code</label>
+  <div class="vui-otp">
+    <input class="vui-otp-input" id="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" aria-describedby="code-hint">
+    <span class="vui-otp-cells" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></span>
+  </div>
+  <div class="vui-hint" id="code-hint">The 6 digits just sent to your phone.</div>
+</div>
+```
+
+- As many `<span>`s in `.vui-otp-cells` as characters in the code (`pattern`). No `maxlength`: it cuts a pasted `123 456`; on `input`, keep the characters `pattern` allows and the length with a line of script (digits: `input.value = input.value.replace(/[^0-9]/g, '').slice(0, 6)`; the docs page has one that reads `pattern`). Letters too → drop `inputmode`, change `pattern`.
+- Errors: `data-invalid` on `.vui-field` or `aria-invalid="true"`. `data-size="sm"` for small boxes. Never one input per character.
+
+React (`npx shadcn add @vui/otp`):
+
+```tsx
+import { OtpInput } from '@/components/ui/otp'
+
+<OtpInput label='Verification code' hint='The 6 digits just sent to your phone.' onComplete={verify} />
+```
+
+- `length` (default 6), `mode`: `'numeric'` | `'alphanumeric'`, `size`, `error`, `onComplete(code)`; spaces and dashes in a pasted code are removed.
+
+## File input
+
+The native file input with its button drawn like a secondary Button, and an optional drop zone around it.
+
+```html
+<div class="vui-field">
+  <label class="vui-label" for="records">Family records</label>
+  <div class="vui-dropzone">
+    <p class="vui-dropzone-text">Drag photos and scans here, or</p>
+    <input class="vui-file" type="file" id="records" multiple accept="image/*,application/pdf" aria-describedby="records-hint">
+  </div>
+  <div class="vui-hint" id="records-hint">Images or PDF, up to 20 MB each.</div>
+</div>
+```
+
+- `.vui-file` alone is enough; `data-size="sm"`, `disabled`, `aria-invalid="true"` work as on Input. Say the accepted types and size in the hint.
+- The drop zone wraps the real input. Dropping anywhere on it needs a short script: on `dragover` set `data-dragging` (and `preventDefault`), on `drop` copy `dataTransfer.files` to `input.files` and dispatch `change`.
+
+React (`npx shadcn add @vui/file-input`):
+
+```tsx
+import { FileInput } from '@/components/ui/file-input'
+
+<FileInput label='Family records' multiple dropzone='Drag photos and scans here, or' onChange={upload} />
+```
+
+- `dropzone` (its words) turns the drop zone on and wires the script above. `size`, `hint`, `error`; other props go to the `<input>`.
+
+## Rating
+
+A score from 1 to 5 as radios drawn as hoa thị flowers (not stars), and a read-only display.
+
+```html
+<fieldset class="vui-fieldset">
+  <legend class="vui-legend">How was the feast?</legend>
+  <div class="vui-rating">
+    <label class="vui-rating-item"><input type="radio" name="feast" value="1"><span class="vui-sr-only">1 of 5</span></label>
+    <!-- … 2 to 5 -->
+  </div>
+</fieldset>
+<span class="vui-rating" data-size="sm" role="img" aria-label="Rated 3 out of 5">
+  <span class="vui-rating-item" data-on></span><span class="vui-rating-item" data-on></span><span class="vui-rating-item" data-on></span><span class="vui-rating-item"></span><span class="vui-rating-item"></span>
+</span>
+```
+
+- Real radios: arrow keys pick, the form sends the number, no script. Every item has hidden words for its score.
+- Counted flowers are solid gold, the rest outlined: shape, not only colour. Read-only: `role="img"` + `aria-label` in words, `data-on` on counted items.
+
+React (`npx shadcn add @vui/rating`):
+
+```tsx
+import { Rating, RatingDisplay } from '@/components/ui/rating'
+
+<Rating legend='How was the feast?' name='feast' defaultValue={4} itemLabel={(v, max) => `${v} of ${max}`} />
+<RatingDisplay value={3} size='sm' label='Rated 3 out of 5' />
+```
+
+- `max`, `value` / `defaultValue` / `onValueChange` (numbers), `onChange` (the native event of the radio that was picked), `required`, `size`, `hint`, `error`. Default spoken words are Vietnamese; pass `itemLabel` / `label` for other languages.
+
+## Calendar
+
+A month grid to pick a day or a range (APG date grid), weeks from Monday, with an optional Vietnamese lunar calendar (solar day large, lunar day small beneath, the 1st and 15th marked).
+
+```html
+<div class="vui-calendar" data-lunar>
+  <div class="vui-calendar-header">
+    <div class="vui-calendar-title" id="tet-title">February 2026<span class="vui-calendar-subtitle">Lunar month 12 Ất Tỵ – month 1 Bính Ngọ</span></div>
+  </div>
+  <table class="vui-calendar-grid" role="grid" aria-labelledby="tet-title">
+    <thead><tr><th scope="col" abbr="Monday">Mon</th><!-- … to Sunday --></tr></thead>
+    <tbody>
+      <tr><td></td><!-- … --><td aria-selected="true"><button class="vui-calendar-day" type="button" tabindex="0" aria-label="Tuesday, February 17, 2026, lunar day 1, month 1" data-lunar-day="1">17<span class="vui-calendar-lunar" aria-hidden="true">1/1</span></button></td><!-- … --></tr>
+    </tbody>
+  </table>
+</div>
+```
+
+- One day button has `tabindex="0"`, the rest `-1`; arrows, Home / End move it (a short script in plain HTML). The label says the full date and the lunar date.
+- `aria-selected` on the cell; ranges add `data-range="start|middle|end"` and `aria-multiselectable` on the table; today `aria-current="date"`; unpickable `aria-disabled="true"` (still focusable).
+- Plain HTML renders one month per page; switching months in place, ranges, min / max → React. Never compute lunar dates by hand: use `lunar.ts` (UTC+7; Vietnam's Tết differs from China's in some years).
+
+React (`npx shadcn add @vui/calendar`, brings `@vui/lunar`):
+
+```tsx
+import { Calendar } from '@/components/ui/calendar'
+
+<Calendar lunar value={day} onValueChange={setDay} />
+<Calendar mode='range' locale='en' value={range} onValueChange={setRange} min={new Date()} />
+```
+
+- `mode` `'single'` | `'range'` (`{ start, end }`), `locale` `'vi'` | `'en'`, `lunar`, `min`, `max`, `isDateDisabled`, `defaultMonth` or controlled `month` + `onMonthChange`, `weekStartsOn` (1 = Monday, the default), `labels` (every button name and lunar phrase, one by one; `locale='en'` gives the English set). Dates are compared by day, so `value={new Date()}` marks today. PageUp / PageDown change month, with Shift the year.
+- `@/lib/lunar`: `toLunar({ year, month, day })` → `{ year, month, day, leap }`, `fromLunar`, `lunarYearName(2026)` → "Bính Ngọ", `lunarMonthName`.
+
+## Date picker
+
+A date typed by hand (day first: `dd/mm/yyyy`) or picked from a Calendar in a popover; the form gets `yyyy-mm-dd`. Without a script, use the browser's own field in the Input frame:
+
+```html
+<div class="vui-field">
+  <label class="vui-label" for="birth">Date of birth</label>
+  <input class="vui-input" type="date" id="birth" name="birth" min="1900-01-01">
+</div>
+```
+
+With a script or React, the frame holds the typed date and the button that opens the calendar:
+
+```html
+<div class="vui-field">
+  <label class="vui-label" for="meeting">Clan meeting</label>
+  <div class="vui-date-picker">
+    <input class="vui-date-picker-input" id="meeting" inputmode="numeric" autocomplete="off" placeholder="dd/mm/yyyy" aria-describedby="meeting-hint">
+    <button class="vui-date-picker-clear" type="button" aria-label="Clear the date"><!-- × icon --></button>
+    <button class="vui-date-picker-trigger" type="button" aria-label="Open the calendar" popovertarget="meeting-popup">
+      <span class="vui-date-picker-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+  <input type="hidden" name="meeting" value="2026-02-17">
+  <div class="vui-hint" id="meeting-hint">Type dd/mm/yyyy or open the calendar.</div>
+</div>
+<div class="vui-popover vui-date-picker-popup" id="meeting-popup" popover aria-label="Choose a date">
+  <div class="vui-calendar"><!-- see Calendar --></div>
+</div>
+```
+
+- The native field shows the browser's date order and calendar (no theme, no lunar calendar, no range); the frame needs a script to join the input, the hidden input and the calendar → use React for real forms.
+- A date that can't be read or is outside min / max: `aria-invalid="true"` on the input, `data-invalid` on `.vui-field`, a message in `.vui-hint` with `role="alert"`. Never correct the date silently.
+- Opening the calendar focuses the chosen day (else today); Esc and picking a day close it and return focus to the input.
+- A range: two `.vui-date-picker-input` with `<span class="vui-date-picker-separator">–</span>` between, the frame `role="group"` + `aria-labelledby`, each input an `aria-label`.
+- No time of day; put a `type="time"` field next to it.
+
+React (`npx shadcn add @vui/date-picker`, brings `@vui/calendar` and `@vui/popover`):
+
+```tsx
+import { DatePicker } from '@/components/ui/date-picker'
+
+<DatePicker label='Clan meeting' name='meeting' lunar value={day} onValueChange={setDay} />
+<DatePicker mode='range' label='Home visit' startName='from' endName='to' min={new Date()} />
+```
+
+- `locale` `'vi'` (default, `dd/mm/yyyy`) or another (`'en'`: `mm/dd/yyyy`, English words). Also reads `17/2/2026`, `17-02-2026`, `17022026`, a pasted `2026-02-17`; the value is taken on blur or Enter.
+- `value` / `defaultValue` / `onValueChange(Date | null)`; `mode='range'` uses `{ start, end }`. `name` (or `startName` / `endName`) sends `yyyy-mm-dd`. A wrong date sets `aria-invalid`, shows a message and blocks the form.
+- `min`, `max`, `isDateDisabled`, `lunar`, `required`, `disabled`, `readOnly`, `placeholder`; `label`, `hint`, `error`; `labels={{ open, clear, calendar, start, end, invalid, tooEarly, tooLate, unavailable, startMissing }}`; `className` on the input, `fieldClassName` on the wrapper.
+- Exported helpers: `parseDate(text, locale)`, `formatDate(date, locale)`, `toISODate(date)`, `datePattern(locale)`.
+
+## Number field
+
+A number input with a decrease and an increase button in one frame. For numbers people nudge (a quantity); phone numbers, years and codes take Input with `inputmode="numeric"`.
+
+```html
+<div class="vui-field">
+  <label class="vui-label" for="tables">Tables</label>
+  <div class="vui-number">
+    <button class="vui-number-step" type="button" tabindex="-1" aria-label="One table fewer" hidden><!-- minus svg --></button>
+    <input class="vui-number-input" id="tables" type="number" name="tables" min="1" max="40" value="12">
+    <button class="vui-number-step" type="button" tabindex="-1" aria-label="One more table" hidden><!-- plus svg --></button>
+  </div>
+</div>
+```
+
+- The buttons start `hidden`; a short script un-hides them, calls `input.stepDown()` / `stepUp()` (then dispatches `input`) and disables each at `min` / `max`. While they show, the browser's own arrows are hidden. No script → the plain browser number input.
+- Buttons are `tabindex="-1"` with an `aria-label`; ↑ ↓ on the input do the same. Error: `aria-invalid="true"` on the input, `data-invalid` on `.vui-field`.
+- Thousands separators (`1.250.000`) → React.
+
+React (`npx shadcn add @vui/number-field`, on Base UI NumberField):
+
+```tsx
+import { NumberField } from '@/components/ui/number-field'
+
+<NumberField label='Tables' name='tables' defaultValue={12} min={1} max={40} />
+<NumberField label='Gift' defaultValue={1250000} step={50000} format={{ style: 'currency', currency: 'VND' }} />
+```
+
+- `locale` defaults to `'vi-VN'` (`1.250,5`); `format` takes `Intl.NumberFormat` options. `min`, `max`, `step`, `largeStep`; holding a button repeats.
+- `size='lg'` (HTML: `data-size="lg"` on `.vui-number`): 48px tall, 17px text, 48px buttons. `label`, `hint`, `error`; `value` / `defaultValue` / `onValueChange(number | null)`; `labels={{ decrement, increment }}` (Vietnamese by default); `className` on the input, `fieldClassName` on the wrapper.
+
+## Combobox
+
+Type to narrow a long list, then choose from it. Under about seven options use Select or RadioGroup.
+
+```html
+<div class="vui-field">
+  <label class="vui-label" for="province">Home province</label>
+  <div class="vui-combobox">
+    <input class="vui-combobox-input" id="province" name="province" list="provinces" autocomplete="off">
+    <span class="vui-combobox-icon" aria-hidden="true"></span>
+  </div>
+  <datalist id="provinces"><option value="Hà Nội"></option><option value="Đà Nẵng"></option></datalist>
+</div>
+```
+
+- Plain HTML is the browser's `<datalist>`: the browser draws the list (not themed), matching keeps Vietnamese marks ("ha noi" does not find "Hà Nội"), free text is allowed, no multiple / loading / empty state. A real form → React.
+- Error: `aria-invalid="true"` on the input, `data-invalid` on `.vui-field`.
+
+React (`npx shadcn add @vui/combobox`, on Base UI Combobox, APG combobox keys):
+
+```tsx
+import { Combobox } from '@/components/ui/combobox'
+
+const provinces = [{ value: 'HN', label: 'Hà Nội' }, { value: 'DN', label: 'Đà Nẵng' }]
+
+<Combobox label='Home province' name='province' items={provinces} />
+<Combobox label='Where the family lives' items={provinces} multiple />
+<Combobox label='Province' items={results} loading={isLoading} onInputValueChange={search} error={error} />
+```
+
+- `items`: `{ value, label, disabled? }[]`; `value` / `defaultValue` / `onValueChange` take an item or `null` (an array with `multiple`, shown as Tags with remove buttons). The form gets the item's `value`.
+- Matching ignores case and Vietnamese marks (`foldVietnamese`, exported); `filter={(item, query) => boolean}` replaces it. `loading` shows "Đang tải…" in the panel.
+- `size='lg'` (HTML: `data-size="lg"` on `.vui-combobox`): 48px tall, 17px text. `label`, `hint`, `error`; `labels={{ empty, loading, clear, open, remove }}` (Vietnamese by default); `className` on the input, `fieldClassName` on the wrapper.
+
+## Alert
+
+A message that stays on the page: information, success, warning, error.
+
+```html
+<div class="vui-alert"><p class="vui-alert-title"><span class="vui-sr-only">Info: </span>An update is available</p><p class="vui-alert-text">The Vạn family tree has 3 new members in the 6th generation.</p></div>
+<div class="vui-alert" data-tone="success"><p class="vui-alert-title"><span class="vui-sr-only">Success: </span>Changes saved</p></div>
+<div class="vui-alert" data-tone="accent"><p class="vui-alert-title"><span class="vui-sr-only">Warning: </span>Photo storage almost full</p><p class="vui-alert-text">120 MB left. Upgrade to keep unlimited photos.</p><div class="vui-alert-actions"><button class="vui-btn" data-variant="accent" data-size="sm" type="button">Upgrade</button></div></div>
+<div class="vui-alert" data-tone="danger"><p class="vui-alert-title"><span class="vui-sr-only">Error: </span>Couldn't save</p><p class="vui-alert-text">You're offline. Your changes are kept on this device and will save when you're back online.</p></div>
+```
+
+- Four tones, each with its own icon: never colour alone. The icon has no words, so the title starts with hidden `vui-sr-only` text ("Error: ", "Warning: "…); React adds it, change it with `toneLabel`.
+- Only an alert that appears while the page is open (after saving, on an error) takes a role: `danger` uses `role="alert"` so screen readers announce it at once, the others `role="status"` (React: `live`). An alert that is there when the page loads gets no role: it would not be read, only add noise.
+- The title says what happened; the next line says what to do. Errors don't apologise and are never vague.
+- For a message that comes and goes, use Toast.
+- Shape: eave corners (`--vui-mai-radius-md`) and a roof line with curled tips in its tone, rising above the top edge; the alert keeps `margin-top: 6px` to make room for it.
+
+React (`npx shadcn add @vui/alert`):
+
+```tsx
+import { Alert } from '@/components/ui/alert'
+
+<Alert tone='danger' live title="Couldn't save">
+  You're offline. Your changes are kept on this device and will save when you're back online.
+</Alert>
+```
+
+## Toast
+
+A short message after an action, that shows and then hides itself.
+
+```html
+<div role="status" style="display:grid;gap:8px;width:100%;max-width:360px"><div class="vui-toast" data-tone="success"><div class="vui-toast-title">Vạn Thị Lan added</div><div class="vui-toast-text">5th generation, child of Vạn Văn Minh.</div><button class="vui-btn vui-toast-action" data-variant="secondary" data-size="sm" type="button">Undo</button><button class="vui-btn vui-toast-close" data-variant="quiet" data-size="sm" data-icon type="button" aria-label="Close"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+<div class="vui-toast" data-tone="info"><div class="vui-toast-title">Syncing photos</div><button class="vui-btn vui-toast-close" data-variant="quiet" data-size="sm" data-icon type="button" aria-label="Close"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div></div>
+```
+
+- Feedback on what the person just did: saved, deleted, sent. Anything that must stay on screen is an Alert.
+- Hides after 5 seconds; 10 with an action (Undo). Pauses on hover and focus.
+- At most one action. There is always a close button.
+- Bottom end corner on wide screens (bottom-right, bottom-left in right-to-left pages), bottom-centre on phones. Swipe towards the end to dismiss (React follows `<html dir>` by itself; `dir` on `Toaster` overrides it).
+- Without React: the `<div class="vui-toaster" role="status">` region must be on the page from the start; insert each `.vui-toast` into it. A toast inserted together with its region is not read.
+- Shape: eave corners (`--vui-mai-radius-md`); the tone is on the starting edge.
+
+React (`npx shadcn add @vui/toast`):
+
+```tsx
+import { Toaster, toast } from '@/components/ui/toast'
+
+// Once, near the root:
+<Toaster closeLabel='Close' label='Notifications (F6)' />
+
+// Anywhere:
+toast({
+  tone: 'success',
+  title: 'Vạn Thị Lan added',
+  description: '5th generation, child of Vạn Văn Minh.',
+  action: { label: 'Undo', altText: 'Remove the person just added', onClick: undo }
+})
+```
+
+## Progress
+
+How far along a task is: an upload, an import, the steps of a form.
+
+```html
+<div style="width:100%"><div class="vui-progress-head"><label for="up">Uploading photos</label><span class="vui-progress-value">12 / 40 photos</span></div><progress class="vui-progress" id="up" value="12" max="40" aria-valuetext="12 / 40 photos"></progress></div>
+<div style="width:100%"><div class="vui-progress-head"><label for="imp">Reading the GEDCOM file</label></div><progress class="vui-progress" id="imp"></progress></div>
+```
+
+- If the total is known, give a value; if not, leave out `value` and the bar shows activity.
+- Show a number people understand (12 / 40 photos), not only a percentage, and put the same words in `aria-valuetext` so screen readers say them too (React does).
+- With reduced motion, a bar without a value does not sweep; the whole track fills faintly.
+- `data-tone` (React `tone`): `success`, `info`, `accent` (warning), `danger`; default cinnabar.
+- Under about 2 seconds, no progress bar is needed.
+- Shape: a row of roof tiles: fish-scale tile lines on the filled part, small eave corners (`--vui-mai-radius-sm`); 14px tall.
+
+React (`npx shadcn add @vui/progress`):
+
+```tsx
+import { Progress } from '@/components/ui/progress'
+
+<Progress label='Uploading photos' value={12} max={40} format={(v, m) => `${v} / ${m} photos`} />
+<Progress label='Reading the GEDCOM file' />
+```
+
+## Radial progress
+
+How far along something is, as a ring that fills with the value in the middle: stat cards, small tiles, dashboards.
+
+```html
+<div class="vui-radial-progress" role="progressbar" aria-label="Copying the family register" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" style="--vui-value: 70">70%</div>
+<div class="vui-radial-progress" data-size="lg" data-tone="success" role="progressbar" aria-label="Restoration fund" aria-valuenow="10" aria-valuemin="0" aria-valuemax="10" aria-valuetext="10 of 10 branches" style="--vui-value: 100">10/10</div>
+```
+
+- `role="progressbar"` with a name and `aria-valuenow` / `-valuemin` / `-valuemax`; `aria-valuetext` when the number is not a percentage. Change `--vui-value` (0–100) and `aria-valuenow` together.
+- The value is always written in the middle, so progress is not in colour alone.
+- Sizes: `data-size="sm"` 40px, default 64px, `lg` 96px, or `--vui-radial-size` / `--vui-radial-thickness`. `data-tone="success"` once done.
+- It does not turn: unknown waits use Spinner; a bar in a form or list uses Progress.
+- Shape: the rings of a nón lá seen from above: the fill ring plus a thin inner ring.
+
+React (`npx shadcn add @vui/radial-progress`):
+
+```tsx
+import { RadialProgress } from '@/components/ui/radial-progress'
+
+<RadialProgress value={70} label='Copying the family register' />
+<RadialProgress value={7} max={10} label='Restoration fund' valueText='7 of 10 branches'>7/10</RadialProgress>
+```
+
+## Spinner
+
+Loading, ready in a moment.
+
+```html
+<span class="vui-spinner-wrap" role="status"><span class="vui-spinner" data-size="sm" aria-hidden="true"></span><span class="vui-sr-only">Loading</span></span>
+<span class="vui-spinner-wrap" role="status"><span class="vui-spinner" aria-hidden="true"></span><span class="vui-sr-only">Loading</span></span>
+<span class="vui-spinner-wrap" role="status"><span class="vui-spinner" data-size="lg" aria-hidden="true"></span><span class="vui-sr-only">Loading</span></span>
+<button class="vui-btn" data-variant="secondary" type="button" aria-busy="true" disabled><span class="vui-spinner" data-size="sm" aria-hidden="true"></span> Saving</button>
+```
+
+- Always with words for screen readers (`vui-sr-only`) inside `<span class="vui-spinner-wrap" role="status">`.
+- A `role="status"` region is read when its text changes: put the region in place first, then fill in the words, rather than inserting both at once (React `Spinner` does this).
+- Waits over about 2 seconds: use Skeleton (when the content's shape is known) or Progress (when the amount is).
+- With reduced motion the ring does not turn; it fades in and out.
+- Shape: it stays a ring: an asymmetric shape wobbles as it turns and no longer reads as loading.
+
+React (`npx shadcn add @vui/spinner`):
+
+```tsx
+import { Spinner } from '@/components/ui/spinner'
+
+<Spinner label='Loading' />
+<Spinner size='lg' label='Loading the family tree' />
+```
+
+## Skeleton
+
+The shape of content on its way.
+
+```html
+<div aria-busy="true" style="display:flex;gap:12px;align-items:center;width:100%;max-width:320px">
+  <span class="vui-sr-only">Loading profile</span>
+  <span class="vui-skeleton" data-shape="circle" style="width:44px" aria-hidden="true"></span>
+  <span style="flex:1" aria-hidden="true"><span class="vui-skeleton" data-shape="text" style="width:70%"></span><span class="vui-skeleton" data-shape="text" style="width:45%"></span></span>
+</div>
+<span class="vui-skeleton" style="width:100%;max-width:320px;height:120px;border-radius:var(--vui-mai-radius-lg)" aria-hidden="true"></span>
+```
+
+- Draw roughly the real content's shape so the page doesn't jump when data arrives.
+- Hidden from screen readers (`aria-hidden`); the loading region gets `aria-busy="true"` and a `vui-sr-only` line saying what is loading.
+- A slow sheen; off with reduced motion.
+- Shape: eave corners (`--vui-mai-radius-sm`, text lines `-xs`), so placeholders look like the components that replace them; `data-shape="circle"` stays round.
+
+React (`npx shadcn add @vui/skeleton`):
+
+```tsx
+import { Skeleton } from '@/components/ui/skeleton'
+
+<div aria-busy='true' className='flex items-center gap-3'>
+  <Skeleton shape='circle' width={44} />
+  <Skeleton shape='text' lines={2} width='70%' />
+</div>
+```
+
+## Status
+
+The state of something in words with a small coloured tile: open, paused, failing.
+
+```html
+<span class="vui-status" data-tone="success"><span class="vui-status-dot" aria-hidden="true"></span>House open</span>
+<span class="vui-status"><span class="vui-status-dot" aria-hidden="true"></span>Not scheduled</span>
+<span class="vui-status" data-tone="danger"><span class="vui-status-dot" aria-hidden="true"></span><span class="vui-sr-only">Disconnected</span></span>
+```
+
+- Always words; to show only the tile, put them in `vui-sr-only`. The colour only repeats them; neutral is a hollow tile.
+- `data-tone`: none (neutral), `info`, `success`, `accent` (warning), `danger`; `data-size="lg"` for body-size text.
+- Not Badge: Badge's `data-dot` flags something new and counts; Status gives a state. It is not read out when it changes: for urgent changes add a Toast.
+
+React (`npx shadcn add @vui/status`):
+
+```tsx
+import { Status } from '@/components/ui/status'
+
+<Status tone='success'>House open</Status>
+<Status tone='danger' hideLabel>Disconnected</Status>
+```
+
+## Indicator
+
+Puts a Badge, Status or Tag on a corner or edge of another element.
+
+```html
+<span class="vui-indicator">
+  <button class="vui-btn" data-variant="secondary" type="button">Family news<span class="vui-sr-only">, 3 new</span></button>
+  <span class="vui-indicator-item vui-badge" aria-hidden="true">3</span>
+</span>
+<span class="vui-indicator">
+  <span class="vui-avatar" data-hue="son" role="img" aria-label="Nguyễn Văn An">A</span>
+  <span class="vui-indicator-item vui-status" data-placement="bottom-end" data-tone="success"><span class="vui-status-dot" aria-hidden="true"></span><span class="vui-sr-only">Online</span></span>
+</span>
+```
+
+- The main element first, the item after (reading order). `data-placement`: `top-start`, `top`, `top-end` (default), `middle-start`, `middle-end`, `bottom-start`, `bottom`, `bottom-end`; `start`/`end` follow the writing direction.
+- The item ignores the pointer, so it never covers the click area. On a button or link, put the item's words inside the button and give the item `aria-hidden="true"`.
+- Its ring is `--vui-focus-gap`; set it to the surface colour on a Card.
+- Just a Badge at the top end corner: Badge's `vui-badge-anchor` is enough.
+
+React (`npx shadcn add @vui/indicator`):
+
+```tsx
+import { Indicator } from '@/components/ui/indicator'
+
+<Indicator item={<Badge aria-hidden='true'>3</Badge>}>
+  <Button>Family news<span className='vui-sr-only'>, 3 new</span></Button>
+</Indicator>
+<Indicator placement='bottom-end' item={<Status tone='success' hideLabel>Online</Status>}>
+  <Avatar name='Nguyễn Văn An' />
+</Indicator>
+```
+
+## Countdown
+
+Days, hours, minutes and seconds left until a moment: Lunar New Year's Eve, a sale opening, a deadline.
+
+```html
+<div class="vui-countdown" role="timer" aria-label="Còn tới Giao thừa" data-to="2027-02-06T00:00:00+07:00">
+  <span class="vui-countdown-unit"><span class="vui-countdown-value">49</span><span class="vui-countdown-label">ngày</span></span>
+  <span class="vui-countdown-unit"><span class="vui-countdown-value">05</span><span class="vui-countdown-label">giờ</span></span>
+  <span class="vui-countdown-unit"><span class="vui-countdown-value">12</span><span class="vui-countdown-label">phút</span></span>
+  <span class="vui-countdown-unit"><span class="vui-countdown-value">30</span><span class="vui-countdown-label">giây</span></span>
+</div>
+```
+
+- `role="timer"` with a name saying what it counts to. It is not read out on each change (implicit `aria-live="off"`); never add `aria-live`. Announce moments that matter (time is up) with a Toast.
+- A script updates the numbers on each whole second; replace the value element with a new copy to replay the sheet turn (no motion with reduced motion). Digits are `tabular-nums`.
+- The first unit holds everything larger (no days → hours can pass 24); later units have two digits.
+- `data-variant="inline"` for running text, without sheets.
+- Shape: lịch bloc sheets (the tear-off calendar counted down to Tết): eave corners, a cinnabar binding on top.
+
+React (`npx shadcn add @vui/countdown`):
+
+```tsx
+import { Countdown, useCountdown } from '@/components/ui/countdown'
+
+<Countdown to={new Date('2027-02-06T00:00:00+07:00')} label='Còn tới Giao thừa' onDone={() => toast('Chúc mừng năm mới')} />
+const { days, hours, minutes, seconds, done } = useCountdown(deadline)
+```
+
+## Empty state
+
+Nothing here yet, and how to start.
+
+```html
+<div class="vui-empty">
+  <div class="vui-empty-art" aria-hidden="true"><img src="/lotus-icon.svg" alt="" width="72" height="72"></div>
+  <h3 class="vui-empty-title">Your family tree is empty</h3>
+  <p class="vui-empty-text">"A tree has roots, a river has a source." Start with the earliest ancestor you know.</p>
+  <div class="vui-empty-actions"><button class="vui-btn" data-variant="primary" type="button">Add the first person</button><button class="vui-btn" data-variant="quiet" type="button">Import a file</button></div>
+</div>
+```
+
+- Say why it is empty and the first thing to do. One primary button, at most one more.
+- A small lotus (the simple version) is the default art; swap in a motif that suits the content. It is decoration only: `.vui-empty-art` has `aria-hidden="true"`.
+- Proverbs belong here (empty and welcome screens), not in error messages.
+- Shape: a short cinnabar roof line above the title (decoration; forced colours drop it).
+
+React (`npx shadcn add @vui/empty-state`):
+
+```tsx
+import { Button } from '@/components/ui/button'
+import { EmptyState } from '@/components/ui/empty-state'
+
+<EmptyState
+  title='Your family tree is empty'
+  description='"A tree has roots, a river has a source." Start with the earliest ancestor you know.'
+  actions={<Button>Add the first person</Button>}
+/>
+```
+
+## Badge
+
+A count or a small dot on something else: an icon, a tab, an avatar.
+
+```html
+<span class="vui-badge"><span aria-hidden="true">3</span><span class="vui-sr-only">3 new invitations</span></span>
+<span class="vui-badge" data-tone="neutral"><span aria-hidden="true">128</span><span class="vui-sr-only">128 members</span></span>
+<span class="vui-badge-anchor"><button class="vui-btn" data-variant="secondary" data-icon type="button" aria-label="Notifications"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button><span class="vui-badge"><span aria-hidden="true">12</span><span class="vui-sr-only">12 new notifications</span></span></span>
+<span class="vui-badge-anchor"><button class="vui-btn" data-variant="secondary" data-icon type="button" aria-label="Messages"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button><span class="vui-badge" data-dot><span class="vui-sr-only">New messages</span></span></span>
+```
+
+- Counts things that need attention (notifications, invitations). For words, use Tag.
+- Always a label for screen readers in `vui-sr-only`: "12 new notifications", not just "12"; the visible number is `aria-hidden`.
+- Over 99 reads "99+". At zero, hide it rather than showing 0 (React: `showZero` when 0 means something).
+- `neutral` for plain counts that don't ask for attention.
+
+React (`npx shadcn add @vui/badge`):
+
+```tsx
+import { Badge } from '@/components/ui/badge'
+
+<Badge count={12} label='12 new notifications'>
+  <Button variant='secondary' icon={<Bell />} aria-label='Notifications' />
+</Badge>
+<Badge dot label='New messages'><Button … /></Badge>
+<Badge count={23} max={9} label='23 new invitations' />
+<Badge count={128} tone='neutral' label='128 members' />
+```
+
+- With `children`, `className` goes to the badge and `anchorClassName` to the wrapper.
+
+## Dialog
+
+A box in the middle of the screen that blocks the rest until the person answers.
+
+```html
+<div class="vui-dialog" role="dialog" aria-labelledby="dlg-t" aria-describedby="dlg-d" style="width:100%">
+  <h2 class="vui-dialog-title" id="dlg-t">Remove Vạn Văn Minh from the tree?</h2>
+  <p class="vui-dialog-text" id="dlg-d">His 2 children and 5 grandchildren move up a generation. You can restore him for 30 days.</p>
+  <div class="vui-dialog-actions"><button class="vui-btn" data-variant="secondary" type="button">Keep</button><button class="vui-btn" data-variant="danger" type="button">Remove person</button></div>
+  <button class="vui-btn vui-dialog-close" data-variant="quiet" data-size="sm" data-icon type="button" aria-label="Close"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+</div>
+```
+
+```html
+<button class="vui-btn" data-variant="secondary" type="button" onclick="this.nextElementSibling.showModal()">Open dialog</button>
+<dialog class="vui-dialog" closedby="any" aria-labelledby="dlg-live" aria-describedby="dlg-live-d">
+  <h2 class="vui-dialog-title" id="dlg-live">Rename the family</h2>
+  <p class="vui-dialog-text" id="dlg-live-d">The new name shows at the top of the tree and on every print.</p>
+  <form method="dialog" class="vui-dialog-actions"><button class="vui-btn" data-variant="secondary">Cancel</button><button class="vui-btn" data-variant="primary">Save name</button></form>
+  <form method="dialog"><button class="vui-btn vui-dialog-close" data-variant="quiet" data-size="sm" data-icon aria-label="Close"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></form>
+</dialog>
+```
+
+- Only when a decision is needed now (confirm a delete, a few short fields). Long or unhurried content: a page or a Drawer.
+- The title is a question or the task. Buttons say what they do ("Remove person"), never "OK".
+- The main action is last, on the right; on phones the buttons stack with the main one on top.
+- Focus moves in on open and back to the trigger on close. Esc and the close button always work.
+- A native `<dialog>` with `showModal()`: its name comes from `aria-labelledby` (the title), its description from `aria-describedby`; `closedby="any"` also closes it on a click on the backdrop (where a browser lacks it, Esc and the close button remain). The page behind does not scroll while it is open; it fades in and out.
+- Built from `role="dialog"` instead of `<dialog>`: add `aria-modal="true"`, keep focus inside and lock the page's scroll with a script. The static example above has no `aria-modal` because it sits in the middle of a docs page.
+- What cannot be undone (deleting for good): `<dialog class="vui-dialog" role="alertdialog" aria-labelledby aria-describedby>` without `closedby` and without the corner button; the safe button comes first with `autofocus`. React: `AlertDialog`, `AlertDialogTrigger`, `AlertDialogContent`, `AlertDialogTitle`, `AlertDialogDescription`, `AlertDialogActions`, `AlertDialogClose` from the same file.
+- The close button comes last in the DOM: first focus lands on the content and the answer buttons; the corner button is a shortcut.
+- The React version (Base UI Dialog) uses the same classes. Popovers, menus and tooltips opened inside always sit above it (the `--vui-layer-*` tokens).
+- Shape: large eave corners (`--vui-mai-radius-lg`) and a cinnabar roof line centred on the top edge; 14px more padding on top keeps it clear of the title and the close button.
+
+React (`npx shadcn add @vui/dialog`):
+
+```tsx
+import { Button } from '@/components/ui/button'
+import { Dialog, DialogActions, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
+
+<Dialog>
+  <DialogTrigger render={<Button variant='danger'>Remove person</Button>} />
+  <DialogContent closeLabel='Close'>
+    <DialogTitle>Remove Vạn Văn Minh from the tree?</DialogTitle>
+    <DialogDescription>His 2 children and 5 grandchildren move up a generation.</DialogDescription>
+    <DialogActions>
+      <DialogClose render={<Button variant='secondary'>Keep</Button>} />
+      <Button variant='danger' onClick={remove}>Remove person</Button>
+    </DialogActions>
+  </DialogContent>
+</Dialog>
+```
+
+- Always a `DialogTitle`; `DialogDescription` is optional.
+- `DialogTrigger` and `DialogClose` take your own button through `render`.
+- `closeLabel` renames the close button (default "Đóng"); `null` leaves it out. `DialogActions` takes any `<div>` props.
+
+## Drawer
+
+A panel from an edge of the screen: filters, the details of a row, settings on a phone.
+
+```html
+<div class="vui-drawer" role="dialog" aria-labelledby="drw-t" style="width:100%;max-width:340px">
+  <h2 class="vui-dialog-title" id="drw-t">Filter people</h2>
+  <label class="vui-check"><input class="vui-checkbox" type="checkbox" checked> <span>Living</span></label>
+  <label class="vui-check"><input class="vui-checkbox" type="checkbox"> <span>Deceased</span></label>
+  <div class="vui-drawer-actions"><button class="vui-btn" data-variant="quiet" type="button">Clear filters</button><button class="vui-btn" data-variant="primary" type="button">Show 24 people</button></div>
+  <button class="vui-btn vui-dialog-close" data-variant="quiet" data-size="sm" data-icon type="button" aria-label="Close"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+</div>
+```
+
+```html
+<button class="vui-btn" data-variant="secondary" type="button" onclick="this.nextElementSibling.showModal()">Open filters</button>
+<dialog class="vui-drawer" data-side="bottom" closedby="any" aria-labelledby="drw-live">
+  <h2 class="vui-dialog-title" id="drw-live">Filter people</h2>
+  <label class="vui-check"><input class="vui-checkbox" type="checkbox" checked> <span>Living</span></label>
+  <label class="vui-check"><input class="vui-checkbox" type="checkbox"> <span>Deceased</span></label>
+  <form method="dialog" class="vui-drawer-actions"><button class="vui-btn" data-variant="primary">Show 24 people</button></form>
+  <form method="dialog"><button class="vui-btn vui-dialog-close" data-variant="quiet" data-size="sm" data-icon aria-label="Close"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></form>
+</dialog>
+```
+
+- `data-side`: `end` (default, the right in left-to-right text) for details and filters on wide screens; `start` at the start edge; `bottom` (a sheet) on phones. `right` and `left` keep their edge whatever the text direction.
+- At most 26rem wide; long content scrolls inside.
+- The confirming button (Apply, Save) sits in the footer (`.vui-drawer-actions`), always visible.
+- The title and close button share Dialog's classes: `.vui-dialog-title`, `.vui-dialog-close`.
+- Works like Dialog: focus stays inside, Esc closes, `closedby="any"` also closes it on a click on the backdrop, the page behind does not scroll. It slides in from its edge and back out on close.
+- Shape: eave corners on the free edge (the large one at the top or bottom-right, the small one opposite), following the edge it sits on and the writing direction.
+
+React (`npx shadcn add @vui/drawer`):
+
+```tsx
+import { Drawer, DrawerContent, DrawerActions, DrawerTitle, DrawerTrigger } from '@/components/ui/drawer'
+
+<Drawer>
+  <DrawerTrigger render={<Button variant='secondary'>Filter</Button>} />
+  <DrawerContent side={isPhone ? 'bottom' : 'end'} closeLabel='Close'>
+    <DrawerTitle>Filter people</DrawerTitle>
+    {/* … */}
+    <DrawerActions><Button>Show 24 people</Button></DrawerActions>
+  </DrawerContent>
+</Drawer>
+```
+
+- `side`: `end` (default), `start`, `bottom`, `right`, `left`. `DrawerDescription` is optional.
+- `closeLabel` renames the close button; `null` leaves it out. `DrawerActions` takes any `<div>` props.
+
+## Popover
+
+A small layer next to what opened it: more information or a short form.
+
+```html
+<div class="vui-popover" role="dialog" aria-labelledby="pop-t">
+  <p class="vui-popover-title" id="pop-t">What is a generation number?</p>
+  <p class="vui-popover-text">Counted from the founding ancestor (generation 1). A child of generation 3 is generation 4.</p>
+</div>
+```
+
+```html
+<button class="vui-btn" data-variant="secondary" data-size="sm" type="button" popovertarget="pop-live"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg> What is a generation?</button>
+<div class="vui-popover" id="pop-live" popover role="dialog" aria-labelledby="pop-live-t"><p class="vui-popover-title" id="pop-live-t">Generation</p><p class="vui-popover-text">Counted from the founding ancestor (generation 1). A child of generation 3 is generation 4.</p></div>
+```
+
+- Does not block the page: a click outside or Esc closes it.
+- Keep it short. Decisions or longer forms belong in a Dialog.
+- For a short label on hover, use Tooltip.
+- Give it a name for screen readers: `role="dialog"` + `aria-labelledby` pointing at its title (or `aria-label`).
+- Native `popover`: the button has `popovertarget`; the browser reports open/closed and returns focus. With CSS anchor positioning it sits just below that button (the button is its anchor) and flips at the edges; without it, it shows in the centre. It fades in and out.
+- The React version (Base UI) places it next to its trigger and flips at the edges; opened inside a Dialog it still sits on top.
+- Shape: eave corners (`--vui-mai-radius-md`).
+
+React (`npx shadcn add @vui/popover`):
+
+```tsx
+import { Popover, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from '@/components/ui/popover'
+
+<Popover>
+  <PopoverTrigger render={<Button variant='secondary' size='sm'>What is a generation?</Button>} />
+  <PopoverContent>
+    <PopoverTitle>Generation</PopoverTitle>
+    <PopoverDescription>Counted from the founding ancestor (generation 1).</PopoverDescription>
+  </PopoverContent>
+</Popover>
+```
+
+- `PopoverTitle` is the popover's name for screen readers; with no title, pass `aria-label` to `PopoverContent`.
+- `anchor` on `PopoverContent` (an element or a ref) places it next to an element other than its trigger; `side`, `align`, `sideOffset` set where.
+
+## Tooltip
+
+A short label on hover or keyboard focus, often naming an icon button.
+
+```html
+<span class="vui-tooltip-anchor">
+  <button class="vui-btn" data-variant="secondary" data-icon type="button" aria-labelledby="tip-sua"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+  <span class="vui-tooltip" role="tooltip" id="tip-sua">Edit details</span>
+</span>
+<span class="vui-tooltip-anchor">
+  <button class="vui-btn" data-variant="secondary" type="button" aria-describedby="tip-phim">Edit</button>
+  <span class="vui-tooltip" role="tooltip" id="tip-phim">Shortcut: E</span>
+</span>
+```
+
+```js
+// Esc hides a tooltip that is showing; it comes back on the next hover or focus
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return
+  for (const anchor of document.querySelectorAll('.vui-tooltip-anchor:is(:hover, :focus-within)')) anchor.dataset.dismissed = ''
+})
+for (const anchor of document.querySelectorAll('.vui-tooltip-anchor')) {
+  const reset = () => delete anchor.dataset.dismissed
+  anchor.addEventListener('pointerleave', reset)
+  anchor.addEventListener('focusout', reset)
+}
+```
+
+- A few words. Nothing important and nothing clickable inside: phones cannot hover.
+- A tooltip that names an icon button: the button points at it with `aria-labelledby`, so the name read out is the text on screen. With `aria-label`, use the same words as the tooltip.
+- A tooltip that adds information (a shortcut): link it with `aria-describedby`.
+- Plain HTML: wrap the button and its tooltip in `.vui-tooltip-anchor`; the tooltip shows above on hover and keyboard focus, and stays while the pointer is on it. The short script above hides it on Esc.
+- Reverse colours (text on ink) set it apart, with the contrast of body text.
+- Shape: small eave corners (`--vui-mai-radius-sm`).
+
+React (`npx shadcn add @vui/tooltip`):
+
+```tsx
+import { Tooltip, TooltipProvider } from '@/components/ui/tooltip'
+
+<TooltipProvider delay={300}>
+  <Tooltip content='Edit details'>
+    <Button variant='secondary' icon={<Pencil />} aria-label='Edit details' />
+  </Tooltip>
+</TooltipProvider>
+```
+
+- `TooltipProvider` is optional: around a group (a toolbar), moving from one tooltip to the next shows it at once; `delay` and `closeDelay` set the timing for the group.
+- `delayDuration` per tooltip (default 600 ms); `className`, `ref`, `side`, `align`… go to the tooltip itself. It shows on keyboard focus and hides on Esc.
+
+## Dropdown menu
+
+A list of actions behind a button.
+
+```html
+<div class="vui-menu" role="group" aria-label="Actions for this person">
+  <div class="vui-menu-label">Vạn Văn Minh</div>
+  <button class="vui-menu-item" type="button" aria-keyshortcuts="E"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Edit details<span class="vui-menu-shortcut" aria-hidden="true">E</span></button>
+  <button class="vui-menu-item" type="button">Add a child</button>
+  <button class="vui-menu-item" type="button">View this branch</button>
+  <hr class="vui-menu-separator">
+  <button class="vui-menu-item" data-tone="danger" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg> Remove from tree</button>
+</div>
+```
+
+```html
+<button class="vui-btn" data-variant="secondary" type="button" popovertarget="menu-live">Actions</button>
+<div class="vui-menu" id="menu-live" popover role="group" aria-label="Actions for this person">
+  <div class="vui-menu-label">Vạn Văn Minh</div>
+  <button class="vui-menu-item" type="button" aria-keyshortcuts="E"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Edit details<span class="vui-menu-shortcut" aria-hidden="true">E</span></button>
+  <button class="vui-menu-item" type="button">Add a child</button>
+  <button class="vui-menu-item" type="button">View this branch</button>
+  <hr class="vui-menu-separator">
+  <button class="vui-menu-item" data-tone="danger" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg> Remove from tree</button>
+</div>
+```
+
+- For actions; not for main navigation or picking a value (use Select).
+- Destructive actions go last, after a separator, in fired brick, and open a confirming Dialog.
+- Labels start with a verb: "Edit details", "Add a child".
+- Plain HTML is a group of buttons in a `popover`, not `role="menu"`: Tab moves through the items, Enter picks, Esc or a click outside closes; the trigger (`popovertarget`) reports open/closed by itself. After the action, close it with `menu.hidePopover()`.
+- For a menu that follows the WAI-ARIA pattern (arrow keys, typing to jump), use the React version (Base UI).
+- Icons are `aria-hidden="true"`; a shortcut shows in `.vui-menu-shortcut` (`aria-hidden`) and reaches screen readers through `aria-keyshortcuts` on the item.
+- Shape: eave corners (`--vui-mai-radius-md`); the highlighted item uses `-sm`.
+
+React (`npx shadcn add @vui/dropdown-menu`):
+
+```tsx
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+
+<DropdownMenu>
+  <DropdownMenuTrigger render={<Button variant='secondary'>Actions</Button>} />
+  <DropdownMenuContent>
+    <DropdownMenuLabel>Vạn Văn Minh</DropdownMenuLabel>
+    <DropdownMenuItem icon={<Pencil />} shortcut='E' onClick={edit}>Edit details</DropdownMenuItem>
+    <DropdownMenuItem onClick={addChild}>Add a child</DropdownMenuItem>
+    <DropdownMenuSeparator />
+    <DropdownMenuItem tone='danger' onClick={confirmRemove}>Remove from tree</DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>
+```
+
+- `icon` is hidden from screen readers; `shortcut` shows at the end of the item, `keyshortcuts` is the form for screen readers (`"Meta+D"`, defaults to `shortcut`).
+- Also `DropdownMenuCheckboxItem`, `DropdownMenuRadioGroup` + `DropdownMenuRadioItem`, `DropdownMenuGroup`. Checkbox and radio items keep the menu open (`closeOnClick` to close it). Submenus are not included yet.
+
+## Command
+
+A command palette: ⌘K / Ctrl+K opens a dialog with a search field over grouped commands; typing narrows the list ignoring Vietnamese marks, Enter runs the highlighted row.
+
+```html
+<dialog class="vui-dialog vui-command" aria-label="Bảng lệnh">
+  <div class="vui-command-search">
+    <input class="vui-command-input" role="combobox" aria-expanded="true" aria-controls="lenh" aria-autocomplete="list" aria-label="Tìm lệnh" autocomplete="off">
+  </div>
+  <div class="vui-command-list" id="lenh" role="listbox" aria-label="Lệnh">
+    <div role="group" aria-labelledby="nhom-1">
+      <div class="vui-menu-label" id="nhom-1">Gia phả</div>
+      <div class="vui-menu-item vui-command-item" role="option" id="lenh-them">Thêm người vào cây <span class="vui-menu-shortcut vui-command-shortcut"><kbd class="vui-kbd">Ctrl</kbd><kbd class="vui-kbd">N</kbd></span></div>
+      <div class="vui-menu-item vui-command-item" role="option" id="lenh-hue" data-keywords="cố đô">Chi họ ở Huế</div>
+    </div>
+  </div>
+  <p class="vui-command-empty" hidden>Không thấy lệnh nào</p>
+  <div class="vui-command-hints" aria-hidden="true"><span><kbd class="vui-kbd">Enter</kbd> chạy</span> <span><kbd class="vui-kbd">Esc</kbd> đóng</span></div>
+</dialog>
+```
+
+- Plain HTML needs a script (the docs page has a short one): `showModal()` from a button and from ⌘K / Ctrl+K; on input, hide options (and empty groups) whose text + `data-keywords` don't match after folding marks (NFD, strip U+0300–U+036F, đ → d, lower case), show `.vui-command-empty` when none are left; ↓ ↑ move `aria-selected="true"` + `data-highlighted` and set `aria-activedescendant` on the input; Enter or a click runs the row and `close()`s. Esc and focus return are the native dialog's.
+- Focus stays in the field (APG combobox + listbox); the first row is highlighted after each keystroke.
+- A shortcut, not the only way: every command also needs a button or menu item, and a visible button opens the palette.
+- Shape: Dialog's roof-line crown and eave corners, placed high (12vh) instead of centred; the field has the beam (xà) at its bottom edge, rows are menu items.
+
+React (`npx shadcn add @vui/command`):
+
+```tsx
+import { Command, CommandTrigger } from '@/components/ui/command'
+
+const commands = [
+  { value: 'add', label: 'Thêm người vào cây', group: 'Gia phả', shortcut: ['Ctrl', 'N'], onSelect: openAddForm },
+  { value: 'hue', label: 'Chi họ ở Huế', group: 'Tìm chi họ', keywords: ['cố đô'] }
+]
+
+<Command items={commands} onSelect={(item) => go(item.value)}>
+  <CommandTrigger render={<Button variant='secondary' />}>Mở bảng lệnh</CommandTrigger>
+</Command>
+```
+
+- Built on Base UI Dialog + Autocomplete (inline). `hotkey` (default `'k'`, `null` off) with ⌘ on Mac, Ctrl elsewhere. `open` / `defaultOpen` / `onOpenChange`.
+- `items`: `{ value, label, group?, keywords?, shortcut?, icon?, disabled?, onSelect? }`; groups keep their first order. Choosing runs the item's `onSelect`, then the palette's, then closes and clears the field.
+- Server results: `query` / `onQueryChange` + `loading`; `filter` replaces `matchCommand`. `labels={{ title, input, empty, loading, hints }}` (Vietnamese by default; `hints: null` hides the key hints).
+
+## Context menu
+
+The actions for one thing, opened on it: right click, long press, or the menu key / Shift+F10 when it has focus. The menu is a `.vui-menu`, as in Dropdown menu.
+
+```html
+<article class="vui-card vui-context-area" tabindex="0" aria-describedby="ctx-hint">…</article>
+<div class="vui-menu vui-context-menu" popover role="group" aria-label="Thao tác cho Vạn Văn Minh">
+  <button class="vui-menu-item" type="button">Sửa thông tin</button>
+  <button class="vui-menu-item" type="button">Thêm con</button>
+  <hr class="vui-menu-separator">
+  <button class="vui-menu-item" data-tone="danger" type="button">Gỡ khỏi cây</button>
+</div>
+<p class="vui-hint" id="ctx-hint">Chuột phải, nhấn giữ, hoặc phím menu (Shift+F10) để mở thao tác.</p>
+```
+
+- Plain HTML needs a script: on `contextmenu`, `preventDefault()`, set `--vui-context-x` / `--vui-context-y` on the menu to the pointer's `clientX` / `clientY` (from the keyboard both are 0: use the area's corner), `showPopover()`, set `data-menu-open` on the area (it gets a ring), focus the first item; ↓ ↑ move between items; on the menu's `toggle` to closed, remove `data-menu-open` and focus the area again; an item's click runs it and `hidePopover()`s.
+- A shortcut only: every action also needs a visible way in (a "…" Dropdown menu, a detail page). The area must be focusable, with a hint.
+- Only actions on the pressed thing; deleting last, after a separator, `data-tone="danger"`, confirmed by a Dialog.
+
+React (`npx shadcn add @vui/context-menu`):
+
+```tsx
+import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuTrigger } from '@/components/ui/context-menu'
+
+<ContextMenu>
+  <ContextMenuTrigger render={<article className='vui-card' />}>…</ContextMenuTrigger>
+  <ContextMenuContent aria-label='Thao tác cho Vạn Văn Minh'>
+    <ContextMenuItem shortcut='E' onClick={edit}>Sửa thông tin</ContextMenuItem>
+    <ContextMenuSeparator />
+    <ContextMenuItem tone='danger' onClick={confirmRemove}>Gỡ khỏi cây</ContextMenuItem>
+  </ContextMenuContent>
+</ContextMenu>
+```
+
+- Base UI ContextMenu (long press on touch included). Items are Dropdown menu's, renamed `ContextMenu*`: `Item`, `CheckboxItem`, `RadioGroup` + `RadioItem`, `Group`, `Label`, `Separator`. The trigger renders `div.vui-context-area`.
+
+## Preview card
+
+A glance at what a link leads to, on hover or keyboard focus of the link. It only repeats what the linked page has: no buttons or links inside, hidden from screen readers.
+
+```html
+<span class="vui-preview-anchor">
+  <a class="vui-link" href="/nguoi/van-van-minh">Vạn Văn Minh</a>
+  <span class="vui-popover vui-preview-card" aria-hidden="true">
+    <span class="vui-avatar vui-preview-card-media" data-hue="son">M</span>
+    <span class="vui-preview-card-title">Vạn Văn Minh</span>
+    <span class="vui-preview-card-text">Đời thứ 5, chi trưởng. Sinh năm Nhâm Thân (1932).</span>
+  </span>
+</span>
+```
+
+- Shows after 0.5 s of hover or `:focus-visible`, stays while the pointer is on it; add the Tooltip's Esc script (sets `data-dismissed` on hovered / focused anchors, cleared on `pointerleave` / `focusout`).
+- Information or actions found only there: use Popover instead.
+
+React (`npx shadcn add @vui/preview-card`):
+
+```tsx
+import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from '@/components/ui/preview-card'
+
+<PreviewCard>
+  <PreviewCardTrigger href='/nguoi/van-van-minh'>Vạn Văn Minh</PreviewCardTrigger>
+  <PreviewCardContent>
+    <Avatar name='Vạn Văn Minh' decorative className='vui-preview-card-media' />
+    <p className='vui-preview-card-title'>Vạn Văn Minh</p>
+    <p className='vui-preview-card-text'>Đời thứ 5, chi trưởng.</p>
+  </PreviewCardContent>
+</PreviewCard>
+```
+
+- Base UI PreviewCard; the trigger is `a.vui-link` with `delay` (600) / `closeDelay` (300); the content takes `side`, `align`, `sideOffset` (8), `alignOffset`, `collisionPadding`.
+
+## Navbar
+
+The bar across the top of the page: name, main links, account; folds into a Drawer on narrow screens.
+
+```html
+<header class="vui-navbar">
+  <div class="vui-navbar-start">
+    <button class="vui-btn vui-navbar-toggle" data-variant="quiet" data-icon type="button" aria-label="Open menu" onclick="this.closest('.vui-navbar').nextElementSibling.showModal()"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <a class="vui-navbar-brand" href="#">Vạn family</a>
+  </div>
+  <nav class="vui-navbar-center vui-navbar-collapse" aria-label="Main">
+    <ul class="vui-navbar-links">
+      <li><a class="vui-navbar-link" href="#" aria-current="page">Family tree</a></li>
+      <li><a class="vui-navbar-link" href="#">Death anniversaries</a></li>
+      <li><a class="vui-navbar-link" href="#">News</a></li>
+    </ul>
+  </nav>
+  <div class="vui-navbar-end">
+    <button class="vui-btn" data-variant="secondary" data-size="sm" type="button">Sign in</button>
+  </div>
+</header>
+<dialog class="vui-drawer" data-side="start" closedby="any" aria-labelledby="nb-title">
+  <h2 class="vui-dialog-title" id="nb-title">Vạn family</h2>
+  <nav class="vui-nav-menu" aria-label="Main menu">
+    <ul>
+    <li><a class="vui-nav-menu-item" href="#" aria-current="page"><span class="vui-nav-menu-label">Family tree</span></a></li>
+    <li><a class="vui-nav-menu-item" href="#"><span class="vui-nav-menu-label">Death anniversaries</span></a></li>
+    <li><a class="vui-nav-menu-item" href="#"><span class="vui-nav-menu-label">News</span></a></li>
+    </ul>
+  </nav>
+  <form method="dialog"><button class="vui-btn vui-dialog-close" data-variant="quiet" data-size="sm" data-icon aria-label="Close"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></form>
+</dialog>
+```
+
+```html
+<div style="display:grid;grid-template-columns:auto 1fr;inline-size:100%;border:1px solid var(--vui-color-border-default);border-radius:var(--vui-mai-radius-lg);overflow:hidden;background:var(--vui-color-bg-canvas)">
+<div style="grid-column:1/-1">
+<header class="vui-navbar">
+  <div class="vui-navbar-start">
+    <button class="vui-btn vui-navbar-toggle" data-variant="quiet" data-icon type="button" aria-label="Open menu" onclick="this.closest('.vui-navbar').nextElementSibling.showModal()"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <a class="vui-navbar-brand" href="#">Vạn family</a>
+  </div>
+  <nav class="vui-navbar-center vui-navbar-collapse" aria-label="Main">
+    <ul class="vui-navbar-links">
+      <li><a class="vui-navbar-link" href="#" aria-current="page">Family tree</a></li>
+      <li><a class="vui-navbar-link" href="#">Death anniversaries</a></li>
+      <li><a class="vui-navbar-link" href="#">News</a></li>
+    </ul>
+  </nav>
+  <div class="vui-navbar-end">
+    <button class="vui-btn" data-variant="secondary" data-size="sm" type="button">Sign in</button>
+  </div>
+</header>
+<dialog class="vui-drawer" data-side="start" closedby="any" aria-labelledby="sh-title">
+  <h2 class="vui-dialog-title" id="sh-title">Vạn family</h2>
+  <nav class="vui-nav-menu" aria-label="Main menu">
+    <ul>
+    <li><a class="vui-nav-menu-item" href="#" aria-current="page"><span class="vui-nav-menu-label">Family tree</span></a></li>
+    <li><a class="vui-nav-menu-item" href="#"><span class="vui-nav-menu-label">Death anniversaries</span></a></li>
+    <li><a class="vui-nav-menu-item" href="#"><span class="vui-nav-menu-label">News</span></a></li>
+    </ul>
+  </nav>
+  <form method="dialog"><button class="vui-btn vui-dialog-close" data-variant="quiet" data-size="sm" data-icon aria-label="Close"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></form>
+</dialog>
+</div>
+<div style="padding:var(--vui-space-3);inline-size:15rem;border-inline-end:1px solid var(--vui-color-border-default)">
+<nav class="vui-nav-menu" aria-label="Vạn family tree">
+  <ul>
+    <li><a class="vui-nav-menu-item" href="#" aria-current="page"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5 8 3l5.5 4.5V13h-3.5v-3h-4v3H2.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vui-nav-menu-label">Overview</span></a></li>
+    <li><a class="vui-nav-menu-item" href="#"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11v9.5h-11zM2.5 7h11M5.5 2.5v3M10.5 2.5v3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vui-nav-menu-label">Death anniversaries</span></a></li>
+    <li><a class="vui-nav-menu-item" href="#"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h10v10H3zM5.5 6h5M5.5 8.5h5M5.5 11h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vui-nav-menu-label">News</span></a></li>
+  </ul>
+  <div>
+    <p class="vui-nav-menu-title" id="sh-chi">Branches</p>
+    <ul aria-labelledby="sh-chi">
+      <li><details class="vui-nav-menu-sub" open><summary class="vui-nav-menu-item"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v4M4 11V8.5h8V11M8 6.5v4.5M4 11v2.5M8 11v2.5M12 11v2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vui-nav-menu-label">Eldest branch</span></summary>
+        <ul>
+          <li><a class="vui-nav-menu-item" href="#"><span class="vui-nav-menu-label">Generation 4</span></a></li>
+          <li><a class="vui-nav-menu-item" href="#"><span class="vui-nav-menu-label">Generation 5</span></a></li>
+        </ul>
+      </details></li>
+      <li><details class="vui-nav-menu-sub"><summary class="vui-nav-menu-item"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v4M4 11V8.5h8V11M8 6.5v4.5M4 11v2.5M8 11v2.5M12 11v2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vui-nav-menu-label">Second branch</span></summary>
+        <ul>
+          <li><a class="vui-nav-menu-item" href="#"><span class="vui-nav-menu-label">Generation 5</span></a></li>
+          <li><a class="vui-nav-menu-item" href="#"><span class="vui-nav-menu-label">Generation 6</span></a></li>
+        </ul>
+      </details></li>
+    </ul>
+  </div>
+</nav>
+</div>
+<div style="padding:var(--vui-space-5)">
+  <h2 style="margin:0 0 var(--vui-space-2)">Overview</h2>
+  <p style="margin:0;color:var(--vui-color-text-muted)">The Vạn family: 6 generations, 3 branches, 148 people.</p>
+</div>
+</div>
+```
+
+- Three areas: `.vui-navbar-start` (menu button, name), `.vui-navbar-center` (a `<nav aria-label>` with the list of main links), `.vui-navbar-end` (search, account, theme toggle).
+- The bar is a `<header class="vui-navbar">`, or a `<nav>` inside the page's `<header>`.
+- The open page's link has `aria-current="page"`: full-strength text (the other links are muted) and the roof line under it, not colour alone.
+- It folds by its own width (a container query), not the screen's: below 36rem, everything with `.vui-navbar-collapse` hides and `.vui-navbar-toggle` shows. The button opens a Drawer (`data-side="start"`) with the same links, usually a Nav menu. Don't build a sliding menu of your own.
+- Five main links is plenty; the rest go in a sidebar or the account menu.
+- A long name shrinks and ends in "…" on one line; the end keeps its buttons whole. Put the full name in `title`. With a logo, wrap the name in a `<span>` after it: the logo keeps its size, only the name is cut.
+- To keep it on top while scrolling: `position: sticky; top: 0` on the element around it.
+- Shape: links and the name have a focus ring with `--vui-mai-radius-sm` eave corners; high-contrast mode swaps the roof line for a straight rule.
+
+React (`npx shadcn add @vui/navbar`):
+
+```tsx
+import { Navbar, NavbarBrand, NavbarCenter, NavbarEnd, NavbarLink, NavbarStart, NavbarToggle } from '@/components/ui/navbar'
+import { Drawer, DrawerContent, DrawerTitle, DrawerTrigger } from '@/components/ui/drawer'
+
+<Navbar>
+  <NavbarStart>
+    <Drawer>
+      <DrawerTrigger render={<NavbarToggle label='Open menu' />} />
+      <DrawerContent side='start' closeLabel='Close'>
+        <DrawerTitle>Vạn family</DrawerTitle>
+        {/* <NavMenu>… with the same links */}
+      </DrawerContent>
+    </Drawer>
+    <NavbarBrand render={<NextLink href='/' />}>Vạn family</NavbarBrand>
+  </NavbarStart>
+  <NavbarCenter label='Main'>
+    <NavbarLink render={<NextLink href='/tree' />} current>Family tree</NavbarLink>
+    <NavbarLink render={<NextLink href='/anniversaries' />}>Death anniversaries</NavbarLink>
+  </NavbarCenter>
+  <NavbarEnd>
+    <Button variant='secondary' size='sm'>Sign in</Button>
+  </NavbarEnd>
+</Navbar>
+```
+
+- `NavbarLink`, `NavbarBrand`: `render` takes your router's link (e.g. Next.js `Link`); default `<a>`. `current` sets `aria-current="page"`.
+- `NavbarCenter` is a `<nav>`; `label` names it (default "Chính"). It wraps the links in a `<ul>` itself.
+- `NavbarToggle` is a button shown only when the bar is narrow; `label` renames it (default "Mở menu").
+
+## Nav menu
+
+A vertical list of links for a sidebar: titled groups, sub-lists that open and close, an icon-only rail.
+
+```html
+<nav class="vui-nav-menu" aria-label="Vạn family tree" style="max-width:260px">
+  <ul>
+    <li><a class="vui-nav-menu-item" href="#" aria-current="page"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5 8 3l5.5 4.5V13h-3.5v-3h-4v3H2.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vui-nav-menu-label">Overview</span></a></li>
+    <li><a class="vui-nav-menu-item" href="#"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11v9.5h-11zM2.5 7h11M5.5 2.5v3M10.5 2.5v3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vui-nav-menu-label">Death anniversaries</span></a></li>
+    <li><a class="vui-nav-menu-item" href="#"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h10v10H3zM5.5 6h5M5.5 8.5h5M5.5 11h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vui-nav-menu-label">News</span></a></li>
+  </ul>
+  <div>
+    <p class="vui-nav-menu-title" id="nm-chi">Branches</p>
+    <ul aria-labelledby="nm-chi">
+      <li><details class="vui-nav-menu-sub" open><summary class="vui-nav-menu-item"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v4M4 11V8.5h8V11M8 6.5v4.5M4 11v2.5M8 11v2.5M12 11v2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vui-nav-menu-label">Eldest branch</span></summary>
+        <ul>
+          <li><a class="vui-nav-menu-item" href="#"><span class="vui-nav-menu-label">Generation 4</span></a></li>
+          <li><a class="vui-nav-menu-item" href="#"><span class="vui-nav-menu-label">Generation 5</span></a></li>
+        </ul>
+      </details></li>
+      <li><details class="vui-nav-menu-sub"><summary class="vui-nav-menu-item"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v4M4 11V8.5h8V11M8 6.5v4.5M4 11v2.5M8 11v2.5M12 11v2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vui-nav-menu-label">Second branch</span></summary>
+        <ul>
+          <li><a class="vui-nav-menu-item" href="#"><span class="vui-nav-menu-label">Generation 5</span></a></li>
+          <li><a class="vui-nav-menu-item" href="#"><span class="vui-nav-menu-label">Generation 6</span></a></li>
+        </ul>
+      </details></li>
+    </ul>
+  </div>
+</nav>
+```
+
+```html
+<nav class="vui-nav-menu" aria-label="Contents" data-collapsed>
+  <ul>
+    <li><a class="vui-nav-menu-item" href="#" aria-current="page" title="Overview"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5 8 3l5.5 4.5V13h-3.5v-3h-4v3H2.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vui-nav-menu-label">Overview</span></a></li>
+    <li><a class="vui-nav-menu-item" href="#" title="Death anniversaries"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11v9.5h-11zM2.5 7h11M5.5 2.5v3M10.5 2.5v3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vui-nav-menu-label">Death anniversaries</span></a></li>
+    <li><a class="vui-nav-menu-item" href="#" title="News"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h10v10H3zM5.5 6h5M5.5 8.5h5M5.5 11h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vui-nav-menu-label">News</span></a></li>
+    <li>
+      <details class="vui-nav-menu-sub" open>
+        <summary class="vui-nav-menu-item" title="Branches"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v4M8 6.5H4v3M8 6.5h4v3M2.5 9.5h3v3h-3zM10.5 9.5h3v3h-3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vui-nav-menu-label">Branches</span></summary>
+        <ul>
+          <li><a class="vui-nav-menu-item" href="#" title="Senior branch"><span class="vui-nav-menu-label">Senior branch</span></a></li>
+          <li><a class="vui-nav-menu-item" href="#" title="Second branch"><span class="vui-nav-menu-label">Second branch</span></a></li>
+        </ul>
+      </details>
+    </li>
+  </ul>
+</nav>
+```
+
+- A `<nav aria-label>` holding `<ul>` lists of links. Not the Dropdown menu (action buttons in a popover): no `role="menu"`; people Tab through the links like any others.
+- The page you are on has `aria-current="page"` on its link: a `primary-soft` fill, bold text and the hoa thị, not colour alone.
+- A titled group: `<p class="vui-nav-menu-title" id>` then `<ul aria-labelledby>`, so screen readers read the group's name.
+- Sub-lists use `<details class="vui-nav-menu-sub">` with `<summary class="vui-nav-menu-item">` as the row that opens it; Enter and Space work out of the box. Add `open` to the group holding the current page.
+- An icon (`svg` or `.vui-nav-menu-icon`) goes before the label `.vui-nav-menu-label`, with `aria-hidden="true"`.
+- `data-collapsed`: icons only; labels and titles are still read out. An item without an icon (often a sub-item) shows the first letter of its label; the current page also gets a cinnabar frame. Mouse users can't see the labels: set `title` to the label on each item (React does it), or add a Tooltip.
+- On phones, put the menu in the Drawer that the Navbar opens.
+- Shape: items have `--vui-mai-radius-sm` eave corners; high-contrast mode fills the current page with the system Highlight colour.
+
+React (`npx shadcn add @vui/nav-menu`):
+
+```tsx
+import { NavMenu, NavMenuGroup, NavMenuItem, NavMenuSub } from '@/components/ui/nav-menu'
+
+<NavMenu label='Vạn family tree'>
+  <NavMenuGroup>
+    <NavMenuItem render={<NextLink href='/' />} icon={<HomeIcon />} current>Overview</NavMenuItem>
+    <NavMenuItem render={<NextLink href='/anniversaries' />} icon={<CalendarIcon />}>Death anniversaries</NavMenuItem>
+  </NavMenuGroup>
+  <NavMenuGroup title='Branches'>
+    <NavMenuSub label='Eldest branch' icon={<TreeIcon />} open>
+      <NavMenuItem href='/eldest/4'>Generation 4</NavMenuItem>
+      <NavMenuItem href='/eldest/5'>Generation 5</NavMenuItem>
+    </NavMenuSub>
+  </NavMenuGroup>
+</NavMenu>
+```
+
+- `NavMenu`: `label` names it (default "Mục lục"), `collapsed` keeps the icons only (an item without one shows its first letter; labels become `title`).
+- `NavMenuGroup`: one `<ul>`; `title` adds a title that names the list.
+- `NavMenuItem`: `render` takes your router's link, default `<a>`; `current` sets `aria-current="page"`; `icon` is hidden from screen readers.
+- `NavMenuSub`: a `<details>` with `label`, `icon`; `open` starts it open.
+
+## Megamenu
+
+A wide panel of links in columns, opened from an item of the Navbar.
+
+```html
+<header class="vui-navbar">
+  <div class="vui-navbar-start"><a class="vui-navbar-brand" href="#">Vạn family</a></div>
+  <nav class="vui-navbar-center" aria-label="Main">
+    <ul class="vui-navbar-links">
+      <li><a class="vui-navbar-link" href="#">Home</a></li>
+      <li>
+        <button class="vui-navbar-link vui-megamenu-trigger" type="button" popovertarget="mm-gia-pha">Family tree <svg class="vui-megamenu-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="vui-megamenu" id="mm-gia-pha" popover>
+        <div class="vui-megamenu-group">
+          <p class="vui-megamenu-title" id="mm-gia-pha-g1">The tree</p>
+          <ul aria-labelledby="mm-gia-pha-g1">
+            <li><a class="vui-megamenu-link" href="#" aria-current="page"><span class="vui-megamenu-label">Chart</span><span class="vui-megamenu-text">The whole clan on one page</span></a></li>
+            <li><a class="vui-megamenu-link" href="#"><span class="vui-megamenu-label">By generation</span><span class="vui-megamenu-text">From the first to the fourteenth</span></a></li>
+          </ul>
+        </div>
+        <div class="vui-megamenu-group">
+          <p class="vui-megamenu-title" id="mm-gia-pha-g2">Branches</p>
+          <ul aria-labelledby="mm-gia-pha-g2">
+            <li><a class="vui-megamenu-link" href="#"><span class="vui-megamenu-label">Eldest branch</span><span class="vui-megamenu-text">48 people</span></a></li>
+            <li><a class="vui-megamenu-link" href="#"><span class="vui-megamenu-label">Second branch</span><span class="vui-megamenu-text">31 people</span></a></li>
+            <li><a class="vui-megamenu-link" href="#"><span class="vui-megamenu-label">Third branch</span><span class="vui-megamenu-text">27 people</span></a></li>
+          </ul>
+        </div>
+        <div class="vui-megamenu-group">
+          <p class="vui-megamenu-title" id="mm-gia-pha-g3">Archive</p>
+          <ul aria-labelledby="mm-gia-pha-g3">
+            <li><a class="vui-megamenu-link" href="#"><span class="vui-megamenu-label">The Hán genealogy</span><span class="vui-megamenu-text">The 1921 copy</span></a></li>
+            <li><a class="vui-megamenu-link" href="#"><span class="vui-megamenu-label">Photos of the clan house</span><span class="vui-megamenu-text">From 1960 to today</span></a></li>
+          </ul>
+        </div>
+        </div>
+      </li>
+      <li><a class="vui-navbar-link" href="#">Anniversaries</a></li>
+    </ul>
+  </nav>
+  <div class="vui-navbar-end"></div>
+</header>
+```
+
+- For a Navbar item with many pages under it that fall into 2 to 4 groups. A few links: use a Dropdown menu or put them on the Navbar.
+- It follows the WAI-ARIA disclosure navigation pattern, not `role="menu"`: a `<button class="vui-navbar-link vui-megamenu-trigger" popovertarget="…">` in a Navbar `<li>`, followed by `<div class="vui-megamenu" popover>`. Plain links inside; Tab walks through them.
+- Each column is a `<div class="vui-megamenu-group">` with a `<p class="vui-megamenu-title" id>` and a `<ul aria-labelledby>`. Each `vui-megamenu-link` has a name (`vui-megamenu-label`) and, when it helps, one short line of description (`vui-megamenu-text`).
+- Keyboard (the native `popover` attribute, no script): Enter or Space on the button opens the panel, Tab goes into the links, Esc or a click outside closes it and focus goes back to the button. The browser tells screen readers whether the button is expanded (as `aria-expanded` would). It does not open on hover: nothing pops up by accident, and it works on phones.
+- The page you are on: `aria-current="page"` on its link (a pale cinnabar fill, a cinnabar name, a hoa thị at the end).
+- Narrow screens: the panel is never wider than the window, its columns stack into one and it scrolls. When the Navbar folds its links into a Drawer (narrower than 36rem), put the same links in a Nav menu with sub-lists that open and close.
+- Place: with CSS anchor positioning the panel sits right under the button, centred on it and kept inside the window; without, it shows in the middle of the screen (opening, closing and focus work the same).
+- Shape: large eave corners (`--vui-mai-radius-lg`), `-sm` on the links.
+
+React (`npx shadcn add @vui/megamenu`):
+
+```tsx
+import { Megamenu, MegamenuGroup, MegamenuLink } from '@/components/ui/megamenu'
+
+<NavbarCenter label='Main'>
+  <NavbarLink href='/'>Home</NavbarLink>
+  <Megamenu title='Family tree'>
+    <MegamenuGroup title='The tree'>
+      <MegamenuLink href='/chart' description='The whole clan on one page' current>Chart</MegamenuLink>
+      <MegamenuLink href='/generations'>By generation</MegamenuLink>
+    </MegamenuGroup>
+    <MegamenuGroup title='Branches'>
+      <MegamenuLink render={<NextLink href='/eldest' />}>Eldest branch</MegamenuLink>
+    </MegamenuGroup>
+  </Megamenu>
+</NavbarCenter>
+```
+
+- `Megamenu`: `title` (the words on the button), `open` + `onOpenChange` (controlled), `triggerClassName` and `triggerProps` (other props of the button: `data-*`, `aria-label`, `onClick`); `className` and other props go to the panel. It renders the `<li>`, the button (with `aria-expanded`, `aria-controls`) and the panel.
+- `MegamenuGroup`: `title`. `MegamenuLink`: the name is its children, `description`, `current`; your router's link goes in `render`. Following a link closes the panel.
+
+## Dock
+
+The bar at the bottom of a phone screen: 3 to 5 main places.
+
+```html
+<nav class="vui-dock" aria-label="Main">
+  <ul class="vui-dock-list">
+    <li><a class="vui-dock-item" href="#" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v9h14v-9"/></svg><span class="vui-dock-label">Family tree</span></a></li>
+    <li><a class="vui-dock-item" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.5a3 3 0 0 1 0 5.5M21 20c0-2.6-1.6-4.8-4-5.6"/></svg><span class="vui-dock-label">Relatives</span></a></li>
+    <li><a class="vui-dock-item" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span class="vui-dock-label">Anniversaries</span></a></li>
+    <li><a class="vui-dock-item" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg><span class="vui-dock-label">Me</span></a></li>
+  </ul>
+</nav>
+```
+
+- For the 3 to 5 main places of an app on a phone, each an icon and a short label (a word or two). More than that goes behind a "More" item or in a Drawer. Wide screens use the Navbar or the Nav menu: hide the Dock there with your page's media query.
+- `<nav class="vui-dock" aria-label="…">` holds a `<ul class="vui-dock-list">`; each item is an `<a class="vui-dock-item">` (or a `<button>` when it opens something instead of going to a page) with an `aria-hidden="true"` icon and a `<span class="vui-dock-label">`. Always with words: an icon alone is not enough.
+- Where you are: `aria-current="page"`. It differs by the cinnabar roof line, the text colour and the icon colour, not colour alone.
+- The Dock is `position: sticky`, not `fixed`: put it last in the page (or in the scrolling area) and make the page at least as tall as the screen (`min-block-size: 100dvh`, the main content `flex: 1`). It stays at the bottom while the page scrolls and sits after the last line at the end, so it never covers content.
+- The device's safe area: the Dock keeps `env(safe-area-inset-bottom)` clear; the page needs `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">` for that value to apply.
+- Each item is 56px tall and at least 44px wide. Keyboard: Tab through the items like any link.
+- Shape: the focus ring has small eave corners (`--vui-mai-radius-sm`); forced colours replace the roof line with a plain rule.
+
+React (`npx shadcn add @vui/dock`):
+
+```tsx
+import { Dock, DockItem } from '@/components/ui/dock'
+
+<Dock label='Main'>
+  <DockItem href='/' icon={<Home />} current>Family tree</DockItem>
+  <DockItem href='/relatives' icon={<Users />}>Relatives</DockItem>
+  <DockItem icon={<Menu />} onClick={openMore}>More</DockItem>
+</Dock>
+```
+
+- `Dock`: `label` names the navigation (default "Chính"); other props go to the `<nav>`.
+- `DockItem`: `icon`, `current`, the label is its children. With `href` it is a link, without one a button. Your router's link goes in `render`: `<DockItem render={<NextLink href='/' />} icon={<Home />}>Family tree</DockItem>`.
+
+## FAB
+
+A floating button in the corner of the screen for the main action, alone or opening a few actions (a speed dial).
+
+```html
+<div class="vui-fab">
+  <button class="vui-btn vui-fab-trigger" data-variant="primary" data-icon type="button" popovertarget="fab-them" aria-label="Add"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  <div class="vui-fab-actions" id="fab-them" popover role="group" aria-label="Add">
+    <button class="vui-fab-action" type="button" popovertarget="fab-them" popovertargetaction="hide"><span class="vui-fab-label">Add a person</span><span class="vui-fab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg></span></button>
+    <button class="vui-fab-action" type="button" popovertarget="fab-them" popovertargetaction="hide"><span class="vui-fab-label">Add an anniversary</span><span class="vui-fab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span></button>
+    <button class="vui-fab-action" type="button" popovertarget="fab-them" popovertargetaction="hide"><span class="vui-fab-label">Add a photo</span><span class="vui-fab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/></svg></span></button>
+  </div>
+</div>
+```
+
+- One FAB per screen at most, for that screen's main job ("Add a person"). Not for destructive or rare actions. A screen that already has a clear main button in the page needs no FAB.
+- The button is a primary Button with the `vui-fab-trigger` class (56px), inside `<div class="vui-fab">`. Icon only: it must have an `aria-label`.
+- Speed dial: the button's `popovertarget` points at `<div class="vui-fab-actions" popover role="group" aria-label="…">`. Each action is a `<button class="vui-fab-action">` with its words in `vui-fab-label` (required) and a `vui-fab-icon`; add `popovertarget` + `popovertargetaction="hide"` so choosing one closes the dial. 2 to 5 actions of one kind; more than that opens a Drawer or a page.
+- Keyboard (the native `popover` attribute, no script): Enter or Space opens, Tab walks the actions, Esc or a click outside closes and focus goes back to the button. While open, the plus turns into a cross.
+- Place: `.vui-fab` is `position: sticky` in the end corner. Put it last in the page, right before the Dock when there is one (it stands above the Dock by itself). It floats over the page while it scrolls and, at the end, rests in its own row after the last line, so it covers no content; it also keeps out of the device's safe area (`env(safe-area-inset-*)`).
+- Browsers without CSS anchor positioning: the actions show in the bottom corner of the window, above where the button is.
+- Target size: the button is 56px, each action 44px tall.
+- Shape: eave corners (`--vui-mai-radius-md`, `-sm` on the labels); the button keeps Button's beam.
+
+React (`npx shadcn add @vui/fab`):
+
+```tsx
+import { Fab, FabAction } from '@/components/ui/fab'
+
+<Fab label='Add'>
+  <FabAction icon={<User />} onClick={addPerson}>Add a person</FabAction>
+  <FabAction icon={<Calendar />} onClick={addAnniversary}>Add an anniversary</FabAction>
+</Fab>
+
+<Fab label='Add a person' showLabel onClick={addPerson} />
+```
+
+- `Fab`: `label` (the name of the button and of the group of actions), `icon` (a plus by default), `showLabel` shows the words next to the icon. With `FabAction` inside, the button opens the speed dial; without, it acts itself through `onClick`. `className` and other props go to the button, `wrapClassName` to the wrapper.
+- `FabAction`: `icon`, the words are its children, `onClick`; choosing it closes the dial.
+
+## Link
+
+A link in running text: always underlined, lotus pink once visited.
+
+```html
+<p style="margin:0;max-width:34rem">The founder's death anniversary falls on the 10th of the third lunar month. See the <a class="vui-link" href="#">eldest branch's family tree</a> to find who keeps the altar this year, or <a class="vui-link" href="https://en.wikipedia.org/wiki/Genealogy">read more about genealogy</a>.</p>
+```
+
+- `vui.css` already styles every `<a>` this way. `.vui-link` is for pages that load `components.css` only, or to bring the link look back inside a component.
+- Always underlined, so a link differs from the text around it by more than colour (WCAG 1.4.1). On hover the underline gets thicker and fully coloured.
+- Visited: lotus pink text (`highlight-default`). Focus: the focus ring around the text.
+- The link's words say where it leads ("eldest branch's family tree"), never "click here".
+- Links in navigation, buttons and cards have their own look (Navbar, Nav menu, Breadcrumb); a link that looks like a button uses `buttonProps()`.
+- High-contrast mode uses the system LinkText and VisitedText colours.
+
+React (`npx shadcn add @vui/link`):
+
+```tsx
+import { Link } from '@/components/ui/link'
+
+<Link href='/eldest'>eldest branch's family tree</Link>
+<Link render={<NextLink href='/eldest' />}>eldest branch's family tree</Link>
+```
+
+- `render`: swaps the `<a>` for your router's link (e.g. Next.js `Link`); the class and props are merged in.
+- Takes every `<a>` prop and `ref`.
+
+## Tabs
+
+Views of the same thing, one at a time.
+
+```html
+<div class="vui-tabs" style="width:100%">
+  <div class="vui-tablist" role="tablist" aria-label="Person's profile">
+    <button class="vui-tab" role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1" type="button">Details</button>
+    <button class="vui-tab" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" tabindex="-1" type="button">Descendants <span class="vui-badge" data-tone="neutral">7</span></button>
+    <button class="vui-tab" role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3" tabindex="-1" type="button">Photos</button>
+  </div>
+  <div class="vui-tabpanel" role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0">Vạn Văn Minh, 4th generation. Born in the year of the Dragon (1928) in Phú Thọ.</div>
+  <div class="vui-tabpanel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" tabindex="0" hidden>7 descendants over 3 generations: 2 children, 4 grandchildren, 1 great-grandchild.</div>
+  <div class="vui-tabpanel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" tabindex="0" hidden>No photos yet. Add one for the whole family to see.</div>
+</div>
+```
+
+```js
+// Arrow keys, Home and End move between tabs and the panel follows (WAI-ARIA tabs pattern)
+for (const list of document.querySelectorAll('.vui-tablist[role=tablist]')) {
+  const tabs = [...list.querySelectorAll('[role=tab]')]
+  const select = (tab) => {
+    for (const t of tabs) {
+      const on = t === tab
+      t.setAttribute('aria-selected', on)
+      t.tabIndex = on ? 0 : -1
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on
+    }
+    tab.focus()
+  }
+  list.addEventListener('click', (event) => {
+    const tab = event.target.closest('[role=tab]')
+    if (tab) select(tab)
+  })
+  list.addEventListener('keydown', (event) => {
+    const i = tabs.indexOf(document.activeElement)
+    const back = getComputedStyle(list).direction === 'rtl' ? 'ArrowRight' : 'ArrowLeft'
+    const next = back === 'ArrowLeft' ? 'ArrowRight' : 'ArrowLeft'
+    const to = { Home: 0, End: tabs.length - 1, [back]: i - 1, [next]: i + 1 }[event.key]
+    if (to === undefined || i < 0) return
+    event.preventDefault()
+    select(tabs[(to + tabs.length) % tabs.length])
+  })
+}
+```
+
+- Tabs are equals, views of one thing. Steps in a sequence are not tabs.
+- Short noun labels, optionally with a count Badge.
+- The chosen tab is in full-strength text on a cinnabar roof line (tips curled up like a communal-house roof): not colour alone.
+- Keyboard follows the WAI-ARIA tabs pattern: left/right arrows switch tabs (the panel follows), Home/End jump to the first/last, Tab moves into the panel. Only the chosen tab is in the Tab order (`tabindex="-1"` on the others). Plain HTML needs the script above; the React version (Base UI) has it built in.
+- Each tab points at its panel (`aria-controls`); hidden panels get `hidden`. Name the `tablist` with `aria-label`.
+- Many tabs on a phone: the tab bar scrolls sideways, with a thin scrollbar to show there are more.
+- A tab that can't be used yet: `disabled` (React: Base UI sets `aria-disabled`), faded text and a `not-allowed` cursor; arrow keys still reach it, so people know it is there.
+- Vertical tabs: `data-orientation="vertical"` on `.vui-tabs` and `aria-orientation="vertical"` on the `tablist`. The tabs stand in a column at the start, the roof line turns to the edge next to the panel; up / down arrows switch tabs (plain HTML: the script reads `aria-orientation` and uses ArrowUp / ArrowDown). For wide settings pages, not for phones.
+
+React (`npx shadcn add @vui/tabs`):
+
+```tsx
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+
+<Tabs defaultValue='details'>
+  <TabsList aria-label="Person's profile">
+    <TabsTrigger value='details'>Details</TabsTrigger>
+    <TabsTrigger value='descendants'>Descendants</TabsTrigger>
+  </TabsList>
+  <TabsContent value='details'>…</TabsContent>
+  <TabsContent value='descendants'>…</TabsContent>
+</Tabs>
+```
+
+- `Tabs` carries the `vui-tabs` class; every part takes `className` and the Base UI props: `value` + `onValueChange` (controlled), `orientation='vertical'`, `disabled` on a `TabsTrigger`.
+- `TabsList` has `activateOnFocus` on by default: arrow keys switch the tab at once. `activateOnFocus={false}` when a panel is heavy (it loads): arrows only move focus, Enter or Space picks.
+
+## Accordion
+
+Sections that open and close: frequently asked questions, long settings.
+
+```html
+<div class="vui-accordion" style="width:100%">
+  <details class="vui-accordion-item" name="faq" open><summary><h3>Who can see the family tree?</h3></summary><div class="vui-accordion-body">Only the people you invite. You choose who can edit and who can only view.</div></details>
+  <details class="vui-accordion-item" name="faq"><summary><h3>Can I print it?</h3></summary><div class="vui-accordion-body">Yes: A3 or A1, landscape or portrait.</div></details>
+  <details class="vui-accordion-item" name="faq"><summary><h3>Which calendar do memorial days use?</h3></summary><div class="vui-accordion-body">The lunar calendar, with this year's solar date beside it.</div></details>
+</div>
+```
+
+- Native `<details>`/`<summary>`: keyboards, screen readers and find-in-page (Ctrl+F) all work, with no script.
+- Give items the same `name` and opening one closes the others.
+- Each title is a heading inside `<summary>` (`<summary><h3>…</h3></summary>`, at the level the page needs): screen reader users jump between questions with the heading key. Only text in the heading; no links or buttons inside `<summary>`.
+- Each title is a question or section name, clear enough that people know what is inside before opening it.
+- Don't hide what everyone needs in an accordion.
+- Shape: the focus ring of an item's title has small eave corners (`--vui-mai-radius-sm`).
+
+React (`npx shadcn add @vui/accordion`):
+
+```tsx
+import { Accordion, AccordionItem } from '@/components/ui/accordion'
+
+<Accordion>
+  <AccordionItem name='faq' title='Who can see the family tree?' open>
+    Only the people you invite.
+  </AccordionItem>
+  <AccordionItem name='faq' title='Can I print it?'>Yes: A3 or A1.</AccordionItem>
+</Accordion>
+```
+
+- `AccordionItem`: the `title` sits in a level 3 heading; `headingLevel` (`2` to `6`) sets the level the page needs, `headingLevel={false}` leaves the heading out. `name`, `open` and other props go to the `<details>`.
+
+## Collapsible
+
+One region that opens and closes under its button. Several titled sections in a row: Accordion.
+
+```html
+<details class="vui-collapsible">
+  <summary class="vui-collapsible-trigger">Xem 3 đời trước</summary>
+  <div class="vui-collapsible-panel">…</div>
+</details>
+```
+
+- No script; find-in-page opens a closed `<details>` by itself. The button's words say what is inside, not just "Xem thêm".
+- Don't hide what most people need, or form errors, in it.
+
+React (`npx shadcn add @vui/collapsible`):
+
+```tsx
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from '@/components/ui/collapsible'
+
+<Collapsible>
+  <CollapsibleTrigger>Xem 3 đời trước</CollapsibleTrigger>
+  <CollapsiblePanel hiddenUntilFound>…</CollapsiblePanel>
+</Collapsible>
+```
+
+- Base UI Collapsible: `button[aria-expanded]`, the panel slides by `--collapsible-panel-height` (no motion with reduced motion). `open` / `defaultOpen` / `onOpenChange` / `disabled` on the root; `keepMounted` or `hiddenUntilFound` on the panel.
+
+## Scroll area
+
+A box that scrolls with thin bars in the theme's colours.
+
+```html
+<div class="vui-scroll-area" role="region" aria-label="Con cháu đời thứ 6" tabindex="0" style="--vui-scroll-area-max: 12rem">…</div>
+```
+
+- Plain HTML keeps the browser's bars, coloured (`scrollbar-color`); `tabindex="0"` + `role="region"` + `aria-label` so the keyboard can scroll it. Height limit: `--vui-scroll-area-max`.
+- Not for the page's main content, not nested; nothing important hidden at the bottom.
+
+React (`npx shadcn add @vui/scroll-area`):
+
+```tsx
+import { ScrollArea } from '@/components/ui/scroll-area'
+
+<ScrollArea label='Con cháu đời thứ 6' maxHeight='12rem'>…</ScrollArea>
+```
+
+- Base UI ScrollArea: draws its own bars (`.vui-scroll-area-bar` / `-thumb`, shown on hover or while scrolling); the viewport takes focus only when it overflows. `label` → `role="region"`; `orientation` `'vertical'` (default), `'horizontal'`, `'both'`.
+
+## Steps
+
+Where a task of several steps has got to. It only shows progress; moving between steps is the page's job.
+
+```html
+<ol class="vui-steps" aria-label="Register for the clan anniversary">
+  <li class="vui-step" data-status="done">
+    <span class="vui-step-marker" aria-hidden="true"></span>
+    <span class="vui-step-body"><span class="vui-step-title">Branch<span class="vui-sr-only">, done</span></span><span class="vui-step-hint">Eldest branch</span></span>
+  </li>
+  <li class="vui-step" aria-current="step">
+    <span class="vui-step-marker" aria-hidden="true"></span>
+    <span class="vui-step-body"><span class="vui-step-title">Anniversary date</span></span>
+  </li>
+  <li class="vui-step">
+    <span class="vui-step-marker" aria-hidden="true"></span>
+    <span class="vui-step-body"><span class="vui-step-title">Confirm</span></span>
+  </li>
+</ol>
+```
+
+- Status: `data-status="done"` (tick on rice green), `data-status="danger"` (danger border and `!`), current = `aria-current="step"` (cinnabar), nothing = not reached. Numbers count themselves.
+- The marker is hidden from screen readers: a done or error step adds `<span class="vui-sr-only">, done</span>` after its title.
+- Horizontal for 3–5 short steps; many steps, long titles or narrow screens → `data-orientation="vertical"`.
+
+React (`npx shadcn add @vui/steps`):
+
+```tsx
+import { Step, Steps } from '@/components/ui/steps'
+
+<Steps aria-label='Register for the clan anniversary' labels={{ done: 'done', danger: 'has an error' }}>
+  <Step status='done' title='Branch' hint='Eldest branch' />
+  <Step status='current' title='Anniversary date' />
+  <Step title='Confirm' />
+</Steps>
+```
+
+- `status`: `'done'` | `'current'` | `'upcoming'` (default) | `'danger'`; `current` marks the step you are on when its status is `'danger'`. Hidden status words default to Vietnamese ("đã xong", "có lỗi"): set them once with `labels={{ done, danger }}` on `Steps`, or per step with `statusText`. `Steps` takes `orientation`.
+
+## Breadcrumb
+
+Where this page sits in the site.
+
+```html
+<nav class="vui-breadcrumb" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Vạn family</a></li>
+    <li><a href="#">Generation 5</a></li>
+    <li><span aria-current="page">Vạn Thị Lan</span></li>
+  </ol>
+</nav>
+```
+
+- For deep structures. A site one or two levels deep doesn't need one.
+- The last item is the current page: not a link, with `aria-current="page"`.
+- Links are underlined, so they differ from the current page by more than weight. The `/` is drawn by CSS and not read out: the `<ol>` already tells how many items there are.
+- On phones, keeping only the parent ("← Generation 5") is often enough.
+- Shape: the focus ring of a link has the smallest eave corners (`--vui-mai-radius-xs`).
+
+React (`npx shadcn add @vui/breadcrumb`):
+
+```tsx
+import { Breadcrumb } from '@/components/ui/breadcrumb'
+
+<Breadcrumb
+  label='Breadcrumb'
+  items={[
+    { label: 'Home', href: '/' },
+    { label: 'Vạn family', href: '/van' },
+    { label: 'Vạn Thị Lan' }
+  ]}
+  render={(props) => <Link {...props} />}
+/>
+```
+
+- `render`: your router's link (e.g. Next.js `Link`) for every item, like `render` elsewhere: a function given `href` and `children`, or an element. Default `<a>`.
+- Takes the `<nav>` props and `ref`; `label` names the navigation (default "Đường dẫn").
+
+## Pagination
+
+Moves through a long list one page at a time.
+
+```html
+<nav class="vui-pagination" aria-label="Pagination">
+  <ul>
+    <li><a class="vui-page" data-step href="#" rel="prev"><span class="vui-page-arrow" aria-hidden="true">←</span> Previous</a></li>
+    <li><a class="vui-page" href="#" aria-label="Page 1">1</a></li>
+    <li><span class="vui-page-gap" aria-hidden="true">…</span></li>
+    <li><a class="vui-page" href="#" aria-label="Page 4">4</a></li>
+    <li><a class="vui-page" href="#" aria-label="Page 5" aria-current="page">5</a></li>
+    <li><a class="vui-page" href="#" aria-label="Page 6">6</a></li>
+    <li><span class="vui-page-gap" aria-hidden="true">…</span></li>
+    <li><a class="vui-page" href="#" aria-label="Page 20">20</a></li>
+    <li><a class="vui-page" data-step href="#" rel="next">Next <span class="vui-page-arrow" aria-hidden="true">→</span></a></li>
+  </ul>
+</nav>
+```
+
+- Real links (`<a href>`), so pages open in new tabs and can be shared.
+- Always the first page, the last page and one page either side of the current one.
+- Arrows stay out of the name that is read (`aria-hidden`); the links carry `rel="prev"` / `rel="next"`. On the first (or last) page, Previous (or Next) is not a link: `<span class="vui-page" data-step data-disabled aria-hidden="true">` keeps its place for the eye and is skipped by screen readers.
+- Page numbers carry `aria-label="Page 5"`; the current page has `aria-current="page"`.
+- When people look for one thing, prefer search and filters; for timelines and feeds, use "Show more".
+- Shape: small eave corners on each page link (`--vui-mai-radius-sm`).
+
+React (`npx shadcn add @vui/pagination`):
+
+```tsx
+import { Pagination } from '@/components/ui/pagination'
+
+<Pagination
+  page={5}
+  total={20}
+  href={(n) => `/people?page=${n}`}
+  labels={{ nav: 'Pagination', previous: 'Previous', next: 'Next', page: (n) => `Page ${n}` }}
+  render={(props) => <Link {...props} />}
+/>
+```
+
+- `page` is kept between 1 and `total`; with `total` below 1 nothing shows.
+- `render`: your router's link for every page, like `render` elsewhere: a function given `href`, `className`, `rel`, `data-step`, `aria-label`, `aria-current`, `children` (pass them all on to the `<a>`), or an element. `labels` change the words (Vietnamese by default).
+
+## Table
+
+Rows of data to compare.
+
+```html
+<div class="vui-table-wrap" role="region" aria-labelledby="tbl-cap" tabindex="0" style="width:100%">
+  <table class="vui-table">
+    <caption id="tbl-cap">Branches of the Vạn family</caption>
+    <thead><tr><th scope="col">Branch</th><th scope="col">Head</th><th scope="col" data-align="end">People</th><th scope="col" data-align="end">Latest generation</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Eldest branch</th><td>Vạn Văn Minh</td><td data-align="end">48</td><td data-align="end">7</td></tr>
+      <tr><th scope="row">Second branch</th><td>Vạn Văn Hùng</td><td data-align="end">31</td><td data-align="end">6</td></tr>
+      <tr><th scope="row">Third branch</th><td class="vui-table-muted">Unknown</td><td data-align="end">12</td><td data-align="end">5</td></tr>
+    </tbody>
+  </table>
+</div>
+```
+
+```js
+// The frame can be focused only while it scrolls
+for (const frame of document.querySelectorAll('.vui-table-wrap')) {
+  new ResizeObserver(() => {
+    if (frame.scrollWidth > frame.clientWidth) frame.tabIndex = 0
+    else frame.removeAttribute('tabindex')
+  }).observe(frame)
+}
+```
+
+- Wrap it in `.vui-table-wrap`: wide tables scroll sideways on phones instead of squeezing columns.
+- Numbers align right (`data-align="end"`) with even digits, so columns compare.
+- The frame is a named `role="region"` (by the caption through `aria-labelledby`, else `aria-label`). The frame starts with `tabindex="0"`, so keyboard users can always scroll it, also before scripts run; the script above drops it while the table fits, so there is no extra Tab stop.
+- Give it a `caption` or a nearby heading; column headers are `th scope="col"`, the first cell of each row is `th scope="row"`.
+- Cells don't wrap, so columns stay straight and wide tables scroll. Long text cells (notes, addresses) take `data-wrap`.
+- Say what an empty cell means ("Unknown") rather than leaving it blank or a dash.
+- Shape: eave corners on the frame (`--vui-mai-radius-md`).
+
+React (`npx shadcn add @vui/table`):
+
+```tsx
+import { Table } from '@/components/ui/table'
+
+<Table caption='Branches of the Vạn family'>
+  <thead><tr><th scope='col'>Branch</th><th scope='col' data-align='end'>People</th></tr></thead>
+  <tbody><tr><th scope='row'>Eldest branch</th><td data-align='end'>48</td></tr></tbody>
+</Table>
+```
+
+- Without a `caption`, give it a `label` (default "Bảng"). The frame gets `tabindex="0"` by itself while the table overflows (and on first render, before it is measured).
+- `className`, `ref` and other props go to the `<table>`; the frame takes `wrapClassName` and `wrapProps` (`ref` too).
+- `density='compact'` (HTML `data-density="compact"`): shorter rows.
+- Sorting: `sort` + `onSortChange` (`{ column, direction: 'ascending' | 'descending' }` or `null`) and `<TableSortHeader column='people'>` in the header. The table never sorts: sort your rows by `sort`. HTML: `<th scope="col" aria-sort="ascending|descending|none"><button class="vui-table-sort" type="button">People<span class="vui-sr-only">, ascending</span></button></th>` (hidden text only on the sorted column).
+- Row selection: `selected` + `onSelectedChange` (ids), `rowIds` (ids on screen); `<TableSelectAll />` as the first header cell, `<TableRow rowId>` with `<TableSelectCell label='Select Vạn Văn Minh' />` in each row. HTML: `th`/`td` with `class="vui-table-select"` holding an `input.vui-checkbox` with an `aria-label`; set `indeterminate` on the select-all box while only some are checked; `data-selected` on a selected `tr` (tint + cinnabar bar).
+- Sticky: `sticky='header' | 'column' | 'both'`, `maxHeight` (24rem). HTML: `data-sticky="header column"` on the table, `--vui-table-max` on the frame.
+- Empty: `<TableEmpty colSpan={3}><EmptyState title='No gifts yet' /></TableEmpty>` (HTML `tr.vui-table-empty > td[colspan]` holding `.vui-empty`). Loading: `loading` on Table (`aria-busy` + a status message) and `<TableLoadingRows columns={3} />` (HTML `tr.vui-table-loading[aria-hidden="true"]` with `.vui-skeleton[data-shape="text"]` cells, and `<span class="vui-sr-only" role="status">Loading data</span>` in the frame). `labels` sets the hidden texts (Vietnamese by default).
+
+## Tree view
+
+Nested items that open and close: a family tree, folders. The line under each open item is the line of a phả đồ (the drawn tree of a gia phả).
+
+```html
+<!-- No script: nested <details> -->
+<ul class="vui-tree">
+  <li class="vui-tree-item">
+    <details open>
+      <summary class="vui-tree-row"><span class="vui-tree-toggle"></span><span class="vui-tree-label">Vạn Văn Lộc</span><span class="vui-tree-count">đời 4</span></summary>
+      <ul class="vui-tree-group">
+        <li class="vui-tree-item"><span class="vui-tree-row"><span class="vui-tree-toggle"></span><span class="vui-tree-label">Vạn Văn Minh</span></span></li>
+      </ul>
+    </details>
+  </li>
+</ul>
+
+<!-- Full keyboard: WAI-ARIA tree + the script in the docs -->
+<ul class="vui-tree" role="tree" aria-label="Mã nguồn của vui">
+  <li class="vui-tree-item" role="treeitem" aria-expanded="false">
+    <span class="vui-tree-row"><span class="vui-tree-toggle"></span><span class="vui-tree-icon" aria-hidden="true"><svg>…</svg></span><span class="vui-tree-label">src</span></span>
+    <ul class="vui-tree-group" role="group">
+      <li class="vui-tree-item" role="treeitem" aria-selected="true"><span class="vui-tree-row"><span class="vui-tree-toggle"></span><span class="vui-tree-label">base.css</span></span></li>
+    </ul>
+  </li>
+</ul>
+```
+
+- Every row keeps `.vui-tree-toggle` (empty on leaves) so labels line up. `aria-expanded="false"` hides the item's group.
+- Name the tree (`aria-label` / `aria-labelledby`). One Tab stop (roving `tabindex`); ↓ ↑, → opens / first child, ← closes / parent, Home / End, `*` opens siblings, typing jumps (marks folded). Enter selects and toggles, Space selects.
+- Selected (single): pale cinnabar, bold, a hoa thị; multiple: `aria-multiselectable="true"` on the tree and a `.vui-tree-check` box per row. `aria-disabled` items stay focusable but are not selected.
+
+React (`npx shadcn add @vui/tree`):
+
+```tsx
+import { Tree, type TreeNode } from '@/components/ui/tree'
+
+const giaPha: TreeNode[] = [
+  { id: 'loc', label: 'Vạn Văn Lộc', count: 'đời 4', children: [{ id: 'minh', label: 'Vạn Văn Minh' }] }
+]
+
+<Tree aria-label='Gia phả họ Vạn' items={giaPha} defaultExpanded={['loc']} onAction={(node) => open(node.id)} />
+<Tree aria-label='Mời dự giỗ' items={giaPha} selectionMode='multiple' selected={ids} onSelectedChange={setIds} />
+```
+
+- Own code, not Base UI. `TreeNode`: `id`, `label`, `children`, `icon`, `count`, `disabled`, `textValue`. `selectionMode` `single` (default) / `multiple` (Space toggles, Shift + arrows add, Ctrl / ⌘ + A) / `none`. `selected` / `defaultSelected` / `onSelectedChange`, `expanded` / `defaultExpanded` / `onExpandedChange` (arrays of `id`), `onAction` on click or Enter. Only open branches are rendered.
+
+## Stat
+
+One figure to read at a glance: a label, a big value, a line under it, an optional trend.
+
+```html
+<dl class="vui-stats">
+  <div class="vui-stat">
+    <dt class="vui-stat-label">Festival visitors</dt>
+    <dd class="vui-stat-value">12,480</dd>
+    <dd class="vui-stat-desc"><span class="vui-stat-trend" data-trend="up">Up 8%</span> on last year</dd>
+  </div>
+  <div class="vui-stat">
+    <dt class="vui-stat-label">Feast trays</dt>
+    <dd class="vui-stat-value">64</dd>
+    <dd class="vui-stat-desc"><span class="vui-stat-trend" data-trend="down">Down 4 trays</span></dd>
+  </div>
+</dl>
+```
+
+- A group is `dl.vui-stats` of `div.vui-stat`; one figure alone is `dl.vui-stat`. The group wraps when narrow (11rem per figure), dividers follow; `data-orientation="vertical"` stacks it.
+- Trend `data-trend="up" | "down" | "flat"` adds an arrow and green / red, but the words ("Up", "Down", "No change") must be in the span: colour and arrow only repeat them. When up is bad (costs), skip `data-trend` and write the words.
+- Icon: `<svg class="vui-stat-icon" aria-hidden="true">` inside the `dt`, shown at the top end.
+
+React (`npx shadcn add @vui/stat`):
+
+```tsx
+import { Stat, Stats } from '@/components/ui/stat'
+
+<Stats>
+  <Stat label='Festival visitors' value='12,480' trend='up' change='8%' trendText='Up' description='on last year' />
+</Stats>
+```
+
+- `Stat`: `label`, `value`, `description`, `icon`, `trend`, `change`, `trendText` (default Vietnamese "Tăng" / "Giảm" / "Không đổi"). Outside `Stats` it renders its own `<dl>`. `Stats` takes `orientation`.
+
+## List
+
+Rows of people or things: start (avatar, icon), title and subtitle, end (value, button).
+
+```html
+<ul class="vui-list" aria-label="The fourth generation">
+  <li class="vui-list-item">
+    <span class="vui-list-start"><span class="vui-avatar" data-hue="son" role="img" aria-label="Nguyễn Văn An">A</span></span>
+    <span class="vui-list-body"><span class="vui-list-title">Nguyễn Văn An</span><span class="vui-list-subtitle">Eldest branch</span></span>
+    <span class="vui-list-end">1948</span>
+  </li>
+  <li><a class="vui-list-item" href="/people/lan" aria-current="page">
+    <span class="vui-list-body"><span class="vui-list-title">Nguyễn Thị Lan</span></span>
+    <svg class="vui-list-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+  </a></li>
+</ul>
+```
+
+- `ul`, or `ol` when order matters. `.vui-list-item` is the row: on the `li`, or on the `a` / `button` inside it when the whole row opens something. Such a row holds no other link or button.
+- `aria-current="page"` on the current row (link, button or plain `li`): a cinnabar beam at its start. A link that can't be opened: no `href`, `role="link" aria-disabled="true"`. `data-variant="plain"`: no tray (inside a Card).
+
+React (`npx shadcn add @vui/list`):
+
+```tsx
+import { List, ListItem } from '@/components/ui/list'
+
+<List aria-label='Getting ready for Tết'>
+  <ListItem title='Wrap bánh chưng' subtitle='28th' end='40 cakes' href='/tasks/banh-chung' current />
+  <ListItem title='Clean the altar' onClick={open} />
+</List>
+```
+
+- `ListItem`: `title`, `subtitle`, `start`, `end`, `current`, `chevron` (arrow after the row); `href` → link row, `onClick` → button row, `render` for a router link; `disabled` disables a button and turns a link into an `aria-disabled` one with no `href`. `List`: `ordered`, `variant`.
+
+## Timeline
+
+Events in order, top to bottom or left to right.
+
+```html
+<ol class="vui-timeline" aria-label="Generations of the Nguyễn clan">
+  <li class="vui-timeline-item" data-status="done">
+    <span class="vui-timeline-marker" aria-hidden="true"></span>
+    <div class="vui-timeline-content">
+      <time class="vui-timeline-time">1802</time>
+      <p class="vui-timeline-title">First generation<span class="vui-sr-only">, passed</span></p>
+      <p class="vui-timeline-text">Settled in a riverside village.</p>
+    </div>
+  </li>
+  <li class="vui-timeline-item" aria-current="true">
+    <span class="vui-timeline-marker" aria-hidden="true"></span>
+    <div class="vui-timeline-content"><time class="vui-timeline-time">2026</time><p class="vui-timeline-title">Fourteenth generation</p></div>
+  </li>
+</ol>
+```
+
+- Passed `data-status="done"` (cinnabar tile and line) with hidden words after the title, since the marker is only seen; now `aria-current="true"` (tile with a ring), nothing = to come.
+- `data-align="alternate"`: content on both sides in turn, back to one side under 32rem. `data-orientation="horizontal"`: 3–6 short events sharing the width; it alternates too, and stands up as a vertical one under 32rem.
+- `<time datetime>` for dates a machine can read; lunar dates stay a `span`.
+
+React (`npx shadcn add @vui/timeline`):
+
+```tsx
+import { Timeline, TimelineItem } from '@/components/ui/timeline'
+
+<Timeline aria-label='Generations of the Nguyễn clan' align='alternate' labels={{ done: 'passed' }}>
+  <TimelineItem status='done' time='1802' dateTime='1802' title='First generation' description='Settled in a riverside village.' />
+  <TimelineItem status='current' time='2026' title='Fourteenth generation' />
+</Timeline>
+```
+
+- `Timeline`: `orientation` (`'vertical'` default, `'horizontal'`), `align` (`'start'`, `'alternate'`), `labels`. `TimelineItem`: `time` (a `<time>` with `dateTime`, else a `<span>`), `title`, `description` or children, `status` (`'done'`, `'current'`, `'upcoming'`), hidden words of a done item default to Vietnamese "đã qua": set them once with `labels={{ done }}` on `Timeline`, or per item with `statusText`.
+
+## Chat bubble
+
+One message in a conversation.
+
+```html
+<ol class="vui-chat-list" role="list" aria-label="Conversation with Nguyễn Văn An">
+  <li><div class="vui-chat">
+    <span class="vui-avatar vui-chat-avatar" data-size="sm" data-hue="son" aria-hidden="true">A</span>
+    <div class="vui-chat-header">Nguyễn Văn An <time datetime="2027-02-04T21:14">21:14</time></div>
+    <div class="vui-chat-bubble">When are we wrapping bánh chưng this year?</div>
+  </div></li>
+  <li><div class="vui-chat" data-side="end">
+    <div class="vui-chat-header">You <time datetime="2027-02-04T21:15">21:15</time></div>
+    <div class="vui-chat-bubble">The afternoon of the 28th.</div>
+    <div class="vui-chat-footer">Seen</div>
+  </div></li>
+</ol>
+```
+
+- Order inside `vui-chat`: avatar, `vui-chat-header`, `vui-chat-bubble`, `vui-chat-footer`; only the bubble is required. `data-side="end"` for the reader's own messages; sides follow the writing direction.
+- Say who speaks in words (the header, or `vui-sr-only`), and the delivery state in words in the footer; never by side, colour or ticks alone.
+- Messages arriving live: put the list in a `role="log"` region.
+- Shape: the corner by the speaker is square and the bottom line curls past it into an eave tip (đầu đao); do not add a round tail.
+
+React (`npx shadcn add @vui/chat-bubble`):
+
+```tsx
+import { ChatBubble, ChatList } from '@/components/ui/chat-bubble'
+
+<ChatList>
+  <li><ChatBubble name='Nguyễn Văn An' time='21:14' avatar={<Avatar name='Nguyễn Văn An' size='sm' decorative />}>…</ChatBubble></li>
+  <li><ChatBubble side='end' name='You' time='21:15' status='Seen'>…</ChatBubble></li>
+</ChatList>
+```
+
+## Stack
+
+A few things laid one over the next like roof tiles, the first on top.
+
+```html
+<div class="vui-stack" data-direction="end" style="--vui-stack-offset: 1rem">
+  <div class="vui-card">…</div>
+  <div class="vui-card" aria-hidden="true">…</div>
+  <div class="vui-card" aria-hidden="true">…</div>
+</div>
+```
+
+- The first child is on top; DOM and reading order stay first to last (painting uses `order`, never `z-index`).
+- `data-direction`: `down` (default), `up`, `end`, `start`: where the lower layers show. `--vui-stack-offset` (8px) is how much. Four layers show.
+- Lower layers that only hint at "more" take `aria-hidden="true"` and hold no buttons or links. Content that must be read goes in a List instead.
+- An overlapping row of avatars: `vui-avatar-group`.
+
+React (`npx shadcn add @vui/stack`):
+
+```tsx
+import { Stack } from '@/components/ui/stack'
+
+<Stack direction='end' offset='1rem'>…</Stack>
+```
+
+## Swap
+
+One button that shows one of two faces: menu / close, sound on / off.
+
+```html
+<button class="vui-swap vui-btn" data-variant="quiet" data-icon type="button" aria-pressed="false" aria-label="Mute">
+  <span class="vui-swap-off" aria-hidden="true"><!-- speaker icon --></span>
+  <span class="vui-swap-on" aria-hidden="true"><!-- muted icon --></span>
+</button>
+<label class="vui-swap">
+  <input type="checkbox" class="vui-sr-only">
+  <span class="vui-sr-only">Pin this post</span>
+  <span class="vui-swap-off" aria-hidden="true"><!-- hollow star --></span>
+  <span class="vui-swap-on" aria-hidden="true"><!-- filled star --></span>
+</label>
+```
+
+- The face follows `aria-pressed`, `aria-expanded` (menu buttons), `aria-checked`, or a checked checkbox inside a `label.vui-swap`. A script only changes the attribute.
+- The name stays the same in both states ("Mute" + `aria-pressed`), never "Mute" / "Unmute".
+- The faces differ in shape, not only colour. They fade; nothing turns or flips.
+- A labelled setting is a Switch; one of several views is a ToggleGroup.
+
+React (`npx shadcn add @vui/swap`):
+
+```tsx
+import { Swap } from '@/components/ui/swap'
+
+<Swap className='vui-btn' data-variant='quiet' data-icon label='Mute' off={<SoundIcon />} on={<MutedIcon />} onPressedChange={setMuted} />
+```
+
+## Carousel
+
+A row of slides that scrolls sideways and snaps, one at a time. It never moves by itself.
+
+```html
+<section class="vui-carousel" aria-roledescription="carousel" aria-label="Places and things">
+  <div class="vui-carousel-track" tabindex="0">
+    <div class="vui-carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 3">
+      <img src="…" alt="…">
+      <p class="vui-carousel-caption">Young rice at Mù Cang Chải. Photo: …</p>
+    </div>
+    <!-- more slides -->
+  </div>
+  <div class="vui-carousel-controls" hidden>
+    <button class="vui-btn vui-carousel-prev" data-variant="secondary" data-icon type="button" aria-label="Previous picture"><!-- ‹ icon --></button>
+    <div class="vui-carousel-dots" role="group" aria-label="Choose a picture">
+      <button class="vui-carousel-dot" type="button" aria-label="Picture 1" aria-current="true"></button>
+      <!-- one dot per slide -->
+    </div>
+    <button class="vui-btn vui-carousel-next" data-variant="secondary" data-icon type="button" aria-label="Next picture"><!-- › icon --></button>
+  </div>
+</section>
+```
+
+- Without a script it scrolls by swipe, scrollbar and arrow keys (the track has `tabindex="0"`). The controls stay `hidden` until a script wires them: buttons call `slide.scrollIntoView({ block: 'nearest', inline: 'start' })`, an `IntersectionObserver` on the track sets `aria-current="true"` on the dot in view and `aria-disabled="true"` on previous / next at the ends. The script is on the docs page.
+- Never add a timer. Name every slide "n of total". Don't put what everyone needs in a later slide.
+- `--vui-carousel-size: 80%` lets the next slide peek in; `--vui-carousel-ratio` sets the pictures' ratio (4 / 3).
+
+React (`npx shadcn add @vui/carousel`): each child is a slide; labels are Vietnamese by default.
+
+```tsx
+import { Carousel, CarouselCaption } from '@/components/ui/carousel'
+
+<Carousel label='Places and things' labels={{ previous: 'Previous picture', next: 'Next picture', pick: 'Choose a picture', slide: (n, t) => `${n} of ${t}`, dot: (n) => `Picture ${n}` }}>
+  <>
+    <img src='…' alt='…' />
+    <CarouselCaption>…</CarouselCaption>
+  </>
+  <img src='…' alt='…' />
+</Carousel>
+```
+
+## Diff
+
+Two pictures or blocks, one over the other, with a bar to drag between them. The bar is a real range input.
+
+```html
+<div class="vui-diff" style="--vui-diff: 50">
+  <div class="vui-diff-before"><img src="…" alt="…"><span class="vui-diff-label">Before</span></div>
+  <div class="vui-diff-after"><img src="…" alt="…"><span class="vui-diff-label">After</span></div>
+  <input class="vui-diff-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after the restoration">
+  <span class="vui-diff-handle" aria-hidden="true"></span>
+</div>
+<script>
+  for (const range of document.querySelectorAll('.vui-diff-range'))
+    range.addEventListener('input', () => range.parentElement.style.setProperty('--vui-diff', range.value))
+</script>
+```
+
+- Keep this order. `--vui-diff` (0–100) is how much of the before side shows; before is on the start side, and the sides swap in RTL.
+- Both sides the same size; the input needs an `aria-label` that says what is compared; each picture its own `alt`.
+
+React (`npx shadcn add @vui/diff`):
+
+```tsx
+import { Diff } from '@/components/ui/diff'
+
+<Diff label='Drag to compare before and after' before={<img src='…' alt='…' />} after={<img src='…' alt='…' />} beforeLabel='Before' afterLabel='After' />
+```
+
+## Hover gallery
+
+One frame, two to six pictures: the picture follows the pointer across the frame. Each picture has a radio, so a tap or the arrow keys choose one too. No script.
+
+```html
+<div class="vui-hover-gallery" role="radiogroup" aria-label="Photos of the communal house">
+  <input class="vui-hover-gallery-pick" type="radio" name="dinh" aria-label="Picture 1 of 3: the whole house" checked>
+  <input class="vui-hover-gallery-pick" type="radio" name="dinh" aria-label="Picture 2 of 3: the roof edge">
+  <input class="vui-hover-gallery-pick" type="radio" name="dinh" aria-label="Picture 3 of 3: the tiles">
+  <img src="…" alt="…">
+  <img src="…" alt="…">
+  <img src="…" alt="…">
+</div>
+```
+
+- All the radios first, then all the pictures, same order, one shared `name`; six at most.
+- The picked picture shows when nothing is hovered; the first when none is picked. `--vui-hover-gallery-ratio` sets the frame (4 / 3).
+- For a few pictures of one thing in a small frame; large pictures with captions go in a Carousel.
+
+React (`npx shadcn add @vui/hover-gallery`): labels are Vietnamese by default.
+
+```tsx
+import { HoverGallery } from '@/components/ui/hover-gallery'
+
+<HoverGallery label='Photos of the communal house' images={[{ src: '…', alt: '…', name: 'the whole house' }, { src: '…', alt: '…', name: 'the roof edge' }]} pickLabel={(n, total, name) => `Picture ${n} of ${total}: ${name}`} />
+```
+
+## Hover 3D
+
+A card that tilts towards the pointer, with a faint gold glint where the pointer is, like a lacquer tray tipped under a lamp. No script: nine empty zones under the card set the tilt.
+
+```html
+<div class="vui-hover-3d">
+  <article class="vui-card">…</article>
+  <span></span><span></span><span></span>
+  <span></span><span></span><span></span>
+  <span></span><span></span><span></span>
+</div>
+```
+
+- The card first, then exactly nine empty spans. Links, buttons and fields in the card still take clicks; plain text in it can't be selected with the mouse.
+- A card that is one link: make `.vui-hover-3d` itself the `<a href>`, with no other link or button inside.
+- Flat on touch screens, with reduced motion and under keyboard focus. `--vui-hover-3d-tilt` (8deg) is the largest angle. For a few cards to explore, not every card of a long list.
+
+React (`npx shadcn add @vui/hover-3d`):
+
+```tsx
+import { Hover3D } from '@/components/ui/hover-3d'
+
+<Hover3D render={<a href='/dinh-bang' />}>
+  <Card title='Đình Bảng' />
+</Hover3D>
+```
+
+## Text rotate
+
+One spot in a sentence shows its words in turn, like the paper figures of a trotting-horse lantern (đèn kéo quân). A gold roof line with curled tips runs under it.
+
+```html
+<p>The calendar reminds the family of every
+  <span class="vui-text-rotate">
+    <span class="vui-sr-only">death anniversary, wedding or Tết</span>
+    <span class="vui-text-rotate-words" aria-hidden="true"><span>death anniversary</span><span>wedding</span><span>Tết</span></span>
+  </span>.
+</p>
+```
+
+- Two to six short words; the first is kept when it stops, so put the most important first. Screen readers hear the `vui-sr-only` phrase once; never `aria-live` on it.
+- Goes round twice (`--vui-text-rotate-loops`), 2.5 s a word (`--vui-text-rotate-step`), then rests on the first; the pointer pauses it. Over 5 s: put a stop button near it that sets `data-paused` on `.vui-text-rotate` (WCAG 2.2.2). `data-loops="infinite"` needs that button.
+- Reduced motion: every word shows, split by " / ". One per screen, usually in a heading.
+
+React (`npx shadcn add @vui/text-rotate`):
+
+```tsx
+import { TextRotate } from '@/components/ui/text-rotate'
+
+<TextRotate words={['death anniversary', 'wedding', 'Tết']} label='death anniversary, wedding or Tết' paused={paused} />
+```
+
+## Aura
+
+A gold-leaf ring 2px clear of one block, with a soft glow: gold leaf showing through polished lacquer. A glint runs once along the ring when it appears and on hover or focus; still with reduced motion.
+
+```html
+<div class="vui-aura">
+  <article class="vui-card">…</article>
+</div>
+```
+
+- One per screen, the screen's single accent: not next to a large Lotus. Decoration only, never a chosen or error state.
+- Wraps one block with `--vui-mai-radius-lg` corners; the ring sits 4px outside, so the parent must not clip it. `--vui-aura-color` changes the colour (`--vui-color-gold`).
+
+React (`npx shadcn add @vui/aura`):
+
+```tsx
+import { Aura } from '@/components/ui/aura'
+
+<Aura>
+  <Card title='Family tree for life'>…</Card>
+</Aura>
+```
+
+## Avatar
+
+A photo, or the initial of a name on one of the nine hues.
+
+```html
+<span class="vui-avatar" data-size="sm" data-hue="cham" role="img" aria-label="Vạn Thị Lan">L</span>
+<span class="vui-avatar" data-hue="son" role="img" aria-label="Nguyễn Văn An">A</span>
+<span class="vui-avatar" data-size="lg" data-hue="lua" role="img" aria-label="Đặng Thị Ánh">Á</span>
+<span class="vui-avatar-group">
+  <span class="vui-avatar" data-hue="sen" role="img" aria-label="Vạn Văn Minh">M</span>
+  <span class="vui-avatar" data-hue="bich" role="img" aria-label="Vạn Văn Hùng">H</span>
+  <span class="vui-avatar" data-hue="gach" role="img" aria-label="Vạn Thị Hoa">H</span>
+  <span class="vui-avatar" data-more role="img" aria-label="and 9 others">+9</span>
+</span>
+```
+
+- The initial comes from the **given name** (the last word): Vietnamese people go by their given name, so "Nguyễn Văn An" is "A", not "N". With two letters, the family name joins: "NA".
+- The colour follows the name: the same name always gets the same hue. The 700 step of each primitive keeps white at 5.6:1 or more.
+- When the name is written right beside it, mark it `decorative` so screen readers don't read it twice.
+- Photos: `<img src="…" alt="" width="40" height="40" loading="lazy">` inside `.vui-avatar` (the name is already the frame's `aria-label`). The size is set so the page does not jump when the photo arrives.
+- Groups: a few people, then "+N".
+- Shape: eave corners (`--vui-mai-radius-md`; size `sm` uses `-sm`).
+
+React (`npx shadcn add @vui/avatar`):
+
+```tsx
+import { Avatar, AvatarGroup } from '@/components/ui/avatar'
+
+<Avatar name='Nguyễn Văn An' />
+<Avatar name='Vạn Thị Lan' src='/photos/lan.jpg' size='lg' />
+<AvatarGroup max={3} size='sm' moreLabel={(n) => `and ${n} others`}>
+  {people.map((p) => <Avatar key={p.id} name={p.name} />)}
+</AvatarGroup>
+```
+
+- A photo that fails to load falls back to the initials. Photos load lazily (`loading='lazy'`) with `width` / `height` set.
+- `size` on `AvatarGroup` (`data-size` on `.vui-avatar-group`) sizes the whole row, the "+N" tile included.
+- `Avatar` and `AvatarGroup` take the `<span>` props and `ref`; `AvatarGroup` takes one child or many.
+
+## Kbd
+
+A key on the keyboard.
+
+```html
+<span>Find a person: <kbd class="vui-kbd">Ctrl</kbd> + <kbd class="vui-kbd">K</kbd></span>
+<span>Save: <kbd class="vui-kbd"><span aria-hidden="true">⌘</span><span class="vui-sr-only">Command</span></kbd> <kbd class="vui-kbd">S</kbd></span>
+```
+
+- Use a real `<kbd>` so assistive technology knows it is a key.
+- Name keys for the person's system: Ctrl on Windows and Linux, ⌘ on macOS.
+- Symbols such as ⌘ are read out oddly: hide the symbol and add the key's name for screen readers (`<span aria-hidden="true">⌘</span><span class="vui-sr-only">Command</span>`).
+- Shape: the smallest eave corners (`--vui-mai-radius-xs`); the thicker bottom border is the key's edge.
+
+React (`npx shadcn add @vui/kbd`):
+
+```tsx
+import { Kbd } from '@/components/ui/kbd'
+
+<p>Find a person: <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd></p>
+```
+
+## Mask
+
+Cuts a picture or a block to a Mái đình shape. Put the class on the element itself or on a wrapper around a picture.
+
+```html
+<img class="vui-mask" src="…" width="160" height="160" alt="A pink lotus half open">
+<img class="vui-mask" data-shape="hoa-thi" src="…" width="160" height="160" alt="…">
+<span class="vui-avatar vui-mask" data-shape="circle" role="img" aria-label="Nguyễn Văn An">An</span>
+<span class="vui-mask" data-shape="ngoi" style="inline-size: 12rem; block-size: 8rem"><img src="…" alt="…"></span>
+```
+
+- `data-shape`: not set = eave corners; `hoa-thi` (four-petal flower, square box); `ngoi` (eave corners on top, a row of fish-scale tiles as the bottom edge); `circle`; `square`.
+- The shape is decoration: the picture keeps its `alt`. Avoid `hoa-thi` for pictures with text or a face near the edge and for an Avatar with initials only (they are cut away).
+- No other shapes (heart, star, hexagon): only shapes of the system.
+
+React (`npx shadcn add @vui/mask`):
+
+```tsx
+import { Mask } from '@/components/ui/mask'
+
+<Mask shape='hoa-thi'><img src='…' alt='…' /></Mask>
+<Mask shape='circle' render={<Avatar name='Nguyễn Văn An' />} />
+```
+
+## Mockup
+
+Frames that present something: `data-variant` = `code`, `browser`, `window`, `phone`. The bar is decoration (`aria-hidden="true"`); the body is real content and has no padding of its own.
+
+```html
+<div class="vui-mockup" data-variant="code">
+  <div class="vui-mockup-bar" aria-hidden="true"><span class="vui-mockup-title">Install</span></div>
+  <pre class="vui-mockup-body" tabindex="0" role="group" aria-label="Install commands"><code><span class="vui-mockup-line" data-prefix="$">bun add vietnam-ui</span>
+<span class="vui-mockup-line" data-prefix=">" data-highlight>Done: 1 package added</span></code></pre>
+</div>
+
+<div class="vui-mockup" data-variant="browser">
+  <div class="vui-mockup-bar" aria-hidden="true"><span class="vui-mockup-address">https://example.com</span></div>
+  <div class="vui-mockup-body">…</div>
+</div>
+
+<div class="vui-mockup" data-variant="window">
+  <div class="vui-mockup-bar" aria-hidden="true"><span class="vui-mockup-title">Title</span></div>
+  <div class="vui-mockup-body">…</div>
+</div>
+
+<div class="vui-mockup" data-variant="phone"><div class="vui-mockup-body">…</div></div>
+```
+
+- Code: keep `tabindex="0"`, `role="group"` and an `aria-label` on the `<pre>` so the keyboard can scroll a long line. The bar is optional.
+- `data-prefix` (`$`, `>`, a line number) is drawn before the line and not copied. `data-highlight` is visual only.
+- No syntax colours. The phone is 280px wide, 9:19, and scrolls inside.
+
+React (`npx shadcn add @vui/mockup`):
+
+```tsx
+import { MockupBrowser, MockupCode, MockupLine, MockupPhone, MockupWindow } from '@/components/ui/mockup'
+
+<MockupCode title='Install' label='Install commands'>
+  <MockupLine prefix='$'>bun add vietnam-ui</MockupLine>
+  <MockupLine prefix='>' highlight>Done: 1 package added</MockupLine>
+</MockupCode>
+<MockupBrowser url='https://example.com'>…</MockupBrowser>
+<MockupWindow title='Title'>…</MockupWindow>
+<MockupPhone>…</MockupPhone>
+```

@@ -1,0 +1,109 @@
+---
+// A photo of a real object with what was measured on it drawn on top: numbered
+// sample boxes, traced lines, lettered points. Coordinates are in the photo's
+// own pixels (width × height).
+interface Box { x: number; y: number; w: number; h: number; n: string }
+interface Mark { x: number; y: number; n: string }
+interface Props {
+  src: string
+  width: number
+  height: number
+  alt: string
+  boxes?: Box[]
+  paths?: string[]
+  marks?: Mark[]
+  /** Photographer, source and licence, shown under the photo. */
+  credit: string
+  href: string
+  maxWidth?: string
+}
+import { responsive } from '../images.mjs'
+
+const { src, width, height, alt, boxes = [], paths = [], marks = [], credit, href, maxWidth = '100%' } = Astro.props
+const { srcset } = await responsive(src)
+// At most the content column (Starlight's 45rem) or the figure's own max width
+const sizes = `min(${maxWidth === '100%' ? '45rem' : maxWidth}, 100vw)`
+// Strokes and labels keep the same size on screen whatever the photo's pixel size
+const u = width / 400
+---
+
+<figure class='origin-photo not-content' style={`max-width:${maxWidth}`}>
+  <div class='frame'>
+    <img src={src} srcset={srcset} sizes={sizes} width={width} height={height} alt={alt} loading='lazy' decoding='async' />
+    <svg viewBox={`0 0 ${width} ${height}`} aria-hidden='true'>
+      {
+        paths.map((d) => (
+          <>
+            <path d={d} fill='none' stroke='#000' stroke-opacity='0.55' stroke-width={u * 3.2} stroke-linecap='round' />
+            <path d={d} fill='none' stroke='#fff' stroke-width={u * 1.6} stroke-linecap='round' />
+          </>
+        ))
+      }
+      {
+        boxes.map(({ x, y, w, h, n }) => {
+          // The number sits right of the box, or left of it near the right edge
+          const cx = x + w + u * 14 > width ? x - u * 7 : x + w + u * 7
+          return (
+          <>
+            <rect x={x} y={y} width={w} height={h} fill='none' stroke='#000' stroke-opacity='0.6' stroke-width={u * 2.4} />
+            <rect x={x} y={y} width={w} height={h} fill='none' stroke='#fff' stroke-width={u * 1.1} />
+            <circle cx={cx} cy={y + h / 2} r={u * 6} fill='#fff' stroke='#000' stroke-width={u * 0.6} />
+            <text x={cx} y={y + h / 2} font-size={u * 8} text-anchor='middle' dominant-baseline='central' fill='#000'>
+              {n}
+            </text>
+          </>
+          )
+        })
+      }
+      {
+        marks.map(({ x, y, n }) => (
+          <>
+            <circle cx={x} cy={y} r={u * 7.5} fill='#fff' stroke='#000' stroke-width={u * 0.6} />
+            <text x={x} y={y} font-size={u * 9} font-weight='700' text-anchor='middle' dominant-baseline='central' fill='#000'>
+              {n}
+            </text>
+          </>
+        ))
+      }
+    </svg>
+  </div>
+  <figcaption>
+    <slot />
+    <a href={href} rel='noopener'>{credit}</a>
+  </figcaption>
+</figure>
+
+<style>
+  .origin-photo {
+    margin: 1rem 0 1.5rem;
+  }
+  .frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--vui-mai-radius-md);
+  }
+  img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+  svg {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    font-family: var(--vui-font-family-sans);
+  }
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    margin-top: 0.5rem;
+    font-size: var(--vui-font-size-small);
+    color: var(--vui-color-text-muted);
+  }
+  figcaption a {
+    color: inherit;
+  }
+</style>

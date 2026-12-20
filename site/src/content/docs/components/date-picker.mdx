@@ -1,0 +1,96 @@
+---
+title: "Date picker"
+description: "Ô nhập ngày gõ tay theo dd/mm/yyyy hoặc chọn từ lịch, một ngày hay một khoảng ngày, gửi form bằng yyyy-mm-dd."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+import ReactDemo from '../../../components/ReactDemo.astro'
+import DatePickerDemo from '../../../demos/date-picker.tsx'
+import { datePickerMarkup, datePickerScript } from '../../../date-picker-example.ts'
+
+export const hop = datePickerMarkup({ id: 'ngay-hop-ho', label: 'Ngày họp họ', hint: 'Gõ dd/mm/yyyy hoặc mở lịch. Năm nay họ họp vào mùng một Tết Bính Ngọ.', locale: 'vi', year: 2026, month: 2, day: 17, lunar: true })
+
+Người Việt đọc và viết ngày trước, tháng sau, năm cuối: "ngày 17 tháng 2 năm 2026", trên giấy tờ là `17/02/2026`. Date picker giữ đúng thứ tự ấy khi gõ, và mở ra tờ lịch của [Calendar](/components/calendar/) (số dương to, số âm nhỏ bên dưới như lịch bloc) khi cần dò ngày. Nó không có hiện vật riêng: khung là khung của [Input](/components/input/) với góc đầu đao và thanh xà ở mép dưới lấy từ [Mái đình](/origins/#mái-đình-thành-hình-dáng-component), tấm lịch nằm trong [Popover](/components/popover/). Phần cách điệu: biểu tượng trên nút là một tờ lịch có hai khoen treo, vẽ gọn lại.
+
+## Không cần JavaScript: `<input type="date">`
+
+HTML thuần dùng ô ngày của trình duyệt trong khung của Input. Lịch, bàn phím và kiểm tra `min` / `max` do trình duyệt lo, form nhận `yyyy-mm-dd`.
+
+<Preview stack code={`<div class="vui-field">
+  <label class="vui-label" for="ngay-sinh">Ngày sinh</label>
+  <input class="vui-input" type="date" id="ngay-sinh" name="ngay-sinh" min="1900-01-01" max="2026-12-31" aria-describedby="ngay-sinh-hint">
+  <div class="vui-hint" id="ngay-sinh-hint">Ngày dương lịch ghi trong giấy khai sinh.</div>
+</div>
+<div class="vui-field" data-invalid>
+  <label class="vui-label" for="ngay-cuoi">Ngày cưới <span class="vui-required" aria-hidden="true">*</span></label>
+  <input class="vui-input" type="date" id="ngay-cuoi" name="ngay-cuoi" required aria-invalid="true" aria-describedby="ngay-cuoi-hint">
+  <div class="vui-hint" id="ngay-cuoi-hint">Chọn ngày cưới để ghi vào gia phả.</div>
+</div>`} />
+
+Giới hạn của ô gốc: thứ tự ngày tháng theo ngôn ngữ của trình duyệt chứ không theo trang (máy đặt tiếng Anh Mỹ hiện `mm/dd/yyyy`), tấm lịch do trình duyệt vẽ nên không theo theme, không có âm lịch và không chọn được khoảng ngày.
+
+## Khung có lịch
+
+Khung `.vui-date-picker` chứa ô gõ và nút mở lịch; lịch nằm trong một popover gốc của trình duyệt; một `<input type="hidden">` mang giá trị `yyyy-mm-dd` cho form. Ví dụ dưới hiện một tháng và cần đoạn script ngắn đi kèm.
+
+<Preview stack code={hop.code} shown={hop.shown} script={datePickerScript} />
+
+### Lỗi, tắt
+
+<Preview stack code={`<div class="vui-field" data-invalid>
+  <label class="vui-label" for="ngay-gio">Ngày giỗ cụ tổ <span class="vui-required" aria-hidden="true">*</span></label>
+  <div class="vui-date-picker">
+    <input class="vui-date-picker-input" id="ngay-gio" inputmode="numeric" autocomplete="off" placeholder="dd/mm/yyyy" value="31/02/2026" required aria-invalid="true" aria-describedby="ngay-gio-hint">
+    <button class="vui-date-picker-trigger" type="button" aria-label="Mở lịch">
+      <span class="vui-date-picker-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+  <div class="vui-hint" id="ngay-gio-hint" role="alert">Nhập ngày theo dạng dd/mm/yyyy, ví dụ 17/02/2026.</div>
+</div>
+<div class="vui-field">
+  <label class="vui-label" for="ngay-lap">Ngày lập gia phả</label>
+  <div class="vui-date-picker">
+    <input class="vui-date-picker-input" id="ngay-lap" value="02/09/1998" disabled>
+    <button class="vui-date-picker-trigger" type="button" aria-label="Mở lịch" disabled>
+      <span class="vui-date-picker-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+</div>`} />
+
+## Hướng dẫn
+
+- Luôn có nhãn nhìn thấy. Ghi dạng ngày (`dd/mm/yyyy`) trong gợi ý; placeholder biến mất khi gõ nên không thay được gợi ý.
+- Gõ tay và chọn từ lịch phải cho cùng một giá trị. Ngày không đọc được (sai dạng, ngày không có thật như 31/02) hay nằm ngoài `min` / `max`: `aria-invalid="true"` trên ô, `data-invalid` trên `.vui-field`, và một câu nói rõ cần nhập thế nào; đừng tự sửa ngày thay người dùng.
+- Nút mở lịch có `aria-label`; popover chứa lịch là hộp thoại có tên (`aria-label="Chọn ngày"`). Mở lịch thì focus vào ngày đang chọn (không có thì hôm nay); Esc đóng lịch và trả focus về ô nhập; chọn xong một ngày cũng vậy.
+- Khoảng ngày: hai ô trong cùng khung, giữa có `<span class="vui-date-picker-separator">–</span>`; khung mang `role="group"` và `aria-labelledby` trỏ tới nhãn, mỗi ô có `aria-label` ("Từ ngày", "Đến ngày").
+- Ngày sinh hay ngày đã biết chắc: gõ nhanh hơn dò lịch, nên ô gõ luôn dùng được. Chỉ cần tháng và năm, hay ngày tháng năm tách rời: dùng [Select](/components/select/) hoặc [Number field](/components/number-field/).
+- Không chọn giờ. Cần giờ thì đặt thêm một ô `type="time"` bên cạnh.
+
+## React
+
+<ReactDemo name="date-picker">
+  <DatePickerDemo client:visible />
+</ReactDemo>
+
+```tsx
+import { DatePicker } from '@/components/ui/date-picker'
+
+<DatePicker label='Ngày họp họ' name='ngay-hop' lunar value={ngay} onValueChange={setNgay} />
+<DatePicker label='Ngày sinh' name='ngay-sinh' max={new Date()} required hint='Gõ dd/mm/yyyy hoặc mở lịch.' />
+<DatePicker mode='range' label='Thời gian về quê' startName='tu-ngay' endName='den-ngay' min={new Date()} />
+<DatePicker locale='en' label='Date of birth' name='dob' />
+```
+
+- Dựng trên [Calendar](/components/calendar/) và [Popover](/components/popover/) (Base UI). ↓ trong ô hoặc nút lịch mở lịch, focus vào ngày đang chọn; trong lịch dùng phím như Calendar; Esc đóng và trả focus về ô; chọn ngày thì lịch đóng (khoảng ngày: sau khi chọn ngày thứ hai).
+- Gõ tay: `locale='vi'` (mặc định) là `dd/mm/yyyy`; locale khác theo thứ tự của nó (`'en'` là `mm/dd/yyyy`). Nhận cả `17/2/2026`, `17-02-2026`, `17.02.2026`, tám chữ số liền `17022026` (bàn phím số trên điện thoại) và `2026-02-17` dán vào. Giá trị được nhận khi rời ô hoặc nhấn Enter.
+- Ngày sai: ô mang `aria-invalid`, câu báo lỗi hiện thay gợi ý và được đọc lên, form không gửi được cho tới khi sửa (ô ẩn không mang giá trị cũ). `error` của bạn thay cho câu có sẵn; ngày sai vẫn chặn gửi form.
+- `value` / `defaultValue` / `onValueChange`: `Date` hoặc `null` (xoá); với `mode='range'` là `{ start, end }` như Calendar, gõ ngày sau trước ngày đầu thì hai đầu đổi chỗ.
+- Form: `name` gửi `yyyy-mm-dd`; khoảng ngày dùng `startName` và `endName`.
+- `min`, `max`, `isDateDisabled`, `lunar` như Calendar; `required`, `disabled`, `readOnly`, `placeholder`.
+- `label`, `hint`, `error` như Input; `labels={{ open, clear, calendar, start, end, invalid, tooEarly, tooLate, unavailable, startMissing }}` để đổi chữ (mặc định tiếng Việt, locale khác là tiếng Anh); `calendarLabels` là `labels` của Calendar trong popover; `className` cho ô, `fieldClassName` cho khung ngoài.
+- Dùng riêng được: `parseDate('17/02/2026')`, `formatDate(date)`, `toISODate(date)`, `datePattern()`.
+
+Cài: `npx shadcn add @vui/date-picker` (kèm `@vui/calendar`, `@vui/popover`). Xem [React](/react/).
+
+<PropsTable name="date-picker" />

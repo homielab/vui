@@ -1,0 +1,96 @@
+---
+title: "Light and dark"
+description: "Men ngọc and Sơn mài, the no-flash script, Next.js, overriding and hard-coded colours."
+---
+
+import Preview from '../../../components/Preview.astro'
+
+`dist/tokens.css` defines the semantic tokens three times:
+
+1. `:root, [data-theme='light']`: Men ngọc.
+2. `[data-theme='dark']`: Sơn mài.
+3. `@media (prefers-color-scheme: dark)` when the page sets no theme: the system decides.
+
+On top, `@media (prefers-contrast: more)` raises muted text and hairlines to their strong values.
+
+A subtree can have its own theme: `<section data-theme="dark">`.
+
+<Preview code={`<div class="vui-card" style="padding:16px;max-width:260px"><span class="vui-seal" data-size="sm" aria-hidden="true"><span>1</span></span> <strong>Same markup</strong><p class="vui-card-text">Two themes, only data-theme differs.</p></div>`} />
+
+## Remember the choice, no flash
+
+Put this in `<head>`, before the page paints:
+
+```html
+<script>
+  ;(function () {
+    try {
+      var t = localStorage.getItem('vui-theme')
+      if (t !== 'light' && t !== 'dark') {
+        t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      }
+      document.documentElement.dataset.theme = t
+    } catch (e) {}
+  })()
+</script>
+```
+
+Switch with `document.documentElement.dataset.theme = 'dark'` and save `localStorage.setItem('vui-theme', 'dark')`. The `ThemeToggle` component and `setTheme` do both; `setTheme('system')` forgets the choice and follows the OS.
+
+## Next.js (App Router)
+
+```tsx title="app/layout.tsx"
+import { Alegreya, Be_Vietnam_Pro } from 'next/font/google'
+
+import { THEME_INIT_SCRIPT } from '@/lib/vui'
+import './globals.css'
+
+const sans = Be_Vietnam_Pro({ subsets: ['latin', 'vietnamese'], weight: ['400', '600'], variable: '--font-sans-vn' })
+const display = Alegreya({ subsets: ['latin', 'vietnamese'], variable: '--font-display-vn' })
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang='vi' suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className={`${sans.variable} ${display.variable}`}>{children}</body>
+    </html>
+  )
+}
+```
+
+```css title="app/globals.css"
+@layer theme, base, vui, components, utilities;
+@import 'tailwindcss';
+@import '@homielab/vui/vui.css';
+@import '@homielab/vui/patterns.css';
+@import '@homielab/vui/tailwind.css';
+
+:root {
+  --vui-font-family-sans: var(--font-sans-vn), system-ui, sans-serif;
+  --vui-font-family-display: var(--font-display-vn), Georgia, serif;
+}
+```
+
+## Overriding
+
+Vietnam UI's CSS sits in `@layer vui.base, vui.components`. Your styles outside a layer always win, no `!important` needed. To change a colour everywhere, redefine the semantic token:
+
+```css
+:root,
+[data-theme='light'] {
+  --vui-color-primary-default: var(--vui-color-cham-700);
+}
+```
+
+To try colours, corners and text size and copy the override CSS: [Customise](/en/customize/).
+
+## Hard-coded colours
+
+A hex value in a class or style does not follow the theme. In SVG drawn by code (d3 and the like), set colours with `style`, not attributes: SVG presentation attributes do not resolve `var()`.
+
+```js
+node.style('fill', 'var(--vui-color-bg-raised)') // follows the theme
+node.attr('fill', 'var(--vui-color-bg-raised)') // does not work
+```

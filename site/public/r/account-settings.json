@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "account-settings",
+  "title": "Account settings screen",
+  "description": "A warning, personal details in a fieldset, notification switches, Save and Cancel.",
+  "registryDependencies": [
+    "@vui/input",
+    "@vui/select",
+    "@vui/switch",
+    "@vui/fieldset",
+    "@vui/alert",
+    "@vui/button"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/blocks/account-settings.tsx",
+      "content": "import type { ComponentProps } from 'react'\n\nimport { Alert } from '@/registry/vui/ui/alert'\nimport { Button } from '@/registry/vui/ui/button'\nimport { Fieldset } from '@/registry/vui/ui/fieldset'\nimport { Input } from '@/registry/vui/ui/input'\nimport { Select } from '@/registry/vui/ui/select'\nimport { Switch } from '@/registry/vui/ui/switch'\n\nexport interface AccountSettingsProps extends ComponentProps<'form'> {\n  /** The address waiting to be verified; without it the warning is not shown. */\n  unverifiedEmail?: string\n}\n\nconst heading = {\n  margin: 0,\n  fontFamily: 'var(--vui-font-family-display)',\n  fontSize: 'var(--vui-font-size-title)',\n  lineHeight: 'var(--vui-font-line-height-tight)'\n}\n\n/** Account settings: a warning, personal details, notification switches, Save and Cancel. */\nexport function AccountSettings({ unverifiedEmail = 'hang.nguyen@example.com', className, style, ...props }: AccountSettingsProps) {\n  return (\n    <form\n      method='post'\n      className={className}\n      style={{ display: 'grid', gap: 'var(--vui-space-5)', inlineSize: '100%', maxInlineSize: 560, ...style }}\n      {...props}>\n      <h2 style={heading}>Cài đặt tài khoản</h2>\n      {unverifiedEmail && (\n        <Alert\n          tone='accent'\n          title='Email chưa được xác minh'\n          actions={\n            <Button variant='secondary' size='sm'>\n              Gửi lại thư xác minh\n            </Button>\n          }>\n          Mở thư gửi tới {unverifiedEmail}. Chưa xác minh thì bạn chưa nhận được lời nhắc ngày giỗ qua email.\n        </Alert>\n      )}\n      <Fieldset legend='Thông tin cá nhân'>\n        <Input label='Họ và tên' name='name' autoComplete='name' defaultValue='Nguyễn Thị Hằng' required />\n        <Input label='Email' name='email' type='email' autoComplete='email' defaultValue={unverifiedEmail} />\n        <Select label='Quê quán' name='province' placeholder='Chọn tỉnh, thành' defaultValue='Phú Thọ'>\n          <option>Phú Thọ</option>\n          <option>Hà Nội</option>\n          <option>Nghệ An</option>\n          <option>Huế</option>\n          <option>Cần Thơ</option>\n        </Select>\n      </Fieldset>\n      <Fieldset legend='Thông báo'>\n        <Switch label='Nhắc ngày giỗ trước một tuần' name='remind' defaultChecked />\n        <Switch label='Báo khi có người được thêm vào cây' name='added' defaultChecked />\n        <Switch label='Thư tổng hợp hằng tháng' name='digest' />\n      </Fieldset>\n      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--vui-space-3)' }}>\n        <Button type='submit'>Lưu thay đổi</Button>\n        <Button type='reset' variant='secondary'>\n          Huỷ\n        </Button>\n      </div>\n    </form>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

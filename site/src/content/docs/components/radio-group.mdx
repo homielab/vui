@@ -1,0 +1,66 @@
+---
+title: "Radio group"
+description: "Radio group: chọn một trong vài phương án dưới cùng một câu hỏi."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Chọn một trong vài phương án, dưới một câu hỏi.
+
+<Preview stack code={`<fieldset class="vui-fieldset" role="radiogroup" aria-labelledby="lich-legend">
+  <legend class="vui-legend" id="lich-legend">Hiển thị ngày tháng</legend>
+  <label class="vui-check"><input class="vui-radio" type="radio" name="lich" value="duong" checked> <span>Dương lịch</span></label>
+  <label class="vui-check"><input class="vui-radio" type="radio" name="lich" value="am"> <span>Âm lịch</span></label>
+  <label class="vui-check"><input class="vui-radio" type="radio" name="lich" value="ca-hai"> <span>Cả hai</span></label>
+</fieldset>`} />
+
+### Cỡ lớn
+
+`data-size="lg"` trên từng radio: vòng 24px, hoa thị lớn theo (12 → 14px) nên vẫn đúng tỉ lệ; cho màn hình cảm ứng.
+
+<Preview stack code={`<fieldset class="vui-fieldset" role="radiogroup" aria-labelledby="lich-lg-legend">
+  <legend class="vui-legend" id="lich-lg-legend">Nhắc ngày giỗ theo</legend>
+  <label class="vui-check"><input class="vui-radio" data-size="lg" type="radio" name="lich-lg" value="am" checked> <span>Âm lịch</span></label>
+  <label class="vui-check"><input class="vui-radio" data-size="lg" type="radio" name="lich-lg" value="duong"> <span>Dương lịch</span></label>
+</fieldset>`} />
+
+## Hướng dẫn
+
+- Từ 2 đến khoảng 6 phương án, nhìn thấy hết cùng lúc. Nhiều hơn thì dùng Select.
+- Luôn có `fieldset` và `legend` nêu câu hỏi.
+- Chọn sẵn phương án hợp lý nhất, trừ khi việc chọn cần người dùng cân nhắc.
+- Bàn phím: Tab vào nhóm, mũi tên đổi phương án, Space chọn. Trình duyệt tự làm khi các radio cùng `name`.
+- Dòng phụ của một phương án: bọc trong `.vui-check-item` như Checkbox. Gợi ý hay lỗi của cả nhóm: `.vui-hint` cuối `fieldset`, nối bằng `aria-describedby` trên `fieldset`; lỗi thêm `data-invalid` và `aria-invalid="true"`.
+- Bắt buộc: `required` trên từng radio và `aria-required="true"` trên `fieldset`; thêm dấu `<span class="vui-required" aria-hidden="true">*</span>` trong `legend` (React tự thêm). Nhóm có lỗi (`data-invalid` trên `fieldset`) thì mọi radio đổi viền sang màu lỗi.
+- `data-orientation="horizontal"` cho phương án ngắn (Có/Không).
+- Radio được chọn có một hoa thị (song cửa) màu đỏ son trên nền ô; chế độ tương phản cao dùng radio của hệ thống.
+
+## React
+
+```tsx
+import { RadioGroup } from '@/components/ui/radio-group'
+
+<RadioGroup
+  legend='Hiển thị ngày tháng'
+  name='calendar'
+  defaultValue='duong'
+  options={[
+    { value: 'duong', label: 'Dương lịch' },
+    { value: 'am', label: 'Âm lịch' },
+    { value: 'ca-hai', label: 'Cả hai' }
+  ]}
+  required
+  error={errors.calendar}
+/>
+```
+
+- `name` là tên trường khi gửi biểu mẫu; bỏ trống thì nhóm vẫn chạy với một tên tự sinh.
+- `value` + `onValueChange` khi cần kiểm soát (`onChange` nhận sự kiện gốc của radio vừa chọn, như ở `<input>`); chỉ `defaultValue` thì trình duyệt tự giữ và component dùng được trong server component.
+- `hint`, `error` cho cả nhóm; mỗi phương án có `hint` và `disabled` riêng. Props còn lại (`id`, `disabled` cả nhóm, `onBlur`, `ref`…) tới `<fieldset>`.
+
+`size='lg'` cho radio 24px (cả nhóm).
+
+Cài: `npx shadcn add @vui/radio-group`. Xem [React](/react/).
+
+<PropsTable name="radio-group" />

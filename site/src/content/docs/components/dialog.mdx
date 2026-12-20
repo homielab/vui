@@ -1,0 +1,104 @@
+---
+title: "Dialog"
+description: "Hộp thoại giữa màn hình, chặn phần còn lại cho tới khi người dùng trả lời."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+import ReactDemo from '../../../components/ReactDemo.astro'
+import DialogDemo from '../../../demos/dialog.tsx'
+
+Hộp thoại giữa màn hình, chặn phần còn lại cho tới khi người dùng trả lời.
+
+<Preview stack code={`<div class="vui-dialog" role="dialog" aria-labelledby="dlg-t" aria-describedby="dlg-d" style="width:100%">
+  <h2 class="vui-dialog-title" id="dlg-t">Xoá Vạn Văn Minh khỏi cây?</h2>
+  <p class="vui-dialog-text" id="dlg-d">2 người con và 5 người cháu sẽ được chuyển lên đời trên. Bạn có thể khôi phục trong 30 ngày.</p>
+  <div class="vui-dialog-actions"><button class="vui-btn" data-variant="secondary" type="button">Giữ lại</button><button class="vui-btn" data-variant="danger" type="button">Xoá thành viên</button></div>
+  <button class="vui-btn vui-dialog-close" data-variant="quiet" data-size="sm" data-icon type="button" aria-label="Đóng"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+</div>`} />
+
+Bản chạy thật, bằng `<dialog>` gốc của trình duyệt:
+
+<Preview code={`<button class="vui-btn" data-variant="secondary" type="button" onclick="this.nextElementSibling.showModal()">Mở hộp thoại</button>
+<dialog class="vui-dialog" closedby="any" aria-labelledby="dlg-live" aria-describedby="dlg-live-d">
+  <h2 class="vui-dialog-title" id="dlg-live">Đổi tên dòng họ</h2>
+  <p class="vui-dialog-text" id="dlg-live-d">Tên mới hiện ở đầu cây gia phả và trên mọi bản in.</p>
+  <form method="dialog" class="vui-dialog-actions"><button class="vui-btn" data-variant="secondary">Huỷ</button><button class="vui-btn" data-variant="primary">Lưu tên</button></form>
+  <form method="dialog"><button class="vui-btn vui-dialog-close" data-variant="quiet" data-size="sm" data-icon aria-label="Đóng"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></form>
+</dialog>`} />
+
+## Hộp thoại cảnh báo
+
+Xoá hay một bước không hoàn tác được thì hỏi bằng `role="alertdialog"`: trình đọc màn hình báo đây là cảnh báo và đọc ngay phần mô tả. Bấm ra ngoài không đóng và không có nút đóng ở góc: người dùng phải chọn một câu trả lời. Focus bắt đầu ở nút an toàn.
+
+<Preview code={`<button class="vui-btn" data-variant="danger" type="button" onclick="this.nextElementSibling.showModal()">Xoá gia phả</button>
+<dialog class="vui-dialog" role="alertdialog" aria-labelledby="adlg-t" aria-describedby="adlg-d">
+  <h2 class="vui-dialog-title" id="adlg-t">Xoá gia phả họ Vạn?</h2>
+  <p class="vui-dialog-text" id="adlg-d">Toàn bộ 128 thành viên và ảnh sẽ bị xoá vĩnh viễn. Không thể hoàn tác.</p>
+  <form method="dialog" class="vui-dialog-actions"><button class="vui-btn" data-variant="secondary" autofocus>Giữ lại</button><button class="vui-btn" data-variant="danger" value="remove">Xoá gia phả</button></form>
+</dialog>`} />
+
+- `<dialog>` gốc: `role="alertdialog"`, không có `closedby` (chỉ Esc và các nút đóng được), bắt buộc có `aria-describedby`, và `autofocus` trên nút an toàn.
+- Câu trả lời an toàn đứng trước và nhận focus, để lỡ tay nhấn Enter thì dữ liệu vẫn còn; Esc cũng là câu trả lời đó.
+- Chỉ dùng cho việc không hoàn tác được. Hoàn tác được thì cứ làm rồi đưa nút hoàn tác trong Toast.
+
+## Hướng dẫn
+
+- Chỉ khi cần người dùng quyết định ngay (xác nhận xoá, nhập vài trường ngắn). Nội dung dài hay không gấp: dùng trang riêng hoặc Drawer.
+- Tiêu đề là câu hỏi hoặc việc cần làm. Nút nói rõ việc ("Xoá thành viên"), không "OK".
+- Nút chính ở bên phải cuối; trên điện thoại các nút xếp lên trên nút chính.
+- Focus vào hộp thoại khi mở, quay về nút mở khi đóng. Esc và nút đóng luôn hoạt động.
+- `<dialog>` gốc với `showModal()`: tên từ `aria-labelledby` (tiêu đề), mô tả từ `aria-describedby`; `closedby="any"` để bấm ra nền cũng đóng (trình duyệt chưa hỗ trợ thì vẫn còn Esc và nút đóng). Trang phía sau không cuộn khi hộp thoại mở; hộp thoại mờ dần khi mở và khi đóng.
+- Tự dựng bằng `role="dialog"` thay cho `<dialog>`: thêm `aria-modal="true"`, giữ focus bên trong và khoá cuộn trang bằng script. Ví dụ tĩnh ở trên không có `aria-modal` vì nó nằm giữa trang tài liệu.
+- Nút đóng đặt cuối trong DOM: focus đầu tiên rơi vào nội dung và nút trả lời, nút đóng ở góc chỉ là lối tắt.
+- Bản React (Base UI Dialog) dùng cùng class. Popover, menu, tooltip mở bên trong luôn nằm trên hộp thoại (token `--vui-layer-*`).
+- Hình dáng: góc đầu đao lớn (`--vui-mai-radius-lg`) và đường mái đỏ son giữa mép trên; đệm trên thêm 14px để đường mái không đè lên tiêu đề hay nút đóng.
+
+## React
+
+<ReactDemo name="dialog">
+  <DialogDemo client:visible />
+</ReactDemo>
+
+```tsx
+import { Button } from '@/components/ui/button'
+import { Dialog, DialogActions, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
+
+<Dialog>
+  <DialogTrigger render={<Button variant='danger'>Xoá thành viên</Button>} />
+  <DialogContent>
+    <DialogTitle>Xoá Vạn Văn Minh khỏi cây?</DialogTitle>
+    <DialogDescription>2 người con và 5 người cháu sẽ được chuyển lên đời trên.</DialogDescription>
+    <DialogActions>
+      <DialogClose render={<Button variant='secondary'>Giữ lại</Button>} />
+      <Button variant='danger' onClick={remove}>Xoá thành viên</Button>
+    </DialogActions>
+  </DialogContent>
+</Dialog>
+```
+
+- Luôn có `DialogTitle`; `DialogDescription` không bắt buộc.
+- `DialogTrigger` và `DialogClose` nhận nút của bạn qua `render`.
+- Nhãn mặc định là tiếng Việt: `closeLabel` đổi tên nút đóng (mặc định "Đóng"), `null` để bỏ nút. `DialogActions` nhận mọi props của `<div>`.
+
+Hộp thoại cảnh báo (Base UI AlertDialog) nằm cùng file. Không có nút đóng, bấm ra ngoài không đóng; nút đầu tiên trong `AlertDialogActions` nhận focus nên đặt câu trả lời an toàn ở đó:
+
+```tsx
+import { AlertDialog, AlertDialogActions, AlertDialogClose, AlertDialogContent, AlertDialogDescription, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/dialog'
+
+<AlertDialog>
+  <AlertDialogTrigger render={<Button variant='danger'>Xoá gia phả</Button>} />
+  <AlertDialogContent>
+    <AlertDialogTitle>Xoá gia phả họ Vạn?</AlertDialogTitle>
+    <AlertDialogDescription>Toàn bộ 128 thành viên và ảnh sẽ bị xoá vĩnh viễn.</AlertDialogDescription>
+    <AlertDialogActions>
+      <AlertDialogClose render={<Button variant='secondary'>Giữ lại</Button>} />
+      <AlertDialogClose render={<Button variant='danger' onClick={remove}>Xoá gia phả</Button>} />
+    </AlertDialogActions>
+  </AlertDialogContent>
+</AlertDialog>
+```
+
+Cài: `npx shadcn add @vui/dialog`. Xem [React](/react/).
+
+<PropsTable name="dialog" />

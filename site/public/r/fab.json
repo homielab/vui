@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "fab",
+  "title": "FAB",
+  "description": "A floating action button, alone or opening a speed dial of actions.",
+  "registryDependencies": [
+    "@vui/vui-lib"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/fab.tsx",
+      "content": "'use client'\n\nimport { createContext, useContext, useId, type ComponentProps, type ReactNode } from 'react'\n\nimport { cx } from '@/registry/vui/lib/vui'\n\nconst ActionsContext = createContext<string | undefined>(undefined)\n\nconst PLUS = (\n  <svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2.2' strokeLinecap='round' aria-hidden='true'>\n    <path d='M12 5v14M5 12h14' />\n  </svg>\n)\n\nexport interface FabProps extends Omit<ComponentProps<'button'>, 'children'> {\n  /** What the button does, for screen readers (and seen, with showLabel). */\n  label: string\n  /** Default: a plus. */\n  icon?: ReactNode\n  /** Show the label next to the icon (an extended FAB). */\n  showLabel?: boolean\n  /** FabAction items: with them the button opens a speed dial instead of acting itself. */\n  children?: ReactNode\n  /** For the wrapper that places the button; className goes to the button. */\n  wrapClassName?: string\n}\n\n/**\n * The floating action button: the one thing people do most on this screen. Render it last in\n * the page (before the Dock when there is one): it is sticky, so it floats over the page and\n * rests after the last line. With FabAction children it opens them (a native popover: Esc\n * closes and gives focus back to the button).\n */\nexport function Fab({ label, icon = PLUS, showLabel = false, children, className, wrapClassName, ...props }: FabProps) {\n  const id = useId()\n  const dial = children != null && children !== false\n  return (\n    <div className={cx('vui-fab', wrapClassName)}>\n      <button\n        type='button'\n        aria-label={showLabel ? undefined : label}\n        popoverTarget={dial ? id : undefined}\n        className={cx('vui-btn vui-fab-trigger', className)}\n        data-variant='primary'\n        data-icon={showLabel ? undefined : ''}\n        {...props}>\n        {icon}\n        {showLabel && label}\n      </button>\n      {dial && (\n        <div className='vui-fab-actions' id={id} popover='auto' role='group' aria-label={label}>\n          <ActionsContext.Provider value={id}>{children}</ActionsContext.Provider>\n        </div>\n      )}\n    </div>\n  )\n}\n\nexport interface FabActionProps extends ComponentProps<'button'> {\n  /** Seen next to the words; hidden from screen readers. */\n  icon: ReactNode\n}\n\n/** One action of the speed dial: its words (children) and an icon. Choosing it closes the dial. */\nexport function FabAction({ icon, className, children, ...props }: FabActionProps) {\n  const dial = useContext(ActionsContext)\n  return (\n    <button type='button' popoverTarget={dial} popoverTargetAction='hide' className={cx('vui-fab-action', className)} {...props}>\n      <span className='vui-fab-label'>{children}</span>\n      <span className='vui-fab-icon' aria-hidden='true'>\n        {icon}\n      </span>\n    </button>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

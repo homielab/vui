@@ -1,0 +1,113 @@
+---
+title: "Installation"
+description: "Install Vietnam UI and use it with CSS, Tailwind or React."
+---
+
+import { Tabs, TabItem, Steps, Aside } from '@astrojs/starlight/components'
+import CssSizes from '../../../components/CssSizes.astro'
+
+Vietnam UI (`vui`) ships tokens, CSS, a Tailwind theme, motifs and React components. Take what you need.
+
+<Aside type="note">Vietnam UI is not on npm yet: install it from GitHub. Add `#<tag>` (for example `#v0.3.0`) to pin a release.</Aside>
+
+## Install
+
+```sh
+npm install github:homielab/vui
+```
+
+The `prepare` script builds `dist/` on install.
+
+## Use
+
+<Tabs syncKey="stack">
+<TabItem label="Tailwind CSS v4">
+
+```css
+/* app.css: declare the layer order first, so Tailwind utilities win over VUI */
+@layer theme, base, vui, components, utilities;
+@import 'tailwindcss';
+@import '@homielab/vui/vui.css';
+@import '@homielab/vui/patterns.css';
+@import '@homielab/vui/tailwind.css';
+```
+
+```html
+<main class="bg-canvas text-ink">
+  <a class="vui-btn" data-variant="primary" href="/gia-pha">View the family tree</a>
+  <p class="text-ink-muted">Updated yesterday</p>
+</main>
+```
+
+</TabItem>
+<TabItem label="CSS">
+
+```html
+<link rel="stylesheet" href="/node_modules/@homielab/vui/dist/vui.css" />
+<link rel="stylesheet" href="/node_modules/@homielab/vui/dist/patterns.css" />
+
+<button class="vui-btn" data-variant="primary">Save changes</button>
+```
+
+</TabItem>
+<TabItem label="React">
+
+```sh
+npx shadcn add @vui/button @vui/seal @vui/lotus
+```
+
+Set up the `@vui` registry: see [React](/en/react/).
+
+</TabItem>
+</Tabs>
+
+## Only the components you use
+
+`vui.css` holds every component. A page that uses only a few can import `tokens.css`, `base.css` (leave it out if the page has its own type and background, as with `components.css`) and then one file per component from `components/`, named like the component's page:
+
+```css
+@import '@homielab/vui/tokens.css';
+@import '@homielab/vui/base.css';
+@import '@homielab/vui/components/button.css';
+@import '@homielab/vui/components/input.css';
+@import '@homielab/vui/components/dialog.css';
+```
+
+Each file imports what it needs (`dialog.css` brings `button.css`; files starting with `_` are shared parts), so the order of the lines doesn't matter and the result looks exactly like `vui.css`. Vite, PostCSS and Lightning CSS take the shared parts once; Tailwind CSS v4 and plain `<link>` tags repeat them, which still looks right and adds almost nothing after gzip. Motifs are in `patterns.css`. React components (`@vui`) don't change: import the CSS of the components you added.
+
+<details>
+<summary>Size of each file</summary>
+
+<CssSizes lang="en" />
+
+</details>
+
+## Font
+
+Vietnam UI names its fonts but does not download them, so it works offline and in extensions.
+
+```sh
+npm install @fontsource/be-vietnam-pro @fontsource-variable/alegreya
+```
+
+```js
+import '@fontsource/be-vietnam-pro/400.css'
+import '@fontsource/be-vietnam-pro/600.css'
+import '@fontsource-variable/alegreya'
+```
+
+In Next.js use `next/font/google`: see [Light and dark](/en/theming/#nextjs-app-router).
+
+## Light and dark
+
+<Steps>
+
+1. Add the init script to `<head>` so the wrong theme never flashes. The code is on [Light and dark](/en/theming/).
+2. Switch with `document.documentElement.dataset.theme = 'dark'`, or use the `ThemeToggle` component.
+
+</Steps>
+
+## Next
+
+- Read the [Principles](/en/principles/) before designing.
+- See [Colours](/en/colors/) and [Tokens](/en/tokens/).

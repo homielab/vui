@@ -1,0 +1,87 @@
+  /* Scroll area: a box that scrolls, with thin bars in the theme's colours.
+     Plain HTML is the box itself, with the browser's own bars coloured; give it a name and
+     tabindex so the keyboard can scroll it too:
+     <div class="vui-scroll-area" role="region" aria-label="Danh sách con cháu" tabindex="0"
+          style="--vui-scroll-area-max: 16rem">…</div>
+     React (Base UI) hides the browser's bars and draws its own: .vui-scroll-area-viewport scrolls,
+     .vui-scroll-area-bar[data-orientation] holds a .vui-scroll-area-thumb. */
+  .vui-scroll-area {
+    position: relative;
+    box-sizing: border-box;
+    max-block-size: var(--vui-scroll-area-max, 100%);
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--vui-color-border-default);
+    border-radius: var(--vui-mai-radius-md);
+    background: var(--vui-color-bg-raised);
+    scrollbar-width: thin;
+    scrollbar-color: var(--vui-color-border-strong) transparent;
+    --vui-focus-gap: var(--vui-color-bg-raised);
+  }
+  .vui-scroll-area:focus-visible,
+  .vui-scroll-area:has(> .vui-scroll-area-viewport:focus-visible) {
+    outline: 2px solid var(--vui-color-focus);
+    outline-offset: 2px;
+  }
+  /* React: the root only frames; the viewport scrolls */
+  .vui-scroll-area:has(> .vui-scroll-area-viewport) {
+    display: flex;
+    overflow: hidden;
+  }
+  .vui-scroll-area-viewport {
+    flex: 1;
+    max-block-size: var(--vui-scroll-area-max, 100%);
+    overscroll-behavior: contain;
+    outline: 0;
+  }
+  .vui-scroll-area-bar {
+    display: flex;
+    padding: 2px;
+    opacity: 0;
+    transition: opacity var(--vui-duration-normal) ease;
+    user-select: none;
+    touch-action: none;
+  }
+  .vui-scroll-area-bar[data-orientation='vertical'] {
+    inline-size: 10px;
+    box-sizing: border-box;
+  }
+  .vui-scroll-area-bar[data-orientation='horizontal'] {
+    block-size: 10px;
+    box-sizing: border-box;
+  }
+  /* Shown while there is something to scroll and the pointer is on it, or it is scrolling */
+  .vui-scroll-area-bar:is([data-hovering], [data-scrolling]) {
+    opacity: 1;
+  }
+  .vui-scroll-area-thumb {
+    flex: 1;
+    border-radius: var(--vui-radius-pill);
+    background: var(--vui-color-border-strong);
+  }
+  .vui-scroll-area-thumb[data-orientation='vertical'] {
+    block-size: var(--scroll-area-thumb-height);
+  }
+  .vui-scroll-area-thumb[data-orientation='horizontal'] {
+    inline-size: var(--scroll-area-thumb-width);
+  }
+  .vui-scroll-area-bar:hover .vui-scroll-area-thumb,
+  .vui-scroll-area-thumb:active {
+    background: var(--vui-color-primary-default);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .vui-scroll-area-bar {
+      transition: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .vui-scroll-area {
+      scrollbar-color: auto;
+    }
+    .vui-scroll-area-bar {
+      opacity: 1;
+    }
+    .vui-scroll-area-thumb {
+      background: CanvasText;
+    }
+  }

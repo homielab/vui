@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "link",
+  "title": "Link",
+  "description": "A link in running text, underlined, with a render prop for your router.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@vui/vui-lib"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/link.tsx",
+      "content": "'use client'\n\nimport { mergeProps } from '@base-ui/react/merge-props'\nimport { useRender } from '@base-ui/react/use-render'\n\nimport { cx, type WithClassName } from '@/registry/vui/lib/vui'\n\nexport type LinkProps = WithClassName<useRender.ComponentProps<'a'>>\n\n/**\n * A link in running text: underlined, lotus pink once visited. Renders an <a>; to go\n * through your router, pass its link as render: <Link render={<NextLink href='/ho-van' />}>.\n */\nexport function Link({ render, className, ...props }: LinkProps) {\n  return useRender({\n    defaultTagName: 'a',\n    render,\n    props: mergeProps<'a'>({ className: cx('vui-link', className) }, props)\n  })\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

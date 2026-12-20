@@ -1,0 +1,90 @@
+/* @requires _field */
+  /* Select: a native <select>, so phones show their own picker.
+     <div class="vui-select-wrap"><select class="vui-select">…</select></div>
+     The wrap draws the chevron (a mask, so it takes the theme's colour); without the
+     wrap the select keeps the browser's own arrow. */
+  .vui-select-wrap {
+    position: relative;
+    display: grid;
+  }
+  .vui-select-wrap::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: var(--vui-space-3);
+    inline-size: 16px;
+    block-size: 16px;
+    translate: 0 -50%;
+    background: var(--vui-color-text-muted);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    pointer-events: none;
+  }
+  .vui-select {
+    box-sizing: border-box;
+    min-block-size: var(--vui-size-control-md);
+    padding-block: 0;
+    padding-inline: var(--vui-space-3);
+    border: 1px solid var(--vui-color-border-strong);
+    border-block-end-width: 2px;
+    border-radius: var(--vui-mai-radius-md);
+    background: var(--vui-color-bg-raised);
+    color: var(--vui-color-text-default);
+    font: inherit;
+    cursor: pointer;
+  }
+  .vui-select-wrap > .vui-select {
+    appearance: none;
+    padding-inline-end: calc(var(--vui-space-3) + 20px);
+  }
+  /* Large: data-size="lg" on the select; the chevron moves in with the padding */
+  .vui-select[data-size='lg'] {
+    min-block-size: var(--vui-size-control-lg);
+    padding-inline: var(--vui-space-4);
+    font-size: var(--vui-font-size-body-lg);
+  }
+  .vui-select-wrap > .vui-select[data-size='lg'] {
+    padding-inline-end: calc(var(--vui-space-4) + 20px);
+  }
+  .vui-select-wrap:has(> .vui-select[data-size='lg'])::after {
+    inset-inline-end: var(--vui-space-4);
+  }
+  .vui-select:focus-visible {
+    outline: 2px solid var(--vui-color-focus);
+    outline-offset: 0;
+    border-color: var(--vui-color-focus);
+  }
+  .vui-select:disabled {
+    border-color: var(--vui-color-border-default);
+    border-style: dashed;
+    background: var(--vui-color-bg-sunken);
+    color: var(--vui-color-text-muted);
+    cursor: not-allowed;
+  }
+  .vui-select-wrap:has(:disabled)::after {
+    opacity: 0.5;
+  }
+  .vui-field[data-invalid] .vui-select,
+  .vui-select[aria-invalid='true'],
+  .vui-select:user-invalid {
+    border-color: var(--vui-color-danger-default);
+  }
+  .vui-select option {
+    background: var(--vui-color-bg-raised);
+    color: var(--vui-color-text-default);
+  }
+  /* Forced colours: the browser's own select, arrow included */
+  @media (forced-colors: active) {
+    .vui-select-wrap > .vui-select {
+      appearance: auto;
+      padding-inline-end: var(--vui-space-3);
+    }
+    .vui-select-wrap::after {
+      display: none;
+    }
+    .vui-field[data-invalid] .vui-select,
+    .vui-select[aria-invalid='true'],
+    .vui-select:user-invalid {
+      border-width: 2px;
+    }
+  }

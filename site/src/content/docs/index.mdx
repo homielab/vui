@@ -1,0 +1,56 @@
+---
+title: "Hồn Việt trong từng điểm ảnh"
+description: "Hồn Việt trong từng điểm ảnh. Hệ thiết kế từ gốm men ngọc, sơn mài và hoa sen."
+template: splash
+hero:
+  title: Vietnam UI
+  tagline: Hồn Việt trong từng điểm ảnh. Hệ thiết kế từ gốm men ngọc, sơn mài và hoa sen, cho web, app và editor.
+  actions:
+    - text: Bắt đầu
+      link: /getting-started/
+      icon: right-arrow
+    - text: Xem thành phần
+      link: /components/button/
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components'
+import HueArt from '../../components/HueArt.astro'
+import StoryStrip from '../../components/StoryStrip.astro'
+
+## Bắt đầu từ những thứ có thật
+
+Mỗi màu, mỗi góc bo, mỗi họa tiết của Vietnam UI đều lấy từ một hiện vật hay một cảnh có thật, được đo trên ảnh rồi chuyển dần thành token. [Đọc câu chuyện](/origins/).
+
+<StoryStrip lang='vi' />
+
+<CardGrid>
+  <Card title="Hai chế độ, một bộ token" icon="seti:css">
+    **Men ngọc** (sáng) lấy màu gốm thời Lý, **Sơn mài** (tối) lấy đen sơn then và vàng thếp. Mọi thành phần tự đổi theo `data-theme`.
+  </Card>
+  <Card title="Dấu ấn riêng" icon="star">
+    Hoa sen làm điểm nhấn, con triện đỏ son làm dấu lặp lại, đường chỉ vàng khung tiêu đề.
+  </Card>
+  <Card title="Dùng ở mọi nơi" icon="puzzle">
+    CSS thuần, Tailwind v4, component React qua shadcn, token DTCG cho app native, theme VS Code, Zed và terminal.
+  </Card>
+  <Card title="Dễ đọc cho mọi người" icon="approve-check">
+    Mọi cặp chữ và nền đạt WCAG 2.2 AA ở cả hai chế độ, được kiểm tra tự động. Hỗ trợ giảm chuyển động và chế độ tương phản cao.
+  </Card>
+</CardGrid>
+
+## Chín sắc màu, chín câu chuyện
+
+<div class="not-content vui-hue-grid">
+  <figure><HueArt hue="ngoc" /><figcaption>Men ngọc</figcaption></figure>
+  <figure><HueArt hue="then" /><figcaption>Sơn then</figcaption></figure>
+  <figure><HueArt hue="son" /><figcaption>Đỏ son</figcaption></figure>
+  <figure><HueArt hue="vang" /><figcaption>Vàng thếp</figcaption></figure>
+  <figure><HueArt hue="lua" /><figcaption>Xanh lúa</figcaption></figure>
+  <figure><HueArt hue="cham" /><figcaption>Chàm</figcaption></figure>
+  <figure><HueArt hue="sen" /><figcaption>Hồng sen</figcaption></figure>
+  <figure><HueArt hue="gach" /><figcaption>Gạch nung</figcaption></figure>
+  <figure><HueArt hue="bich" /><figcaption>Ngọc bích</figcaption></figure>
+</div>
+
+[Câu chuyện từng màu](/origins/) · [Xem bảng màu đầy đủ](/colors/)

@@ -1,0 +1,62 @@
+/* @requires button */
+  /* Swap: one control that shows one of two faces (menu / close, sound on / off).
+     A button that is pressed or not; add the Button classes for its look:
+     <button class="vui-swap vui-btn" data-variant="quiet" data-icon type="button" aria-pressed="false" aria-label="Tắt tiếng">
+       <span class="vui-swap-off" aria-hidden="true">…</span>
+       <span class="vui-swap-on" aria-hidden="true">…</span>
+     </button>
+     Also follows aria-expanded (a menu button) and aria-checked. Or a checkbox in a label:
+     <label class="vui-swap"><input type="checkbox" class="vui-sr-only"> … the two faces … </label>
+     The faces fade into each other; nothing turns or flips. */
+  .vui-swap {
+    display: inline-grid;
+    place-items: center;
+  }
+  label.vui-swap {
+    position: relative;
+    min-inline-size: 24px;
+    min-block-size: 24px;
+    border-radius: var(--vui-mai-radius-sm);
+    cursor: pointer;
+  }
+  label.vui-swap:has(> input:focus-visible) {
+    box-shadow:
+      0 0 0 2px var(--vui-focus-gap),
+      0 0 0 4px var(--vui-color-focus);
+  }
+  label.vui-swap:has(> input:disabled) {
+    cursor: not-allowed;
+    color: var(--vui-color-text-muted);
+  }
+  .vui-swap > .vui-swap-on,
+  .vui-swap > .vui-swap-off {
+    grid-area: 1 / 1;
+    display: inline-grid;
+    place-items: center;
+    transition:
+      opacity var(--vui-duration-fast) ease-out,
+      visibility var(--vui-duration-fast);
+  }
+  /* The face not shown is also hidden from screen readers */
+  .vui-swap > .vui-swap-on,
+  .vui-swap:is([aria-pressed='true'], [aria-expanded='true'], [aria-checked='true'], :has(> input:checked)) > .vui-swap-off {
+    visibility: hidden;
+    opacity: 0;
+  }
+  .vui-swap:is([aria-pressed='true'], [aria-expanded='true'], [aria-checked='true'], :has(> input:checked)) > .vui-swap-on {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vui-swap > .vui-swap-on,
+    .vui-swap > .vui-swap-off {
+      transition: none;
+    }
+  }
+  @media (forced-colors: active) {
+    label.vui-swap:has(> input:focus-visible) {
+      outline: 2px solid Highlight;
+      outline-offset: 2px;
+    }
+  }

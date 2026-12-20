@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radial-progress",
+  "title": "Radial progress",
+  "description": "A ring that fills with progress, the value in the middle; a real progressbar.",
+  "registryDependencies": [
+    "@vui/vui-lib"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/radial-progress.tsx",
+      "content": "import type { ComponentProps, CSSProperties, ReactNode } from 'react'\n\nimport { cx } from '@/registry/vui/lib/vui'\n\nexport interface RadialProgressProps extends Omit<ComponentProps<'div'>, 'children'> {\n  value: number\n  max?: number\n  /** Screen-reader name, e.g. 'Chép gia phả'. Or use aria-labelledby. */\n  label?: string\n  size?: 'sm' | 'md' | 'lg'\n  tone?: 'primary' | 'success'\n  /** In the middle; defaults to the percentage. */\n  children?: ReactNode\n  /** Read instead of the number, e.g. '7 trên 10 chi'. */\n  valueText?: string\n}\n\n/** A ring that fills with progress and shows the value in the middle. It does not turn: for waiting, use Spinner. */\nexport function RadialProgress({\n  value,\n  max = 100,\n  label,\n  size = 'md',\n  tone = 'primary',\n  valueText,\n  className,\n  style,\n  children,\n  ...props\n}: RadialProgressProps) {\n  const clamped = Math.min(Math.max(value, 0), max)\n  const percent = max > 0 ? (clamped / max) * 100 : 0\n  return (\n    <div\n      role='progressbar'\n      aria-label={label}\n      aria-valuenow={clamped}\n      aria-valuemin={0}\n      aria-valuemax={max}\n      aria-valuetext={valueText}\n      className={cx('vui-radial-progress', className)}\n      data-size={size === 'md' ? undefined : size}\n      data-tone={tone === 'success' ? 'success' : undefined}\n      style={{ '--vui-value': percent, ...style } as CSSProperties}\n      {...props}>\n      {children ?? `${Math.round(percent)}%`}\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

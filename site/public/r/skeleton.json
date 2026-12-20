@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton",
+  "title": "Skeleton",
+  "description": "The shape of content on its way.",
+  "registryDependencies": [
+    "@vui/vui-lib"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/skeleton.tsx",
+      "content": "import type { ComponentProps, CSSProperties } from 'react'\n\nimport { cx } from '@/registry/vui/lib/vui'\n\nexport interface SkeletonProps extends ComponentProps<'span'> {\n  shape?: 'block' | 'text' | 'circle'\n  width?: CSSProperties['width']\n  /** Height of the block, or of each line. */\n  height?: CSSProperties['height']\n  /** Text lines to draw (shape=\"text\"); the last one is shorter. */\n  lines?: number\n}\n\n/**\n * The shape of content on its way. Hidden from screen readers: put aria-busy=\"true\" and a\n * vui-sr-only \"Đang tải…\" on the region that is loading.\n */\nexport function Skeleton({ shape = 'block', width, height, lines = 1, className, style, ...props }: SkeletonProps) {\n  if (shape === 'text' && lines > 1) {\n    return (\n      <span aria-hidden='true' className={cx('vui-skeleton-lines', className)} style={style} {...props}>\n        {Array.from({ length: lines }, (_, i) => (\n          <span key={i} className='vui-skeleton' data-shape='text' style={{ width: i === lines - 1 ? '60%' : width, height }} />\n        ))}\n      </span>\n    )\n  }\n  return (\n    <span\n      aria-hidden='true'\n      className={cx('vui-skeleton', className)}\n      data-shape={shape === 'block' ? undefined : shape}\n      style={{ width, height, ...style }}\n      {...props}\n    />\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

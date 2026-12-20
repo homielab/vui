@@ -1,0 +1,44 @@
+---
+title: "Switch"
+description: "Switch turns a setting on or off that applies at once, with no Save button."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+On/off for settings that apply at once.
+
+<Preview code={`<label class="vui-switch-label"><input class="vui-switch" type="checkbox" role="switch" checked /> Tự động cập nhật</label>
+<label class="vui-switch-label"><input class="vui-switch" type="checkbox" role="switch" /> Nhắc ngày giỗ</label>
+<label class="vui-switch-label"><input class="vui-switch" type="checkbox" role="switch" disabled /> Đồng bộ ảnh (sắp có)</label>`} />
+
+### Large
+
+`data-size="lg"` on the switch: 52 × 28px with a 22px knob, the hoa thị grown in step; for touch screens.
+
+<Preview code={`<label class="vui-switch-label"><input class="vui-switch" data-size="lg" type="checkbox" role="switch" checked /> Tự động cập nhật</label>
+<label class="vui-switch-label"><input class="vui-switch" data-size="lg" type="checkbox" role="switch" /> Nhắc ngày giỗ</label>`} />
+
+## Guidelines
+
+- On: rice-green track. Off: `border-strong` track (3:1).
+- A native checkbox with `role="switch"`: Space toggles it, no script needed; the state is `checked` (no `aria-checked`). The label wraps it, so it is clickable.
+- In a form it sends `name=on` when on and nothing when off, like any checkbox.
+- No Save button. If the change needs saving, use a checkbox.
+- Styled for Windows high contrast too.
+- The track has eave corners; when on, the knob opens into a hoa thị. High-contrast modes keep a round knob.
+
+## React
+
+```tsx
+import { Switch } from '@/components/ui/switch'
+
+<Switch label='Nhắc ngày giỗ' name='reminders' defaultChecked />
+<Switch label='Tự động cập nhật' checked={auto} onCheckedChange={setAuto} />
+```
+
+`size='lg'` for the 52 × 28px switch. `hint` adds a line of description under the label, `error` replaces it with an error that is read out (as on Checkbox); `aria-invalid` draws the error ring around the switch.
+
+Install: `npx shadcn add @vui/switch`. See [React](/en/react/).
+
+<PropsTable name="switch" lang="en" />

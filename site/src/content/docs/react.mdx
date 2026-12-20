@@ -1,0 +1,64 @@
+---
+title: "React"
+description: "Cài component React của Vietnam UI qua registry shadcn."
+head:
+  - tag: title
+    content: "React: cài component qua shadcn | Vietnam UI"
+---
+
+import { Steps } from '@astrojs/starlight/components'
+
+import RegistryTable from '../../components/RegistryTable.astro'
+
+Component nằm trong một [registry shadcn](https://ui.shadcn.com/docs/registry): `npx shadcn add` chép mã nguồn vào dự án của bạn, bạn sở hữu và sửa được. Component chỉ gắn class `vui-*`, nên cần `@homielab/vui/vui.css` (và `patterns.css` cho Motif, Card).
+
+Cần React 19 trở lên (`ref` là prop thường, không `forwardRef`). Component theo đúng Rules of React và được kiểm bằng `eslint-plugin-react-hooks` (gồm các quy tắc của React Compiler), nên chạy được với [React Compiler](https://react.dev/learn/react-compiler) mà không phải sửa; không cần `useMemo` / `useCallback` tự viết.
+
+<RegistryTable head={['Mục', 'Gồm']} />
+
+## Cài đặt
+
+<Steps>
+
+1. Khai báo registry:
+
+   ```json title="components.json"
+   {
+     "registries": {
+       "@vui": {
+         "url": "https://vui.homielab.com/r/{name}.json"
+       }
+     }
+   }
+   ```
+
+2. Cài:
+
+   ```sh
+   npx shadcn add @vui/button @vui/seal @vui/lotus @vui/theme-toggle
+   ```
+
+</Steps>
+
+Trang docs luôn phục vụ component của bản mới nhất. Muốn ghim một phiên bản, trỏ URL tới tag của nó: `https://raw.githubusercontent.com/homielab/vui/<tag>/site/public/r/{name}.json`.
+
+## Ví dụ
+
+```tsx
+import { Button } from '@/components/ui/button'
+import { Lotus } from '@/components/ui/lotus'
+import { Seal } from '@/components/ui/seal'
+import { ThemeToggle } from '@/components/ui/theme-toggle'
+
+export function Welcome() {
+  return (
+    <section className='relative overflow-hidden'>
+      <Lotus animate className='absolute -right-48 top-1/2 w-[640px] -translate-y-1/2' />
+      <Seal size='lg' decorative>{['Gia', 'Phả']}</Seal>
+      <h1>Gia phả họ Vạn</h1>
+      <Button>Xem cây gia phả</Button>
+      <ThemeToggle />
+    </section>
+  )
+}
+```

@@ -1,0 +1,139 @@
+---
+title: "Timeline"
+description: "Các mốc theo thứ tự thời gian, dọc hoặc ngang, một bên hoặc so le; mốc đã qua và mốc hiện tại."
+---
+
+import OriginPhoto from '../../../components/OriginPhoto.astro'
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Gia phả chép dòng họ từng đời một: đời thứ nhất là thuỷ tổ, mỗi đời sau ghi tên, năm sinh, nơi ở, nối tiếp đời trước. Một ngôi đình cũng giữ lịch sử của mình theo thứ tự, trên bia đá và trong thần phả: năm dựng, những lần trùng tu. Timeline vẽ các mốc như thế, từ trên xuống hoặc từ trái sang. Phần cách điệu: mỗi mốc là một viên có góc đầu đao của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component), đường nối giữa các mốc như thanh xà; mốc đã qua tô đỏ son, mốc hiện tại có thêm một vòng viền.
+
+<OriginPhoto
+  src='/origins/gia-pha.webp'
+  width={960}
+  height={873}
+  maxWidth='24rem'
+  alt='Hai trang gia phả viết tay chữ Nôm theo cột dọc trên giấy dó, tên từng người đánh dấu son'
+  credit='Ảnh: không rõ tác giả, public domain, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:GiaPhaNom.jpg'
+/>
+
+<Preview code={`<ol class="vui-timeline" aria-label="Các đời họ Nguyễn" style="max-inline-size: 30rem">
+  <li class="vui-timeline-item" data-status="done">
+    <span class="vui-timeline-marker" aria-hidden="true"></span>
+    <div class="vui-timeline-content">
+      <time class="vui-timeline-time">1802</time>
+      <p class="vui-timeline-title">Đời thứ nhất: cụ Nguyễn Văn Phúc<span class="vui-sr-only">, đã qua</span></p>
+      <p class="vui-timeline-text">Từ Thanh Hoá ra lập nghiệp ở làng ven sông, dựng nhà thờ họ ba gian.</p>
+    </div>
+  </li>
+  <li class="vui-timeline-item" data-status="done">
+    <span class="vui-timeline-marker" aria-hidden="true"></span>
+    <div class="vui-timeline-content">
+      <time class="vui-timeline-time">1835</time>
+      <p class="vui-timeline-title">Đời thứ hai: chia ba chi<span class="vui-sr-only">, đã qua</span></p>
+      <p class="vui-timeline-text">Ba người con trai lập chi trưởng, chi hai, chi ba.</p>
+    </div>
+  </li>
+  <li class="vui-timeline-item" aria-current="true">
+    <span class="vui-timeline-marker" aria-hidden="true"></span>
+    <div class="vui-timeline-content">
+      <time class="vui-timeline-time">2026</time>
+      <p class="vui-timeline-title">Đời thứ mười bốn</p>
+      <p class="vui-timeline-text">348 người, chép tiếp vào gia phả mỗi dịp giỗ tổ.</p>
+    </div>
+  </li>
+</ol>`} />
+
+### So le
+
+Nội dung lần lượt ở hai bên đường nối; khi khung hẹp hơn 32rem thì về một bên. Làng và năm tháng ở đây là ví dụ.
+
+<Preview wide code={`<ol class="vui-timeline" data-align="alternate" aria-label="Lịch sử đình làng">
+  <li class="vui-timeline-item" data-status="done">
+    <span class="vui-timeline-marker" aria-hidden="true"></span>
+    <div class="vui-timeline-content">
+      <time class="vui-timeline-time">1685</time>
+      <p class="vui-timeline-title">Dựng đình<span class="vui-sr-only">, đã qua</span></p>
+      <p class="vui-timeline-text">Khung gỗ lim, mái lợp ngói ta, đầu đao cong.</p>
+    </div>
+  </li>
+  <li class="vui-timeline-item" data-status="done">
+    <span class="vui-timeline-marker" aria-hidden="true"></span>
+    <div class="vui-timeline-content">
+      <time class="vui-timeline-time">1821</time>
+      <p class="vui-timeline-title">Trùng tu lần thứ nhất<span class="vui-sr-only">, đã qua</span></p>
+      <p class="vui-timeline-text">Thay cột hậu cung, khắc bia ghi tên các nhà công đức.</p>
+    </div>
+  </li>
+  <li class="vui-timeline-item" aria-current="true">
+    <span class="vui-timeline-marker" aria-hidden="true"></span>
+    <div class="vui-timeline-content">
+      <time class="vui-timeline-time">2026</time>
+      <p class="vui-timeline-title">Lợp lại mái</p>
+      <p class="vui-timeline-text">Đang thay ngói vỡ, giữ nguyên các đầu đao.</p>
+    </div>
+  </li>
+  <li class="vui-timeline-item">
+    <span class="vui-timeline-marker" aria-hidden="true"></span>
+    <div class="vui-timeline-content">
+      <time class="vui-timeline-time">2027</time>
+      <p class="vui-timeline-title">Lễ khánh thành</p>
+      <p class="vui-timeline-text">Rước kiệu quanh làng vào rằm tháng Giêng.</p>
+    </div>
+  </li>
+</ol>`} />
+
+### Ngang
+
+<Preview wide code={`<ol class="vui-timeline" data-orientation="horizontal" aria-label="Những ngày Tết">
+  <li class="vui-timeline-item" data-status="done">
+    <span class="vui-timeline-marker" aria-hidden="true"></span>
+    <div class="vui-timeline-content"><span class="vui-timeline-time">23 tháng Chạp</span><p class="vui-timeline-title">Tiễn ông Táo<span class="vui-sr-only">, đã qua</span></p></div>
+  </li>
+  <li class="vui-timeline-item" data-status="done">
+    <span class="vui-timeline-marker" aria-hidden="true"></span>
+    <div class="vui-timeline-content"><span class="vui-timeline-time">30 Tết</span><p class="vui-timeline-title">Tất niên<span class="vui-sr-only">, đã qua</span></p></div>
+  </li>
+  <li class="vui-timeline-item" aria-current="true">
+    <span class="vui-timeline-marker" aria-hidden="true"></span>
+    <div class="vui-timeline-content"><span class="vui-timeline-time">Nửa đêm</span><p class="vui-timeline-title">Giao thừa</p></div>
+  </li>
+  <li class="vui-timeline-item">
+    <span class="vui-timeline-marker" aria-hidden="true"></span>
+    <div class="vui-timeline-content"><span class="vui-timeline-time">Mồng Một</span><p class="vui-timeline-title">Xông đất, chúc Tết</p></div>
+  </li>
+  <li class="vui-timeline-item">
+    <span class="vui-timeline-marker" aria-hidden="true"></span>
+    <div class="vui-timeline-content"><span class="vui-timeline-time">Mồng Ba</span><p class="vui-timeline-title">Hoá vàng</p></div>
+  </li>
+</ol>`} />
+
+## Hướng dẫn
+
+- `<ol class="vui-timeline" aria-label="…">`, mỗi mốc là `<li class="vui-timeline-item">` gồm `<span class="vui-timeline-marker" aria-hidden="true">` và `<div class="vui-timeline-content">` với `vui-timeline-time`, `vui-timeline-title`, `vui-timeline-text`. Thứ tự đọc là thứ tự trong HTML, đúng thứ tự thời gian.
+- Ngày tháng đổi được sang máy đọc thì dùng `<time datetime="1821">`; ngày âm lịch hay "Nửa đêm" thì để `<span>`.
+- Mốc đã qua: `data-status="done"` (viên đỏ son, đường nối tới mốc sau cũng đỏ). Mốc hiện tại: `aria-current="true"` (viên đỏ có vòng viền, tên đỏ son), trình đọc màn hình đọc là "hiện tại". Không có gì: mốc sắp tới.
+- Viên đánh dấu chỉ để nhìn (`aria-hidden`), nên mốc đã qua thêm chữ ẩn `<span class="vui-sr-only">, đã qua</span>` vào sau tên mốc, như Steps.
+- `data-align="alternate"`: so le hai bên, hợp trang rộng có nhiều chữ; khung hẹp hơn 32rem tự về một bên.
+- `data-orientation="horizontal"`: các mốc ngang, chia đều bề rộng, chữ tự xuống dòng. Dùng cho 3 đến 6 mốc tên ngắn; dài hơn thì dùng bản dọc. Ngang cũng so le được (nội dung trên, dưới). Khung hẹp hơn 32rem thì tự về dọc.
+- Timeline chỉ để đọc. Mốc nào mở ra chi tiết thì đặt `<a>` trong `vui-timeline-title`.
+
+## React
+
+```tsx
+import { Timeline, TimelineItem } from '@/components/ui/timeline'
+
+<Timeline aria-label='Các đời họ Nguyễn'>
+  <TimelineItem status='done' time='1802' dateTime='1802' title='Đời thứ nhất' description='Lập nghiệp ở làng ven sông.' />
+  <TimelineItem status='current' time='2026' title='Đời thứ mười bốn' />
+</Timeline>
+```
+
+- `Timeline`: `orientation` `'vertical'` (mặc định) hoặc `'horizontal'`, `align` `'start'` (mặc định) hoặc `'alternate'`; các props khác vào `<ol>`.
+- `TimelineItem`: `time` (có `dateTime` thì là `<time>`, không thì `<span>`), `title`, `description` (hoặc children), `status` (`'done'`, `'current'`, `'upcoming'` mặc định). Mốc `'done'` tự thêm chữ ẩn "đã qua"; đổi một lần cho mọi mốc bằng `labels={{ done: '…' }}` trên `Timeline`, hoặc từng mốc bằng `statusText`.
+
+Cài: `npx shadcn add @vui/timeline`. Xem [React](/react/).
+
+<PropsTable name="timeline" />

@@ -1,0 +1,12 @@
+/* @requires _field input */
+  /* Textarea: a .vui-input that grows downwards */
+  textarea.vui-input {
+    min-block-size: 96px;
+    padding-block: var(--vui-space-2);
+    line-height: var(--vui-font-line-height-normal);
+    resize: vertical;
+  }
+  textarea.vui-input[data-size='lg'] {
+    min-block-size: 120px;
+    padding-block: var(--vui-space-3);
+  }

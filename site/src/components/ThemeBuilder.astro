@@ -1,0 +1,574 @@
+---
+// The theme builder on the Customise page: pick a primary and an accent among
+// the nine hues, the roof radius and the base text size; the sample screen
+// changes in both themes, and the page prints the CSS that overrides the
+// semantic tokens. Plain script, remembers the choice in localStorage only.
+import tokens from '@homielab/vui/tokens.json'
+
+const isEn = Astro.currentLocale === 'en'
+const t = (vi: string, en: string) => (isEn ? en : vi)
+const T = tokens.themes as Record<'light' | 'dark', Record<string, string>>
+
+const HUES: [string, string, string][] = [
+  ['son', 'Đỏ son', 'Cinnabar'],
+  ['vang', 'Vàng thếp', 'Gold leaf'],
+  ['cham', 'Chàm', 'Indigo'],
+  ['bich', 'Ngọc bích', 'Jade'],
+  ['lua', 'Xanh lúa', 'Rice green'],
+  ['sen', 'Hồng sen', 'Lotus pink'],
+  ['gach', 'Gạch nung', 'Fired brick'],
+  ['ngoc', 'Men ngọc', 'Celadon'],
+  ['then', 'Sơn then', 'Black lacquer']
+]
+const STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]
+const hex = Object.fromEntries(HUES.map(([h]) => [h, Object.fromEntries(STEPS.map((s) => [s, T.light[`vui-color-${h}-${s}`]]))]))
+const SEMANTIC = ['bg-canvas', 'bg-raised', 'bg-sunken', 'text-default', 'text-muted', 'primary-default', 'primary-hover', 'primary-on', 'primary-soft', 'accent-default', 'accent-hover', 'accent-on', 'accent-soft']
+const base = Object.fromEntries((['light', 'dark'] as const).map((th) => [th, Object.fromEntries(SEMANTIC.map((n) => [n, T[th][`vui-color-${n}`]]))]))
+const sizes = Object.fromEntries(Object.entries(T.light).filter(([k]) => k.startsWith('vui-font-size-')))
+const mai = Object.fromEntries(Object.entries(T.light).filter(([k]) => /^vui-mai-radius-/.test(k)))
+
+const MAI: [string, string, string][] = [
+  ['0.5', 'Mái thấp', 'Low roof'],
+  ['1', 'Vừa (mặc định)', 'Medium (default)'],
+  ['1.5', 'Mái cong', 'High roof']
+]
+const SIZES = ['14', '15', '16', '17']
+const VIEWS: [string, string, string][] = [
+  ['both', 'Cả hai', 'Both'],
+  ['light', 'Men ngọc (sáng)', 'Men ngọc (light)'],
+  ['dark', 'Sơn mài (tối)', 'Sơn mài (dark)']
+]
+
+const strings = {
+  names: Object.fromEntries(HUES.map(([h, vi, en]) => [h, isEn ? en : vi])),
+  theme: { light: t('sáng', 'light'), dark: t('tối', 'dark') },
+  ok: t('Mọi cặp chữ / nền đạt AA (4.5:1) ở cả hai theme.', 'Every text / background pair reaches AA (4.5:1) in both themes.'),
+  warnTitle: t('Cần xem lại', 'Worth a second look'),
+  fail: t('{fg} trên {bg} (theme {theme}): {ratio}:1, cần 4.5:1', '{fg} on {bg} ({theme} theme): {ratio}:1, needs 4.5:1'),
+  same: t('Màu chính và màu nhấn cùng là {hue}: nút chính và điều quý trông như nhau.', 'Primary and accent are both {hue}: the main action and precious things look alike.'),
+  clash: t('{role} là {hue}, cũng là màu {meaning}: người dùng dễ đọc nhầm.', '{role} is {hue}, also the colour of {meaning}: easy to misread.'),
+  softBg: t('Nền nhạt của {role} trùng nền trang ở theme {theme}: thẻ có màu và hàng đã chọn không nổi lên.', 'The soft tint of {role} is the page background in the {theme} theme: tinted tags and selected rows don’t stand out.'),
+  roles: { primary: t('Màu chính', 'Primary'), accent: t('Màu nhấn', 'Accent') },
+  meanings: {
+    gach: t('lỗi và xoá', 'errors and delete'),
+    lua: t('thành công', 'success'),
+    cham: t('thông tin và vòng focus', 'information and the focus ring'),
+    sen: t('dịp lễ (highlight)', 'occasions (highlight)')
+  },
+  default: t('/* Đang là mặc định: không cần ghi đè gì. */', '/* All defaults: nothing to override. */'),
+  head: t('Vietnam UI, tuỳ biến', 'Vietnam UI, customised'),
+  twHead: t('Đặt sau các dòng @import; tiện ích Tailwind (bg-primary, text-accent, text-body…) đọc các token này nên tự đổi theo.', 'Put it after the @import lines; the Tailwind utilities (bg-primary, text-accent, text-body…) read these tokens, so they follow.'),
+  copied: t('Đã chép', 'Copied'),
+  copy: t('Chép', 'Copy')
+}
+const data = { hex, base, sizes, mai, strings }
+
+// The sample screen, printed once per theme; the dark copy gets its own ids.
+const screen = (s: string) => `
+<article class="vui-card tb-card">
+  <div class="vui-card-body">
+    <div class="tb-head">
+      <span class="vui-seal" data-size="sm" aria-hidden="true"><span>5</span></span>
+      <div>
+        <h3 class="vui-card-title">${t('Gia phả họ Vạn', 'The Vạn family book')}</h3>
+        <p class="tb-muted">${t('Đời thứ 5 · 128 người', 'Generation 5 · 128 people')}</p>
+      </div>
+      <span class="vui-tag" data-tone="accent">${t('Giỗ tổ 10/3', 'Founder’s day 10/3')}</span>
+    </div>
+    <div class="vui-tabs">
+      <div class="vui-tablist" role="tablist" aria-label="${t('Mục', 'Sections')}">
+        <button class="vui-tab" role="tab" id="tb-t1${s}" aria-selected="true" aria-controls="tb-p1${s}" type="button">${t('Thành viên', 'Members')}</button>
+        <button class="vui-tab" role="tab" id="tb-t2${s}" aria-selected="false" aria-controls="tb-p1${s}" tabindex="-1" type="button">${t('Ngày giỗ', 'Anniversaries')}</button>
+      </div>
+      <div class="vui-tabpanel" role="tabpanel" id="tb-p1${s}" aria-labelledby="tb-t1${s}">
+        <p class="vui-card-text">${t('Cụ Vạn Văn Minh, đời thứ 4, sinh năm 1928. Xem', 'Vạn Văn Minh, generation 4, born 1928. See')} <a class="vui-link" href="#tb-p1${s}">${t('chi trưởng', 'the eldest branch')}</a>.</p>
+      </div>
+    </div>
+    <div class="vui-field">
+      <label class="vui-label" for="tb-name${s}">${t('Thêm người', 'Add a person')}</label>
+      <input class="vui-input" id="tb-name${s}" type="text" placeholder="Vạn Thị Lan" />
+    </div>
+    <label class="vui-switch-label"><input class="vui-switch" type="checkbox" role="switch" checked /> ${t('Nhắc trước ngày giỗ', 'Remind me before anniversaries')}</label>
+    <div class="vui-alert" data-tone="accent"><p class="vui-alert-title"><span class="vui-sr-only">${t('Cảnh báo: ', 'Warning: ')}</span>${t('Còn 120 MB cho ảnh', '120 MB left for photos')}</p></div>
+    <div class="tb-actions">
+      <button class="vui-btn" data-variant="primary" type="button">${t('Lưu', 'Save')}</button>
+      <button class="vui-btn" data-variant="accent" type="button">${t('Nâng cấp', 'Upgrade')}</button>
+      <button class="vui-btn" data-variant="secondary" type="button">${t('Xuất PDF', 'Export PDF')}</button>
+    </div>
+  </div>
+</article>`
+
+const radios = (name: string, items: [string, string][], checked: string, chips = false) =>
+  items.map(([value, label]) => ({ value, label, checked: value === checked, chip: chips ? hex[value]?.[600] : undefined, name }))
+---
+
+<div class='tb not-content' data-tb>
+  <noscript>
+    <p class='tb-noscript'>{t('Cần bật JavaScript để thử trực tiếp. Cách ghi đè bằng tay ở phần dưới.', 'Turn on JavaScript to try it live. How to override by hand is further down.')}</p>
+  </noscript>
+  <div class='tb-controls'>
+    {
+      [
+        { legend: t('Màu chính', 'Primary'), hint: t('Nút chính, liên kết, con triện', 'Main action, links, seals'), items: radios('tb-primary', HUES.map(([h, vi, en]) => [h, isEn ? en : vi]), 'son', true) },
+        { legend: t('Màu nhấn', 'Accent'), hint: t('Điều quý, cảnh báo', 'Precious things, warnings'), items: radios('tb-accent', HUES.map(([h, vi, en]) => [h, isEn ? en : vi]), 'vang', true) }
+      ].map(({ legend, hint, items }) => (
+        <fieldset class='tb-group'>
+          <legend>{legend} <span class='tb-hint'>{hint}</span></legend>
+          <div class='tb-options'>
+            {items.map((o) => (
+              <label class='tb-option'>
+                <input type='radio' name={o.name} value={o.value} checked={o.checked} />
+                <span class='tb-chip' style={`background:${o.chip}`} aria-hidden='true' />
+                {o.label}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      ))
+    }
+    <fieldset class='tb-group'>
+      <legend>{t('Bo góc mái', 'Roof corners')} <span class='tb-hint'>--vui-mai-radius-*</span></legend>
+      <div class='tb-options'>
+        {radios('tb-mai', MAI.map(([v, vi, en]) => [v, isEn ? en : vi]), '1').map((o) => (
+          <label class='tb-option'><input type='radio' name={o.name} value={o.value} checked={o.checked} />{o.label}</label>
+        ))}
+      </div>
+    </fieldset>
+    <fieldset class='tb-group'>
+      <legend>{t('Cỡ chữ gốc', 'Base text size')} <span class='tb-hint'>{t('các cỡ khác theo tỉ lệ', 'the other sizes scale with it')}</span></legend>
+      <div class='tb-options'>
+        {radios('tb-size', SIZES.map((v) => [v, v === '15' ? `15px (${t('mặc định', 'default')})` : `${v}px`]), '15').map((o) => (
+          <label class='tb-option'><input type='radio' name={o.name} value={o.value} checked={o.checked} />{o.label}</label>
+        ))}
+      </div>
+    </fieldset>
+    <fieldset class='tb-group'>
+      <legend>{t('Xem trước', 'Preview')}</legend>
+      <div class='tb-options'>
+        {radios('tb-view', VIEWS.map(([v, vi, en]) => [v, isEn ? en : vi]), 'both').map((o) => (
+          <label class='tb-option'><input type='radio' name={o.name} value={o.value} checked={o.checked} />{o.label}</label>
+        ))}
+      </div>
+    </fieldset>
+    <button class='vui-btn tb-reset' data-variant='quiet' data-size='sm' type='button'>{t('Về mặc định', 'Back to defaults')}</button>
+  </div>
+
+  <div class='tb-check' role='status' aria-live='polite'><p>{strings.ok}</p></div>
+
+  <div class='vui-preview-stage tb-stage'>
+    <div class='vui-preview-pane stack tb-pane' data-theme='light'>
+      <span class='vui-preview-label'>Men ngọc</span>
+      <Fragment set:html={screen('')} />
+    </div>
+    <div class='vui-preview-pane stack tb-pane' data-theme='dark'>
+      <span class='vui-preview-label'>Sơn mài</span>
+      <Fragment set:html={screen('-dark')} />
+    </div>
+  </div>
+
+  <div class='tb-out'>
+    {
+      [
+        ['css', t('CSS', 'CSS'), t('Dán sau vui.css', 'Paste after vui.css')],
+        ['tw', 'Tailwind CSS v4', 'app/globals.css']
+      ].map(([id, title, note]) => (
+        <section class='tb-code'>
+          <div class='tb-code-head'>
+            <h3 id={`tb-h-${id}`}>{title} <span class='tb-hint'>{note}</span></h3>
+            <button class='vui-btn' data-variant='secondary' data-size='sm' type='button' data-copy={id} aria-describedby={`tb-h-${id}`}>{strings.copy}</button>
+          </div>
+          <pre tabindex='0' aria-labelledby={`tb-h-${id}`}><code data-out={id}>{strings.default}</code></pre>
+        </section>
+      ))
+    }
+  </div>
+  <script type='application/json' data-tb-data set:html={JSON.stringify(data)} />
+</div>
+
+<script>
+  type Theme = 'light' | 'dark'
+  type Role = 'primary' | 'accent'
+  interface Data {
+    hex: Record<string, Record<string, string>>
+    base: Record<Theme, Record<string, string>>
+    sizes: Record<string, string>
+    mai: Record<string, string>
+    strings: Record<string, any>
+  }
+  interface State { primary: string; accent: string; mai: string; size: string; view: string }
+
+  const KEY = 'vui-theme-builder'
+  const DEFAULTS: State = { primary: 'son', accent: 'vang', mai: '1', size: '15', view: 'both' }
+  const THEMES: Theme[] = ['light', 'dark']
+  // Steps to try for each role, darkest-enough first in light and lightest-enough first in dark;
+  // hover is one step further, on-colour and soft tint sit at the ends of the scale.
+  const PLAN: Record<Role, Record<Theme, { tries: number[]; hover: number; on: number; soft: number }>> = {
+    primary: { light: { tries: [600, 700, 800], hover: 100, on: 50, soft: 100 }, dark: { tries: [400, 300, 200], hover: -100, on: 950, soft: 900 } },
+    accent: { light: { tries: [700, 800], hover: 100, on: 50, soft: 100 }, dark: { tries: [300, 200], hover: -100, on: 950, soft: 900 } }
+  }
+  const SHIPPED: Record<Role, string> = { primary: 'son', accent: 'vang' }
+
+  function luminance(hex: string) {
+    const [r, g, b] = [1, 3, 5].map((i) => {
+      const c = parseInt(hex.slice(i, i + 2), 16) / 255
+      return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+    })
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+  }
+  function contrast(a: string, b: string) {
+    const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x)
+    return (hi + 0.05) / (lo + 0.05)
+  }
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-tb]')) {
+    const data: Data = JSON.parse(root.querySelector('[data-tb-data]')!.textContent!)
+    const S = data.strings
+    const fill = (tpl: string, vars: Record<string, string>) => tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '')
+
+    // The four tokens of a role for one theme: names of primitive steps, or null when it is the shipped hue.
+    function role(r: Role, hue: string, theme: Theme): Record<string, string> | null {
+      if (hue === SHIPPED[r]) return null
+      const p = PLAN[r][theme]
+      const H = data.hex[hue]
+      const B = data.base[theme]
+      const ok = (d: number) => {
+        const [D, Hv, On, Soft] = [d, d + p.hover, p.on, p.soft].map((s) => H[s])
+        if (!D || !Hv) return false
+        return (
+          ['bg-canvas', 'bg-raised', 'bg-sunken'].every((bg) => contrast(D, B[bg]) >= 4.5) &&
+          contrast(On, D) >= 4.5 && contrast(On, Hv) >= 4.5 && contrast(D, Soft) >= 4.5 &&
+          contrast(B['text-default'], Soft) >= 4.5 && contrast(B['text-muted'], Soft) >= 4.5
+        )
+      }
+      const d = p.tries.find(ok) ?? p.tries[p.tries.length - 1]
+      return { default: `${hue}-${d}`, hover: `${hue}-${d + p.hover}`, on: `${hue}-${p.on}`, soft: `${hue}-${p.soft}` }
+    }
+
+    const stepHex = (ref: string) => {
+      const [h, s] = ref.split('-')
+      return data.hex[h][s]
+    }
+
+    function colourVars(s: State, theme: Theme) {
+      const out: Record<string, string> = {}
+      for (const r of ['primary', 'accent'] as Role[]) {
+        const m = role(r, s[r], theme)
+        if (m) for (const [k, ref] of Object.entries(m)) out[`--vui-color-${r}-${k}`] = `var(--vui-color-${ref})`
+      }
+      return out
+    }
+
+    function sharedVars(s: State) {
+      const out: Record<string, string> = {}
+      if (s.mai !== '1') {
+        const k = Number(s.mai)
+        for (const [name, v] of Object.entries(data.mai)) out[`--${name}`] = v.replace(/([\d.]+)px/g, (_, n) => `${Math.round(Number(n) * k * 2) / 2}px`)
+      }
+      if (s.size !== '15') {
+        const k = Number(s.size) / 15
+        for (const [name, v] of Object.entries(data.sizes)) out[`--${name}`] = `${Math.round(parseFloat(v) * k)}px`
+      }
+      return out
+    }
+
+    // Effective hex of the semantic tokens, to check the pairs.
+    function effective(s: State, theme: Theme) {
+      const c = { ...data.base[theme] }
+      for (const r of ['primary', 'accent'] as Role[]) {
+        const m = role(r, s[r], theme)
+        if (m) for (const [k, ref] of Object.entries(m)) c[`${r}-${k}`] = stepHex(ref)
+      }
+      return c
+    }
+
+    function warnings(s: State) {
+      const out: string[] = []
+      for (const theme of THEMES) {
+        const c = effective(s, theme)
+        for (const r of ['primary', 'accent'] as Role[]) {
+          const pairs: [string, string][] = [
+            [`${r}-default`, 'bg-canvas'], [`${r}-default`, 'bg-raised'], [`${r}-default`, 'bg-sunken'],
+            [`${r}-on`, `${r}-default`], [`${r}-on`, `${r}-hover`], [`${r}-default`, `${r}-soft`],
+            ['text-default', `${r}-soft`], ['text-muted', `${r}-soft`]
+          ]
+          for (const [fg, bg] of pairs) {
+            const ratio = contrast(c[fg], c[bg])
+            if (ratio < 4.5) out.push(fill(S.fail, { fg, bg, theme: S.theme[theme], ratio: ratio.toFixed(2) }))
+          }
+          if (c[`${r}-soft`] === c['bg-canvas']) out.push(fill(S.softBg, { role: S.roles[r], theme: S.theme[theme] }))
+        }
+      }
+      if (s.primary === s.accent) out.push(fill(S.same, { hue: S.names[s.primary] }))
+      for (const r of ['primary', 'accent'] as Role[]) {
+        const meaning = S.meanings[s[r]]
+        if (meaning) out.push(fill(S.clash, { role: S.roles[r], hue: S.names[s[r]], meaning }))
+      }
+      return [...new Set(out)]
+    }
+
+    const block = (sel: string, vars: Record<string, string>, indent = '') =>
+      `${indent}${sel} {\n${Object.entries(vars).map(([k, v]) => `${indent}  ${k}: ${v};`).join('\n')}\n${indent}}`
+
+    function css(s: State) {
+      const shared = sharedVars(s)
+      const light = colourVars(s, 'light')
+      const dark = colourVars(s, 'dark')
+      const parts: string[] = []
+      if (Object.keys(shared).length) parts.push(block(':root', shared))
+      if (Object.keys(light).length) parts.push(block(":root,\n[data-theme='light']", light))
+      if (Object.keys(dark).length) {
+        parts.push(block("[data-theme='dark']", dark))
+        parts.push(`@media (prefers-color-scheme: dark) {\n${block(':root:not([data-theme])', dark, '  ')}\n}`)
+      }
+      if (!parts.length) return S.default
+      const what = [`${S.roles.primary}: ${S.names[s.primary]}`, `${S.roles.accent}: ${S.names[s.accent]}`, `mai × ${s.mai}`, `${s.size}px`].join(', ')
+      return `/* ${S.head}: ${what} */\n${parts.join('\n\n')}`
+    }
+
+    function tailwind(s: State) {
+      const body = css(s)
+      return `@layer theme, base, vui, components, utilities;\n@import 'tailwindcss';\n@import '@homielab/vui/vui.css';\n@import '@homielab/vui/patterns.css';\n@import '@homielab/vui/tailwind.css';\n\n/* ${S.twHead} */\n${body}`
+    }
+
+    const read = (): State => {
+      const s = { ...DEFAULTS }
+      for (const k of Object.keys(DEFAULTS) as (keyof State)[]) {
+        const el = root.querySelector<HTMLInputElement>(`input[name="tb-${k}"]:checked`)
+        if (el) s[k] = el.value
+      }
+      return s
+    }
+
+    const panes = [...root.querySelectorAll<HTMLElement>('.tb-pane')]
+    const check = root.querySelector<HTMLElement>('.tb-check')!
+    const outs = { css: root.querySelector('[data-out="css"]')!, tw: root.querySelector('[data-out="tw"]')! }
+    let applied: string[] = []
+
+    function render() {
+      const s = read()
+      const shared = sharedVars(s)
+      for (const pane of panes) {
+        const theme = pane.dataset.theme as Theme
+        for (const k of applied) pane.style.removeProperty(k)
+        for (const [k, v] of Object.entries({ ...shared, ...colourVars(s, theme) })) pane.style.setProperty(k, v)
+        pane.hidden = s.view !== 'both' && s.view !== theme
+      }
+      applied = [...new Set([...Object.keys(shared), ...THEMES.flatMap((th) => Object.keys(colourVars(s, th)))])]
+      root.querySelector('.tb-stage')!.classList.toggle('wide', s.view !== 'both')
+      const w = warnings(s)
+      check.replaceChildren()
+      if (!w.length) {
+        const p = document.createElement('p')
+        p.textContent = S.ok
+        check.append(p)
+      } else {
+        const box = document.createElement('div')
+        box.className = 'vui-alert'
+        box.dataset.tone = 'accent'
+        const title = document.createElement('p')
+        title.className = 'vui-alert-title'
+        title.textContent = S.warnTitle
+        const ul = document.createElement('ul')
+        ul.className = 'vui-alert-text'
+        for (const line of w) {
+          const li = document.createElement('li')
+          li.textContent = line
+          ul.append(li)
+        }
+        box.append(title, ul)
+        check.append(box)
+      }
+      outs.css.textContent = css(s)
+      outs.tw.textContent = tailwind(s)
+      try {
+        localStorage.setItem(KEY, JSON.stringify(s))
+      } catch {}
+    }
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) ?? 'null')
+      if (saved) {
+        for (const [k, v] of Object.entries(saved)) {
+          const el = root.querySelector<HTMLInputElement>(`input[name="tb-${k}"][value="${CSS.escape(String(v))}"]`)
+          if (el) el.checked = true
+        }
+      }
+    } catch {}
+
+    root.addEventListener('change', (e) => {
+      if ((e.target as HTMLElement).closest('.tb-controls')) render()
+    })
+    root.querySelector('.tb-reset')!.addEventListener('click', () => {
+      for (const [k, v] of Object.entries(DEFAULTS)) {
+        const el = root.querySelector<HTMLInputElement>(`input[name="tb-${k}"][value="${v}"]`)
+        if (el) el.checked = true
+      }
+      render()
+    })
+    for (const btn of root.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+      btn.addEventListener('click', async () => {
+        const text = outs[btn.dataset.copy as 'css' | 'tw'].textContent ?? ''
+        try {
+          await navigator.clipboard.writeText(text)
+          btn.textContent = S.copied
+          setTimeout(() => (btn.textContent = S.copy), 2000)
+        } catch {}
+      })
+    }
+    render()
+  }
+</script>
+
+<style>
+  .tb {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--vui-space-5);
+    margin-block: var(--vui-space-5);
+  }
+  .tb-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--vui-space-4);
+  }
+  .tb-group {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-inline-size: 0;
+  }
+  .tb-group legend {
+    padding: 0;
+    margin-block-end: var(--vui-space-2);
+    font-weight: var(--vui-font-weight-semibold);
+  }
+  .tb-hint {
+    color: var(--sl-color-gray-3);
+    font-weight: var(--vui-font-weight-regular);
+    font-size: var(--sl-text-sm);
+  }
+  .tb-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--vui-space-2);
+  }
+  .tb-option {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--vui-space-2);
+    min-block-size: 36px;
+    padding: 0 var(--vui-space-3);
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: var(--vui-mai-radius-sm);
+    cursor: pointer;
+    font-size: var(--sl-text-sm);
+  }
+  .tb-option input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .tb-option:has(input:checked) {
+    border-color: var(--sl-color-white);
+    box-shadow: inset 0 0 0 1px var(--sl-color-white);
+    font-weight: var(--vui-font-weight-semibold);
+  }
+  .tb-option:has(input:focus-visible) {
+    outline: 2px solid var(--vui-color-focus);
+    outline-offset: 2px;
+  }
+  .tb-chip {
+    inline-size: 16px;
+    block-size: 16px;
+    border-radius: var(--vui-mai-radius-xs);
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.2);
+  }
+  .tb-reset {
+    justify-self: start;
+  }
+  .tb-check p {
+    margin: 0;
+  }
+  .tb-check ul {
+    margin: 0;
+    padding-inline-start: 1.2em;
+  }
+  .tb-stage {
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: var(--vui-mai-radius-md);
+    overflow: hidden;
+  }
+  .tb-pane[hidden] {
+    display: none;
+  }
+  .tb-out {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--vui-space-4);
+  }
+  .tb-code-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--vui-space-3);
+    margin-block-end: var(--vui-space-2);
+  }
+  .tb-code h3 {
+    margin: 0;
+    font-size: var(--sl-text-base);
+  }
+  .tb-code pre {
+    margin: 0;
+    padding: var(--vui-space-4);
+    max-block-size: 24rem;
+    overflow: auto;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: var(--vui-mai-radius-sm);
+    background: var(--sl-color-gray-7, var(--sl-color-black));
+    font-size: var(--sl-text-xs);
+    line-height: 1.6;
+  }
+  .tb-code pre:focus-visible {
+    outline: 2px solid var(--vui-color-focus);
+    outline-offset: 2px;
+  }
+  .tb-noscript {
+    margin: 0;
+  }
+</style>
+
+<style is:global>
+  .tb-card {
+    inline-size: 100%;
+  }
+  .tb-card .vui-card-body {
+    display: grid;
+    gap: var(--vui-space-4);
+  }
+  .tb-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--vui-space-3);
+  }
+  .tb-head > div {
+    flex: 1;
+    min-inline-size: 8rem;
+  }
+  .tb-head .vui-card-title {
+    margin: 0;
+  }
+  .tb-muted {
+    margin: 0;
+    color: var(--vui-color-text-muted);
+    font-size: var(--vui-font-size-small);
+  }
+  .tb-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--vui-space-2);
+  }
+</style>

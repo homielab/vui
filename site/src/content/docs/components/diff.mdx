@@ -1,0 +1,75 @@
+---
+title: "Diff"
+description: "So hai ảnh hay hai khối chồng lên nhau bằng một thanh kéo."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Diff không có hiện vật riêng: khung và tay kéo mang góc mái của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component), tay kéo là anh em của nút trượt trong [Slider](/components/slider/). Bên dưới nó là một `<input type="range">` thật, nên phím mũi tên kéo được thanh.
+
+export const wire = `for (const range of document.querySelectorAll('.vui-diff-range:not([data-wired])')) {
+  range.dataset.wired = ''
+  range.addEventListener('input', () => range.parentElement.style.setProperty('--vui-diff', range.value))
+}`
+
+<Preview stack script={wire} code={`<div class="vui-diff" style="--vui-diff: 50; max-inline-size: 28rem">
+  <div class="vui-diff-before">
+    <img src="/origins/dinh-bang.webp" width="1280" height="960" alt="Đình làng mái ngói nâu đỏ, đầu đao vút cao ở góc gần, mép mái cong vểnh ở đầu xa">
+    <span class="vui-diff-label">Ảnh màu</span>
+  </div>
+  <div class="vui-diff-after">
+    <img src="/origins/dinh-bang.webp" width="1280" height="960" alt="Cùng tấm ảnh đình làng, đen trắng" style="filter: grayscale(1)">
+    <span class="vui-diff-label">Đen trắng</span>
+  </div>
+  <input class="vui-diff-range" type="range" min="0" max="100" value="50" aria-label="Kéo để so ảnh màu với ảnh đen trắng">
+  <span class="vui-diff-handle" aria-hidden="true"></span>
+</div>`} />
+
+Ảnh: Bình Giang, public domain, Wikimedia Commons.
+
+### Hai khối
+
+Hai bên không cần là ảnh: hai khối cùng kích thước cũng so được, như một thẻ ở hai theme.
+
+<Preview stack script={wire} code={`<div class="vui-diff" style="--vui-diff: 50; max-inline-size: 28rem">
+  <div class="vui-diff-before" data-theme="light" style="padding: var(--vui-space-5); background: var(--vui-color-bg-canvas); color: var(--vui-color-text-default)">
+    <strong>Giỗ tổ họ Nguyễn</strong>
+    <p style="margin: var(--vui-space-2) 0 0">Mười hai tháng Giêng, tại nhà thờ họ.</p>
+  </div>
+  <div class="vui-diff-after" data-theme="dark" style="padding: var(--vui-space-5); background: var(--vui-color-bg-canvas); color: var(--vui-color-text-default)">
+    <strong>Giỗ tổ họ Nguyễn</strong>
+    <p style="margin: var(--vui-space-2) 0 0">Mười hai tháng Giêng, tại nhà thờ họ.</p>
+  </div>
+  <input class="vui-diff-range" type="range" min="0" max="100" value="50" aria-label="Kéo để so theme sáng với theme tối">
+  <span class="vui-diff-handle" aria-hidden="true"></span>
+</div>`} />
+
+## Hướng dẫn
+
+- Thứ tự: `vui-diff-before` (hiện ở phía đầu dòng), `vui-diff-after` (phía cuối dòng), `<input class="vui-diff-range" type="range">`, rồi `<span class="vui-diff-handle" aria-hidden="true">`.
+- `--vui-diff` (0–100) trên khung là vị trí thanh; script chỉ chép giá trị của input sang đó. Không có script, khung dừng ở giá trị ban đầu và vẫn thấy cả hai bên.
+- Input cần tên (`aria-label`) nói rõ đang so cái gì. Bàn phím: Tab tới, ← → để kéo, Home / End tới hai đầu.
+- Hai bên cùng kích thước. Mỗi ảnh có `alt` riêng nói nó khác bên kia ở đâu; điều quan trọng chỉ thấy khi kéo thì viết thêm bằng chữ bên ngoài.
+- Nhãn góc `vui-diff-label` ("Trước" / "Sau") giúp người xem biết bên nào là bên nào.
+- Ở chữ viết từ phải sang, hai bên và hướng kéo tự đảo.
+
+## React
+
+```tsx
+import { Diff } from '@/components/ui/diff'
+
+<Diff
+  label='Kéo để so ảnh màu với ảnh đen trắng'
+  before={<img src='/origins/dinh-bang.webp' alt='Đình làng mái ngói nâu đỏ' />}
+  after={<img src='/origins/dinh-bang.webp' alt='Cùng tấm ảnh, đen trắng' style={{ filter: 'grayscale(1)' }} />}
+  beforeLabel='Ảnh màu'
+  afterLabel='Đen trắng'
+/>
+```
+
+- `before`, `after` (hai bên), `label` (tên thanh kéo), `beforeLabel` / `afterLabel`; `value` / `defaultValue` (0–100, mặc định 50) / `onValueChange`.
+
+Cài: `npx shadcn add @vui/diff`. Xem [React](/react/).
+
+<PropsTable name="diff" />

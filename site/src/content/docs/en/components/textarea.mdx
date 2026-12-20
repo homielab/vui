@@ -1,0 +1,65 @@
+---
+title: "Textarea"
+description: "Textarea: a multi-line box for notes, a biography or a message, with a character count."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+A multi-line box: notes, a biography, a message.
+
+<Preview stack code={`<div class="vui-field" style="width:100%">
+  <label class="vui-label" for="bio">Biography</label>
+  <textarea class="vui-input" id="bio" maxlength="500" aria-describedby="bio-hint bio-count">He opened the first school in the village.</textarea>
+  <div class="vui-field-foot"><div class="vui-hint" id="bio-hint">A few lines about their life.</div><span class="vui-field-count" id="bio-count">0 / 500</span></div>
+  <span class="vui-sr-only" role="status"></span>
+</div>`} script={`for (const area of document.querySelectorAll('textarea[maxlength]')) {
+  const field = area.closest('.vui-field')
+  const count = field.querySelector('.vui-field-count')
+  const status = field.querySelector('[role="status"]')
+  const update = () => {
+    const left = area.maxLength - area.value.length
+    count.textContent = area.value.length + ' / ' + area.maxLength
+    // Screen readers hear the limit only as it comes close
+    status.textContent = left > 20 ? '' : left > 0 ? left + ' characters left' : 'No characters left'
+  }
+  area.addEventListener('input', update)
+  update()
+}`} />
+
+### Large
+
+`data-size="lg"` on the `<textarea>`: 17px text, more padding, at least 120px tall; use it beside large inputs in one form.
+
+<Preview stack code={`<div class="vui-field" style="width:100%">
+  <label class="vui-label" for="loi-nhan-lg">Lời nhắn cho ban liên lạc họ</label>
+  <textarea class="vui-input" data-size="lg" id="loi-nhan-lg" name="loi-nhan" rows="3"></textarea>
+</div>`} />
+
+## Guidelines
+
+- At least 96px tall; people can resize it vertically.
+- With a character limit, show the count (`showCount`) rather than cutting text silently.
+- The count is linked with `aria-describedby`, so it is read on entering the box. It is not a live region: screen readers hear "12 characters left" only near the limit, through a hidden `role="status"` (`.vui-sr-only`), not after every key.
+- Plain HTML needs the short script above to update the count; the React `Textarea` does it.
+- Hints and errors work like Input.
+- Shape as the input: eave corners and a 2px bottom edge.
+
+## React
+
+```tsx
+import { Textarea } from '@/components/ui/textarea'
+
+<Textarea label='Biography' name='bio' maxLength={500} showCount />
+<Textarea label='Biography' maxLength={500} showCount value={bio} onChange={(e) => setBio(e.target.value)} />
+```
+
+- The count works uncontrolled (`defaultValue` or nothing) and controlled (`value`). It counts while you type, so this is a client component.
+- `remainingLabel={(n) => …}` changes what screen readers hear (`n` is negative past the limit); the default is Vietnamese.
+- `<textarea>` props (`ref` and `className` too) go straight to the textarea; `fieldClassName` styles the wrapper.
+
+`size='lg'` for 17px text, to go with large Inputs.
+
+Install: `npx shadcn add @vui/textarea`. See [React](/en/react/).
+
+<PropsTable name="textarea" lang="en" />

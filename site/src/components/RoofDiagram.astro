@@ -1,0 +1,105 @@
+---
+// The roof line from the Đình Bảng photo, then the same two ends placed on a box.
+// trace: the line alone, in the photo's pixel space. flatten: line → eave corners.
+interface Props { step: 'trace' | 'flatten'; label: string }
+const { step, label } = Astro.props
+// Traced on dinh-bang.webp (1280 × 960): from the near eave tip down the eave to the far curled end
+const eave =
+  'M752 92C756 93 768 92 774 100C780 108 783 123 786 140C789 157 792 180 794 200C796 220 795 240 796 260C797 280 797 303 798 320C799 337 802 347 804 360C806 373 808 387 812 400C816 413 820 428 825 440C830 452 835 464 842 475C849 486 851 493 865 505C879 517 901 533 925 545C949 557 979 567 1010 575C1041 583 1081 591 1110 595C1139 599 1168 599 1185 597C1202 595 1207 593 1215 585C1223 577 1229 558 1232 548C1235 538 1234 529 1234 525'
+---
+
+<figure class='roof-diagram not-content'>
+  {
+    step === 'trace' ? (
+      <svg viewBox='700 60 560 580' role='img' aria-label={label}>
+        <path d={eave} class='line' />
+        <circle cx='752' cy='92' r='16' class='dot' />
+        <text x='752' y='92'>A</text>
+        <circle cx='1234' cy='525' r='16' class='dot' />
+        <text x='1234' y='525'>B</text>
+      </svg>
+    ) : (
+      <svg viewBox='0 0 580 220' role='img' aria-label={label}>
+        <g transform='translate(30 30) scale(0.456 0.317) translate(-752 -92)'>
+          <path d={eave} class='line' vector-effect='non-scaling-stroke' />
+        </g>
+        <circle cx='30' cy='30' r='12' class='dot' />
+        <text x='30' y='30'>A</text>
+        <circle cx='250' cy='167' r='12' class='dot' />
+        <text x='250' y='167'>B</text>
+        <path d='M282 110h34m-8-7 8 7-8 7' class='arrow' />
+        <path d='M398 60H521A9 9 0 0 1 530 69V140A48 40 0 0 1 482 180H359A9 9 0 0 1 350 171V100A48 40 0 0 1 398 60Z' class='box' />
+        <path d='M350 100A48 40 0 0 1 398 60M530 140A48 40 0 0 1 482 180' class='line' />
+        <circle cx='350' cy='60' r='12' class='dot' />
+        <text x='350' y='60'>A</text>
+        <circle cx='530' cy='180' r='12' class='dot' />
+        <text x='530' y='180'>B</text>
+      </svg>
+    )
+  }
+</figure>
+
+<style>
+  .roof-diagram {
+    margin: 1rem 0 1.5rem;
+    padding: 1rem;
+    border-radius: var(--vui-mai-radius-md);
+    background: var(--vui-color-bg-sunken);
+  }
+  svg {
+    display: block;
+    inline-size: 100%;
+    max-inline-size: 36rem;
+    block-size: auto;
+    margin-inline: auto;
+    font-family: var(--vui-font-family-sans);
+    font-weight: 700;
+  }
+  .line {
+    fill: none;
+    stroke: var(--vui-color-primary-default);
+    stroke-width: 5;
+    stroke-linecap: round;
+  }
+  .box {
+    fill: var(--vui-color-bg-raised);
+    stroke: var(--vui-color-border-strong);
+    stroke-width: 1.5;
+  }
+  .arrow {
+    fill: none;
+    stroke: var(--vui-color-text-muted);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .dot {
+    fill: var(--vui-color-text-default);
+  }
+  text {
+    fill: var(--vui-color-bg-raised);
+    font-size: 15px;
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+  /* The traced line is about as tall as it is wide: keep it small */
+  svg[viewBox^='700'] {
+    max-inline-size: 18rem;
+  }
+  svg[viewBox^='700'] text {
+    font-size: 20px;
+  }
+  @media (forced-colors: active) {
+    .line,
+    .box,
+    .arrow {
+      stroke: CanvasText;
+    }
+    .dot {
+      fill: CanvasText;
+    }
+    text {
+      fill: Canvas;
+    }
+  }
+</style>

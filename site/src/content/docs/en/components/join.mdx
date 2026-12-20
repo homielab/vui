@@ -1,0 +1,61 @@
+---
+title: "Join"
+description: "Buttons, inputs and selects side by side as one block, like timbers joined by mortise and tenon."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+The timber frame of a village communal house (đình) is raised without nails: columns, beams and brackets fit into each other by **mortise and tenon** (mộng), a hole cut in one piece, a tongue shaped on the other, so tight they read as one piece. Join does that for components: buttons, inputs and selects stand side by side and share one border where they meet. The stylised part: only the two ends of the block keep the eave corners of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape); the corners at each joint are squared, like two timbers already joined.
+
+<Preview stack wide code={`<div class="vui-join" role="group" aria-label="Search the family tree">
+  <input class="vui-input" type="search" aria-label="Name to find" placeholder="Nguyễn Văn An">
+  <div class="vui-select-wrap">
+    <select class="vui-select" aria-label="Branch">
+      <option>Every branch</option>
+      <option>Eldest branch</option>
+      <option>Younger branch</option>
+    </select>
+  </div>
+  <button class="vui-btn" data-variant="primary" type="button">Search</button>
+</div>
+<div class="vui-join" role="group" aria-label="Arrange the family tree">
+  <button class="vui-btn" data-variant="secondary" type="button">Collapse</button>
+  <button class="vui-btn" data-variant="secondary" type="button">Expand all</button>
+  <button class="vui-btn" data-variant="secondary" type="button">Print</button>
+</div>
+<div class="vui-join" data-orientation="vertical" role="group" aria-label="Zoom">
+  <button class="vui-btn" data-variant="secondary" data-icon type="button" aria-label="Zoom in">+</button>
+  <button class="vui-btn" data-variant="secondary" data-icon type="button" aria-label="Zoom out">−</button>
+</div>`} />
+
+## Guidelines
+
+- Put VUI controls straight inside `.vui-join`: `.vui-btn`, `.vui-input`, `.vui-select-wrap`. Their classes stay as they are.
+- A `.vui-field` (label + input or select, what the React `<Input>` and `<Select>` render) goes straight in too: the label is not shown but screen readers still read it, a hint or error sits under the input.
+- Inputs and selects take the room left; buttons keep their width. For a block across the row, give `.vui-join` `display: flex` or a width.
+- `data-orientation="vertical"` stacks them: the large corners stay top-left and bottom-right.
+- Two neighbours share one border. The control in focus or under the pointer sits on top (token `--vui-layer-raised`), so its border and focus ring are never covered by the next one.
+- Buttons that belong together: add `role="group"` and `aria-label`. An input in the block still needs its name (`<label>` or `aria-label`).
+- One primary button per block (`data-variant="primary"`); two side by side have no border between them.
+- For on / off buttons or one choice out of a few, use [Toggle group](/en/components/toggle-group/), which is built on Join.
+
+## React
+
+```tsx
+import { Join } from '@/components/ui/join'
+
+<Join role='group' aria-label='Search the family tree'>
+  <Input label='Name to find' type='search' />
+  <Button>Search</Button>
+</Join>
+<Join orientation='vertical'>…</Join>
+```
+
+- `orientation`: `'horizontal'` (default) or `'vertical'`.
+- `render`: swaps the `<div>` for another element (e.g. `<fieldset />`).
+- `<Input>` and `<Select>` still need `label`: inside a Join it becomes the name screen readers read.
+
+Install: `npx shadcn add @vui/join`. See [React](/en/react/).
+
+<PropsTable name="join" lang="en" />

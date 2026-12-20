@@ -1,0 +1,140 @@
+  /* Diff: two pictures or two blocks, one over the other, with a bar to drag between them.
+     The bar is a real range input, so the arrow keys move it.
+     <div class="vui-diff" style="--vui-diff: 50">
+       <div class="vui-diff-before"><img src="…" alt="…"></div>     shows on the start side
+       <div class="vui-diff-after"><img src="…" alt="…"></div>      shows on the end side
+       <input class="vui-diff-range" type="range" min="0" max="100" value="50" aria-label="…">
+       <span class="vui-diff-handle" aria-hidden="true"></span>
+     </div>
+     A script copies the input's value to --vui-diff (0–100) on the wrapper. */
+  .vui-diff {
+    --vui-diff: 50;
+    --vui-diff-knob: 32px;
+    /* Where the bar is: a range thumb travels between half its width from each end */
+    --vui-diff-x: calc(var(--vui-diff-knob) / 2 + (100% - var(--vui-diff-knob)) * var(--vui-diff) / 100);
+    position: relative;
+    display: grid;
+    overflow: hidden;
+    isolation: isolate;
+    border: 1px solid var(--vui-color-border-default);
+    border-radius: var(--vui-mai-radius-lg);
+  }
+  .vui-diff > * {
+    grid-area: 1 / 1;
+    min-inline-size: 0;
+  }
+  .vui-diff-before img,
+  .vui-diff-after img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+  .vui-diff-before,
+  .vui-diff-after {
+    position: relative;
+  }
+  .vui-diff-before {
+    clip-path: inset(0 calc(100% - var(--vui-diff-x)) 0 0);
+  }
+  .vui-diff-after {
+    clip-path: inset(0 0 0 var(--vui-diff-x));
+  }
+  /* Right to left the bar is measured from the right */
+  .vui-diff-before:dir(rtl) {
+    clip-path: inset(0 0 0 calc(100% - var(--vui-diff-x)));
+  }
+  .vui-diff-after:dir(rtl) {
+    clip-path: inset(0 var(--vui-diff-x) 0 0);
+  }
+  /* The input lies over everything, unseen; the handle under it shows where it is */
+  .vui-diff-range {
+    position: relative;
+    appearance: none;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+  }
+  .vui-diff-range::-webkit-slider-runnable-track {
+    block-size: 100%;
+  }
+  .vui-diff-range::-webkit-slider-thumb {
+    appearance: none;
+    inline-size: var(--vui-diff-knob);
+    block-size: 100%;
+  }
+  .vui-diff-range::-moz-range-track {
+    block-size: 100%;
+  }
+  .vui-diff-range::-moz-range-thumb {
+    box-sizing: border-box;
+    inline-size: var(--vui-diff-knob);
+    block-size: 100%;
+    border: 0;
+  }
+  .vui-diff-handle {
+    position: relative;
+    justify-self: start;
+    display: grid;
+    place-content: center;
+    inline-size: 4px;
+    margin-inline-start: calc(var(--vui-diff-x) - 2px);
+    border-inline: 1px solid var(--vui-color-border-strong);
+    background: var(--vui-color-bg-raised);
+    pointer-events: none;
+  }
+  /* The knob: an eave-cornered grip with two ridges */
+  .vui-diff-handle::after {
+    content: '';
+    box-sizing: border-box;
+    inline-size: var(--vui-diff-knob);
+    block-size: var(--vui-diff-knob);
+    border: 2px solid var(--vui-color-primary-default);
+    border-radius: var(--vui-mai-radius-sm);
+    background:
+      linear-gradient(var(--vui-color-primary-default), var(--vui-color-primary-default)) calc(50% - 3px) 50% / 2px 12px no-repeat,
+      linear-gradient(var(--vui-color-primary-default), var(--vui-color-primary-default)) calc(50% + 3px) 50% / 2px 12px no-repeat,
+      var(--vui-color-bg-raised);
+    box-shadow: var(--vui-shadow-sm);
+  }
+  .vui-diff-range:focus-visible + .vui-diff-handle::after {
+    box-shadow:
+      0 0 0 2px var(--vui-focus-gap),
+      0 0 0 4px var(--vui-color-focus);
+  }
+  /* Optional names for the two sides, in the top corners */
+  .vui-diff-label {
+    position: absolute;
+    inset-block-start: var(--vui-space-2);
+    inset-inline-start: var(--vui-space-2);
+    padding: var(--vui-space-1) var(--vui-space-2);
+    border-radius: var(--vui-mai-radius-sm);
+    background: var(--vui-color-bg-raised);
+    color: var(--vui-color-text-default);
+    font-size: var(--vui-font-size-label);
+    font-weight: var(--vui-font-weight-semibold);
+  }
+  .vui-diff-after > .vui-diff-label {
+    inset-inline: auto var(--vui-space-2);
+  }
+
+  @media (forced-colors: active) {
+    .vui-diff-handle,
+    .vui-diff-handle::after {
+      forced-color-adjust: none;
+      border-color: CanvasText;
+      background: Canvas;
+    }
+    .vui-diff-handle::after {
+      background:
+        linear-gradient(CanvasText, CanvasText) calc(50% - 3px) 50% / 2px 12px no-repeat,
+        linear-gradient(CanvasText, CanvasText) calc(50% + 3px) 50% / 2px 12px no-repeat,
+        Canvas;
+    }
+    .vui-diff-range:focus-visible + .vui-diff-handle::after {
+      border-color: Highlight;
+      box-shadow: 0 0 0 2px Highlight;
+    }
+  }

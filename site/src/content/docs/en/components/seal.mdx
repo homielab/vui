@@ -1,0 +1,35 @@
+---
+title: "Seal"
+description: "The cinnabar seal: identity and generation numbers."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+The cinnabar seal: identity and generation numbers.
+
+<Preview code={`<span class="vui-seal" data-size="sm" role="img" aria-label="3rd generation"><span>3</span></span>
+<span class="vui-seal" role="img" aria-label="1st generation"><span>1</span></span>
+<span class="vui-seal" data-size="lg"><span><span>Gia</span><span>Phả</span></span></span>`} />
+
+## Guidelines
+
+- Sizes `sm` 32px, default 44px, `lg` 64px. One or two short lines.
+- Tilted −4° like a hand stamp.
+- The text in a seal is read like any text ("Gia Phả"). A number alone means little: `role="img"` and `aria-label="3rd generation"` (React `label`). When the text beside says the same: `aria-hidden="true"` (React `decorative`).
+- A repeated mark, not the bold element: small and few.
+- Shape: it stays a square stamp (con triện), slightly tilted; like the lotus it is an accent, not a frame.
+
+## React
+
+```tsx
+import { Seal } from '@/components/ui/seal'
+
+<Seal size='lg'>{['Gia', 'Phả']}</Seal>
+<Seal label='Đời thứ 3'>3</Seal>
+<Seal decorative>2</Seal> {/* beside the heading "Generation 2" */}
+```
+
+Install: `npx shadcn add @vui/seal`. See [React](/en/react/).
+
+<PropsTable name="seal" lang="en" />

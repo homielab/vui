@@ -1,0 +1,35 @@
+---
+title: "Seal"
+description: "Seal là con triện đỏ son: dấu nhận diện của thương hiệu, hay số đời trong gia phả."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Con triện đỏ son: dấu nhận diện và số đời.
+
+<Preview code={`<span class="vui-seal" data-size="sm" role="img" aria-label="Đời thứ 3"><span>3</span></span>
+<span class="vui-seal" role="img" aria-label="Đời thứ 1"><span>1</span></span>
+<span class="vui-seal" data-size="lg"><span><span>Gia</span><span>Phả</span></span></span>`} />
+
+## Hướng dẫn
+
+- Cỡ `sm` 32px, mặc định 44px, `lg` 64px. Một hai dòng ngắn.
+- Nghiêng −4° như dấu đóng tay.
+- Chữ trong triện được đọc như chữ thường ("Gia Phả"). Số đứng một mình không đủ nghĩa: `role="img"` và `aria-label="Đời thứ 3"` (React `label`). Chữ bên cạnh đã nói cùng ý: `aria-hidden="true"` (React `decorative`).
+- Là dấu lặp lại, không phải điểm nhấn: nhỏ và ít.
+- Hình dáng: vẫn là con triện vuông, nghiêng nhẹ; như hoa sen, nó là điểm nhấn chứ không phải khung.
+
+## React
+
+```tsx
+import { Seal } from '@/components/ui/seal'
+
+<Seal size='lg'>{['Gia', 'Phả']}</Seal>
+<Seal label='Đời thứ 3'>3</Seal>
+<Seal decorative>2</Seal> {/* bên cạnh tiêu đề "Đời thứ 2" */}
+```
+
+Cài: `npx shadcn add @vui/seal`. Xem [React](/react/).
+
+<PropsTable name="seal" />

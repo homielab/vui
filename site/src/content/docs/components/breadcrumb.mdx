@@ -1,0 +1,48 @@
+---
+title: "Breadcrumb"
+description: "Breadcrumb cho biết trang này nằm ở đâu trong site, mỗi cấp là một liên kết quay về."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Trang này nằm ở đâu trong site.
+
+<Preview code={`<nav class="vui-breadcrumb" aria-label="Đường dẫn">
+  <ol>
+    <li><a href="#">Trang chủ</a></li>
+    <li><a href="#">Họ Vạn</a></li>
+    <li><a href="#">Đời thứ 5</a></li>
+    <li><span aria-current="page">Vạn Thị Lan</span></li>
+  </ol>
+</nav>`} />
+
+## Hướng dẫn
+
+- Cho cấu trúc nhiều tầng. Site một hai tầng không cần.
+- Mục cuối là trang hiện tại, không phải link, có `aria-current="page"`.
+- Link có gạch chân, để khác trang hiện tại không chỉ ở độ đậm, và cao ít nhất 24px để dễ bấm (WCAG 2.5.8). Dấu `/` do CSS vẽ và không được đọc lên: danh sách `<ol>` đã cho biết số mục.
+- Trên điện thoại có thể chỉ giữ mục liền trên ("← Đời thứ 5").
+- Hình dáng: vòng focus của link có góc đầu đao nhỏ nhất (`--vui-mai-radius-xs`).
+
+## React
+
+```tsx
+import { Breadcrumb } from '@/components/ui/breadcrumb'
+
+<Breadcrumb
+  items={[
+    { label: 'Trang chủ', href: '/' },
+    { label: 'Họ Vạn', href: '/ho-van' },
+    { label: 'Vạn Thị Lan' }
+  ]}
+  render={(props) => <Link {...props} />}
+/>
+```
+
+- `render`: link của router (vd. `Link` của Next.js) cho mọi mục, như `render` ở các component khác: một hàm nhận `href` và `children`, hoặc một phần tử. Mặc định là `<a>`.
+- Nhận props của `<nav>` và `ref`; `label` đặt tên cho vùng điều hướng (mặc định "Đường dẫn").
+
+Cài: `npx shadcn add @vui/breadcrumb`. Xem [React](/react/).
+
+<PropsTable name="breadcrumb" />

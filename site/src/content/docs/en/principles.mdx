@@ -1,0 +1,65 @@
+---
+title: "Principles"
+description: "One bold element per screen, colours with meaning, room for Vietnamese marks."
+---
+
+## Where it comes from
+
+| Source | What Vietnam UI takes | Where |
+| --- | --- | --- |
+| Lý dynasty celadon | soft grey-green glaze | light theme neutrals (`ngoc`) |
+| Lacquer (sơn mài) | deep black, cinnabar, gold leaf glowing on dark | dark theme (`then`), `son`, `gold` |
+| Royal decrees, family books (gia phả) | the cinnabar seal ([from decree to Seal](/en/origins/#the-cinnabar-seal-becomes-the-seal)) | `Seal`, generation numbers |
+| Lotus ponds, carved window grilles | layered lotus petals, the four-petal hoa thị | `Lotus`, motifs `hoa-sen`, `hoa-thi` |
+| Village halls, pagodas | fish-scale tiles, fret borders, clouds | motifs `mai-ngoi`, `hoi-van`, `may` |
+| Bronze drums, townhouses, upland cloth | star and Lạc birds, cement tiles, woven diamonds | motifs `trong-dong`, `gach-bong`, `tho-cam` |
+| Fields, rivers, ponds, bamboo | rice green, indigo, lotus, waves, bamboo | `lua`, `cham`, `sen`, motifs |
+
+## One bold element per screen
+
+- **The lotus** is the bold element: large (500px and up), bleeding off an edge, on a landing or welcome screen. On secondary screens use it only as a faint watermark, about 12%.
+- **The seal** is the repeated mark: small, cinnabar, tilted −4° like a hand stamp. Logo, generation numbers, one key item.
+- **Gold inlay rules** frame section headings. Gold is never text on the light theme.
+- Everything else stays quiet in colour: plain surfaces, one primary button, generous space. Component shapes do carry a signature (Mái đình, below), but no extra colour or pattern.
+
+## Shape: Mái đình
+
+Components take their outline from the roof of the village communal house (đình), with `border-radius` and masks only: no images, no motion. Step by step from a photo of a real communal house to the shape: [From material to UI](/en/origins/#the-communal-house-roof-becomes-the-component-shape).
+
+- **Eave corners (đầu đao):** the top-left and bottom-right corners are large, the other two small (`--vui-mai-radius-xs` for marks up to 16px, `-sm` for controls up to 36px tall, `-md` at 40px, `-lg` for cards and dialogs). The corners are drawn, so they do not flip on right-to-left pages.
+- **The beam (xà):** buttons carry a heavier line along the bottom edge; inputs and selects a thicker bottom border. Pressed, the beam disappears, as if the eave settled.
+- **Hoa thị** from lattice windows marks the chosen radio and a switch that is on. Checkboxes keep the tick, which reads better at 20px.
+- **Roof lines** with curled tips and **fish-scale tiles** belong to cards, alerts, dialogs, tabs and empty states.
+- High-contrast modes drop the ornament and keep borders and text.
+
+## Avoid
+
+What makes every interface look the same:
+
+- a warm cream background with a serif headline and a clay-red accent (Vietnam UI's light theme is celadon on purpose);
+- blurred colour blobs and gradient washes;
+- rows of identical cards with one shadow;
+- an all-caps label above every heading;
+- emoji as decoration;
+- red-and-gold flag gradients, detailed dragons or phoenixes.
+
+## Colours carry meaning
+
+- `primary` (cinnabar): the main action and the brand. One filled primary button per screen.
+- `danger` (fired brick): errors and delete. Deliberately apart from cinnabar, in lightness too, so people with red-green colour blindness can still tell Save from Delete. Delete buttons are outlined, with clear words.
+- `success` (rice), `info` (indigo), `accent` (gold): states, always with words or an icon.
+- `highlight` (lotus): special occasions such as Tết or death anniversaries. Carries no state.
+
+## Vietnamese text
+
+- Body line height at least 1.5, headings 1.2: stacked marks (Ặ, Ễ, Ở) need room. Never clip text with `overflow: hidden` close to a line.
+- Avoid all-caps sentences: the marks get crushed.
+- Do not tighten letter spacing on body text.
+- Do not block `compositionstart`/`compositionend` in inputs: Telex and VNI typing needs them.
+
+## Voice
+
+- Friendly, polite, short. Address the reader as “bạn”.
+- Buttons start with a verb: “Lưu thay đổi”, “Thêm thành viên”.
+- Errors say what is wrong and how to fix it.
+- Proverbs belong on welcome screens, empty states and greetings, never in errors.

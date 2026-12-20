@@ -1,0 +1,48 @@
+---
+title: "Slider"
+description: "A value along a range, when the feel matters more than the exact number."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+A value along a range, when the feel matters more than the exact number.
+
+<Preview stack code={`<div class="vui-field" style="width:100%;max-width:320px">
+  <div class="vui-slider-head"><label class="vui-label" for="size">Text size</label><output class="vui-slider-value" for="size">110%</output></div>
+  <input class="vui-slider" id="size" type="range" min="80" max="150" value="110">
+</div>`} script={`for (const slider of document.querySelectorAll('.vui-slider')) {
+  const output = slider.closest('.vui-field').querySelector('output')
+  const update = () => {
+    const fill = ((slider.value - slider.min) / (slider.max - slider.min)) * 100
+    slider.style.setProperty('--vui-slider-fill', fill + '%')
+    slider.setAttribute('aria-valuetext', slider.value + '%')
+    output.textContent = slider.value + '%'
+  }
+  slider.addEventListener('input', update)
+  update()
+}`} />
+
+## Guidelines
+
+- Always show the current value next to the label (`<output>`).
+- When the exact number matters (age, birth year), use Input.
+- `--vui-slider-fill` (0%–100%) paints the filled part in Chrome and Safari; Firefox fills by itself. Plain HTML needs the short script above to update it and the `<output>`; the React component does it.
+- An `<output>` tied to a slider that has `aria-valuetext` takes `aria-live="off"`, so the value is not read twice while dragging.
+- `aria-valuetext` when the value has a unit ("110%"), so screen readers say what is shown.
+- Keyboard: arrows move by `step`, Home/End go to the ends.
+- The thumb has eave corners, like the buttons.
+
+## React
+
+```tsx
+import { Slider } from '@/components/ui/slider'
+
+<Slider label='Text size' min={80} max={150} defaultValue={110} format={(v) => `${v}%`} />
+```
+
+`<input>` props (`name`, `disabled`, `ref`, `className`, `style`…) go straight to the slider; `fieldClassName` styles the wrapper. `onValueChange` gets the number, `onChange` the native event. `hint` and `error` as on Input. A form `reset` puts the slider back to `defaultValue`.
+
+Install: `npx shadcn add @vui/slider`. See [React](/en/react/).
+
+<PropsTable name="slider" lang="en" />

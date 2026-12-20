@@ -1,0 +1,126 @@
+  /* Tabs: role="tablist" with role="tab" buttons (aria-selected) and
+     role="tabpanel" panels; Base UI Tabs sets aria-selected the same way. */
+  .vui-tabs {
+    /* lets a long tab list scroll inside flex and grid parents */
+    min-inline-size: 0;
+  }
+  .vui-tablist {
+    display: flex;
+    gap: var(--vui-space-1);
+    overflow-x: auto;
+    border-block-end: 1px solid var(--vui-color-border-default);
+    /* a thin bar, not none: it shows there are more tabs to scroll to */
+    scrollbar-width: thin;
+    scrollbar-color: var(--vui-color-border-strong) transparent;
+  }
+  .vui-tab {
+    position: relative;
+    flex: none;
+    min-block-size: var(--vui-size-control-md);
+    padding-block: 0;
+    padding-inline: var(--vui-space-3);
+    border: 0;
+    background: none;
+    color: var(--vui-color-text-muted);
+    font: inherit;
+    font-weight: var(--vui-font-weight-semibold);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .vui-tab:hover {
+    color: var(--vui-color-text-default);
+  }
+  .vui-tab[aria-selected='true'] {
+    color: var(--vui-color-text-default);
+  }
+  /* The chosen tab wears a cinnabar roof line (đường mái), tips curled up */
+  .vui-tab[aria-selected='true']::after {
+    content: '';
+    position: absolute;
+    inset-inline: 2px;
+    inset-block-end: -1px;
+    block-size: 10px;
+    background: var(--vui-color-primary-default);
+    -webkit-mask: var(--vui-mai-roof);
+    mask: var(--vui-mai-roof);
+  }
+  .vui-tab:focus-visible {
+    outline: 2px solid var(--vui-color-focus);
+    outline-offset: -2px;
+    border-radius: var(--vui-mai-radius-sm);
+  }
+  /* Base UI marks a disabled tab with aria-disabled + data-disabled, not the disabled attribute */
+  .vui-tab:is(:disabled, [aria-disabled='true'], [data-disabled]) {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  .vui-tab:is(:disabled, [aria-disabled='true'], [data-disabled]):hover {
+    color: var(--vui-color-text-muted);
+  }
+  .vui-tab .vui-badge {
+    margin-inline-start: var(--vui-space-1);
+  }
+  .vui-tabpanel {
+    padding-block-start: var(--vui-space-4);
+  }
+  .vui-tabpanel:focus-visible {
+    outline: 2px solid var(--vui-color-focus);
+    outline-offset: 4px;
+    border-radius: var(--vui-mai-radius-md);
+  }
+
+  /* Vertical: data-orientation="vertical" on .vui-tabs (and aria-orientation="vertical" on the
+     tablist). The list stands at the start, the roof line turns to the edge next to the panel. */
+  .vui-tabs[data-orientation='vertical'] {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--vui-space-4);
+  }
+  .vui-tabs[data-orientation='vertical'] > .vui-tablist {
+    flex: none;
+    flex-direction: column;
+    max-inline-size: 40%;
+    border-block-end: 0;
+    border-inline-end: 1px solid var(--vui-color-border-default);
+  }
+  .vui-tabs[data-orientation='vertical'] .vui-tab {
+    --vui-tab-roof: calc(var(--vui-size-control-md) - 4px);
+    padding-inline: var(--vui-space-3) var(--vui-space-4);
+    text-align: start;
+  }
+  /* the same roof line, turned a quarter so its tips curl towards the tab's name */
+  .vui-tabs[data-orientation='vertical'] .vui-tab[aria-selected='true']::after {
+    inset-block: calc(50% - 5px) auto;
+    inset-inline: auto calc(5px - var(--vui-tab-roof) / 2);
+    inline-size: var(--vui-tab-roof);
+    rotate: -90deg;
+  }
+  .vui-tabs[data-orientation='vertical'] .vui-tab[aria-selected='true']:dir(rtl)::after {
+    rotate: 90deg;
+  }
+  .vui-tabs[data-orientation='vertical'] > .vui-tabpanel {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    padding-block-start: 0;
+  }
+  @media (forced-colors: active) {
+    .vui-tab:is(:disabled, [aria-disabled='true'], [data-disabled]) {
+      color: GrayText;
+      opacity: 1;
+    }
+    .vui-tabs[data-orientation='vertical'] .vui-tab[aria-selected='true']::after,
+    .vui-tabs[data-orientation='vertical'] .vui-tab[aria-selected='true']:dir(rtl)::after {
+      inset-block: 2px;
+      inset-inline: auto 0;
+      inline-size: 2px;
+      block-size: auto;
+      rotate: none;
+    }
+    /* a plain rule: the mask's curls are decoration */
+    .vui-tab[aria-selected='true']::after {
+      block-size: 2px;
+      background: Highlight;
+      -webkit-mask: none;
+      mask: none;
+    }
+  }

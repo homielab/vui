@@ -1,0 +1,36 @@
+---
+title: "Motif"
+description: "Motif lát kín một vùng bằng một trong mười một họa tiết truyền thống Việt Nam."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Một trong mười một họa tiết lát kín một vùng.
+
+<Preview stack code={`<div style="position:relative;width:100%;height:140px;border-radius:12px;overflow:hidden;border:1px solid var(--vui-color-border-default);background:var(--vui-color-bg-raised);padding:24px">
+  <div class="vui-motif vui-motif-hoa-thi" data-strength="bold" aria-hidden="true" style="position:absolute;inset:0;color:var(--vui-color-gold)"></div>
+  <strong style="position:relative;font-family:var(--vui-font-family-display);font-size:24px">Chúc mừng năm mới</strong>
+</div>`} />
+
+## Hướng dẫn
+
+- Sau chữ: `data-strength="quiet"` (0.10). Trang trí thuần: `data-strength="bold"` (0.35).
+- Cần nạp thêm `@homielab/vui/patterns.css` (`vui.css` không chứa họa tiết). Thiếu file này thì vùng họa tiết, cả băng của Card, hiện trơn mà không báo lỗi.
+- Chỉ để trang trí: `aria-hidden="true"`. Ẩn ở chế độ tương phản cao.
+- Ý nghĩa từng họa tiết: xem [Họa tiết](/motifs/).
+
+## React
+
+```tsx
+import { Motif } from '@/components/ui/motif'
+
+<div className='relative'>
+  <Motif name='hoa-thi' strength='quiet' className='absolute inset-0 text-gold' />
+  <h2>Chúc mừng năm mới</h2>
+</div>
+```
+
+Cài: `npx shadcn add @vui/motif`. Xem [React](/react/).
+
+<PropsTable name="motif" />

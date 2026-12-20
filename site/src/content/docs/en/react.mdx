@@ -1,0 +1,61 @@
+---
+title: "React"
+description: "Install Vietnam UI React components from the shadcn registry."
+---
+
+import { Steps } from '@astrojs/starlight/components'
+
+import RegistryTable from '../../../components/RegistryTable.astro'
+
+The components live in a [shadcn registry](https://ui.shadcn.com/docs/registry): `npx shadcn add` copies their source into your project, where you own it. They only put `vui-*` classes on elements, so they need `@homielab/vui/vui.css` (and `patterns.css` for Motif and Card).
+
+They need React 19 or later (`ref` is a plain prop, no `forwardRef`). They follow the Rules of React and are checked with `eslint-plugin-react-hooks` (including the React Compiler rules), so they work with [React Compiler](https://react.dev/learn/react-compiler) as they are; no hand-written `useMemo` / `useCallback` needed.
+
+<RegistryTable head={['Item', 'Exports']} />
+
+## Install
+
+<Steps>
+
+1. Add the registry:
+
+   ```json title="components.json"
+   {
+     "registries": {
+       "@vui": {
+         "url": "https://vui.homielab.com/r/{name}.json"
+       }
+     }
+   }
+   ```
+
+2. Install:
+
+   ```sh
+   npx shadcn add @vui/button @vui/seal @vui/lotus @vui/theme-toggle
+   ```
+
+</Steps>
+
+The docs site serves the components of the latest release. To pin one, point the URL at its tag: `https://raw.githubusercontent.com/homielab/vui/<tag>/site/public/r/{name}.json`.
+
+## Example
+
+```tsx
+import { Button } from '@/components/ui/button'
+import { Lotus } from '@/components/ui/lotus'
+import { Seal } from '@/components/ui/seal'
+import { ThemeToggle } from '@/components/ui/theme-toggle'
+
+export function Welcome() {
+  return (
+    <section className='relative overflow-hidden'>
+      <Lotus animate className='absolute -right-48 top-1/2 w-[640px] -translate-y-1/2' />
+      <Seal size='lg' decorative>{['Gia', 'Phả']}</Seal>
+      <h1>The Vạn family</h1>
+      <Button>Open the family tree</Button>
+      <ThemeToggle toDarkLabel='Switch to dark theme' toLightLabel='Switch to light theme' />
+    </section>
+  )
+}
+```

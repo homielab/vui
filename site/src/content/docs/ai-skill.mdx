@@ -1,0 +1,32 @@
+---
+title: "Skill cho AI"
+description: "Skill giúp trợ lý AI thiết kế và viết giao diện đúng Vietnam UI."
+---
+
+Repo có sẵn một skill để trợ lý AI (Claude Code, Claude, và các agent đọc được skill) thiết kế và viết giao diện đúng Vietnam UI: dùng token thay vì mã màu, một điểm nhấn mỗi màn hình, kiểm tra độ tương phản, chữ tiếng Việt.
+
+## Cài
+
+- **Claude Code**: chép thư mục `skills/vui/` vào `.claude/skills/vui/` của dự án (hoặc `~/.claude/skills/vui/` cho mọi dự án).
+- **Claude (ứng dụng)**: tải tệp `vui.skill` trong Releases rồi thêm vào Skills.
+- **Agent khác**: trỏ tới `skills/vui/SKILL.md`; dự án có thể nhắc tới nó trong `AGENTS.md`.
+
+## Tài liệu cho mọi AI assistant
+
+Không dùng skill thì đưa AI tài liệu dạng Markdown thuần, bằng tiếng Anh, theo chuẩn [llmstxt.org](https://llmstxt.org):
+
+- [`/llms.txt`](/llms.txt): mọi trang kèm một dòng tóm tắt và đường dẫn.
+- [`/llms-full.txt`](/llms-full.txt): toàn bộ các trang trong một file, giữ nguyên ví dụ code. Dán đường dẫn vào cuộc trò chuyện hoặc thêm vào phần docs của editor.
+
+## Skill dạy gì
+
+- Cài và nạp CSS, Tailwind, React; thứ tự `@layer`.
+- Bảng token ngữ nghĩa và khi nào dùng từng màu.
+- Dấu ấn: hoa sen, con triện, đường chỉ vàng; điều nên tránh.
+- Markup đúng của từng component, khả năng tiếp cận.
+- Sáng và tối: script khởi tạo, không viết cứng mã màu.
+- Danh sách kiểm tra trước khi giao việc.
+
+## Ví dụ yêu cầu
+
+> Dùng skill vui, làm trang danh sách thành viên dòng họ có tìm kiếm, mỗi đời mở đầu bằng con triện.

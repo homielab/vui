@@ -1,0 +1,28 @@
+---
+title: "Màu sắc"
+description: "Chín sắc màu từ gốm, sơn mài, đồng ruộng và đầm sen, cùng các token ngữ nghĩa."
+---
+
+import HueGallery from '../../components/HueGallery.astro'
+import SemanticSwatches from '../../components/SemanticSwatches.astro'
+
+Mỗi màu của Vietnam UI có một câu chuyện. Chín sắc gốc (primitive) giữ tên tiếng Việt và không đổi theo theme; mỗi sắc có thang 11 bậc từ 50 đến 950. Men ngọc và sơn mài đi từ ảnh hiện vật thật tới token thế nào: [Từ chất liệu tới giao diện](/origins/).
+
+<HueGallery />
+
+## Màu ngữ nghĩa
+
+Component chỉ dùng các token ngữ nghĩa dưới đây. Mỗi token trỏ tới một bậc của sắc gốc và đổi theo theme: ô trái là Men ngọc, ô phải là Sơn mài.
+
+<SemanticSwatches />
+
+## Độ tương phản
+
+`bun run test` kiểm tra ở cả hai chế độ:
+
+- chữ (text, muted, primary, accent, success, info, highlight, danger) đạt 4.5:1 trên canvas, raised và sunken;
+- chữ trên nút đặc và chữ tag trên nền nhạt đạt 4.5:1;
+- viền điều khiển (`border-strong`) và vòng focus đạt 3:1;
+- `primary` và `danger` khác nhau đủ để người mù màu đỏ lục vẫn phân biệt.
+
+`gold` chỉ để trang trí: dưới 3:1 trên nền sáng, không dùng làm chữ hay viền điều khiển.

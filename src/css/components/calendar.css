@@ -1,0 +1,193 @@
+  /* Calendar: a month grid (APG date grid). Weeks start on Monday. The grid is a table with
+     role="grid"; each day is a button in its cell, one of them tabbable (roving tabindex).
+     <div class="vui-calendar" data-lunar>
+       <div class="vui-calendar-header">
+         <button class="vui-btn" data-variant="quiet" data-size="sm" data-icon type="button" aria-label="Tháng trước">‹</button>
+         <div class="vui-calendar-title" id="lich-tieu-de" aria-live="polite">Tháng 2 năm 2026
+           <span class="vui-calendar-subtitle">Tháng Chạp Ất Tỵ – tháng Giêng Bính Ngọ</span></div> …</div>
+       <table class="vui-calendar-grid" role="grid" aria-labelledby="lich-tieu-de">
+         <thead><tr><th scope="col" abbr="Thứ Hai">T2</th> …</tr></thead>
+         <tbody><tr><td></td> … <td aria-selected="false"><button class="vui-calendar-day" type="button" tabindex="-1"
+           aria-label="Thứ Ba, 17 tháng 2, 2026, âm lịch mùng 1 tháng Giêng" data-lunar-day="1">17
+           <span class="vui-calendar-lunar" aria-hidden="true">1/1</span></button></td> …</tr></tbody></table></div>
+     States: aria-selected="true" on the cell (each day of a range), data-range="start|middle|end" on
+     the cells of a range, aria-current="date" on today's button, aria-disabled="true" on a day that
+     can't be picked (still focusable, as APG asks). data-lunar adds the lunar day under each day. */
+  .vui-calendar {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-direction: column;
+    gap: var(--vui-space-3);
+    max-inline-size: 100%;
+    padding: var(--vui-space-3);
+    border: 1px solid var(--vui-color-border-default);
+    border-radius: var(--vui-mai-radius-lg);
+    background: var(--vui-color-bg-raised);
+    color: var(--vui-color-text-default);
+    font-family: var(--vui-font-family-sans);
+    --vui-focus-gap: var(--vui-color-bg-raised);
+  }
+  .vui-calendar-header {
+    display: flex;
+    align-items: center;
+    gap: var(--vui-space-1);
+  }
+  /* The arrows of the month and year buttons are drawn glyphs: right to left they point the other way */
+  .vui-calendar-header > .vui-btn > span:dir(rtl) {
+    display: inline-block;
+    scale: -1 1;
+  }
+  .vui-calendar-title {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-inline-size: 0;
+    font-size: var(--vui-font-size-body);
+    font-weight: var(--vui-font-weight-semibold);
+    line-height: 1.3;
+    text-align: center;
+  }
+  .vui-calendar-subtitle {
+    color: var(--vui-color-text-muted);
+    font-size: var(--vui-font-size-small);
+    font-weight: var(--vui-font-weight-regular);
+  }
+  /* display and min sizes reset: docs and prose styles often make tables blocks with wide headers */
+  .vui-calendar-grid {
+    display: table;
+    inline-size: auto;
+    margin: 0;
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+  .vui-calendar-grid th {
+    min-inline-size: 0;
+    padding-block: 0 var(--vui-space-1);
+    padding-inline: 0;
+    border: 0;
+    color: var(--vui-color-text-muted);
+    font-size: var(--vui-font-size-small);
+    font-weight: var(--vui-font-weight-medium);
+    text-align: center;
+  }
+  /* 40px columns that give way to 32px when the calendar is squeezed */
+  .vui-calendar-grid td {
+    inline-size: var(--vui-size-control-md);
+    padding: 0;
+    border: 0;
+    text-align: center;
+  }
+  .vui-calendar-day {
+    box-sizing: border-box;
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    inline-size: 100%;
+    min-inline-size: var(--vui-size-control-sm);
+    block-size: var(--vui-size-control-md);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--vui-mai-radius-sm);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: var(--vui-font-size-body);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+    cursor: pointer;
+    transition:
+      background-color var(--vui-duration-fast) ease,
+      color var(--vui-duration-fast) ease;
+  }
+  .vui-calendar[data-lunar] .vui-calendar-day {
+    block-size: var(--vui-size-control-lg);
+  }
+  .vui-calendar-lunar {
+    color: var(--vui-color-text-muted);
+    font-size: var(--vui-font-size-label);
+  }
+  /* The 1st and the 15th (rằm) of the lunar month: bold in cinnabar, the 1st also names its month */
+  .vui-calendar-day:is([data-lunar-day='1'], [data-lunar-day='15']) .vui-calendar-lunar {
+    color: var(--vui-color-primary-default);
+    font-weight: var(--vui-font-weight-bold);
+  }
+  .vui-calendar-day:hover {
+    background: var(--vui-color-bg-sunken);
+  }
+  /* Today: bold, with a beam under the number (shape, not only colour) */
+  .vui-calendar-day[aria-current='date'] {
+    font-weight: var(--vui-font-weight-bold);
+    box-shadow: inset 0 -2px 0 var(--vui-color-primary-default);
+  }
+  .vui-calendar-day[aria-disabled='true'] {
+    color: var(--vui-color-text-muted);
+    text-decoration: line-through;
+    cursor: not-allowed;
+  }
+  .vui-calendar-day[aria-disabled='true']:hover {
+    background: transparent;
+  }
+  /* A range: the days between in soft cinnabar, square so they run on as one band */
+  .vui-calendar-grid td[data-range='middle'] > .vui-calendar-day {
+    border-radius: 0;
+    background: var(--vui-color-primary-soft);
+  }
+  .vui-calendar-grid td[data-range='middle'] .vui-calendar-lunar {
+    color: inherit;
+  }
+  /* The chosen day, and both ends of a range */
+  .vui-calendar-grid td[aria-selected='true']:not([data-range='middle']) > .vui-calendar-day {
+    background: var(--vui-color-primary-default);
+    color: var(--vui-color-primary-on);
+    font-weight: var(--vui-font-weight-semibold);
+  }
+  .vui-calendar-grid td[aria-selected='true']:not([data-range='middle']) > .vui-calendar-day:hover {
+    background: var(--vui-color-primary-hover);
+  }
+  .vui-calendar-grid td[aria-selected='true']:not([data-range='middle']) .vui-calendar-lunar {
+    color: inherit;
+  }
+  .vui-calendar-grid td[aria-selected='true'] > .vui-calendar-day[aria-current='date'] {
+    box-shadow: inset 0 -2px 0 var(--vui-color-primary-on);
+  }
+  .vui-calendar-day:focus-visible {
+    z-index: var(--vui-layer-raised);
+    outline: 2px solid transparent;
+    box-shadow:
+      0 0 0 2px var(--vui-focus-gap),
+      0 0 0 4px var(--vui-color-focus);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .vui-calendar-day {
+      transition: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .vui-calendar {
+      border-color: CanvasText;
+    }
+    .vui-calendar-day[aria-current='date'] {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+    }
+    .vui-calendar-grid td[aria-selected='true']:not([data-range='middle']) > .vui-calendar-day,
+    .vui-calendar-grid td[aria-selected='true'][data-range='middle'] > .vui-calendar-day {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+    }
+    .vui-calendar-grid td[aria-selected='true'] .vui-calendar-lunar {
+      color: HighlightText;
+    }
+    .vui-calendar-day[aria-disabled='true'] {
+      color: GrayText;
+    }
+    .vui-calendar-day:focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: 1px;
+    }
+  }

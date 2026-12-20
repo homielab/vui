@@ -1,0 +1,14 @@
+# Hashed build output and fonts never change: cache them for a year so pages
+# after the first render with fonts already in hand.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+# Photos keep their names when replaced, share pictures and the registry
+# change with each release: cache for a day, then refresh in the background.
+/origins/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/og/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/r/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400

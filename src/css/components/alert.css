@@ -1,0 +1,37 @@
+/* @requires _tone */
+  /* Alert: a message that stays on the page. Tone by data-tone:
+     info (default), success, accent (warning), danger. Never colour alone:
+     every tone has its own icon (the tones and the icon are in _tone.css,
+     with Toast). */
+  .vui-alert {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--vui-space-1) var(--vui-space-3);
+    padding: var(--vui-space-3) var(--vui-space-4);
+    border: 1px solid color-mix(in srgb, var(--vui-tone, var(--vui-color-info-default)) 35%, transparent);
+    border-radius: var(--vui-mai-radius-md);
+    background: var(--vui-tone-soft, var(--vui-color-info-soft));
+    color: var(--vui-color-text-default);
+  }
+  .vui-alert-title {
+    margin: 0;
+    font-size: var(--vui-font-size-body);
+    font-weight: var(--vui-font-weight-semibold);
+    line-height: var(--vui-font-line-height-tight);
+    padding-block-start: 2px;
+  }
+  .vui-alert-text {
+    margin: 0;
+    font-size: var(--vui-font-size-body);
+  }
+  .vui-alert-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--vui-space-2);
+    margin-block-start: var(--vui-space-2);
+  }
+  @media (forced-colors: active) {
+    .vui-alert {
+      border-color: CanvasText;
+    }
+  }

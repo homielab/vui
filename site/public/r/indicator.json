@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "indicator",
+  "title": "Indicator",
+  "description": "Puts a Badge, Status or Tag on a corner or edge of something, letting clicks through.",
+  "registryDependencies": [
+    "@vui/vui-lib"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/indicator.tsx",
+      "content": "import { cloneElement, isValidElement, type ComponentProps, type ReactElement } from 'react'\n\nimport { cx } from '@/registry/vui/lib/vui'\n\nexport type IndicatorPlacement =\n  | 'top-start'\n  | 'top'\n  | 'top-end'\n  | 'middle-start'\n  | 'middle-end'\n  | 'bottom-start'\n  | 'bottom'\n  | 'bottom-end'\n\nexport interface IndicatorProps extends ComponentProps<'span'> {\n  /**\n   * What sits on the edge: a <Badge>, a <Status hideLabel>, a <Tag>. It lets clicks through and comes after\n   * children in reading order; when children is a button, put the words in the button and hide the item (aria-hidden).\n   */\n  item: ReactElement<{ className?: string; 'data-placement'?: string }>\n  placement?: IndicatorPlacement\n}\n\n/** Puts item on a corner or edge of children: <Indicator item={<Badge>3</Badge>}><Button>Tin họ</Button></Indicator>. */\nexport function Indicator({ item, placement = 'top-end', className, children, ...props }: IndicatorProps) {\n  return (\n    <span className={cx('vui-indicator', className)} {...props}>\n      {children}\n      {isValidElement(item) &&\n        cloneElement(item, {\n          className: cx('vui-indicator-item', item.props.className),\n          'data-placement': placement === 'top-end' ? undefined : placement\n        })}\n    </span>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,93 @@
+  /* Fields: a label, the control, a hint or an error under it. Every form control uses these. */
+  .vui-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--vui-space-1);
+  }
+  .vui-label {
+    font-size: var(--vui-font-size-small);
+    font-weight: var(--vui-font-weight-semibold);
+    color: var(--vui-color-text-default);
+  }
+  .vui-required {
+    color: var(--vui-color-danger-default);
+  }
+  .vui-hint {
+    --vui-hint-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-.75 3.5h1.5v5h-1.5zm0 6.25h1.5v1.5h-1.5z'/%3E%3C/svg%3E");
+    font-size: var(--vui-font-size-small);
+    color: var(--vui-color-text-muted);
+  }
+  .vui-field[data-invalid] .vui-hint {
+    display: flex;
+    gap: var(--vui-space-1);
+    color: var(--vui-color-danger-default);
+  }
+  /* Errors never rely on colour alone: a warning mark leads the message */
+  .vui-field[data-invalid] .vui-hint::before {
+    content: '';
+    flex: none;
+    inline-size: 1em;
+    block-size: 1em;
+    margin-block-start: 0.2em;
+    background: currentColor;
+    -webkit-mask: var(--vui-hint-mark) center / contain no-repeat;
+    mask: var(--vui-hint-mark) center / contain no-repeat;
+  }
+  /* Hint on the left, a character count on the right */
+  .vui-field-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--vui-space-3);
+  }
+  .vui-field-count {
+    flex: none;
+    font-size: var(--vui-font-size-small);
+    font-variant-numeric: tabular-nums;
+    color: var(--vui-color-text-muted);
+  }
+  /* A choice with a second line: the hint (or error) sits outside the label, so it is the
+     input's description (aria-describedby), not part of its name.
+     <div class="vui-check-item"><label class="vui-check">…</label><div class="vui-check-hint" id="…">…</div></div> */
+  .vui-check-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .vui-check-hint {
+    display: block;
+    font-size: var(--vui-font-size-small);
+    color: var(--vui-color-text-muted);
+  }
+  /* Under the label's text: past the 20px box and its gap */
+  .vui-check-item > :is(.vui-check-hint, .vui-hint) {
+    padding-inline-start: calc(20px + var(--vui-space-2));
+  }
+  /* Large choices (data-size="lg" on the input): the hint clears the 24px box */
+  .vui-check-item:has(> .vui-check > [data-size='lg']) > :is(.vui-check-hint, .vui-hint) {
+    padding-inline-start: calc(24px + var(--vui-space-2));
+  }
+  /* The error of a choice or of a group: danger colour, led by the warning mark of .vui-hint */
+  :is(.vui-check-item, .vui-fieldset)[data-invalid] > .vui-hint {
+    display: flex;
+    gap: var(--vui-space-1);
+    color: var(--vui-color-danger-default);
+  }
+  :is(.vui-check-item, .vui-fieldset)[data-invalid] > .vui-hint::before {
+    content: '';
+    flex: none;
+    inline-size: 1em;
+    block-size: 1em;
+    margin-block-start: 0.2em;
+    background: currentColor;
+    -webkit-mask: var(--vui-hint-mark) center / contain no-repeat;
+    mask: var(--vui-hint-mark) center / contain no-repeat;
+  }
+  /* Forced colours drop backgrounds, and with them the masked warning mark: paint it
+     with a system colour */
+  @media (forced-colors: active) {
+    .vui-field[data-invalid] .vui-hint::before,
+    :is(.vui-check-item, .vui-fieldset)[data-invalid] > .vui-hint::before {
+      forced-color-adjust: none;
+      background: CanvasText;
+    }
+  }

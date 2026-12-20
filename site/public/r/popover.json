@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "popover",
+  "title": "Popover",
+  "description": "A small floating layer next to its trigger.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@vui/vui-lib"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/popover.tsx",
+      "content": "'use client'\n\nimport { Popover as BasePopover } from '@base-ui/react/popover'\nimport type { ComponentProps } from 'react'\n\nimport { cx, type WithClassName } from '@/registry/vui/lib/vui'\n\nexport const Popover = BasePopover.Root\nexport type PopoverProps = ComponentProps<typeof Popover>\n/** Renders a <button>; to use your own, pass it as render: <PopoverTrigger render={<Button />}>. */\nexport const PopoverTrigger = BasePopover.Trigger\nexport type PopoverTriggerProps = ComponentProps<typeof PopoverTrigger>\nexport const PopoverClose = BasePopover.Close\nexport type PopoverCloseProps = ComponentProps<typeof PopoverClose>\n\ntype Placement = Pick<ComponentProps<typeof BasePopover.Positioner>, 'side' | 'align' | 'sideOffset' | 'alignOffset' | 'anchor' | 'collisionPadding' | 'sticky'\n>\n\nexport interface PopoverContentProps extends WithClassName<ComponentProps<typeof BasePopover.Popup>>, Placement {}\n\n/**\n * Extra information or a small form next to what opened it (or next to `anchor`).\n * Closes on Esc or a click outside. It is a dialog to screen readers, so it needs a name:\n * a PopoverTitle inside, or aria-label.\n */\nexport function PopoverContent({\n  className,\n  side,\n  align,\n  sideOffset = 8,\n  alignOffset,\n  anchor,\n  collisionPadding,\n  sticky,\n  ...props\n}: PopoverContentProps) {\n  return (\n    <BasePopover.Portal>\n      <BasePopover.Positioner\n        side={side}\n        align={align}\n        sideOffset={sideOffset}\n        alignOffset={alignOffset}\n        anchor={anchor}\n        collisionPadding={collisionPadding}\n        sticky={sticky}\n        className='vui-positioner'>\n        <BasePopover.Popup className={cx('vui-popover', className)} {...props} />\n      </BasePopover.Positioner>\n    </BasePopover.Portal>\n  )\n}\n\nexport type PopoverTitleProps = WithClassName<ComponentProps<typeof BasePopover.Title>>\n\n/** The popover's heading, and its name for screen readers. */\nexport function PopoverTitle({ className, ...props }: PopoverTitleProps) {\n  return <BasePopover.Title render={<p />} className={cx('vui-popover-title', className)} {...props} />\n}\n\nexport type PopoverDescriptionProps = WithClassName<ComponentProps<typeof BasePopover.Description>>\n\n/** Text that screen readers read after the name when the popover opens (aria-describedby). */\nexport function PopoverDescription({ className, ...props }: PopoverDescriptionProps) {\n  return <BasePopover.Description className={cx('vui-popover-text', className)} {...props} />\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

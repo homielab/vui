@@ -1,0 +1,66 @@
+---
+title: "Indicator"
+description: "Đặt Badge, Status hay Tag lên góc hoặc cạnh của một phần tử khác, không che chỗ bấm."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Indicator không có hiện vật riêng: nó gắn một viên nhỏ của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component) (chấm, số, nhãn) lên mép một thứ khác, như đầu đao nhô ra ở góc mái. Viên ấy có viền bằng màu nền để tách khỏi thứ nó nằm trên, và để bấm xuyên qua.
+
+<Preview code={`<span class="vui-indicator">
+  <button class="vui-btn" data-variant="secondary" type="button">Tin họ<span class="vui-sr-only">, 3 tin mới</span></button>
+  <span class="vui-indicator-item vui-badge" aria-hidden="true">3</span>
+</span>
+<span class="vui-indicator">
+  <span class="vui-avatar" data-hue="son" role="img" aria-label="Nguyễn Văn An">A</span>
+  <span class="vui-indicator-item vui-status" data-placement="bottom-end" data-tone="success"><span class="vui-status-dot" aria-hidden="true"></span><span class="vui-sr-only">Đang trực tuyến</span></span>
+</span>
+<span class="vui-indicator">
+  <span class="vui-card" style="display: block; padding: 1rem 1.5rem">Mâm cỗ chi trưởng</span>
+  <span class="vui-indicator-item vui-tag" data-placement="top">Mới</span>
+</span>`} />
+
+### Các vị trí
+
+<Preview code={`<span class="vui-indicator">
+  <span class="vui-card" style="display: block; inline-size: 12rem; block-size: 6rem"></span>
+  <span class="vui-indicator-item vui-badge" data-placement="top-start" aria-hidden="true">1</span>
+  <span class="vui-indicator-item vui-badge" data-placement="top" aria-hidden="true">2</span>
+  <span class="vui-indicator-item vui-badge" aria-hidden="true">3</span>
+  <span class="vui-indicator-item vui-badge" data-placement="middle-start" aria-hidden="true">4</span>
+  <span class="vui-indicator-item vui-badge" data-placement="middle-end" aria-hidden="true">5</span>
+  <span class="vui-indicator-item vui-badge" data-placement="bottom-start" aria-hidden="true">6</span>
+  <span class="vui-indicator-item vui-badge" data-placement="bottom" aria-hidden="true">7</span>
+  <span class="vui-indicator-item vui-badge" data-placement="bottom-end" aria-hidden="true">8</span>
+</span>`} />
+
+## Hướng dẫn
+
+- Bọc cả hai trong `<span class="vui-indicator">`: phần tử chính trước, viên gắn (`vui-indicator-item` thêm vào Badge, Status hay Tag) sau, đúng thứ tự đọc.
+- `data-placement`: `top-start`, `top`, `top-end` (mặc định), `middle-start`, `middle-end`, `bottom-start`, `bottom`, `bottom-end`. `start` / `end` tự đổi bên khi trang viết từ phải sang trái.
+- Viên gắn không nhận chuột (`pointer-events: none`): bấm vào nó là bấm vào nút bên dưới.
+- Trên một nút hay link, đặt chữ của viên vào trong nút (`<span class="vui-sr-only">, 3 tin mới</span>`) và ẩn viên bằng `aria-hidden="true"`, để tên nút đủ nghĩa. Ở chỗ khác, cho viên chữ riêng bằng `vui-sr-only`.
+- Chỉ cần một Badge ở góc trên cuối thì `vui-badge-anchor` của [Badge](/components/badge/) là đủ; Indicator dùng khi cần vị trí khác hay gắn Status, Tag.
+- Viền quanh viên lấy màu `--vui-focus-gap`; đặt trên Card hay nền khác thì đặt biến này bằng màu nền ấy.
+
+## React
+
+```tsx
+import { Badge } from '@/components/ui/badge'
+import { Indicator } from '@/components/ui/indicator'
+import { Status } from '@/components/ui/status'
+
+<Indicator item={<Badge aria-hidden='true'>3</Badge>}>
+  <Button>Tin họ<span className='vui-sr-only'>, 3 tin mới</span></Button>
+</Indicator>
+<Indicator placement='bottom-end' item={<Status tone='success' hideLabel>Đang trực tuyến</Status>}>
+  <Avatar name='Nguyễn Văn An' />
+</Indicator>
+```
+
+- `item`: phần tử gắn lên (được thêm `vui-indicator-item`), `placement` (mặc định `'top-end'`); các props khác vào `<span>` bọc ngoài.
+
+Cài: `npx shadcn add @vui/indicator`. Xem [React](/react/).
+
+<PropsTable name="indicator" />

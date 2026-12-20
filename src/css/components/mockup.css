@@ -1,0 +1,139 @@
+  /* Mockup: a frame that presents something: a browser, a window, a phone, a block of code.
+     The frame is decoration (its bar is aria-hidden); what is inside stays real content. */
+  .vui-mockup {
+    display: flex;
+    flex-direction: column;
+    max-inline-size: 100%;
+    overflow: hidden;
+    border: 1px solid var(--vui-color-border-strong);
+    border-radius: var(--vui-mai-radius-lg);
+    background: var(--vui-color-bg-raised);
+    color: var(--vui-color-text-default);
+    box-shadow: var(--vui-shadow-sm);
+    --vui-focus-gap: var(--vui-color-bg-raised);
+  }
+  /* The bar: three hoa thị where a window has its buttons, then a title or an address */
+  .vui-mockup-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--vui-space-3);
+    min-block-size: var(--vui-size-control-md);
+    padding-inline: var(--vui-space-5) var(--vui-space-4);
+    border-block-end: 1px solid var(--vui-color-border-default);
+    background: var(--vui-color-bg-sunken);
+    color: var(--vui-color-text-muted);
+    font-size: var(--vui-font-size-small);
+  }
+  .vui-mockup-bar::before {
+    content: '';
+    flex: none;
+    inline-size: 44px;
+    block-size: 12px;
+    background: currentColor;
+    -webkit-mask: var(--vui-mai-hoathi) 0 0 / 12px 12px space no-repeat;
+    mask: var(--vui-mai-hoathi) 0 0 / 12px 12px space no-repeat;
+  }
+  .vui-mockup-title {
+    overflow: hidden;
+    font-weight: var(--vui-font-weight-semibold);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* The address box of a browser */
+  .vui-mockup-address {
+    flex: 1;
+    min-inline-size: 0;
+    overflow: hidden;
+    padding: var(--vui-space-1) var(--vui-space-3);
+    border: 1px solid var(--vui-color-border-default);
+    border-radius: var(--vui-mai-radius-sm);
+    background: var(--vui-color-bg-raised);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .vui-mockup-body {
+    flex: 1;
+    min-block-size: 0;
+    margin: 0;
+    overflow: auto;
+  }
+  .vui-mockup-body:focus-visible {
+    outline: 2px solid var(--vui-color-focus);
+    outline-offset: -2px;
+  }
+  /* Phone: a thick frame with the earpiece on top; give it content as wide as a phone screen */
+  .vui-mockup[data-variant='phone'] {
+    box-sizing: border-box;
+    inline-size: 280px;
+    aspect-ratio: 9 / 19;
+    border-width: 8px;
+    border-color: var(--vui-color-text-default);
+    background: var(--vui-color-bg-canvas);
+  }
+  .vui-mockup[data-variant='phone']::before {
+    content: '';
+    flex: none;
+    align-self: center;
+    inline-size: 56px;
+    block-size: 6px;
+    margin-block: var(--vui-space-2);
+    border-radius: var(--vui-mai-radius-xs);
+    background: var(--vui-color-text-default);
+  }
+  /* Code: the body is a <pre>; each line is a .vui-mockup-line, its prefix ($, >, a line number)
+     comes from data-prefix so it is never copied with the text */
+  .vui-mockup[data-variant='code'] > .vui-mockup-body {
+    padding-block: var(--vui-space-3);
+    font-family: var(--vui-font-family-mono);
+    font-size: var(--vui-font-size-small);
+    line-height: var(--vui-font-line-height-normal);
+    white-space: pre;
+    tab-size: 2;
+  }
+  /* A grid drops the line breaks between the lines of the markup and makes every line as wide as the longest */
+  .vui-mockup[data-variant='code'] code {
+    display: grid;
+    min-inline-size: max-content;
+    font: inherit;
+  }
+  .vui-mockup-line {
+    display: block;
+    padding-inline: var(--vui-space-4);
+  }
+  .vui-mockup-line[data-prefix]::before {
+    content: attr(data-prefix);
+    display: inline-block;
+    min-inline-size: 2ch;
+    margin-inline-end: var(--vui-space-3);
+    color: var(--vui-color-text-muted);
+    text-align: end;
+    user-select: none;
+  }
+  /* The line to look at: a soft tint and a cinnabar beam at its start */
+  .vui-mockup-line[data-highlight] {
+    background: var(--vui-color-primary-soft);
+    box-shadow: inset 3px 0 0 var(--vui-color-primary-default);
+  }
+  .vui-mockup-line[data-highlight]::before {
+    color: inherit;
+  }
+  .vui-mockup-line[data-highlight]:dir(rtl) {
+    box-shadow: inset -3px 0 0 var(--vui-color-primary-default);
+  }
+  /* Forced colours drop backgrounds and shadows: the frame keeps its border, the marks and the
+     earpiece are drawn in text colour, the highlighted line gets an outline */
+  @media (forced-colors: active) {
+    .vui-mockup,
+    .vui-mockup[data-variant='phone'] {
+      border-color: CanvasText;
+    }
+    .vui-mockup-bar::before,
+    .vui-mockup[data-variant='phone']::before {
+      forced-color-adjust: none;
+      background: CanvasText;
+    }
+    .vui-mockup-line[data-highlight] {
+      outline: 1px solid Highlight;
+      outline-offset: -1px;
+    }
+  }

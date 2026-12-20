@@ -1,0 +1,67 @@
+---
+title: "Dropdown menu"
+description: "Dropdown menu: a list of actions behind a button, closed with Esc or a click outside."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+A list of actions behind a button.
+
+<Preview code={`<div class="vui-menu" role="group" aria-label="Actions for this person">
+  <div class="vui-menu-label">Vạn Văn Minh</div>
+  <button class="vui-menu-item" type="button" aria-keyshortcuts="E"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Edit details<span class="vui-menu-shortcut" aria-hidden="true">E</span></button>
+  <button class="vui-menu-item" type="button">Add a child</button>
+  <button class="vui-menu-item" type="button">View this branch</button>
+  <hr class="vui-menu-separator">
+  <button class="vui-menu-item" data-tone="danger" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg> Remove from tree</button>
+</div>`} />
+
+Live, with the native `popover` attribute (no JavaScript):
+
+<Preview code={`<button class="vui-btn" data-variant="secondary" type="button" popovertarget="menu-live">Actions</button>
+<div class="vui-menu" id="menu-live" popover role="group" aria-label="Actions for this person">
+  <div class="vui-menu-label">Vạn Văn Minh</div>
+  <button class="vui-menu-item" type="button" aria-keyshortcuts="E"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Edit details<span class="vui-menu-shortcut" aria-hidden="true">E</span></button>
+  <button class="vui-menu-item" type="button">Add a child</button>
+  <button class="vui-menu-item" type="button">View this branch</button>
+  <hr class="vui-menu-separator">
+  <button class="vui-menu-item" data-tone="danger" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg> Remove from tree</button>
+</div>`} />
+
+## Guidelines
+
+- For actions; not for main navigation or picking a value (use Select).
+- Destructive actions go last, after a separator, in fired brick, and open a confirming Dialog.
+- Labels start with a verb: "Edit details", "Add a child".
+- Plain HTML is a group of buttons in a `popover`, not `role="menu"`: Tab moves through the items, Enter picks, Esc or a click outside closes; the trigger (`popovertarget`) reports open/closed by itself. After the action, close it with `menu.hidePopover()`.
+- Where it shows: with CSS anchor positioning, right under its button, flipping at the edge of the window; in browsers without it, in the middle of the screen (it still opens, closes and takes focus the same way). The React version places itself in every browser.
+- A disabled item (`disabled`) stays grey under the pointer and the arrow keys.
+- For a menu that follows the WAI-ARIA pattern (arrow keys, typing to jump), use the React version (Base UI).
+- Icons are `aria-hidden="true"`; a shortcut shows in `.vui-menu-shortcut` (`aria-hidden`) and reaches screen readers through `aria-keyshortcuts` on the item.
+- Shape: eave corners (`--vui-mai-radius-md`); the highlighted item uses `-sm`.
+
+## React
+
+```tsx
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+
+<DropdownMenu>
+  <DropdownMenuTrigger render={<Button variant='secondary'>Actions</Button>} />
+  <DropdownMenuContent>
+    <DropdownMenuLabel>Vạn Văn Minh</DropdownMenuLabel>
+    <DropdownMenuItem icon={<Pencil />} shortcut='E' onClick={edit}>Edit details</DropdownMenuItem>
+    <DropdownMenuItem onClick={addChild}>Add a child</DropdownMenuItem>
+    <DropdownMenuSeparator />
+    <DropdownMenuItem tone='danger' onClick={confirmRemove}>Remove from tree</DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>
+```
+
+- `icon` is hidden from screen readers; `shortcut` shows at the end of the item, `keyshortcuts` is the form for screen readers (`"Meta+D"`, defaults to `shortcut`).
+- `DropdownMenuLabel` is a heading; inside a `DropdownMenuGroup` or `DropdownMenuRadioGroup` it also names the group for screen readers.
+- Also `DropdownMenuCheckboxItem`, `DropdownMenuRadioGroup` + `DropdownMenuRadioItem`, `DropdownMenuGroup`. Checkbox and radio items keep the menu open (`closeOnClick` to close it). Submenus are not included yet.
+
+Install: `npx shadcn add @vui/dropdown-menu`. See [React](/en/react/).
+
+<PropsTable name="dropdown-menu" lang="en" />

@@ -1,0 +1,143 @@
+/* @requires _field */
+  /* Number field: a number with a button to lower it and one to raise it, in one frame.
+     <div class="vui-field">
+       <label class="vui-label" for="so-mam">Số mâm</label>
+       <div class="vui-number">
+         <button class="vui-number-step" type="button" tabindex="-1" aria-label="Giảm" hidden>…</button>
+         <input class="vui-number-input" id="so-mam" type="number" min="1" max="40" value="12">
+         <button class="vui-number-step" type="button" tabindex="-1" aria-label="Tăng" hidden>…</button>
+       </div>
+     </div>
+     The buttons are `hidden` in the markup: a script shows them and makes them work, and until
+     then the browser's own arrows stay. The arrow keys always work, so the buttons stay out of
+     the tab order. */
+  .vui-number {
+    display: flex;
+    align-items: stretch;
+    box-sizing: border-box;
+    min-block-size: var(--vui-size-control-md);
+    overflow: hidden;
+    border: 1px solid var(--vui-color-border-strong);
+    /* The beam (xà), as on Input */
+    border-block-end-width: 2px;
+    border-radius: var(--vui-mai-radius-md);
+    background: var(--vui-color-bg-raised);
+    color: var(--vui-color-text-default);
+  }
+  /* Large: data-size="lg" on the frame, for touch screens */
+  .vui-number[data-size='lg'] {
+    min-block-size: var(--vui-size-control-lg);
+    font-size: var(--vui-font-size-body-lg);
+  }
+  .vui-number[data-size='lg'] > .vui-number-input {
+    padding-inline: var(--vui-space-4);
+  }
+  .vui-number[data-size='lg'] > .vui-number-step {
+    inline-size: var(--vui-size-control-lg);
+  }
+  .vui-number-input {
+    flex: 1 1 auto;
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 4ch;
+    margin: 0;
+    padding-block: 0;
+    padding-inline: var(--vui-space-3);
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    outline: 0;
+  }
+  .vui-number-input::placeholder {
+    color: var(--vui-color-text-muted);
+  }
+  /* Our buttons replace the browser's arrows once they show */
+  .vui-number:has(> .vui-number-step:not([hidden])) > .vui-number-input {
+    appearance: textfield;
+  }
+  .vui-number:has(> .vui-number-step:not([hidden])) > .vui-number-input::-webkit-inner-spin-button {
+    appearance: none;
+  }
+  .vui-number-step {
+    display: grid;
+    place-items: center;
+    flex: none;
+    inline-size: var(--vui-size-control-md);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+  }
+  .vui-number-step[hidden] {
+    display: none;
+  }
+  .vui-number-step:first-child {
+    border-inline-end: 1px solid var(--vui-color-border-default);
+  }
+  .vui-number-step:last-child {
+    border-inline-start: 1px solid var(--vui-color-border-default);
+  }
+  .vui-number-step:hover {
+    background: var(--vui-color-bg-sunken);
+  }
+  .vui-number-step:active {
+    background: var(--vui-color-primary-soft);
+    color: var(--vui-color-primary-default);
+  }
+  .vui-number-step:focus-visible {
+    outline: 2px solid var(--vui-color-focus);
+    outline-offset: -2px;
+  }
+  /* At the lowest or highest value, or the whole field off */
+  .vui-number-step:is(:disabled, [data-disabled], [aria-disabled='true']) {
+    background: none;
+    color: var(--vui-color-text-muted);
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+  .vui-number:has(> .vui-number-input:focus-visible) {
+    outline: 2px solid var(--vui-color-focus);
+    outline-offset: 0;
+    border-color: var(--vui-color-focus);
+  }
+  .vui-number:has(> .vui-number-input[readonly]) {
+    background: var(--vui-color-bg-sunken);
+  }
+  .vui-number:has(> .vui-number-input:disabled) {
+    border-color: var(--vui-color-border-default);
+    border-style: dashed;
+    background: var(--vui-color-bg-sunken);
+    color: var(--vui-color-text-muted);
+    cursor: not-allowed;
+  }
+  .vui-number-input:disabled {
+    cursor: not-allowed;
+  }
+  .vui-field[data-invalid] .vui-number,
+  .vui-number:has(> .vui-number-input:is([aria-invalid='true'], :user-invalid)) {
+    border-color: var(--vui-color-danger-default);
+  }
+
+  @media (forced-colors: active) {
+    .vui-number:has(> .vui-number-input:focus-visible) {
+      outline-color: Highlight;
+    }
+    .vui-number-step:focus-visible {
+      outline-color: Highlight;
+    }
+    .vui-number-step:is(:disabled, [data-disabled], [aria-disabled='true']) {
+      color: GrayText;
+      opacity: 1;
+    }
+    .vui-field[data-invalid] .vui-number,
+    .vui-number:has(> .vui-number-input:is([aria-invalid='true'], :user-invalid)) {
+      border-width: 2px;
+    }
+  }

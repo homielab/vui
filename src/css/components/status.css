@@ -1,0 +1,59 @@
+  /* Status: a small tile with eave corners and words for the state of something (online, open, failed).
+     The words carry the state; the tile repeats it.
+     <span class="vui-status" data-tone="success"><span class="vui-status-dot" aria-hidden="true"></span>Đang mở cửa</span>
+     Tones as Alert: neutral (default, a hollow tile), info, success, accent (warning), danger.
+     Only a dot on screen? Keep the words in <span class="vui-sr-only">. A count goes in Badge. */
+  .vui-status {
+    --vui-status: var(--vui-color-border-strong);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--vui-space-2);
+    color: var(--vui-color-text-default);
+    font-size: var(--vui-font-size-small);
+    line-height: 1.4;
+  }
+  .vui-status[data-tone='info'] {
+    --vui-status: var(--vui-color-info-default);
+  }
+  .vui-status[data-tone='success'] {
+    --vui-status: var(--vui-color-success-default);
+  }
+  .vui-status[data-tone='accent'] {
+    --vui-status: var(--vui-color-accent-default);
+  }
+  .vui-status[data-tone='danger'] {
+    --vui-status: var(--vui-color-danger-default);
+  }
+  .vui-status-dot {
+    flex: none;
+    box-sizing: border-box;
+    inline-size: 10px;
+    block-size: 10px;
+    border: 2px solid var(--vui-status);
+    border-radius: var(--vui-mai-radius-xs);
+    background: var(--vui-status);
+  }
+  /* Neutral: hollow, so "off" also reads by shape */
+  .vui-status:not([data-tone]) > .vui-status-dot,
+  .vui-status[data-tone='neutral'] > .vui-status-dot {
+    background: transparent;
+  }
+  .vui-status[data-size='lg'] {
+    font-size: var(--vui-font-size-body);
+  }
+  .vui-status[data-size='lg'] > .vui-status-dot {
+    inline-size: 12px;
+    block-size: 12px;
+  }
+
+  @media (forced-colors: active) {
+    .vui-status-dot {
+      forced-color-adjust: none;
+      border-color: CanvasText;
+      background: CanvasText;
+    }
+    .vui-status:not([data-tone]) > .vui-status-dot,
+    .vui-status[data-tone='neutral'] > .vui-status-dot {
+      background: Canvas;
+    }
+  }

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress",
+  "title": "Progress",
+  "description": "How far along a task is.",
+  "registryDependencies": [
+    "@vui/vui-lib"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/progress.tsx",
+      "content": "import { useId, type ComponentProps, type ReactNode } from 'react'\n\nimport { cx } from '@/registry/vui/lib/vui'\n\nexport interface ProgressProps extends Omit<ComponentProps<'progress'>, 'value' | 'max' | 'children'> {\n  label: ReactNode\n  /** Leave out while the amount of work is unknown. */\n  value?: number\n  max?: number\n  /** How the value reads, e.g. (v, max) => `${v} / ${max} ảnh`. Default: a percentage. */\n  format?: (value: number, max: number) => string\n  tone?: 'primary' | 'success' | 'info' | 'accent' | 'danger'\n  /** Props of the wrapper around the label and the bar. */\n  wrapProps?: ComponentProps<'div'>\n}\n\n/** How far along a task is: an upload, an import, a step in a long form. */\nexport function Progress({ label, value, max = 100, format, tone = 'primary', className, id, wrapProps, ...props }: ProgressProps) {\n  const autoId = useId()\n  const barId = id ?? autoId\n  const text = value === undefined ? undefined : format ? format(value, max) : `${Math.round((value / max) * 100)}%`\n  return (\n    <div {...wrapProps}>\n      <div className='vui-progress-head'>\n        <label htmlFor={barId}>{label}</label>\n        {text && <span className='vui-progress-value'>{text}</span>}\n      </div>\n      <progress\n        id={barId}\n        className={cx('vui-progress', className)}\n        value={value}\n        max={max}\n        data-tone={tone === 'primary' ? undefined : tone}\n        aria-valuetext={text}\n        {...props}\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

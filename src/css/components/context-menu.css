@@ -1,0 +1,37 @@
+/* @requires dropdown-menu */
+  /* Context menu: the actions for one thing, opened on the thing itself (right click,
+     long press, or the menu key / Shift+F10 on it). The menu is a .vui-menu, as in Dropdown menu.
+     Plain HTML has no native context menu, so a short script (see the docs) opens a popover
+     menu where the pointer is, or at the area when the keyboard opened it:
+     <article class="vui-card vui-context-area" tabindex="0" aria-describedby="goi-y">…</article>
+     <div class="vui-menu vui-context-menu" popover role="group" aria-label="…">
+       <button class="vui-menu-item" type="button">Sửa thông tin</button>…
+     </div> */
+  .vui-context-area {
+    /* A long press opens the menu, not the phone's own callout or text selection */
+    -webkit-touch-callout: none;
+  }
+  .vui-context-area:focus-visible {
+    outline: 2px solid var(--vui-color-focus);
+    outline-offset: 2px;
+  }
+  /* While its menu is open the area keeps a ring, so it is clear what the actions act on */
+  .vui-context-area:is([data-popup-open], [data-menu-open]) {
+    outline: 2px solid var(--vui-color-primary-default);
+    outline-offset: 2px;
+  }
+  /* Plain HTML: the script sets the point to open at (pointer coordinates are physical).
+     Stronger than the anchored placement of a popover menu in popover.css */
+  [popover].vui-menu.vui-context-menu {
+    position: fixed;
+    inset: auto;
+    top: var(--vui-context-y, 50%);
+    left: var(--vui-context-x, 50%);
+    margin: 0;
+    position-area: none;
+  }
+  @media (forced-colors: active) {
+    .vui-context-area:is([data-popup-open], [data-menu-open]) {
+      outline-color: Highlight;
+    }
+  }

@@ -1,0 +1,184 @@
+/* @requires navbar */
+  /* Megamenu: one item of the Navbar opens a wide panel of links in columns, like the bays
+     (gian) of a đình under one roof. A disclosure, not a menu: a button and the region it shows,
+     plain links inside, Tab walks through them.
+     <li>
+       <button class="vui-navbar-link vui-megamenu-trigger" type="button" popovertarget="mm-gia-pha">
+         Gia phả <svg class="vui-megamenu-chevron" aria-hidden="true">…</svg></button>
+       <div class="vui-megamenu" id="mm-gia-pha" popover>
+         <div class="vui-megamenu-group">
+           <p class="vui-megamenu-title" id="mm-cay">Cây gia phả</p>
+           <ul aria-labelledby="mm-cay">
+             <li><a class="vui-megamenu-link" href="/so-do" aria-current="page">
+               <span class="vui-megamenu-label">Sơ đồ</span>
+               <span class="vui-megamenu-text">Cả họ trên một trang</span></a></li>
+           </ul>
+         </div>
+       </div>
+     </li>
+     The native popover opens on Enter / Space / click, closes on Esc or a click outside and gives
+     focus back to the button; the browser tells assistive technology whether it is open.
+     Columns fold into one when there is no room: a vertical menu. */
+  button.vui-megamenu-trigger {
+    gap: var(--vui-space-1);
+    margin: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-weight: var(--vui-font-weight-semibold);
+    cursor: pointer;
+  }
+  .vui-megamenu-chevron {
+    flex: none;
+    inline-size: 12px;
+    block-size: 12px;
+    transition: rotate var(--vui-duration-fast) ease-out;
+  }
+  .vui-megamenu-trigger:is([aria-expanded='true'], :has(+ .vui-megamenu:popover-open)) {
+    color: var(--vui-color-text-default);
+  }
+  .vui-megamenu-trigger:is([aria-expanded='true'], :has(+ .vui-megamenu:popover-open)) > .vui-megamenu-chevron {
+    rotate: 180deg;
+  }
+  .vui-megamenu {
+    box-sizing: border-box;
+    inline-size: min(56rem, calc(100vw - 2 * var(--vui-space-4)));
+    max-block-size: calc(100dvh - 2 * var(--vui-space-4));
+    margin: 0;
+    padding: var(--vui-space-5);
+    overflow: auto;
+    border: 1px solid var(--vui-color-border-default);
+    border-radius: var(--vui-mai-radius-lg);
+    background: var(--vui-color-bg-raised);
+    color: var(--vui-color-text-default);
+    box-shadow: var(--vui-shadow-md);
+    --vui-focus-gap: var(--vui-color-bg-raised);
+  }
+  .vui-megamenu:popover-open,
+  .vui-megamenu:not([popover]) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+    gap: var(--vui-space-5);
+  }
+  /* Inline (docs, mocks): stay inside the parent */
+  .vui-megamenu:not([popover]) {
+    inline-size: auto;
+    max-block-size: none;
+  }
+  /* Native popover: centred by default; under its button, kept inside the window, where the
+     browser supports anchor positioning */
+  .vui-megamenu[popover] {
+    margin: auto;
+    opacity: 0;
+    transition:
+      opacity var(--vui-duration-fast) ease-in,
+      overlay var(--vui-duration-fast) allow-discrete,
+      display var(--vui-duration-fast) allow-discrete;
+  }
+  @supports (position-area: block-end) {
+    .vui-megamenu[popover] {
+      inset: auto;
+      margin: var(--vui-space-2) var(--vui-space-4);
+      position-area: block-end span-all;
+      justify-self: anchor-center;
+    }
+  }
+  .vui-megamenu[popover]:popover-open {
+    opacity: 1;
+    transition-timing-function: ease-out;
+  }
+  @starting-style {
+    .vui-megamenu[popover]:popover-open {
+      opacity: 0;
+    }
+  }
+  .vui-megamenu-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--vui-space-2);
+    min-inline-size: 0;
+  }
+  .vui-megamenu-group > ul {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .vui-megamenu-group li {
+    margin: 0;
+  }
+  .vui-megamenu-title {
+    margin: 0;
+    padding-inline: var(--vui-space-3);
+    color: var(--vui-color-text-muted);
+    font-size: var(--vui-font-size-small);
+    font-weight: var(--vui-font-weight-semibold);
+  }
+  .vui-megamenu-link {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: var(--vui-space-2);
+    min-block-size: var(--vui-size-control-md);
+    padding: var(--vui-space-2) var(--vui-space-3);
+    border-radius: var(--vui-mai-radius-sm);
+    color: inherit;
+    text-decoration: none;
+  }
+  .vui-megamenu-label {
+    grid-column: 1;
+    font-weight: var(--vui-font-weight-semibold);
+  }
+  .vui-megamenu-text {
+    grid-column: 1;
+    color: var(--vui-color-text-muted);
+    font-size: var(--vui-font-size-small);
+    line-height: 1.4;
+  }
+  .vui-megamenu-link:hover {
+    background: var(--vui-color-bg-sunken);
+  }
+  .vui-megamenu-link:focus-visible {
+    outline: 2px solid var(--vui-color-focus);
+    outline-offset: -2px;
+  }
+  /* The page you are on: cinnabar on its pale wash and a hoa thị at the end, as in the Nav menu */
+  .vui-megamenu-link[aria-current]:not([aria-current='false']) {
+    background: var(--vui-color-primary-soft);
+  }
+  .vui-megamenu-link[aria-current]:not([aria-current='false']) > .vui-megamenu-label {
+    color: var(--vui-color-primary-default);
+  }
+  .vui-megamenu-link[aria-current]:not([aria-current='false'])::after {
+    content: '';
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    inline-size: 10px;
+    block-size: 10px;
+    background: var(--vui-color-primary-default);
+    -webkit-mask: var(--vui-mai-hoathi) center / contain no-repeat;
+    mask: var(--vui-mai-hoathi) center / contain no-repeat;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .vui-megamenu-chevron,
+    .vui-megamenu[popover] {
+      transition: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .vui-megamenu {
+      border-color: CanvasText;
+    }
+    .vui-megamenu-link[aria-current]:not([aria-current='false']) {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+    .vui-megamenu-link[aria-current]:not([aria-current='false'])::after {
+      background: CanvasText;
+    }
+    .vui-megamenu-link:focus-visible {
+      outline: 3px solid Highlight;
+    }
+  }

@@ -1,0 +1,98 @@
+/* @requires _field */
+  /* OTP: a one-time code in boxes. One real <input> (so paste, SMS autofill and screen
+     readers treat it as one field) drawn over a row of empty boxes.
+     <div class="vui-otp">
+       <input class="vui-otp-input" id="ma" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}">
+       <span class="vui-otp-cells" aria-hidden="true"><span></span>… one per character</span>
+     </div>
+     No maxlength: it would cut a pasted "123 456" to "123 45". A short script keeps the
+     allowed characters and the length instead (the docs have it); without it `pattern`
+     still stops a wrong code at submit.
+     The input's letter-spacing puts each character in its box: a monospace font, one box
+     of --vui-otp-cell plus a gap of --vui-otp-gap per character. */
+  .vui-otp {
+    --vui-otp-cell: 40px;
+    --vui-otp-gap: var(--vui-space-2);
+    position: relative;
+    display: inline-flex;
+    max-inline-size: 100%;
+    /* The input runs one box past the end, so the caret after the last character never
+       scrolls the text; clip that part away */
+    overflow: clip;
+    /* Codes read left to right in every language */
+    direction: ltr;
+  }
+  .vui-otp-cells {
+    display: inline-flex;
+    gap: var(--vui-otp-gap);
+  }
+  .vui-otp-cells > * {
+    box-sizing: border-box;
+    inline-size: var(--vui-otp-cell);
+    block-size: var(--vui-size-control-lg);
+    border: 1px solid var(--vui-color-border-strong);
+    border-block-end-width: 2px;
+    border-radius: var(--vui-mai-radius-md);
+    background: var(--vui-color-bg-raised);
+  }
+  .vui-otp-input {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    box-sizing: border-box;
+    inline-size: calc(100% + var(--vui-otp-cell));
+    margin: 0;
+    padding: 0;
+    padding-inline-start: calc((var(--vui-otp-cell) - 1ch) / 2);
+    border: 0;
+    background: transparent;
+    color: var(--vui-color-text-default);
+    font-family: var(--vui-font-family-mono);
+    font-size: var(--vui-font-size-heading);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: calc(var(--vui-otp-cell) + var(--vui-otp-gap) - 1ch);
+    caret-color: var(--vui-color-primary-default);
+  }
+  .vui-otp-input:focus {
+    outline: none;
+  }
+  /* Focus: every box takes the focus edge, like an input */
+  .vui-otp:has(> .vui-otp-input:focus-visible) > .vui-otp-cells > * {
+    border-color: var(--vui-color-focus);
+    outline: 2px solid var(--vui-color-focus);
+    outline-offset: 0;
+  }
+  .vui-otp:has(> .vui-otp-input:is([aria-invalid='true'], :user-invalid)) > .vui-otp-cells > *,
+  .vui-field[data-invalid] .vui-otp-cells > * {
+    border-color: var(--vui-color-danger-default);
+  }
+  .vui-otp:has(> .vui-otp-input:disabled) > .vui-otp-cells > * {
+    border-color: var(--vui-color-border-default);
+    border-style: dashed;
+    background: var(--vui-color-bg-sunken);
+  }
+  .vui-otp-input:disabled {
+    color: var(--vui-color-text-muted);
+    cursor: not-allowed;
+  }
+  .vui-otp[data-size='sm'] {
+    --vui-otp-cell: 32px;
+  }
+  .vui-otp[data-size='sm'] > .vui-otp-cells > * {
+    block-size: var(--vui-size-control-md);
+    border-radius: var(--vui-mai-radius-sm);
+  }
+  .vui-otp[data-size='sm'] > .vui-otp-input {
+    font-size: var(--vui-font-size-body);
+  }
+
+  @media (forced-colors: active) {
+    .vui-otp:has(> .vui-otp-input:focus-visible) > .vui-otp-cells > * {
+      outline-color: Highlight;
+    }
+    .vui-otp:has(> .vui-otp-input:is([aria-invalid='true'], :user-invalid)) > .vui-otp-cells > *,
+    .vui-field[data-invalid] .vui-otp-cells > * {
+      border-width: 2px;
+      border-block-end-width: 3px;
+    }
+  }

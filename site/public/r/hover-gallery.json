@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hover-gallery",
+  "title": "Hover gallery",
+  "description": "One frame, several pictures: the picture follows the pointer, and radios let a tap or the arrow keys choose.",
+  "registryDependencies": [
+    "@vui/vui-lib"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/hover-gallery.tsx",
+      "content": "'use client'\n\nimport { useId, type ComponentProps, type CSSProperties } from 'react'\n\nimport { cx } from '@/registry/vui/lib/vui'\n\nexport interface HoverGalleryImage extends Omit<ComponentProps<'img'>, 'alt'> {\n  src: string\n  /** What the picture shows. */\n  alt: string\n  /** A few words for its radio, after \"Ảnh 2 trên 3\": 'mép mái'. */\n  name?: string\n}\n\nexport interface HoverGalleryProps extends Omit<ComponentProps<'div'>, 'children' | 'aria-label'> {\n  /** What the pictures are of: 'Ảnh đình Bảng'. */\n  label: string\n  /** Two to six pictures; the first shows until another is chosen. */\n  images: HoverGalleryImage[]\n  /** Frame ratio, e.g. '16 / 9'. Default '4 / 3'. */\n  ratio?: string\n  /** Name of a picture's radio: (2, 3, 'mép mái') => 'Ảnh 2 trên 3: mép mái'. */\n  pickLabel?: (n: number, total: number, name?: string) => string\n}\n\n/**\n * One frame, several pictures: the picture follows the pointer across the frame.\n * Each picture has a radio, so a tap or the arrow keys choose one too.\n */\nexport function HoverGallery({\n  label,\n  images,\n  ratio,\n  pickLabel = (n, total, name) => `Ảnh ${n} trên ${total}${name ? `: ${name}` : ''}`,\n  className,\n  style,\n  ...props\n}: HoverGalleryProps) {\n  const group = useId()\n  const shown = images.slice(0, 6)\n  return (\n    <div\n      role='radiogroup'\n      aria-label={label}\n      className={cx('vui-hover-gallery', className)}\n      style={ratio ? ({ '--vui-hover-gallery-ratio': ratio, ...style } as CSSProperties) : style}\n      {...props}>\n      {shown.map((image, index) => (\n        <input\n          key={index}\n          className='vui-hover-gallery-pick'\n          type='radio'\n          name={group}\n          aria-label={pickLabel(index + 1, shown.length, image.name)}\n          defaultChecked={index === 0}\n        />\n      ))}\n      {shown.map(({ name: _name, alt, ...image }, index) => (\n        <img key={index} alt={alt} {...image} />\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

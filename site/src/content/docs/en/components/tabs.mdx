@@ -1,0 +1,81 @@
+---
+title: "Tabs"
+description: "Tabs show views of the same thing one at a time, switched with the arrow keys."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+Views of the same thing, one at a time.
+
+<Preview stack code={`<div class="vui-tabs" style="width:100%">
+  <div class="vui-tablist" role="tablist" aria-label="Person's profile">
+    <button class="vui-tab" role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1" type="button">Details</button>
+    <button class="vui-tab" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" tabindex="-1" type="button">Descendants <span class="vui-badge" data-tone="neutral">7</span></button>
+    <button class="vui-tab" role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3" tabindex="-1" type="button">Photos</button>
+  </div>
+  <div class="vui-tabpanel" role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0">Vạn Văn Minh, 4th generation. Born in the year of the Dragon (1928) in Phú Thọ.</div>
+  <div class="vui-tabpanel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" tabindex="0" hidden>7 descendants over 3 generations: 2 children, 4 grandchildren, 1 great-grandchild.</div>
+  <div class="vui-tabpanel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" tabindex="0" hidden>No photos yet. Add one for the whole family to see.</div>
+</div>`} script={`// Arrow keys, Home and End move between tabs and the panel follows (WAI-ARIA tabs pattern)
+for (const list of document.querySelectorAll('.vui-tablist[role=tablist]')) {
+  const tabs = [...list.querySelectorAll('[role=tab]')]
+  const select = (tab) => {
+    for (const t of tabs) {
+      const on = t === tab
+      t.setAttribute('aria-selected', on)
+      t.tabIndex = on ? 0 : -1
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on
+    }
+    tab.focus()
+  }
+  list.addEventListener('click', (event) => {
+    const tab = event.target.closest('[role=tab]')
+    if (tab) select(tab)
+  })
+  list.addEventListener('keydown', (event) => {
+    const i = tabs.indexOf(document.activeElement)
+    // a column of tabs (aria-orientation="vertical") takes up / down
+    const upright = list.getAttribute('aria-orientation') === 'vertical'
+    const rtl = getComputedStyle(list).direction === 'rtl'
+    const back = upright ? 'ArrowUp' : rtl ? 'ArrowRight' : 'ArrowLeft'
+    const next = upright ? 'ArrowDown' : rtl ? 'ArrowLeft' : 'ArrowRight'
+    const to = { Home: 0, End: tabs.length - 1, [back]: i - 1, [next]: i + 1 }[event.key]
+    if (to === undefined || i < 0) return
+    event.preventDefault()
+    select(tabs[(to + tabs.length) % tabs.length])
+  })
+}`} />
+
+## Guidelines
+
+- Tabs are equals, views of one thing. Steps in a sequence are not tabs.
+- Short noun labels, optionally with a count Badge.
+- The chosen tab is in full-strength text on a cinnabar roof line (tips curled up like a communal-house roof): not colour alone.
+- Keyboard follows the WAI-ARIA tabs pattern: left/right arrows switch tabs (the panel follows), Home/End jump to the first/last, Tab moves into the panel. Only the chosen tab is in the Tab order (`tabindex="-1"` on the others). Plain HTML needs the script above; the React version (Base UI) has it built in.
+- Each tab points at its panel (`aria-controls`); hidden panels get `hidden`. Name the `tablist` with `aria-label`.
+- Many tabs on a phone: the tab bar scrolls sideways, with a thin scrollbar to show there are more.
+- A tab that can't be used yet: `disabled` (React: Base UI sets `aria-disabled`), faded text and a `not-allowed` cursor; arrow keys still reach it, so people know it is there.
+- Vertical tabs: `data-orientation="vertical"` on `.vui-tabs` and `aria-orientation="vertical"` on the `tablist`. The tabs stand in a column at the start, the roof line turns to the edge next to the panel; up / down arrows switch tabs (the script above reads `aria-orientation` and changes the keys itself). For wide settings pages, not for phones.
+
+## React
+
+```tsx
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+
+<Tabs defaultValue='details'>
+  <TabsList aria-label="Person's profile">
+    <TabsTrigger value='details'>Details</TabsTrigger>
+    <TabsTrigger value='descendants'>Descendants</TabsTrigger>
+  </TabsList>
+  <TabsContent value='details'>…</TabsContent>
+  <TabsContent value='descendants'>…</TabsContent>
+</Tabs>
+```
+
+- `Tabs` carries the `vui-tabs` class; every part takes `className` and the Base UI props: `value` + `onValueChange` (controlled), `orientation='vertical'`, `disabled` on a `TabsTrigger`.
+- `TabsList` has `activateOnFocus` on by default: arrow keys switch the tab at once. `activateOnFocus={false}` when a panel is heavy (it loads): arrows only move focus, Enter or Space picks.
+
+Install: `npx shadcn add @vui/tabs`. See [React](/en/react/).
+
+<PropsTable name="tabs" lang="en" />

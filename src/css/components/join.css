@@ -1,0 +1,89 @@
+  /* Join: buttons, inputs and selects side by side as one block, like timbers joined
+     by mortise and tenon (mộng). Their own classes stay; the join only takes away the
+     inner corners and the doubled border. Only the two ends keep the eave corners.
+     <div class="vui-join" role="group" aria-label="Tìm trong gia phả">
+       <input class="vui-input" …><button class="vui-btn" data-variant="primary">Tìm</button></div>
+     data-orientation="vertical" stacks them. */
+  .vui-join {
+    display: inline-flex;
+    align-items: stretch;
+    max-inline-size: 100%;
+    vertical-align: middle;
+  }
+  .vui-join[data-orientation='vertical'] {
+    flex-direction: column;
+  }
+  .vui-join > * {
+    margin: 0;
+  }
+  /* Inputs and selects take the room left; buttons keep their width */
+  .vui-join > :is(.vui-input, .vui-select-wrap, .vui-field) {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+  .vui-join > .vui-select-wrap,
+  .vui-join > .vui-field > .vui-select-wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .vui-join > :is(.vui-select-wrap, .vui-field) .vui-select {
+    min-inline-size: 0;
+  }
+  /* A labelled field (what the React Input and Select render): the label stays for screen
+     readers, the control joins the block, a hint or error sits under it */
+  .vui-join > .vui-field {
+    position: relative;
+  }
+  .vui-join > .vui-field > .vui-label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .vui-join:not([data-orientation='vertical']):has(> .vui-field) {
+    align-items: flex-start;
+  }
+  .vui-join > .vui-btn {
+    flex: none;
+  }
+  /* One border between two neighbours, not two */
+  .vui-join > * + * {
+    margin-inline-start: -1px;
+  }
+  .vui-join[data-orientation='vertical'] > * + * {
+    margin-inline-start: 0;
+    margin-block-start: -1px;
+  }
+  /* The element that draws the corners: the control itself, or the one inside its wrap or field */
+  .vui-join > :not(:first-child, :last-child),
+  .vui-join > :is(.vui-select-wrap, .vui-field):not(:first-child, :last-child) :is(.vui-input, .vui-select) {
+    border-radius: 0;
+  }
+  /* Logical corners, so the block keeps the same drawn shape right to left:
+     large eave top-left and bottom-right, small at the other two. */
+  .vui-join:not([data-orientation='vertical']) > :first-child:not(:last-child),
+  .vui-join:not([data-orientation='vertical']) > :is(.vui-select-wrap, .vui-field):first-child:not(:last-child) :is(.vui-input, .vui-select) {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+  .vui-join:not([data-orientation='vertical']) > :last-child:not(:first-child),
+  .vui-join:not([data-orientation='vertical']) > :is(.vui-select-wrap, .vui-field):last-child:not(:first-child) :is(.vui-input, .vui-select) {
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+  }
+  .vui-join[data-orientation='vertical'] > :first-child:not(:last-child),
+  .vui-join[data-orientation='vertical'] > :is(.vui-select-wrap, .vui-field):first-child:not(:last-child) :is(.vui-input, .vui-select) {
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+  .vui-join[data-orientation='vertical'] > :last-child:not(:first-child),
+  .vui-join[data-orientation='vertical'] > :is(.vui-select-wrap, .vui-field):last-child:not(:first-child) :is(.vui-input, .vui-select) {
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+  }
+  /* The one in use sits above its neighbours, so its border and focus ring are whole */
+  .vui-join > :is(:hover, :focus, :focus-within) {
+    position: relative;
+    z-index: var(--vui-layer-raised);
+  }

@@ -1,0 +1,43 @@
+---
+title: "Accordion"
+description: "Danh sách mục đóng mở: câu hỏi thường gặp, cài đặt dài."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Danh sách mục đóng mở: câu hỏi thường gặp, cài đặt dài.
+
+<Preview stack code={`<div class="vui-accordion" style="width:100%">
+  <details class="vui-accordion-item" name="hoi" open><summary><h3>Ai xem được cây gia phả?</h3></summary><div class="vui-accordion-body">Chỉ những người bạn mời. Bạn chọn từng người được sửa hay chỉ được xem.</div></details>
+  <details class="vui-accordion-item" name="hoi"><summary><h3>Có in được không?</h3></summary><div class="vui-accordion-body">Có: khổ A3 hoặc A1, theo chiều ngang hoặc dọc.</div></details>
+  <details class="vui-accordion-item" name="hoi"><summary><h3>Ngày giỗ tính theo lịch nào?</h3></summary><div class="vui-accordion-body">Theo âm lịch, kèm ngày dương lịch của năm nay.</div></details>
+</div>`} />
+
+## Hướng dẫn
+
+- `<details>`/`<summary>` gốc: bàn phím, trình đọc màn hình và tìm trong trang (Ctrl+F) đều dùng được, không cần script.
+- Cùng thuộc tính `name` thì mở mục này sẽ đóng mục khác.
+- Tiêu đề mục là một heading trong `<summary>` (`<summary><h3>…</h3></summary>`, cấp theo trang): người dùng trình đọc màn hình nhảy giữa các câu hỏi bằng phím heading. Chỉ đặt chữ trong heading, không đặt link hay nút trong `<summary>`.
+- Tiêu đề mục là câu hỏi hoặc tên phần, đủ rõ để không phải mở ra mới biết bên trong có gì.
+- Nội dung quan trọng mà ai cũng cần thì không giấu trong accordion.
+- Hình dáng: vòng focus của tiêu đề mục có góc đầu đao nhỏ (`--vui-mai-radius-sm`).
+
+## React
+
+```tsx
+import { Accordion, AccordionItem } from '@/components/ui/accordion'
+
+<Accordion>
+  <AccordionItem name='faq' title='Ai xem được cây gia phả?' open>
+    Chỉ những người bạn mời.
+  </AccordionItem>
+  <AccordionItem name='faq' title='Có in được không?'>Có: khổ A3 hoặc A1.</AccordionItem>
+</Accordion>
+```
+
+- `AccordionItem`: `title` nằm trong heading cấp 3; `headingLevel` (`2` đến `6`) đổi cấp theo trang, `headingLevel={false}` bỏ heading. `name`, `open` và props khác vào `<details>`.
+
+Cài: `npx shadcn add @vui/accordion`. Xem [React](/react/).
+
+<PropsTable name="accordion" />

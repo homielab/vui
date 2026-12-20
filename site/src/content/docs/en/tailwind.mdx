@@ -1,0 +1,67 @@
+---
+title: "Tailwind CSS"
+description: "Vietnam UI with Tailwind CSS v4: token utilities and a dark: variant on data-theme."
+---
+
+```css title="app.css"
+@layer theme, base, vui, components, utilities;
+@import 'tailwindcss';
+@import '@homielab/vui/vui.css';
+@import '@homielab/vui/patterns.css';
+@import '@homielab/vui/tailwind.css';
+```
+
+Needs Tailwind CSS 4.0 or newer (tested with 4.3). The first `@layer` line puts Vietnam UI's layers below `utilities`, so `class="vui-btn px-8"` overrides without `!important`.
+
+## Classes
+
+| Class | Token |
+| --- | --- |
+| `bg-canvas` `bg-raised` `bg-sunken` | `--vui-color-bg-*` |
+| `text-ink` `text-ink-muted` | `--vui-color-text-*` |
+| `border-line` `border-line-strong` | `--vui-color-border-*` |
+| `bg-primary` `hover:bg-primary-hover` `text-on-primary` `bg-primary-soft` | `--vui-color-primary-*` |
+| `bg-accent` `hover:bg-accent-hover` `text-on-accent` `bg-accent-soft` | `--vui-color-accent-*` |
+| `text-success` `text-info` `text-highlight` `text-danger` (+ `-soft`) | states |
+| `fill-chart-1` … `fill-chart-8`, `bg-chart-seq-1` … `5`, `bg-chart-div-1` … `5` | charts: [Chart colours](/en/chart-colors/) |
+| `ring-focus` `text-gold` `text-snow` `bg-scrim/40` | focus, gold, snow, scrim |
+| `bg-son-600` `text-lua-700` `bg-ngoc-100`… | primitives 50–950 |
+| `font-sans` `font-display` `font-mono` | Be Vietnam Pro, Alegreya, JetBrains Mono (`--vui-font-family-*`) |
+| `font-regular` `font-medium` `font-semibold` `font-bold` | `--vui-font-weight-*` |
+| `text-display-xl` `text-display` `text-title` `text-heading` | `--vui-font-size-*`, with the `tight` line height |
+| `text-body-lg` `text-body` `text-small` `text-label` | `--vui-font-size-*`, with the `normal` line height |
+| `leading-tight` `leading-normal` `leading-relaxed` | `--vui-font-line-height-*` |
+| `rounded-sm` `rounded-md` `rounded-lg` `rounded-pill` `rounded-seal` | `--vui-radius-*`: 4, 8, 16, 999, 3px |
+| `shadow-sm` `shadow-md` | `--vui-shadow-*`, per theme |
+| `h-control-sm` `min-h-control-md` `size-control-lg`… | `--vui-size-control-*`: 32, 40, 48px |
+
+The `dark:` variant follows `<html data-theme="dark">`, not `prefers-color-scheme`.
+
+Each key has the token's name (`rounded-md` = `--vui-radius-md`), so utilities and components share one scale. Tailwind keys that Vietnam UI does not have (`rounded-xl`, `shadow-lg`, `text-2xl`…) keep Tailwind's defaults; in a Vietnam UI interface, prefer the keys in the table above. `shadow-sm` and `shadow-md` read the token as a whole, so shadow colours such as `shadow-son-600` do not apply to them.
+
+## Tokens without a Tailwind namespace
+
+Use the variable with the `(--…)` syntax:
+
+| Token | Example |
+| --- | --- |
+| `--vui-space-1…8` (4, 8, 12, 16, 24, 32, 48, 64px) | `p-(--vui-space-5)` `gap-(--vui-space-3)` |
+| `--vui-duration-fast` `-normal` `-bloom` | `duration-(--vui-duration-fast)` |
+| `--vui-layer-overlay` `-popover` `-tooltip` `-toast` | `z-(--vui-layer-popover)` |
+| `--vui-opacity-pattern-quiet` `-bold` | `opacity-(--vui-opacity-pattern-quiet)` |
+
+The space scale is not mapped to `--spacing-*`: its steps differ from Tailwind's (`p-5` would become 24px instead of 20px), which would change every existing `p-*`, `m-*` and `gap-*`. Motifs use the `vui-motif vui-motif-<name>` classes from `patterns.css`; there is no utility for them.
+
+High-contrast modes follow the browser's media queries, so use Tailwind's own `forced-colors:` and `contrast-more:` variants.
+
+```html
+<section class="rounded-lg border border-line bg-raised p-6 dark:shadow-none">
+  <h2 class="font-display text-title text-ink">The Vạn family</h2>
+  <p class="text-ink-muted">27 members, 6 generations</p>
+  <a class="mt-4 inline-flex rounded-md bg-primary px-4 py-2 text-on-primary hover:bg-primary-hover">Open the tree</a>
+</section>
+```
+
+## Moving an existing Tailwind project
+
+If a project uses `stone`, `amber` and friends everywhere, remap the Tailwind palette to Vietnam UI tokens in one CSS file instead of editing every class: point `--color-stone-*` at `ngoc` in light and `then` in dark. Gia Phả OS was moved this way.

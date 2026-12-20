@@ -1,0 +1,80 @@
+  /* Countdown: days, hours, minutes and seconds left until something, each on a sheet like the
+     tear-off calendar (lịch bloc) that families count down to Tết with.
+     <div class="vui-countdown" role="timer" aria-label="Còn tới Giao thừa">
+       <span class="vui-countdown-unit"><span class="vui-countdown-value">41</span><span class="vui-countdown-label">ngày</span></span>
+       …
+     </div>
+     role="timer" is not read aloud as it changes; people hear it when they reach it.
+     data-variant="inline" sets it in running text: 41 ngày 03:12:09. */
+  .vui-countdown {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--vui-space-2);
+    font-variant-numeric: tabular-nums;
+  }
+  .vui-countdown-unit {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--vui-space-1);
+    box-sizing: border-box;
+    min-inline-size: 64px;
+    padding: var(--vui-space-2) var(--vui-space-3) var(--vui-space-2);
+    overflow: hidden;
+    border: 1px solid var(--vui-color-border-default);
+    border-radius: var(--vui-mai-radius-md);
+    /* The binding at the top of a calendar sheet */
+    border-block-start: 4px solid var(--vui-color-primary-default);
+    background: var(--vui-color-bg-raised);
+  }
+  .vui-countdown-value {
+    display: block;
+    color: var(--vui-color-text-default);
+    font-family: var(--vui-font-family-display);
+    font-size: var(--vui-font-size-display);
+    font-weight: var(--vui-font-weight-semibold);
+    line-height: 1.1;
+    animation: vui-countdown-turn var(--vui-duration-fast) ease-out;
+  }
+  .vui-countdown-label {
+    color: var(--vui-color-text-muted);
+    font-size: var(--vui-font-size-small);
+  }
+  /* In a line of text: numbers and small words, no sheets */
+  .vui-countdown[data-variant='inline'] {
+    display: inline;
+  }
+  .vui-countdown[data-variant='inline'] .vui-countdown-unit {
+    display: inline;
+    min-inline-size: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .vui-countdown[data-variant='inline'] .vui-countdown-value {
+    display: inline;
+    font: inherit;
+    font-weight: var(--vui-font-weight-semibold);
+  }
+  .vui-countdown[data-variant='inline'] .vui-countdown-label {
+    font-size: inherit;
+    margin-inline: 0.25em 0.5em;
+  }
+  /* A new number turns over like a sheet coming down; insert a new element to play it */
+  @keyframes vui-countdown-turn {
+    from {
+      translate: 0 -30%;
+      opacity: 0.2;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vui-countdown-value {
+      animation: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .vui-countdown-unit {
+      border-block-start-color: CanvasText;
+    }
+  }

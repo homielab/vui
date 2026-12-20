@@ -1,0 +1,75 @@
+---
+title: "Diff"
+description: "Compare two pictures or two blocks laid one over the other, with a bar to drag."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+Diff has no object of its own: the frame and the grip have the eave corners of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape) shape, and the grip is a sibling of the thumb in [Slider](/en/components/slider/). Under it is a real `<input type="range">`, so the arrow keys move the bar.
+
+export const wire = `for (const range of document.querySelectorAll('.vui-diff-range:not([data-wired])')) {
+  range.dataset.wired = ''
+  range.addEventListener('input', () => range.parentElement.style.setProperty('--vui-diff', range.value))
+}`
+
+<Preview stack script={wire} code={`<div class="vui-diff" style="--vui-diff: 50; max-inline-size: 28rem">
+  <div class="vui-diff-before">
+    <img src="/origins/dinh-bang.webp" width="1280" height="960" alt="A village communal house with a red-brown tiled roof, its eave tip soaring at the near corner and curling up at the far end">
+    <span class="vui-diff-label">Colour</span>
+  </div>
+  <div class="vui-diff-after">
+    <img src="/origins/dinh-bang.webp" width="1280" height="960" alt="The same photo of the communal house, in black and white" style="filter: grayscale(1)">
+    <span class="vui-diff-label">Black and white</span>
+  </div>
+  <input class="vui-diff-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare the colour photo with the black and white one">
+  <span class="vui-diff-handle" aria-hidden="true"></span>
+</div>`} />
+
+Photo: Bình Giang, public domain, Wikimedia Commons.
+
+### Two blocks
+
+The sides need not be pictures: two blocks of the same size compare just as well, such as one card in both themes.
+
+<Preview stack script={wire} code={`<div class="vui-diff" style="--vui-diff: 50; max-inline-size: 28rem">
+  <div class="vui-diff-before" data-theme="light" style="padding: var(--vui-space-5); background: var(--vui-color-bg-canvas); color: var(--vui-color-text-default)">
+    <strong>Giỗ tổ họ Nguyễn</strong>
+    <p style="margin: var(--vui-space-2) 0 0">The twelfth of the first lunar month, at the clan hall.</p>
+  </div>
+  <div class="vui-diff-after" data-theme="dark" style="padding: var(--vui-space-5); background: var(--vui-color-bg-canvas); color: var(--vui-color-text-default)">
+    <strong>Giỗ tổ họ Nguyễn</strong>
+    <p style="margin: var(--vui-space-2) 0 0">The twelfth of the first lunar month, at the clan hall.</p>
+  </div>
+  <input class="vui-diff-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare the light theme with the dark one">
+  <span class="vui-diff-handle" aria-hidden="true"></span>
+</div>`} />
+
+## Guidelines
+
+- Order: `vui-diff-before` (shows on the start side), `vui-diff-after` (the end side), `<input class="vui-diff-range" type="range">`, then `<span class="vui-diff-handle" aria-hidden="true">`.
+- `--vui-diff` (0–100) on the frame is where the bar is; the script only copies the input's value to it. Without the script the frame stays at its first value and both sides still show.
+- The input needs a name (`aria-label`) that says what is compared. Keyboard: Tab to it, ← → to drag, Home / End for the two ends.
+- Both sides the same size. Each picture has its own `alt` that says how it differs from the other; what matters and only shows when dragging should also be written in words outside.
+- The corner labels, `vui-diff-label` ("Before" / "After"), say which side is which.
+- In right-to-left scripts the sides and the drag direction swap by themselves.
+
+## React
+
+```tsx
+import { Diff } from '@/components/ui/diff'
+
+<Diff
+  label='Drag to compare the colour photo with the black and white one'
+  before={<img src='/origins/dinh-bang.webp' alt='A communal house with a red-brown tiled roof' />}
+  after={<img src='/origins/dinh-bang.webp' alt='The same photo, in black and white' style={{ filter: 'grayscale(1)' }} />}
+  beforeLabel='Colour'
+  afterLabel='Black and white'
+/>
+```
+
+- `before`, `after` (the two sides), `label` (the bar's name), `beforeLabel` / `afterLabel`; `value` / `defaultValue` (0–100, default 50) / `onValueChange`.
+
+Install: `npx shadcn add @vui/diff`. See [React](/en/react/).
+
+<PropsTable name="diff" lang="en" />
