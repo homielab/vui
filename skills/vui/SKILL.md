@@ -13,7 +13,7 @@ Read this file before designing or writing UI with it. For exact token values re
 
 Check what the project already has before adding anything.
 
-- Package: `@homielab/vui` (not on npm yet: `npm install github:homielab/vui`, `#<tag>` to pin a release).
+- Package: `@homielab/vui` (`npm install @homielab/vui`).
 - CSS: `@homielab/vui/vui.css` (tokens + base + components) and `@homielab/vui/patterns.css` (motifs). On a site with its own base styles (Starlight, Docusaurus, an existing app) use `@homielab/vui/components.css` instead: no element styles for body, links or headings.
 - Tailwind v4: in the main CSS file, in this order. The first line keeps Tailwind utilities above Vietnam UI:
 

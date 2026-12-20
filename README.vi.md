@@ -29,11 +29,8 @@ Phần lớn các bộ thiết kế có thể là của bất kỳ nước nào.
 
 ## Bắt đầu nhanh
 
-> [!NOTE]
-> Chưa có trên npm: cài thẳng từ GitHub, thêm `#<tag>` để ghim một phiên bản.
-
 ```sh
-npm install github:homielab/vui
+npm install @homielab/vui
 ```
 
 Với Tailwind CSS v4:

@@ -29,11 +29,8 @@ Most design systems could belong to any country. Vietnam UI starts from Vietname
 
 ## Quick start
 
-> [!NOTE]
-> Not on npm yet: install from GitHub, and add `#<tag>` to pin a release.
-
 ```sh
-npm install github:homielab/vui
+npm install @homielab/vui
 ```
 
 With Tailwind CSS v4:

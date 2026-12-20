@@ -71,6 +71,6 @@ Code name, slug, package scope, CSS prefix: `vui`. Display name: **Vietnam UI**.
 
 ## Releases
 
-Each change that users will notice gets a line under `## Unreleased` in `CHANGELOG.md`, written by hand: what changed for the user, not how. At a release that heading becomes the version and date. Releases are tagged `vX.Y.Z`; attach `dist/vui.skill` and `themes/vscode/vietnam-ui-X.Y.Z.vsix` to the GitHub release. The package stays `"private": true` until it goes to npm.
+Each change that users will notice gets a line under `## Unreleased` in `CHANGELOG.md`, written by hand: what changed for the user, not how. At a release that heading becomes the version and date. Releases are tagged `vX.Y.Z`; attach `dist/vui.skill` and `themes/vscode/vietnam-ui-X.Y.Z.vsix` to the GitHub release. The package is published to npm as `@homielab/vui` (`bun publish`) from the release tag.
 
 Commit messages: one title line, imperative, no trailers.

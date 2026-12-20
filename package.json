@@ -1,12 +1,14 @@
 {
   "name": "@homielab/vui",
-  "version": "0.3.0",
-  "private": true,
+  "version": "0.4.0",
   "description": "Vietnam UI (vui): a design system from Vietnamese nature, culture, architecture and traditional symbols. Men ngọc (light) and Sơn mài (dark) themes.",
   "license": "MIT",
   "author": "HomieLab (https://homielab.com)",
   "homepage": "https://vui.homielab.com",
   "bugs": "https://github.com/homielab/vui/issues",
+  "publishConfig": {
+    "access": "public"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/homielab/vui.git"

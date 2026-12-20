@@ -4,7 +4,9 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
-- The repository is public: install with `npm install github:homielab/vui` and add React components from `https://vui.homielab.com/r/`, no GitHub token needed.
+## 0.4.0 - 2026-12-21
+
+- Vietnam UI is public and on npm: `npm install @homielab/vui`, and React components come from `https://vui.homielab.com/r/`, no GitHub token needed.
 - Docs: pages load faster on phones: smaller copies of the origin photos for narrow screens, and photos, share pictures and the registry are cached.
 - Docs: two guides, Traditional Vietnamese colours (nine hues with hex and OKLCH to copy, and the object each comes from) and UI for Vietnamese text (stacked marks, line height, fonts, Unicode, truncation); every component page ends with three related components.
 - New: chart colours: eight series colours `--vui-color-chart-1`…`8`, a sequential scale `chart-seq-1`…`5` and a diverging scale `chart-div-1`…`5`, drawn from the nine hues in both themes; each reaches 3:1 on every background and neighbours stay apart with red-green colour blindness. In Tailwind (`fill-chart-1`…), `tokens.js` and the skill. Docs page: Chart colours, with column, line and donut charts in plain SVG, each with a data table, and how to use the colours in Recharts and Chart.js.
