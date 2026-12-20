@@ -1,8 +1,10 @@
 name: Publish VS Code extension
 
-# Publishes themes/vscode to Open VSX with trusted publishing (OIDC, no token).
-# Registered on open-vsx.org for homielab/vui, this file name and the
-# `openvsx` environment, which only release tags (v*) may deploy to.
+# Packages themes/vscode once and publishes it to Open VSX and the VS Code
+# Marketplace with trusted publishing (OIDC, no token). Both registries trust
+# this file name (publish-extension.yml) in homielab/vui and one environment
+# each, `openvsx` and `vsmarketplace`, which only release tags (v*) may use.
+# Publishing a version that is already there is skipped, so a tag can run again.
 on:
   push:
     tags: ['v*']
@@ -10,22 +12,18 @@ on:
 
 permissions:
   contents: read
-  id-token: write
 
 concurrency:
   group: publish-extension
   cancel-in-progress: false
 
 jobs:
-  publish:
+  package:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment:
-      name: openvsx
-      url: https://open-vsx.org/extension/homielab/vietnam-ui
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
       - uses: oven-sh/setup-bun@v2
@@ -39,5 +37,43 @@ jobs:
           fi
       - name: Package
         run: bun run package:vscode
+      - uses: actions/upload-artifact@v7
+        with:
+          name: vsix
+          path: themes/vscode/vietnam-ui-*.vsix
+          if-no-files-found: error
+          retention-days: 7
+
+  openvsx:
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      id-token: write
+    environment:
+      name: openvsx
+      url: https://open-vsx.org/extension/homielab/vietnam-ui
+    steps:
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/download-artifact@v8
+        with:
+          name: vsix
       - name: Publish to Open VSX
-        run: bunx ovsx@1.5.0 publish themes/vscode/vietnam-ui-*.vsix --trusted-publishing
+        run: bunx ovsx@1.5.0 publish vietnam-ui-*.vsix --trusted-publishing --skip-duplicate
+
+  vsmarketplace:
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      id-token: write
+    environment:
+      name: vsmarketplace
+      url: https://marketplace.visualstudio.com/items?itemName=homielab.vietnam-ui
+    steps:
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/download-artifact@v8
+        with:
+          name: vsix
+      - name: Publish to the VS Code Marketplace
+        run: bunx @vscode/vsce@4.1.1 publish --packagePath vietnam-ui-*.vsix --oidc --skip-duplicate
