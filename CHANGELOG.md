@@ -4,7 +4,8 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
-- Fix: the roof line (`--vui-mai-roof`: chosen tab, Navbar, dialog) is one even stroke; its middle was thinner than its curled tips and showed a step at each join. Chat bubble: the bottom is one straight line running into the eave tip (the tip sat 1.6px off the border, and a rounded bottom corner thinned the line). Dock: the roof line over the current item lies on the bar's edge with its tips curling down, no longer poking into the page above.
+- Fix: the roof line (`--vui-mai-roof`: chosen tab, Navbar, dialog) is one even stroke; its middle was thinner than its curled tips and showed a step at each join.
+- Chat bubble has no tail: the curled eave tip is gone, the bottom is one straight line with square corners. Dock: the roof line over the current item is gone; its icon stands on a pale cinnabar ground instead.
 - New: lunar functions for ages and death anniversaries: the zodiac animal as Vietnam counts it (buffalo, cat, pig), the lunar year of a birthday (it turns at Tết, not on 1 January), tuổi mụ, and the next ngày giỗ, kept in the ordinary month after a leap-month death and on the 29th when the month is short.
 - New: Calendar marks Vietnam's holidays with `holidays`: the number in red with a small corner flag, the name read with the date and listed under the grid, solar ones (1/1, 30/4, 1/5, 2/9…) and lunar ones on their day each year (Tết, Giỗ Tổ Hùng Vương, Trung thu, Giao thừa…). Pass your own days instead, such as a family's death anniversaries. `holidays(year)` in `lunar` gives the list.
 - New: Merit card (`MeritCard`, `vui-merit`), the kindergarten *phiếu bé ngoan*: title, a flower (smiling rainbow flower, daisy, sunflowers or lotus), the child's name in script and a line of praise, gold or pink, always light paper, scales with its width and prints in colour. Its docs page fills one in as you type and prints it.

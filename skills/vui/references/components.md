@@ -1610,11 +1610,11 @@ The bar at the bottom of a phone screen: 3 to 5 main places.
 
 - For the 3 to 5 main places of an app on a phone, each an icon and a short label (a word or two). More than that goes behind a "More" item or in a Drawer. Wide screens use the Navbar or the Nav menu: hide the Dock there with your page's media query.
 - `<nav class="vui-dock" aria-label="…">` holds a `<ul class="vui-dock-list">`; each item is an `<a class="vui-dock-item">` (or a `<button>` when it opens something instead of going to a page) with an `aria-hidden="true"` icon and a `<span class="vui-dock-label">`. Always with words: an icon alone is not enough.
-- Where you are: `aria-current="page"`. It differs by the cinnabar roof line, the text colour and the icon colour, not colour alone.
+- Where you are: `aria-current="page"`. It differs by the pale ground behind its icon, the text colour and the icon colour, not colour alone.
 - The Dock is `position: sticky`, not `fixed`: put it last in the page (or in the scrolling area) and make the page at least as tall as the screen (`min-block-size: 100dvh`, the main content `flex: 1`). It stays at the bottom while the page scrolls and sits after the last line at the end, so it never covers content.
 - The device's safe area: the Dock keeps `env(safe-area-inset-bottom)` clear; the page needs `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">` for that value to apply.
 - Each item is 56px tall and at least 44px wide. Keyboard: Tab through the items like any link.
-- Shape: the focus ring has small eave corners (`--vui-mai-radius-sm`); forced colours replace the roof line with a plain rule.
+- Shape: the focus ring has small eave corners (`--vui-mai-radius-sm`); forced colours replace the ground with a frame round the icon.
 
 React (`npx shadcn add @vui/dock`):
 
@@ -2209,7 +2209,7 @@ One message in a conversation.
 - Order inside `vui-chat`: avatar, `vui-chat-header`, `vui-chat-bubble`, `vui-chat-footer`; only the bubble is required. `data-side="end"` for the reader's own messages; sides follow the writing direction.
 - Say who speaks in words (the header, or `vui-sr-only`), and the delivery state in words in the footer; never by side, colour or ticks alone.
 - Messages arriving live: put the list in a `role="log"` region.
-- Shape: the corner by the speaker is square and the bottom line curls past it into an eave tip (đầu đao); do not add a round tail.
+- Shape: roof corners on top, a straight 2px bottom line and square bottom corners; no tail (the avatar shows who speaks).
 
 React (`npx shadcn add @vui/chat-bubble`):
 

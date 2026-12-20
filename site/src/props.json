@@ -1241,7 +1241,7 @@
      "name": "current",
      "type": "boolean",
      "required": false,
-     "description": "The place you are in: aria-current=\"page\" and the roof line.",
+     "description": "The place you are in: aria-current=\"page\" and a pale ground behind the icon.",
      "default": "false"
     }
    ],

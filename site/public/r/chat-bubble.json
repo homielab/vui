@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "chat-bubble",
   "title": "Chat bubble",
-  "description": "One message in a conversation: avatar, name and time, the bubble with an eave tip, and its delivery state.",
+  "description": "One message in a conversation: avatar, name and time, the bubble with roof corners, and its delivery state.",
   "registryDependencies": [
     "@vui/vui-lib"
   ],

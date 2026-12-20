@@ -1,13 +1,13 @@
 ---
 title: "Chat bubble"
-description: "One message in a conversation: avatar, name and time, a bubble with an eave tip, and its delivery state."
+description: "One message in a conversation: avatar, name and time, a bubble with communal house roof corners, and its delivery state."
 ---
 
 import OriginPhoto from '../../../../components/OriginPhoto.astro'
 import Preview from '../../../../components/Preview.astro'
 import PropsTable from '../../../../components/PropsTable.astro'
 
-A đầu đao is where the ridge of a communal house roof runs past the corner and curls up. Chat bubble takes that stroke as its tail, in place of the usual round one: the corner by the speaker is square, and the bottom line runs past it and curls up, pointing at the avatar. What is stylised: a real roof curls up at both ends; a bubble keeps only one, on the speaker's side. The roof and the other corners: [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape).
+A đầu đao is where the ridge of a communal house roof runs past the corner and curls up. Chat bubble wears those corners on top: one wide and round, one nearly square, uneven like the two ends of a roof. The bottom is one strong straight line, like the eave, with square corners; the bubble has no tail, and the avatar at its foot shows who speaks. What is stylised: a real roof curls up at both ends; the bubble keeps only the uneven shape of its top corners. The roof and the other corners: [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape).
 
 <OriginPhoto
   src='/origins/dau-dao.webp'
@@ -57,7 +57,7 @@ A đầu đao is where the ridge of a communal house roof runs past the corner a
 ## Guidelines
 
 - `<div class="vui-chat">` holds, in order: the avatar (`vui-chat-avatar` added to an [Avatar](/en/components/avatar/)), `vui-chat-header` (name and `<time>`), `vui-chat-bubble`, `vui-chat-footer` (delivery state). Only the bubble is required.
-- `data-side="end"` for the reader's own messages: on the end side, a pale cinnabar ground, a cinnabar roof line. Sides are logical: in a right-to-left page they swap, and the tail with them.
+- `data-side="end"` for the reader's own messages: on the end side, a pale cinnabar ground, a cinnabar bottom line. Sides are logical: in a right-to-left page they swap.
 - Who is speaking is never told by side and colour alone: keep the name in `vui-chat-header` ("You" for your own), or put it in `vui-sr-only` when it should not show. With the name written, the avatar takes `aria-hidden="true"`.
 - Write the delivery state in words ("Sending…", "Seen", "Not sent"), not only as ticks or colour.
 - A whole conversation is `<ol class="vui-chat-list" role="list">` with one `<li>` per message. When messages arrive while the page is open, put the list in a `role="log"` region so screen readers read the new one, not the whole thread.

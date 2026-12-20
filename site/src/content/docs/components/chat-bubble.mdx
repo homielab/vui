@@ -1,13 +1,13 @@
 ---
 title: "Chat bubble"
-description: "Một tin nhắn trong cuộc trò chuyện: avatar, tên và giờ, bong bóng có đuôi đầu đao, trạng thái gửi."
+description: "Một tin nhắn trong cuộc trò chuyện: avatar, tên và giờ, bong bóng góc mái đình, trạng thái gửi."
 ---
 
 import OriginPhoto from '../../../components/OriginPhoto.astro'
 import Preview from '../../../components/Preview.astro'
 import PropsTable from '../../../components/PropsTable.astro'
 
-Đầu đao là chỗ bờ mái đình vươn quá góc rồi cong vút lên. Chat bubble lấy nét ấy làm đuôi, thay cho cái đuôi tròn thường gặp: góc phía người nói để vuông, đường viền dưới chạy quá góc và cong lên, chỉ về phía avatar. Phần cách điệu: mái thật cong lên ở cả hai đầu; bong bóng chỉ giữ một đầu, phía người nói. Chuyện mái đình và các góc còn lại: [Mái đình](/origins/#mái-đình-thành-hình-dáng-component).
+Đầu đao là chỗ bờ mái đình vươn quá góc rồi cong vút lên. Chat bubble mang góc ấy ở trên: một góc bo rộng, một góc gần vuông, lệch nhau như hai đầu mái. Đáy là một đường thẳng đậm như diềm mái, hai góc dưới vuông; bong bóng không có đuôi, avatar đứng ở chân bong bóng cho biết ai nói. Phần cách điệu: mái thật cong lên ở cả hai đầu; bong bóng chỉ giữ dáng lệch ở hai góc trên. Chuyện mái đình và các góc còn lại: [Mái đình](/origins/#mái-đình-thành-hình-dáng-component).
 
 <OriginPhoto
   src='/origins/dau-dao.webp'
@@ -57,7 +57,7 @@ import PropsTable from '../../../components/PropsTable.astro'
 ## Hướng dẫn
 
 - `<div class="vui-chat">` gồm, theo thứ tự: avatar (`vui-chat-avatar` thêm vào [Avatar](/components/avatar/)), `vui-chat-header` (tên và `<time>`), `vui-chat-bubble`, `vui-chat-footer` (trạng thái gửi). Chỉ bong bóng là bắt buộc.
-- `data-side="end"` cho tin của chính người đang đọc: nằm bên cuối, nền son nhạt, đường mái đỏ son. Hai bên là logic: trang viết từ phải sang trái thì tự đổi bên, đuôi đổi theo.
+- `data-side="end"` cho tin của chính người đang đọc: nằm bên cuối, nền son nhạt, đường đáy đỏ son. Hai bên là logic: trang viết từ phải sang trái thì tự đổi bên.
 - Ai nói không chỉ thể hiện bằng bên và màu: giữ tên trong `vui-chat-header` (tin của mình ghi "Bạn"), hoặc đặt trong `vui-sr-only` khi không muốn hiện. Tên đã viết thì avatar để `aria-hidden="true"`.
 - Trạng thái gửi viết bằng chữ ("Đang gửi…", "Đã xem", "Chưa gửi được"), không chỉ bằng dấu tích hay màu.
 - Cả cuộc trò chuyện là `<ol class="vui-chat-list" role="list">`, mỗi tin một `<li>`. Tin mới tới trong lúc đang mở: đặt danh sách trong vùng `role="log"` để trình đọc màn hình đọc tin mới, không đọc lại cả cuộc.

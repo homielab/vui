@@ -26,7 +26,7 @@ export function Dock({ label = 'Chính', className, children, ...props }: DockPr
 export interface DockItemProps extends useRender.ComponentProps<'a'> {
   /** Seen above the words; hidden from screen readers. */
   icon: ReactNode
-  /** The place you are in: aria-current="page" and the roof line. */
+  /** The place you are in: aria-current="page" and a pale ground behind the icon. */
   current?: boolean
 }
 

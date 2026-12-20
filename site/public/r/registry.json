@@ -548,7 +548,7 @@
       "name": "chat-bubble",
       "type": "registry:ui",
       "title": "Chat bubble",
-      "description": "One message in a conversation: avatar, name and time, the bubble with an eave tip, and its delivery state.",
+      "description": "One message in a conversation: avatar, name and time, the bubble with roof corners, and its delivery state.",
       "files": [
         {
           "path": "registry/vui/ui/chat-bubble.tsx",

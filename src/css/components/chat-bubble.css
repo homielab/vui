@@ -1,5 +1,5 @@
-  /* Chat bubble: one message in a conversation. The corner by the speaker is square and the bottom
-     line runs past it into a curled eave tip (đầu đao), instead of the usual round tail.
+  /* Chat bubble: one message in a conversation. Roof corners on top, a straight bottom line
+     like the eave, and square bottom corners: the avatar beside it shows who speaks.
      <div class="vui-chat">                       data-side="end" for your own messages
        <span class="vui-avatar vui-chat-avatar" aria-hidden="true">A</span>
        <div class="vui-chat-header">Nguyễn Văn An <time datetime="2027-02-05T21:14">21:14</time></div>
@@ -37,7 +37,7 @@
   .vui-chat[data-side='end'] > * {
     grid-column: 1;
   }
-  /* The avatar stands at the foot of the bubble, where the tip points */
+  /* The avatar stands at the foot of the bubble */
   .vui-chat > .vui-chat-avatar {
     grid-column: 1;
     grid-row: 2;
@@ -73,7 +73,7 @@
     padding: var(--vui-space-2) var(--vui-space-3);
     border: 1px solid var(--vui-chat-border);
     border-block-end: 2px solid var(--vui-chat-line);
-    /* Roof corners on top only: the bottom is the eave, one straight line from corner to tip
+    /* Roof corners on top only: the bottom is the eave, one straight line
        (a rounded bottom corner thinned the 2px line into the 1px side and looked broken) */
     border-radius: var(--vui-mai-radius-md);
     border-end-start-radius: 0;
@@ -83,34 +83,8 @@
     line-height: var(--vui-font-line-height-normal);
     overflow-wrap: anywhere;
   }
-  /* The eave tip: the bottom line carried past the square corner and curled up. The tip's
-     line (2.4px, its middle 1.4px above the image's foot) sits on the 2px bottom border. */
-  .vui-chat-bubble::after {
-    content: '';
-    position: absolute;
-    inset-block-end: -0.4px;
-    left: -12px;
-    inline-size: 14px;
-    block-size: 10px;
-    background: var(--vui-chat-line);
-    -webkit-mask: var(--vui-mai-tip-l) center / 14px 10px no-repeat;
-    mask: var(--vui-mai-tip-l) center / 14px 10px no-repeat;
-  }
-  /* The tip on the right: your own messages, or the other person's in a right-to-left page */
-  .vui-chat[data-side='end'] > .vui-chat-bubble:dir(ltr)::after,
-  .vui-chat:not([data-side='end']) > .vui-chat-bubble:dir(rtl)::after {
-    left: auto;
-    right: -12px;
-    -webkit-mask-image: var(--vui-mai-tip-r);
-    mask-image: var(--vui-mai-tip-r);
-  }
-
   @media (forced-colors: active) {
     .vui-chat-bubble {
       border-color: CanvasText;
-    }
-    .vui-chat-bubble::after {
-      forced-color-adjust: none;
-      background: CanvasText;
     }
   }

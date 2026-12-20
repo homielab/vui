@@ -1,5 +1,5 @@
   /* Dock: the bar of 3 to 5 main places at the bottom of a phone screen. The place you are in
-     wears the cinnabar roof line (đường mái), as a chosen tab does.
+     has its icon on a pale cinnabar ground with small eave corners.
      <nav class="vui-dock" aria-label="Chính">
        <ul class="vui-dock-list">
          <li><a class="vui-dock-item" href="/" aria-current="page">
@@ -12,8 +12,6 @@
      content. Its padding keeps the labels above the home indicator (safe-area-inset-bottom). */
   .vui-dock {
     --vui-dock-size: 56px;
-    /* The roof line (--vui-mai-roof) upside down and drawn as one stroke */
-    --vui-dock-roof: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='10' viewBox='0 0 44 10'%3E%3Cpath d='M.6 8.2C1.4 8.4 2.2 7.7 2.6 6.8 4.4 3 8 1.4 14 1.4H30C36 1.4 39.6 3 41.4 6.8 41.8 7.7 42.6 8.4 43.4 8.2' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
     position: sticky;
     inset-block-end: 0;
     z-index: var(--vui-layer-raised);
@@ -70,6 +68,13 @@
     inline-size: 22px;
     block-size: 22px;
   }
+  /* Every icon has room for the ground the current one stands on, so nothing moves */
+  .vui-dock-item > svg,
+  .vui-dock-icon {
+    box-sizing: content-box;
+    padding: 3px 14px;
+    border-radius: var(--vui-mai-radius-sm);
+  }
   .vui-dock-label {
     max-inline-size: 100%;
     overflow: hidden;
@@ -85,17 +90,9 @@
   .vui-dock-item[aria-current]:not([aria-current='false']) :is(svg, .vui-dock-icon) {
     color: var(--vui-color-primary-default);
   }
-  /* The roof line over the place you are in: one stroke lying on the bar's top edge, its
-     tips curling down towards the icon, so nothing reaches past the bar into the page above */
-  .vui-dock-item[aria-current]:not([aria-current='false'])::before {
-    content: '';
-    position: absolute;
-    inset-block-start: -1px;
-    inset-inline: calc(50% - 22px);
-    block-size: 10px;
-    background: var(--vui-color-primary-default);
-    -webkit-mask: var(--vui-dock-roof) center / 44px 10px no-repeat;
-    mask: var(--vui-dock-roof) center / 44px 10px no-repeat;
+  /* Where you are: the icon on a pale cinnabar ground, so it is not told by colour of the line alone */
+  .vui-dock-item[aria-current]:not([aria-current='false']) > :is(svg, .vui-dock-icon) {
+    background: var(--vui-color-primary-soft);
   }
   .vui-dock-item:focus-visible {
     outline: 2px solid var(--vui-color-focus);
@@ -116,11 +113,8 @@
     .vui-dock-item[aria-current]:not([aria-current='false']) :is(svg, .vui-dock-icon) {
       color: inherit;
     }
-    /* a plain rule: the mask's curls are decoration */
-    .vui-dock-item[aria-current]:not([aria-current='false'])::before {
-      block-size: 3px;
-      background: Highlight;
-      -webkit-mask: none;
-      mask: none;
+    /* the ground is dropped in forced colours: a frame round the icon instead */
+    .vui-dock-item[aria-current]:not([aria-current='false']) > :is(svg, .vui-dock-icon) {
+      outline: 2px solid Highlight;
     }
   }
