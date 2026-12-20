@@ -1,0 +1,94 @@
+  /* Merit card: Phiếu bé ngoan, the paper card a kindergarten teacher gives a good child.
+     Printed paper in both themes: white sheet, faint sunburst, a coloured frame, the title,
+     a flower, the child's name in script and a line of praise. Everything scales with the
+     card's width (cqi), so one card fits a phone, a grid or an A6 print.
+     Fonts: Oswald (title), Great Vibes (name), Nunito (praise), all with Vietnamese;
+     load them yourself (see the docs). Without them the card falls back to vui's fonts. */
+  .vui-merit {
+    --vui-merit-tone: var(--vui-color-vang-500);
+    --vui-merit-frame: var(--vui-color-vang-300);
+    --vui-merit-ray: var(--vui-color-vang-100);
+    --vui-merit-font-title: 'Oswald', 'Arial Narrow', var(--vui-font-family-sans);
+    --vui-merit-font-name: 'Great Vibes', var(--vui-font-family-display);
+    --vui-merit-font-note: 'Nunito', var(--vui-font-family-sans);
+    container-type: inline-size;
+    display: block;
+    inline-size: 100%;
+    max-inline-size: 22rem;
+    color-scheme: light;
+  }
+  .vui-merit[data-tone='sen'] {
+    --vui-merit-tone: var(--vui-color-sen-600);
+    --vui-merit-frame: var(--vui-color-sen-400);
+    --vui-merit-ray: var(--vui-color-sen-100);
+  }
+  .vui-merit-sheet {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    aspect-ratio: 3 / 4;
+    padding: 6cqi 5cqi 5cqi;
+    border: max(1.5px, 0.7cqi) solid var(--vui-merit-frame);
+    /* A white glow at the heart of the sunburst, as on the printed cards */
+    background:
+      radial-gradient(circle at 50% 46%, var(--vui-color-then-50) 15%, transparent 70%),
+      repeating-conic-gradient(
+        from 0deg at 50% 46%,
+        color-mix(in srgb, var(--vui-merit-ray) 60%, var(--vui-color-then-50)) 0 4deg,
+        var(--vui-color-then-50) 4deg 9deg
+      );
+    background-color: var(--vui-color-then-50);
+    color: var(--vui-color-ngoc-900);
+    text-align: center;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .vui-merit-title {
+    margin: 0;
+    color: var(--vui-merit-tone);
+    font-family: var(--vui-merit-font-title);
+    font-size: 12.5cqi;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+  }
+  .vui-merit-flower {
+    flex: 1;
+    min-block-size: 0;
+    inline-size: 100%;
+    margin-block: 2cqi;
+  }
+  .vui-merit-name {
+    margin: 0;
+    color: var(--vui-merit-tone);
+    font-family: var(--vui-merit-font-name);
+    font-size: 11cqi;
+    font-weight: 400;
+    line-height: 1.25;
+    /* A touch heavier than the font draws it, like the printed name */
+    -webkit-text-stroke: 0.012em currentColor;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .vui-merit-note {
+    margin: 1cqi 0 0;
+    font-family: var(--vui-merit-font-note);
+    font-size: 5.2cqi;
+    font-weight: 700;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+  .vui-merit-name:empty,
+  .vui-merit-note:empty {
+    display: none;
+  }
+  @media print {
+    .vui-merit {
+      break-inside: avoid;
+    }
+  }
+  @media (forced-colors: active) {
+    .vui-merit-sheet {
+      border-color: CanvasText;
+    }
+  }

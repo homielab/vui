@@ -5,11 +5,14 @@
     "": {
       "name": "vui-site",
       "dependencies": {
-        "@astrojs/react": "^7.1.10",
+        "@astrojs/react": "7.1.10",
         "@astrojs/starlight": "0.43.3",
         "@fontsource/alegreya": "5.3.1",
         "@fontsource/be-vietnam-pro": "5.3.1",
+        "@fontsource/great-vibes": "^5.3.1",
         "@fontsource/jetbrains-mono": "^5.3.1",
+        "@fontsource/nunito": "^5.3.1",
+        "@fontsource/oswald": "^5.3.1",
         "@homielab/vui": "file:..",
         "astro": "7.5.2",
         "fontkitten": "1.0.3",
@@ -238,7 +241,13 @@
 
     "@fontsource/be-vietnam-pro": ["@fontsource/be-vietnam-pro@5.3.1", "", {}, "sha512-IRgg84p2LEwImHh9JfPUdBPouFkanusHC5ADv9wabs3jhjwkOmCQuihK1SIksvgTcuP31fttcKV6ghbICE5uvw=="],
 
+    "@fontsource/great-vibes": ["@fontsource/great-vibes@5.3.1", "", {}, "sha512-5EebbH7ArbGPjQUjbrJso1LmLyVC/ONpDKc3+C3GT3mfgfWfMu94KbuoyEcnbRCx2ti/LkksmSCHnri3ZhE27A=="],
+
     "@fontsource/jetbrains-mono": ["@fontsource/jetbrains-mono@5.3.1", "", {}, "sha512-3OfoLKmS/+uhTMWUhJRlrzkw/1L0fFQ76nMa6KEa4XooF2vI1h8kFIf2G7LOt9GMiYnXWHBfFKwDjrpjqy/5bQ=="],
+
+    "@fontsource/nunito": ["@fontsource/nunito@5.3.1", "", {}, "sha512-3/rJbalkzyF1Hj6lXnS15AJc+B8fLWLmSGtseDLYFKaNyamJXz6fMNUMbvpnkAQShRaLiS+su5t7oap4UpvlIA=="],
+
+    "@fontsource/oswald": ["@fontsource/oswald@5.3.1", "", {}, "sha512-O361rZh0GFNCui7R9o8i2meojQS0u5INNqZdSk5hQ0lRRmoz5Ua4Q8qu2Bl2F97R7rz7oupTsQPeUW4rEwFPSw=="],
 
     "@happy-dom/global-registrator": ["@happy-dom/global-registrator@21.0.4", "", { "dependencies": { "@types/node": ">=20.0.0", "happy-dom": "^21.0.4" } }, "sha512-Bbr0hW9hhDhBf3Jp0EyDlkCbFgbr0z2jd3BMKYOYW+fOkPM4Nx195GMXyCtRCGEgoNn6i09FabXrSkNFm2ONzg=="],
 

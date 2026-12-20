@@ -110,6 +110,25 @@
       ]
     },
     {
+      "name": "merit-card",
+      "type": "registry:ui",
+      "title": "Merit card",
+      "description": "Phiếu bé ngoan: the paper merit card a teacher gives a good child.",
+      "files": [
+        {
+          "path": "registry/vui/ui/merit-card.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/vui/ui/merit-flowers.ts",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
       "name": "divider",
       "type": "registry:ui",
       "title": "Divider",

@@ -4,6 +4,7 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
+- New: Merit card (`MeritCard`, `vui-merit`), the kindergarten *phiếu bé ngoan*: title, a flower (smiling rainbow flower, daisy, sunflowers or lotus), the child's name in script and a line of praise, gold or pink, always light paper, scales with its width and prints in colour. Its docs page fills one in as you type and prints it.
 - New: Tree view as a family chart (phả đồ), `data-variant="pha-do"` or React `variant='pha-do'`: the ancestor on top, each generation a row lower, joined by lines like the drawn tree of a gia phả; same keyboard and screen reader support as the list.
 - New: two Spinner shapes from Vietnamese objects, `data-variant="trong-dong"` (the fourteen-ray star of the Ngọc Lũ bronze drum, the light moving round it ray by ray) and `"hoa-thi"` (the four-petal window flower, turning a quarter at a time); React `variant`. The ring stays the default.
 - Docs: long code under an example starts folded, with a button to show all of it.

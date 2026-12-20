@@ -1957,6 +1957,49 @@
    ]
   }
  ],
+ "merit-card": [
+  {
+   "name": "MeritCard",
+   "props": [
+    {
+     "name": "name",
+     "type": "string",
+     "required": true,
+     "description": "The child's name, in script."
+    },
+    {
+     "name": "note",
+     "type": "string",
+     "required": false,
+     "description": "The line of praise under the name, e.g. 'Chúc mừng bé ngoan nhất tuần 6' or the class."
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "required": false,
+     "description": "The heading of the card.",
+     "default": "'Phiếu Bé Ngoan'"
+    },
+    {
+     "name": "flower",
+     "type": "MeritFlower",
+     "required": false,
+     "description": "`be-ngoan`: the smiling rainbow flower; `cuc`: daisy; `huong-duong`: sunflowers; `sen`: lotus.",
+     "default": "'be-ngoan'"
+    },
+    {
+     "name": "tone",
+     "type": "'vang' | 'sen'",
+     "required": false,
+     "description": "Colour of the frame, title and name: `vang` (gold) or `sen` (pink).",
+     "default": "'vang'"
+    }
+   ],
+   "inherits": [
+    "`<article>`"
+   ]
+  }
+ ],
  "mockup": [
   {
    "name": "MockupBrowser",

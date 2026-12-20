@@ -82,6 +82,23 @@ Band optional; `data-tone`: none (primary), `accent`, `success`, `info`, `highli
 
 Sizes `data-size="sm"` 32, default 44, `data-size="lg"` 64. Its text is read like any text; a number alone gets `role="img" aria-label="Đời thứ 3"`; when text beside it says the same, `aria-hidden="true"`. React: `<Seal size='lg'>{['Gia', 'Phả']}</Seal>`, `<Seal label='Đời thứ 3'>3</Seal>`, `<Seal decorative>2</Seal>`. Shape: it stays a square stamp (con triện), slightly tilted; like the lotus it is an accent, not a frame.
 
+## Merit card
+
+Phiếu bé ngoan: the kindergarten merit card (title, flower, the child's name in script, a line of praise). Always light paper; type scales with its width (cqi); prints in colour.
+
+```html
+<article class="vui-merit" data-tone="sen" aria-label="Phiếu Bé Ngoan: Vũ Minh Ngọc">
+  <div class="vui-merit-sheet">
+    <p class="vui-merit-title">Phiếu Bé Ngoan</p>
+    <svg class="vui-merit-flower" viewBox="0 0 100 110" aria-hidden="true" focusable="false"><!-- a flower from merit-flowers.ts --></svg>
+    <p class="vui-merit-name">Vũ Minh Ngọc</p>
+    <p class="vui-merit-note">Chúc mừng bé ngoan nhất tuần 6</p>
+  </div>
+</article>
+```
+
+Flowers: `be-ngoan` (smiling rainbow flower), `cuc`, `huong-duong`, `sen`. Tone: gold (default) or `data-tone="sen"`; own colours via `--vui-merit-tone` (3:1 on the paper), `--vui-merit-frame`, `--vui-merit-ray`. Fonts are not bundled: load Oswald 700, Great Vibes 400 and Nunito 700 (Fontsource, Vietnamese + Latin subsets) or override `--vui-merit-font-title` / `-name` / `-note`. React: `<MeritCard name='Vũ Minh Ngọc' note='Chúc mừng bé ngoan nhất tuần 6' flower='sen' tone='sen' />`.
+
 ## Divider
 
 ```html

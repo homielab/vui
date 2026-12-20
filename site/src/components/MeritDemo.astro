@@ -1,0 +1,130 @@
+---
+// Phiếu bé ngoan you can fill in: the card, with the child's name, the praise,
+// the flower and the colour typed or picked below it. Loads the card's three
+// fonts (Vietnamese and Latin only) on the pages that use it.
+import '@fontsource/oswald/vietnamese-700.css'
+import '@fontsource/oswald/latin-700.css'
+import '@fontsource/great-vibes/vietnamese-400.css'
+import '@fontsource/great-vibes/latin-400.css'
+import '@fontsource/nunito/vietnamese-700.css'
+import '@fontsource/nunito/latin-700.css'
+import { MERIT_FLOWERS } from '@/registry/vui/ui/merit-flowers'
+
+const isEn = Astro.currentLocale === 'en'
+const t = isEn
+  ? { name: 'Child’s name', note: 'Praise', flower: 'Flower', tone: 'Colour', print: 'Print the card', flowers: ['Smiling flower', 'Daisy', 'Sunflowers', 'Lotus'], tones: ['Gold', 'Pink'] }
+  : { name: 'Tên bé', note: 'Lời khen', flower: 'Hoa', tone: 'Màu', print: 'In phiếu', flowers: ['Hoa bé ngoan', 'Hoa cúc', 'Hướng dương', 'Hoa sen'], tones: ['Vàng', 'Hồng'] }
+const flowers = Object.keys(MERIT_FLOWERS)
+const name = 'Vũ Minh Ngọc'
+const note = 'Chúc mừng bé ngoan nhất tuần 6'
+---
+
+<figure class='merit-demo not-content'>
+  <article class='vui-merit' aria-label={`Phiếu Bé Ngoan: ${name}`}>
+    <div class='vui-merit-sheet'>
+      <p class='vui-merit-title'>Phiếu Bé Ngoan</p>
+      <svg class='vui-merit-flower' viewBox='0 0 100 110' aria-hidden='true' focusable='false' set:html={MERIT_FLOWERS['be-ngoan']} />
+      <p class='vui-merit-name'>{name}</p>
+      <p class='vui-merit-note'>{note}</p>
+    </div>
+  </article>
+  <form class='merit-form' onsubmit='return false'>
+    <div class='vui-field'>
+      <label class='vui-label' for='merit-name'>{t.name}</label>
+      <input class='vui-input' id='merit-name' name='name' value={name} maxlength='40' autocomplete='off' />
+    </div>
+    <div class='vui-field'>
+      <label class='vui-label' for='merit-note'>{t.note}</label>
+      <input class='vui-input' id='merit-note' name='note' value={note} maxlength='60' autocomplete='off' />
+    </div>
+    <div class='vui-field'>
+      <label class='vui-label' for='merit-flower'>{t.flower}</label>
+      <div class='vui-select-wrap'>
+        <select class='vui-select' id='merit-flower' name='flower'>
+          {flowers.map((f, i) => <option value={f}>{t.flowers[i]}</option>)}
+        </select>
+      </div>
+    </div>
+    <div class='vui-field'>
+      <label class='vui-label' for='merit-tone'>{t.tone}</label>
+      <div class='vui-select-wrap'>
+        <select class='vui-select' id='merit-tone' name='tone'>
+          <option value='vang'>{t.tones[0]}</option>
+          <option value='sen'>{t.tones[1]}</option>
+        </select>
+      </div>
+    </div>
+    <button class='vui-btn' data-variant='secondary' type='button' data-merit-print>{t.print}</button>
+  </form>
+</figure>
+
+<script>
+  import { MERIT_FLOWERS, type MeritFlower } from '@/registry/vui/ui/merit-flowers'
+
+  for (const demo of document.querySelectorAll<HTMLElement>('.merit-demo')) {
+    const form = demo.querySelector('form')!
+    const card = demo.querySelector<HTMLElement>('.vui-merit')!
+    const update = () => {
+      const data = new FormData(form)
+      const name = String(data.get('name')).trim()
+      card.querySelector('.vui-merit-name')!.textContent = name
+      card.querySelector('.vui-merit-note')!.textContent = String(data.get('note')).trim()
+      card.querySelector('.vui-merit-flower')!.innerHTML = MERIT_FLOWERS[data.get('flower') as MeritFlower]
+      if (data.get('tone') === 'sen') card.dataset.tone = 'sen'
+      else delete card.dataset.tone
+      card.setAttribute('aria-label', `Phiếu Bé Ngoan: ${name}`)
+    }
+    form.addEventListener('input', update)
+    // Print only the card: the page hides everything else while it prints
+    demo.querySelector('[data-merit-print]')!.addEventListener('click', () => {
+      document.documentElement.dataset.meritPrint = ''
+      window.addEventListener('afterprint', () => delete document.documentElement.dataset.meritPrint, { once: true })
+      window.print()
+    })
+  }
+</script>
+
+<style>
+  /* The card, and under it the fields that fill it in */
+  .merit-demo {
+    display: grid;
+    gap: var(--vui-space-5);
+    justify-items: center;
+    margin: 1.5rem 0;
+  }
+  .merit-demo .vui-merit {
+    max-inline-size: 20rem;
+  }
+  .merit-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--vui-space-4);
+    inline-size: 100%;
+    max-inline-size: 32rem;
+  }
+  .merit-form .vui-btn {
+    justify-self: start;
+  }
+  @media (max-width: 30rem) {
+    .merit-form {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  /* "In phiếu": only the card goes to paper, about A6 */
+  @media print {
+    :global(html[data-merit-print] body *) {
+      visibility: hidden;
+    }
+    :global(html[data-merit-print] .merit-demo .vui-merit),
+    :global(html[data-merit-print] .merit-demo .vui-merit *) {
+      visibility: visible;
+    }
+    :global(html[data-merit-print] .merit-demo .vui-merit) {
+      position: fixed;
+      inset-block-start: 0;
+      inset-inline-start: 0;
+      inline-size: 10.5cm;
+      max-inline-size: none;
+    }
+  }
+</style>

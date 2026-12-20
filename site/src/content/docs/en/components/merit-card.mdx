@@ -1,0 +1,65 @@
+---
+title: "Merit card"
+description: "Merit card is the Vietnamese kindergarten merit card: title, flower, the child's name in script and a line of praise, to print or send home."
+---
+
+import MeritDemo from '../../../../components/MeritDemo.astro'
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+import { MERIT_FLOWERS } from '@/registry/vui/ui/merit-flowers'
+
+At the end of the week a Vietnamese kindergarten teacher hands a *phiếu bé ngoan* (good child card) to each child who behaved well: a small printed card with a flower, the child's name in flowing script and a word of praise. Children carry it home to show their parents, and most families still keep a few. Merit card draws that card again for school apps, digital contact books and learning apps for children: type the name and the praise, pick a flower and a colour, then print it or send it to the parents.
+
+<MeritDemo />
+
+<Preview code={`<article class="vui-merit" data-tone="sen" aria-label="Phiếu Bé Ngoan: Vũ Minh Ngọc">
+  <div class="vui-merit-sheet">
+    <p class="vui-merit-title">Phiếu Bé Ngoan</p>
+    <svg class="vui-merit-flower" viewBox="0 0 100 110" aria-hidden="true" focusable="false">${MERIT_FLOWERS['cuc']}</svg>
+    <p class="vui-merit-name">Vũ Minh Ngọc</p>
+    <p class="vui-merit-note">Chúc mừng bé ngoan nhất tuần 6</p>
+  </div>
+</article>`} />
+
+## Guidelines
+
+- Four flowers: `be-ngoan` (the smiling rainbow flower, default), `cuc` (white daisy), `huong-duong` (a bunch of sunflowers), `sen` (lotus). Take each flower's SVG from `merit-flowers.ts` (installed with the React component) or copy it from the example above.
+- Two colours for the frame, title and name: gold (default) and pink (`data-tone="sen"`). For another colour set `--vui-merit-tone` (title and name; it needs 3:1 on the paper), `--vui-merit-frame` (frame) and `--vui-merit-ray` (sunburst).
+- The card is always light paper, in the dark theme too. All type follows the card's width: one card on a phone, a grid of cards, or a print about A6 (10.5 cm).
+- A long name (four or five words) wraps into two balanced lines. Keep the praise short, one line: "Chúc mừng bé ngoan nhất tuần 6" (well done, best child of week 6), "Lớp mẫu giáo Bé 1" (the class).
+- Screen readers read the card by its `aria-label` ("Phiếu Bé Ngoan: Vũ Minh Ngọc") and skip the flower.
+- Print: the card keeps its colours (`print-color-adjust: exact`) and is never split across pages.
+
+## Fonts
+
+Fonts like the printed cards: **Oswald** bold for the title, **Great Vibes** for the name, **Nunito** bold for the praise; all three cover Vietnamese, under the SIL Open Font License. Vietnam UI loads no fonts itself: without them the card uses vui's fonts. Load them with Fontsource (Vietnamese and Latin only):
+
+```sh
+bun add @fontsource/oswald @fontsource/great-vibes @fontsource/nunito
+```
+
+```ts
+import '@fontsource/oswald/vietnamese-700.css'
+import '@fontsource/oswald/latin-700.css'
+import '@fontsource/great-vibes/vietnamese-400.css'
+import '@fontsource/great-vibes/latin-400.css'
+import '@fontsource/nunito/vietnamese-700.css'
+import '@fontsource/nunito/latin-700.css'
+```
+
+Or Google Fonts: `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@700&family=Oswald:wght@700&display=swap" />`. Change them with `--vui-merit-font-title`, `--vui-merit-font-name`, `--vui-merit-font-note`.
+
+## React
+
+```tsx
+import { MeritCard } from '@/components/ui/merit-card'
+
+<MeritCard name='Vũ Minh Ngọc' note='Chúc mừng bé ngoan nhất tuần 6' />
+<MeritCard name='Vũ Duy Bảo' note='Lớp mẫu giáo Bé 1' flower='huong-duong' tone='sen' />
+```
+
+- `name` (required), `note`, `flower`: `be-ngoan` | `cuc` | `huong-duong` | `sen`, `tone`: `vang` | `sen`, `title` (default "Phiếu Bé Ngoan"; keep it Vietnamese for Vietnamese families).
+
+Install: `npx shadcn add @vui/merit-card`. See [React](/en/react/).
+
+<PropsTable name="merit-card" lang="en" />

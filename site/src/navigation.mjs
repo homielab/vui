@@ -8,7 +8,7 @@ const COMPONENT_GROUPS = [
   [['Phản hồi', 'Feedback'], ['alert', 'toast', 'progress', 'radial-progress', 'spinner', 'skeleton', 'status', 'indicator', 'countdown', 'empty-state']],
   [['Lớp phủ', 'Overlays'], ['dialog', 'drawer', 'popover', 'tooltip', 'dropdown-menu', 'context-menu', 'command', 'preview-card']],
   [['Điều hướng và dữ liệu', 'Navigation and data'], ['navbar', 'megamenu', 'nav-menu', 'dock', 'fab', 'link', 'tabs', 'accordion', 'collapsible', 'steps', 'breadcrumb', 'pagination', 'table', 'tree', 'stat', 'list', 'timeline', 'chat-bubble', 'carousel', 'diff', 'hover-gallery']],
-  [['Bản sắc', 'Signature'], ['seal', 'lotus', 'aura', 'motif', 'mask']]
+  [['Bản sắc', 'Signature'], ['seal', 'merit-card', 'lotus', 'aura', 'motif', 'mask']]
 ]
 
 export const NAV = [
@@ -139,6 +139,7 @@ export const RELATED = {
   diff: ['mockup', 'table', 'carousel'],
   'hover-gallery': ['carousel', 'hover-3d', 'mask'],
   seal: ['lotus', 'motif', 'avatar'],
+  'merit-card': ['card', 'seal', 'lotus'],
   lotus: ['seal', 'aura', 'motif'],
   aura: ['lotus', 'hover-3d', 'text-rotate'],
   motif: ['mask', 'card', 'divider'],
