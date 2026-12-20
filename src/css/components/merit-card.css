@@ -65,6 +65,8 @@
     font-size: 11cqi;
     font-weight: 400;
     line-height: 1.25;
+    /* The script font's spaces are narrow: words of a name ran together */
+    word-spacing: 0.15em;
     /* A touch heavier than the font draws it, like the printed name */
     -webkit-text-stroke: 0.012em currentColor;
     text-wrap: balance;

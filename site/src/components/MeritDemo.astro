@@ -75,10 +75,22 @@ const note = 'Chúc mừng bé ngoan nhất tuần 6'
       card.setAttribute('aria-label', `Phiếu Bé Ngoan: ${name}`)
     }
     form.addEventListener('input', update)
-    // Print only the card: the page hides everything else while it prints
+    // "In phiếu": an A4 sheet of four cards (each about A6) to cut apart, like the
+    // sheets teachers print. The sheet exists only while printing; the page is hidden.
     demo.querySelector('[data-merit-print]')!.addEventListener('click', () => {
+      const sheet = document.createElement('div')
+      sheet.className = 'merit-print'
+      for (let i = 0; i < 4; i++) sheet.append(card.cloneNode(true))
+      document.body.append(sheet)
       document.documentElement.dataset.meritPrint = ''
-      window.addEventListener('afterprint', () => delete document.documentElement.dataset.meritPrint, { once: true })
+      window.addEventListener(
+        'afterprint',
+        () => {
+          sheet.remove()
+          delete document.documentElement.dataset.meritPrint
+        },
+        { once: true }
+      )
       window.print()
     })
   }
@@ -110,20 +122,27 @@ const note = 'Chúc mừng bé ngoan nhất tuần 6'
       grid-template-columns: minmax(0, 1fr);
     }
   }
-  /* "In phiếu": only the card goes to paper, about A6 */
+  /* "In phiếu": only the sheet of four cards goes to paper */
+  :global(.merit-print) {
+    display: none;
+  }
   @media print {
-    :global(html[data-merit-print] body *) {
-      visibility: hidden;
+    @page {
+      size: A4;
+      margin: 8mm;
     }
-    :global(html[data-merit-print] .merit-demo .vui-merit),
-    :global(html[data-merit-print] .merit-demo .vui-merit *) {
-      visibility: visible;
+    :global(html[data-merit-print] body > :not(.merit-print)) {
+      display: none !important;
     }
-    :global(html[data-merit-print] .merit-demo .vui-merit) {
-      position: fixed;
-      inset-block-start: 0;
-      inset-inline-start: 0;
-      inline-size: 10.5cm;
+    :global(html[data-merit-print] body) {
+      background: none;
+    }
+    :global(.merit-print) {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4mm;
+    }
+    :global(.merit-print .vui-merit) {
       max-inline-size: none;
     }
   }

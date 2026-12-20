@@ -5,9 +5,18 @@
 import { writeFileSync } from 'node:fs'
 
 const f = (n) => +n.toFixed(1)
-const at = (a, x, y) => (a ? ` transform="rotate(${f(a)} ${f(x)} ${f(y)})"` : '')
+// Rotations are worked into the coordinates: Chrome drops an SVG transform
+// attribute when it prints to PDF, which piled every petal on one spot.
+const turn = (d, a, x, y) => {
+  if (!a) return d
+  const r = (a * Math.PI) / 180, cos = Math.cos(r), sin = Math.sin(r)
+  return d.replace(/(-?[\d.]+) (-?[\d.]+)/g, (_, px, py) => {
+    const dx = px - x, dy = py - y
+    return `${f(x + dx * cos - dy * sin)} ${f(y + dx * sin + dy * cos)}`
+  })
+}
 const path = (d, fill, { stroke, w = 1, a = 0, x = 0, y = 0, extra = '' } = {}) =>
-  `<path d="${d}" fill="${fill}"${stroke ? ` stroke="${stroke}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"` : ''}${at(a, x, y)}${extra}/>`
+  `<path d="${turn(d, a, x, y)}" fill="${fill}"${stroke ? ` stroke="${stroke}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"` : ''}${extra}/>`
 const line = (d, stroke, w) => path(d, 'none', { stroke, w })
 const circle = (x, y, r, fill, stroke, w = 1) =>
   `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${fill}"${stroke ? ` stroke="${stroke}" stroke-width="${w}"` : ''}/>`
@@ -32,9 +41,7 @@ const out = {}
   s += leaf(50, 82, 26, 8, -58, C.green, C.greenDark) + leaf(50, 92, 24, 7.5, 60, C.green, C.greenDark)
   const colours = [C.pink, C.yellow, C.blue, C.green, C.magenta, C.yellowDeep, C.blue, C.greenLight]
   colours.forEach((c, i) => {
-    const a = (i * 45 * Math.PI) / 180
     s += path(petal(cx, cy, 31, 11.5, 0.2), c, { stroke: C.ink, w: 1.1, a: i * 45, x: cx, y: cy })
-    void a
   })
   s += circle(cx, cy, 15, C.cream, C.ink, 1.3)
   s += line('M42.5 38.5Q45 35.5 47.5 38.5M52.5 38.5Q55 35.5 57.5 38.5', C.ink, 1.4)
