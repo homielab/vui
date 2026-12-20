@@ -1,7 +1,7 @@
 // Writes the editor and terminal themes from dist/tokens.json (run after build):
 //
 //   themes/vscode/themes/*.json   VS Code colour themes (light + dark)
-//   themes/zed/vietnam-ui.json  Zed theme family (light + dark)
+//   themes/zed/                   Zed extension: extension.toml + themes/vietnam-ui.json
 //   themes/terminal/<app>/…       Ghostty, Kitty, Alacritty, WezTerm,
 //                                 Windows Terminal, iTerm2
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
@@ -28,7 +28,20 @@ for (const theme of ['light', 'dark']) {
     count++
   }
 }
-await mkdir(path.join(root, 'themes/zed'), { recursive: true })
-await writeFile(path.join(root, 'themes/zed/vietnam-ui.json'), JSON.stringify(zedTheme(), null, 2) + '\n')
-count++
+// Zed extension: its version follows package.json, so a release tag matches it.
+const { version } = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'))
+await mkdir(path.join(root, 'themes/zed/themes'), { recursive: true })
+await writeFile(path.join(root, 'themes/zed/themes/vietnam-ui.json'), JSON.stringify(zedTheme(), null, 2) + '\n')
+await writeFile(
+  path.join(root, 'themes/zed/extension.toml'),
+  `id = "vietnam-ui-theme"
+name = "Vietnam UI Theme"
+version = "${version}"
+schema_version = 1
+authors = ["HomieLab <minh@homielab.com>"]
+description = "Men Ngọc (light) and Sơn Mài (dark), generated from the Vietnam UI design tokens."
+repository = "https://github.com/homielab/vui"
+`,
+)
+count += 2
 console.log(`themes: ${count} files → themes/`)

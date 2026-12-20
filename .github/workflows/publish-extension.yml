@@ -1,10 +1,15 @@
-name: Publish VS Code extension
+name: Publish editor extensions
 
 # Packages themes/vscode once and publishes it to Open VSX and the VS Code
 # Marketplace with trusted publishing (OIDC, no token). Both registries trust
 # this file name (publish-extension.yml) in homielab/vui and one environment
 # each, `openvsx` and `vsmarketplace`, which only release tags (v*) may use.
 # Publishing a version that is already there is skipped, so a tag can run again.
+#
+# The Zed extension (themes/zed) is released by a pull request to
+# zed-industries/extensions that bumps its submodule and version, opened from
+# the fork in ZED_EXTENSIONS_FORK with COMMITTER_TOKEN (a token with repo and
+# workflow scopes), both kept in the `zed` environment.
 on:
   push:
     tags: ['v*']
@@ -27,12 +32,16 @@ jobs:
         with:
           node-version-file: .nvmrc
       - uses: oven-sh/setup-bun@v2
-      - name: Check the tag matches the extension version
+      - name: Check the tag matches the extension versions
         if: github.ref_type == 'tag'
         run: |
           version=$(node -p "require('./themes/vscode/package.json').version")
           if [ "${GITHUB_REF_NAME}" != "v${version}" ]; then
             echo "::error::Tag ${GITHUB_REF_NAME} does not match themes/vscode version ${version}"
+            exit 1
+          fi
+          if ! grep -qx "version = \"${version}\"" themes/zed/extension.toml; then
+            echo "::error::themes/zed/extension.toml is not at version ${version}"
             exit 1
           fi
       - name: Package
@@ -77,3 +86,19 @@ jobs:
           name: vsix
       - name: Publish to the VS Code Marketplace
         run: bunx @vscode/vsce@4.1.1 publish --packagePath vietnam-ui-*.vsix --oidc --skip-duplicate
+
+  zed:
+    needs: package
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: zed
+      url: https://zed.dev/extensions?query=vietnam-ui-theme
+    steps:
+      - uses: huacnlee/zed-extension-action@v2
+        with:
+          extension-name: vietnam-ui-theme
+          push-to: ${{ vars.ZED_EXTENSIONS_FORK }}
+        env:
+          COMMITTER_TOKEN: ${{ secrets.COMMITTER_TOKEN }}

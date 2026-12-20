@@ -4,6 +4,8 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
+- Zed theme is a Zed extension: install **Vietnam UI Theme** from Zed's extensions. The theme file moved to `themes/zed/themes/vietnam-ui.json`.
+
 ## 0.4.0 - 2026-12-21
 
 - Vietnam UI is public and on npm: `npm install @homielab/vui`, and React components come from `https://vui.homielab.com/r/`, no GitHub token needed.
