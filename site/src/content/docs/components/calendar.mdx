@@ -10,6 +10,7 @@ import { calendarMarkup, calendarScript } from '../../../calendar-example.ts'
 
 export const tet = calendarMarkup({ id: 'lich-tet', year: 2026, month: 2, locale: 'vi', lunar: true, selected: 17, disabled: [28] })
 export const plain = calendarMarkup({ id: 'lich-thuong', year: 2026, month: 9, locale: 'vi', selected: 2 })
+export const le = calendarMarkup({ id: 'lich-le', year: 2026, month: 4, locale: 'vi', lunar: true, holidays: true, selected: 26 })
 
 Nhà nào cũng từng treo một **tờ lịch bloc**: mỗi ngày xé một tờ, ngày dương in to ở giữa, ngày âm in nhỏ bên dưới cùng tháng âm và năm can chi. Người ta nhìn tờ lịch để biết hôm nào mùng một, hôm nào rằm mà thắp hương, hôm nào giỗ ông bà. Calendar xếp những tờ lịch ấy thành lưới tháng: số dương to, số âm nhỏ dưới, mùng một ghi kèm tháng âm, mùng một và rằm in đậm màu son. Phần cách điệu: mỗi ô chọn mang góc đầu đao của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component), hôm nay có một xà gạch dưới; tờ lịch thật không có ô nào được chọn.
 
@@ -30,6 +31,16 @@ Nhà nào cũng từng treo một **tờ lịch bloc**: mỗi ngày xé một t�
 Không bật âm lịch, ô thấp hơn:
 
 <Preview stack wide code={plain.code} shown={plain.shown} />
+
+## Ngày lễ
+
+Trên tờ lịch bloc, ngày lễ in số màu đỏ và tên lễ in ngay trên tờ: "Giỗ Tổ Hùng Vương", "Ngày Giải phóng miền Nam". Calendar làm như vậy: số ngày lễ màu son kèm một lá cờ nhỏ ở góc, cắt chéo như góc đầu đao (cách điệu: tờ lịch thật không có cờ, cờ để ngày lễ nhận ra được cả khi không phân biệt được màu), và dưới lưới là danh sách ngày lễ trong tháng như dòng chữ in trên tờ lịch. Tháng 4 năm 2026 có Tết Hàn thực (3/3 âm), Giỗ Tổ Hùng Vương (10/3 âm) và 30/4:
+
+<Preview stack wide code={le.code} shown={le.shown} script={calendarScript} />
+
+- Nút của ngày lễ có `data-holiday`, tên lễ đọc ngay sau ngày trong `aria-label` ("Chủ Nhật, 26 tháng 4, 2026, Giỗ Tổ Hùng Vương, âm lịch mùng 10 tháng Ba"). Danh sách `<ul class="vui-calendar-holidays">` có `aria-label`, mỗi dòng một `<span class="vui-calendar-holiday-date">`.
+- Danh sách có sẵn: lễ dương lịch 1/1, 8/3, 30/4, 1/5, 1/6, 2/9, 20/10, 20/11; lễ âm lịch Tết Nguyên đán, rằm tháng Giêng, Tết Hàn thực (3/3), Giỗ Tổ Hùng Vương (10/3), Phật đản (15/4), Tết Đoan ngọ (5/5), Vu lan (15/7), Trung thu (15/8), ông Công ông Táo (23/12) và Giao thừa (ngày cuối năm âm, 29 hoặc 30 tháng Chạp). Năm có tháng nhuận, lễ âm lịch tính ở tháng thường, không ở tháng nhuận.
+- Ngày âm đổi ra dương bằng `lunar.ts`, đối chiếu với lịch đã công bố (Giỗ Tổ 2023 là 29/4 vì năm đó nhuận tháng Hai; Trung thu 2025 là 6/10 vì nhuận tháng Sáu). Ngày nghỉ bù quanh lễ do Nhà nước công bố mỗi năm, không tính ở đây.
 
 ## Hướng dẫn
 
@@ -55,8 +66,9 @@ import { Calendar } from '@/components/ui/calendar'
 - `lunar`, `locale` (`'vi'` mặc định hoặc `'en'`: tên tháng, thứ theo `Intl`), `min`, `max`, `isDateDisabled`. `value`, `min`, `max` có giờ trong ngày (như `new Date()`) vẫn khớp đúng ô.
 - Tháng đang hiện: `defaultMonth` (tháng mở đầu) hoặc `month` + `onMonthChange` (controlled). `value` controlled đổi từ ngoài (reset, nút "Hôm nay") thì lưới sang tháng của nó.
 - `weekStartsOn`: `1` thứ Hai (mặc định), `0` Chủ nhật … `6` thứ Bảy.
-- `labels` ghi đè từng chuỗi, phần còn lại theo `locale`: `prevYear`, `prevMonth`, `nextMonth`, `nextYear` (tên nút), `lunarMonth(month, leap)`, `lunarYear(year)`, `lunarTitle(months)` (dòng dưới tiêu đề), `lunarDate(day, month)` (câu đọc ngày âm), `lunarFirstDay(month, leap)` (chữ nhỏ ở mùng một, vd. "1/12").
-- Hàm âm lịch dùng riêng được: `toLunar({ year, month, day })`, `fromLunar({ year, month, day, leap })`, `lunarYearName(2026)` → "Bính Ngọ", `lunarMonthName(12)` → "Chạp" trong `@/lib/lunar`.
+- `holidays`: `true` đánh dấu ngày lễ Việt Nam (tên theo `locale`), hoặc một danh sách riêng `{ date, name }[]` như ngày giỗ trong nhà: `holidays={[{ date: new Date(2026, 3, 12), name: 'Giỗ ông nội' }]}`.
+- `labels` ghi đè từng chuỗi, phần còn lại theo `locale`: `prevYear`, `prevMonth`, `nextMonth`, `nextYear` (tên nút), `lunarMonth(month, leap)`, `lunarYear(year)`, `lunarTitle(months)` (dòng dưới tiêu đề), `lunarDate(day, month)` (câu đọc ngày âm), `lunarFirstDay(month, leap)` (chữ nhỏ ở mùng một, vd. "1/12"), `holidays` (tên danh sách ngày lễ dưới lưới).
+- Hàm âm lịch dùng riêng được: `toLunar({ year, month, day })`, `fromLunar({ year, month, day, leap })`, `lunarYearName(2026)` → "Bính Ngọ", `lunarMonthName(12)` → "Chạp", `holidays(2026)` → danh sách `{ id, date, name, en, lunar, dayOff }` theo thứ tự ngày (`dayOff`: ngày nghỉ theo Bộ luật Lao động 2019, Điều 112) trong `@/lib/lunar`.
 
 Cài: `npx shadcn add @vui/calendar` (kèm `@vui/lunar`). Xem [React](/react/).
 

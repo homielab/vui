@@ -589,6 +589,27 @@ test('Calendar: labels replace every word, the week can start on Sunday, month b
   expect(document.activeElement).toBe(back)
 })
 
+test('Calendar: holidays are marked, read with the date and listed under the grid; own days replace them', async () => {
+  const host = await mount(
+    <>
+      <Calendar id='vn' defaultMonth={new Date(2026, 3, 1)} holidays />
+      <Calendar id='own' locale='en' defaultMonth={new Date(2026, 3, 1)} holidays={[{ date: new Date(2026, 3, 12), name: 'Grandpa' }]} />
+    </>
+  )
+  const marked = (id: string) => Array.from(host.querySelectorAll(`#${id} .vui-calendar-day[data-holiday]`), (b) => b.textContent)
+  // April 2026: Hàn thực (3/3 lunar) on the 19th, Giỗ Tổ (10/3 lunar) on the 26th, and 30/4
+  expect(marked('vn')).toEqual(['19', '26', '30'])
+  const gioTo = host.querySelectorAll('#vn .vui-calendar-day')[25]
+  expect(gioTo.getAttribute('aria-label')).toContain('Giỗ Tổ Hùng Vương')
+  expect(host.querySelector('#vn .vui-calendar-holidays')!.getAttribute('aria-label')).toBeTruthy()
+  expect(host.querySelectorAll('#vn .vui-calendar-holidays li').length).toBe(3)
+  expect(marked('own')).toEqual(['12'])
+  expect(host.querySelectorAll('#own .vui-calendar-day')[11].getAttribute('aria-label')).toContain('Grandpa')
+  // No holidays asked for, no list
+  const plain = await mount(<Calendar defaultMonth={new Date(2026, 3, 1)} />)
+  expect(plain.querySelector('.vui-calendar-holidays')).toBeNull()
+})
+
 test('Calendar: right to left, the left arrow goes to the next day', async () => {
   const host = await mount(<Calendar defaultValue={new Date(2026, 1, 17)} style={{ direction: 'rtl' }} />)
   await focus(host.querySelector<HTMLElement>('.vui-calendar-day[tabindex="0"]')!)

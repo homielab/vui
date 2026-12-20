@@ -496,7 +496,8 @@ import { Calendar } from '@/components/ui/calendar'
 ```
 
 - `mode` `'single'` | `'range'` (`{ start, end }`), `locale` `'vi'` | `'en'`, `lunar`, `min`, `max`, `isDateDisabled`, `defaultMonth` or controlled `month` + `onMonthChange`, `weekStartsOn` (1 = Monday, the default), `labels` (every button name and lunar phrase, one by one; `locale='en'` gives the English set). Dates are compared by day, so `value={new Date()}` marks today. PageUp / PageDown change month, with Shift the year.
-- `@/lib/lunar`: `toLunar({ year, month, day })` → `{ year, month, day, leap }`, `fromLunar`, `lunarYearName(2026)` → "Bính Ngọ", `lunarMonthName`.
+- `holidays`: `true` marks Vietnam's holidays (solar 1/1, 30/4, 1/5, 2/9…, lunar Tết, Giỗ Tổ Hùng Vương, Trung thu…, Giao thừa), or your own `{ date, name }[]` (death anniversaries). A marked button has `data-holiday`, its names in the `aria-label` after the date, and the month's list follows the table as `<ul class="vui-calendar-holidays" aria-label="…"><li><span class="vui-calendar-holiday-date">26/4</span> Giỗ Tổ Hùng Vương</li></ul>`.
+- `@/lib/lunar`: `toLunar({ year, month, day })` → `{ year, month, day, leap }`, `fromLunar`, `lunarYearName(2026)` → "Bính Ngọ", `lunarMonthName`, `holidays(year)` → `{ id, date, name, en, lunar, dayOff }[]` (never hard-code a lunar holiday's solar date: it moves every year).
 
 ## Date picker
 

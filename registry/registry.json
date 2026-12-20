@@ -392,7 +392,7 @@
       "name": "calendar",
       "type": "registry:ui",
       "title": "Calendar",
-      "description": "A month grid to pick a day or a range (APG date grid), weeks from Monday, with an optional Vietnamese lunar calendar.",
+      "description": "A month grid to pick a day or a range (APG date grid), weeks from Monday, with an optional Vietnamese lunar calendar and holidays.",
       "files": [
         {
           "path": "registry/vui/ui/calendar.tsx",
@@ -428,7 +428,7 @@
       "name": "lunar",
       "type": "registry:lib",
       "title": "Lunar calendar",
-      "description": "The Vietnamese lunar calendar (UTC+7, Hồ Ngọc Đức's algorithm): toLunar, fromLunar, lunarYearName, lunarMonthName.",
+      "description": "The Vietnamese lunar calendar (UTC+7, Hồ Ngọc Đức's algorithm): toLunar, fromLunar, lunarYearName, lunarMonthName, and holidays(year) for Vietnam's solar and lunar holidays.",
       "files": [
         {
           "path": "registry/vui/lib/lunar.ts",

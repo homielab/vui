@@ -10,6 +10,7 @@ import { calendarMarkup, calendarScript } from '../../../../calendar-example.ts'
 
 export const tet = calendarMarkup({ id: 'tet', year: 2026, month: 2, locale: 'en', lunar: true, selected: 17, disabled: [28] })
 export const plain = calendarMarkup({ id: 'plain', year: 2026, month: 9, locale: 'en', selected: 2 })
+export const feasts = calendarMarkup({ id: 'feasts', year: 2026, month: 4, locale: 'en', lunar: true, holidays: true, selected: 26 })
 
 Most Vietnamese homes have hung a **tear-off block calendar** (lịch bloc): one sheet torn off each day, the solar date printed large in the middle, the lunar date small beneath it with the lunar month and the can chi year. People read it to know which day is the first of the lunar month and which is the full moon (rằm), when to burn incense, when a grandparent's death anniversary falls. Calendar lays those sheets out as a month grid: the solar number large, the lunar one small beneath, the 1st also naming its lunar month, the 1st and the 15th bold in cinnabar. The stylised part: a chosen day wears the eave corners of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape), and today has a beam under it; a real sheet calendar has no chosen day.
 
@@ -30,6 +31,16 @@ The lunar calendar is reckoned for Vietnam's time zone (UTC+7) with Hồ Ngọc 
 Without the lunar calendar the cells are shorter:
 
 <Preview stack wide code={plain.code} shown={plain.shown} />
+
+## Holidays
+
+On a block calendar a holiday's number is printed in red, with its name on the sheet: "Giỗ Tổ Hùng Vương", "Ngày Giải phóng miền Nam". Calendar does the same: a holiday's number in cinnabar with a small flag in the corner, cut on the slant like the upturned roof corner (stylised: a real sheet has no flag; it is there so a holiday shows without telling colours apart), and under the grid the month's holidays, like the line printed on the sheet. April 2026 holds the Cold Food Festival (lunar 3/3), the Hùng Kings' Commemoration (lunar 3/10) and 30 April:
+
+<Preview stack wide code={feasts.code} shown={feasts.shown} script={calendarScript} />
+
+- A holiday's button has `data-holiday`, and its name is read right after the date in the `aria-label` ("Sunday, April 26, 2026, Hùng Kings’ Commemoration, lunar day 10, month 3"). The list `<ul class="vui-calendar-holidays">` has an `aria-label`, each line a `<span class="vui-calendar-holiday-date">`.
+- The built-in list: solar 1/1, 8/3, 30/4, 1/5, 1/6, 2/9, 20/10, 20/11 (day/month); lunar Tết, the first full moon, the Cold Food Festival (3/3), the Hùng Kings' Commemoration (3/10), Buddha's Birthday (4/15), the Double Fifth (5/5), Vu Lan (7/15), Mid-Autumn (8/15), the Kitchen Gods (12/23) and New Year's Eve (the last day of the lunar year, the 29th or the 30th of month 12). In a year with a leap month, a lunar feast falls in the ordinary month, not the leap one.
+- Lunar days become solar ones through `lunar.ts`, checked against the published calendar (the Hùng Kings' day was 29 April in 2023 because month 2 was doubled that year; Mid-Autumn 2025 was 6 October because month 6 was). The bridge days off around a holiday are announced by the government each year and are not computed here.
 
 ## Guidelines
 
@@ -55,8 +66,9 @@ import { Calendar } from '@/components/ui/calendar'
 - `lunar`, `locale` (`'vi'` by default, or `'en'`: month and weekday names from `Intl`), `min`, `max`, `isDateDisabled`. A `value`, `min` or `max` with a time of day (like `new Date()`) still matches its cell.
 - The month shown: `defaultMonth` (where it opens) or `month` + `onMonthChange` (controlled). When a controlled `value` changes from outside (a reset, a "Today" button), the grid goes to its month.
 - `weekStartsOn`: `1` Monday (default), `0` Sunday … `6` Saturday.
-- `labels` replaces words one by one, the rest follow `locale` (`'en'` gives English): `prevYear`, `prevMonth`, `nextMonth`, `nextYear` (button names), `lunarMonth(month, leap)`, `lunarYear(year)`, `lunarTitle(months)` (the line under the title), `lunarDate(day, month)` (the spoken lunar date), `lunarFirstDay(month, leap)` (the small mark on the first day of a lunar month, e.g. "1/12").
-- The lunar functions work on their own: `toLunar({ year, month, day })`, `fromLunar({ year, month, day, leap })`, `lunarYearName(2026)` → "Bính Ngọ", `lunarMonthName(12)` → "Chạp", from `@/lib/lunar`.
+- `holidays`: `true` marks Vietnam's holidays (named in `locale`), or pass your own `{ date, name }[]`, such as a family's death anniversaries: `holidays={[{ date: new Date(2026, 3, 12), name: 'Giỗ ông nội' }]}`.
+- `labels` replaces words one by one, the rest follow `locale` (`'en'` gives English): `prevYear`, `prevMonth`, `nextMonth`, `nextYear` (button names), `lunarMonth(month, leap)`, `lunarYear(year)`, `lunarTitle(months)` (the line under the title), `lunarDate(day, month)` (the spoken lunar date), `lunarFirstDay(month, leap)` (the small mark on the first day of a lunar month, e.g. "1/12"), `holidays` (the name of the list under the grid).
+- The lunar functions work on their own: `toLunar({ year, month, day })`, `fromLunar({ year, month, day, leap })`, `lunarYearName(2026)` → "Bính Ngọ", `lunarMonthName(12)` → "Chạp", `holidays(2026)` → `{ id, date, name, en, lunar, dayOff }[]` in date order (`dayOff`: a day off under the Labour Code 2019, article 112), from `@/lib/lunar`.
 
 Install: `npx shadcn add @vui/calendar` (brings `@vui/lunar`). See [React](/en/react/).
 

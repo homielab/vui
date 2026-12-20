@@ -390,6 +390,12 @@
      "description": "First column: 0 Sunday, 1 Monday (the default, as in Vietnam) … 6 Saturday."
     },
     {
+     "name": "holidays",
+     "type": "boolean | CalendarHoliday[]",
+     "required": false,
+     "description": "Mark holidays: `true` for Vietnam's (Tết, Giỗ Tổ Hùng Vương, 30/4, Trung thu…, named in `locale`), or your own days. A marked day reads its names after the date and they are listed under the grid."
+    },
+    {
      "name": "labels",
      "type": "Partial<CalendarLabels>",
      "required": false,

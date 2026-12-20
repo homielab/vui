@@ -1,11 +1,14 @@
 'use client'
 
 import { type ComponentProps, type KeyboardEvent, useEffect, useId, useRef, useState } from 'react'
-import { lunarMonthName, lunarYearName, toLunar, type LunarDate } from '@/registry/vui/lib/lunar'
+import { holidays as vietnamHolidays, lunarMonthName, lunarYearName, toLunar, type LunarDate } from '@/registry/vui/lib/lunar'
 import { cx } from '@/registry/vui/lib/vui'
 
 /** A chosen range; `end` is null while only the first day is picked. */
 export type DateRange = { start: Date; end: Date | null }
+
+/** A day to mark on the grid, with the name read out and listed under it: a holiday, a death anniversary (ngày giỗ). */
+export type CalendarHoliday = { date: Date; name: string }
 
 /** Every word the calendar shows or reads out besides what `Intl` names (months, weekdays, dates). */
 export interface CalendarLabels {
@@ -23,6 +26,8 @@ export interface CalendarLabels {
   lunarDate: (day: number, month: string) => string
   /** The small mark on the first day of a lunar month: "1/12", "1/2N" for a leap month. */
   lunarFirstDay: (month: number, leap: boolean) => string
+  /** Name of the list of the month's holidays under the grid: "Ngày lễ trong tháng" / "Holidays this month". */
+  holidays: string
 }
 
 type SingleProps = {
@@ -55,6 +60,11 @@ export type CalendarProps = Omit<ComponentProps<'div'>, 'defaultValue' | 'onChan
     onMonthChange?: (month: Date) => void
     /** First column: 0 Sunday, 1 Monday (the default, as in Vietnam) … 6 Saturday. */
     weekStartsOn?: 0 | 1 | 2 | 3 | 4 | 5 | 6
+    /**
+     * Mark holidays: `true` for Vietnam's (Tết, Giỗ Tổ Hùng Vương, 30/4, Trung thu…, named in `locale`),
+     * or your own days. A marked day reads its names after the date and they are listed under the grid.
+     */
+    holidays?: boolean | CalendarHoliday[]
     /** Words to replace, one by one; `locale` picks the Vietnamese or the English set to start from. */
     labels?: Partial<CalendarLabels>
   }
@@ -81,7 +91,8 @@ const WORDS: Record<'vi' | 'en', CalendarLabels> = {
     lunarYear: lunarYearName,
     lunarTitle: cap,
     lunarDate: (day, month) => `âm lịch ${day <= 10 ? 'mùng ' : ''}${day} ${month}`,
-    lunarFirstDay: (month, leap) => `1/${month}${leap ? 'N' : ''}`
+    lunarFirstDay: (month, leap) => `1/${month}${leap ? 'N' : ''}`,
+    holidays: 'Ngày lễ trong tháng'
   },
   en: {
     prevYear: 'Previous year',
@@ -92,7 +103,8 @@ const WORDS: Record<'vi' | 'en', CalendarLabels> = {
     lunarYear: lunarYearName,
     lunarTitle: (months) => `Lunar ${months}`,
     lunarDate: (day, month) => `lunar day ${day}, ${month}`,
-    lunarFirstDay: (month, leap) => `1/${month}${leap ? 'L' : ''}`
+    lunarFirstDay: (month, leap) => `1/${month}${leap ? 'L' : ''}`,
+    holidays: 'Holidays this month'
   }
 }
 
@@ -121,6 +133,7 @@ export function Calendar(props: CalendarProps) {
     month: shownMonth,
     onMonthChange,
     weekStartsOn = 1,
+    holidays = false,
     labels,
     className,
     ...rest
@@ -231,6 +244,15 @@ export function Calendar(props: CalendarProps) {
   const weekdayName = (style: 'long' | 'short' | 'narrow') => new Intl.DateTimeFormat(locale, { weekday: style })
   // 7 January 2024 was a Sunday
   const heads = Array.from({ length: 7 }, (_, i) => new Date(2024, 0, 7 + weekStartsOn + i))
+  // Names of the marked days of the shown month, by day of the month
+  const marked = new Map<number, string[]>()
+  const mark = (day: number, name: string) => marked.set(day, [...(marked.get(day) ?? []), name])
+  if (holidays === true) {
+    for (const h of vietnamHolidays(year)) if (h.date.month === month + 1) mark(h.date.day, vi ? h.name : h.en)
+  } else if (holidays) {
+    for (const h of holidays) if (h.date.getFullYear() === year && h.date.getMonth() === month) mark(h.date.getDate(), h.name)
+  }
+  const dayMonth = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'numeric' })
   const subtitle = lunar ? lunarTitle(lunarOf(first), lunarOf(new Date(year, month, days)), words) : null
 
   const before = new Date(year, month, 0)
@@ -303,16 +325,20 @@ export function Calendar(props: CalendarProps) {
                     : undefined
                 const l = lunar ? lunarOf(d) : null
                 const off = disabled(d)
+                const names = marked.get(d.getDate())
                 return (
                   <td key={i} aria-selected={selected} data-range={edge}>
                     <button
                       type='button'
                       className='vui-calendar-day'
                       tabIndex={sameDay(d, focused) ? 0 : -1}
-                      aria-label={[fullDate.format(d), l && words.lunarDate(l.day, words.lunarMonth(l.month, l.leap))].filter(Boolean).join(', ')}
+                      aria-label={[fullDate.format(d), ...(names ?? []), l && words.lunarDate(l.day, words.lunarMonth(l.month, l.leap))]
+                        .filter(Boolean)
+                        .join(', ')}
                       aria-current={sameDay(d, today) ? 'date' : undefined}
                       aria-disabled={off || undefined}
                       data-lunar-day={l && (l.day === 1 || l.day === 15) ? l.day : undefined}
+                      data-holiday={names ? '' : undefined}
                       onClick={() => pick(d)}>
                       {d.getDate()}
                       {l && (
@@ -328,6 +354,15 @@ export function Calendar(props: CalendarProps) {
           ))}
         </tbody>
       </table>
+      {marked.size > 0 && (
+        <ul className='vui-calendar-holidays' aria-label={words.holidays}>
+          {[...marked].sort(([a], [b]) => a - b).map(([day, names]) => (
+            <li key={day}>
+              <span className='vui-calendar-holiday-date'>{dayMonth.format(new Date(year, month, day))}</span> {names.join(', ')}
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   )
 }

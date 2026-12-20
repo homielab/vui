@@ -1,6 +1,6 @@
 // Builds the plain-HTML month grid shown on the Calendar docs pages, with the same
 // markup the React Calendar renders, so the example stays true without typing 28 cells.
-import { lunarMonthName, lunarYearName, toLunar } from '../../registry/vui/lib/lunar.ts'
+import { holidays as vietnamHolidays, lunarMonthName, lunarYearName, toLunar } from '../../registry/vui/lib/lunar.ts'
 
 interface Options {
   id: string
@@ -11,9 +11,11 @@ interface Options {
   lunar?: boolean
   selected?: number
   disabled?: number[]
+  /** Mark Vietnam's holidays and list them under the grid. */
+  holidays?: boolean
 }
 
-export function calendarMarkup({ id, year, month, locale, lunar = false, selected, disabled = [] }: Options) {
+export function calendarMarkup({ id, year, month, locale, lunar = false, selected, disabled = [], holidays = false }: Options) {
   const vi = locale === 'vi'
   const first = new Date(year, month - 1, 1)
   const days = new Date(year, month, 0).getDate()
@@ -23,6 +25,9 @@ export function calendarMarkup({ id, year, month, locale, lunar = false, selecte
   const lunarOf = (day: number) => toLunar({ year, month, day })
   const monthWords = (l: ReturnType<typeof toLunar>) =>
     vi ? `tháng ${lunarMonthName(l.month)}${l.leap ? ' nhuận' : ''}` : `${l.leap ? 'leap ' : ''}month ${l.month}`
+
+  const marked = new Map<number, string>()
+  if (holidays) for (const h of vietnamHolidays(year)) if (h.date.month === month) marked.set(h.date.day, vi ? h.name : h.en)
 
   let subtitle = ''
   if (lunar) {
@@ -48,9 +53,11 @@ export function calendarMarkup({ id, year, month, locale, lunar = false, selecte
   for (let day = 1; day <= days; day++) {
     const l = lunar ? lunarOf(day) : null
     const label = [full.format(new Date(year, month - 1, day))]
+    const holiday = marked.get(day)
+    if (holiday) label.push(holiday)
     if (l) label.push(vi ? `âm lịch ${l.day <= 10 ? 'mùng ' : ''}${l.day} ${monthWords(l)}` : `lunar day ${l.day}, ${monthWords(l)}`)
     const mark = l && (l.day === 1 || l.day === 15) ? ` data-lunar-day="${l.day}"` : ''
-    const off = disabled.includes(day) ? ' aria-disabled="true"' : ''
+    const off = (disabled.includes(day) ? ' aria-disabled="true"' : '') + (holiday ? ' data-holiday' : '')
     const small = l ? `<span class="vui-calendar-lunar" aria-hidden="true">${l.day === 1 ? `1/${l.month}${l.leap ? (vi ? 'N' : 'L') : ''}` : l.day}</span>` : ''
     cells.push(
       `<td aria-selected="${day === selected}"><button class="vui-calendar-day" type="button" tabindex="${day === focus ? 0 : -1}" aria-label="${label.join(', ')}"${mark}${off}>${day}${small}</button></td>`
@@ -59,6 +66,12 @@ export function calendarMarkup({ id, year, month, locale, lunar = false, selecte
   while (cells.length % 7) cells.push('<td></td>')
   const rows = Array.from({ length: cells.length / 7 }, (_, i) => `<tr>${cells.slice(i * 7, i * 7 + 7).join('')}</tr>`).join('\n      ')
 
+  const dayMonth = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'numeric' })
+  const list = marked.size
+    ? `\n  <ul class="vui-calendar-holidays" aria-label="${vi ? 'Ngày lễ trong tháng' : 'Holidays this month'}">\n${[...marked]
+        .map(([day, name]) => `    <li><span class="vui-calendar-holiday-date">${dayMonth.format(new Date(year, month - 1, day))}</span> ${name}</li>`)
+        .join('\n')}\n  </ul>`
+    : ''
   const html = (body: string) => `<div class="vui-calendar"${lunar ? ' data-lunar' : ''}>
   <div class="vui-calendar-header">
     <div class="vui-calendar-title" id="${id}-title">${title[0].toUpperCase() + title.slice(1)}${subtitle}</div>
@@ -68,7 +81,7 @@ export function calendarMarkup({ id, year, month, locale, lunar = false, selecte
     <tbody>
       ${body}
     </tbody>
-  </table>
+  </table>${list}
 </div>`
   const rest = vi ? 'các tuần còn lại như trên' : 'the other weeks the same way'
   // The printed copy keeps the first week that has days, so it reads at a glance.

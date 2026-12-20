@@ -178,3 +178,66 @@ const MONTH_NAMES = ['Giêng', 'Hai', 'Ba', 'Tư', 'Năm', 'Sáu', 'Bảy', 'Tá
 export function lunarMonthName(month: number) {
   return MONTH_NAMES[month - 1]
 }
+
+/** A holiday or festival on a given day of the Gregorian calendar. */
+export interface Holiday {
+  /** Stable key, to filter or to style one: 'tet', 'hung-kings', 'mid-autumn'… */
+  id: string
+  date: SolarDate
+  /** Vietnamese name: "Tết Nguyên đán". */
+  name: string
+  /** English name: "Lunar New Year". */
+  en: string
+  /** Fixed by the lunar calendar, so its solar date moves each year. */
+  lunar: boolean
+  /** A paid day off under the Labour Code 2019, article 112 (the days around it are announced each year). */
+  dayOff: boolean
+}
+
+type HolidayRule = Omit<Holiday, 'date' | 'lunar'> & { month: number; day: number }
+
+const SOLAR_HOLIDAYS: HolidayRule[] = [
+  { id: 'new-year', month: 1, day: 1, name: 'Tết Dương lịch', en: "New Year's Day", dayOff: true },
+  { id: 'women', month: 3, day: 8, name: 'Quốc tế Phụ nữ', en: "International Women's Day", dayOff: false },
+  { id: 'reunification', month: 4, day: 30, name: 'Ngày Giải phóng miền Nam, thống nhất đất nước', en: 'Reunification Day', dayOff: true },
+  { id: 'labour', month: 5, day: 1, name: 'Quốc tế Lao động', en: 'International Workers’ Day', dayOff: true },
+  { id: 'children', month: 6, day: 1, name: 'Quốc tế Thiếu nhi', en: "Children's Day", dayOff: false },
+  { id: 'national', month: 9, day: 2, name: 'Quốc khánh', en: 'National Day', dayOff: true },
+  { id: 'vietnamese-women', month: 10, day: 20, name: 'Ngày Phụ nữ Việt Nam', en: "Vietnamese Women's Day", dayOff: false },
+  { id: 'teachers', month: 11, day: 20, name: 'Ngày Nhà giáo Việt Nam', en: "Vietnamese Teachers' Day", dayOff: false },
+]
+
+const LUNAR_HOLIDAYS: HolidayRule[] = [
+  { id: 'tet', month: 1, day: 1, name: 'Tết Nguyên đán', en: 'Lunar New Year (Tết)', dayOff: true },
+  { id: 'lantern', month: 1, day: 15, name: 'Rằm tháng Giêng', en: 'First Full Moon', dayOff: false },
+  { id: 'cold-food', month: 3, day: 3, name: 'Tết Hàn thực', en: 'Cold Food Festival', dayOff: false },
+  { id: 'hung-kings', month: 3, day: 10, name: 'Giỗ Tổ Hùng Vương', en: 'Hùng Kings’ Commemoration', dayOff: true },
+  { id: 'buddha', month: 4, day: 15, name: 'Lễ Phật đản', en: 'Buddha’s Birthday', dayOff: false },
+  { id: 'doan-ngo', month: 5, day: 5, name: 'Tết Đoan ngọ', en: 'Double Fifth Festival', dayOff: false },
+  { id: 'vu-lan', month: 7, day: 15, name: 'Lễ Vu lan', en: 'Vu Lan (Ghost Festival)', dayOff: false },
+  { id: 'mid-autumn', month: 8, day: 15, name: 'Tết Trung thu', en: 'Mid-Autumn Festival', dayOff: false },
+  { id: 'kitchen-gods', month: 12, day: 23, name: 'Ông Công ông Táo', en: 'Kitchen Gods’ Day', dayOff: false },
+]
+
+const solarKey = ({ year, month, day }: SolarDate) => year * 10000 + month * 100 + day
+
+/**
+ * Vietnam's holidays and festivals that fall in a Gregorian year, in date order: solar ones
+ * (1/1, 30/4, 1/5, 2/9…) and lunar ones on their solar day (Tết, Giỗ Tổ Hùng Vương, Trung thu…),
+ * plus New Year's Eve (Giao thừa), the last day of the lunar year, the 29th or the 30th.
+ * A lunar feast in a year with that month twice is held in the first (not the leap) month.
+ */
+export function holidays(year: number): Holiday[] {
+  const list: Holiday[] = SOLAR_HOLIDAYS.map(({ month, day, ...rest }) => ({ ...rest, date: { year, month, day }, lunar: false }))
+  // Ông Táo and Giao thừa of the lunar year before often land in January or February
+  for (const lunarYear of [year - 1, year]) {
+    for (const { month, day, ...rest } of LUNAR_HOLIDAYS) {
+      const date = fromLunar({ year: lunarYear, month, day, leap: false })
+      if (date?.year === year) list.push({ ...rest, date, lunar: true })
+    }
+    const tet = fromLunar({ year: lunarYear + 1, month: 1, day: 1, leap: false })
+    const eve = tet && fromJulianDay(julianDay(tet) - 1)
+    if (eve?.year === year) list.push({ id: 'new-year-eve', date: eve, name: 'Giao thừa', en: 'Lunar New Year’s Eve', lunar: true, dayOff: false })
+  }
+  return list.sort((a, b) => solarKey(a.date) - solarKey(b.date))
+}
