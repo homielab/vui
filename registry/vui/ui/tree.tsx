@@ -23,6 +23,8 @@ export type TreeSelectionMode = 'none' | 'single' | 'multiple'
 
 export interface TreeProps extends Omit<ComponentProps<'ul'>, 'children' | 'defaultValue' | 'onSelect'> {
   items: TreeNode[]
+  /** list (default): indented rows; pha-do: a family-tree chart, the ancestor on top and each generation a row lower, joined by lines. Same keyboard and ARIA. */
+  variant?: 'list' | 'pha-do'
   /** single (default): one item, as a file browser; multiple: checks, Space adds or removes; none: only opens and closes. */
   selectionMode?: TreeSelectionMode
   /** Controlled selection (with onSelectedChange); or defaultSelected and let the tree keep it. */
@@ -70,6 +72,7 @@ function useControllable<T>(value: T | undefined, initial: T, onChange?: (next: 
  */
 export function Tree({
   items,
+  variant = 'list',
   selectionMode = 'single',
   selected: selectedProp,
   defaultSelected = [],
@@ -295,6 +298,7 @@ export function Tree({
     <ul
       role='tree'
       aria-multiselectable={selectionMode === 'multiple' || undefined}
+      data-variant={variant === 'list' ? undefined : variant}
       className={cx('vui-tree', className)}
       onKeyDown={handleKeyDown}
       {...props}

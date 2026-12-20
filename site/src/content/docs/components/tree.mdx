@@ -3,10 +3,23 @@ title: "Tree view"
 description: "Các mục lồng nhau mở ra, thu lại: cây gia phả, cây thư mục; chọn một hay nhiều mục, đi bằng bàn phím."
 ---
 
+import OriginPhoto from '../../../components/OriginPhoto.astro'
 import Preview from '../../../components/Preview.astro'
 import PropsTable from '../../../components/PropsTable.astro'
 
-Tree view (cây) lấy dáng từ phả đồ, trang vẽ cây trong cuốn gia phả: tên cụ tổ ở trên, mỗi đời con cháu xuống một bậc, nối với cha mẹ bằng một đường thẳng. Ở đây đường ấy là nét mảnh chạy dọc dưới mỗi mục đang mở; mục đang chọn mang nền đỏ son nhạt và một bông hoa thị như trang hiện tại của [Menu điều hướng](/components/nav-menu/), góc đầu đao lấy từ [Mái đình](/origins/#mái-đình-thành-hình-dáng-component). Cây dùng cho dữ liệu phân cấp mà người dùng cần mở từng nhánh: gia phả, thư mục, danh mục nhiều tầng.
+Tree view (cây) lấy dáng từ gia phả. Trong ảnh là hai trang gia phả chép tay: mỗi người một cột, đời trước rồi tới đời sau, tên ai cũng được chấm một nét son. Nhiều cuốn gia phả còn có trang phả đồ vẽ cả dòng họ thành cây: tên cụ tổ ở trên, mỗi đời con cháu xuống một bậc, nối với cha mẹ bằng một đường thẳng. Tree view có hai dáng. Dạng danh sách (mặc định) giữ đường ấy thành nét mảnh chạy dọc dưới mỗi mục đang mở; dạng [phả đồ](#phả-đồ) vẽ hẳn cây từ trên xuống.
+
+<OriginPhoto
+  src='/origins/gia-pha.webp'
+  width={960}
+  height={873}
+  maxWidth='24rem'
+  alt='Hai trang gia phả viết tay chữ Nôm theo cột dọc trên giấy dó, tên từng người đánh dấu son'
+  credit='Ảnh: không rõ tác giả, public domain, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:GiaPhaNom.jpg'
+/>
+
+Trong cả hai dáng, mục đang chọn mang nền đỏ son nhạt và một bông hoa thị như trang hiện tại của [Menu điều hướng](/components/nav-menu/), góc đầu đao lấy từ [Mái đình](/origins/#mái-đình-thành-hình-dáng-component). Cây dùng cho dữ liệu phân cấp mà người dùng cần mở từng nhánh: gia phả, thư mục, danh mục nhiều tầng.
 
 Bản không cần script là các thẻ `<details>` lồng nhau: bấm vào một người để xem con cháu.
 
@@ -79,12 +92,100 @@ Bản đủ bàn phím theo mẫu tree của WAI-ARIA: `role="tree"`, mỗi `<li
   </ul>
   <p>Đang mở: <output>base.css</output></p>
 </div>`} script={`const fold = (text) => text.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase()
-for (const tree of document.querySelectorAll('.vui-tree[role="tree"]')) {
+for (const tree of document.querySelectorAll('.vui-tree[role="tree"]:not([data-variant])')) {
   const items = () => [...tree.querySelectorAll('[role="treeitem"]')]
   // On screen: not inside a closed item
   const shown = () => items().filter((item) => !item.parentElement.closest('[aria-expanded="false"]'))
   const label = (item) => item.querySelector('.vui-tree-label').textContent
   const output = tree.parentElement.querySelector('output')
+  // One tab stop: the selected item, else the first
+  const roam = (to) => items().forEach((item) => (item.tabIndex = item === to ? 0 : -1))
+  roam(tree.querySelector('[aria-selected="true"]') ?? items()[0])
+  const go = (item) => item && (roam(item), item.focus())
+  const toggle = (item, open) => {
+    if (item.hasAttribute('aria-expanded')) item.setAttribute('aria-expanded', open ?? item.getAttribute('aria-expanded') === 'false')
+  }
+  const select = (item) => {
+    if (item.getAttribute('aria-disabled') === 'true') return
+    tree.querySelector('[aria-selected="true"]')?.removeAttribute('aria-selected')
+    item.setAttribute('aria-selected', 'true')
+    if (output && !item.hasAttribute('aria-expanded')) output.textContent = label(item)
+  }
+  tree.addEventListener('click', (event) => {
+    const row = event.target.closest('.vui-tree-row')
+    if (!row) return
+    go(row.parentElement)
+    // The arrow only opens and closes; the rest of the row also selects
+    if (!event.target.closest('.vui-tree-toggle')) select(row.parentElement)
+    toggle(row.parentElement)
+  })
+  let typed = ''
+  let typedAt = 0
+  tree.addEventListener('keydown', (event) => {
+    const item = event.target.closest('[role="treeitem"]')
+    const list = shown()
+    const at = list.indexOf(item)
+    const open = item.getAttribute('aria-expanded')
+    if (event.key === 'ArrowDown') go(list[at + 1])
+    else if (event.key === 'ArrowUp') go(list[at - 1])
+    else if (event.key === 'ArrowRight') open === 'false' ? toggle(item, true) : open === 'true' && go(item.querySelector('[role="treeitem"]'))
+    else if (event.key === 'ArrowLeft') open === 'true' ? toggle(item, false) : go(item.parentElement.closest('[role="treeitem"]'))
+    else if (event.key === 'Home') go(list[0])
+    else if (event.key === 'End') go(list.at(-1))
+    else if (event.key === 'Enter') (select(item), toggle(item))
+    else if (event.key === ' ') select(item)
+    else if (event.key === '*') [...item.parentElement.children].forEach((sibling) => toggle(sibling, true))
+    else if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      // Type to jump: letters within half a second add up
+      typed = (Date.now() - typedAt < 500 ? typed : '') + fold(event.key)
+      typedAt = Date.now()
+      go([...list.slice(at + 1), ...list.slice(0, at + 1)].find((other) => fold(label(other)).startsWith(typed)))
+    } else return
+    event.preventDefault()
+  })
+}`} />
+
+## Phả đồ
+
+Đặt `data-variant="pha-do"` (React `variant='pha-do'`) để vẽ cây như trang phả đồ: cụ tổ ở trên, mỗi đời xuống một hàng, một nét kẻ từ cha mẹ xuống, một thanh ngang nối anh chị em, rồi một nét ngắn xuống từng người. Markup, bàn phím và ARIA y như dạng danh sách: ↓ ↑ đi theo thứ tự đọc (cha rồi tới con, hết chi này sang chi khác), → mở hoặc xuống con đầu, ← đóng hoặc lên cha.
+
+Phần cách điệu: trang gia phả trong ảnh viết dọc, đọc từ phải sang trái; phả đồ của vui viết ngang, con lớn đứng trước, theo chiều chữ của trang (`dir="rtl"` thì đảo lại). Mỗi tên nằm trên một thẻ có góc đầu đao của Mái đình, nét son nhỏ trước tên lấy từ dấu son chấm bên tên người trên trang giấy. Đường nối là nét kẻ vuông góc, màu `--vui-color-border-strong`; đổi bằng `--vui-tree-line`, khoảng giữa các đời bằng `--vui-tree-gap`.
+
+<Preview stack code={`<div style="overflow-x:auto">
+  <ul class="vui-tree" role="tree" data-variant="pha-do" aria-label="Phả đồ họ Vạn">
+    <li class="vui-tree-item" role="treeitem" aria-expanded="true">
+      <span class="vui-tree-row"><span class="vui-tree-toggle"></span><span class="vui-tree-label">Vạn Văn Thọ</span><span class="vui-tree-count">thuỷ tổ</span></span>
+      <ul class="vui-tree-group" role="group">
+        <li class="vui-tree-item" role="treeitem" aria-expanded="true">
+          <span class="vui-tree-row"><span class="vui-tree-toggle"></span><span class="vui-tree-label">Vạn Văn Phúc</span><span class="vui-tree-count">chi trưởng</span></span>
+          <ul class="vui-tree-group" role="group">
+            <li class="vui-tree-item" role="treeitem" aria-selected="true"><span class="vui-tree-row"><span class="vui-tree-toggle"></span><span class="vui-tree-label">Vạn Văn Lộc</span></span></li>
+            <li class="vui-tree-item" role="treeitem"><span class="vui-tree-row"><span class="vui-tree-toggle"></span><span class="vui-tree-label">Vạn Thị Lan</span></span></li>
+          </ul>
+        </li>
+        <li class="vui-tree-item" role="treeitem" aria-expanded="true">
+          <span class="vui-tree-row"><span class="vui-tree-toggle"></span><span class="vui-tree-label">Vạn Văn Hậu</span><span class="vui-tree-count">chi hai</span></span>
+          <ul class="vui-tree-group" role="group">
+            <li class="vui-tree-item" role="treeitem" aria-expanded="false">
+              <span class="vui-tree-row"><span class="vui-tree-toggle"></span><span class="vui-tree-label">Vạn Văn Khang</span></span>
+              <ul class="vui-tree-group" role="group">
+                <li class="vui-tree-item" role="treeitem"><span class="vui-tree-row"><span class="vui-tree-toggle"></span><span class="vui-tree-label">Vạn Văn An</span></span></li>
+                <li class="vui-tree-item" role="treeitem"><span class="vui-tree-row"><span class="vui-tree-toggle"></span><span class="vui-tree-label">Vạn Thị Bình</span></span></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+<p>Đang xem: <output>Vạn Văn Lộc</output></p>`} script={`const fold = (text) => text.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase()
+for (const tree of document.querySelectorAll('.vui-tree[role="tree"][data-variant="pha-do"]')) {
+  const items = () => [...tree.querySelectorAll('[role="treeitem"]')]
+  // On screen: not inside a closed item
+  const shown = () => items().filter((item) => !item.parentElement.closest('[aria-expanded="false"]'))
+  const label = (item) => item.querySelector('.vui-tree-label').textContent
+  const output = tree.parentElement.nextElementSibling.querySelector('output')
   // One tab stop: the selected item, else the first
   const roam = (to) => items().forEach((item) => (item.tabIndex = item === to ? 0 : -1))
   roam(tree.querySelector('[aria-selected="true"]') ?? items()[0])
@@ -140,6 +241,7 @@ for (const tree of document.querySelectorAll('.vui-tree[role="tree"]')) {
 - Mục đang chọn không chỉ khác màu: chữ đậm và có hoa thị; chọn nhiều thì mỗi dòng có ô đánh dấu.
 - Số đếm hay ghi chú (`.vui-tree-count`: "đời 4", "12 tệp") được đọc cùng tên mục.
 - Mục `aria-disabled="true"` vẫn tới được bằng bàn phím để người dùng biết nó có ở đó, nhưng không chọn được.
+- Phả đồ rộng theo số người ở đời đông nhất: đặt cây trong một khối `overflow-x: auto` (hoặc [Scroll area](/components/scroll-area/)) để trang không tràn; mục được focus tự cuộn vào tầm nhìn. Họ lớn, nhiều đời: mở sẵn vài đời gần nhất, các chi xa để đóng.
 - Cây rất lớn (hàng nghìn mục): chỉ đưa vào trang các nhánh đang mở (bản React làm vậy), dữ liệu con có thể tải khi mở.
 
 ## React
@@ -161,6 +263,8 @@ const giaPha: TreeNode[] = [
 
 <Tree aria-label='Gia phả họ Vạn' items={giaPha} defaultExpanded={['loc']} onAction={(nguoi) => moTrang(nguoi.id)} />
 
+<Tree aria-label='Phả đồ họ Vạn' items={giaPha} variant='pha-do' defaultExpanded={['loc', 'minh']} />
+
 // Chọn nhiều, giữ ở ngoài
 const [chon, setChon] = useState<string[]>([])
 <Tree aria-label='Mời dự giỗ' items={giaPha} selectionMode='multiple' selected={chon} onSelectedChange={setChon} />
@@ -168,6 +272,7 @@ const [chon, setChon] = useState<string[]>([])
 
 - `items` là mảng `TreeNode`: `id` (duy nhất trong cả cây), `label`, `children`, và tuỳ chọn `icon`, `count`, `disabled`, `textValue` (chữ để gõ nhảy khi `label` không phải chuỗi).
 - `selectionMode`: `single` (mặc định), `multiple` (ô đánh dấu, Space thêm / bớt, Shift + ↓ ↑ chọn thêm khi đi, Ctrl / ⌘ + A chọn hết), `none` (chỉ mở / đóng).
+- `variant`: `list` (mặc định, các dòng thụt vào) hoặc `pha-do` (phả đồ từ trên xuống).
 - Chọn: `selected` + `onSelectedChange` (controlled) hoặc `defaultSelected`. Mở: `expanded` + `onExpandedChange` hoặc `defaultExpanded`. Cả hai là mảng `id`.
 - `onAction` chạy khi bấm hay Enter trên một mục không bị tắt: mở tệp, sang trang của người ấy.
 - Không dựa trên Base UI (Base UI chưa có tree); chỉ vẽ con của mục đang mở.

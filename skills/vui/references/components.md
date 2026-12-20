@@ -2043,6 +2043,7 @@ Nested items that open and close: a family tree, folders. The line under each op
 
 - Every row keeps `.vui-tree-toggle` (empty on leaves) so labels line up. `aria-expanded="false"` hides the item's group.
 - Name the tree (`aria-label` / `aria-labelledby`). One Tab stop (roving `tabindex`); ↓ ↑, → opens / first child, ← closes / parent, Home / End, `*` opens siblings, typing jumps (marks folded). Enter selects and toggles, Space selects.
+- Family chart: `data-variant="pha-do"` on `.vui-tree` (same markup, roles and keys, with or without script) draws a phả đồ top to bottom: name cards with roof corners and a vermilion tick, square lines parent → bar → each child; leaves hide their arrow. Wrap it in `overflow-x: auto` (it is as wide as its largest generation). Lines `--vui-tree-line`, space between generations `--vui-tree-gap`.
 - Selected (single): pale cinnabar, bold, a hoa thị; multiple: `aria-multiselectable="true"` on the tree and a `.vui-tree-check` box per row. `aria-disabled` items stay focusable but are not selected.
 
 React (`npx shadcn add @vui/tree`):
@@ -2055,10 +2056,11 @@ const giaPha: TreeNode[] = [
 ]
 
 <Tree aria-label='Gia phả họ Vạn' items={giaPha} defaultExpanded={['loc']} onAction={(node) => open(node.id)} />
+<Tree aria-label='Phả đồ họ Vạn' items={giaPha} variant='pha-do' defaultExpanded={['loc']} />
 <Tree aria-label='Mời dự giỗ' items={giaPha} selectionMode='multiple' selected={ids} onSelectedChange={setIds} />
 ```
 
-- Own code, not Base UI. `TreeNode`: `id`, `label`, `children`, `icon`, `count`, `disabled`, `textValue`. `selectionMode` `single` (default) / `multiple` (Space toggles, Shift + arrows add, Ctrl / ⌘ + A) / `none`. `selected` / `defaultSelected` / `onSelectedChange`, `expanded` / `defaultExpanded` / `onExpandedChange` (arrays of `id`), `onAction` on click or Enter. Only open branches are rendered.
+- Own code, not Base UI. `TreeNode`: `id`, `label`, `children`, `icon`, `count`, `disabled`, `textValue`. `variant` `list` (default) / `pha-do`. `selectionMode` `single` (default) / `multiple` (Space toggles, Shift + arrows add, Ctrl / ⌘ + A) / `none`. `selected` / `defaultSelected` / `onSelectedChange`, `expanded` / `defaultExpanded` / `onExpandedChange` (arrays of `id`), `onAction` on click or Enter. Only open branches are rendered.
 
 ## Stat
 

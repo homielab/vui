@@ -1015,6 +1015,18 @@ test('Tree: arrows move, open and close; levels and one tab stop', async () => {
   expect(host.querySelectorAll('[role=treeitem]').length).toBe(1)
 })
 
+test('Tree: the phả đồ variant keeps the tree roles and keys', async () => {
+  const host = await mount(<Tree aria-label='Phả đồ' items={family} variant='pha-do' defaultExpanded={['loc']} />)
+  const tree = host.querySelector<HTMLElement>('[role=tree]')!
+  expect(tree.dataset.variant).toBe('pha-do')
+  const loc = host.querySelector<HTMLElement>('[role=treeitem]')!
+  await focus(loc)
+  await press('ArrowRight')
+  expect(document.activeElement!.getAttribute('aria-level')).toBe('2')
+  const plain = await mount(<Tree aria-label='Gia phả' items={family} />)
+  expect(plain.querySelector('[role=tree]')!.hasAttribute('data-variant')).toBe(false)
+})
+
 test('Tree: single selection by click and Enter; multiple with Space, controlled', async () => {
   const actions: string[] = []
   const host = await mount(<Tree aria-label='Gia phả' items={family} defaultExpanded={['loc']} onAction={(node) => actions.push(node.id)} />)

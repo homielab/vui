@@ -172,6 +172,110 @@
   .vui-tree-item[aria-disabled='true'] > .vui-tree-row > .vui-tree-check {
     opacity: 0.5;
   }
+  /* Phả đồ (data-variant="pha-do"): the drawn page of a gia phả, the ancestor at the top and each
+     generation one row lower, a line down from the parent, a bar across the siblings and a short
+     line down to each. Names sit on cards with the roof corners and a vermilion tick, as the
+     names in a hand-written register are ticked in son. Same markup, keyboard and ARIA as the
+     list; wide families scroll sideways in a parent with overflow-x: auto. */
+  .vui-tree[data-variant='pha-do'] {
+    --vui-tree-gap: var(--vui-space-5);
+    display: flex;
+    justify-content: center;
+    inline-size: max-content;
+    min-inline-size: 100%;
+    padding-block-end: var(--vui-space-2);
+  }
+  .vui-tree[data-variant='pha-do'] .vui-tree-group {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    border: 0;
+    padding: var(--vui-tree-gap) 0 0;
+  }
+  .vui-tree[data-variant='pha-do'] .vui-tree-item[aria-expanded='false'] > .vui-tree-group {
+    display: none;
+  }
+  /* Line down from the parent card to the bar */
+  .vui-tree[data-variant='pha-do'] .vui-tree-group::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 50%;
+    block-size: calc(var(--vui-tree-gap) / 2);
+    border-inline-start: 1px solid var(--vui-tree-line, var(--vui-color-border-strong));
+  }
+  .vui-tree[data-variant='pha-do'] .vui-tree-group > .vui-tree-item {
+    position: relative;
+    padding-inline: var(--vui-space-1);
+  }
+  /* The bar across the siblings, in two halves per child, and the line down to its card */
+  .vui-tree[data-variant='pha-do'] .vui-tree-group > .vui-tree-item::before,
+  .vui-tree[data-variant='pha-do'] .vui-tree-group > .vui-tree-item::after {
+    content: '';
+    position: absolute;
+    inset-block-start: calc(var(--vui-tree-gap) / -2);
+    inline-size: 50%;
+    block-size: calc(var(--vui-tree-gap) / 2);
+    border-block-start: 1px solid var(--vui-tree-line, var(--vui-color-border-strong));
+  }
+  .vui-tree[data-variant='pha-do'] .vui-tree-group > .vui-tree-item::before {
+    inset-inline-end: 50%;
+  }
+  .vui-tree[data-variant='pha-do'] .vui-tree-group > .vui-tree-item::after {
+    inset-inline-start: 50%;
+    border-inline-start: 1px solid var(--vui-tree-line, var(--vui-color-border-strong));
+  }
+  .vui-tree[data-variant='pha-do'] .vui-tree-group > .vui-tree-item:first-child::before,
+  .vui-tree[data-variant='pha-do'] .vui-tree-group > .vui-tree-item:last-child::after {
+    border-block-start: 0;
+  }
+  .vui-tree[data-variant='pha-do'] > .vui-tree-item {
+    padding-inline: var(--vui-space-2);
+  }
+  .vui-tree[data-variant='pha-do'] .vui-tree-row {
+    inline-size: fit-content;
+    max-inline-size: 14rem;
+    margin-inline: auto;
+    padding-block: var(--vui-space-1);
+    border: 1px solid var(--vui-color-border-default);
+    border-radius: var(--vui-mai-radius-sm);
+    background: var(--vui-color-bg-raised);
+    white-space: nowrap;
+  }
+  .vui-tree[data-variant='pha-do'] .vui-tree-label {
+    overflow-wrap: normal;
+  }
+  .vui-tree[data-variant='pha-do'] .vui-tree-label::before {
+    content: '';
+    display: inline-block;
+    inline-size: 4px;
+    block-size: 0.8em;
+    margin-inline-end: var(--vui-space-2);
+    border-radius: var(--vui-mai-radius-xs);
+    background: var(--vui-color-primary-default);
+    rotate: 12deg;
+  }
+  .vui-tree[data-variant='pha-do'] .vui-tree-row:hover,
+  .vui-tree[data-variant='pha-do']:not([role='tree']) span.vui-tree-row:hover {
+    background: var(--vui-color-bg-sunken);
+  }
+  .vui-tree[data-variant='pha-do']:not([role='tree']) span.vui-tree-row:hover {
+    background: var(--vui-color-bg-raised);
+  }
+  /* Leaves have no arrow in a chart: the card holds only the name */
+  .vui-tree[data-variant='pha-do'] .vui-tree-item:not([aria-expanded]) > .vui-tree-row > .vui-tree-toggle {
+    display: none;
+  }
+  .vui-tree[data-variant='pha-do'] .vui-tree-count {
+    margin-inline-start: var(--vui-space-1);
+  }
+  .vui-tree[data-variant='pha-do']:not([aria-multiselectable='true']) .vui-tree-item[aria-selected='true'] > .vui-tree-row {
+    border-color: var(--vui-color-primary-default);
+  }
+  .vui-tree[data-variant='pha-do']:not([aria-multiselectable='true']) .vui-tree-item[aria-selected='true'] > .vui-tree-row::after {
+    margin-inline-start: var(--vui-space-1);
+  }
   @media (prefers-reduced-motion: reduce) {
     .vui-tree-toggle::before,
     .vui-tree-check::before {
@@ -205,5 +309,16 @@
     }
     .vui-tree-check::before {
       background: HighlightText;
+    }
+    .vui-tree[data-variant='pha-do'] .vui-tree-group::before,
+    .vui-tree[data-variant='pha-do'] .vui-tree-group > .vui-tree-item::before,
+    .vui-tree[data-variant='pha-do'] .vui-tree-group > .vui-tree-item::after {
+      border-color: CanvasText;
+    }
+    .vui-tree[data-variant='pha-do'] .vui-tree-row {
+      border-color: CanvasText;
+    }
+    .vui-tree[data-variant='pha-do'] .vui-tree-label::before {
+      background: CanvasText;
     }
   }

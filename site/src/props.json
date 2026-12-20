@@ -3850,6 +3850,13 @@
      "description": ""
     },
     {
+     "name": "variant",
+     "type": "'list' | 'pha-do'",
+     "required": false,
+     "description": "list (default): indented rows; pha-do: a family-tree chart, the ancestor on top and each generation a row lower, joined by lines. Same keyboard and ARIA.",
+     "default": "'list'"
+    },
+    {
      "name": "selectionMode",
      "type": "TreeSelectionMode",
      "required": false,
