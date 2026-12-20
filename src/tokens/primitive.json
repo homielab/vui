@@ -1464,7 +1464,7 @@
       "$description": "Right curled tip of a roof line (mask, 14×10)."
     },
     "roof": {
-      "$value": "{mai.tip-l} left bottom / 14px 10px no-repeat, {mai.tip-r} right bottom / 14px 10px no-repeat, linear-gradient(black, black) center bottom 0.2px / calc(100% - 27px) 2.4px no-repeat",
+      "$value": "{mai.tip-l} left bottom / 14px 10px no-repeat, {mai.tip-r} right bottom / 14px 10px no-repeat, url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10' preserveAspectRatio='none'%3E%3Cpath d='M0 8.6H10' stroke='black' stroke-width='2.4'/%3E%3C/svg%3E\") center bottom / calc(100% - 26px) 10px no-repeat",
       "$description": "A roof line with curled tips, as a mask list: crowns alerts and dialogs, marks the chosen tab. Give the element a height of 10px."
     },
     "scale": {
