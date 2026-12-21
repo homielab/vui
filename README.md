@@ -81,7 +81,7 @@ Muốn thử ngay: ba [dự án mẫu](https://vui.homielab.com/examples/) chạ
 
 ![Chín sắc màu, chín câu chuyện](.github/assets/hues.png)
 
-![Xem trực tiếp ở cả hai chế độ](.github/assets/components.png)
+![Thành phần Vietnam UI ở chế độ sáng Men ngọc và tối Sơn mài: nút, nhãn, công tắc, ô chọn, thẻ có băng mái ngói, thanh tiến độ và con triện](.github/assets/components.png)
 
 ![Vietnam UI cho VS Code và terminal](.github/assets/editor-themes.png)
 

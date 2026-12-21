@@ -18,6 +18,7 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 - New: the DTCG token sources can be imported as `@homielab/vui/tokens/*.json`; installing the package from git with bun explains what to do instead of failing.
 - Changed: `fromLunar` returns `null` for a lunar day that does not exist (the 30th of a 29-day month, month 13, a 31st) instead of a nearby date.
 - Fixed: the docs name tokens that exist, list every component in the AI skill, give each photo's licence, document `render` in props tables, and `/llms-full.txt` shows screen examples as HTML instead of source code.
+- Changed: the README screenshot shows the components as they look now, in both themes.
 
 ## 0.7.0 - 2026-12-21
 

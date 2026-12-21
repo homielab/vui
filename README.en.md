@@ -81,7 +81,7 @@ To try it at once: three [starter projects](https://vui.homielab.com/en/examples
 
 ![Nine colours, each with its story](.github/assets/hues.png)
 
-![Live previews in both themes](.github/assets/components.png)
+![Vietnam UI components in Men ngọc light and Sơn mài dark themes: buttons, tags, switch, checkbox, radio, card with a roof-tile band, progress bar and seal](.github/assets/components.png)
 
 ![Vietnam UI for VS Code and the terminal](.github/assets/editor-themes.png)
 
