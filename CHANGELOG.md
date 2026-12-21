@@ -4,6 +4,8 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
+- Changed: the Sơn Mài (dark) theme for VS Code and Zed has an editor as dark as the sidebar, so code stands out more. The current line is lit instead of sunk, floating widgets have a stronger outline, and in Zed the open tab is lit. Men Ngọc (light) is unchanged.
+
 ## 0.5.0 - 2026-12-21
 
 - New: Hoa giáp (`HoaGiap`, `HoaGiapPicker`, `vui-hoa-giap`): the sixty-year cycle of can chi year names, Giáp Tý to Quý Hợi, as a table of six columns. Use it as a picture, or as a year picker where each year shows its name and number: in plain HTML it is a group of radios that works with the arrow keys and a form without a script; in React, Left and Right also jump ten years, Page Up and Page Down sixty, and two buttons show the cycle before and after.

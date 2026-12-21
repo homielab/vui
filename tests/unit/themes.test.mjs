@@ -17,9 +17,48 @@ const over = (fill, bg) => {
 const tokens = JSON.parse(await readFile(new URL('../../dist/tokens.json', import.meta.url), 'utf8'))
 useTokens(tokens)
 
+// Men Ngọc lifts the editor above the chrome; Sơn Mài keeps both on the canvas.
+test('editor background: raised in the light themes, the sidebar colour in the dark ones', () => {
+  const zed = zedTheme().themes
+  for (const [theme, style] of [['light', zed[0].style], ['dark', zed[1].style]]) {
+    const { colors } = vscodeTheme(theme)
+    const canvas = tokens.themes[theme]['vui-color-bg-canvas']
+    const editor = theme === 'light' ? tokens.themes[theme]['vui-color-bg-raised'] : canvas
+    assert.equal(colors['sideBar.background'], canvas)
+    assert.equal(style['panel.background'], canvas)
+    assert.equal(colors['editor.background'], editor)
+    assert.equal(style['editor.background'], editor)
+    assert.ok(contrast(colors['editor.foreground'], editor) >= 7)
+  }
+})
+
+// With one colour for editor and chrome, the regions still have to part.
+test('dark: current line, selection, active tab, widgets and inputs differ from the editor', () => {
+  const { colors } = vscodeTheme('dark')
+  const style = zedTheme().themes[1].style
+  const editor = colors['editor.background']
+  const differs = (name, color, bg = editor) => {
+    const ratio = contrast(over(color, bg), bg)
+    assert.ok(ratio >= 1.1, `${name} ${color} on ${bg}: ${ratio.toFixed(2)}`)
+  }
+  differs('editor.lineHighlightBackground', colors['editor.lineHighlightBackground'])
+  differs('editor.selectionBackground', colors['editor.selectionBackground'])
+  differs('tab.activeBorderTop', colors['tab.activeBorderTop'])
+  differs('tab.hoverBackground', colors['tab.hoverBackground'])
+  differs('editor.active_line.background', style['editor.active_line.background'])
+  differs('players[0].selection', style.players[0].selection)
+  differs('tab.active_background', style['tab.active_background'], style['tab.inactive_background'])
+  for (const key of ['editorWidget.border', 'editorHoverWidget.border', 'editorSuggestWidget.border', 'widget.border', 'input.border', 'dropdown.border']) {
+    const ratio = contrast(colors[key], editor)
+    assert.ok(ratio >= 3, `${key} ${colors[key]} on ${editor}: ${ratio.toFixed(2)}`)
+  }
+  for (const key of ['sideBar.border', 'panel.border', 'editorGroup.border', 'tab.border']) differs(key, colors[key])
+  differs('border', style.border)
+})
+
 for (const theme of ['light', 'dark']) {
   test(`${theme}: every syntax colour reaches 4.5:1 on the editor`, () => {
-    const editor = tokens.themes[theme]['vui-color-bg-raised']
+    const editor = vscodeTheme(theme).colors['editor.background']
     for (const [role, color] of Object.entries(syntax(theme))) {
       const ratio = contrast(color, editor)
       assert.ok(ratio >= 4.5, `${role} ${color} on ${editor}: ${ratio.toFixed(2)}`)
@@ -45,7 +84,8 @@ for (const theme of ['light', 'dark']) {
       'editor.findMatchHighlightBackground': 4.5,
       'editor.selectionHighlightBackground': 4,
       'editor.wordHighlightBackground': 4,
-      'editor.selectionBackground': 4
+      'editor.selectionBackground': 4,
+      'editor.lineHighlightBackground': 4.5
     }
     for (const [key, min] of Object.entries(fills)) {
       const bg = over(colors[key], editor)
@@ -68,7 +108,8 @@ for (const theme of ['light', 'dark']) {
     const fills = {
       editor: [editor, 4.5],
       'search.match_background': [over(style['search.match_background'], editor), 4.5],
-      'players[0].selection': [over(style.players[0].selection, editor), 4]
+      'players[0].selection': [over(style.players[0].selection, editor), 4],
+      'editor.active_line.background': [over(style['editor.active_line.background'], editor), 4.5]
     }
     for (const [key, [bg, min]] of Object.entries(fills)) {
       for (const [role, { color }] of Object.entries(style.syntax)) {

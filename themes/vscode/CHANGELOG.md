@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Sơn Mài: the editor is as dark as the sidebar, so code stands out more; the current line is lit and floating widgets have a stronger outline. Men Ngọc is unchanged.
+
 ## 0.3.0
 
 - Version follows Vietnam UI 0.3.0; the colours are unchanged.

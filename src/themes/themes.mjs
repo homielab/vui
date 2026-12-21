@@ -88,9 +88,16 @@ export function vscodeTheme(theme) {
   const p = palette(theme)
   const s = syntax(theme)
   const light = theme === 'light'
-  const editorBg = t('bg-raised')
   const chrome = t('bg-canvas')
+  // Men Ngọc lifts the editor onto the raised surface; Sơn Mài keeps it as dark
+  // as the chrome, so text has the most contrast, and borders part the regions.
+  const editorBg = light ? t('bg-raised') : chrome
   const deep = t('bg-sunken')
+  // What sits on the dark editor (current line, hovered tab) is lit, not sunk.
+  const lineBg = light ? alpha(deep, 0.6) : t('bg-raised')
+
+  // Floating widgets share the dark editor's colour: a strong outline parts them.
+  const widgetBorder = light ? t('border-default') : t('border-strong')
 
   const colors = {
     focusBorder: t('focus'),
@@ -121,7 +128,7 @@ export function vscodeTheme(theme) {
     'editor.findRangeHighlightBackground': alpha(t('gold'), 0.08),
     'editor.rangeHighlightBackground': alpha(t('gold'), 0.08),
     'editor.hoverHighlightBackground': alpha(t('info-default'), 0.1),
-    'editor.lineHighlightBackground': alpha(t('bg-sunken'), 0.6),
+    'editor.lineHighlightBackground': lineBg,
     'editor.lineHighlightBorder': '#00000000',
     'editorIndentGuide.background1': t('border-default'),
     'editorIndentGuide.activeBackground1': light ? t('ngoc-500') : t('then-500'),
@@ -140,11 +147,11 @@ export function vscodeTheme(theme) {
     'editorGutter.deletedBackground': t('danger-default'),
     'editorOverviewRuler.border': '#00000000',
     'editorWidget.background': chrome,
-    'editorWidget.border': t('border-default'),
+    'editorWidget.border': widgetBorder,
     'editorHoverWidget.background': chrome,
-    'editorHoverWidget.border': t('border-default'),
+    'editorHoverWidget.border': widgetBorder,
     'editorSuggestWidget.background': chrome,
-    'editorSuggestWidget.border': t('border-default'),
+    'editorSuggestWidget.border': widgetBorder,
     'editorSuggestWidget.selectedBackground': t('primary-soft'),
     'editorSuggestWidget.highlightForeground': t('primary-default'),
     'peekView.border': t('primary-default'),
@@ -188,7 +195,7 @@ export function vscodeTheme(theme) {
     'tab.inactiveBackground': chrome,
     'tab.inactiveForeground': t('text-muted'),
     'tab.border': t('border-default'),
-    'tab.hoverBackground': editorBg,
+    'tab.hoverBackground': light ? editorBg : t('bg-raised'),
     'editorGroupHeader.tabsBackground': chrome,
     'editorGroupHeader.tabsBorder': t('border-default'),
     'editorGroup.border': t('border-default'),
@@ -238,13 +245,15 @@ export function vscodeTheme(theme) {
     'quickInputList.focusForeground': t('text-default'),
     'pickerGroup.foreground': t('primary-default'),
     'notifications.background': chrome,
-    'notifications.border': t('border-default'),
+    'notifications.border': widgetBorder,
     'notificationLink.foreground': t('info-default'),
     'progressBar.background': t('primary-default'),
     'scrollbarSlider.background': alpha(t('border-strong'), 0.35),
     'scrollbarSlider.hoverBackground': alpha(t('border-strong'), 0.55),
     'scrollbarSlider.activeBackground': alpha(t('border-strong'), 0.75),
     'widget.shadow': light ? '#1e211b22' : '#00000066',
+    // Quick input and the find widget share the editor's colour in Sơn Mài
+    ...(light ? {} : { 'widget.border': widgetBorder }),
 
     'gitDecoration.addedResourceForeground': t('success-default'),
     'gitDecoration.untrackedResourceForeground': t('success-default'),
@@ -325,15 +334,20 @@ const ORDER = ['black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'wh
 
 // ── Zed ───────────────────────────────────────────────────────────────────
 // One theme family with both themes (schema v0.2.0). Same mapping as VS Code:
-// editor on the raised surface, chrome on the canvas, a cinnabar accent.
+// editor on the raised surface in Men Ngọc and on the canvas, like the chrome,
+// in Sơn Mài; a cinnabar accent.
 function zedStyle(theme) {
   const t = (n) => tok(theme, n)
   const p = palette(theme)
   const s = syntax(theme)
   const light = theme === 'light'
-  const editorBg = t('bg-raised')
   const chrome = t('bg-canvas')
+  // Men Ngọc lifts the editor onto the raised surface; Sơn Mài keeps it as dark
+  // as the chrome, so text has the most contrast, and borders part the regions.
+  const editorBg = light ? t('bg-raised') : chrome
   const deep = t('bg-sunken')
+  // What sits on the dark editor (current line, hovered tab) is lit, not sunk.
+  const lineBg = light ? alpha(deep, 0.6) : t('bg-raised')
   const faint = light ? t('ngoc-500') : t('then-500')
   const clear = '#00000000'
   const status = (name, color) => ({
@@ -362,7 +376,8 @@ function zedStyle(theme) {
     'status_bar.background': chrome,
     'tab_bar.background': chrome,
     'tab.inactive_background': chrome,
-    'tab.active_background': editorBg,
+    // Zed has no stripe for the active tab: in Sơn Mài it is lit instead
+    'tab.active_background': light ? editorBg : t('bg-raised'),
     'toolbar.background': editorBg,
     'drop_target.background': alpha(t('primary-default'), 0.2),
 
@@ -405,8 +420,8 @@ function zedStyle(theme) {
     'editor.background': editorBg,
     'editor.foreground': t('text-default'),
     'editor.gutter.background': editorBg,
-    'editor.subheader.background': chrome,
-    'editor.active_line.background': alpha(deep, 0.6),
+    'editor.subheader.background': light ? chrome : t('bg-raised'),
+    'editor.active_line.background': lineBg,
     'editor.highlighted_line.background': alpha(t('gold'), 0.08),
     'editor.line_number': faint,
     'editor.active_line_number': t('primary-default'),
