@@ -2,6 +2,16 @@
 // EMVCo merchant-presented format), built in the browser with nothing sent anywhere.
 // vietQRPayload writes the text of the code, qrCode draws any text as a QR code.
 
+/**
+ * The longest transfer content a code may carry, counted after the marks are removed.
+ * Source: EMVCo "QR Code Specification for Payment Systems (EMV QRCPS): Merchant-Presented Mode"
+ * v1.1, Table 3.7 "Data Objects for Additional Data Field Template (ID "62")": Purpose of
+ * Transaction, ID "08", format ans, length "var. up to 25" (the same in Annex A). NAPAS's
+ * VietQR format for NAPAS 247 transfers follows that table; no NAPAS document was found that
+ * allows more, and an app may refuse or cut a longer one.
+ */
+export const VIETQR_MEMO_MAX = 25
+
 export interface VietQROptions {
   /** The bank's 6-digit BIN as NAPAS lists it, such as `970415` (VietinBank). */
   bin: string
@@ -9,7 +19,7 @@ export interface VietQROptions {
   account: string
   /** Whole đồng, from 1 up to 13 digits. Left out: the person types the amount in their app. */
   amount?: number
-  /** Transfer content. Written without marks ("Mừng thọ" → "Mung tho"); at most 50 characters after that. */
+  /** Transfer content. Written without marks ("Mừng thọ" → "Mung tho"); at most 25 characters after that (`VIETQR_MEMO_MAX`). */
   memo?: string
   /** The number is a card number, not an account number. */
   card?: boolean
@@ -18,7 +28,7 @@ export interface VietQROptions {
 /**
  * Transfer content as the code carries it: Vietnamese marks removed (đ → d), anything but
  * letters, digits, spaces and . , : / _ - turned into a space, spaces collapsed.
- * vietQRMemo('Mừng thọ ông nội – Tết Ất Tỵ') → "Mung tho ong noi Tet At Ty".
+ * vietQRMemo('Mừng thọ ông – Tết Ất Tỵ') → "Mung tho ong Tet At Ty".
  *
  * Self-contained (no helpers outside it), so its source can also be shipped as a script.
  */
@@ -37,7 +47,7 @@ export function vietQRMemo(memo: string): string {
  * The text of a VietQR transfer code: bank, account, and optionally the amount and the
  * transfer content, ending in its CRC. Throws a RangeError for a BIN that is not 6 digits,
  * an account that is not 1–19 letters and digits, an amount that is not whole đồng from 1
- * up to 13 digits, or content over 50 characters.
+ * up to 13 digits, or content over 25 characters (VIETQR_MEMO_MAX).
  *
  * Self-contained (no helpers outside it), so its source can also be shipped as a script.
  */
@@ -57,7 +67,9 @@ export function vietQRPayload(options: VietQROptions): string {
     .replace(/[^A-Za-z0-9 .,:/_-]+/g, ' ')
     .replace(/ +/g, ' ')
     .trim()
-  if (memo.length > 50) throw new RangeError(`vietQRPayload: content is ${memo.length} characters, over 50`)
+  // VIETQR_MEMO_MAX, written out because this function is self-contained; a unit test keeps the two equal
+  const memoMax = 25
+  if (memo.length > memoMax) throw new RangeError(`vietQRPayload: content is ${memo.length} characters, over ${memoMax}`)
 
   // Every field is id (2 digits) + length (2 digits) + value
   const field = (id: string, value: string) => id + String(value.length).padStart(2, '0') + value

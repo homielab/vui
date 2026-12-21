@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import test from 'node:test'
-import { qrCode, vietQRMemo, vietQRPayload } from '../../registry/vui/lib/vietqr.ts'
+import { qrCode, VIETQR_MEMO_MAX, vietQRMemo, vietQRPayload } from '../../registry/vui/lib/vietqr.ts'
 
 // CRC-16/CCITT-FALSE, written the slow bit-by-bit way, apart from the library
 function crc16(text) {
@@ -69,11 +69,11 @@ test('payload: no amount is a reusable code (11), an amount a one-time code (12)
 })
 
 test('payload: a card number, and content folded to plain letters', () => {
-  const memo = 'Ủng hộ đồng bào – Nguyễn Văn Đức'
+  const memo = 'Ủng hộ đồng bào – Đức'
   const payload = vietQRPayload({ bin: '970415', account: '9704151234567890', card: true, amount: 1, memo })
   const value = Object.fromEntries(fields(payload))
   assert.equal(fields(value['38'])[2][1], 'QRIBFTTC')
-  assert.equal(vietQRMemo(`  ${memo}!  `), 'Ung ho dong bao Nguyen Van Duc')
+  assert.equal(vietQRMemo(`  ${memo}!  `), 'Ung ho dong bao Duc')
   assert.deepEqual(fields(value['62']), [['08', vietQRMemo(memo)]])
   assert.ok(/^[\x20-\x7e]+$/.test(payload))
   assert.equal(payload.slice(-4), crc16(payload.slice(0, -4)))
@@ -89,8 +89,15 @@ test('payload: what a bank would refuse is refused here', () => {
   assert.throws(() => vietQRPayload({ ...ok, amount: 0 }), RangeError)
   assert.throws(() => vietQRPayload({ ...ok, amount: -5 }), RangeError)
   assert.throws(() => vietQRPayload({ ...ok, amount: 1000.5 }), RangeError)
-  assert.throws(() => vietQRPayload({ ...ok, memo: 'a'.repeat(51) }), RangeError)
-  assert.equal(Object.fromEntries(fields(vietQRPayload({ ...ok, memo: 'a'.repeat(50) })))['62'].length, 54)
+})
+
+test('payload: content of exactly VIETQR_MEMO_MAX characters passes, one more is refused', () => {
+  const ok = { bin: '970415', account: 'CT1111' }
+  const longest = 'a'.repeat(VIETQR_MEMO_MAX)
+  assert.deepEqual(fields(Object.fromEntries(fields(vietQRPayload({ ...ok, memo: longest })))['62']), [['08', longest]])
+  assert.throws(() => vietQRPayload({ ...ok, memo: longest + 'a' }), RangeError)
+  // Counted after the marks are removed: these are VIETQR_MEMO_MAX letters once folded
+  assert.doesNotThrow(() => vietQRPayload({ ...ok, memo: 'ộ'.repeat(VIETQR_MEMO_MAX) }))
 })
 
 test('qrCode: the drawing of the sample is the one a scanner read back', () => {

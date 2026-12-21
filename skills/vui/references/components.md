@@ -2222,7 +2222,7 @@ A bank transfer as a VietQR code (NAPAS / EMVCo), made in the browser. The code 
 </figure>
 ```
 
-- `vietqr.ts` (`npx shadcn add @vui/vietqr-lib`), no dependency: `vietQRPayload({ bin, account, amount?, memo?, card? })` → the VietQR text with its CRC (`RangeError` on a BIN that is not 6 digits, an account that is not 1–19 letters and digits, an amount that is not a positive whole number, a message over 50 characters); `vietQRMemo(text)` → the message as the code carries it, without Vietnamese marks; `qrCode(text)` → `{ size, modules, path }` for any text up to 412 bytes.
+- `vietqr.ts` (`npx shadcn add @vui/vietqr-lib`), no dependency: `vietQRPayload({ bin, account, amount?, memo?, card? })` → the VietQR text with its CRC (`RangeError` on a BIN that is not 6 digits, an account that is not 1–19 letters and digits, an amount that is not a positive whole number, a message over 25 characters after the marks are removed, `VIETQR_MEMO_MAX`, the EMVCo limit for the field: keep messages short); `vietQRMemo(text)` → the message as the code carries it, without Vietnamese marks; `qrCode(text)` → `{ size, modules, path }` for any text up to 412 bytes.
 - `bin` is the bank's 6-digit NAPAS code (Vietcombank `970436`, VietinBank `970415`, BIDV `970418`, Agribank `970405`, Techcombank `970407`, MB `970422`); vui ships no bank list. Never invent an account number: ask the user for theirs.
 - With `amount` the code is one-time; without it the sender types the amount.
 - Always show the rows and the account holder's name (the name is not in the code; the sender checks it against what their app shows). Show the message without marks, as `vietQRMemo` gives it.
