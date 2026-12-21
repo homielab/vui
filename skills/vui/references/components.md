@@ -2182,6 +2182,45 @@ import { Stat, Stats } from '@/components/ui/stat'
 
 - `Stat`: `label`, `value`, `description`, `icon`, `trend`, `change`, `trendText` (default Vietnamese "Tăng" / "Giảm" / "Không đổi"). Outside `Stats` it renders its own `<dl>`. `Stats` takes `orientation`.
 
+## VietQR
+
+A bank transfer as a VietQR code (NAPAS / EMVCo), made in the browser. The code is for banking apps; the rows under it are for people (someone on their own phone cannot scan their own screen) and the `aria-label` for screen readers.
+
+```html
+<figure class="vui-vietqr">
+  <svg class="vui-vietqr-code" role="img" viewBox="-4 -4 57 57"
+    aria-label="Mã QR chuyển khoản: Vietcombank, 000000001234, 200.000 ₫, Cong duc sua dinh">
+    <path d="…"/> <!-- qrCode(vietQRPayload({…})).path; viewBox = -4 -4 size+8 size+8 -->
+  </svg>
+  <figcaption>
+    <p class="vui-vietqr-title">Công đức sửa đình làng</p> <!-- optional -->
+    <dl class="vui-vietqr-details">
+      <div class="vui-vietqr-row"><dt>Ngân hàng</dt><dd>Vietcombank</dd></div>
+      <div class="vui-vietqr-row"><dt>Số tài khoản</dt><dd>000000001234</dd></div>
+      <div class="vui-vietqr-row"><dt>Chủ tài khoản</dt><dd>BAN QUAN LY DINH LANG</dd></div>
+      <div class="vui-vietqr-row"><dt>Số tiền</dt><dd class="vui-vietqr-amount">200.000 ₫</dd></div>
+      <div class="vui-vietqr-row"><dt>Nội dung</dt><dd>Cong duc sua dinh</dd></div>
+    </dl>
+  </figcaption>
+</figure>
+```
+
+- `vietqr.ts` (`npx shadcn add @vui/vietqr-lib`), no dependency: `vietQRPayload({ bin, account, amount?, memo?, card? })` → the VietQR text with its CRC (`RangeError` on a BIN that is not 6 digits, an account that is not 1–19 letters and digits, an amount that is not a positive whole number, a message over 50 characters); `vietQRMemo(text)` → the message as the code carries it, without Vietnamese marks; `qrCode(text)` → `{ size, modules, path }` for any text up to 412 bytes.
+- `bin` is the bank's 6-digit NAPAS code (Vietcombank `970436`, VietinBank `970415`, BIDV `970418`, Agribank `970405`, Techcombank `970407`, MB `970422`); vui ships no bank list. Never invent an account number: ask the user for theirs.
+- With `amount` the code is one-time; without it the sender types the amount.
+- Always show the rows and the account holder's name (the name is not in the code; the sender checks it against what their app shows). Show the message without marks, as `vietQRMemo` gives it.
+- The code stays black on white with its 4-module margin in both themes: no recolouring, no logo in the middle.
+
+React (`npx shadcn add @vui/vietqr`):
+
+```tsx
+import { VietQR } from '@/components/ui/vietqr'
+
+<VietQR bin='970436' bankName='Vietcombank' account='000000001234' accountName='BAN QUAN LY DINH LANG' amount={200000} memo='Công đức sửa đình' />
+```
+
+`title` adds a line above the rows; `details={false}` hides the rows (the label still reads them); `labels` changes the Vietnamese row names. Invalid data throws `RangeError` at render: validate user input first.
+
 ## List
 
 Rows of people or things: start (avatar, icon), title and subtitle, end (value, button).

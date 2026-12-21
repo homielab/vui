@@ -54,6 +54,7 @@ import { Table, TableEmpty, TableLoadingRows, TableRow, TableSelectAll, TableSel
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../registry/vui/ui/tabs'
 import { toast, Toaster } from '../../registry/vui/ui/toast'
 import { Tree, type TreeNode } from '../../registry/vui/ui/tree'
+import { VietQR } from '../../registry/vui/ui/vietqr'
 import { blur, cleanup, click, focus, mount, press, referenced, type, until } from './dom'
 
 afterEach(cleanup)
@@ -1321,4 +1322,18 @@ test('Landing block: one h1, one lotus, headings in order, named landmarks, the 
   // each comparison cell is read with its row and its plan
   expect(pricing.querySelectorAll('tbody th[scope=row]').length).toBe(pricing.querySelectorAll('tbody tr').length)
   expect([...pricing.querySelectorAll('tbody td')].every((cell) => cell.textContent!.trim())).toBe(true)
+})
+
+test('VietQR: the code has a text alternative naming the transfer, and the same details in rows', async () => {
+  const host = await mount(
+    <VietQR bin='970436' bankName='Vietcombank' account='0011001234567' accountName='BAN QUAN LY DINH' amount={200000} memo='Công đức sửa đình' />
+  )
+  const code = host.querySelector('svg[role=img]')!
+  const label = code.getAttribute('aria-label')!
+  for (const part of ['Vietcombank', '0011001234567', 'BAN QUAN LY DINH', '200.000 ₫', 'Cong duc sua dinh']) expect(label).toContain(part)
+  expect(code.querySelector('path')!.getAttribute('d')!.length).toBeGreaterThan(100)
+  const rows = [...host.querySelectorAll('.vui-vietqr-row')].map((row) => [row.querySelector('dt')!.textContent, row.querySelector('dd')!.textContent])
+  expect(rows.length).toBe(5)
+  expect(rows[1]).toEqual(['Số tài khoản', '0011001234567'])
+  expect(rows[4][1]).toBe('Cong duc sua dinh')
 })

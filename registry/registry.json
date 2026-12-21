@@ -368,6 +368,22 @@
       ]
     },
     {
+      "name": "vietqr",
+      "type": "registry:ui",
+      "title": "VietQR",
+      "description": "A bank transfer as a VietQR code made in the browser: bank, account, amount and content, with the same details in words under the code.",
+      "files": [
+        {
+          "path": "registry/vui/ui/vietqr.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib",
+        "@vui/vietqr-lib"
+      ]
+    },
+    {
       "name": "id-input",
       "type": "registry:ui",
       "title": "ID input",
@@ -476,6 +492,18 @@
       "files": [
         {
           "path": "registry/vui/lib/vnd.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "vietqr-lib",
+      "type": "registry:lib",
+      "title": "VietQR payload and QR code",
+      "description": "vietQRPayload writes the text of a VietQR transfer code (NAPAS 247 / EMVCo, with its CRC) from a bank BIN, account, amount and content; vietQRMemo shows the content as the code carries it; qrCode draws any text as a QR code (an SVG path), with no dependency.",
+      "files": [
+        {
+          "path": "registry/vui/lib/vietqr.ts",
           "type": "registry:lib"
         }
       ]

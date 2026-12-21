@@ -4229,5 +4229,76 @@
     "`<ul>`"
    ]
   }
+ ],
+ "vietqr": [
+  {
+   "name": "VietQR",
+   "props": [
+    {
+     "name": "bin",
+     "type": "string",
+     "required": true,
+     "description": "The bank's 6-digit BIN as NAPAS lists it, such as `970436` (Vietcombank)."
+    },
+    {
+     "name": "bankName",
+     "type": "string",
+     "required": false,
+     "description": "The bank's name, shown in the details and read with the code. Without it the BIN is shown."
+    },
+    {
+     "name": "account",
+     "type": "string",
+     "required": true,
+     "description": "Account number, 1–19 letters and digits."
+    },
+    {
+     "name": "accountName",
+     "type": "string",
+     "required": false,
+     "description": "The account holder, shown so the person can check it against what their app says. Not part of the code."
+    },
+    {
+     "name": "amount",
+     "type": "number",
+     "required": false,
+     "description": "Whole đồng. Left out: the person types the amount in their app."
+    },
+    {
+     "name": "memo",
+     "type": "string",
+     "required": false,
+     "description": "Transfer content; the code carries it without Vietnamese marks, and so do the details."
+    },
+    {
+     "name": "card",
+     "type": "boolean",
+     "required": false,
+     "description": "`account` is a card number."
+    },
+    {
+     "name": "title",
+     "type": "ReactNode",
+     "required": false,
+     "description": "A line above the details, such as what the money is for."
+    },
+    {
+     "name": "details",
+     "type": "boolean",
+     "required": false,
+     "description": "`false` hides the rows under the code; the code's text alternative still names them.",
+     "default": "true"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<VietQRLabels>",
+     "required": false,
+     "description": "The words of the rows and of the text alternative; Vietnamese by default."
+    }
+   ],
+   "inherits": [
+    "`<figure>`"
+   ]
+  }
  ]
 }

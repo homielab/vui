@@ -1,0 +1,88 @@
+  /* VietQR: a bank transfer as a QR code, with the same details in words beside it, the way a
+     merit stele (bia công đức) names who gave and how much.
+     <figure class="vui-vietqr">
+       <svg class="vui-vietqr-code" role="img" aria-label="Mã QR chuyển khoản: Vietcombank, 0011001234567, 200.000 ₫, Cong duc sua dinh"
+         viewBox="-4 -4 57 57"><path d="…"/></svg>
+       <figcaption>
+         <dl class="vui-vietqr-details">
+           <div class="vui-vietqr-row"><dt>Ngân hàng</dt><dd>Vietcombank</dd></div>
+           <div class="vui-vietqr-row"><dt>Số tài khoản</dt><dd>0011001234567</dd></div>
+           <div class="vui-vietqr-row"><dt>Số tiền</dt><dd class="vui-vietqr-amount">200.000 ₫</dd></div>
+         </dl>
+       </figcaption>
+     </figure>
+     The code is always dark on white, in both themes: banking apps read it, not people. The
+     rows are for a person without a camera at hand, who types them into their app. */
+  .vui-vietqr {
+    display: inline-grid;
+    gap: var(--vui-space-3);
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: 18rem;
+    margin: 0;
+    padding: var(--vui-space-4);
+    border: 1px solid var(--vui-color-border-default);
+    border-radius: var(--vui-mai-radius-lg);
+    background: var(--vui-color-bg-raised);
+    color: var(--vui-color-text-default);
+  }
+  .vui-vietqr-code {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 1;
+    border-radius: var(--vui-mai-radius-sm);
+    background: var(--vui-color-snow);
+    fill: var(--vui-color-then-950);
+    /* Square modules stay sharp at any size */
+    shape-rendering: crispEdges;
+  }
+  .vui-vietqr-title {
+    margin: 0 0 var(--vui-space-2);
+    font-family: var(--vui-font-family-display);
+    font-weight: var(--vui-font-weight-semibold);
+    text-align: center;
+  }
+  .vui-vietqr-details {
+    display: grid;
+    margin: 0;
+  }
+  .vui-vietqr-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 var(--vui-space-3);
+    padding-block: var(--vui-space-1);
+    font-size: var(--vui-font-size-small);
+  }
+  /* A dotted rule between rows, as between the lines of a list of donors */
+  .vui-vietqr-row + .vui-vietqr-row {
+    border-block-start: 1px dotted var(--vui-color-border-strong);
+  }
+  .vui-vietqr-row dt {
+    color: var(--vui-color-text-muted);
+  }
+  .vui-vietqr-row dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--vui-font-weight-semibold);
+    text-align: end;
+    overflow-wrap: anywhere;
+  }
+  .vui-vietqr-row dd.vui-vietqr-amount {
+    font-size: var(--vui-font-size-body);
+  }
+  @media (forced-colors: active) {
+    .vui-vietqr {
+      border-color: CanvasText;
+    }
+    /* The code keeps its own black on white: system colours could make it unreadable to a scanner */
+    .vui-vietqr-code {
+      forced-color-adjust: none;
+    }
+  }
+  @media print {
+    .vui-vietqr {
+      break-inside: avoid;
+    }
+  }
