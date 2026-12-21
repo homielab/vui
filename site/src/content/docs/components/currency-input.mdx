@@ -117,10 +117,14 @@ docSoTienVND(21_000)                // "Hai mươi mốt nghìn đồng"
 docSoTienVND(2_000_005_000)         // "Hai tỷ không trăm linh năm nghìn đồng"
 formatVND(1_000_000)                // "1.000.000 ₫"
 parseVND('1.000.000 ₫')             // 1000000
+parseVND('1.000.000,50 ₫')          // 1000001
+parseVND('1,5 triệu')               // 1500000
+parseVND('1tr2')                    // 1200000
 ```
 
 - Đọc theo cách viết trên giấy tờ ngân hàng: "linh" (miền Bắc, mặc định) hoặc "lẻ" (miền Nam) khi hàng chục là 0; "mốt", "tư", "lăm" sau hàng chục từ hai mươi; nhóm sau nhóm đầu đọc đủ "không trăm"; nhóm toàn số 0 bỏ qua; từ tỷ trở lên lặp "tỷ" (10<sup>18</sup> là "một tỷ tỷ").
 - Nhận số tới `Number.MAX_SAFE_INTEGER` (9.007.199.254.740.991) hoặc `bigint` bao nhiêu cũng được; số âm hay số lẻ thập phân báo `RangeError`.
+- `parseVND` đọc số như người Việt gõ: dấu chấm chia nghìn, dấu phẩy trước phần thập phân (một dấu chấm hay phẩy theo sau đúng ba chữ số thì là chia nghìn, nên `100,000đ` vẫn là một trăm nghìn); dấu trừ phía trước cho số âm; `k`, `nghìn` / `ngàn`, `tr` / `triệu` / `củ`, `tỷ` / `tỉ` sau số thì nhân lên, số ngay sau đơn vị cuối là phần lẻ của nó (`1tr2` là 1,2 triệu); phần thập phân làm tròn tới đồng. Không có số, hay số rời không rõ nghĩa (`5 triệu 12345`): `null`. Ô nhập không nhận số âm.
 
 ## React
 

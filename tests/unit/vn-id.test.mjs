@@ -9,7 +9,7 @@ test('phone: the same mobile however it is typed', () => {
   for (const typed of ['0912345678', '0912 345 678', '0912.345.678', '0912-345-678', '+84 912 345 678', '+84912345678', '+84 (0) 912 345 678', '0084 912 345 678', '84912345678']) {
     assert.deepEqual(parsePhoneVN(typed), want, typed)
   }
-  for (const prefix of ['03', '05', '07', '08', '09']) assert.equal(parsePhoneVN(prefix + '12345678')?.kind, 'mobile')
+  for (const prefix of ['032', '056', '070', '081', '090']) assert.equal(parsePhoneVN(prefix + '1234567')?.kind, 'mobile')
 })
 
 test('phone: landlines have 11 digits from 02', () => {
@@ -21,6 +21,21 @@ test('phone: not a whole Vietnamese number → null', () => {
   for (const typed of ['', '0912 345 67', '0912 345 6789', '0112345678', '0412345678', '0612345678', '912345678', '+1 415 555 0100', '0912a45678', '024 3825 123']) {
     assert.equal(parsePhoneVN(typed), null, typed)
   }
+})
+
+test('phone: only prefixes given to carriers are mobile numbers', () => {
+  for (const prefix of ['032', '039', '052', '055', '056', '058', '059', '070', '076', '079', '081', '086', '089', '090', '094', '096', '099'])
+    assert.equal(parsePhoneVN(prefix + '1234567')?.kind, 'mobile', prefix)
+  for (const prefix of ['030', '031', '050', '051', '053', '054', '057', '071', '075', '080', '095'])
+    assert.equal(parsePhoneVN(prefix + '1234567'), null, prefix)
+})
+
+test('phone: 84 without the + is the country code when grouping', () => {
+  assert.equal(formatPhoneVN('84912345678'), '84 912 345 678')
+  assert.equal(formatPhoneVN('84 24 3825 1234'), '84 24 3825 1234')
+  assert.equal(formatPhoneVN('840912345678'), '84 912 345 678')
+  assert.equal(formatPhoneVN('8'), '8')
+  assert.equal(formatPhoneVN('84'), '84')
 })
 
 test('phone: grouped as it is typed', () => {

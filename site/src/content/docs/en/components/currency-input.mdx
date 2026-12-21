@@ -117,10 +117,14 @@ docSoTienVND(21_000)                // "Hai mươi mốt nghìn đồng"
 docSoTienVND(2_000_005_000)         // "Hai tỷ không trăm linh năm nghìn đồng"
 formatVND(1_000_000)                // "1.000.000 ₫"
 parseVND('1.000.000 ₫')             // 1000000
+parseVND('1.000.000,50 ₫')          // 1000001
+parseVND('1,5 triệu')               // 1500000
+parseVND('1tr2')                    // 1200000
 ```
 
 - It reads the way bank papers write it: "linh" (the North, default) or "lẻ" (the South) for a zero tens digit; "mốt", "tư", "lăm" after a tens digit from twenty up; a group after the first is read in full with "không trăm"; groups of zeros are left out; from tỷ up "tỷ" repeats (10<sup>18</sup> is "một tỷ tỷ").
 - Takes a number up to `Number.MAX_SAFE_INTEGER` (9.007.199.254.740.991) or a `bigint` of any size; a negative or fractional amount throws a `RangeError`.
+- `parseVND` reads a number the way Vietnamese people type it: dots between thousands, a comma before decimals (a single dot or comma followed by exactly three digits groups thousands, so `100,000đ` is still a hundred thousand); a minus in front makes it negative; `k`, `nghìn` / `ngàn`, `tr` / `triệu` / `củ`, `tỷ` / `tỉ` after a number multiply it, and digits right after the last unit are its decimals (`1tr2` is 1.2 million); decimals are rounded to whole đồng. No number, or a loose number that could mean two things (`5 triệu 12345`): `null`. The input does not take a negative amount.
 
 ## React
 

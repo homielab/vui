@@ -57,4 +57,51 @@ test('figures: formatVND groups by dots, parseVND reads back what was typed', ()
   assert.equal(parseVND('1.000.000 ₫'), 1_000_000)
   assert.equal(parseVND('00120'), 120)
   assert.equal(parseVND('₫'), null)
+  assert.equal(formatVND(-0.4), '0\u00a0₫')
+})
+
+test('parseVND: a comma before decimals, rounded to whole đồng; either way of grouping', () => {
+  assert.equal(parseVND('1.000.000,50 ₫'), 1_000_001)
+  assert.equal(parseVND('1.000.000,4'), 1_000_000)
+  assert.equal(parseVND('1,000,000.5'), 1_000_001)
+  assert.equal(parseVND('100,000đ'), 100_000)
+  assert.equal(parseVND('1 000 000'), 1_000_000)
+  assert.equal(parseVND('Số tiền: 1.200.000 VND'), 1_200_000)
+})
+
+test('parseVND: a minus before the number makes it negative', () => {
+  assert.equal(parseVND('-5000'), -5000)
+  assert.equal(parseVND('−5.000 ₫'), -5000)
+  assert.equal(parseVND('-0,4'), 0)
+  assert.equal(parseVND('5000-'), 5000)
+})
+
+test('parseVND: nghìn, triệu, tỷ and their short forms multiply', () => {
+  assert.equal(parseVND('1,5 triệu'), 1_500_000)
+  assert.equal(parseVND('1.5 triệu'), 1_500_000)
+  assert.equal(parseVND('1.500 triệu'), 1_500_000_000)
+  assert.equal(parseVND('500k'), 500_000)
+  assert.equal(parseVND('20 nghìn'), 20_000)
+  assert.equal(parseVND('20 ngàn'), 20_000)
+  assert.equal(parseVND('12 tr'), 12_000_000)
+  assert.equal(parseVND('2 củ'), 2_000_000)
+  assert.equal(parseVND('3 tỷ'), 3_000_000_000)
+  assert.equal(parseVND('3 tỉ'), 3_000_000_000)
+  assert.equal(parseVND('2 triệu 500 nghìn'), 2_500_000)
+  assert.equal(parseVND('1 tỷ 200 triệu'), 1_200_000_000)
+})
+
+test('parseVND: digits after the last unit are its decimals, as prices are written', () => {
+  assert.equal(parseVND('1tr2'), 1_200_000)
+  assert.equal(parseVND('1 triệu 250'), 1_250_000)
+  assert.equal(parseVND('1k5'), 1500)
+  assert.equal(parseVND('1 tỷ 2'), 1_200_000_000)
+  assert.equal(parseVND('5 triệu 12345'), null)
+})
+
+test('parseVND: a stray letter or a half-typed separator in a field changes nothing', () => {
+  assert.equal(parseVND('1.0x00'), 1000)
+  assert.equal(parseVND('1.000,'), 1000)
+  assert.equal(parseVND('1.0005'), 10_005)
+  assert.equal(parseVND('công ty 5'), 5)
 })

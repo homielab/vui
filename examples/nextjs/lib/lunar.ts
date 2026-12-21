@@ -120,6 +120,8 @@ export function toLunar(date: SolarDate): LunarDate {
   const k = int((dayNumber - EPOCH) / MONTH)
   let monthStart = newMoonDay(k + 1)
   if (monthStart > dayNumber) monthStart = newMoonDay(k)
+  // k is an estimate from the mean month: near a late new moon it is one month ahead
+  if (monthStart > dayNumber) monthStart = newMoonDay(k - 1)
   let a11 = month11(date.year)
   let b11 = a11
   let year: number
@@ -145,8 +147,13 @@ export function toLunar(date: SolarDate): LunarDate {
   return { year, month, day: dayNumber - monthStart + 1, leap }
 }
 
-/** The Gregorian date of a lunar date, or null when that month has no leap month. */
-export function fromLunar({ year, month, day, leap }: LunarDate): SolarDate | null {
+/**
+ * The Gregorian date of a lunar date, or null when no such day exists: a leap month the year
+ * doesn't have, the 30th of a 29-day month, a month outside 1–12 or a day outside 1–30.
+ */
+export function fromLunar(lunar: LunarDate): SolarDate | null {
+  const { year, month, day, leap } = lunar
+  if (![year, month, day].every(Number.isInteger) || month < 1 || month > 12 || day < 1 || day > 30) return null
   const a11 = month < 11 ? month11(year - 1) : month11(year)
   const b11 = month < 11 ? month11(year) : month11(year + 1)
   const k = int(0.5 + (a11 - EPOCH) / MONTH)
@@ -161,7 +168,10 @@ export function fromLunar({ year, month, day, leap }: LunarDate): SolarDate | nu
   } else if (leap) {
     return null
   }
-  return fromJulianDay(newMoonDay(k + offset) + day - 1)
+  const date = fromJulianDay(newMoonDay(k + offset) + day - 1)
+  // Days are counted from the 1st, so a 30th of a 29-day month would be the 1st of the next
+  const back = toLunar(date)
+  return back.day === day && back.month === month && back.leap === leap && back.year === year ? date : null
 }
 
 const CAN = ['Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ', 'Canh', 'Tân', 'Nhâm', 'Quý']
@@ -366,9 +376,11 @@ export function tuoiMu(birth: SolarDate, today: SolarDate) {
 export function nextAnniversary(death: LunarDate, from: SolarDate): SolarDate {
   const start = julianDay(from)
   for (let year = Math.max(lunarYearOf(from), death.year + 1); ; year++) {
-    let date = fromLunar({ year, month: death.month, day: death.day, leap: false })!
-    // Day 30 of a 29-day month is the 1st of the next: go back to the 29th
-    if (toLunar(date).month !== death.month) date = fromJulianDay(julianDay(date) - 1)
+    // A 30th in a year whose month has 29 days: the 29th, its last day
+    const date =
+      fromLunar({ year, month: death.month, day: death.day, leap: false }) ??
+      (death.day === 30 ? fromLunar({ year, month: death.month, day: 29, leap: false }) : null)
+    if (!date) throw new RangeError(`No lunar day ${death.day}/${death.month}`)
     if (julianDay(date) >= start) return date
   }
 }

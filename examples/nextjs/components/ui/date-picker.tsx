@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 
-import { cx } from '@/lib/vui'
+import { cx, onFormReset } from '@/lib/vui'
 import { Calendar, type CalendarLabels, type DateRange } from '@/components/ui/calendar'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 
@@ -237,6 +237,18 @@ export function DatePicker(props: DatePickerProps) {
 
   // The browser's own validation then stops the form, as it does for a native date field;
   // also under an `error` of your own, which only replaces the message shown
+  // form.reset() brings back defaultValue and drops what was typed
+  const initial = defaultValue ?? null
+  useEffect(
+    () =>
+      onFormReset(startInput.current, () => {
+        if (value === undefined) setOwn(initial)
+        setDrafts([null, null])
+        setProblem(null)
+      }),
+    [initial, value]
+  )
+
   const fault = problem ? problem.at : null
   useEffect(() => {
     startInput.current?.setCustomValidity(fault === 0 ? ' ' : '')
@@ -318,7 +330,7 @@ export function DatePicker(props: DatePickerProps) {
     />
   )
 
-  const shownError = error ?? problem?.message
+  const shownError = error || problem?.message
   const noteId = shownError || hint ? `${inputId}-note` : undefined
   const editable = !disabled && !readOnly
   const sent = (day: Date | null) => (problem ? '' : toISODate(day))

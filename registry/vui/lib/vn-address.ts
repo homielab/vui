@@ -69,7 +69,7 @@ const fold = (text: string) =>
   text
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[đĐ]/g, 'd')
+    .replace(/[đĐÐ]/g, 'd')
     .replace(/[’']/g, '')
     .toLowerCase()
 
@@ -92,4 +92,4 @@ export function matchesPlace(name: string, query: string, also: string[] = []) {
 }
 
 /** Names people still type that are in no official list. */
-export const ALSO_KNOWN_AS: Record<string, string[]> = { '79': ['Sài Gòn'] }
+export const ALSO_KNOWN_AS: Record<string, string[]> = { '46': ['Thừa Thiên Huế'], '79': ['Sài Gòn'] }

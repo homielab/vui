@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'bun:test'
 
-import { PROVINCES, loadWards, matchesPlace, provinceFullName, sortByName, type Ward } from '../../registry/vui/lib/vn-address'
+import { ALSO_KNOWN_AS, PROVINCES, loadWards, matchesPlace, provinceFullName, sortByName, type Ward } from '../../registry/vui/lib/vn-address'
 
 const byName = (name: string) => PROVINCES.find((province) => province.name === name)!
 
@@ -68,6 +68,10 @@ test('typing without marks, by initials or by an old name finds the place', () =
   assert.equal(matchesPlace(hcm, 'binh duong', byName('Hồ Chí Minh').formerly), true)
   assert.equal(matchesPlace(hcm, 'binh duong'), false)
   assert.equal(matchesPlace(hcm, 'brvt', byName('Hồ Chí Minh').formerly), true)
+  const hue = byName('Huế')
+  for (const typed of ['thua thien hue', 'Thừa Thiên Huế', 'tth', 'hue'])
+    assert.equal(matchesPlace(provinceFullName(hue), typed, [...(hue.formerly ?? []), ...(ALSO_KNOWN_AS[hue.code] ?? [])]), true, typed)
+  assert.equal(matchesPlace('Phường \u00d0ống Đa', 'dong da'), true)
   assert.equal(matchesPlace('Phường Ba Đình', 'ba dinh'), true)
   assert.equal(matchesPlace('Phường B’Lao', "b'lao"), true)
   assert.equal(matchesPlace('Phường B’Lao', 'blao'), true)

@@ -94,8 +94,8 @@ export function CurrencyInput({
   /** Takes typed text; the caret goes after `digits` digits once the dots move. */
   const take = (text: string, digits: number) => {
     const next = parseVND(text)
-    // A letter, or a digit over the limit: React puts the text back as it was
-    if (next === amount || (next !== null && next > max)) return
+    // A letter, a minus, or a digit over the limit: React puts the text back as it was
+    if (next === amount || (next !== null && (next < 0 || next > max))) return
     caret.current = digits
     if (value === undefined) setOwn(next)
     onValueChange?.(next)

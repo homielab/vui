@@ -1,7 +1,7 @@
-import { useId, useLayoutEffect, useRef, useState, type ChangeEvent, type ComponentProps, type ReactNode } from 'react'
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ChangeEvent, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react'
 
 import { docSoTienVND, parseVND } from '@/lib/vnd'
-import { cx } from '@/lib/vui'
+import { cx, deleteOverSeparator, mergeRefs, onFormReset } from '@/lib/vui'
 
 type InputProps = ComponentProps<'input'>
 
@@ -31,6 +31,8 @@ export interface CurrencyInputProps
   fieldClassName?: string
 }
 
+// Whole đồng: an amount computed in floating point (100000 * 1.1) is rounded
+const whole = (value: number | null) => (value === null || !Number.isFinite(value) ? null : Math.round(value))
 const group = (value: number | null) => (value === null ? '' : new Intl.NumberFormat('vi-VN').format(value))
 
 /**
@@ -55,6 +57,8 @@ export function CurrencyInput({
   id,
   required,
   disabled,
+  onKeyDown,
+  ref,
   'aria-describedby': describedBy,
   ...props
 }: CurrencyInputProps) {
@@ -62,9 +66,13 @@ export function CurrencyInput({
   const inputId = id ?? autoId
   const wordsId = `${inputId}-words`
   const noteId = error || hint ? `${inputId}-note` : undefined
-  const [own, setOwn] = useState<number | null>(defaultValue)
-  const amount = value !== undefined ? value : own
+  const [own, setOwn] = useState<number | null>(() => whole(defaultValue))
+  const amount = value !== undefined ? whole(value) : own
   const input = useRef<HTMLInputElement>(null)
+  const refs = useMemo(() => mergeRefs(input, ref), [ref])
+  // form.reset() brings back defaultValue
+  const initial = whole(defaultValue)
+  useEffect(() => onFormReset(input.current, () => value === undefined && setOwn(initial)), [initial, value])
   // Where the caret goes after the dots move: after this many digits
   const caret = useRef<number | null>(null)
 
@@ -81,15 +89,28 @@ export function CurrencyInput({
     el.setSelectionRange(at, at)
   })
 
-  const onChange = (event: ChangeEvent<HTMLInputElement>) => {
-    const { value: text, selectionStart } = event.target
+  /** Takes typed text; the caret goes after `digits` digits once the dots move. */
+  const take = (text: string, digits: number) => {
     const next = parseVND(text)
-    // A letter, or a digit over the limit: React puts the text back as it was
-    if (next === amount || (next !== null && next > max)) return
-    const before = selectionStart === null ? text : text.slice(0, selectionStart)
-    caret.current = before.replace(/\D/g, '').replace(/^0+(?=\d)/, '').length
+    // A letter, a minus, or a digit over the limit: React puts the text back as it was
+    if (next === amount || (next !== null && (next < 0 || next > max))) return
+    caret.current = digits
     if (value === undefined) setOwn(next)
     onValueChange?.(next)
+  }
+  const onChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const { value: text, selectionStart } = event.target
+    const before = selectionStart === null ? text : text.slice(0, selectionStart)
+    take(text, before.replace(/\D/g, '').replace(/^0+(?=\d)/, '').length)
+  }
+  // Backspace on the dot of 1.000 deletes the 1 instead of doing nothing
+  const keyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    onKeyDown?.(event)
+    const el = event.currentTarget
+    const cut = event.defaultPrevented ? null : deleteOverSeparator(el.value, el.selectionStart, el.selectionEnd, event.key)
+    if (!cut) return
+    event.preventDefault()
+    take(cut.text, cut.before)
   }
 
   return (
@@ -104,7 +125,7 @@ export function CurrencyInput({
       </label>
       <div className='vui-currency' data-size={size === 'lg' ? 'lg' : undefined}>
         <input
-          ref={input}
+          ref={refs}
           id={inputId}
           className={cx('vui-currency-input', className)}
           type='text'
@@ -115,6 +136,7 @@ export function CurrencyInput({
           {...props}
           value={group(amount)}
           onChange={onChange}
+          onKeyDown={keyDown}
           aria-invalid={error ? true : undefined}
           aria-describedby={cx(describedBy, words !== false && wordsId, noteId) || undefined}
         />

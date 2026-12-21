@@ -39,7 +39,7 @@ const kinds = {
       return d.length <= (d.startsWith('84') ? 12 : 11)
     },
     readback: (n) => (n.kind === 'mobile' ? 'Mobile' : 'Landline') + ' · ' + formatPhoneVN(n.international),
-    error: 'A phone number has 10 digits starting with 03, 05, 07, 08 or 09 (a landline: 11 digits starting with 02), or starts with +84.'
+    error: 'A phone number has 10 digits starting with a mobile prefix in use such as 03x, 05x, 07x, 08x, 09x (a landline: 11 digits starting with 02), or starts with +84.'
   },
   text: {
     format: formatCCCD,
@@ -186,7 +186,7 @@ parseCCCD('003 090 012 345')      // null: 003 is not a province code
 formatCCCD('001090012345')        // "001 090 012 345"
 ```
 
-- Phone: takes `0…`, `+84…`, `+84 (0)…`, `0084…`, `84…`, ignoring spaces, dots, dashes and brackets. A mobile has 10 digits starting with 03, 05, 07, 08 or 09; a landline 11 digits starting with 02 (Hà Nội 024 and Hồ Chí Minh City 028 group as `024 3825 1234`, other provinces as `0236 382 1234`). It does not guess the carrier: a number moved to another network keeps its prefix.
+- Phone: takes `0…`, `+84…`, `+84 (0)…`, `0084…`, `84…`, ignoring spaces, dots, dashes and brackets. A mobile has 10 digits starting with a prefix given to a carrier (032–039, 052, 055, 056, 058, 059, 070, 076–079, 081–089, 090–094, 096–099; 030, 050, 071, 080, 095 and the like are not given out, so they are refused); a landline 11 digits starting with 02 (Hà Nội 024 and Hồ Chí Minh City 028 group as `024 3825 1234`, other provinces as `0236 382 1234`). It does not guess the carrier: a number moved to another network keeps its prefix.
 - Citizen ID: 12 digits = a 3-digit code of the province where the birth was registered, 1 digit for sex and century (0, 1: born 1900–1999; 2, 3: born 2000–2099; even male, odd female), the last 2 digits of the birth year, and 6 random digits. Province codes follow the 63 provinces at the time the codes were issued; the 2025 province mergers did not change ID numbers, so the province read back is the old one. `sex` is `'nam'` (male) or `'nữ'` (female). A birth year in the future is also a wrong number.
 
 ## React

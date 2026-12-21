@@ -30,6 +30,7 @@
   "files": [
     "dist",
     "src/tokens",
+    "scripts/prepare.mjs",
     "LICENSE",
     "README.md"
   ],
@@ -40,6 +41,7 @@
     "./base.css": "./dist/base.css",
     "./components/*": "./dist/components/*",
     "./tokens.css": "./dist/tokens.css",
+    "./tokens/*.json": "./src/tokens/*.json",
     "./tokens.json": "./dist/tokens.json",
     "./tokens.js": {
       "types": "./dist/tokens.d.ts",
@@ -68,13 +70,13 @@
     "test:ui": "bun test --preload ./tests/ui/setup.ts tests/ui",
     "typecheck": "tsc --noEmit -p registry",
     "lint": "eslint registry",
-    "check": "bun run build:all && bun run test && bun run typecheck && bun run lint",
+    "check": "bun run build:all && bun run test && bun run typecheck && bun run lint && node scripts/sync-examples.mjs --check",
     "site:dev": "bun run --cwd site dev",
     "site:build": "bun run --cwd site build",
     "test:e2e": "playwright test",
     "package:vscode": "bun run --cwd themes/vscode package",
     "package:skill": "node scripts/package-skill.mjs",
-    "prepare": "node scripts/build.mjs",
+    "prepare": "node scripts/prepare.mjs",
     "site:deploy": "bun run --cwd site deploy"
   },
   "devDependencies": {

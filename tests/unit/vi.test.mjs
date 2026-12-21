@@ -11,6 +11,9 @@ test('boDau removes marks, keeps case, and replaces đ / Đ', () => {
   assert.equal(boDau('Đường Nguyễn Huệ, quận Đống Đa'), 'Duong Nguyen Hue, quan Dong Da')
   assert.equal(boDau(nfd('Trần Thị Mỹ Hạnh')), 'Tran Thi My Hanh')
   assert.equal(boDau('ăâêôơư ĂÂÊÔƠƯ đĐ'), 'aaeoou AAEOOU dD')
+  // Ð (U+00D0) looks like Đ and is typed in its place by some keyboards
+  assert.equal(boDau('\u00d0à Nẵng'), 'Da Nang')
+  assert.equal(khongDau('\u00d0à Nẵng'), 'da nang')
   assert.equal(boDau('abc 123'), 'abc 123')
   assert.equal(boDau(''), '')
   assert.equal(khongDau('Hà Nội'), 'ha noi')
@@ -84,6 +87,18 @@ test('cachDay counts from the given moment, back and ahead', () => {
   assert.equal(ago(800 * DAY), '2 năm trước')
   assert.equal(ago(-5 * MIN), 'sau 5 phút nữa')
   assert.equal(cachDay(+now - 5 * MIN, +now), '5 phút trước')
+})
+
+test('cachDay gives an empty string for an invalid date', () => {
+  assert.equal(cachDay(Number.NaN), '')
+  assert.equal(cachDay(new Date('')), '')
+  assert.equal(cachDay(Date.now(), Number.NaN), '')
+})
+
+test('dinhDangSo and tien never write -0', () => {
+  assert.equal(tien(-0.4), '0\u00a0₫')
+  assert.equal(dinhDangSo(-0.0001), '0')
+  assert.equal(tien(-1500), '-1.500\u00a0₫')
 })
 
 test('dinhDangSo and tien use a dot for thousands and a comma for decimals', () => {

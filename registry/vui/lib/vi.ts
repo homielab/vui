@@ -4,7 +4,8 @@
 
 /**
  * The text without Vietnamese tone and vowel marks, case kept: "Đường Nguyễn Huệ" → "Duong Nguyen Hue".
- * đ and Đ are letters of their own that Unicode does not decompose, so they are replaced by hand;
+ * đ and Đ are letters of their own that Unicode does not decompose, so they are replaced by hand,
+ * and so is the look-alike Ð (U+00D0) that some keyboards and old fonts put in their place;
  * text typed with combining marks (NFD) gives the same result as precomposed text (NFC).
  */
 export function boDau(text: string): string {
@@ -12,7 +13,7 @@ export function boDau(text: string): string {
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/đ/g, 'd')
-    .replace(/Đ/g, 'D')
+    .replace(/[ĐÐ]/g, 'D')
 }
 
 /** The key to compare by when searching: no marks, lower case. "Hà Nội" → "ha noi". */
@@ -94,9 +95,11 @@ const startOfDay = (time: number) => {
  * How long ago (or how far ahead) a moment is, in words: "vừa xong", "5 phút trước",
  * "2 giờ trước", "hôm qua", "3 ngày trước", "2 tuần trước", "sau 5 phút nữa".
  * `now` is the moment to count from (default: the present), so a test or a server can fix it.
+ * An invalid date (NaN, new Date('')) gives ''.
  */
 export function cachDay(date: Date | number, now: Date | number = Date.now()): string {
   const diff = +date - +now
+  if (Number.isNaN(diff)) return ''
   const abs = Math.abs(diff)
   if (abs < 45_000) return 'vừa xong'
   const sign = diff < 0 ? -1 : 1
@@ -119,7 +122,9 @@ export function cachDay(date: Date | number, now: Date | number = Date.now()): s
  * dinhDangSo(1234567.5) → "1.234.567,5". `decimals` is the most decimal places kept (default 3).
  */
 export function dinhDangSo(value: number, decimals = 3): string {
-  return new Intl.NumberFormat('vi-VN', { maximumFractionDigits: decimals }).format(value)
+  // A small negative number that rounds to zero is 0, not "-0"
+  const zero = Math.abs(value) < 0.5 * 10 ** -decimals
+  return new Intl.NumberFormat('vi-VN', { maximumFractionDigits: decimals }).format(zero ? 0 : value)
 }
 
 /** An amount of đồng: tien(1234567) → "1.234.567 ₫" (a non-breaking space before ₫, no decimals). */

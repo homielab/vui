@@ -39,7 +39,7 @@ const kinds = {
       return d.length <= (d.startsWith('84') ? 12 : 11)
     },
     readback: (n) => (n.kind === 'mobile' ? 'Di động' : 'Máy bàn') + ' · ' + formatPhoneVN(n.international),
-    error: 'Số điện thoại gồm 10 số, bắt đầu bằng 03, 05, 07, 08 hoặc 09 (máy bàn: 11 số, bắt đầu bằng 02), hoặc viết +84.'
+    error: 'Số điện thoại gồm 10 số, bắt đầu bằng đầu số di động đang dùng như 03x, 05x, 07x, 08x, 09x (máy bàn: 11 số, bắt đầu bằng 02), hoặc viết +84.'
   },
   text: {
     format: formatCCCD,
@@ -186,7 +186,7 @@ parseCCCD('003 090 012 345')      // null: 003 không phải mã tỉnh
 formatCCCD('001090012345')        // "001 090 012 345"
 ```
 
-- Điện thoại: nhận `0…`, `+84…`, `+84 (0)…`, `0084…`, `84…`, bỏ qua khoảng trắng, dấu chấm, gạch ngang, ngoặc. Di động 10 số bắt đầu bằng 03, 05, 07, 08, 09; máy bàn 11 số bắt đầu bằng 02 (Hà Nội 024, TP.HCM 028 chia `024 3825 1234`, tỉnh khác `0236 382 1234`). Không đoán nhà mạng: số chuyển mạng giữ số cũ.
+- Điện thoại: nhận `0…`, `+84…`, `+84 (0)…`, `0084…`, `84…`, bỏ qua khoảng trắng, dấu chấm, gạch ngang, ngoặc. Di động 10 số bắt đầu bằng đầu số đã cấp cho nhà mạng (032–039, 052, 055, 056, 058, 059, 070, 076–079, 081–089, 090–094, 096–099; 030, 050, 071, 080, 095… chưa cấp nên không nhận); máy bàn 11 số bắt đầu bằng 02 (Hà Nội 024, TP.HCM 028 chia `024 3825 1234`, tỉnh khác `0236 382 1234`). Không đoán nhà mạng: số chuyển mạng giữ số cũ.
 - Căn cước: 12 chữ số = 3 số mã tỉnh nơi đăng ký khai sinh, 1 số giới tính và thế kỷ (0, 1: sinh 1900–1999; 2, 3: sinh 2000–2099; chẵn nam, lẻ nữ), 2 số cuối năm sinh, 6 số ngẫu nhiên. Mã tỉnh theo danh sách 63 tỉnh khi mã được cấp; sau khi sáp nhập tỉnh năm 2025 số căn cước không đổi, nên tên tỉnh đọc ra là tỉnh cũ. Năm sinh ở tương lai cũng là số sai.
 
 ## React

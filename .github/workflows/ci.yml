@@ -33,4 +33,7 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bun run check
       - name: Generated files are committed
-        run: git diff --exit-code -- themes site/public/r registry/vui/ui/lotus-paths.ts skills/vui/references/tokens.md site/src/props.json
+        # status, not diff: a new generated file that was never committed is caught too
+        run: |
+          changed=$(git status --porcelain -- themes site/public/r registry/vui/ui/lotus-paths.ts skills/vui/references/tokens.md site/src/props.json examples)
+          if [ -n "$changed" ]; then echo "$changed"; exit 1; fi

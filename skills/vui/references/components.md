@@ -685,7 +685,7 @@ An amount of Vietnamese đồng: digits grouped with dots as you type (`1.000.00
 - The words are the input's description (`aria-describedby`): screen readers read them after the amount. `₫` is `aria-hidden`, so without words put the currency in the label.
 - A script groups the digits, keeps the caret after the same digit, and writes the words with `docSoTienVND` from `vnd.ts` (`npx shadcn add @vui/vnd`). Send the plain number to the server (a hidden input), not the dotted text.
 - `data-size="lg"` on `.vui-currency`; error: `aria-invalid="true"` on the input, `data-invalid` on `.vui-field`.
-- `vnd.ts`: `docSoTienVND(n, { linh: 'lẻ' })` → "Một trăm lẻ năm đồng" (default "linh"; mốt, lăm, tư, nghìn / triệu / tỷ, a group after another read in full: 1005 → "Một nghìn không trăm linh năm đồng"); a number up to `Number.MAX_SAFE_INTEGER` or any bigint; negative or fractional throws `RangeError`. `formatVND(n)` → `1.000.000 ₫`, `parseVND(text)` → number or null.
+- `vnd.ts`: `docSoTienVND(n, { linh: 'lẻ' })` → "Một trăm lẻ năm đồng" (default "linh"; mốt, lăm, tư, nghìn / triệu / tỷ, a group after another read in full: 1005 → "Một nghìn không trăm linh năm đồng"); a number up to `Number.MAX_SAFE_INTEGER` or any bigint; negative or fractional throws `RangeError`. `formatVND(n)` → `1.000.000 ₫`, `parseVND(text)` → whole đồng or null: `1.000.000,50 ₫` → 1000001, `-5.000` → -5000, `1,5 triệu` / `1tr5` → 1500000, `500k`, `2 tỷ`.
 
 React (`npx shadcn add @vui/currency-input`):
 

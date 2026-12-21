@@ -107,7 +107,7 @@ tien(1234567) // "1.234.567 ₫"
 
 - **Chữ đầu là chữ của tên gọi.** Một chữ: chữ đầu của từ cuối. Hai chữ: họ rồi tên ("NK"). Tên một từ ra một chữ. [Avatar](/components/avatar/) dùng đúng hàm này qua prop `name`.
 - **Tên gọi là từ cuối cùng.** Đúng với gần hết tên người Việt; tên kép ("Minh Khai") vẫn sắp theo "Khai", như sổ điểm ở trường.
-- `cachDay` đếm ngày theo lịch: 23 giờ hôm qua vẫn là "hôm qua" suốt cả hôm nay. Tham số thứ hai là mốc "bây giờ", để test hay máy chủ cố định được.
+- `cachDay` đếm ngày theo lịch: 23 giờ hôm qua vẫn là "hôm qua" suốt cả hôm nay. Tham số thứ hai là mốc "bây giờ", để test hay máy chủ cố định được. Ngày không hợp lệ (`NaN`) cho chuỗi rỗng.
 - `dinhDangNgay` lấy ngày giờ theo múi giờ của máy; số tiền bằng chữ nằm ở [Currency input](/components/currency-input/#đọc-số-thành-chữ).
 - [Combobox](/components/combobox/), [Command](/components/command/), [Tree view](/components/tree/) và mẫu [bảng dữ liệu](/app-screens/) lọc và sắp bằng chính các hàm này.
 
