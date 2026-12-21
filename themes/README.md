@@ -1,0 +1,14 @@
+# Vietnam UI themes
+
+Men Ngọc (light) and Sơn Mài (dark) for editors and terminals. Everything here is generated from the design tokens by `scripts/build-themes.mjs` (mapping in `src/themes/themes.mjs`); change those, not these files. How to install each, with previews: [vui.homielab.com/en/editor-themes](https://vui.homielab.com/en/editor-themes/).
+
+| For | Files | Install |
+| --- | --- | --- |
+| VS Code | [`vscode/`](vscode/) | The **Vietnam UI** extension, on the VS Code Marketplace and Open VSX |
+| Zed | [`zed/`](zed/) | The **Vietnam UI Theme** extension |
+| Neovim 0.9+ | `nvim/colors/vui-men-ngoc.lua`, `vui-son-mai.lua` | Copy to `~/.config/nvim/colors/`, then `:colorscheme vui-son-mai`. With lazy.nvim: add `homielab/vui` and, in its `config`, `vim.opt.rtp:append(plugin.dir .. '/themes/nvim')` |
+| Helix | `helix/vui-men-ngoc.toml`, `vui-son-mai.toml` | Copy to `~/.config/helix/themes/`, then `theme = "vui-son-mai"` in `config.toml` |
+| tmux 3.2+ | `tmux/vui-men-ngoc.conf`, `vui-son-mai.conf` | Copy to `~/.config/tmux/`, then `source-file ~/.config/tmux/vui-son-mai.conf` in `tmux.conf` |
+| Ghostty, Kitty, Alacritty, WezTerm, Windows Terminal, iTerm2 | [`terminal/`](terminal/) | See its README |
+
+Keywords in cinnabar, strings in rice green, numbers in gold, functions in indigo, types in jade. Every syntax colour reaches 7:1 on the editor and on the current line (comments 5.5:1) and 4.5:1 on a selection; `tests/unit/themes.test.mjs` keeps it so.

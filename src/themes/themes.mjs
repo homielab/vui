@@ -624,3 +624,409 @@ export const terminals = {
   }
 }
 
+
+// ── Neovim, Helix, tmux ───────────────────────────────────────────────────
+// Editors in a terminal have no alpha: fills are mixed with the editor
+// background here (the share in 1/255 steps, as an alpha channel has). Same
+// mapping as VS Code and Zed.
+const mix = (fill, share, bg) => {
+  const a = Math.round(share * 255) / 255
+  return '#' + [1, 3, 5].map((i) => Math.round(parseInt(fill.slice(i, i + 2), 16) * a + parseInt(bg.slice(i, i + 2), 16) * (1 - a)).toString(16).padStart(2, '0')).join('')
+}
+
+/** Solid interface colours shared by the Neovim, Helix and tmux themes. */
+export function editorColors(theme) {
+  const t = (n) => tok(theme, n)
+  const s = syntax(theme)
+  const light = theme === 'light'
+  const chrome = t('bg-canvas')
+  const bg = light ? t('bg-raised') : chrome
+  const deep = t('bg-sunken')
+  const line = light ? mix(deep, 0.6, bg) : t('bg-raised')
+  return {
+    bg,
+    fg: t('text-default'),
+    muted: t('text-muted'),
+    // Line numbers and ignored files: quiet, still 4.5:1. Guides are decoration.
+    dim: light ? t('ngoc-600') : t('then-400'),
+    faint: light ? t('ngoc-500') : t('then-500'),
+    line,
+    // Status line, tab line, popups and side panels: the chrome in Men Ngọc; in
+    // Sơn Mài the chrome is the editor's own colour, so they are lit instead.
+    bar: light ? chrome : line,
+    deep,
+    selection: mix(t('primary-default'), SELECTION[theme], bg),
+    search: mix(t('gold'), light ? 0.3 : 0.22, bg),
+    word: mix(t('info-default'), light ? 0.14 : 0.12, bg),
+    border: light ? t('border-default') : t('then-600'),
+    widgetBorder: light ? t('border-default') : t('border-strong'),
+    primary: t('primary-default'),
+    primaryOn: t('primary-on'),
+    primarySoft: t('primary-soft'),
+    gold: t('gold'),
+    // Text on a gold fill: ink in Men Ngọc, the black lacquer in Sơn Mài.
+    goldOn: light ? t('text-default') : bg,
+    // Status as text: the syntax steps of each hue, 7:1 on the editor.
+    error: s.deleted,
+    warning: s.changed,
+    info: s.link,
+    ok: s.inserted
+  }
+}
+
+/** Neovim highlight groups, in order: [group, { fg, bg, sp, bold, italic, underline, undercurl, link }]. */
+export function nvimHighlights(theme) {
+  const c = editorColors(theme)
+  const s = syntax(theme)
+  const tint = (color, a = 0.14) => mix(color, a, c.bg)
+  const link = (to) => ({ link: to })
+  const status = [['Error', c.error], ['Warn', c.warning], ['Info', c.info], ['Hint', c.muted], ['Ok', c.ok]]
+  return [
+    // Editor
+    ['Normal', { fg: c.fg, bg: c.bg }],
+    ['NormalNC', { fg: c.fg, bg: c.bg }],
+    ['NormalFloat', { fg: c.fg, bg: c.bar }],
+    ['FloatBorder', { fg: c.widgetBorder, bg: c.bar }],
+    ['FloatTitle', { fg: c.primary, bg: c.bar, bold: true }],
+    ['Cursor', { fg: c.primaryOn, bg: c.primary }],
+    ['CursorLine', { bg: c.line }],
+    ['CursorColumn', { bg: c.line }],
+    ['ColorColumn', { bg: c.line }],
+    ['LineNr', { fg: c.dim }],
+    ['CursorLineNr', { fg: c.primary, bold: true }],
+    ['SignColumn', { fg: c.dim, bg: c.bg }],
+    ['FoldColumn', { fg: c.dim, bg: c.bg }],
+    ['Folded', { fg: c.muted, bg: c.line }],
+    ['WinSeparator', { fg: c.border }],
+    ['VertSplit', link('WinSeparator')],
+    ['StatusLine', { fg: c.fg, bg: c.bar }],
+    ['StatusLineNC', { fg: c.muted, bg: c.bar }],
+    ['TabLine', { fg: c.muted, bg: c.bar }],
+    ['TabLineFill', { bg: c.bar }],
+    // The seal: the open tab is the editor's colour, its name in bold
+    ['TabLineSel', { fg: c.fg, bg: c.bg, bold: true }],
+    ['WinBar', { fg: c.fg, bg: c.bg, bold: true }],
+    ['WinBarNC', { fg: c.muted, bg: c.bg }],
+    ['Pmenu', { fg: c.fg, bg: c.bar }],
+    ['PmenuSel', { fg: c.fg, bg: c.primarySoft }],
+    ['PmenuSbar', { bg: c.deep }],
+    ['PmenuThumb', { bg: c.faint }],
+    ['WildMenu', link('PmenuSel')],
+    ['Visual', { bg: c.selection }],
+    ['VisualNOS', link('Visual')],
+    ['Search', { fg: c.fg, bg: c.search }],
+    ['CurSearch', { fg: c.goldOn, bg: c.gold, bold: true }],
+    ['IncSearch', link('CurSearch')],
+    ['Substitute', link('CurSearch')],
+    ['MatchParen', { bg: c.search, bold: true }],
+    ['NonText', { fg: c.faint }],
+    ['Whitespace', { fg: c.faint }],
+    ['SpecialKey', { fg: c.faint }],
+    ['EndOfBuffer', { fg: c.faint }],
+    ['Conceal', { fg: c.dim }],
+    ['Directory', { fg: s.function }],
+    ['Title', { fg: s.heading, bold: true }],
+    ['ErrorMsg', { fg: c.error }],
+    ['WarningMsg', { fg: c.warning }],
+    ['MoreMsg', { fg: c.ok }],
+    ['ModeMsg', { fg: c.fg, bold: true }],
+    ['Question', { fg: c.info }],
+    ['QuickFixLine', { bg: c.line, bold: true }],
+    ['SpellBad', { undercurl: true, sp: c.error }],
+    ['SpellCap', { undercurl: true, sp: c.warning }],
+    ['SpellRare', { undercurl: true, sp: c.info }],
+    ['SpellLocal', { undercurl: true, sp: c.ok }],
+    ['DiffAdd', { bg: tint(c.ok) }],
+    ['DiffChange', { bg: tint(c.warning) }],
+    ['DiffDelete', { fg: c.error, bg: tint(c.error) }],
+    ['DiffText', { bg: tint(c.warning, 0.24) }],
+    ['Added', { fg: s.inserted }],
+    ['Changed', { fg: s.changed }],
+    ['Removed', { fg: s.deleted }],
+
+    // Syntax
+    ['Comment', { fg: s.comment, italic: true }],
+    ['SpecialComment', link('Comment')],
+    ['Constant', { fg: s.constant }],
+    ['String', { fg: s.string }],
+    ['Character', link('String')],
+    ['Number', { fg: s.number }],
+    ['Float', link('Number')],
+    ['Boolean', link('Constant')],
+    ['Identifier', { fg: s.variable }],
+    ['Function', { fg: s.function }],
+    ['Statement', { fg: s.keyword }],
+    ['Conditional', link('Statement')],
+    ['Repeat', link('Statement')],
+    ['Label', link('Statement')],
+    ['Keyword', link('Statement')],
+    ['Exception', link('Statement')],
+    ['Operator', { fg: s.operator }],
+    ['PreProc', { fg: s.keyword }],
+    ['Include', link('PreProc')],
+    ['Define', link('PreProc')],
+    ['Macro', link('PreProc')],
+    ['PreCondit', link('PreProc')],
+    ['Type', { fg: s.type }],
+    ['StorageClass', { fg: s.storage }],
+    ['Structure', link('Type')],
+    ['Typedef', link('Type')],
+    ['Special', { fg: s.escape }],
+    ['SpecialChar', link('Special')],
+    ['Tag', { fg: s.tag }],
+    ['Delimiter', { fg: s.punctuation }],
+    ['Debug', { fg: s.escape }],
+    ['Underlined', { fg: s.link, underline: true }],
+    ['Error', { fg: s.invalid }],
+    ['Todo', { fg: c.primary, bold: true }],
+
+    // Treesitter
+    ['@variable', { fg: s.variable }],
+    ['@variable.builtin', { fg: s.constant }],
+    ['@variable.parameter', { fg: s.variable }],
+    ['@variable.member', { fg: s.property }],
+    ['@property', { fg: s.property }],
+    ['@constant', { fg: s.constant }],
+    ['@constant.builtin', { fg: s.constant }],
+    ['@module', { fg: s.type }],
+    ['@label', { fg: s.function }],
+    ['@string', { fg: s.string }],
+    ['@string.regexp', { fg: s.regexp }],
+    ['@string.escape', { fg: s.escape }],
+    ['@string.special', { fg: s.escape }],
+    ['@string.special.symbol', { fg: s.constant }],
+    ['@string.special.url', { fg: s.link, underline: true }],
+    ['@character', { fg: s.string }],
+    ['@number', { fg: s.number }],
+    ['@boolean', { fg: s.constant }],
+    ['@type', { fg: s.type }],
+    ['@type.builtin', { fg: s.type }],
+    ['@attribute', { fg: s.attribute }],
+    ['@function', { fg: s.function }],
+    ['@function.builtin', { fg: s.function }],
+    ['@function.method', { fg: s.function }],
+    ['@constructor', { fg: s.type }],
+    ['@operator', { fg: s.operator }],
+    ['@keyword', { fg: s.keyword }],
+    ['@punctuation.delimiter', { fg: s.punctuation }],
+    ['@punctuation.bracket', { fg: s.punctuation }],
+    ['@punctuation.special', { fg: s.escape }],
+    ['@comment', link('Comment')],
+    ['@tag', { fg: s.tag }],
+    ['@tag.attribute', { fg: s.attribute }],
+    ['@tag.delimiter', { fg: s.punctuation }],
+    ['@markup.heading', { fg: s.heading, bold: true }],
+    ['@markup.strong', { bold: true }],
+    ['@markup.italic', { italic: true }],
+    ['@markup.link', { fg: s.link }],
+    ['@markup.link.url', { fg: s.link, underline: true }],
+    ['@markup.raw', { fg: s.string }],
+    ['@markup.list', { fg: s.keyword }],
+    ['@markup.quote', { fg: s.comment, italic: true }],
+    ['@diff.plus', link('Added')],
+    ['@diff.minus', link('Removed')],
+    ['@diff.delta', link('Changed')],
+
+    // LSP and diagnostics
+    ...status.flatMap(([name, color]) => [
+      [`Diagnostic${name}`, { fg: color }],
+      [`DiagnosticVirtualText${name}`, { fg: color, bg: tint(color, 0.08) }],
+      [`DiagnosticUnderline${name}`, { undercurl: true, sp: color }]
+    ]),
+    ['DiagnosticUnnecessary', { fg: c.muted }],
+    ['LspReferenceText', { bg: c.word }],
+    ['LspReferenceRead', { bg: c.word }],
+    ['LspReferenceWrite', { bg: c.word }],
+    ['LspInlayHint', { fg: c.muted, bg: c.line }],
+    ['LspSignatureActiveParameter', { bold: true, underline: true }],
+
+    // telescope.nvim
+    ['TelescopeNormal', link('NormalFloat')],
+    ['TelescopeBorder', link('FloatBorder')],
+    ['TelescopeTitle', link('FloatTitle')],
+    ['TelescopeSelection', { fg: c.fg, bg: c.primarySoft }],
+    ['TelescopeSelectionCaret', { fg: c.primary, bg: c.primarySoft }],
+    ['TelescopeMatching', { fg: c.primary, bold: true }],
+    ['TelescopePromptPrefix', { fg: c.primary }],
+
+    // gitsigns.nvim
+    ['GitSignsAdd', { fg: c.ok }],
+    ['GitSignsChange', { fg: c.warning }],
+    ['GitSignsDelete', { fg: c.error }],
+    ['GitSignsCurrentLineBlame', { fg: c.dim, italic: true }],
+
+    // nvim-tree.lua
+    ['NvimTreeNormal', { fg: c.fg, bg: c.bar }],
+    ['NvimTreeWinSeparator', { fg: c.border, bg: c.bar }],
+    ['NvimTreeRootFolder', { fg: c.primary, bold: true }],
+    ['NvimTreeFolderName', { fg: s.function }],
+    ['NvimTreeOpenedFolderName', { fg: s.function, bold: true }],
+    ['NvimTreeFolderIcon', { fg: c.muted }],
+    ['NvimTreeIndentMarker', { fg: c.faint }],
+    ['NvimTreeSpecialFile', { fg: s.link, underline: true }],
+    ['NvimTreeGitDirty', { fg: c.warning }],
+    ['NvimTreeGitNew', { fg: c.ok }],
+    ['NvimTreeGitDeleted', { fg: c.error }],
+    ['NvimTreeGitIgnored', { fg: c.dim }]
+  ]
+}
+
+/** colors/<slug>.lua: a Neovim colorscheme. */
+export function nvimColorscheme(theme) {
+  const lua = (spec) =>
+    '{ ' + Object.entries(spec).map(([k, v]) => `${k} = ${typeof v === 'string' ? `'${v}'` : v}`).join(', ') + ' }'
+  return (
+    `-- ${NAMES[theme]}: Vietnam UI (vui) colorscheme for Neovim 0.9 or later.\n` +
+    '-- Generated by scripts/build-themes.mjs from the design tokens; do not edit.\n' +
+    "vim.cmd('highlight clear')\n" +
+    "if vim.fn.exists('syntax_on') == 1 then vim.cmd('syntax reset') end\n" +
+    'vim.o.termguicolors = true\n' +
+    `vim.o.background = '${theme}'\n` +
+    `vim.g.colors_name = '${SLUGS[theme]}'\n\n` +
+    'local hl = vim.api.nvim_set_hl\n' +
+    nvimHighlights(theme).map(([group, spec]) => `hl(0, '${group}', ${lua(spec)})`).join('\n') +
+    '\n\n' +
+    all16(palette(theme)).map((color, i) => `vim.g.terminal_color_${i} = '${color}'`).join('\n') +
+    '\n'
+  )
+}
+
+/** Helix scopes: { scope: { fg, bg, modifiers, underline } }. */
+export function helixScopes(theme) {
+  const c = editorColors(theme)
+  const s = syntax(theme)
+  const fg = (color, modifiers) => (modifiers ? { fg: color, modifiers } : { fg: color })
+  const curl = (color) => ({ underline: { color, style: 'curl' } })
+  return {
+    attribute: fg(s.attribute),
+    type: fg(s.type),
+    constructor: fg(s.type),
+    constant: fg(s.constant),
+    'constant.numeric': fg(s.number),
+    'constant.character.escape': fg(s.escape),
+    string: fg(s.string),
+    'string.regexp': fg(s.regexp),
+    'string.special': fg(s.escape),
+    'string.special.symbol': fg(s.constant),
+    comment: fg(s.comment, ['italic']),
+    variable: fg(s.variable),
+    'variable.builtin': fg(s.constant),
+    'variable.other.member': fg(s.property),
+    label: fg(s.function),
+    punctuation: fg(s.punctuation),
+    'punctuation.special': fg(s.escape),
+    keyword: fg(s.keyword),
+    operator: fg(s.operator),
+    function: fg(s.function),
+    tag: fg(s.tag),
+    namespace: fg(s.type),
+    special: fg(s.escape),
+    'markup.heading': fg(s.heading, ['bold']),
+    'markup.list': fg(s.keyword),
+    'markup.bold': { modifiers: ['bold'] },
+    'markup.italic': { modifiers: ['italic'] },
+    'markup.link.url': { fg: s.link, underline: { style: 'line' } },
+    'markup.link.text': fg(s.link),
+    'markup.quote': fg(s.comment, ['italic']),
+    'markup.raw': fg(s.string),
+    'diff.plus': fg(s.inserted),
+    'diff.minus': fg(s.deleted),
+    'diff.delta': fg(s.changed),
+
+    'ui.background': { bg: c.bg },
+    'ui.text': fg(c.fg),
+    'ui.text.focus': fg(c.primary, ['bold']),
+    'ui.text.inactive': fg(c.muted),
+    'ui.text.directory': fg(s.function),
+    'ui.cursor': { fg: c.primaryOn, bg: c.primary },
+    'ui.cursor.match': { bg: c.search, modifiers: ['bold'] },
+    'ui.selection': { bg: c.selection },
+    'ui.cursorline.primary': { bg: c.line },
+    'ui.cursorcolumn.primary': { bg: c.line },
+    'ui.linenr': fg(c.dim),
+    'ui.linenr.selected': fg(c.primary, ['bold']),
+    'ui.gutter': { bg: c.bg },
+    'ui.statusline': { fg: c.fg, bg: c.bar },
+    'ui.statusline.inactive': { fg: c.muted, bg: c.bar },
+    // The seal: the mode in cinnabar
+    'ui.statusline.normal': { fg: c.primaryOn, bg: c.primary, modifiers: ['bold'] },
+    'ui.statusline.insert': { fg: c.bg, bg: c.ok, modifiers: ['bold'] },
+    'ui.statusline.select': { fg: c.bg, bg: c.warning, modifiers: ['bold'] },
+    'ui.bufferline': { fg: c.muted, bg: c.bar },
+    'ui.bufferline.active': { fg: c.fg, bg: c.bg, modifiers: ['bold'] },
+    'ui.popup': { fg: c.fg, bg: c.bar },
+    'ui.popup.info': { fg: c.fg, bg: c.bar },
+    'ui.help': { fg: c.fg, bg: c.bar },
+    'ui.window': fg(c.border),
+    'ui.menu': { fg: c.fg, bg: c.bar },
+    'ui.menu.selected': { fg: c.fg, bg: c.primarySoft },
+    'ui.menu.scroll': { fg: c.faint, bg: c.deep },
+    'ui.highlight': { bg: c.line },
+    'ui.virtual': fg(c.faint),
+    'ui.virtual.ruler': { bg: c.line },
+    'ui.virtual.inlay-hint': { fg: c.muted, bg: c.line },
+    'ui.virtual.jump-label': fg(c.primary, ['bold']),
+
+    error: fg(c.error),
+    warning: fg(c.warning),
+    info: fg(c.info),
+    hint: fg(c.muted),
+    'diagnostic.error': curl(c.error),
+    'diagnostic.warning': curl(c.warning),
+    'diagnostic.info': curl(c.info),
+    'diagnostic.hint': curl(c.muted),
+    'diagnostic.unnecessary': { modifiers: ['dim'] }
+  }
+}
+
+/** <slug>.toml: a Helix theme. */
+export function helixTheme(theme) {
+  const toml = (v) =>
+    typeof v === 'string'
+      ? `"${v}"`
+      : Array.isArray(v)
+        ? `[${v.map(toml).join(', ')}]`
+        : '{ ' + Object.entries(v).map(([k, x]) => `${k} = ${toml(x)}`).join(', ') + ' }'
+  return (
+    `# ${NAMES[theme]}: Vietnam UI (vui) theme for Helix.\n` +
+    '# Generated by scripts/build-themes.mjs from the design tokens; do not edit.\n' +
+    Object.entries(helixScopes(theme)).map(([scope, spec]) => `"${scope}" = ${toml(spec)}`).join('\n') +
+    '\n'
+  )
+}
+
+/** tmux options: [option, { fg, bg, bold }] for styles, [option, colour] for colours. */
+export function tmuxOptions(theme) {
+  const c = editorColors(theme)
+  return [
+    ['status-style', { fg: c.fg, bg: c.bar }],
+    // The seal: the session name in cinnabar
+    ['status-left-style', { fg: c.primaryOn, bg: c.primary, bold: true }],
+    ['status-right-style', { fg: c.muted, bg: c.bar }],
+    ['window-status-style', { fg: c.muted, bg: c.bar }],
+    ['window-status-current-style', { fg: c.primary, bg: c.bar, bold: true }],
+    ['window-status-activity-style', { fg: c.warning, bg: c.bar }],
+    ['window-status-bell-style', { fg: c.error, bg: c.bar, bold: true }],
+    ['pane-border-style', { fg: c.border }],
+    ['pane-active-border-style', { fg: c.primary }],
+    ['message-style', { fg: c.primaryOn, bg: c.primary }],
+    ['message-command-style', { fg: c.fg, bg: c.bar }],
+    ['mode-style', { fg: c.fg, bg: c.selection }],
+    ['copy-mode-match-style', { fg: c.fg, bg: c.search }],
+    ['copy-mode-current-match-style', { fg: c.goldOn, bg: c.gold, bold: true }],
+    ['display-panes-colour', c.border],
+    ['display-panes-active-colour', c.primary],
+    ['clock-mode-colour', c.primary]
+  ]
+}
+
+/** <slug>.conf: a tmux theme (tmux 3.2 or later), loaded with source-file. */
+export function tmuxTheme(theme) {
+  const style = (v) => (typeof v === 'string' ? v : [`fg=${v.fg}`, v.bg && `bg=${v.bg}`, v.bold && 'bold'].filter(Boolean).join(','))
+  return (
+    `# ${NAMES[theme]}: Vietnam UI (vui) theme for tmux 3.2 or later.\n` +
+    '# Generated by scripts/build-themes.mjs from the design tokens; do not edit.\n' +
+    tmuxOptions(theme).map(([option, value]) => `set -g ${option} "${style(value)}"`).join('\n') +
+    '\nset -g status-left " #S "\n'
+  )
+}

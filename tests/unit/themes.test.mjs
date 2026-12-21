@@ -4,7 +4,7 @@ import { test } from 'node:test'
 
 import { readFile } from 'node:fs/promises'
 
-import { palette, syntax, useTokens, vscodeTheme, zedTheme } from '../../src/themes/themes.mjs'
+import { editorColors, helixScopes, helixTheme, nvimColorscheme, nvimHighlights, palette, syntax, tmuxOptions, tmuxTheme, useTokens, vscodeTheme, zedTheme } from '../../src/themes/themes.mjs'
 import { contrast } from './tokens.test.mjs'
 
 // Paint a #rrggbbaa fill over a solid #rrggbb background.
@@ -204,5 +204,75 @@ for (const theme of ['light', 'dark']) {
       assert.ok(ratio >= 4.5, `${name}: ${ratio.toFixed(2)}`)
     }
     assert.ok(style.players.length >= 8)
+  })
+
+  // Neovim, Helix and tmux have no alpha: every colour is solid, and text is
+  // measured on the background its own group paints.
+  test(`${theme}: Neovim, Helix and tmux use the VS Code editor colours, all solid`, () => {
+    const { colors } = vscodeTheme(theme)
+    const c = editorColors(theme)
+    const editor = colors['editor.background']
+    assert.equal(c.bg, editor)
+    assert.equal(c.fg, colors['editor.foreground'])
+    assert.equal(c.line, over(colors['editor.lineHighlightBackground'], editor))
+    assert.equal(c.selection, over(colors['editor.selectionBackground'], editor))
+    assert.equal(c.dim, colors['editorLineNumber.foreground'])
+    for (const [name, color] of Object.entries(c)) assert.match(color, /^#[0-9a-f]{6}$/, name)
+    for (const text of [nvimColorscheme(theme), helixTheme(theme), tmuxTheme(theme)]) {
+      assert.doesNotMatch(text, /#[0-9a-f]{8}\b|undefined|\[object/)
+    }
+  })
+
+  test(`${theme}: Neovim groups stay readable, syntax 7:1 and 4.5:1 on a selection or a match`, () => {
+    const c = editorColors(theme)
+    const groups = new Map(nvimHighlights(theme))
+    assert.equal(groups.size, nvimHighlights(theme).length, 'a group is defined twice')
+    // Guides, borders and filler are decoration.
+    const decoration = /^(NonText|Whitespace|SpecialKey|EndOfBuffer|WinSeparator|FloatBorder|NvimTreeWinSeparator|NvimTreeIndentMarker)$/
+    const roles = new Set(Object.values(syntax(theme)))
+    for (const [group, spec] of groups) {
+      if (spec.link) {
+        assert.ok(groups.has(spec.link), `${group} links to ${spec.link}, which is not defined`)
+        continue
+      }
+      if (!spec.fg || decoration.test(group)) continue
+      const bg = spec.bg ?? c.bg
+      const ratio = contrast(spec.fg, bg)
+      assert.ok(ratio >= 4.5, `${group} ${spec.fg} on ${bg}: ${ratio.toFixed(2)}`)
+      if (/^@|^(Constant|String|Number|Identifier|Function|Statement|Operator|PreProc|Type|StorageClass|Special|Tag|Delimiter)$/.test(group)) {
+        assert.ok(roles.has(spec.fg), `${group} ${spec.fg} is not a syntax colour`)
+      }
+    }
+    for (const fill of ['Visual', 'Search', 'MatchParen', 'LspReferenceText', 'DiffAdd', 'DiffChange', 'DiffDelete', 'DiffText']) {
+      const bg = groups.get(fill).bg
+      for (const [role, color] of Object.entries(syntax(theme))) {
+        const ratio = contrast(color, bg)
+        assert.ok(ratio >= 4.5, `${role} ${color} on ${fill} ${bg}: ${ratio.toFixed(2)}`)
+      }
+    }
+    assert.ok(contrast(groups.get('Visual').bg, c.bg) >= 1.5)
+    assert.ok(contrast(groups.get('Search').bg, c.bg) >= 1.2)
+  })
+
+  test(`${theme}: Helix scopes and tmux styles stay readable`, () => {
+    const c = editorColors(theme)
+    const scopes = helixScopes(theme)
+    for (const [scope, spec] of Object.entries(scopes)) {
+      if (!spec.fg || /^ui\.(virtual$|window|menu\.scroll)/.test(scope)) continue
+      const bg = spec.bg ?? c.bg
+      const ratio = contrast(spec.fg, bg)
+      assert.ok(ratio >= 4.5, `${scope} ${spec.fg} on ${bg}: ${ratio.toFixed(2)}`)
+    }
+    for (const fill of ['ui.selection', 'ui.cursor.match', 'ui.cursorline.primary']) {
+      for (const [role, color] of Object.entries(syntax(theme))) {
+        const ratio = contrast(color, scopes[fill].bg)
+        assert.ok(ratio >= 4.5, `${role} ${color} on ${fill}: ${ratio.toFixed(2)}`)
+      }
+    }
+    for (const [option, value] of tmuxOptions(theme)) {
+      if (typeof value === 'string' || !value.bg) continue
+      const ratio = contrast(value.fg, value.bg)
+      assert.ok(ratio >= 4.5, `${option} ${value.fg} on ${value.bg}: ${ratio.toFixed(2)}`)
+    }
   })
 }

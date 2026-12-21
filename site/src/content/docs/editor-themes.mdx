@@ -1,11 +1,11 @@
 ---
 title: "VS Code, Zed và Terminal"
-description: "Theme Men Ngọc và Sơn Mài cho VS Code, Zed, Ghostty, Kitty, Alacritty, WezTerm, Windows Terminal và iTerm2."
+description: "Theme Men Ngọc và Sơn Mài cho VS Code, Zed, Neovim, Helix, tmux, Ghostty, Kitty, Alacritty, WezTerm, Windows Terminal và iTerm2."
 ---
 
 import ThemePreview from '../../components/ThemePreview.astro'
 
-Hai theme cho VS Code, Zed và sáu terminal, sinh từ chính token của Vietnam UI. Từ khoá đỏ son, chuỗi xanh lúa, số vàng, hàm chàm, kiểu ngọc bích; tab đang mở có vạch đỏ son như con dấu. Mọi màu cú pháp đạt 7:1 trên nền editor và trên dòng hiện tại (chú thích 5.5:1), và vẫn đạt 4.5:1 trên vùng chọn.
+Hai theme cho VS Code, Zed, Neovim, Helix, tmux và sáu terminal, sinh từ chính token của Vietnam UI. Từ khoá đỏ son, chuỗi xanh lúa, số vàng, hàm chàm, kiểu ngọc bích; tab đang mở có vạch đỏ son như con dấu. Mọi màu cú pháp đạt 7:1 trên nền editor và trên dòng hiện tại (chú thích 5.5:1), và vẫn đạt 4.5:1 trên vùng chọn.
 
 ## Vietnam UI Men Ngọc
 
@@ -45,6 +45,57 @@ Cài [**Vietnam UI Theme**](https://zed.dev/extensions?query=vietnam-ui-theme) t
     "dark": "Vietnam UI Sơn Mài"
   }
 }
+```
+
+## Neovim
+
+Hai colorscheme `vui-son-mai` và `vui-men-ngoc` cho Neovim 0.9 trở lên: các nhóm highlight chuẩn, Treesitter, LSP diagnostics, cùng telescope.nvim, gitsigns.nvim và nvim-tree.lua. File nằm ở `themes/nvim/colors/`. Với [lazy.nvim](https://lazy.folke.io), thêm repo rồi đưa thư mục `themes/nvim` của nó vào runtime path:
+
+```lua title="lua/plugins/vui.lua"
+return {
+  'homielab/vui',
+  lazy = false,
+  priority = 1000,
+  config = function(plugin)
+    vim.opt.rtp:append(plugin.dir .. '/themes/nvim')
+    vim.cmd.colorscheme('vui-son-mai') -- hoặc 'vui-men-ngoc'
+  end,
+}
+```
+
+Hoặc chép hai file, rồi `:colorscheme vui-son-mai`:
+
+```sh
+mkdir -p ~/.config/nvim/colors
+curl -o ~/.config/nvim/colors/vui-son-mai.lua https://raw.githubusercontent.com/homielab/vui/main/themes/nvim/colors/vui-son-mai.lua
+curl -o ~/.config/nvim/colors/vui-men-ngoc.lua https://raw.githubusercontent.com/homielab/vui/main/themes/nvim/colors/vui-men-ngoc.lua
+```
+
+## Helix
+
+Chép các file trong `themes/helix/` vào thư mục themes của Helix và ghi tên theme vào config, hoặc thử trước bằng `:theme vui-son-mai`:
+
+```sh
+mkdir -p ~/.config/helix/themes
+curl -o ~/.config/helix/themes/vui-son-mai.toml https://raw.githubusercontent.com/homielab/vui/main/themes/helix/vui-son-mai.toml
+curl -o ~/.config/helix/themes/vui-men-ngoc.toml https://raw.githubusercontent.com/homielab/vui/main/themes/helix/vui-men-ngoc.toml
+```
+
+```toml title="~/.config/helix/config.toml"
+theme = "vui-son-mai"
+```
+
+## tmux
+
+Cho tmux 3.2 trở lên: thanh trạng thái, viền pane, thông báo và copy mode, tên session nằm trên nền đỏ son như con triện. File nằm ở `themes/tmux/`. Chép một file rồi nạp từ config; `tmux source-file ~/.config/tmux/tmux.conf` áp dụng cho server đang chạy:
+
+```sh
+mkdir -p ~/.config/tmux
+curl -o ~/.config/tmux/vui-son-mai.conf https://raw.githubusercontent.com/homielab/vui/main/themes/tmux/vui-son-mai.conf
+```
+
+```sh title="~/.config/tmux/tmux.conf"
+source-file ~/.config/tmux/vui-son-mai.conf
 ```
 
 ## Terminal

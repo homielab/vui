@@ -4,11 +4,14 @@
 //   themes/zed/                   Zed extension: extension.toml + themes/vietnam-ui.json
 //   themes/terminal/<app>/…       Ghostty, Kitty, Alacritty, WezTerm,
 //                                 Windows Terminal, iTerm2
+//   themes/nvim/colors/*.lua      Neovim colorschemes
+//   themes/helix/*.toml           Helix themes
+//   themes/tmux/*.conf            tmux themes
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { SLUGS, palette, terminals, useTokens, vscodeTheme, zedTheme } from '../src/themes/themes.mjs'
+import { SLUGS, helixTheme, nvimColorscheme, palette, terminals, tmuxTheme, useTokens, vscodeTheme, zedTheme } from '../src/themes/themes.mjs'
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 useTokens(JSON.parse(await readFile(path.join(root, 'dist/tokens.json'), 'utf8')))
@@ -19,6 +22,16 @@ for (const theme of ['light', 'dark']) {
   await mkdir(path.dirname(vscode), { recursive: true })
   await writeFile(vscode, JSON.stringify(vscodeTheme(theme), null, 2) + '\n')
   count++
+  for (const [file, text] of [
+    [`nvim/colors/${SLUGS[theme]}.lua`, nvimColorscheme(theme)],
+    [`helix/${SLUGS[theme]}.toml`, helixTheme(theme)],
+    [`tmux/${SLUGS[theme]}.conf`, tmuxTheme(theme)]
+  ]) {
+    const out = path.join(root, 'themes', file)
+    await mkdir(path.dirname(out), { recursive: true })
+    await writeFile(out, text)
+    count++
+  }
   const p = palette(theme)
   for (const make of Object.values(terminals)) {
     const { file, text } = make(theme, p)

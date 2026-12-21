@@ -1,11 +1,11 @@
 ---
 title: "VS Code, Zed and terminals"
-description: "Men Ngọc and Sơn Mài for VS Code, Zed, Ghostty, Kitty, Alacritty, WezTerm, Windows Terminal and iTerm2."
+description: "Men Ngọc and Sơn Mài for VS Code, Zed, Neovim, Helix, tmux, Ghostty, Kitty, Alacritty, WezTerm, Windows Terminal and iTerm2."
 ---
 
 import ThemePreview from '../../../components/ThemePreview.astro'
 
-Two themes for VS Code, Zed and six terminals, generated from Vietnam UI tokens. Keywords in cinnabar, strings in rice green, numbers in gold, functions in indigo, types in jade; the active tab carries a cinnabar stripe like a seal. Every syntax colour reaches 7:1 on the editor and on the current line (comments 5.5:1), and stays at 4.5:1 on a selection.
+Two themes for VS Code, Zed, Neovim, Helix, tmux and six terminals, generated from Vietnam UI tokens. Keywords in cinnabar, strings in rice green, numbers in gold, functions in indigo, types in jade; the active tab carries a cinnabar stripe like a seal. Every syntax colour reaches 7:1 on the editor and on the current line (comments 5.5:1), and stays at 4.5:1 on a selection.
 
 ## Vietnam UI Men Ngọc
 
@@ -45,6 +45,57 @@ Install [**Vietnam UI Theme**](https://zed.dev/extensions?query=vietnam-ui-theme
     "dark": "Vietnam UI Sơn Mài"
   }
 }
+```
+
+## Neovim
+
+Two colorschemes, `vui-son-mai` and `vui-men-ngoc`, for Neovim 0.9 or later: the standard highlight groups, Treesitter, LSP diagnostics, and telescope.nvim, gitsigns.nvim and nvim-tree.lua. The files are in `themes/nvim/colors/`. With [lazy.nvim](https://lazy.folke.io), add the repository and put its `themes/nvim` folder on the runtime path:
+
+```lua title="lua/plugins/vui.lua"
+return {
+  'homielab/vui',
+  lazy = false,
+  priority = 1000,
+  config = function(plugin)
+    vim.opt.rtp:append(plugin.dir .. '/themes/nvim')
+    vim.cmd.colorscheme('vui-son-mai') -- or 'vui-men-ngoc'
+  end,
+}
+```
+
+Or copy the two files, then `:colorscheme vui-son-mai`:
+
+```sh
+mkdir -p ~/.config/nvim/colors
+curl -o ~/.config/nvim/colors/vui-son-mai.lua https://raw.githubusercontent.com/homielab/vui/main/themes/nvim/colors/vui-son-mai.lua
+curl -o ~/.config/nvim/colors/vui-men-ngoc.lua https://raw.githubusercontent.com/homielab/vui/main/themes/nvim/colors/vui-men-ngoc.lua
+```
+
+## Helix
+
+Copy the files in `themes/helix/` to Helix's themes folder and name one in the config, or try it first with `:theme vui-son-mai`:
+
+```sh
+mkdir -p ~/.config/helix/themes
+curl -o ~/.config/helix/themes/vui-son-mai.toml https://raw.githubusercontent.com/homielab/vui/main/themes/helix/vui-son-mai.toml
+curl -o ~/.config/helix/themes/vui-men-ngoc.toml https://raw.githubusercontent.com/homielab/vui/main/themes/helix/vui-men-ngoc.toml
+```
+
+```toml title="~/.config/helix/config.toml"
+theme = "vui-son-mai"
+```
+
+## tmux
+
+For tmux 3.2 or later: status line, pane borders, messages and copy mode, with the session name on cinnabar like a seal. The files are in `themes/tmux/`. Copy one and load it from your config; `tmux source-file ~/.config/tmux/tmux.conf` applies it to a running server:
+
+```sh
+mkdir -p ~/.config/tmux
+curl -o ~/.config/tmux/vui-son-mai.conf https://raw.githubusercontent.com/homielab/vui/main/themes/tmux/vui-son-mai.conf
+```
+
+```sh title="~/.config/tmux/tmux.conf"
+source-file ~/.config/tmux/vui-son-mai.conf
 ```
 
 ## Terminal
