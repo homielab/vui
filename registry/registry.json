@@ -493,7 +493,7 @@
       "name": "lunar",
       "type": "registry:lib",
       "title": "Lunar calendar",
-      "description": "The Vietnamese lunar calendar (UTC+7, Hồ Ngọc Đức's algorithm): toLunar, fromLunar, lunarYearName, lunarMonthName, holidays(year) for Vietnam's solar and lunar holidays, zodiac, lunarYearOf, tuoiMu and nextAnniversary for ages and death anniversaries.",
+      "description": "The Vietnamese lunar calendar (UTC+7, Hồ Ngọc Đức's algorithm): toLunar, fromLunar, lunarYearName, lunarMonthName, holidays(year) for Vietnam's solar and lunar holidays, dayName and lunarMonthCanChi for the can chi of a day and a month, lunarMonthDays (30 or 29), solarTermOn for the 24 solar terms, zodiac, lunarYearOf, tuoiMu and nextAnniversary for ages and death anniversaries.",
       "files": [
         {
           "path": "registry/vui/lib/lunar.ts",
@@ -750,6 +750,22 @@
       ],
       "registryDependencies": [
         "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "lich-bloc",
+      "type": "registry:ui",
+      "title": "Lịch bloc",
+      "description": "One sheet of the tear-off wall calendar: the solar day with its lunar date, 30- or 29-day month, can chi of the day, month and year, the solar term and the holiday's name; optional buttons to turn the day.",
+      "files": [
+        {
+          "path": "registry/vui/ui/lich-bloc.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib",
+        "@vui/lunar"
       ]
     },
     {

@@ -99,6 +99,35 @@ Phiếu bé ngoan: the kindergarten merit card (title, flower, the child's name 
 
 Flowers: `be-ngoan` (smiling rainbow flower), `cuc`, `huong-duong`, `sen`. Tone: gold (default) or `data-tone="sen"`; own colours via `--vui-merit-tone` (3:1 on the paper), `--vui-merit-frame`, `--vui-merit-ray`. Fonts are not bundled: load Oswald 700, Great Vibes 400 and Nunito 700 (Fontsource, Vietnamese + Latin subsets) or override `--vui-merit-font-title` / `-name` / `-note`. React: `<MeritCard name='Vũ Minh Ngọc' note='Chúc mừng bé ngoan nhất tuần 6' flower='sen' tone='sen' />`.
 
+## Lịch bloc
+
+One sheet of the tear-off wall calendar: a day with its lunar date. Sizes follow the sheet's width (cqi, at most 15rem); both themes.
+
+```html
+<div class="vui-lich-bloc" data-red>
+  <div class="vui-lich-bloc-sheet" role="img" aria-label="Thứ Ba, 17 tháng 2, 2026, Tết Nguyên đán, mùng 1 tháng Giêng (đủ) năm Bính Ngọ, Ngày Nhâm Tuất, Tháng Canh Dần">
+    <div class="vui-lich-bloc-head"><span>Tháng 2</span><span>2026</span></div>
+    <div class="vui-lich-bloc-day">17</div>
+    <div class="vui-lich-bloc-weekday">Thứ Ba</div>
+    <div class="vui-lich-bloc-holiday">Tết Nguyên đán</div>
+    <div class="vui-lich-bloc-lunar">
+      <div class="vui-lich-bloc-lunar-day"><span class="vui-lich-bloc-lunar-number">1</span><span class="vui-lich-bloc-lunar-month">Tháng Giêng (đủ)</span></div>
+      <ul class="vui-lich-bloc-canchi"><li>Ngày Nhâm Tuất</li><li>Tháng Canh Dần</li><li>Năm Bính Ngọ</li></ul>
+    </div>
+    <!-- only on the day a solar term begins: <div class="vui-lich-bloc-term">Tiết Vũ thủy</div> -->
+  </div>
+</div>
+```
+
+React (`npx shadcn add @vui/lich-bloc`): `<LichBloc date={new Date(2026, 1, 17)} />`, `<LichBloc defaultDate={day} navigation onDateChange={setDay} />`; `holidays` (`true` by default = Vietnam's, or `{ date, name }[]`, or `false`), `locale` (`'vi'`, else English words), `labels`.
+
+- Never type the lunar day, can chi or solar term by hand: compute them with `lunar.ts` (`toLunar`, `dayName`, `lunarMonthCanChi`, `lunarMonthDays`, `lunarYearName`, `solarTermOn`), or render `LichBloc` to markup.
+- The sheet is one image: its `aria-label` holds the solar date, the holiday, the lunar date, the can chi names and the solar term. The words inside are not read again.
+- `data-red` (Sunday or holiday) prints the day in cinnabar; the weekday line and the holiday's name carry the meaning, not the colour.
+- A leap month says "nhuận" and takes the can chi of the month it repeats. `(đủ)` = 30 days, `(thiếu)` = 29.
+- No lucky hours (giờ hoàng đạo), no good or bad days: do not add them, they cannot be checked.
+- `navigation` adds previous / today / next buttons in `.vui-lich-bloc-nav`; the new day is announced, and nothing moves with reduced motion.
+
 ## Divider
 
 ```html

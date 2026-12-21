@@ -21,6 +21,7 @@ import { Tag } from '../../registry/vui/ui/tag'
 import { LunarYear, ZODIAC_ANIMALS, ZodiacIcon } from '../../registry/vui/ui/zodiac'
 import { HoaGiap, HoaGiapPicker, hoaGiapStart } from '../../registry/vui/ui/hoa-giap'
 import { Calendar } from '../../registry/vui/ui/calendar'
+import { LichBloc } from '../../registry/vui/ui/lich-bloc'
 import { Checkbox } from '../../registry/vui/ui/checkbox'
 import { CurrencyInput } from '../../registry/vui/ui/currency-input'
 import { DatePicker } from '../../registry/vui/ui/date-picker'
@@ -1689,4 +1690,68 @@ test('AddressSelect: wards that fail to load say so with a retry button; a retry
   await until(() => ward.value === 'Phường Hoàn Kiếm', 'the chosen ward shown once its list arrives')
   expect(host.querySelector('.vui-address-failed')).toBeNull()
   expect(ward.disabled).toBe(false)
+})
+
+test('LichBloc: one name reads the whole day; red days say why in words; buttons turn the sheet and announce it', async () => {
+  const seen: Date[] = []
+  const view = await mount(<LichBloc defaultDate={new Date(2026, 1, 16)} navigation onDateChange={(d) => seen.push(d)} />)
+  const root = view.querySelector('.vui-lich-bloc')!
+  const sheet = () => view.querySelector('.vui-lich-bloc-sheet')!
+  const name = () => sheet().getAttribute('aria-label')!
+  const live = view.querySelector('[aria-live]')!
+
+  // 16 February 2026, a Monday: the 29th and last day of the twelfth month of Ất Tỵ
+  expect(sheet().getAttribute('role')).toBe('img')
+  for (const part of ['16', '2026', '29', 'Chạp', 'thiếu', 'Ất Tỵ', 'Tân Dậu', 'Giao thừa']) expect(name()).toContain(part)
+  expect(sheet().querySelector('.vui-lich-bloc-lunar-number')!.textContent).toBe('29')
+  // Nothing is announced or animated before a turn
+  expect(live.textContent).toBe('')
+  expect(root.hasAttribute('data-turn')).toBe(false)
+
+  const [previous, , next] = [...view.querySelectorAll('.vui-lich-bloc-nav button')] as HTMLButtonElement[]
+  expect(next.getAttribute('aria-label')).toBe('Ngày sau')
+  await focus(next)
+  await press('Enter')
+  // Tết: a Tuesday, red because it is a holiday, and the holiday is named on the sheet and in the name
+  expect(root.hasAttribute('data-red')).toBe(true)
+  expect(root.getAttribute('data-turn')).toBe('next')
+  expect(sheet().querySelector('.vui-lich-bloc-day')!.textContent).toBe('17')
+  expect(sheet().querySelector('.vui-lich-bloc-holiday')!.textContent).toContain('Tết')
+  for (const part of ['mùng 1', 'Giêng', 'đủ', 'Bính Ngọ', 'Nhâm Tuất', 'Canh Dần', 'Tết']) expect(name()).toContain(part)
+  expect(live.textContent).toBe(name())
+  expect(seen.map((d) => d.getDate())).toEqual([17])
+  expect(document.activeElement).toBe(next)
+
+  await click(previous)
+  await click(previous)
+  // Sunday 15 February: red with no holiday, and the weekday says so
+  expect(root.getAttribute('data-turn')).toBe('previous')
+  expect(root.hasAttribute('data-red')).toBe(true)
+  expect(sheet().querySelector('.vui-lich-bloc-holiday')).toBeNull()
+  expect(sheet().querySelector('.vui-lich-bloc-weekday')!.textContent!.toLowerCase()).toContain('chủ nhật')
+})
+
+test('LichBloc: a leap month and a solar term are on the sheet; controlled, with own holidays and English words', async () => {
+  const view = await mount(
+    <>
+      <LichBloc date={new Date(2025, 6, 25)} />
+      <LichBloc date={new Date(2026, 11, 22)} locale='en' holidays={[{ date: new Date(2026, 11, 22, 9), name: 'Clan meeting' }]} />
+      <LichBloc date={new Date(2026, 11, 21)} holidays={false} />
+    </>
+  )
+  const [leap, term, plain] = [...view.querySelectorAll('.vui-lich-bloc')]
+  expect(leap.querySelector('.vui-lich-bloc-lunar-month')!.textContent).toBe('Tháng Sáu nhuận (thiếu)')
+  expect(leap.querySelector('.vui-lich-bloc-term')).toBeNull()
+  expect(leap.querySelector('.vui-lich-bloc-nav')).toBeNull()
+
+  expect(term.querySelector('.vui-lich-bloc-term')!.textContent).toBe('Winter solstice (Đông chí)')
+  expect(term.querySelector('.vui-lich-bloc-holiday')!.textContent).toBe('Clan meeting')
+  expect(term.hasAttribute('data-red')).toBe(true)
+  const name = term.querySelector('[role="img"]')!.getAttribute('aria-label')!
+  for (const part of ['December', 'Clan meeting', 'lunar day 14 of month 11', 'Bính Ngọ', 'Winter solstice']) expect(name).toContain(part)
+
+  // An ordinary Monday: black, no holiday line, no term
+  expect(plain.hasAttribute('data-red')).toBe(false)
+  expect(plain.querySelector('.vui-lich-bloc-holiday')).toBeNull()
+  expect(plain.querySelector('.vui-lich-bloc-term')).toBeNull()
 })

@@ -1,0 +1,76 @@
+---
+title: "Lịch bloc"
+description: "Một tờ lịch xé treo tường: ngày dương, ngày âm, tháng đủ hay thiếu, can chi của ngày, tháng, năm, tiết khí và tên ngày lễ."
+---
+
+import OriginPhoto from '../../../components/OriginPhoto.astro'
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+import ReactDemo from '../../../components/ReactDemo.astro'
+import LichBlocDemo from '../../../demos/lich-bloc.tsx'
+import { lichBlocMarkup } from '../../../lich-bloc-example.tsx'
+
+Nhà nào cũng từng có một cuốn lịch bloc treo trên tường: dày bằng cả năm, mỗi sáng xé một tờ. Tờ lịch nói đủ một ngày theo hai cách tính: số ngày dương thật to ở giữa, đỏ vào Chủ nhật và ngày lễ; bên dưới là ngày âm, tháng âm đủ hay thiếu, và tên can chi của ngày, tháng, năm. Bà xem tờ lịch để biết hôm nào rằm, hôm nào giỗ; cháu xem để đếm còn mấy tờ nữa tới Tết.
+
+<OriginPhoto
+  src='/origins/lich-bloc.webp'
+  width={480}
+  height={640}
+  maxWidth='16rem'
+  alt='Cuốn lịch bloc năm Kỷ Hợi 2019 còn bọc nilon, treo dưới tấm bìa đỏ in chữ Chúc mừng năm mới'
+  credit='Ảnh: thành viên Wikipedia tiếng Việt "Đói ăn - khát uống - có bệnh chữa - sai sửa", public domain, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:L%E1%BB%8Bch_treo_t%C6%B0%E1%BB%9Dng_2019.JPG'
+/>
+
+Lịch bloc giữ lại đúng những thứ ấy trên một tờ. Dải đỏ son ở mép trên là gáy lịch, mép dưới của nó lượn theo hàng lỗ xé; hai nét kẻ dưới chân tờ là những tờ còn lại của cuốn lịch. Phần cách điệu: tờ lịch thật còn in giờ hoàng đạo, ngày tốt xấu và một câu danh ngôn; ở đây không có, vì đó không phải thứ tính ra được từ thiên văn. Góc tờ là góc đầu đao của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component).
+
+<ReactDemo name="lich-bloc">
+  <LichBlocDemo client:visible />
+</ReactDemo>
+
+Bấm **›** một lần: tờ 29 tháng Chạp được xé đi, lộ ra mùng 1 Tết Bính Ngọ.
+
+## HTML thuần
+
+Một tờ cho một ngày, không cần script. Số ngày, can chi và tiết khí trong ví dụ do `lunar.ts` tính lúc dựng trang.
+
+<Preview code={lichBlocMarkup('2026-02-17')} />
+
+### Tháng nhuận, tiết khí
+
+Tháng nhuận ghi rõ "nhuận" và mang tên can chi của tháng nó lặp lại. Tiết khí chỉ hiện vào ngày tiết ấy bắt đầu.
+
+<Preview code={`<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1.5rem; inline-size: 100%">
+${lichBlocMarkup('2025-07-25')}
+${lichBlocMarkup('2026-12-22')}
+</div>`} />
+
+## Hướng dẫn
+
+- Cả tờ là một hình: `role="img"` với `aria-label` đọc đủ ngày dương, tên ngày lễ, ngày âm, can chi và tiết khí trong một câu. Chữ trên tờ không được đọc lại lần nữa.
+- `data-red` trên `.vui-lich-bloc` in số ngày màu son, cho Chủ nhật và ngày lễ. Màu không phải tín hiệu duy nhất: dòng thứ ghi "Chủ nhật", ngày lễ có tên ngay dưới.
+- Mọi cỡ chữ theo bề rộng của tờ (`cqi`); tờ rộng tối đa 15rem, đặt `max-inline-size` để đổi. Chữ nhỏ không xuống dưới 12px.
+- Ngày âm tính theo giờ Việt Nam (UTC+7). Tiết khí tính từ vị trí Mặt Trời, sai số vài phút: tiết bắt đầu sát nửa đêm có thể lệch một ngày so với lịch in.
+- Không có giờ hoàng đạo hay ngày tốt xấu, và đừng tự thêm: không có nguồn nào kiểm chứng được.
+- Cần cả tháng thì dùng [Calendar](/components/calendar/); đếm ngược tới một ngày thì dùng [Countdown](/components/countdown/).
+
+## React
+
+```tsx
+import { LichBloc } from '@/components/ui/lich-bloc'
+
+<LichBloc date={new Date(2026, 1, 17)} />
+<LichBloc defaultDate={new Date(2026, 1, 16)} navigation onDateChange={setDate} />
+<LichBloc date={date} holidays={[{ date: new Date(2026, 3, 2), name: 'Giỗ cụ Phúc' }]} />
+<LichBloc date={date} locale='en' />
+```
+
+- `date` (controlled) hoặc `defaultDate`; bỏ cả hai thì là hôm nay. Dựng trên server thì truyền ngày vào, vì "hôm nay" của server và của người xem có thể khác nhau.
+- `holidays`: mặc định `true`, ngày lễ Việt Nam như [Calendar](/components/calendar/); một mảng `{ date, name }` cho ngày của riêng bạn (ngày giỗ, ngày họp họ); `false` để tắt.
+- `navigation` thêm ba nút dưới tờ: ngày trước, hôm nay, ngày sau. Nút dùng được bằng bàn phím; mỗi lần lật, ngày mới được đọc lên (`aria-live`). Bật giảm chuyển động thì tờ đổi tại chỗ.
+- `locale` cho thứ và ngày đầy đủ; khác `vi` thì chữ trên tờ là tiếng Anh, tên can chi và tiết khí vẫn giữ tiếng Việt. `labels` đổi từng chữ.
+- Các hàm trong `@/lib/lunar`: `dayName(date)`, `lunarMonthCanChi(lunar)`, `lunarMonthDays(date)`, `solarTermOn(date)`.
+
+Cài: `npx shadcn add @vui/lich-bloc`. Xem [React](/react/).
+
+<PropsTable name="lich-bloc" />

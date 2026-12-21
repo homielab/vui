@@ -1,0 +1,171 @@
+/* @requires _shared button */
+  /* Lịch bloc: one sheet of the tear-off wall calendar, a day with its lunar date.
+     Sizes follow the sheet's width (cqi). The sheet is one image with the whole day in its name:
+     <div class="vui-lich-bloc" data-red>
+       <div class="vui-lich-bloc-sheet" role="img" aria-label="Thứ Ba, 17 tháng 2, 2026, Tết Nguyên đán, mùng 1 tháng Giêng (đủ) năm Bính Ngọ, …">
+         <div class="vui-lich-bloc-head"><span>Tháng 2</span><span>2026</span></div>
+         <div class="vui-lich-bloc-day">17</div>
+         <div class="vui-lich-bloc-weekday">Thứ Ba</div>
+         <div class="vui-lich-bloc-holiday">Tết Nguyên đán</div>
+         <div class="vui-lich-bloc-lunar">
+           <div class="vui-lich-bloc-lunar-day"><span class="vui-lich-bloc-lunar-number">1</span><span class="vui-lich-bloc-lunar-month">Tháng Giêng (đủ)</span></div>
+           <ul class="vui-lich-bloc-canchi"><li>Ngày Nhâm Tuất</li><li>Tháng Canh Dần</li><li>Năm Bính Ngọ</li></ul>
+         </div>
+         <div class="vui-lich-bloc-term">Tiết Vũ thủy</div>
+       </div>
+     </div>
+     data-red (a Sunday or a holiday) prints the day in cinnabar; the weekday and the holiday's
+     name say why. Buttons to turn the sheet go in .vui-lich-bloc-nav after the sheet. */
+  .vui-lich-bloc {
+    container-type: inline-size;
+    display: grid;
+    gap: var(--vui-space-3);
+    inline-size: 100%;
+    max-inline-size: 15rem;
+  }
+  .vui-lich-bloc-sheet {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    padding-block-end: 5cqi;
+    border: 1px solid var(--vui-color-border-default);
+    border-radius: var(--vui-mai-radius-lg);
+    background: var(--vui-color-bg-raised);
+    color: var(--vui-color-text-default);
+    text-align: center;
+    /* The sheets still on the block, under this one */
+    box-shadow:
+      0 3px 0 -1px var(--vui-color-bg-raised),
+      0 3px 0 0 var(--vui-color-border-default),
+      0 6px 0 -2px var(--vui-color-bg-raised),
+      0 6px 0 -1px var(--vui-color-border-default);
+    margin-block-end: 6px;
+  }
+  /* The binding: a cinnabar band, its lower edge bitten by the tear-off holes */
+  .vui-lich-bloc-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 4cqi;
+    box-sizing: border-box;
+    inline-size: 100%;
+    padding: 3.5cqi 7cqi 6cqi;
+    background: var(--vui-color-primary-default);
+    color: var(--vui-color-primary-on);
+    font-size: max(0.75rem, 6cqi);
+    font-weight: var(--vui-font-weight-semibold);
+    line-height: 1.3;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    -webkit-mask: radial-gradient(circle at 50% 100%, transparent 1.3cqi, black 1.5cqi) 50% 0 / 6.25cqi 100% repeat-x;
+    mask: radial-gradient(circle at 50% 100%, transparent 1.3cqi, black 1.5cqi) 50% 0 / 6.25cqi 100% repeat-x;
+  }
+  .vui-lich-bloc-day {
+    margin-block-start: 1cqi;
+    font-family: var(--vui-font-family-display);
+    font-size: 46cqi;
+    font-weight: var(--vui-font-weight-bold);
+    font-variant-numeric: lining-nums;
+    line-height: 1.05;
+  }
+  .vui-lich-bloc[data-red] .vui-lich-bloc-day,
+  .vui-lich-bloc[data-red] .vui-lich-bloc-weekday,
+  .vui-lich-bloc-holiday {
+    color: var(--vui-color-primary-default);
+  }
+  .vui-lich-bloc-weekday {
+    font-size: max(0.8125rem, 7.5cqi);
+    font-weight: var(--vui-font-weight-semibold);
+    line-height: 1.3;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .vui-lich-bloc-holiday {
+    padding-inline: 6cqi;
+    font-size: max(0.75rem, 5.5cqi);
+    font-weight: var(--vui-font-weight-semibold);
+    line-height: 1.35;
+  }
+  .vui-lich-bloc-lunar {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 5cqi;
+    box-sizing: border-box;
+    inline-size: calc(100% - 12cqi);
+    margin-block-start: 4cqi;
+    padding-block-start: 4cqi;
+    border-block-start: 1px solid var(--vui-color-border-default);
+    font-size: max(0.75rem, 5cqi);
+    line-height: 1.4;
+    text-align: start;
+  }
+  .vui-lich-bloc-lunar-day {
+    display: grid;
+    justify-items: center;
+    padding-inline-end: 5cqi;
+    border-inline-end: 1px solid var(--vui-color-border-default);
+    text-align: center;
+  }
+  .vui-lich-bloc-lunar-number {
+    font-family: var(--vui-font-family-display);
+    font-size: 17cqi;
+    font-weight: var(--vui-font-weight-semibold);
+    font-variant-numeric: lining-nums;
+    line-height: 1.1;
+  }
+  .vui-lich-bloc-lunar-month {
+    max-inline-size: 34cqi;
+  }
+  .vui-lich-bloc-canchi {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--vui-color-text-muted);
+  }
+  .vui-lich-bloc-term {
+    margin-block-start: 3cqi;
+    padding-inline: 6cqi;
+    font-size: max(0.75rem, 5cqi);
+    font-weight: var(--vui-font-weight-semibold);
+    line-height: 1.4;
+  }
+  .vui-lich-bloc-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--vui-space-2);
+  }
+  /* Turning: the next sheet shows as the old one is torn off; the day before comes back down */
+  .vui-lich-bloc[data-turn] .vui-lich-bloc-sheet > :not(.vui-lich-bloc-head) {
+    animation: vui-lich-bloc-turn var(--vui-duration-normal) ease-out;
+  }
+  .vui-lich-bloc[data-turn='previous'] .vui-lich-bloc-sheet > :not(.vui-lich-bloc-head) {
+    animation-name: vui-lich-bloc-back;
+  }
+  @keyframes vui-lich-bloc-turn {
+    from {
+      translate: 0 4%;
+      opacity: 0;
+    }
+  }
+  @keyframes vui-lich-bloc-back {
+    from {
+      translate: 0 -12%;
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vui-lich-bloc[data-turn] .vui-lich-bloc-sheet > :not(.vui-lich-bloc-head) {
+      animation: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .vui-lich-bloc-head {
+      border-block-end: 1px solid CanvasText;
+      -webkit-mask: none;
+      mask: none;
+    }
+  }

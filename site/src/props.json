@@ -2210,6 +2210,61 @@
    ]
   }
  ],
+ "lich-bloc": [
+  {
+   "name": "LichBloc",
+   "props": [
+    {
+     "name": "date",
+     "type": "Date",
+     "required": false,
+     "description": "The day shown, controlled; change it in `onDateChange`."
+    },
+    {
+     "name": "defaultDate",
+     "type": "Date",
+     "required": false,
+     "description": "The day shown first when uncontrolled; today when left out (pass a date when rendering on a server)."
+    },
+    {
+     "name": "onDateChange",
+     "type": "(date: Date) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "holidays",
+     "type": "boolean | LichBlocHoliday[]",
+     "required": false,
+     "description": "Days printed in red with their name: `true` (the default) for Vietnam's holidays, named in `locale`; an array for your own; `false` for none. Sundays are red either way.",
+     "default": "true"
+    },
+    {
+     "name": "locale",
+     "type": "string",
+     "required": false,
+     "description": "A BCP 47 tag for the weekday and the full date; 'vi…' picks the Vietnamese words, anything else the English.",
+     "default": "'vi'"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<LichBlocLabels>",
+     "required": false,
+     "description": "Words to replace, one by one."
+    },
+    {
+     "name": "navigation",
+     "type": "boolean",
+     "required": false,
+     "description": "Buttons under the sheet to turn to the day before, the day after and back to today.",
+     "default": "false"
+    }
+   ],
+   "inherits": [
+    "`<div>`"
+   ]
+  }
+ ],
  "link": [
   {
    "name": "Link",

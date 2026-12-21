@@ -1,0 +1,75 @@
+---
+title: "Lịch bloc"
+description: "One sheet of Vietnam's tear-off wall calendar: the solar day, the lunar date, can chi names, the solar term and the holiday's name."
+---
+
+import OriginPhoto from '../../../../components/OriginPhoto.astro'
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+import ReactDemo from '../../../../components/ReactDemo.astro'
+import LichBlocDemo from '../../../../demos/en/lich-bloc.tsx'
+import { lichBlocMarkup } from '../../../../lich-bloc-example.tsx'
+
+Every Vietnamese home has had a *lịch bloc* on the wall: a block as thick as the year, one sheet torn off each morning. A sheet tells the day in two reckonings: the solar day, very large, in red on Sundays and holidays; under it the lunar day, whether the lunar month has 30 days (*đủ*) or 29 (*thiếu*), and the can chi names of the day, the month and the year. Grandmother reads it to know when the full moon and the death anniversaries fall; the children count the sheets left until Tết.
+
+<OriginPhoto
+  src='/origins/lich-bloc.webp'
+  width={480}
+  height={640}
+  maxWidth='16rem'
+  alt='A tear-off wall calendar for the year Kỷ Hợi 2019, still in its plastic wrap, hanging under a red board printed with a New Year greeting'
+  credit='Photo: Vietnamese Wikipedia user "Đói ăn - khát uống - có bệnh chữa - sai sửa", public domain, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:L%E1%BB%8Bch_treo_t%C6%B0%E1%BB%9Dng_2019.JPG'
+/>
+
+Lịch bloc keeps exactly those things on one sheet. The cinnabar band at the top is the binding, its lower edge following the row of tear-off holes; the two lines under the sheet are the sheets still on the block. What is stylised: a real sheet also prints lucky hours, good and bad days and a proverb; they are left out here, because none of them can be computed from astronomy. The corners are the upturned roof corners of [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape).
+
+<ReactDemo name="lich-bloc">
+  <LichBlocDemo client:visible />
+</ReactDemo>
+
+Press **›** once: the sheet of the 29th of the twelfth month is torn off, and the first day of Tết Bính Ngọ shows.
+
+## Plain HTML
+
+One sheet for one day, no script. The numbers, can chi names and solar terms in the examples are computed by `lunar.ts` when the page is built.
+
+<Preview code={lichBlocMarkup('2026-02-17', 'en')} />
+
+### A leap month, a solar term
+
+A leap month says so and takes the can chi name of the month it repeats. A solar term shows only on the day it begins.
+
+<Preview code={`<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1.5rem; inline-size: 100%">
+${lichBlocMarkup('2025-07-25', 'en')}
+${lichBlocMarkup('2026-12-22', 'en')}
+</div>`} />
+
+## Guidelines
+
+- The whole sheet is one image: `role="img"` with an `aria-label` that reads the solar date, the holiday, the lunar date, the can chi names and the solar term in one sentence. The words on the sheet are not read a second time.
+- `data-red` on `.vui-lich-bloc` prints the day in cinnabar, for Sundays and holidays. Colour is not the only signal: the weekday line says Sunday, and a holiday has its name right under.
+- Every size follows the sheet's width (`cqi`); a sheet is at most 15rem wide, set `max-inline-size` to change that. Small text never goes under 12px.
+- Lunar dates are reckoned in Vietnam's time (UTC+7). Solar terms come from the sun's position, accurate to a few minutes: a term that begins right at midnight may be a day off the printed calendar.
+- There are no lucky hours and no good or bad days, and do not add them: no source for them can be checked.
+- For a whole month use [Calendar](/en/components/calendar/); to count down to a day use [Countdown](/en/components/countdown/).
+
+## React
+
+```tsx
+import { LichBloc } from '@/components/ui/lich-bloc'
+
+<LichBloc date={new Date(2026, 1, 17)} locale='en' />
+<LichBloc defaultDate={new Date(2026, 1, 16)} navigation onDateChange={setDate} />
+<LichBloc date={date} holidays={[{ date: new Date(2026, 3, 2), name: 'Grandfather Phúc’s anniversary' }]} />
+```
+
+- `date` (controlled) or `defaultDate`; with neither it is today. When rendering on a server pass a date, because the server's today and the reader's may differ.
+- `holidays`: `true` by default, Vietnam's holidays as in [Calendar](/en/components/calendar/); an array of `{ date, name }` for your own days (a death anniversary, a clan meeting); `false` for none.
+- `navigation` adds three buttons under the sheet: the day before, today, the day after. They work from the keyboard; after each turn the new day is read out (`aria-live`). With reduced motion the sheet changes in place.
+- `locale` names the weekday and the full date; anything but `vi` puts the sheet's words in English, while can chi names and solar terms stay in Vietnamese. `labels` replaces any word.
+- Functions in `@/lib/lunar`: `dayName(date)`, `lunarMonthCanChi(lunar)`, `lunarMonthDays(date)`, `solarTermOn(date)`.
+
+Install: `npx shadcn add @vui/lich-bloc`. See [React](/en/react/).
+
+<PropsTable name="lich-bloc" lang="en" />

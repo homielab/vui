@@ -206,6 +206,14 @@ const DEMOS: [string, (page: import('@playwright/test').Page) => Promise<void>][
     // The wards of the province arrive: the second field opens up
     await expect(demo.getByRole('combobox', { name: 'Phường, xã, đặc khu' })).toBeEnabled()
   }],
+  ['/components/lich-bloc/', async (page) => {
+    const demo = page.locator('.vui-react-demo')
+    // The sheet starts on the last day of Ất Tỵ; any day after it is in the year Bính Ngọ
+    await expect(async () => {
+      await demo.getByRole('button', { name: 'Ngày sau' }).press('Enter')
+      await expect(demo.getByRole('img', { name: /Bính Ngọ/ })).toBeVisible({ timeout: 500 })
+    }).toPass()
+  }],
   ['/components/date-picker/', async (page) => {
     await page.locator('.vui-react-demo').getByRole('textbox', { name: 'Ngày họp họ' }).press('ArrowDown')
     await expect(page.locator('.vui-calendar:focus-within')).toBeVisible()

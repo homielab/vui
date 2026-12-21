@@ -176,6 +176,10 @@ h1#_top {
   font-size: var(--vui-font-size-label);
   cursor: pointer;
 }
+/* Short code has nothing to fold: the button stays hidden (display above would show it empty) */
+.vui-preview-fold[hidden] {
+  display: none;
+}
 .vui-preview-fold:hover {
   text-decoration: underline;
 }
