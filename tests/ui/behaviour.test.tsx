@@ -17,6 +17,7 @@ import { Button } from '../../registry/vui/ui/button'
 import { Divider } from '../../registry/vui/ui/divider'
 import { Seal } from '../../registry/vui/ui/seal'
 import { Tag } from '../../registry/vui/ui/tag'
+import { LunarYear, ZODIAC_ANIMALS, ZodiacIcon } from '../../registry/vui/ui/zodiac'
 import { Calendar } from '../../registry/vui/ui/calendar'
 import { Checkbox } from '../../registry/vui/ui/checkbox'
 import { CurrencyInput } from '../../registry/vui/ui/currency-input'
@@ -1410,4 +1411,44 @@ test('AnniversaryCard block: the next solar day of a lunar death day, with a not
   const today = await mount(<AnniversaryCard defaultValue={{ month: 3, day: 10 }} today={new Date(2027, 3, 16)} />)
   expect(today.querySelector('[role=timer]')).toBeNull()
   expect(today.querySelector('[role=status]')!.textContent).toContain('Hôm nay')
+})
+
+test('ZodiacIcon and LunarYear: the animal and the year name come from the lunar functions', async () => {
+  const { existsSync } = await import('node:fs')
+  await mount(
+    <p>
+      <ZodiacIcon id='by-year' year={1990} />
+      <ZodiacIcon id='hidden' animal='meo' decorative />
+      {ZODIAC_ANIMALS.map((animal) => (
+        <ZodiacIcon key={animal} className='each' animal={animal} />
+      ))}
+      <LunarYear id='year' year={1990} icon />
+      <LunarYear id='before-tet' date={{ year: 1990, month: 1, day: 20 }} />
+    </p>,
+  )
+  const byYear = document.getElementById('by-year')!
+  expect(byYear.getAttribute('role')).toBe('img')
+  expect(byYear.getAttribute('aria-label')).toBe('Ngọ (Ngựa)')
+  expect(byYear.dataset.animal).toBe('ngua')
+
+  const hidden = document.getElementById('hidden')!
+  expect(hidden.getAttribute('aria-hidden')).toBe('true')
+  expect(hidden.hasAttribute('aria-label')).toBe(false)
+
+  // Twelve animals, each with its own name and its own shape file
+  const each = [...document.querySelectorAll('.each')]
+  expect(new Set(each.map((el) => el.getAttribute('aria-label'))).size).toBe(12)
+  for (const animal of ZODIAC_ANIMALS) expect(existsSync(new URL(`../../src/zodiac/${animal}.svg`, import.meta.url))).toBe(true)
+
+  const year = document.getElementById('year')!
+  expect(year.tagName).toBe('TIME')
+  expect(year.getAttribute('datetime')).toBe('1990')
+  expect(year.textContent).toBe('Canh Ngọ (1990)')
+  // The name already says the animal, so the glyph inside stays silent
+  expect(year.querySelector('.vui-zodiac')!.getAttribute('aria-hidden')).toBe('true')
+
+  // A day before Tết still belongs to the year before
+  const beforeTet = document.getElementById('before-tet')!
+  expect(beforeTet.textContent).toBe('Kỷ Tỵ (1989)')
+  expect(beforeTet.getAttribute('datetime')).toBe('1989')
 })

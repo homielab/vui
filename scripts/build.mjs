@@ -1,10 +1,10 @@
-// Builds dist/ from src/tokens/ (W3C DTCG 2025.10), src/css/ and src/patterns/.
+// Builds dist/ from src/tokens/ (W3C DTCG 2025.10), src/css/, src/patterns/ and src/zodiac/.
 //
 //   dist/tokens.css    every token as a --vui-* custom property, light + dark
 //   dist/tokens.json   resolved values per theme, for tools and native apps
 //   dist/vui.css       tokens + base + components, in @layer vui.*
 //   dist/tailwind.css  Tailwind v4 theme (bg-primary, text-ink, …) + dark: variant
-//   dist/patterns.css  the motifs as CSS masks
+//   dist/patterns.css  the motifs and the zodiac glyphs as CSS masks
 //   dist/components.css  tokens + components, without base element styles
 //   dist/base.css      base element styles only
 //   dist/components/<name>.css  one component and what it imports; sizes.json
@@ -226,6 +226,13 @@ for (const file of patternFiles) {
   const [, w, h] = svg.match(/width="(\d+)" height="(\d+)"/)
   const uri = 'data:image/svg+xml,' + encodeURIComponent(svg).replace(/%20/g, ' ')
   patternsCss += `  .vui-motif-${file.replace('.svg', '')} {\n    --vui-motif: url("${uri}");\n    --vui-motif-size: ${w}px ${h}px;\n  }\n`
+}
+// Zodiac: the twelve con giáp, one mask per animal for .vui-zodiac (zodiac.css)
+const zodiacFiles = (await readdir(path.join(root, 'src/zodiac'))).filter((f) => f.endsWith('.svg')).sort()
+for (const file of zodiacFiles) {
+  const svg = (await read(`src/zodiac/${file}`)).trim()
+  const uri = 'data:image/svg+xml,' + encodeURIComponent(svg).replace(/%20/g, ' ')
+  patternsCss += `  .vui-zodiac[data-animal='${file.replace('.svg', '')}'] {\n    --vui-zodiac-shape: url("${uri}");\n  }\n`
 }
 patternsCss += '}\n'
 

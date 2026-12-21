@@ -1,0 +1,37 @@
+  /* Zodiac: the twelve con giáp as one-colour glyphs, cut like a woodblock print:
+     a solid shape with the details carved out. Each is a mask filled with the text colour.
+     The shapes (--vui-zodiac-shape per data-animal) are in patterns.css, built from
+     src/zodiac/; without that file nothing is painted. */
+  .vui-zodiac {
+    display: inline-block;
+    flex: none;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    background: currentColor;
+    vertical-align: -0.25em;
+    -webkit-mask: var(--vui-zodiac-shape, linear-gradient(transparent, transparent)) center / contain no-repeat;
+    mask: var(--vui-zodiac-shape, linear-gradient(transparent, transparent)) center / contain no-repeat;
+  }
+  .vui-zodiac:where([data-size='sm']) {
+    inline-size: 1em;
+    block-size: 1em;
+    vertical-align: -0.125em;
+  }
+  .vui-zodiac:where([data-size='lg']) {
+    inline-size: 3rem;
+    block-size: 3rem;
+    vertical-align: middle;
+  }
+  /* Lunar year: "Canh Ngọ (1990)" in a line of text, kept on one line with its glyph */
+  .vui-lunar-year {
+    white-space: nowrap;
+  }
+  .vui-lunar-year > .vui-zodiac {
+    margin-inline-end: 0.3em;
+  }
+  @media (forced-colors: active) {
+    .vui-zodiac {
+      forced-color-adjust: none;
+      background: CanvasText;
+    }
+  }

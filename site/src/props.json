@@ -4300,5 +4300,71 @@
     "`<figure>`"
    ]
   }
+ ],
+ "zodiac": [
+  {
+   "name": "ZodiacIcon",
+   "props": [
+    {
+     "name": "year",
+     "type": "number",
+     "required": false,
+     "description": "The lunar year whose animal to show: 1990 → Ngọ. For a date, pass `lunarYearOf(date)`."
+    },
+    {
+     "name": "animal",
+     "type": "ZodiacAnimal",
+     "required": false,
+     "description": "Or the animal itself."
+    },
+    {
+     "name": "size",
+     "type": "'sm' | 'lg'",
+     "required": false,
+     "description": "`sm` is 1em, the default 1.25em, `lg` 3rem."
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "The accessible name; by default the branch and the animal, \"Ngọ (Ngựa)\"."
+    },
+    {
+     "name": "decorative",
+     "type": "boolean",
+     "required": false,
+     "description": "The words beside it already name the animal: hide it from screen readers."
+    }
+   ],
+   "inherits": [
+    "`<span>`"
+   ]
+  },
+  {
+   "name": "LunarYear",
+   "props": [
+    {
+     "name": "year",
+     "type": "number",
+     "required": false,
+     "description": "The lunar year by its number: 1990 → \"Canh Ngọ (1990)\"."
+    },
+    {
+     "name": "date",
+     "type": "SolarDate",
+     "required": false,
+     "description": "Or a solar day; its lunar year turns at Tết: 20 January 1990 → \"Kỷ Tỵ (1989)\"."
+    },
+    {
+     "name": "icon",
+     "type": "boolean",
+     "required": false,
+     "description": "Show the animal's glyph before the name."
+    }
+   ],
+   "inherits": [
+    "`<time>`"
+   ]
+  }
  ]
 }

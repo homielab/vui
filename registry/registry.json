@@ -599,6 +599,22 @@
       ]
     },
     {
+      "name": "zodiac",
+      "type": "registry:ui",
+      "title": "Zodiac",
+      "description": "The twelve con giáp as one-colour glyphs (ZodiacIcon), and a lunar year in a line of text (LunarYear).",
+      "files": [
+        {
+          "path": "registry/vui/ui/zodiac.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib",
+        "@vui/lunar"
+      ]
+    },
+    {
       "name": "status",
       "type": "registry:ui",
       "title": "Status",

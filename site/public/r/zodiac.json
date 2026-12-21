@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "zodiac",
+  "title": "Zodiac",
+  "description": "The twelve con giáp as one-colour glyphs (ZodiacIcon), and a lunar year in a line of text (LunarYear).",
+  "registryDependencies": [
+    "@vui/vui-lib",
+    "@vui/lunar"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/zodiac.tsx",
+      "content": "import type { ComponentProps } from 'react'\n\nimport { lunarYearName, lunarYearOf, zodiac, type SolarDate } from '@/registry/vui/lib/lunar'\nimport { cx } from '@/registry/vui/lib/vui'\n\n/** The twelve con giáp in order, from Tý (chuột) to Hợi (lợn): the values of `data-animal`. */\nexport const ZODIAC_ANIMALS = ['chuot', 'trau', 'ho', 'meo', 'rong', 'ran', 'ngua', 'de', 'khi', 'ga', 'cho', 'lon'] as const\nexport type ZodiacAnimal = (typeof ZODIAC_ANIMALS)[number]\n\n// 2020 is a Tý year, so the twelve years from it name the animals in order\nconst TABLE = ZODIAC_ANIMALS.map((key, i) => ({ key, ...zodiac(2020 + i) }))\n\nexport interface ZodiacIconProps extends Omit<ComponentProps<'span'>, 'children'> {\n  /** The lunar year whose animal to show: 1990 → Ngọ. For a date, pass `lunarYearOf(date)`. */\n  year?: number\n  /** Or the animal itself. */\n  animal?: ZodiacAnimal\n  /** `sm` is 1em, the default 1.25em, `lg` 3rem. */\n  size?: 'sm' | 'lg'\n  /** The accessible name; by default the branch and the animal, \"Ngọ (Ngựa)\". */\n  label?: string\n  /** The words beside it already name the animal: hide it from screen readers. */\n  decorative?: boolean\n}\n\n/**\n * One of the twelve con giáp as a one-colour glyph in the text colour.\n * Vietnam's twelve: Sửu is the buffalo, Mão the cat, Mùi the goat.\n */\nexport function ZodiacIcon({ year, animal, size, label, decorative, className, ...props }: ZodiacIconProps) {\n  const chi = year === undefined ? undefined : zodiac(year).chi\n  const entry = TABLE.find((item) => (chi ? item.chi === chi : item.key === animal)) ?? TABLE[0]\n  return (\n    <span\n      role={decorative ? undefined : 'img'}\n      aria-label={decorative ? undefined : (label ?? `${entry.chi} (${entry.animal})`)}\n      aria-hidden={decorative ? true : undefined}\n      data-animal={entry.key}\n      data-size={size}\n      className={cx('vui-zodiac', className)}\n      {...props}\n    />\n  )\n}\n\nexport interface LunarYearProps extends Omit<ComponentProps<'time'>, 'children' | 'dateTime'> {\n  /** The lunar year by its number: 1990 → \"Canh Ngọ (1990)\". */\n  year?: number\n  /** Or a solar day; its lunar year turns at Tết: 20 January 1990 → \"Kỷ Tỵ (1989)\". */\n  date?: SolarDate\n  /** Show the animal's glyph before the name. */\n  icon?: boolean\n}\n\n/** A lunar year in a line of text: its can chi name and its number, in a `<time>`. */\nexport function LunarYear({ year, date, icon, className, ...props }: LunarYearProps) {\n  const lunar = year ?? (date ? lunarYearOf(date) : undefined)\n  if (lunar === undefined) return null\n  return (\n    <time dateTime={String(lunar).padStart(4, '0')} className={cx('vui-lunar-year', className)} {...props}>\n      {icon && <ZodiacIcon year={lunar} decorative />}\n      {lunarYearName(lunar)} ({lunar})\n    </time>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

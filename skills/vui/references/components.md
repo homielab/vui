@@ -115,6 +115,23 @@ Flowers: `be-ngoan` (smiling rainbow flower), `cuc`, `huong-duong`, `sen`. Tone:
 
 React: `<Lotus animate className='absolute -right-48 top-1/2 w-[640px] -translate-y-1/2' />`, `<Lotus simple className='size-12' />` for icons, `label='…'` when it is a logo. Plain: inline `dist/lotus.svg` (or `lotus-icon.svg`) with class `vui-lotus` and `aria-hidden="true"` (as a logo: `role="img" aria-label="…"`, kept in high contrast) (add `vui-lotus-bloom` to animate once, `vui-lotus-son` to stay cinnabar in dark); it reads `--vui-lotus-ink` and `--vui-lotus-ground`. As `<img>` it is cinnabar on men ngọc.
 
+## Zodiac
+
+The twelve con giáp as one-colour glyphs, and a lunar year in a line of text. Vietnam's twelve: Sửu is the buffalo, Mão the cat (not the rabbit), Mùi the goat.
+
+```html
+<span class="vui-zodiac" data-animal="meo" role="img" aria-label="Mão (Mèo)"></span>
+<time class="vui-lunar-year" datetime="1990"><span class="vui-zodiac" data-animal="ngua" aria-hidden="true"></span>Canh Ngọ (1990)</time>
+```
+
+React: `<ZodiacIcon year={2026} />` (or `animal='meo'`; `size='sm' | 'lg'`, `label`, `decorative`), `<LunarYear year={1990} icon />`, `<LunarYear date={{ year: 1990, month: 1, day: 20 }} />` → "Kỷ Tỵ (1989)". Both read `lunar.ts` (`zodiac`, `lunarYearName`, `lunarYearOf`); install `@vui/zodiac`.
+
+- `data-animal`: `chuot`, `trau`, `ho`, `meo`, `rong`, `ran`, `ngua`, `de`, `khi`, `ga`, `cho`, `lon` (Tý to Hợi).
+- The shapes are in `@homielab/vui/patterns.css` (with the motifs), not in `vui.css`; without it a glyph paints nothing.
+- The glyph is a mask filled with `currentColor`: it takes the text's colour and size (1.25em; `data-size="sm"` 1em, `"lg"` 3rem). One colour only, and not under 16px.
+- Beside words that name the animal it is decoration (`aria-hidden="true"`); alone it needs `role="img"` and `aria-label`.
+- A lunar year turns at Tết, not on 1 January: get it with `lunarYearOf(date)`, never from the solar year of a birthday. `datetime` holds the year's number.
+
 ## Motif
 
 ```html

@@ -1,0 +1,79 @@
+---
+title: "Zodiac"
+description: "Vietnam's twelve zodiac animals as one-colour glyphs (ZodiacIcon), and a lunar year written in a line of text, like Canh Ngọ (1990) (LunarYear)."
+---
+
+import OriginPhoto from '../../../../components/OriginPhoto.astro'
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+The Đông Hồ print "Đám cưới chuột" (the mice's wedding) is cut in wood and printed on dó paper: a family of rats takes a bride home, the first of them carrying a bird and a fish as gifts for the cat that sits in the way, the groom following on a horse. One picture holds three of the twelve animals: the rat (Tý), the cat (Mão) and the horse (Ngọ). The cat is Vietnam's own; in many other countries that place belongs to the rabbit. In the same way Sửu is the water buffalo, not the ox, and Mùi is the goat.
+
+<OriginPhoto
+  src='/origins/dam-cuoi-chuot.webp'
+  width={960}
+  height={653}
+  maxWidth='28rem'
+  alt='The Đông Hồ print of the mice’s wedding: a row of rats bringing a bird and a fish to a large cat, and below them the bride’s palanquin and the rat groom on a horse'
+  credit='Photo: Daderot, CC0, Wikimedia Commons; the print is in the Vietnam National Museum of Fine Arts'
+  href='https://commons.wikimedia.org/wiki/File:Mice%27s_wedding,_Dong_Ho_picture,_paper_-_Vietnam_National_Museum_of_Fine_Arts_-_Hanoi,_Vietnam_-_DSC05290.JPG'
+/>
+
+The twelve glyphs here take the woodblock's way of making a figure: one solid shape, with the details carved into it (eyes, stripes, whiskers) and no outline. What is stylised: the figures are newly drawn, not copied from any print; they are in one colour, not the three or four of a print; and most are a face seen from the front, so they can still be told apart at text size, where a print shows the whole animal.
+
+export const names = [
+  ['chuot', 'Tý', 'Chuột (rat)'],
+  ['trau', 'Sửu', 'Trâu (buffalo)'],
+  ['ho', 'Dần', 'Hổ (tiger)'],
+  ['meo', 'Mão', 'Mèo (cat)'],
+  ['rong', 'Thìn', 'Rồng (dragon)'],
+  ['ran', 'Tỵ', 'Rắn (snake)'],
+  ['ngua', 'Ngọ', 'Ngựa (horse)'],
+  ['de', 'Mùi', 'Dê (goat)'],
+  ['khi', 'Thân', 'Khỉ (monkey)'],
+  ['ga', 'Dậu', 'Gà (rooster)'],
+  ['cho', 'Tuất', 'Chó (dog)'],
+  ['lon', 'Hợi', 'Lợn (pig)'],
+]
+
+export const twelve = `<ul style="display: grid; inline-size: 100%; grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr)); gap: var(--vui-space-4); margin: 0; padding: 0; list-style: none; text-align: center">
+${names.map(([key, chi, animal]) => `  <li><span class="vui-zodiac" data-size="lg" data-animal="${key}" aria-hidden="true"></span><br>${chi}<br><small>${animal}</small></li>`).join('\n')}
+</ul>`
+
+<Preview wide code={twelve} />
+
+## In a line of text
+
+A glyph takes the colour and the size of the text around it. On its own it needs a name: `role="img"` and `aria-label`.
+
+<Preview code={`<p>Cụ sinh năm <time class="vui-lunar-year" datetime="1990"><span class="vui-zodiac" data-animal="ngua" aria-hidden="true"></span>Canh Ngọ (1990)</time>, hơn bà hai tuổi.</p>
+<p>Tuổi của bé: <span class="vui-zodiac" data-animal="meo" role="img" aria-label="Mão (Mèo)"></span></p>
+<p style="color: var(--vui-color-primary-text)">Năm nay là năm <time class="vui-lunar-year" datetime="2026">Bính Ngọ (2026)</time>.</p>`} />
+
+## Guidelines
+
+- Load `@homielab/vui/patterns.css` too: the twelve shapes are there with the motifs, not in `vui.css`. Without it a glyph paints nothing (the words beside it still say it all).
+- `data-animal` takes one of twelve names without diacritics: `chuot`, `trau`, `ho`, `meo`, `rong`, `ran`, `ngua`, `de`, `khi`, `ga`, `cho`, `lon`.
+- Size: 1.25em by default, `data-size="sm"` 1em, `data-size="lg"` 3rem. Under 16px the carved details are hard to see; do not go smaller.
+- One colour, taken from the text's `color`. Do not give each animal its own colour: colour carries no meaning here.
+- The words beside it already name the animal ("Canh Ngọ"): the glyph is decoration, `aria-hidden="true"`. A glyph on its own: `role="img"` and `aria-label="Ngọ (Ngựa)"`.
+- A lunar year goes in `<time datetime="1990">`. It is not quite the solar year: it begins at Tết, so someone born on 20 January 1990 still belongs to Kỷ Tỵ (1989). Take the year from `lunarYearOf(date)` in `lunar.ts`, not from the solar year of the birthday.
+- Forced colours (high contrast): the glyph uses the system's text colour.
+
+## React
+
+```tsx
+import { LunarYear, ZodiacIcon } from '@/components/ui/zodiac'
+
+<LunarYear year={1990} icon />                              {/* Canh Ngọ (1990) */}
+<LunarYear date={{ year: 1990, month: 1, day: 20 }} />      {/* Kỷ Tỵ (1989): before Tết */}
+<ZodiacIcon year={2026} />                                  {/* role="img", named "Ngọ (Ngựa)" */}
+<ZodiacIcon animal='meo' size='lg' decorative />
+```
+
+- `ZodiacIcon`: `year` (a lunar year) or `animal`; the accessible name comes from `zodiac()` by default, change it with `label`; `decorative` when the words beside it already say it.
+- `LunarYear`: `year` (a lunar year) or `date` (a solar day; the year turns at Tết); `icon` adds the glyph, as decoration, before the name. The name comes from `lunarYearName()`.
+
+Install: `npx shadcn add @vui/zodiac` (with `@vui/lunar`). See [React](/en/react/).
+
+<PropsTable name="zodiac" lang="en" />

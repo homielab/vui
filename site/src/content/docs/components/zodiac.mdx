@@ -1,0 +1,79 @@
+---
+title: "Zodiac"
+description: "Mười hai con giáp Việt Nam thành glyph một màu (ZodiacIcon), và năm âm lịch viết gọn trong dòng chữ như Canh Ngọ (1990) (LunarYear)."
+---
+
+import OriginPhoto from '../../../components/OriginPhoto.astro'
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Tranh Đông Hồ "Đám cưới chuột" in bằng ván khắc gỗ trên giấy dó: họ nhà chuột rước dâu, đi đầu là mấy con mang chim và cá làm lễ cho con mèo ngồi chặn đường, chú rể cưỡi ngựa theo sau. Trong một bức tranh có ba con giáp: chuột (Tý), mèo (Mão) và ngựa (Ngọ). Con mèo là nét riêng của mười hai con giáp Việt Nam; ở nhiều nước khác vị trí ấy là con thỏ. Cũng vậy, Sửu là con trâu chứ không phải bò, Mùi là con dê.
+
+<OriginPhoto
+  src='/origins/dam-cuoi-chuot.webp'
+  width={960}
+  height={653}
+  maxWidth='28rem'
+  alt='Tranh Đông Hồ Đám cưới chuột: hàng chuột mang chim và cá tới trước con mèo lớn, bên dưới là kiệu cô dâu và chú rể chuột cưỡi ngựa'
+  credit='Ảnh: Daderot, CC0, Wikimedia Commons; tranh lưu tại Bảo tàng Mỹ thuật Việt Nam'
+  href='https://commons.wikimedia.org/wiki/File:Mice%27s_wedding,_Dong_Ho_picture,_paper_-_Vietnam_National_Museum_of_Fine_Arts_-_Hanoi,_Vietnam_-_DSC05290.JPG'
+/>
+
+Mười hai glyph ở đây lấy từ tranh khắc gỗ cách làm hình: một mảng đặc, chi tiết là những nét khoét vào mảng ấy (mắt, sọc, râu), không có nét viền. Phần cách điệu: hình được vẽ mới, không chép từ bức tranh nào; chỉ một màu thay vì ba bốn màu của tranh; và hầu hết là khuôn mặt nhìn thẳng để còn nhận ra ở cỡ chữ, trong khi tranh vẽ cả con vật.
+
+export const names = [
+  ['chuot', 'Tý', 'Chuột'],
+  ['trau', 'Sửu', 'Trâu'],
+  ['ho', 'Dần', 'Hổ'],
+  ['meo', 'Mão', 'Mèo'],
+  ['rong', 'Thìn', 'Rồng'],
+  ['ran', 'Tỵ', 'Rắn'],
+  ['ngua', 'Ngọ', 'Ngựa'],
+  ['de', 'Mùi', 'Dê'],
+  ['khi', 'Thân', 'Khỉ'],
+  ['ga', 'Dậu', 'Gà'],
+  ['cho', 'Tuất', 'Chó'],
+  ['lon', 'Hợi', 'Lợn'],
+]
+
+export const twelve = `<ul style="display: grid; inline-size: 100%; grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr)); gap: var(--vui-space-4); margin: 0; padding: 0; list-style: none; text-align: center">
+${names.map(([key, chi, animal]) => `  <li><span class="vui-zodiac" data-size="lg" data-animal="${key}" aria-hidden="true"></span><br>${chi}<br><small>${animal}</small></li>`).join('\n')}
+</ul>`
+
+<Preview wide code={twelve} />
+
+## Trong dòng chữ
+
+Glyph lấy màu chữ và cỡ chữ xung quanh. Đứng một mình thì cần tên: `role="img"` và `aria-label`.
+
+<Preview code={`<p>Cụ sinh năm <time class="vui-lunar-year" datetime="1990"><span class="vui-zodiac" data-animal="ngua" aria-hidden="true"></span>Canh Ngọ (1990)</time>, hơn bà hai tuổi.</p>
+<p>Tuổi của bé: <span class="vui-zodiac" data-animal="meo" role="img" aria-label="Mão (Mèo)"></span></p>
+<p style="color: var(--vui-color-primary-text)">Năm nay là năm <time class="vui-lunar-year" datetime="2026">Bính Ngọ (2026)</time>.</p>`} />
+
+## Hướng dẫn
+
+- Cần nạp thêm `@homielab/vui/patterns.css`: hình của mười hai con giáp nằm ở đó cùng các họa tiết, không nằm trong `vui.css`. Thiếu file này thì glyph không hiện gì (chữ bên cạnh vẫn đủ nghĩa).
+- `data-animal` nhận một trong mười hai tên không dấu: `chuot`, `trau`, `ho`, `meo`, `rong`, `ran`, `ngua`, `de`, `khi`, `ga`, `cho`, `lon`.
+- Cỡ: mặc định 1.25em, `data-size="sm"` 1em, `data-size="lg"` 3rem. Dưới 16px các nét khoét khó thấy; đừng dùng nhỏ hơn.
+- Một màu, lấy từ `color` của chữ. Không tô mỗi con một màu: màu không mang nghĩa ở đây.
+- Chữ bên cạnh đã nói tên con giáp ("Canh Ngọ"): glyph là trang trí, `aria-hidden="true"`. Glyph đứng một mình: `role="img"` và `aria-label="Ngọ (Ngựa)"`.
+- Năm âm lịch nằm trong `<time datetime="1990">`. Năm âm không trùng hẳn năm dương: nó bắt đầu ở Tết, nên người sinh ngày 20/1/1990 vẫn thuộc năm Kỷ Tỵ (1989). Lấy năm từ `lunarYearOf(date)` trong `lunar.ts`, đừng lấy thẳng năm dương của ngày sinh.
+- Chế độ tương phản cao (forced colors): glyph dùng màu chữ của hệ thống.
+
+## React
+
+```tsx
+import { LunarYear, ZodiacIcon } from '@/components/ui/zodiac'
+
+<LunarYear year={1990} icon />                              {/* Canh Ngọ (1990) */}
+<LunarYear date={{ year: 1990, month: 1, day: 20 }} />      {/* Kỷ Tỵ (1989): trước Tết */}
+<ZodiacIcon year={2026} />                                  {/* role="img", tên "Ngọ (Ngựa)" */}
+<ZodiacIcon animal='meo' size='lg' decorative />
+```
+
+- `ZodiacIcon`: `year` (năm âm lịch) hoặc `animal`; tên đọc được mặc định lấy từ `zodiac()`, đổi bằng `label`; `decorative` khi chữ bên cạnh đã nói.
+- `LunarYear`: `year` (năm âm lịch) hoặc `date` (ngày dương, đổi năm ở Tết); `icon` thêm glyph trang trí trước tên. Tên năm lấy từ `lunarYearName()`.
+
+Cài: `npx shadcn add @vui/zodiac` (kèm `@vui/lunar`). Xem [React](/react/).
+
+<PropsTable name="zodiac" />
