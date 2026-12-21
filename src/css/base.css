@@ -9,23 +9,33 @@
     font-size: var(--vui-font-size-body);
     line-height: var(--vui-font-line-height-normal);
   }
-  :where(h1, h2, h3) {
+  /* Display font for titles and section headings only: Alegreya's thin
+     strokes blur at card-heading sizes, above all light on dark. */
+  :where(h1, h2) {
     font-family: var(--vui-font-family-display);
+  }
+  :where(h1, h2, h3) {
     line-height: var(--vui-font-line-height-tight);
   }
   /* Links in running text: always underlined, so they differ from the words
-     around them by more than colour (WCAG 1.4.1). Same look as .vui-link. */
-  :where(a) {
+     around them by more than colour (WCAG 1.4.1). Same look as .vui-link.
+     Only links without a class: an <a> with a class is a nav item, a card or
+     a button and styles itself (add .vui-link to keep the link look). */
+  :where(a[class]) {
+    color: inherit;
+    text-decoration: none;
+  }
+  :where(a:not([class])) {
     color: var(--vui-color-primary-default);
     text-decoration-line: underline;
     text-decoration-thickness: 1px;
     text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
     text-underline-offset: 0.2em;
   }
-  :where(a:visited) {
+  :where(a:not([class]):visited) {
     color: var(--vui-color-highlight-default);
   }
-  :where(a:hover) {
+  :where(a:not([class]):hover) {
     text-decoration-color: currentColor;
     text-decoration-thickness: 2px;
   }

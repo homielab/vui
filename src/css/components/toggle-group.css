@@ -53,7 +53,7 @@
     cursor: inherit;
   }
   .vui-toggle:hover {
-    background: var(--vui-color-bg-sunken);
+    background: var(--vui-color-bg-fill);
   }
   .vui-toggle:is([aria-pressed='true'], [data-pressed], :has(> input:checked)) {
     border-color: var(--vui-color-primary-default);

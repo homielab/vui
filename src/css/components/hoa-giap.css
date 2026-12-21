@@ -78,7 +78,7 @@
     cursor: pointer;
   }
   .vui-hoa-giap-year:has(> input:enabled):hover {
-    background: var(--vui-color-bg-sunken);
+    background: var(--vui-color-bg-fill);
   }
   .vui-hoa-giap-year:has(> input:checked) {
     border-color: var(--vui-color-primary-default);

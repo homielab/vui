@@ -58,7 +58,7 @@
   }
   .vui-btn:where([data-variant='secondary']):hover,
   .vui-btn:where([data-variant='secondary']):active {
-    background: var(--vui-color-bg-sunken);
+    background: var(--vui-color-bg-fill);
   }
   .vui-btn:where([data-variant='quiet']) {
     background: transparent;
@@ -104,7 +104,7 @@
   .vui-btn:disabled,
   .vui-btn[aria-disabled='true'] {
     --vui-btn-beam: 0 0 transparent;
-    background: var(--vui-color-bg-sunken);
+    background: var(--vui-color-bg-fill);
     border-color: var(--vui-color-border-default);
     color: var(--vui-color-text-muted);
     cursor: not-allowed;

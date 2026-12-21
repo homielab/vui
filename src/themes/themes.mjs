@@ -273,7 +273,8 @@ export function vscodeTheme(theme) {
     'input.placeholderForeground': t('text-muted'),
     'inputOption.activeBorder': t('focus'),
     'inputValidation.errorBorder': t('danger-default'),
-    'inputValidation.errorBackground': t('danger-soft'),
+    // Sơn Mài keeps the 900 step: the editor input is not on a raised card like the components' tint
+    'inputValidation.errorBackground': light ? t('danger-soft') : t('gach-900'),
     'dropdown.background': editorBg,
     'dropdown.border': t('border-strong'),
     'checkbox.background': editorBg,

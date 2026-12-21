@@ -14,7 +14,12 @@
       "sunken": {
         "$type": "color",
         "$value": "{color.then.950}",
-        "$description": "Sidebars, code blocks, grouped areas."
+        "$description": "Page-level areas: sidebars, code blocks. Not inside cards: use fill there."
+      },
+      "fill": {
+        "$type": "color",
+        "$value": "#2f1c17",
+        "$description": "Nested fills inside cards: neutral tags, disabled and read-only fields, table headers, hover rows."
       }
     },
     "border": {
@@ -81,7 +86,7 @@
       },
       "soft": {
         "$type": "color",
-        "$value": "{color.vang.900}",
+        "$value": "{color.vang.800}",
         "$description": "Tinted background; text on it uses accent."
       }
     },
@@ -98,7 +103,7 @@
       },
       "soft": {
         "$type": "color",
-        "$value": "{color.lua.900}",
+        "$value": "{color.lua.800}",
         "$description": "Tinted background for success."
       }
     },
@@ -110,7 +115,7 @@
       },
       "soft": {
         "$type": "color",
-        "$value": "{color.cham.900}",
+        "$value": "{color.cham.800}",
         "$description": "Tinted background for info."
       }
     },
@@ -122,7 +127,7 @@
       },
       "soft": {
         "$type": "color",
-        "$value": "{color.sen.900}",
+        "$value": "{color.sen.800}",
         "$description": "Tinted background for highlight."
       }
     },
@@ -134,7 +139,7 @@
       },
       "soft": {
         "$type": "color",
-        "$value": "{color.gach.900}",
+        "$value": "{color.gach.800}",
         "$description": "Tinted background for errors."
       }
     },

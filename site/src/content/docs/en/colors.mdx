@@ -20,7 +20,8 @@ Components use only these semantic tokens. Each points at a primitive step and s
 
 `bun run test` checks, in both themes:
 
-- text colours (text, muted, primary, accent, success, info, highlight, danger) reach 4.5:1 on canvas, raised and sunken;
+- text colours (text, muted, primary, accent, success, info, highlight, danger) reach 4.5:1 on canvas, raised, sunken and fill;
+- soft tints (`*-soft`) and `fill` stand apart from the `raised` card they sit on, so tags, icon tiles and selected rows show as shapes (on sơn mài `primary-soft` stays at step 900 because cinnabar text on it must reach 4.5:1; tags add a hairline in their own colour);
 - text on filled buttons and tag text on its tint reach 4.5:1;
 - control borders (`border-strong`) and the focus ring reach 3:1;
 - `primary` and `danger` stay apart for people with red-green colour blindness.

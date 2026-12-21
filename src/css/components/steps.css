@@ -153,7 +153,7 @@
   .vui-steps[data-variant='bac-thang'] > .vui-step {
     /* Not reached: bare earth */
     --vui-plot-edge: 2px dashed var(--vui-color-border-strong);
-    --vui-plot-fill: var(--vui-color-bg-sunken);
+    --vui-plot-fill: var(--vui-color-bg-fill);
   }
   .vui-steps[data-variant='bac-thang'] > .vui-step:nth-child(2) { --vui-terrace-level: 1; }
   .vui-steps[data-variant='bac-thang'] > .vui-step:nth-child(3) { --vui-terrace-level: 2; }

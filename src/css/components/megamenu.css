@@ -138,7 +138,7 @@
     line-height: 1.4;
   }
   .vui-megamenu-link:hover {
-    background: var(--vui-color-bg-sunken);
+    background: var(--vui-color-bg-fill);
   }
   .vui-megamenu-link:focus-visible {
     outline: 2px solid var(--vui-color-focus);

@@ -55,7 +55,7 @@
     flex: none;
     padding-inline: var(--vui-space-3);
     border-inline-start: 1px solid var(--vui-color-border-default);
-    background: var(--vui-color-bg-sunken);
+    background: var(--vui-color-bg-fill);
     color: var(--vui-color-text-muted);
     font-weight: var(--vui-font-weight-semibold);
   }
@@ -65,12 +65,12 @@
     border-color: var(--vui-color-focus);
   }
   .vui-currency:has(> .vui-currency-input[readonly]) {
-    background: var(--vui-color-bg-sunken);
+    background: var(--vui-color-bg-fill);
   }
   .vui-currency:has(> .vui-currency-input:disabled) {
     border-color: var(--vui-color-border-default);
     border-style: dashed;
-    background: var(--vui-color-bg-sunken);
+    background: var(--vui-color-bg-fill);
     color: var(--vui-color-text-muted);
     cursor: not-allowed;
   }

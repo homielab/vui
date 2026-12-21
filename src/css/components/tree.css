@@ -58,7 +58,7 @@
     display: none;
   }
   .vui-tree-row:hover {
-    background: var(--vui-color-bg-sunken);
+    background: var(--vui-color-bg-fill);
   }
   /* The ring sits on the row, not around the open item with all its children */
   .vui-tree-item:focus-visible > .vui-tree-row,
@@ -258,7 +258,7 @@
   }
   .vui-tree[data-variant='pha-do'] .vui-tree-row:hover,
   .vui-tree[data-variant='pha-do']:not([role='tree']) span.vui-tree-row:hover {
-    background: var(--vui-color-bg-sunken);
+    background: var(--vui-color-bg-fill);
   }
   .vui-tree[data-variant='pha-do']:not([role='tree']) span.vui-tree-row:hover {
     background: var(--vui-color-bg-raised);

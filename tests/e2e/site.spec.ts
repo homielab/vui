@@ -83,6 +83,34 @@ for (const theme of ['light', 'dark'] as const) {
   }
 }
 
+// The landing block on a phone: the lotus may fill the screen, but no header
+// control (language select, theme toggle, links, buttons) sits on top of it.
+for (const width of [360, 390]) {
+  test(`landing block header controls clear the lotus at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 })
+    await page.goto('/landing/')
+    const hits = await page.evaluate(() => {
+      const out: string[] = []
+      for (const lotus of document.querySelectorAll('.vui-preview-pane .vui-lotus')) {
+        const pane = lotus.closest('.vui-preview-pane')!
+        const disc = lotus.getBoundingClientRect()
+        const cx = disc.x + disc.width / 2
+        const cy = disc.y + disc.height / 2
+        const r = disc.width / 2
+        for (const el of pane.querySelectorAll('.vui-navbar :is(a, button, select, input)')) {
+          const rect = el.getBoundingClientRect()
+          if (!rect.width) continue
+          const nx = Math.max(rect.left, Math.min(cx, rect.right))
+          const ny = Math.max(rect.top, Math.min(cy, rect.bottom))
+          if (Math.hypot(nx - cx, ny - cy) < r) out.push((el.textContent || el.getAttribute('aria-label') || el.tagName).trim().slice(0, 24))
+        }
+      }
+      return out
+    })
+    expect(hits).toEqual([])
+  })
+}
+
 // Basic finish checks, on every page, at phone and desktop widths.
 const ALL_PAGES = ['/', '/getting-started/', '/examples/', '/en/examples/', '/principles/', '/colors/', '/chart-colors/', '/typography/', '/tokens/', '/theming/', '/customize/', '/motifs/',
   '/components/button/', '/components/card/', '/components/input/', '/tailwind/', '/react/', '/editor-themes/', '/ai-skill/', '/blocks/', '/app-screens/', '/landing/', '/lunar-blocks/', '/native/', '/en/', '/en/colors/', '/en/blocks/', '/en/app-screens/', '/en/landing/', '/en/lunar-blocks/', '/en/native/',

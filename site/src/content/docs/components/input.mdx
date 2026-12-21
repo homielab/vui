@@ -34,7 +34,7 @@ import PropsTable from '../../../components/PropsTable.astro'
 - Khi lỗi: `data-invalid` trên `.vui-field`, `aria-invalid` trên ô, câu lỗi trong `.vui-hint`. Dấu cảnh báo tự hiện trước câu lỗi, để lỗi không chỉ dựa vào màu.
 - Câu lỗi nói rõ sai gì và sửa thế nào. Khi script chèn câu lỗi vào trang, thêm `role="alert"` cho `.vui-hint` đó để trình đọc màn hình đọc ngay (`Input` của React tự làm).
 - Luôn có `type`, và `autocomplete` cho thông tin của chính người dùng (`name`, `email`, `tel`, `bday-year`…); `inputmode="numeric"` cho ô chỉ có số.
-- `readonly`: nền `bg-sunken`, vẫn focus và sao chép được. `disabled`: chữ mờ, không focus được.
+- `readonly`: nền `bg-fill`, vẫn focus và sao chép được. `disabled`: chữ mờ, không focus được.
 - Ô sai theo kiểm tra của trình duyệt (`:user-invalid`, sau khi người dùng nhập) cũng có viền lỗi; ở chế độ tương phản cao viền lỗi dày hơn.
 - `textarea.vui-input` cho đoạn dài.
 - Hình dáng: góc đầu đao (`--vui-mai-radius-md`) và mép dưới dày 2px. Ô tắt có viền đứt nét, nên không chỉ khác nhau ở màu.

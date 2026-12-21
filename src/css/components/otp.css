@@ -69,7 +69,7 @@
   .vui-otp:has(> .vui-otp-input:disabled) > .vui-otp-cells > * {
     border-color: var(--vui-color-border-default);
     border-style: dashed;
-    background: var(--vui-color-bg-sunken);
+    background: var(--vui-color-bg-fill);
   }
   .vui-otp-input:disabled {
     color: var(--vui-color-text-muted);

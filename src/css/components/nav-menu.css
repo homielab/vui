@@ -27,7 +27,7 @@
     margin: 0;
     padding-block: var(--vui-space-1) 0;
     padding-inline: var(--vui-space-3);
-    font-size: var(--vui-font-size-label);
+    font-size: var(--vui-font-size-small);
     font-weight: var(--vui-font-weight-semibold);
     color: var(--vui-color-text-muted);
   }
@@ -47,7 +47,7 @@
     cursor: pointer;
   }
   .vui-nav-menu-item:hover {
-    background: var(--vui-color-bg-sunken);
+    background: var(--vui-color-bg-fill);
   }
   .vui-nav-menu-item:focus-visible {
     outline: 2px solid var(--vui-color-focus);

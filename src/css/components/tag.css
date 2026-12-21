@@ -7,12 +7,14 @@
     min-block-size: 22px;
     padding-block: 0;
     padding-inline: calc(var(--vui-space-2) + 1px);
-    /* Invisible until forced colours drop the background: then it is the tag's shape */
-    border: 1px solid transparent;
+    /* A hairline in the tag's own colour: the chip keeps its shape on any
+       surface (soft tints sit close to raised on sơn mài), and in forced
+       colours it is the whole shape */
+    border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
     border-radius: var(--vui-mai-radius-sm);
-    background: var(--vui-color-bg-sunken);
+    background: var(--vui-color-bg-fill);
     color: var(--vui-color-text-muted);
-    font-size: var(--vui-font-size-label);
+    font-size: var(--vui-font-size-small);
     font-weight: var(--vui-font-weight-semibold);
     line-height: var(--vui-font-line-height-tight);
   }

@@ -26,6 +26,7 @@
   --color-canvas: var(--vui-color-bg-canvas);
   --color-raised: var(--vui-color-bg-raised);
   --color-sunken: var(--vui-color-bg-sunken);
+  --color-fill: var(--vui-color-bg-fill);
   --color-line: var(--vui-color-border-default);
   --color-line-strong: var(--vui-color-border-strong);
   --color-ink: var(--vui-color-text-default);

@@ -63,7 +63,7 @@
     background: var(--vui-color-danger-default);
   }
   .vui-rating-item:has(> input:not(:disabled)):hover {
-    background: var(--vui-color-bg-sunken);
+    background: var(--vui-color-bg-fill);
   }
   .vui-rating-item:has(> input:focus-visible) {
     outline: 2px solid transparent;

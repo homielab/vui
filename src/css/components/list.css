@@ -59,7 +59,7 @@
     transition: background-color 120ms ease;
   }
   :is(a, button).vui-list-item:hover {
-    background: var(--vui-color-bg-sunken);
+    background: var(--vui-color-bg-fill);
   }
   .vui-list[data-variant='plain'] :is(a, button).vui-list-item {
     padding-inline: var(--vui-space-2);

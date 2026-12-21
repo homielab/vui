@@ -1,7 +1,8 @@
 {
   "vui-color-bg-canvas": "Nền trang: men ngọc (sáng), sơn mài (tối).",
   "vui-color-bg-raised": "Thẻ, ô nhập, menu.",
-  "vui-color-bg-sunken": "Thanh bên, khối mã, vùng gom nhóm.",
+  "vui-color-bg-sunken": "Thanh bên, khối mã: vùng cấp trang. Không dùng trong thẻ, ở đó dùng fill.",
+  "vui-color-bg-fill": "Nền lồng trong thẻ: tag trung tính, ô nhập bị khoá hoặc chỉ đọc, đầu bảng, hàng khi rê chuột.",
   "vui-color-border-default": "Đường kẻ mảnh, viền thẻ. Để trang trí, không dùng cho điều khiển.",
   "vui-color-border-strong": "Viền ô nhập, rãnh switch: 3:1 trên canvas, raised và sunken.",
   "vui-color-text-default": "Chữ thân và tiêu đề trên mọi nền.",

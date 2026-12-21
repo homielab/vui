@@ -166,7 +166,7 @@
     font-variant-numeric: tabular-nums;
   }
   .vui-calendar-day:hover {
-    background: var(--vui-color-bg-sunken);
+    background: var(--vui-color-bg-fill);
   }
   /* Today: bold, with a beam under the number (shape, not only colour) */
   .vui-calendar-day[aria-current='date'] {

@@ -15,7 +15,8 @@ In CSS every token is `--<name>`, for example `var(--vui-color-bg-canvas)`.
 | --- | --- | --- | --- |
 | `vui-color-bg-canvas` | `#e4e9df` | `#160d0a` | Page background: men ngọc (light), sơn mài (dark). |
 | `vui-color-bg-raised` | `#f4f6f0` | `#2a1813` | Cards, inputs, menus. |
-| `vui-color-bg-sunken` | `#d8dfd2` | `#0e0806` | Sidebars, code blocks, grouped areas. |
+| `vui-color-bg-sunken` | `#d8dfd2` | `#0e0806` | Page-level areas: sidebars, code blocks. Not inside cards: use fill there. |
+| `vui-color-bg-fill` | `#d8dfd2` | `#2f1c17` | Nested fills inside cards: neutral tags, disabled and read-only fields, table headers, hover rows. |
 | `vui-color-border-default` | `#c5cebd` | `#4a3329` | Hairlines, card borders. Decorative, not for controls. |
 | `vui-color-border-strong` | `#737e6b` | `#7e665a` | Input borders, switch track: 3:1 on canvas, raised and sunken. |
 | `vui-color-text-default` | `#1e211b` | `#f5ece1` | Body and heading text on every bg. |
@@ -27,16 +28,16 @@ In CSS every token is `--<name>`, for example `var(--vui-color-bg-canvas)`.
 | `vui-color-accent-default` | `#7a5716` | `#d9b25e` | Vàng son. Precious things and warnings; readable as text. |
 | `vui-color-accent-hover` | `#594015` | `#e4ca90` | Hover and pressed state of accent. |
 | `vui-color-accent-on` | `#f4f6f0` | `#1a1208` | Text on accent and accent.hover. |
-| `vui-color-accent-soft` | `#efe2bf` | `#3a2a12` | Tinted background; text on it uses accent. |
+| `vui-color-accent-soft` | `#efe2bf` | `#594015` | Tinted background; text on it uses accent. |
 | `vui-color-gold` | `#a8843a` | `#d9b25e` | Vàng thếp. Inlay hairlines, the lotus, ornament only: below 3:1 on the light canvas, never text or control borders there. |
 | `vui-color-success-default` | `#3d6829` | `#8fc06a` | Done, on, synced. Always with words or an icon. |
-| `vui-color-success-soft` | `#d6e4c6` | `#21301a` | Tinted background for success. |
+| `vui-color-success-soft` | `#d6e4c6` | `#2f4b22` | Tinted background for success. |
 | `vui-color-info-default` | `#22456b` | `#86b4e0` | Neutral information. |
-| `vui-color-info-soft` | `#d2dfe9` | `#152536` | Tinted background for info. |
+| `vui-color-info-soft` | `#d2dfe9` | `#1c3550` | Tinted background for info. |
 | `vui-color-highlight-default` | `#a23d66` | `#eb93b4` | Soft accent for special occasions (Tết, anniversaries). Carries no state. |
-| `vui-color-highlight-soft` | `#f2dbe4` | `#3a1a26` | Tinted background for highlight. |
+| `vui-color-highlight-soft` | `#f2dbe4` | `#6c2b45` | Tinted background for highlight. |
 | `vui-color-danger-default` | `#5f2a10` | `#f5a273` | Errors and delete. Fired brick, apart from the brand red. Always with an icon and words. |
-| `vui-color-danger-soft` | `#f6dccd` | `#3b1d10` | Tinted background for errors. |
+| `vui-color-danger-soft` | `#f6dccd` | `#4d2411` | Tinted background for errors. |
 | `vui-color-chart-1` | `#3a5f87` | `#86b4e0` | Series 1 of a categorical chart (indigo). Take series in order: neighbours stay apart with red-green colour blindness; 3:1 on every bg. Carries no state. |
 | `vui-color-chart-2` | `#a8231a` | `#f07766` | Series 2 of a categorical chart (cinnabar). |
 | `vui-color-chart-3` | `#377772` | `#7cc4bb` | Series 3 of a categorical chart (jade). |

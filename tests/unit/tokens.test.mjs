@@ -26,7 +26,7 @@ const c = (theme, name) => {
   return value
 }
 
-const BGS = ['bg-canvas', 'bg-raised', 'bg-sunken']
+const BGS = ['bg-canvas', 'bg-raised', 'bg-sunken', 'bg-fill']
 const TEXT_ON_EVERY_BG = [
   'text-default',
   'text-muted',
@@ -121,7 +121,7 @@ for (const [name, theme] of [
   test(`${name}: Table sorted header and selected rows reach their ratios`, () => {
     const text = [
       // sorted column header on the header band
-      ['primary-default', 'bg-sunken'],
+      ['primary-default', 'bg-fill'],
       // muted cells on a selected row
       ['text-muted', 'primary-soft']
     ]
@@ -133,6 +133,23 @@ for (const [name, theme] of [
     for (const fg of ['primary-default', 'border-strong']) {
       const ratio = contrast(c(theme, fg), c(theme, 'primary-soft'))
       assert.ok(ratio >= 3, `${fg} on primary-soft: ${ratio.toFixed(2)}`)
+    }
+  })
+
+  test(`${name}: soft tints and the nested fill stand apart from the card they sit on`, () => {
+    // Non-text: a chip, icon tile or selected row has to show as a shape on raised and canvas.
+    // primary-soft stays at the 900 step in dark: lighter, cinnabar text on it would drop below 4.5:1.
+    const min = name === 'dark' ? 1.25 : 1.15
+    for (const tone of TINTS.filter((t) => !(name === 'dark' && t === 'primary'))) {
+      const ratio = contrast(c(theme, `${tone}-soft`), c(theme, 'bg-raised'))
+      assert.ok(ratio >= min, `${tone}-soft on bg-raised: ${ratio.toFixed(2)}`)
+    }
+    // dark: only a step lighter, so cinnabar text and control borders keep their ratios on it
+    const fill = contrast(c(theme, 'bg-fill'), c(theme, 'bg-raised'))
+    assert.ok(fill >= (name === 'dark' ? 1.04 : 1.15), `bg-fill on bg-raised: ${fill.toFixed(2)}`)
+    if (name === 'dark') {
+      // the nested fill is lighter than the card, never a dark hole in it
+      assert.ok(luminance(c(theme, 'bg-fill')) > luminance(c(theme, 'bg-raised')), 'bg-fill lighter than bg-raised')
     }
   })
 

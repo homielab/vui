@@ -16,7 +16,7 @@
     border: 0;
     /* The track clips the fill to its corners */
     border-radius: var(--vui-mai-radius-sm);
-    background: var(--vui-color-bg-sunken);
+    background: var(--vui-color-bg-fill);
     box-shadow: inset 0 0 0 1px var(--vui-color-border-default);
     color: var(--vui-progress-fill);
     overflow: hidden;
@@ -47,7 +47,7 @@
   .vui-progress:indeterminate {
     background:
       linear-gradient(90deg, transparent, var(--vui-progress-fill), transparent) 0 0 / 40% 100% no-repeat,
-      var(--vui-color-bg-sunken);
+      var(--vui-color-bg-fill);
     animation: vui-progress-sweep 1.4s ease-in-out infinite;
   }
   .vui-progress:indeterminate:dir(rtl) {
@@ -82,7 +82,7 @@
     /* No sweep: the whole track fills faintly, so it cannot be read as a value */
     .vui-progress:indeterminate {
       animation: none;
-      background: color-mix(in srgb, var(--vui-progress-fill) 30%, var(--vui-color-bg-sunken));
+      background: color-mix(in srgb, var(--vui-progress-fill) 30%, var(--vui-color-bg-fill));
     }
     .vui-progress::-webkit-progress-value {
       transition: none;

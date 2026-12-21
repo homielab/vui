@@ -61,7 +61,7 @@
   .vui-select:disabled {
     border-color: var(--vui-color-border-default);
     border-style: dashed;
-    background: var(--vui-color-bg-sunken);
+    background: var(--vui-color-bg-fill);
     color: var(--vui-color-text-muted);
     cursor: not-allowed;
   }

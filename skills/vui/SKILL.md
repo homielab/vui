@@ -40,7 +40,7 @@ Check what the project already has before adding anything.
 
 ## 2. Use tokens, never raw colours
 
-- Colours: semantic tokens only. CSS `var(--vui-color-bg-canvas)`; Tailwind `bg-canvas`, `bg-raised`, `bg-sunken`, `text-ink`, `text-ink-muted`, `border-line`, `border-line-strong`, `bg-primary`, `text-on-primary`, `hover:bg-primary-hover`, `bg-primary-soft`, `bg-accent`, `hover:bg-accent-hover`, `text-accent`, `text-success`, `text-info`, `text-highlight`, `text-danger` (+ `-soft`), `ring-focus`, `text-gold`, `text-snow`, `bg-scrim/40`.
+- Colours: semantic tokens only. CSS `var(--vui-color-bg-canvas)`; Tailwind `bg-canvas`, `bg-raised`, `bg-sunken` (page-level areas only), `bg-fill` (fills inside cards: chips, grouped rows, hover), `text-ink`, `text-ink-muted`, `border-line`, `border-line-strong`, `bg-primary`, `text-on-primary`, `hover:bg-primary-hover`, `bg-primary-soft`, `bg-accent`, `hover:bg-accent-hover`, `text-accent`, `text-success`, `text-info`, `text-highlight`, `text-danger` (+ `-soft`), `ring-focus`, `text-gold`, `text-snow`, `bg-scrim/40`.
 - Primitive hues (`son-600`, `ngoc-100`…) only for illustration or when no semantic role fits; never for text, surfaces or states.
 - No hex values in classes, `style`, or SVG attributes: they do not switch theme. In SVG drawn by code (d3), set colours with `.style('fill', 'var(--vui-…)')`, not `.attr`: SVG attributes do not resolve `var()`.
 - Space: `--vui-space-1…8` (4px grid; Tailwind `p-(--vui-space-5)`, not `p-5`). Radius: `sm` 4, `md` 8 (controls), `lg` 16 (cards), `pill`, `seal` 3 (Tailwind `rounded-md`… use these, not `rounded-xl`). Control heights: `--vui-size-control-sm/md/lg` (32/40/48; Tailwind `h-control-md`). Type in Tailwind: `text-display-xl`, `text-display`, `text-title`, `text-heading`, `text-body-lg`, `text-body`, `text-small`, `text-label` (size with line height), `font-regular…bold`, `leading-tight/normal/relaxed`, `shadow-sm/md`. Duration and layers: `duration-(--vui-duration-fast)`, `z-(--vui-layer-popover)`.
@@ -62,7 +62,7 @@ State is never colour alone: pair it with words or an icon.
 
 ## 4. The signature: one bold element per screen
 
-- **Lotus** (`Lotus`, `.vui-lotus`): a lotus seen from above. Large (500px+), bleeding off an edge, on landing or welcome screens only. Cinnabar in light, gold leaf in dark (automatic). Set `--vui-lotus-ground` to the background it sits on (default canvas). Secondary screens: a ~12% watermark at most. Under 200px use `simple` (`dist/lotus-icon.svg`). Never cropped into pieces or stretched.
+- **Lotus** (`Lotus`, `.vui-lotus`): a lotus seen from above. Large (500px+), bleeding off an edge, on landing or welcome screens only. Cinnabar in light, gold leaf in dark (automatic). Set `--vui-lotus-ground` to the background it sits on (default canvas). Secondary screens: a ~12% watermark at most. Phones (<640px): ~120% of the viewport width, anchored below the top bar; no control (language select, theme toggle, buttons) sits on it, or it gets its own raised, bordered surface. Under 200px use `simple` (`dist/lotus-icon.svg`). Never cropped into pieces or stretched.
 - **Seal** (`Seal`, `.vui-seal`): the cinnabar seal (con triện). Small, repeated: logo, generation numbers, one key item. One or two short lines.
 - **Gold inlay rules** (`.vui-divider` with `data-variant="inlay"`): frame section headings.
 - **Motifs** (`.vui-motif-*`): one per screen (plus `hoi-van` as a border at most), `pattern-quiet` 0.10 behind text, `pattern-bold` 0.35 as pure decoration, never behind paragraphs, tables or inputs. Pick by meaning: `mai-ngoi` home/family, `hoa-thi` covers/Tết, `song-nuoc` journeys, `hoa-sen` greetings/wellbeing, `may` welcome/empty, `hoi-van` borders, `tre` goals/habits, `trong-dong` about/history/holidays (`trong-dong-dai` as a band), `gach-bong` homes/food/cafés, `tho-cam` handmade/upland travel.
@@ -79,11 +79,11 @@ Everything else stays quiet: plain surfaces, generous space, one primary action.
 
 ## 6. Vietnamese text and voice
 
-- Body line height ≥ 1.5, headings ≥ 1.2; never clip text near a line with `overflow: hidden` (stacked marks Ặ, Ễ, Ở).
+- Vietnamese UI text ≥ 13px (`text-small`); 12px `text-label` only for counts and marks without diacritics. Body line height ≥ 1.5, headings ≥ 1.2; never clip text near a line with `overflow: hidden` (stacked marks Ặ, Ễ, Ở).
 - No all-caps sentences; no negative letter spacing on body text.
 - Inputs: never block `compositionstart`/`compositionend` (Telex, VNI).
 - Copy: friendly, polite, short; address the user as “bạn”. Buttons start with a verb (“Lưu thay đổi”). Errors say what is wrong and how to fix it (“Năm sinh gồm 4 chữ số, ví dụ 1990.”). Proverbs only on welcome, empty and greeting screens.
-- Headings use the display font (`font-display`), UI text the sans.
+- Page and section headings (h1, h2, 20px and up) use the display font (`font-display`); card headings (h3 and below) and UI text the sans.
 
 ## 7. Accessibility
 

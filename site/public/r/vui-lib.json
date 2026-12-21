@@ -3,6 +3,9 @@
   "name": "vui-lib",
   "title": "VUI helpers",
   "description": "cx() and the theme helpers: THEME_INIT_SCRIPT, getTheme, setTheme.",
+  "dependencies": [
+    "@homielab/vui@^0.6.0"
+  ],
   "files": [
     {
       "path": "registry/vui/lib/vui.ts",

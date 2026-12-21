@@ -79,7 +79,7 @@
     cursor: pointer;
   }
   :is(.vui-date-picker-clear, .vui-date-picker-trigger):hover {
-    background: var(--vui-color-bg-sunken);
+    background: var(--vui-color-bg-fill);
     color: var(--vui-color-text-default);
   }
   :is(.vui-date-picker-clear, .vui-date-picker-trigger):focus-visible {
@@ -108,12 +108,12 @@
     border-color: var(--vui-color-focus);
   }
   .vui-date-picker:has(.vui-date-picker-input[readonly]) {
-    background: var(--vui-color-bg-sunken);
+    background: var(--vui-color-bg-fill);
   }
   .vui-date-picker:has(.vui-date-picker-input:disabled) {
     border-color: var(--vui-color-border-default);
     border-style: dashed;
-    background: var(--vui-color-bg-sunken);
+    background: var(--vui-color-bg-fill);
     color: var(--vui-color-text-muted);
     cursor: not-allowed;
   }

@@ -35,6 +35,7 @@ Trong HTML thuần: chèn nội dung `dist/lotus.svg` (hoặc `lotus-icon.svg`) 
 ## Hướng dẫn
 
 - Lớn (từ 500px), tràn ra mép, ở trang chủ hoặc màn chào. Màn phụ: hình mờ 12%.
+- Trên điện thoại (dưới 640px): hoa khoảng 120% bề ngang màn hình, đặt thấp hơn thanh đầu trang (hoặc dưới khối chữ mở đầu), không đè lên tiêu đề. Nút, ô chọn ngôn ngữ, nút đổi giao diện không nằm trên hoa; nếu buộc phải nằm trên, cho chúng nền riêng (raised, có viền).
 - Đỏ son ở chế độ sáng, vàng thếp ở chế độ tối (tự đổi). `vui-lotus-son` để giữ đỏ son.
 - Mỗi vòng cánh được tô bằng `--vui-lotus-ground` để che vòng phía sau. Mặc định là màu canvas; đặt lại khi hoa nằm trên nền khác, ví dụ `--vui-lotus-ground: var(--vui-color-bg-raised)` trong thẻ.
 - `vui-lotus-bloom` nở vào vị trí một lần khi tải trang; tắt khi người dùng chọn giảm chuyển động.
@@ -46,7 +47,8 @@ Trong HTML thuần: chèn nội dung `dist/lotus.svg` (hoặc `lotus-icon.svg`) 
 ```tsx
 import { Lotus } from '@/components/ui/lotus'
 
-<Lotus animate className='absolute -right-48 top-1/2 w-[640px] -translate-y-1/2' />
+// Điện thoại: rộng hơn màn hình một chút, đặt thấp dưới thanh đầu trang; từ md: 640px, giữa mép phải
+<Lotus animate className='absolute -right-1/3 top-56 w-[120vw] md:-right-48 md:top-1/2 md:w-[640px] md:-translate-y-1/2' />
 <Lotus simple className='size-12' />
 <Lotus simple label='Vietnam UI' className='size-8' />
 ```

@@ -24,12 +24,12 @@
   }
   /* Read-only: still focusable and selectable, on the sunken surface */
   .vui-input[readonly] {
-    background: var(--vui-color-bg-sunken);
+    background: var(--vui-color-bg-fill);
   }
   .vui-input:disabled {
     border-color: var(--vui-color-border-default);
     border-style: dashed;
-    background: var(--vui-color-bg-sunken);
+    background: var(--vui-color-bg-fill);
     color: var(--vui-color-text-muted);
     cursor: not-allowed;
   }

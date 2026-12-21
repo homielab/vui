@@ -32,7 +32,7 @@
     transition: background-color var(--vui-duration-fast) ease;
   }
   .vui-file:hover::file-selector-button {
-    background: var(--vui-color-bg-sunken);
+    background: var(--vui-color-bg-fill);
   }
   .vui-file:focus-visible {
     outline: 2px solid var(--vui-color-focus);
@@ -53,7 +53,7 @@
   .vui-file:disabled::file-selector-button {
     border-color: var(--vui-color-border-default);
     border-style: dashed;
-    background: var(--vui-color-bg-sunken);
+    background: var(--vui-color-bg-fill);
     box-shadow: none;
     color: var(--vui-color-text-muted);
   }
@@ -73,7 +73,7 @@
     padding: var(--vui-space-6) var(--vui-space-5);
     border: 1.5px dashed var(--vui-color-border-strong);
     border-radius: var(--vui-mai-radius-lg);
-    background: var(--vui-color-bg-sunken);
+    background: var(--vui-color-bg-fill);
     color: var(--vui-color-text-muted);
     text-align: center;
   }

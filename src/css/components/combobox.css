@@ -104,7 +104,7 @@
     cursor: pointer;
   }
   :is(.vui-combobox-clear, .vui-combobox-trigger):hover {
-    background: var(--vui-color-bg-sunken);
+    background: var(--vui-color-bg-fill);
     color: var(--vui-color-text-default);
   }
   :is(.vui-combobox-clear, .vui-combobox-trigger, .vui-combobox-chip-remove):focus-visible {
@@ -133,7 +133,7 @@
   .vui-combobox:has(.vui-combobox-input:disabled) {
     border-color: var(--vui-color-border-default);
     border-style: dashed;
-    background: var(--vui-color-bg-sunken);
+    background: var(--vui-color-bg-fill);
     color: var(--vui-color-text-muted);
     cursor: not-allowed;
   }

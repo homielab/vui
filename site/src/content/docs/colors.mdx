@@ -20,7 +20,8 @@ Component chỉ dùng các token ngữ nghĩa dưới đây. Mỗi token trỏ t
 
 `bun run test` kiểm tra ở cả hai chế độ:
 
-- chữ (text, muted, primary, accent, success, info, highlight, danger) đạt 4.5:1 trên canvas, raised và sunken;
+- chữ (text, muted, primary, accent, success, info, highlight, danger) đạt 4.5:1 trên canvas, raised, sunken và fill;
+- nền nhạt (`*-soft`) và `fill` tách khỏi thẻ `raised` chứa chúng, để tag, ô icon, hàng được chọn hiện thành hình (ở sơn mài `primary-soft` giữ bậc 900 vì chữ son trên nó phải đạt 4.5:1; tag có thêm viền mảnh cùng màu);
 - chữ trên nút đặc và chữ tag trên nền nhạt đạt 4.5:1;
 - viền điều khiển (`border-strong`) và vòng focus đạt 3:1;
 - `primary` và `danger` khác nhau đủ để người mù màu đỏ lục vẫn phân biệt.

@@ -72,7 +72,7 @@
   .vui-menu-label {
     padding-block: var(--vui-space-2) var(--vui-space-1);
     padding-inline: var(--vui-space-3);
-    font-size: var(--vui-font-size-label);
+    font-size: var(--vui-font-size-small);
     font-weight: var(--vui-font-weight-semibold);
     color: var(--vui-color-text-muted);
   }

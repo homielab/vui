@@ -113,7 +113,7 @@
     border-radius: var(--vui-mai-radius-sm);
     background: var(--vui-color-bg-raised);
     color: var(--vui-color-text-default);
-    font-size: var(--vui-font-size-label);
+    font-size: var(--vui-font-size-small);
     font-weight: var(--vui-font-weight-semibold);
   }
   .vui-diff-after > .vui-diff-label {

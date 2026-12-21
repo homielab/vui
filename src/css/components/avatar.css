@@ -75,7 +75,7 @@
     margin-inline-start: calc(var(--vui-space-2) * -1);
   }
   .vui-avatar[data-more] {
-    background: var(--vui-color-bg-sunken);
+    background: var(--vui-color-bg-fill);
     color: var(--vui-color-text-default);
     font-family: var(--vui-font-family-sans);
     font-size: min(var(--vui-font-size-small), calc(var(--vui-avatar-size) * 0.42));

@@ -14,7 +14,12 @@
       "sunken": {
         "$type": "color",
         "$value": "{color.ngoc.200}",
-        "$description": "Sidebars, code blocks, grouped areas."
+        "$description": "Page-level areas: sidebars, code blocks. Not inside cards: use fill there."
+      },
+      "fill": {
+        "$type": "color",
+        "$value": "{color.ngoc.200}",
+        "$description": "Nested fills inside cards: neutral tags, disabled and read-only fields, table headers, hover rows."
       }
     },
     "border": {

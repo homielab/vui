@@ -6,7 +6,7 @@ description: "Be Vietnam Pro cho giao diện, Alegreya cho tiêu đề, và các
 import Preview from '../../components/Preview.astro'
 
 - **Be Vietnam Pro**: mọi chữ giao diện. Được vẽ cho tiếng Việt nên dấu chồng (Ặ, Ễ, Ở) ngồi đúng chỗ, kể cả khi viết hoa.
-- **Alegreya**: tiêu đề, bìa, lời chúc. Serif có nét bút viết tay, như chữ chép trong cuốn gia phả.
+- **Alegreya**: tiêu đề trang và tiêu đề khu vực (`h1`, `h2`, từ 20px trở lên), bìa, lời chúc. Serif có nét bút viết tay, như chữ chép trong cuốn gia phả. Tiêu đề nhỏ trong thẻ (`h3` trở xuống) dùng Be Vietnam Pro: nét mảnh của Alegreya bị nhoè ở cỡ nhỏ, nhất là chữ sáng trên nền sơn mài.
 - **JetBrains Mono**: mã và giá trị token.
 
 <Preview stack code={`<p style="font-family:var(--vui-font-family-display);font-size:var(--vui-font-size-display);line-height:1.15;font-weight:700">Uống nước nhớ nguồn</p>
@@ -24,12 +24,13 @@ import Preview from '../../components/Preview.astro'
 | `--vui-font-size-body-lg` | 17px | đoạn văn dài |
 | `--vui-font-size-body` | 15px | chữ giao diện mặc định |
 | `--vui-font-size-small` | 13px | chú thích, gợi ý |
-| `--vui-font-size-label` | 12px | nhãn nhỏ |
+| `--vui-font-size-label` | 12px | số đếm, ký hiệu không dấu |
 
 Line-height: `--vui-font-line-height-tight` (1.2) cho tiêu đề, `normal` (1.6) cho chữ thân, `relaxed` (1.7) cho bài đọc.
 
 ## Quy tắc cho tiếng Việt
 
+- Chữ tiếng Việt trong giao diện từ 13px (`small`) trở lên: ở 12px hai dấu chồng trên một chữ (Đời, Ngưu, Dậu) dính vào nhau.
 - Không đặt line-height dưới 1.2, kể cả tiêu đề lớn.
 - Tránh viết hoa cả câu; chữ hoa có dấu bị nén.
 - Không cắt chữ bằng `overflow: hidden` sát dòng.

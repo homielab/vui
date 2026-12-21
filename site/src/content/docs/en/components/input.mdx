@@ -34,7 +34,7 @@ A text field with a visible label, hint and error.
 - On error: `data-invalid` on `.vui-field`, `aria-invalid` on the input, the message in `.vui-hint`. A warning mark leads the message, so errors never rely on colour alone.
 - Say what is wrong and how to fix it. When a script inserts the message, give that `.vui-hint` `role="alert"` so screen readers read it at once (the React `Input` does).
 - Always set `type`, and `autocomplete` for the user's own details (`name`, `email`, `tel`, `bday-year`…); `inputmode="numeric"` for digits only.
-- `readonly`: `bg-sunken` surface, still focusable and copyable. `disabled`: muted text, not focusable.
+- `readonly`: `bg-fill` surface, still focusable and copyable. `disabled`: muted text, not focusable.
 - A field the browser finds invalid (`:user-invalid`, after the user has typed) gets the error border too; in forced colours the error border is thicker.
 - Use `textarea.vui-input` for long text.
 - Shape: eave corners (`--vui-mai-radius-md`) and a 2px bottom edge. A disabled input has a dashed border, so it differs by more than colour.

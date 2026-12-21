@@ -35,6 +35,7 @@ In plain HTML: paste the content of `dist/lotus.svg` (or `lotus-icon.svg`) into 
 ## Guidelines
 
 - Large (500px and up), bleeding off an edge, on a landing or welcome screen. Secondary screens: a 12% watermark.
+- On phones (under 640px): about 120% of the screen width, set lower than the top bar (or below the opening text), clear of the heading. Buttons, the language select and the theme toggle never sit on the lotus; if they must, give them their own surface (raised, with a border).
 - Cinnabar in light, gold leaf in dark (automatic). `vui-lotus-son` keeps cinnabar.
 - Each ring of petals is filled with `--vui-lotus-ground` to hide the ring behind. It defaults to the canvas colour; set it when the lotus sits on another background, for example `--vui-lotus-ground: var(--vui-color-bg-raised)` inside a card.
 - `vui-lotus-bloom` opens it into place once on load; off with reduced motion.
@@ -46,7 +47,8 @@ In plain HTML: paste the content of `dist/lotus.svg` (or `lotus-icon.svg`) into 
 ```tsx
 import { Lotus } from '@/components/ui/lotus'
 
-<Lotus animate className='absolute -right-48 top-1/2 w-[640px] -translate-y-1/2' />
+// Phones: a little wider than the screen, low under the top bar; from md: 640px, centred on the right edge
+<Lotus animate className='absolute -right-1/3 top-56 w-[120vw] md:-right-48 md:top-1/2 md:w-[640px] md:-translate-y-1/2' />
 <Lotus simple className='size-12' />
 <Lotus simple label='Vietnam UI' className='size-8' />
 ```
