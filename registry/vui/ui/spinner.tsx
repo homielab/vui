@@ -8,8 +8,8 @@ export interface SpinnerProps extends ComponentProps<'span'> {
   /** Read by screen readers. */
   label?: string
   size?: 'sm' | 'md' | 'lg'
-  /** Shape: `ring` (default), `trong-dong` (the star of a Đông Sơn drum, light moving round its rays), `hoa-thi` (the four-petal flower, turning a quarter at a time). */
-  variant?: 'ring' | 'trong-dong' | 'hoa-thi'
+  /** Shape: `ring` (default), `trong-dong` (the star of a Đông Sơn drum, light moving round its rays), `hoa-thi` (the four-petal flower, turning a quarter at a time), `den-keo-quan` (the Mid-Autumn lantern, figures filing round inside it), `chong-chong` (the paper pinwheel). */
+  variant?: 'ring' | 'trong-dong' | 'hoa-thi' | 'den-keo-quan' | 'chong-chong'
 }
 
 /** Something is loading and will be ready soon. Over about 2 seconds, prefer Skeleton or Progress. */

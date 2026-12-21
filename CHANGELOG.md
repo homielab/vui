@@ -4,6 +4,7 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
+- New: two more Spinner shapes, `data-variant="den-keo-quan"` (the Mid-Autumn revolving lantern, a row of figures filing across its paper wall) and `"chong-chong"` (the four-vane paper pinwheel); React `variant`. With reduced motion the figures stand still and the shape fades in and out.
 - New: Kbd in the woodblock style, `data-variant="moc-ban"` or React `variant='moc-ban'`: the key cut like one character of a Nguyễn dynasty printing block, a pale raised glyph on inked wood, the same in the light and dark theme.
 - New: ID input (`PhoneInput`, `CccdInput`, `vui-id`): a Vietnamese phone number (`0…` or `+84…`) or a 12-digit citizen ID, grouped as you type (0912 345 678, 001 090 012 345) and read back under the field: mobile or landline, or the province, sex and birth year the ID carries. A wrong number is flagged only after leaving the field, with the message in `aria-describedby`. `parsePhoneVN`, `formatPhoneVN`, `parseCCCD` and `formatCCCD` in `vn-id` check and group numbers on their own.
 - New: Theme toggle in the bronze drum style, `variant='trong-dong'`: by day the fourteen-ray sun of the Ngọc Lũ drum, and a press for dark draws in its rays and grows it into a full moon with a halo. It is a pressed / not pressed button named "Giao diện tối"; with reduced motion the drawing changes at once.

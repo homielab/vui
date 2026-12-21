@@ -3303,9 +3303,9 @@
     },
     {
      "name": "variant",
-     "type": "'ring' | 'trong-dong' | 'hoa-thi'",
+     "type": "'ring' | 'trong-dong' | 'hoa-thi' | 'den-keo-quan' | 'chong-chong'",
      "required": false,
-     "description": "Shape: `ring` (default), `trong-dong` (the star of a Đông Sơn drum, light moving round its rays), `hoa-thi` (the four-petal flower, turning a quarter at a time).",
+     "description": "Shape: `ring` (default), `trong-dong` (the star of a Đông Sơn drum, light moving round its rays), `hoa-thi` (the four-petal flower, turning a quarter at a time), `den-keo-quan` (the Mid-Autumn lantern, figures filing round inside it), `chong-chong` (the paper pinwheel).",
      "default": "'ring'"
     }
    ],
