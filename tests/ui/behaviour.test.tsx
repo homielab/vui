@@ -17,6 +17,7 @@ import { Seal } from '../../registry/vui/ui/seal'
 import { Tag } from '../../registry/vui/ui/tag'
 import { Calendar } from '../../registry/vui/ui/calendar'
 import { Checkbox } from '../../registry/vui/ui/checkbox'
+import { CurrencyInput } from '../../registry/vui/ui/currency-input'
 import { DatePicker } from '../../registry/vui/ui/date-picker'
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '../../registry/vui/ui/dialog'
 import { FileInput } from '../../registry/vui/ui/file-input'
@@ -835,6 +836,31 @@ test('HoverGallery: the same picture twice gives no duplicate-key error', async 
     console.error = original
   }
   expect(errors).toEqual([])
+})
+
+test('CurrencyInput: digits are grouped as typed, the words describe the field, the form gets the plain number', async () => {
+  const seen: (number | null)[] = []
+  const host = await mount(
+    <form>
+      <CurrencyInput label='Số tiền' name='so-tien' hint='Tối đa 15 chữ số' max={999_999} onValueChange={(v) => seen.push(v)} />
+    </form>
+  )
+  const input = host.querySelector<HTMLInputElement>('.vui-currency-input')!
+  expect(input.getAttribute('inputmode')).toBe('numeric')
+  // Over max: not taken
+  await type(input, '1500000')
+  expect(input.value).toBe('')
+  expect(seen).toEqual([])
+  await type(input, '150005')
+  expect(input.value).toBe('150.005')
+  expect(seen).toEqual([150005])
+  expect(referenced(input, 'aria-describedby')).toEqual(['Một trăm năm mươi nghìn không trăm linh năm đồng', 'Tối đa 15 chữ số'])
+  expect(host.querySelector<HTMLInputElement>('input[type=hidden][name=so-tien]')!.value).toBe('150005')
+  await type(input, '150.005x')
+  expect(input.value).toBe('150.005')
+  await type(input, '')
+  expect(seen.at(-1)).toBe(null)
+  expect(host.querySelector('.vui-currency-words')!.textContent).toBe('')
 })
 
 test("Combobox and NumberField: size='lg' marks the frame", async () => {

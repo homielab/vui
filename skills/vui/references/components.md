@@ -581,6 +581,37 @@ import { NumberField } from '@/components/ui/number-field'
 - `locale` defaults to `'vi-VN'` (`1.250,5`); `format` takes `Intl.NumberFormat` options. `min`, `max`, `step`, `largeStep`; holding a button repeats.
 - `size='lg'` (HTML: `data-size="lg"` on `.vui-number`): 48px tall, 17px text, 48px buttons. `label`, `hint`, `error`; `value` / `defaultValue` / `onValueChange(number | null)`; `labels={{ decrement, increment }}` (Vietnamese by default); `className` on the input, `fieldClassName` on the wrapper.
 
+## Currency input
+
+An amount of Vietnamese đồng: digits grouped with dots as you type (`1.000.000 ₫`) and, under the field, the same amount in words on a dotted line, as a bank form asks for the amount "bằng số" and "bằng chữ". For money people type (a transfer, a payment, a donation); an amount people nudge up and down takes Number field.
+
+```html
+<div class="vui-field">
+  <label class="vui-label" for="amount">Amount</label>
+  <div class="vui-currency">
+    <input class="vui-currency-input" id="amount" inputmode="numeric" autocomplete="transaction-amount"
+      value="1.000.000" aria-describedby="amount-words">
+    <span class="vui-currency-unit" aria-hidden="true">₫</span>
+  </div>
+  <div class="vui-currency-words" id="amount-words">Một triệu đồng</div>
+</div>
+```
+
+- The words are the input's description (`aria-describedby`): screen readers read them after the amount. `₫` is `aria-hidden`, so without words put the currency in the label.
+- A script groups the digits, keeps the caret after the same digit, and writes the words with `docSoTienVND` from `vnd.ts` (`npx shadcn add @vui/vnd`). Send the plain number to the server (a hidden input), not the dotted text.
+- `data-size="lg"` on `.vui-currency`; error: `aria-invalid="true"` on the input, `data-invalid` on `.vui-field`.
+- `vnd.ts`: `docSoTienVND(n, { linh: 'lẻ' })` → "Một trăm lẻ năm đồng" (default "linh"; mốt, lăm, tư, nghìn / triệu / tỷ, a group after another read in full: 1005 → "Một nghìn không trăm linh năm đồng"); a number up to `Number.MAX_SAFE_INTEGER` or any bigint; negative or fractional throws `RangeError`. `formatVND(n)` → `1.000.000 ₫`, `parseVND(text)` → number or null.
+
+React (`npx shadcn add @vui/currency-input`):
+
+```tsx
+import { CurrencyInput } from '@/components/ui/currency-input'
+
+<CurrencyInput label='Số tiền' name='amount' defaultValue={1000000} hint='Tối đa 500.000.000 ₫ mỗi lần' />
+```
+
+- `value` / `defaultValue` / `onValueChange(number | null)` in whole đồng; `max` (default 15 digits: extra digits are not taken); `name` sends the plain number; `words` changes the words (`(n) => ReactNode`) or hides them (`false`); `unit` (default `₫`); `size`, `label`, `hint`, `error`, `fieldClassName`.
+
 ## Combobox
 
 Type to narrow a long list, then choose from it. Under about seven options use Select or RadioGroup.

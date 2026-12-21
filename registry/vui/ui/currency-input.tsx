@@ -1,0 +1,148 @@
+'use client'
+
+import { useId, useLayoutEffect, useRef, useState, type ChangeEvent, type ComponentProps, type ReactNode } from 'react'
+
+import { docSoTienVND, parseVND } from '@/registry/vui/lib/vnd'
+import { cx } from '@/registry/vui/lib/vui'
+
+type InputProps = ComponentProps<'input'>
+
+export interface CurrencyInputProps
+  extends Omit<InputProps, 'size' | 'value' | 'defaultValue' | 'onChange' | 'type' | 'inputMode' | 'name' | 'max'> {
+  /** Always shown. */
+  label: ReactNode
+  hint?: ReactNode
+  /** Replaces the hint, in danger colour with a warning mark, and is read out when it appears. */
+  error?: ReactNode
+  /** The amount in whole đồng (null: empty). Set it to control the field; leave it out and use defaultValue. */
+  value?: number | null
+  defaultValue?: number | null
+  /** Called with the new amount on every keystroke (null when the field is emptied). */
+  onValueChange?: (value: number | null) => void
+  /** The largest amount that can be typed: extra digits are not taken. Default 999.999.999.999.999 (15 digits). */
+  max?: number
+  /** The form gets the plain number (1000000) under this name, not the dotted text. */
+  name?: string
+  /** The amount in words under the field. Default: docSoTienVND ("Một triệu đồng"); false: none. */
+  words?: ((value: number) => ReactNode) | false
+  /** The currency sign after the number. */
+  unit?: ReactNode
+  /** lg: 48px tall with 17px text, for touch screens. */
+  size?: 'md' | 'lg'
+  /** Classes for the wrapper; className goes on the <input>. */
+  fieldClassName?: string
+}
+
+const group = (value: number | null) => (value === null ? '' : new Intl.NumberFormat('vi-VN').format(value))
+
+/**
+ * An amount of Vietnamese đồng: typed as plain digits, shown grouped (1.000.000 ₫), and read
+ * in words under the field as on a bank form ("Một triệu đồng"). The words are the field's
+ * description, so screen readers say them too.
+ */
+export function CurrencyInput({
+  label,
+  hint,
+  error,
+  value,
+  defaultValue = null,
+  onValueChange,
+  max = 999_999_999_999_999,
+  name,
+  words = docSoTienVND,
+  unit = '₫',
+  size,
+  className,
+  fieldClassName,
+  id,
+  required,
+  disabled,
+  'aria-describedby': describedBy,
+  ...props
+}: CurrencyInputProps) {
+  const autoId = useId()
+  const inputId = id ?? autoId
+  const wordsId = `${inputId}-words`
+  const noteId = error || hint ? `${inputId}-note` : undefined
+  const [own, setOwn] = useState<number | null>(defaultValue)
+  const amount = value !== undefined ? value : own
+  const input = useRef<HTMLInputElement>(null)
+  // Where the caret goes after the dots move: after this many digits
+  const caret = useRef<number | null>(null)
+
+  useLayoutEffect(() => {
+    const el = input.current
+    if (!el || caret.current === null) return
+    let digits = caret.current
+    let at = 0
+    while (at < el.value.length && digits > 0) {
+      if (/\d/.test(el.value[at])) digits--
+      at++
+    }
+    caret.current = null
+    el.setSelectionRange(at, at)
+  })
+
+  const onChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const { value: text, selectionStart } = event.target
+    const next = parseVND(text)
+    // A letter, or a digit over the limit: React puts the text back as it was
+    if (next === amount || (next !== null && next > max)) return
+    const before = selectionStart === null ? text : text.slice(0, selectionStart)
+    caret.current = before.replace(/\D/g, '').replace(/^0+(?=\d)/, '').length
+    if (value === undefined) setOwn(next)
+    onValueChange?.(next)
+  }
+
+  return (
+    <div className={cx('vui-field', fieldClassName)} data-invalid={error ? '' : undefined}>
+      <label className='vui-label' htmlFor={inputId}>
+        {label}
+        {required && (
+          <span className='vui-required' aria-hidden='true'>
+            {' '}*
+          </span>
+        )}
+      </label>
+      <div className='vui-currency' data-size={size === 'lg' ? 'lg' : undefined}>
+        <input
+          ref={input}
+          id={inputId}
+          className={cx('vui-currency-input', className)}
+          type='text'
+          inputMode='numeric'
+          autoComplete='transaction-amount'
+          required={required}
+          disabled={disabled}
+          {...props}
+          value={group(amount)}
+          onChange={onChange}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={cx(describedBy, words !== false && wordsId, noteId) || undefined}
+        />
+        {unit && (
+          <span className='vui-currency-unit' aria-hidden='true'>
+            {unit}
+          </span>
+        )}
+      </div>
+      {name && <input type='hidden' name={name} value={amount ?? ''} disabled={disabled} />}
+      {words !== false && (
+        <div id={wordsId} className='vui-currency-words'>
+          {amount !== null && words(amount)}
+        </div>
+      )}
+      {error ? (
+        <div key='error' id={noteId} className='vui-hint' role='alert'>
+          {error}
+        </div>
+      ) : (
+        hint && (
+          <div key='hint' id={noteId} className='vui-hint'>
+            {hint}
+          </div>
+        )
+      )}
+    </div>
+  )
+}

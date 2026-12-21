@@ -4,6 +4,7 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
+- New: Currency input (`CurrencyInput`, `vui-currency`): type an amount of đồng, it groups as 1.000.000 ₫ as you type and writes the amount in words under the field, as on a bank form ("Một triệu đồng"), read by screen readers with the field. `docSoTienVND` in `vnd` reads any amount in words (linh or lẻ, mốt, lăm, tư, nghìn, triệu, tỷ).
 - New: Steps as rice terraces, `data-variant="bac-thang"` or React `variant='bac-thang'`: each step stands on a plot one level higher than the last, bare earth until reached, flooded while you are on it, planted with rows of rice when done.
 - Fix: the roof line (`--vui-mai-roof`: chosen tab, Navbar, dialog) is one even stroke; its middle was thinner than its curled tips and showed a step at each join.
 - Chat bubble has no tail: the curled eave tip is gone, the bottom is one straight line with square corners. Dock: the roof line over the current item is gone; its icon stands on a pale cinnabar ground instead.

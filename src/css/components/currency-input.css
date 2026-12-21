@@ -1,0 +1,106 @@
+/* @requires _field */
+  /* Currency input: an amount of đồng in figures, and under it the same amount in words, as
+     a bank form asks for "Số tiền bằng số" and "Số tiền bằng chữ".
+     <div class="vui-field">
+       <label class="vui-label" for="so-tien">Số tiền</label>
+       <div class="vui-currency">
+         <input class="vui-currency-input" id="so-tien" inputmode="numeric" autocomplete="transaction-amount"
+           value="1.000.000" aria-describedby="so-tien-chu">
+         <span class="vui-currency-unit" aria-hidden="true">₫</span>
+       </div>
+       <div class="vui-currency-words" id="so-tien-chu">Một triệu đồng</div>
+     </div>
+     The words are the input's description (aria-describedby), so screen readers say them too.
+     A script groups the digits and writes the words as you type. */
+  .vui-currency {
+    display: flex;
+    align-items: stretch;
+    box-sizing: border-box;
+    min-block-size: var(--vui-size-control-md);
+    overflow: hidden;
+    border: 1px solid var(--vui-color-border-strong);
+    /* The beam (xà), as on Input */
+    border-block-end-width: 2px;
+    border-radius: var(--vui-mai-radius-md);
+    background: var(--vui-color-bg-raised);
+    color: var(--vui-color-text-default);
+  }
+  .vui-currency[data-size='lg'] {
+    min-block-size: var(--vui-size-control-lg);
+    font-size: var(--vui-font-size-body-lg);
+  }
+  /* Amounts line up on the right, digit under digit, as in a ledger */
+  .vui-currency-input {
+    flex: 1 1 auto;
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 4ch;
+    margin: 0;
+    padding-block: 0;
+    padding-inline: var(--vui-space-3) var(--vui-space-2);
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+    outline: 0;
+  }
+  .vui-currency-input::placeholder {
+    color: var(--vui-color-text-muted);
+  }
+  .vui-currency-unit {
+    display: grid;
+    place-items: center;
+    flex: none;
+    padding-inline: var(--vui-space-3);
+    border-inline-start: 1px solid var(--vui-color-border-default);
+    background: var(--vui-color-bg-sunken);
+    color: var(--vui-color-text-muted);
+    font-weight: var(--vui-font-weight-semibold);
+  }
+  .vui-currency:has(> .vui-currency-input:focus-visible) {
+    outline: 2px solid var(--vui-color-focus);
+    outline-offset: 0;
+    border-color: var(--vui-color-focus);
+  }
+  .vui-currency:has(> .vui-currency-input[readonly]) {
+    background: var(--vui-color-bg-sunken);
+  }
+  .vui-currency:has(> .vui-currency-input:disabled) {
+    border-color: var(--vui-color-border-default);
+    border-style: dashed;
+    background: var(--vui-color-bg-sunken);
+    color: var(--vui-color-text-muted);
+    cursor: not-allowed;
+  }
+  .vui-currency-input:disabled {
+    cursor: not-allowed;
+  }
+  .vui-field[data-invalid] .vui-currency,
+  .vui-currency:has(> .vui-currency-input:is([aria-invalid='true'], :user-invalid)) {
+    border-color: var(--vui-color-danger-default);
+  }
+  /* The words sit on the dotted line a printed form leaves for "bằng chữ"; the line shows
+     even while the field is empty */
+  .vui-currency-words {
+    box-sizing: border-box;
+    min-block-size: calc(1.5em + 2px);
+    padding-block-end: 2px;
+    border-block-end: 2px dotted var(--vui-color-border-strong);
+    color: var(--vui-color-text-default);
+    font-size: var(--vui-font-size-small);
+    font-style: italic;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  @media (forced-colors: active) {
+    .vui-currency:has(> .vui-currency-input:focus-visible) {
+      outline-color: Highlight;
+    }
+    .vui-field[data-invalid] .vui-currency,
+    .vui-currency:has(> .vui-currency-input:is([aria-invalid='true'], :user-invalid)) {
+      border-width: 2px;
+    }
+  }

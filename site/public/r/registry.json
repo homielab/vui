@@ -352,6 +352,22 @@
       ]
     },
     {
+      "name": "currency-input",
+      "type": "registry:ui",
+      "title": "Currency input",
+      "description": "An amount of Vietnamese đồng: digits grouped as you type (1.000.000 ₫) and the amount in words under the field, as on a bank form.",
+      "files": [
+        {
+          "path": "registry/vui/ui/currency-input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib",
+        "@vui/vnd"
+      ]
+    },
+    {
       "name": "combobox",
       "type": "registry:ui",
       "title": "Combobox",
@@ -432,6 +448,18 @@
       "files": [
         {
           "path": "registry/vui/lib/lunar.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "vnd",
+      "type": "registry:lib",
+      "title": "Vietnamese đồng",
+      "description": "Amounts of đồng: docSoTienVND reads one in words as a bank form does (\"Một nghìn không trăm linh năm đồng\"), formatVND writes 1.000.000 ₫, parseVND reads back what was typed.",
+      "files": [
+        {
+          "path": "registry/vui/lib/vnd.ts",
           "type": "registry:lib"
         }
       ]

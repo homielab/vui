@@ -1,0 +1,145 @@
+---
+title: "Currency input"
+description: "Ô nhập tiền VNĐ: số tự chia nhóm 1.000.000 ₫, dưới ô đọc thành chữ như tờ giấy nộp tiền ở ngân hàng."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+import OriginPhoto from '../../../components/OriginPhoto.astro'
+import { docSoTienVND } from '@/registry/vui/lib/vnd'
+
+Tờ "Une piastre" dưới đây là một đồng bạc Đông Dương, Ngân hàng Đông Dương phát hành những năm 1921–1931 và người Việt tiêu khắp ba kỳ. Số tiền được in ba lần: hai chữ số "1" ở hai góc, và ở giữa, to hơn cả, là số tiền viết bằng chữ. Chữ số thì dễ nhìn nhầm, dễ thêm một số 0; chữ viết thì khó sửa. Cùng lý do ấy, giấy nộp tiền, uỷ nhiệm chi, séc ở ngân hàng Việt Nam hôm nay vẫn có hai dòng: "Số tiền bằng số" và "Số tiền bằng chữ", dòng sau để trống trên một hàng chấm cho người gửi tự viết.
+
+<OriginPhoto
+  src='/origins/dong-bac-dong-duong.webp'
+  width={1280}
+  height={735}
+  maxWidth='32rem'
+  alt='Tờ bạc một đồng của Ngân hàng Đông Dương, màu nâu hồng: chữ số 1 ở hai góc trên, giữa tờ in chữ UNE PIASTRE, bên trái hình nữ thần đội mũ trụ'
+  credit='Ảnh: Donald Trung, CC BY-SA 4.0, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:1_Piastre_French_Indo-China_(1921-1931_issue)_01.jpg'
+/>
+
+Currency input viết hộ dòng thứ hai: gõ số, ô tự chia nhóm bằng dấu chấm (`1.000.000 ₫`), và ngay dưới ô hiện số tiền bằng chữ, "Một triệu đồng", đọc theo cách đọc số tiếng Việt (linh, mốt, lăm, tư; nghìn, triệu, tỷ). Phần cách điệu: tờ bạc in chữ Pháp, vui đọc bằng tiếng Việt; chữ nằm trên hàng chấm như dòng để trống của tờ giấy in; khung là khung của [Input](/components/input/), góc đầu đao và thanh xà ở mép dưới lấy từ [Mái đình](/origins/#mái-đình-thành-hình-dáng-component); ký hiệu ₫ đứng riêng một ô như ô đơn vị in sẵn trên mẫu đơn.
+
+export const wire = `{
+const docSoTienVND = ${docSoTienVND.toString()}
+const group = new Intl.NumberFormat('vi-VN')
+const digitsOf = (text) => text.replace(/\\D/g, '').replace(/^0+(?=\\d)/, '')
+for (const box of document.querySelectorAll('.vui-currency:not([data-wired])')) {
+  box.dataset.wired = ''
+  const input = box.querySelector('.vui-currency-input')
+  const words = box.closest('.vui-field').querySelector('.vui-currency-words')
+  input.addEventListener('input', () => {
+    // Keep the caret after the same digit once the dots move
+    let left = digitsOf(input.value.slice(0, input.selectionStart)).length
+    const digits = digitsOf(input.value).slice(0, 15)
+    input.value = digits ? group.format(Number(digits)) : ''
+    words.textContent = digits ? docSoTienVND(Number(digits)) : ''
+    let at = 0
+    while (at < input.value.length && left > 0) if (/\\d/.test(input.value[at++])) left--
+    input.setSelectionRange(at, at)
+  })
+}
+}`
+
+<Preview stack script={wire} code={`<div class="vui-field" style="width:100%;max-width:360px">
+  <label class="vui-label" for="mung-tho">Tiền mừng thọ ông nội</label>
+  <div class="vui-currency">
+    <input class="vui-currency-input" id="mung-tho" inputmode="numeric" autocomplete="transaction-amount" value="1.500.000" aria-describedby="mung-tho-chu mung-tho-hint">
+    <span class="vui-currency-unit" aria-hidden="true">₫</span>
+  </div>
+  <div class="vui-currency-words" id="mung-tho-chu">Một triệu năm trăm nghìn đồng</div>
+  <div class="vui-hint" id="mung-tho-hint">Chuyển vào tài khoản của bác cả trước ngày 10 tháng Giêng.</div>
+</div>`} />
+
+### Trống, lỗi, tắt
+
+Khi ô trống, hàng chấm vẫn hiện như dòng chưa điền. Lỗi đặt `data-invalid` trên `.vui-field` và `aria-invalid="true"` trên ô.
+
+<Preview stack script={wire} code={`<div class="vui-field" style="width:100%;max-width:360px">
+  <label class="vui-label" for="cong-duc">Tiền công đức sửa đình</label>
+  <div class="vui-currency">
+    <input class="vui-currency-input" id="cong-duc" inputmode="numeric" autocomplete="transaction-amount" placeholder="0" aria-describedby="cong-duc-chu">
+    <span class="vui-currency-unit" aria-hidden="true">₫</span>
+  </div>
+  <div class="vui-currency-words" id="cong-duc-chu"></div>
+</div>
+<div class="vui-field" data-invalid style="width:100%;max-width:360px">
+  <label class="vui-label" for="chuyen-khoan">Số tiền chuyển</label>
+  <div class="vui-currency">
+    <input class="vui-currency-input" id="chuyen-khoan" inputmode="numeric" autocomplete="transaction-amount" value="600.000.000" aria-invalid="true" aria-describedby="chuyen-khoan-chu chuyen-khoan-loi">
+    <span class="vui-currency-unit" aria-hidden="true">₫</span>
+  </div>
+  <div class="vui-currency-words" id="chuyen-khoan-chu">Sáu trăm triệu đồng</div>
+  <div class="vui-hint" id="chuyen-khoan-loi">Vượt hạn mức 500.000.000 ₫ mỗi lần chuyển. Chia làm hai lần hoặc ra quầy.</div>
+</div>
+<div class="vui-field" style="width:100%;max-width:360px">
+  <label class="vui-label" for="phi">Phí chuyển</label>
+  <div class="vui-currency">
+    <input class="vui-currency-input" id="phi" inputmode="numeric" value="0" disabled aria-describedby="phi-chu">
+    <span class="vui-currency-unit" aria-hidden="true">₫</span>
+  </div>
+  <div class="vui-currency-words" id="phi-chu">Không đồng</div>
+</div>`} />
+
+### Cỡ lớn
+
+`data-size="lg"` trên `.vui-currency`: cao 48px, chữ 17px, cho màn hình cảm ứng.
+
+<Preview stack script={wire} code={`<div class="vui-field" style="width:100%;max-width:360px">
+  <label class="vui-label" for="tien-hoc">Học phí học kỳ I</label>
+  <div class="vui-currency" data-size="lg">
+    <input class="vui-currency-input" id="tien-hoc" inputmode="numeric" autocomplete="transaction-amount" value="12.450.000" aria-describedby="tien-hoc-chu">
+    <span class="vui-currency-unit" aria-hidden="true">₫</span>
+  </div>
+  <div class="vui-currency-words" id="tien-hoc-chu">Mười hai triệu bốn trăm năm mươi nghìn đồng</div>
+</div>`} />
+
+## Hướng dẫn
+
+- Dùng cho số tiền người dùng gõ: chuyển khoản, thanh toán, đóng góp. Số cần tăng giảm từng nấc (số mâm, số người) dùng [Number field](/components/number-field/).
+- Dòng chữ `.vui-currency-words` là mô tả của ô (`aria-describedby`), nên trình đọc màn hình đọc số tiền bằng chữ ngay sau con số. Ký hiệu ₫ để `aria-hidden`; bỏ dòng chữ thì ghi đơn vị vào nhãn ("Số tiền (đồng)").
+- Ô là `<input inputmode="numeric">` (bàn phím số trên điện thoại), không phải `type="number"`: kiểu number không hiện được dấu chấm chia nhóm. Script mẫu ở trên chia nhóm khi gõ, giữ con trỏ sau đúng chữ số, và viết chữ bằng `docSoTienVND`.
+- Gửi lên máy chủ con số trơn (`1500000`), không gửi chữ có dấu chấm: bản React làm việc này qua `name` (một `<input type="hidden">`).
+- Số tiền là đồng chẵn, tối đa 15 chữ số (dưới một triệu tỷ).
+
+## Đọc số thành chữ
+
+`registry/vui/lib/vnd.ts` dùng được riêng, không cần ô nhập (`npx shadcn add @vui/vnd`):
+
+```ts
+import { docSoTienVND, formatVND, parseVND } from '@/lib/vnd'
+
+docSoTienVND(1005)                  // "Một nghìn không trăm linh năm đồng"
+docSoTienVND(105, { linh: 'lẻ' })   // "Một trăm lẻ năm đồng"
+docSoTienVND(21_000)                // "Hai mươi mốt nghìn đồng"
+docSoTienVND(2_000_005_000)         // "Hai tỷ không trăm linh năm nghìn đồng"
+formatVND(1_000_000)                // "1.000.000 ₫"
+parseVND('1.000.000 ₫')             // 1000000
+```
+
+- Đọc theo cách viết trên giấy tờ ngân hàng: "linh" (miền Bắc, mặc định) hoặc "lẻ" (miền Nam) khi hàng chục là 0; "mốt", "tư", "lăm" sau hàng chục từ hai mươi; nhóm sau nhóm đầu đọc đủ "không trăm"; nhóm toàn số 0 bỏ qua; từ tỷ trở lên lặp "tỷ" (10<sup>18</sup> là "một tỷ tỷ").
+- Nhận số tới `Number.MAX_SAFE_INTEGER` (9.007.199.254.740.991) hoặc `bigint` bao nhiêu cũng được; số âm hay số lẻ thập phân báo `RangeError`.
+
+## React
+
+```tsx
+import { CurrencyInput } from '@/components/ui/currency-input'
+
+<CurrencyInput
+  label='Tiền mừng thọ ông nội'
+  name='so-tien'
+  defaultValue={1500000}
+  hint='Chuyển vào tài khoản của bác cả trước ngày 10 tháng Giêng.'
+/>
+```
+
+- `value` / `defaultValue` / `onValueChange(number | null)` tính bằng đồng; `null` là ô trống.
+- `max` (mặc định 15 chữ số): gõ quá thì chữ số thừa không được nhận.
+- `words`: đổi cách viết chữ, ví dụ tiếng Anh `words={(n) => ...}`, hoặc `false` để bỏ dòng chữ. `unit` đổi ký hiệu sau số (mặc định `₫`).
+- `size='lg'`, `label`, `hint`, `error` như [Input](/components/input/); `className` vào ô, `fieldClassName` vào khung ngoài.
+
+Cài: `npx shadcn add @vui/currency-input`. Xem [React](/react/).
+
+<PropsTable name="currency-input" />

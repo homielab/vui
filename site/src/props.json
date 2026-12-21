@@ -870,6 +870,92 @@
    ]
   }
  ],
+ "currency-input": [
+  {
+   "name": "CurrencyInput",
+   "props": [
+    {
+     "name": "label",
+     "type": "ReactNode",
+     "required": true,
+     "description": "Always shown."
+    },
+    {
+     "name": "hint",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "error",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Replaces the hint, in danger colour with a warning mark, and is read out when it appears."
+    },
+    {
+     "name": "value",
+     "type": "number | null",
+     "required": false,
+     "description": "The amount in whole đồng (null: empty). Set it to control the field; leave it out and use defaultValue."
+    },
+    {
+     "name": "defaultValue",
+     "type": "number | null",
+     "required": false,
+     "description": "",
+     "default": "null"
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: number | null) => void",
+     "required": false,
+     "description": "Called with the new amount on every keystroke (null when the field is emptied)."
+    },
+    {
+     "name": "max",
+     "type": "number",
+     "required": false,
+     "description": "The largest amount that can be typed: extra digits are not taken. Default 999.999.999.999.999 (15 digits).",
+     "default": "999_999_999_999_999"
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "description": "The form gets the plain number (1000000) under this name, not the dotted text."
+    },
+    {
+     "name": "words",
+     "type": "((value: number) => ReactNode) | false",
+     "required": false,
+     "description": "The amount in words under the field. Default: docSoTienVND (\"Một triệu đồng\"); false: none.",
+     "default": "docSoTienVND"
+    },
+    {
+     "name": "unit",
+     "type": "ReactNode",
+     "required": false,
+     "description": "The currency sign after the number.",
+     "default": "'₫'"
+    },
+    {
+     "name": "size",
+     "type": "'md' | 'lg'",
+     "required": false,
+     "description": "lg: 48px tall with 17px text, for touch screens."
+    },
+    {
+     "name": "fieldClassName",
+     "type": "string",
+     "required": false,
+     "description": "Classes for the wrapper; className goes on the <input>."
+    }
+   ],
+   "inherits": [
+    "`<input>`"
+   ]
+  }
+ ],
  "date-picker": [
   {
    "name": "DatePicker",
