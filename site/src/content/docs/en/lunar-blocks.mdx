@@ -181,7 +181,7 @@ import { LunarConverter } from '@/components/lunar-converter'
 ```
 
 - `defaultValue`: the solar date shown first; `onValueChange(date)` gets the solar date, or `null` when the lunar date doesn't exist or the solar field is empty.
-- `solarOfLunar(lunar)` from the same file returns `{ date }` or `{ error }` (a sentence in Vietnamese) for use on its own; `leapMonthOf(year)` returns the year's leap month, `0` when it has none. `fromLunar` in `lunar.ts` does not catch the 30th of a short month (it returns the first of the next month), so check with `solarOfLunar`.
+- `solarOfLunar(lunar)` from the same file returns `{ date }` or `{ error }` (a sentence in Vietnamese) for use on its own; `leapMonthOf(year)` returns the year's leap month, `0` when it has none. `fromLunar` in `lunar.ts` returns `null` for a day that does not exist (the 30th of a short month, a leap month the year lacks, a month outside 1–12, a day outside 1–30) without saying why; for the reason in words, use `solarOfLunar`.
 - `title`, `headingLevel` (`h2` by default); other props go to the `<article>`.
 
 Install: `npx shadcn add @vui/lunar-converter` (with `@vui/lunar`, Date picker, Select, Input, Checkbox, Fieldset, Stat, Zodiac). See [React](/en/react/).

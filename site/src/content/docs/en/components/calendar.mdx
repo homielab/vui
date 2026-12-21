@@ -86,7 +86,7 @@ import { Calendar } from '@/components/ui/calendar'
 - `weekStartsOn`: `1` Monday (default), `0` Sunday … `6` Saturday.
 - `holidays`: `true` marks Vietnam's holidays (named in `locale`), or pass your own `{ date, name }[]`, such as a family's death anniversaries: `holidays={[{ date: new Date(2026, 3, 12), name: 'Giỗ ông nội' }]}`.
 - `labels` replaces words one by one, the rest follow `locale` (`'en'` gives English): `prevYear`, `prevMonth`, `nextMonth`, `nextYear` (button names), `lunarMonth(month, leap)`, `lunarYear(year)`, `lunarTitle(months)` (the line under the title), `lunarDate(day, month)` (the spoken lunar date), `lunarFirstDay(month, leap)` (the small mark on the first day of a lunar month, e.g. "1/12"), `holidays` (the name of the list under the grid).
-- The lunar functions work on their own: `toLunar({ year, month, day })`, `fromLunar({ year, month, day, leap })`, `lunarYearName(2026)` → "Bính Ngọ", `lunarMonthName(12)` → "Chạp", `holidays(2026)` → `{ id, date, name, en, lunar, dayOff }[]` in date order (`dayOff`: a day off under the Labour Code 2019, article 112), from `@/lib/lunar`.
+- The lunar functions work on their own: `toLunar({ year, month, day })`, `fromLunar({ year, month, day, leap })` (`null` when that day does not exist, such as the 30th of a 29-day month), `lunarYearName(2026)` → "Bính Ngọ", `lunarMonthName(12)` → "Chạp", `holidays(2026)` → `{ id, date, name, en, lunar, dayOff }[]` in date order (`dayOff`: a day off under the Labour Code 2019, article 112), from `@/lib/lunar`.
 
 Install: `npx shadcn add @vui/calendar` (brings `@vui/lunar`). See [React](/en/react/).
 

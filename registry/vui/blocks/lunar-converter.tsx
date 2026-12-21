@@ -36,21 +36,17 @@ export function solarOfLunar(lunar: LunarDate): LunarCheck {
   const yearText = `${lunarYearName(year)} (${year})`
   const monthText = `${lunarMonthName(month)}${leap ? ' nhuận' : ''}`
   const date = fromLunar(lunar)
-  if (!date) {
-    const has = leapMonthOf(year)
-    return {
-      error: `Năm ${yearText} không nhuận tháng ${lunarMonthName(month)}: ${
-        has ? `năm ấy nhuận tháng ${lunarMonthName(has)}` : 'năm ấy không có tháng nhuận'
-      }. Bỏ chọn ô Tháng nhuận hoặc đổi tháng, năm.`
-    }
-  }
-  // fromLunar counts days from the first of the month, so a 30th of a 29-day month lands on the
-  // first of the next one: only a date that converts back to itself exists
-  const back = toLunar(date)
-  if (back.day !== day || back.month !== month || back.leap !== leap || back.year !== year) {
+  if (date) return { date }
+  // The month exists but has 29 days, or the year has no such leap month
+  if (fromLunar({ ...lunar, day: 1 })) {
     return { error: `Tháng ${monthText} năm ${yearText} thiếu, chỉ có 29 ngày. Chọn ngày 29 hoặc một ngày trước đó.` }
   }
-  return { date }
+  const has = leapMonthOf(year)
+  return {
+    error: `Năm ${yearText} không nhuận tháng ${lunarMonthName(month)}: ${
+      has ? `năm ấy nhuận tháng ${lunarMonthName(has)}` : 'năm ấy không có tháng nhuận'
+    }. Bỏ chọn ô Tháng nhuận hoặc đổi tháng, năm.`
+  }
 }
 
 const solar = (date: Date): SolarDate => ({ year: date.getFullYear(), month: date.getMonth() + 1, day: date.getDate() })

@@ -417,6 +417,6 @@ A lunar date that doesn't exist is an error, never a guess: no solar date is sho
 - the 30th of a 29-day month → "Tháng Ba năm Đinh Mùi (2027) thiếu, chỉ có 29 ngày. Chọn ngày 29 hoặc một ngày trước đó.";
 - a year outside 1900–2100.
 
-`fromLunar` alone does not catch the 30th of a short month (it returns the first of the next month): convert back with `toLunar` and compare, or use `solarOfLunar(lunar)` from the block, which returns `{ date }` or `{ error }`; `leapMonthOf(year)` gives the leap month or `0`.
+`fromLunar` returns `null` for a day that does not exist (the 30th of a short month, a leap month the year lacks, month outside 1–12, day outside 1–30); for the reason in words use `solarOfLunar(lunar)` from the block, which returns `{ date }` or `{ error }`; `leapMonthOf(year)` gives the leap month or `0`.
 
 React: `<LunarConverter defaultValue={new Date(2027, 1, 6)} onValueChange={(date) => …} />` (`date` is null while the lunar date doesn't exist). Plain HTML: one GET form with two submit buttons, one per direction (`name="chieu"`), the server filling both sides.

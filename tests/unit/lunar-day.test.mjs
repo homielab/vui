@@ -38,8 +38,8 @@ test('a month has 30 days or 29; a 29-day month has no 30th', () => {
   assert.equal(lunarMonthDays(solar('2024-03-09')), 29)
   assert.deepEqual(toLunar(solar('2024-03-09')), { year: 2024, month: 1, day: 29, leap: false })
   assert.deepEqual(toLunar(solar('2024-03-10')), { year: 2024, month: 2, day: 1, leap: false })
-  // Asking for the 30th lands on the 1st of the next month, never on a 30th
-  assert.equal(toLunar(fromLunar({ year: 2024, month: 1, day: 30, leap: false })).day, 1)
+  // A 29-day month has no 30th
+  assert.equal(fromLunar({ year: 2024, month: 1, day: 30, leap: false }), null)
   // Giêng of Bính Ngọ has 30; the leap 6th month of 2025 has 29
   assert.equal(lunarMonthDays(solar('2026-02-17')), 30)
   assert.deepEqual(toLunar(solar('2026-03-18')), { year: 2026, month: 1, day: 30, leap: false })

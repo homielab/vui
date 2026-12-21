@@ -2,7 +2,7 @@
 // puts a family's giỗ on the wrong date, so each rule is checked on the days it is about.
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { lunarYearOf, nextAnniversary, toLunar, tuoiMu, zodiac } from '../../registry/vui/lib/lunar.ts'
+import { fromLunar, lunarYearOf, nextAnniversary, toLunar, tuoiMu, zodiac } from '../../registry/vui/lib/lunar.ts'
 
 const solar = (s) => {
   const [year, month, day] = s.split('-').map(Number)
@@ -57,4 +57,16 @@ test('ngày giỗ of a death on the 30th, in a year whose month has 29 days, is 
   assert.deepEqual(nextAnniversary(death, solar('2025-03-01')), solar('2026-02-16'))
   // Chạp Quý Mão (2023) has 30 days: the giỗ stays on the 30th, 9 February 2024
   assert.deepEqual(nextAnniversary(death, solar('2023-03-01')), solar('2024-02-09'))
+})
+
+test('ngày giỗ of a death on the 30th stays in its month when a leap month follows', () => {
+  // 2031: the 3rd month has 29 days and the leap 3rd comes next; the giỗ is the 29th, not leap 1st
+  assert.deepEqual(nextAnniversary({ year: 2020, month: 3, day: 30, leap: false }, solar('2031-01-01')), solar('2031-04-20'))
+  for (let year = 2026; year <= 2096; year++) {
+    for (let month = 1; month <= 12; month++) {
+      const kept = toLunar(nextAnniversary({ year: 2000, month, day: 30, leap: false }, solar(`${year}-01-01`)))
+      const has30 = fromLunar({ year: kept.year, month, day: 30, leap: false }) !== null
+      assert.deepEqual(kept, { year: kept.year, month, day: has30 ? 30 : 29, leap: false }, `30/${month} from ${year}`)
+    }
+  }
 })

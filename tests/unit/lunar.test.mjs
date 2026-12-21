@@ -49,6 +49,43 @@ test('full moons (rằm) and round trips over ten years', () => {
   }
 })
 
+test('a day just before a late new moon is the 30th, not day 0', () => {
+  const cases = {
+    '1877-04-13': { year: 1877, month: 2, day: 30, leap: false },
+    '1885-03-16': { year: 1885, month: 1, day: 30, leap: false },
+    '2054-05-07': { year: 2054, month: 3, day: 30, leap: false },
+    '2062-04-09': { year: 2062, month: 2, day: 30, leap: false },
+    '2284-04-16': { year: 2284, month: 2, day: 30, leap: false },
+  }
+  for (const [date, lunar] of Object.entries(cases)) {
+    assert.deepEqual(toLunar(solar(date)), lunar, date)
+    assert.deepEqual(fromLunar(lunar), solar(date), `back to ${date}`)
+  }
+})
+
+test('every day 1900–2100 follows the day before and converts back to itself', () => {
+  let before = toLunar(solar('1899-12-31'))
+  for (let d = new Date(Date.UTC(1900, 0, 1)); d.getUTCFullYear() <= 2100; d.setUTCDate(d.getUTCDate() + 1)) {
+    const date = { year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate() }
+    const lunar = toLunar(date)
+    assert.ok(lunar.day === 1 ? before.day >= 29 : lunar.day === before.day + 1, JSON.stringify(date))
+    assert.deepEqual(fromLunar(lunar), date)
+    before = lunar
+  }
+})
+
+test('fromLunar has no date for a day that does not exist', () => {
+  const day = (month, day, leap = false) => fromLunar({ year: 2026, month, day, leap })
+  assert.equal(day(1, 31), null, '31st')
+  assert.equal(day(1, 0), null, 'day 0')
+  assert.equal(day(13, 1), null, 'month 13')
+  assert.equal(day(0, 1), null, 'month 0')
+  assert.equal(day(1, 1.5), null, 'not a whole day')
+  // Chạp Ất Tỵ (2025) has 29 days
+  assert.equal(fromLunar({ year: 2025, month: 12, day: 30, leap: false }), null, '30th of a 29-day month')
+  assert.deepEqual(fromLunar({ year: 2025, month: 12, day: 29, leap: false }), solar('2026-02-16'))
+})
+
 test('names: can chi years and lunar months', () => {
   assert.equal(lunarYearName(2024), 'Giáp Thìn')
   assert.equal(lunarYearName(2025), 'Ất Tỵ')

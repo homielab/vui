@@ -181,7 +181,7 @@ import { LunarConverter } from '@/components/lunar-converter'
 ```
 
 - `defaultValue`: ngày dương hiện lúc đầu; `onValueChange(date)` nhận ngày dương, hoặc `null` khi ngày âm không tồn tại hay ô ngày dương trống.
-- `solarOfLunar(lunar)` trong cùng file trả về `{ date }` hoặc `{ error }` (câu lỗi tiếng Việt) để dùng riêng; `leapMonthOf(year)` trả về tháng nhuận của năm, `0` nếu không có. `fromLunar` trong `lunar.ts` không tự bắt ngày 30 của tháng thiếu (nó trả về mùng 1 tháng sau), nên hãy kiểm tra bằng `solarOfLunar`.
+- `solarOfLunar(lunar)` trong cùng file trả về `{ date }` hoặc `{ error }` (câu lỗi tiếng Việt) để dùng riêng; `leapMonthOf(year)` trả về tháng nhuận của năm, `0` nếu không có. `fromLunar` trong `lunar.ts` trả về `null` cho ngày không có (ngày 30 của tháng thiếu, tháng nhuận năm ấy không có, tháng ngoài 1–12, ngày ngoài 1–30) mà không nói vì sao; cần câu lỗi thì dùng `solarOfLunar`.
 - `title`, `headingLevel` (mặc định `h2`); prop khác đi vào `<article>`.
 
 Cài: `npx shadcn add @vui/lunar-converter` (kèm `@vui/lunar`, Date picker, Select, Input, Checkbox, Fieldset, Stat, Zodiac). Xem [React](/react/).

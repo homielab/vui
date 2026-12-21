@@ -4,6 +4,9 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
+- Fixed: the lunar calendar no longer shows day 0 for the last day of some months (7 May 2054 is the 30th of the 3rd month), and a death anniversary on the 30th stays in its month when a leap month follows (30/3 in 2031 falls on 20 April).
+- Changed: `fromLunar` returns `null` for a lunar day that does not exist (the 30th of a 29-day month, month 13, a 31st) instead of a nearby date.
+
 ## 0.7.0 - 2026-12-21
 
 - New: `--vui-color-bg-fill` (Tailwind `bg-fill`), the fill for parts that sit inside a card. On sơn mài it is a step lighter than the card instead of a near-black hole. Neutral tags and badges, disabled and read-only fields, table headers, progress tracks and hover rows use it; `bg-sunken` is now for page-level areas only (sidebars, code blocks). (#1)
