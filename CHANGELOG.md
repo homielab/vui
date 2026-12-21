@@ -4,6 +4,8 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
+## 0.6.0 - 2026-12-21
+
 - New (docs): [From material to UI](https://vui.homielab.com/en/origins/) tells the story of the red flag with a yellow star, with its legal sources, and why it is the one thing Vietnam UI draws exactly instead of stylising; [Principles](https://vui.homielab.com/en/principles/) now tell the real flag, welcome where it means something, from red-and-gold gradients, which are not.
 - New: Vietnam flag (`VnFlag`, `vui-vn-flag`), cờ đỏ sao vàng drawn to the proportions of the 2013 Constitution and TCVN 2242:1977 (2:3, the star centred with one point up), in its own fixed red and yellow in both themes and in high contrast. Use it beside "Tiếng Việt" in a language picker or before +84; it carries the name "Cờ Việt Nam" on its own and hides from screen readers beside text that says the same.
 
