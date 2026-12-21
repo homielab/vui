@@ -1,6 +1,6 @@
 'use client'
 
-import { Children, useState, type ComponentProps } from 'react'
+import { Children, useCallback, useState, type ComponentProps } from 'react'
 
 import { chuDau } from '@/registry/vui/lib/vi'
 import { cx } from '@/registry/vui/lib/vui'
@@ -39,6 +39,13 @@ export function Avatar({ name, src, size = 'md', letters = 1, decorative, loadin
   const [failed, setFailed] = useState<string>()
   const photo = src && failed !== src
   const px = PIXELS[size]
+  // A server-rendered photo can fail before React hydrates and listens for onError
+  const checkLoaded = useCallback(
+    (img: HTMLImageElement | null) => {
+      if (img?.complete && img.naturalWidth === 0) setFailed(src)
+    },
+    [src],
+  )
   return (
     <span
       className={cx('vui-avatar', className)}
@@ -48,7 +55,7 @@ export function Avatar({ name, src, size = 'md', letters = 1, decorative, loadin
       aria-label={decorative ? undefined : name}
       aria-hidden={decorative ? true : undefined}
       {...props}>
-      {photo ? <img src={src} alt='' width={px} height={px} loading={loading} decoding='async' onError={() => setFailed(src)} /> : initials(name, letters)}
+      {photo ? <img ref={checkLoaded} src={src} alt='' width={px} height={px} loading={loading} decoding='async' onError={() => setFailed(src)} /> : initials(name, letters)}
     </span>
   )
 }

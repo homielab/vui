@@ -3,6 +3,9 @@
   "name": "hover-3d",
   "title": "Hover 3D",
   "description": "A card that tilts towards the pointer, with no script; its links and buttons still take clicks.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
   "registryDependencies": [
     "@vui/vui-lib"
   ],

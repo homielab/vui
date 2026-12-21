@@ -52,10 +52,18 @@ const allowed = (value: number, { min, max, collapsible }: Limits) =>
  */
 export function resizePanels(sizes: number[], limits: Limits[], index: number, delta: number, mode: Mode = 'drag') {
   const total = sizes[index] + sizes[index + 1]
-  let before = fit(sizes[index] + delta, sizes[index], limits[index], mode)
-  const after = fit(total - before, sizes[index + 1], limits[index + 1], mode)
-  before = total - after
-  if (!allowed(before, limits[index]) || !allowed(after, limits[index + 1])) return sizes
+  const [a, b] = [limits[index], limits[index + 1]]
+  const wanted = fit(sizes[index] + delta, sizes[index], a, mode)
+  const fits = (before: number) => allowed(before, a) && allowed(total - before, b)
+  let before = total - fit(total - wanted, sizes[index + 1], b, mode)
+  if (!fits(before)) {
+    // The two panels' limits clash (a fold one side's max forbids): the size both accept nearest to the one asked for
+    const edges = [a.min, a.max, total - b.min, total - b.max, ...(a.collapsible ? [0] : []), ...(b.collapsible ? [total] : [])]
+    const nearest = edges.filter(fits).sort((x, y) => Math.abs(x - wanted) - Math.abs(y - wanted))[0]
+    if (nearest === undefined) return sizes
+    before = nearest
+  }
+  const after = total - before
   if (before === sizes[index]) return sizes
   const next = sizes.slice()
   next[index] = before

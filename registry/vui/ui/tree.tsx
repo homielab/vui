@@ -84,25 +84,28 @@ export function Tree({
   const nodes = useRef(new Map<string, HTMLLIElement>())
   const typed = useRef({ text: '', at: 0 })
   const baseId = useId()
-  const domId = (id: string) => `${baseId}-${id.replace(/[^\w-]/g, '_')}`
 
   const expandedSet = useMemo(() => new Set(expanded), [expanded])
   const selectedSet = useMemo(() => new Set(selected), [selected])
 
   // Every item, and the ones on screen in order (children of closed items are not)
-  const { all, visible } = useMemo(() => {
+  const { all, visible, order } = useMemo(() => {
     const all = new Map<string, Visible>()
+    // DOM ids by position: item ids such as "Văn" and "Vân", or "a/b" and "a.b", stay apart
+    const order = new Map<string, number>()
     const visible: Visible[] = []
     const walk = (list: TreeNode[], parentId: string | undefined, shown: boolean) => {
       for (const node of list) {
         all.set(node.id, { node, parentId })
+        order.set(node.id, order.size)
         if (shown) visible.push({ node, parentId })
         if (node.children?.length) walk(node.children, node.id, shown && expandedSet.has(node.id))
       }
     }
     walk(items, undefined, true)
-    return { all, visible }
+    return { all, visible, order }
   }, [items, expandedSet])
+  const domId = (id: string) => `${baseId}-${order.get(id)}`
 
   const isParent = (node: TreeNode) => Boolean(node.children?.length)
   const enabled = (node: TreeNode) => !node.disabled
@@ -147,7 +150,10 @@ export function Tree({
 
   const handleKeyDown = (event: KeyboardEvent<HTMLUListElement>) => {
     onKeyDown?.(event)
-    if (event.defaultPrevented) return
+    // Keys typed in a control inside an item (an input, a button) are that control's
+    if (event.defaultPrevented || !(event.target as Element).matches('[role="treeitem"]')) return
+    // Alt, Cmd and Ctrl with an arrow, Home or End belong to the browser and the system
+    if ((event.altKey || event.metaKey || event.ctrlKey) && event.key?.length > 1) return
     const at = visible.findIndex((item) => item.node.id === focusedId)
     const current = visible[at]
     if (!current) return
@@ -199,16 +205,18 @@ export function Tree({
       default:
         if (multiple && (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'a') {
           setSelected([...all.values()].filter((item) => enabled(item.node)).map((item) => item.node.id))
-        } else if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
+        } else if (event.key?.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
           // Type to jump: letters typed within half a second add up ("Va", "Van")
           const now = event.timeStamp
           typed.current = { text: (now - typed.current.at < 500 ? typed.current.text : '') + khongDau(event.key), at: now }
-          const order = [...visible.slice(at + 1), ...visible.slice(0, at + 1)]
           const search = typed.current.text
           const repeat = search.length > 1 && [...search].every((letter) => letter === search[0])
+          // A word being typed ("Va", "Van") may still match the item it is on; a first or repeated letter moves on
+          const from = search.length > 1 && !repeat ? at : at + 1
+          const ring = [...visible.slice(from), ...visible.slice(0, from)]
           const hit =
-            order.find((item) => khongDau(textOf(item.node)).startsWith(search)) ??
-            (repeat ? order.find((item) => khongDau(textOf(item.node)).startsWith(search[0])) : undefined)
+            ring.find((item) => khongDau(textOf(item.node)).startsWith(search)) ??
+            (repeat ? ring.find((item) => khongDau(textOf(item.node)).startsWith(search[0])) : undefined)
           moveTo(hit?.node.id)
         } else handled = false
     }

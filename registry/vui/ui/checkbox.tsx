@@ -1,6 +1,6 @@
 'use client'
 
-import { useId, type ComponentProps, type ReactNode } from 'react'
+import { useId, useMemo, type ComponentProps, type ReactNode } from 'react'
 
 import { cx, mergeRefs } from '@/registry/vui/lib/vui'
 
@@ -40,14 +40,18 @@ export function Checkbox({
 
   // indeterminate is a DOM property, not an attribute: set it on the node, and still
   // hand the node to the caller's ref.
-  const setIndeterminate = (node: HTMLInputElement | null) => {
-    if (node) node.indeterminate = indeterminate
-  }
+  const refs = useMemo(
+    () =>
+      mergeRefs((node: HTMLInputElement | null) => {
+        if (node) node.indeterminate = indeterminate
+      }, ref),
+    [indeterminate, ref],
+  )
 
   const control = (
     <label className={cx('vui-check', !noteId && fieldClassName)}>
       <input
-        ref={mergeRefs(setIndeterminate, ref)}
+        ref={refs}
         id={inputId}
         type='checkbox'
         className={cx('vui-checkbox', className)}

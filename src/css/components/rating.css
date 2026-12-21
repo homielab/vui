@@ -7,7 +7,8 @@
          <label class="vui-rating-item"><input type="radio" name="diem" value="1"><span class="vui-sr-only">1 trên 5</span></label> …
        </div></fieldset>
      Read only: <span class="vui-rating" role="img" aria-label="4 trên 5 điểm">
-       <span class="vui-rating-item" data-on></span> … </span> */
+       <span class="vui-rating-item" data-on></span> … </span>
+     data-on="half" draws half a flower, such as the last of 4.5. */
   .vui-rating {
     display: inline-flex;
     gap: var(--vui-space-1);
@@ -58,6 +59,13 @@
     -webkit-mask: var(--vui-mai-hoathi) center / 100% no-repeat;
     mask: var(--vui-mai-hoathi) center / 100% no-repeat;
   }
+  /* Half a flower in a read-only rating, such as 4.5: gold up to the middle (the child selector outweighs the solid rule above) */
+  .vui-rating > .vui-rating-item[data-on='half']::before {
+    background: linear-gradient(to right, var(--vui-color-accent-default) 50%, var(--vui-color-border-strong) 50%);
+  }
+  .vui-rating > .vui-rating-item[data-on='half']:dir(rtl)::before {
+    background: linear-gradient(to left, var(--vui-color-accent-default) 50%, var(--vui-color-border-strong) 50%);
+  }
   /* A group with an error: the empty flowers take the danger colour, the chosen stay gold */
   .vui-fieldset[data-invalid] .vui-rating-item::before {
     background: var(--vui-color-danger-default);
@@ -86,6 +94,9 @@
     }
     .vui-rating-item:is([data-on], :has(> input:checked), :has(~ .vui-rating-item > input:checked))::before {
       background: Highlight;
+    }
+    .vui-rating > .vui-rating-item[data-on='half']::before {
+      background: linear-gradient(to right, Highlight 50%, CanvasText 50%);
     }
     .vui-rating-item:has(> input:focus-visible) {
       outline: 2px solid Highlight;

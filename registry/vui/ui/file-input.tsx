@@ -1,6 +1,6 @@
 'use client'
 
-import { useId, useRef, useState, type ComponentProps, type DragEvent, type ReactNode } from 'react'
+import { useId, useMemo, useRef, useState, type ComponentProps, type DragEvent, type ReactNode } from 'react'
 
 import { cx, mergeRefs } from '@/registry/vui/lib/vui'
 
@@ -54,11 +54,12 @@ export function FileInput({
   const inputId = id ?? autoId
   const noteId = error || hint ? `${inputId}-note` : undefined
   const inputRef = useRef<HTMLInputElement>(null)
+  const refs = useMemo(() => mergeRefs(inputRef, ref), [ref])
   const [dragging, setDragging] = useState(false)
 
   const input = (
     <input
-      ref={mergeRefs(inputRef, ref)}
+      ref={refs}
       id={inputId}
       type='file'
       className={cx('vui-file', className)}

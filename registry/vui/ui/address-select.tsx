@@ -136,6 +136,14 @@ export function AddressSelect({
   const wards = settled ? loaded.wards : null
   const failed = settled && !wards
   const loading = key !== null && !settled
+  // "Thử lại" vanishes once pressed: focus moves to the ward field it reloads, not to the page
+  const wardId = `${noteId}-ward`
+  const refocus = useRef(false)
+  useEffect(() => {
+    if (!refocus.current || failed) return
+    refocus.current = false
+    document.getElementById(wardId)?.focus()
+  })
 
   const byCode = useMemo(() => new Map(provinces.map((province) => [province.code, province])), [provinces])
   const provinceItems = useMemo<ComboboxItem[]>(
@@ -182,6 +190,7 @@ export function AddressSelect({
           labels={{ empty, clear, open }}
         />
         <Combobox
+          id={wardId}
           label={wardLabel}
           items={wardItems}
           value={wardItems.find((item) => item.value === current.ward) ?? null}
@@ -196,7 +205,10 @@ export function AddressSelect({
             failed ? (
               <span className='vui-address-failed'>
                 {loadError}{' '}
-                <button type='button' className='vui-btn' data-variant='secondary' data-size='sm' onClick={() => setAttempt(attempt + 1)}>
+                <button type='button' className='vui-btn' data-variant='secondary' data-size='sm' onClick={() => {
+                    refocus.current = true
+                    setAttempt(attempt + 1)
+                  }}>
                   {retry}
                 </button>
               </span>

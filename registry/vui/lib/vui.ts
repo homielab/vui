@@ -91,15 +91,25 @@ export function setTheme(theme: Theme | 'system') {
   document.documentElement.dataset.theme = theme === 'system' ? systemTheme() : theme
 }
 
-/** While the user has made no choice, follow the OS when it switches. Returns a cleanup. */
+const savedTheme = (): Theme | null => {
+  try {
+    const saved = localStorage.getItem(THEME_STORAGE_KEY)
+    return saved === 'light' || saved === 'dark' ? saved : null
+  } catch {
+    return null
+  }
+}
+
+/**
+ * While the user has made no choice, follow the OS when it switches. Returns a cleanup.
+ * A page without THEME_INIT_SCRIPT gets its theme here, late but right.
+ */
 export function followSystemTheme(): () => void {
   const query = matchMedia('(prefers-color-scheme: dark)')
+  const root = document.documentElement
+  if (!root.dataset.theme) root.dataset.theme = savedTheme() ?? systemTheme()
   const onChange = () => {
-    let saved: string | null = null
-    try {
-      saved = localStorage.getItem(THEME_STORAGE_KEY)
-    } catch {}
-    if (saved !== 'light' && saved !== 'dark') document.documentElement.dataset.theme = systemTheme()
+    if (!savedTheme()) root.dataset.theme = systemTheme()
   }
   query.addEventListener('change', onChange)
   return () => query.removeEventListener('change', onChange)

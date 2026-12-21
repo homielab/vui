@@ -11,6 +11,8 @@ export interface VietQRLabels {
   accountName: string
   amount: string
   memo: string
+  /** Shown in place of the code when the props cannot make one, such as an empty account. */
+  invalid: string
 }
 
 const LABELS: VietQRLabels = {
@@ -20,6 +22,7 @@ const LABELS: VietQRLabels = {
   accountName: 'Chủ tài khoản',
   amount: 'Số tiền',
   memo: 'Nội dung',
+  invalid: 'Không tạo được mã QR: thông tin chuyển khoản chưa đúng.',
 }
 
 export interface VietQRProps extends Omit<ComponentProps<'figure'>, 'children' | 'title'> {
@@ -61,7 +64,13 @@ export function VietQR({
   ...props
 }: VietQRProps) {
   const l = { ...LABELS, ...labels }
-  const { size, path } = qrCode(vietQRPayload({ bin, account, amount, memo, card }))
+  // Props that cannot make a code (an empty account, amount 0) show a note instead of breaking the page
+  let code: { size: number; path: string } | null = null
+  try {
+    code = qrCode(vietQRPayload({ bin, account, amount, memo, card }))
+  } catch (error) {
+    console.error(error)
+  }
   const rows: [string, string, string?][] = [[l.bank, bankName ?? bin], [l.account, account]]
   if (accountName) rows.push([l.accountName, accountName])
   if (amount !== undefined) rows.push([l.amount, `${new Intl.NumberFormat('vi-VN').format(amount)} ₫`, 'vui-vietqr-amount'])
@@ -69,14 +78,20 @@ export function VietQR({
   if (content) rows.push([l.memo, content])
   return (
     <figure className={cx('vui-vietqr', className)} {...props}>
-      <svg
-        className='vui-vietqr-code'
-        role='img'
-        aria-label={`${l.code}: ${rows.map(([, value]) => value).join(', ')}`}
-        viewBox={`-4 -4 ${size + 8} ${size + 8}`}
-      >
-        <path d={path} />
-      </svg>
+      {code ? (
+        <svg
+          className='vui-vietqr-code'
+          role='img'
+          aria-label={`${l.code}: ${rows.map(([, value]) => value).join(', ')}`}
+          viewBox={`-4 -4 ${code.size + 8} ${code.size + 8}`}
+        >
+          <path d={code.path} />
+        </svg>
+      ) : (
+        <p className='vui-vietqr-code vui-vietqr-invalid' role='alert'>
+          {l.invalid}
+        </p>
+      )}
       {(title || details) && (
         <figcaption>
           {title && <p className='vui-vietqr-title'>{title}</p>}

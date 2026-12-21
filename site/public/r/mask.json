@@ -3,6 +3,9 @@
   "name": "mask",
   "title": "Mask",
   "description": "Cuts a picture or a block to a Mái đình shape: eave corners, hoa thị, fish-scale tiles, circle or square.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
   "registryDependencies": [
     "@vui/vui-lib"
   ],

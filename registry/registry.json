@@ -451,7 +451,6 @@
       ],
       "registryDependencies": [
         "@vui/vui-lib",
-        "@vui/combobox",
         "@vui/vi"
       ]
     },
@@ -970,6 +969,9 @@
       "type": "registry:ui",
       "title": "Hover 3D",
       "description": "A card that tilts towards the pointer, with no script; its links and buttons still take clicks.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
       "files": [
         {
           "path": "registry/vui/ui/hover-3d.tsx",
@@ -1573,6 +1575,9 @@
       "type": "registry:ui",
       "title": "Mask",
       "description": "Cuts a picture or a block to a Mái đình shape: eave corners, hoa thị, fish-scale tiles, circle or square.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
       "files": [
         {
           "path": "registry/vui/ui/mask.tsx",

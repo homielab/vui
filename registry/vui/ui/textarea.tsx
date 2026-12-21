@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useId, useRef, useState, type ComponentProps, type ReactNode } from 'react'
+import { useEffect, useId, useMemo, useRef, useState, type ComponentProps, type ReactNode } from 'react'
 
 import { cx, mergeRefs } from '@/registry/vui/lib/vui'
 
@@ -55,6 +55,7 @@ export function Textarea({
   const initialLength = String(defaultValue ?? '').length
   const [ownLength, setOwnLength] = useState(initialLength)
   const areaRef = useRef<HTMLTextAreaElement>(null)
+  const refs = useMemo(() => mergeRefs(areaRef, ref), [ref])
   // A form reset puts the default text back without a change event
   useEffect(() => {
     const form = areaRef.current?.form
@@ -80,7 +81,7 @@ export function Textarea({
         )}
       </label>
       <textarea
-        ref={mergeRefs(areaRef, ref)}
+        ref={refs}
         id={areaId}
         className={cx('vui-input', className)}
         data-size={size === 'lg' ? 'lg' : undefined}

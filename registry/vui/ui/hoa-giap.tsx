@@ -163,19 +163,25 @@ export function HoaGiapPicker({
   // A chosen year outside the cycle on screen still goes with the form
   const offScreen = chosen !== undefined && (chosen < start || chosen > start + 59)
 
-  const jump = (label: string, glyph: string, by: number) => (
-    <button
-      type='button'
-      className='vui-btn'
-      data-variant='quiet'
-      data-size='sm'
-      data-icon=''
-      aria-label={label}
-      disabled={by < 0 ? start - 1 < min : start + 60 > max}
-      onClick={() => setStart(start + by)}>
-      <span aria-hidden='true'>{glyph}</span>
-    </button>
-  )
+  // aria-disabled, not disabled: the button pressed up to min or max keeps focus
+  const jump = (label: string, glyph: string, by: number) => {
+    const off = by < 0 ? start - 1 < min : start + 60 > max
+    return (
+      <button
+        type='button'
+        className='vui-btn'
+        data-variant='quiet'
+        data-size='sm'
+        data-icon=''
+        aria-label={label}
+        aria-disabled={off || undefined}
+        onClick={() => {
+          if (!off) setStart(start + by)
+        }}>
+        <span aria-hidden='true'>{glyph}</span>
+      </button>
+    )
+  }
 
   return (
     <fieldset

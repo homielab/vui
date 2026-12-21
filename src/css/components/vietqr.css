@@ -37,6 +37,19 @@
     /* Square modules stay sharp at any size */
     shape-rendering: crispEdges;
   }
+  /* In place of the code when the props cannot make one */
+  .vui-vietqr-invalid {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    margin: 0;
+    padding: var(--vui-space-4);
+    border: 1px dashed var(--vui-color-border-strong);
+    background: var(--vui-color-bg-fill);
+    color: var(--vui-color-text-muted);
+    font-size: var(--vui-font-size-small);
+    text-align: center;
+  }
   .vui-vietqr-title {
     margin: 0 0 var(--vui-space-2);
     font-family: var(--vui-font-family-display);

@@ -163,8 +163,8 @@ import { VietQR } from '@/components/ui/vietqr'
 - `amount` is in đồng; leave it out and the sender types it. `memo` takes Vietnamese text; the code and the row use it without marks.
 - `bankName` and `accountName` are only shown and read out, they are not in the code. Without `bankName` the bank row shows the BIN.
 - `details={false}` drops the rows when the page already states them elsewhere; the code's `aria-label` still reads them all.
-- `labels` changes the words of the rows and of the code's label, which are Vietnamese by default: `labels={{ code: 'Bank transfer QR code', bank: 'Bank', account: 'Account number', accountName: 'Account holder', amount: 'Amount', memo: 'Message' }}`.
-- Invalid data (BIN, account, amount, a message that is too long) makes the component throw a `RangeError` when it renders: check what the user typed before passing it in.
+- `labels` changes the words of the rows and of the code's label, which are Vietnamese by default: `labels={{ code: 'Bank transfer QR code', bank: 'Bank', account: 'Account number', accountName: 'Account holder', amount: 'Amount', memo: 'Message', invalid: 'Could not make the QR code: check the transfer details.' }}`.
+- Invalid data (BIN, account, amount, a message that is too long) does not break the page: the code's place shows `labels.invalid` (default "Không tạo được mã QR: thông tin chuyển khoản chưa đúng.") and the error goes to the console. Still check what the user typed before passing it in.
 
 Install: `npx shadcn add @vui/vietqr`. See [React](/en/react/).
 

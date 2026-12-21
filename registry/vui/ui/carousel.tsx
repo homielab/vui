@@ -46,40 +46,68 @@ export function Carousel({ label, children, slideSize, labels = {}, className, s
   const slides = Children.toArray(children)
   const total = slides.length
   const track = useRef<HTMLDivElement>(null)
-  const [current, setCurrent] = useState(0)
+  // Where the row is: the slide nearest its start, and whether it can scroll on
+  const [view, setView] = useState({ current: 0, end: false })
+  const current = view.current
   // The buttons need the script, so they only show once it runs
   const ready = useSyncExternalStore(subscribeNever, () => true, () => false)
 
   useEffect(() => {
     const root = track.current
     if (!root) return
-    const items = Array.from(root.children)
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) if (entry.isIntersecting) setCurrent(items.indexOf(entry.target))
-      },
-      { root, threshold: 0.6 }
-    )
-    for (const item of items) observer.observe(item)
-    return () => observer.disconnect()
+    // Measured from the scroll position, not by which slides are in view: with narrow slides
+    // several are in view at once, and Previous would then move forwards
+    let frame = 0
+    const measure = () => {
+      frame = 0
+      const rtl = getComputedStyle(root).direction === 'rtl'
+      const box = root.getBoundingClientRect()
+      let nearest = 0
+      let gap = Infinity
+      Array.from(root.children).forEach((item, index) => {
+        const slide = item.getBoundingClientRect()
+        const away = Math.abs(rtl ? box.right - slide.right : slide.left - box.left)
+        if (away < gap - 1) [nearest, gap] = [index, away]
+      })
+      const end = Math.abs(root.scrollLeft) + root.clientWidth >= root.scrollWidth - 1
+      setView((was) => (was.current === nearest && was.end === end ? was : { current: nearest, end }))
+    }
+    const later = () => {
+      if (!frame) frame = requestAnimationFrame(measure)
+    }
+    later()
+    root.addEventListener('scroll', later, { passive: true })
+    const resized = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(later)
+    resized?.observe(root)
+    return () => {
+      cancelAnimationFrame(frame)
+      root.removeEventListener('scroll', later)
+      resized?.disconnect()
+    }
   }, [total])
 
   const go = (index: number) => {
     if (index < 0 || index >= total) return
     track.current?.children[index]?.scrollIntoView({ block: 'nearest', inline: 'start' })
   }
-  const step = (to: number, text: string, side: 'prev' | 'next') => (
-    <button
-      type='button'
-      className={cx('vui-btn', `vui-carousel-${side}`)}
-      data-variant='secondary'
-      data-icon
-      aria-label={text}
-      aria-disabled={to < 0 || to >= total ? true : undefined}
-      onClick={() => go(to)}>
-      {arrow(side === 'prev' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7')}
-    </button>
-  )
+  const step = (to: number, text: string, side: 'prev' | 'next') => {
+    // Next also stops once the row is scrolled to its end, with the last slides in view
+    const off = to < 0 || to >= total || (side === 'next' && view.end)
+    return (
+      <button
+        type='button'
+        className={cx('vui-btn', `vui-carousel-${side}`)}
+        data-variant='secondary'
+        data-icon
+        aria-label={text}
+        aria-disabled={off || undefined}
+        onClick={() => {
+          if (!off) go(to)
+        }}>
+        {arrow(side === 'prev' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7')}
+      </button>
+    )
+  }
 
   return (
     <section

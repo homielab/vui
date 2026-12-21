@@ -24,7 +24,7 @@ import { HoaGiap, HoaGiapPicker, hoaGiapStart } from '../../registry/vui/ui/hoa-
 import { Calendar } from '../../registry/vui/ui/calendar'
 import { LichBloc } from '../../registry/vui/ui/lich-bloc'
 import { Menubar, MenubarCheckboxItem, MenubarContent, MenubarItem, MenubarMenu, MenubarSub, MenubarSubContent, MenubarSubTrigger, MenubarTrigger } from '../../registry/vui/ui/menubar'
-import { Resizable, ResizablePanel } from '../../registry/vui/ui/resizable'
+import { Resizable, ResizablePanel, resizePanels } from '../../registry/vui/ui/resizable'
 import { Checkbox } from '../../registry/vui/ui/checkbox'
 import { CurrencyInput } from '../../registry/vui/ui/currency-input'
 import { DatePicker } from '../../registry/vui/ui/date-picker'
@@ -57,7 +57,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem,
 import { Pagination } from '../../registry/vui/ui/pagination'
 import { Popover, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from '../../registry/vui/ui/popover'
 import { RadioGroup } from '../../registry/vui/ui/radio-group'
-import { Rating } from '../../registry/vui/ui/rating'
+import { Rating, RatingDisplay } from '../../registry/vui/ui/rating'
 import { Slider } from '../../registry/vui/ui/slider'
 import { Switch } from '../../registry/vui/ui/switch'
 import { Textarea } from '../../registry/vui/ui/textarea'
@@ -1592,7 +1592,11 @@ test('HoaGiapPicker: the keys move a year, a column and a cycle, and stop at min
   expect(radios()[6].disabled).toBe(false)
 
   const [previous, next] = host.querySelectorAll<HTMLButtonElement>('.vui-hoa-giap-header button')
-  expect(previous.disabled).toBe(true)
+  // At min the button says it is off but stays focusable, so pressing it does not drop focus
+  expect(previous.getAttribute('aria-disabled')).toBe('true')
+  await click(previous)
+  expect(radios()[0].value).toBe('1924')
+  expect(document.activeElement).toBe(previous)
   await click(next)
   expect(radios()[0].value).toBe('1984')
   // Looking at another cycle chooses nothing
@@ -1973,4 +1977,87 @@ test('Resizable: right to left the first panel is on the right; vertical uses Up
   expect(now()).toBe('20')
   await drag(handle, 200, 50, 'clientY')
   expect(now()).toBe('0')
+})
+
+test('Tree: ids stay apart for look-alike item ids; keys in a control or with a modifier are left alone; a word typed stays on its item', async () => {
+  const items: TreeNode[] = [
+    { id: 'Văn', label: 'Văn' },
+    { id: 'Vân', label: 'Vân' },
+    { id: 'a/b', label: 'Bính' },
+    { id: 'a.b', label: <>Bảo <input aria-label='Ghi chú' /></>, textValue: 'Bảo' }
+  ]
+  const host = await mount(<Tree aria-label='Tên' items={items} />)
+  const rows = [...host.querySelectorAll<HTMLElement>('[role=treeitem]')]
+  expect(new Set(rows.map((row) => row.querySelector('.vui-tree-label')!.id)).size).toBe(4)
+  await focus(rows[0])
+  await press('ArrowDown')
+  expect(document.activeElement).toBe(rows[1])
+  // Alt + arrow is the browser's
+  await act(async () => {
+    rows[1].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', altKey: true, bubbles: true, cancelable: true }))
+  })
+  expect(document.activeElement).toBe(rows[1])
+  // A key typed in the note field stays there
+  const note = rows[3].querySelector('input')!
+  await focus(note)
+  await press('ArrowUp')
+  await press('v')
+  expect(document.activeElement).toBe(note)
+  // "B" then "Bi": the second letter keeps the word on Bính instead of hopping on
+  await focus(rows[0])
+  await act(async () => {
+    for (const key of ['b', 'i']) rows[0].ownerDocument.activeElement!.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }))
+  })
+  expect(document.activeElement).toBe(rows[2])
+})
+
+test('VietQR: props that cannot make a code show a note in its place instead of breaking the page', async () => {
+  const error = console.error
+  console.error = () => {}
+  try {
+    const host = await mount(<VietQR bin='970415' account='' amount={0} />)
+    expect(host.querySelector('svg')).toBeNull()
+    expect(host.querySelector('.vui-vietqr-invalid[role=alert]')).not.toBeNull()
+  } finally {
+    console.error = error
+  }
+})
+
+test('RatingDisplay: a score is drawn to the nearest half flower', async () => {
+  const host = await mount(
+    <>
+      <RatingDisplay value={4.5} label='4,5 trên 5' />
+      <RatingDisplay value={4.8} label='4,8 trên 5' />
+    </>
+  )
+  const [half, full] = [...host.querySelectorAll('.vui-rating')].map((el) => [...el.children].map((item) => item.getAttribute('data-on')))
+  expect(half).toEqual(['', '', '', '', 'half'])
+  expect(full).toEqual(['', '', '', '', ''])
+})
+
+test('resizePanels: a fold the other panel cannot take stops at the nearest size both accept, not where the drag began', () => {
+  const limits = [
+    { min: 40, max: 100, collapsible: true },
+    { min: 10, max: 70, collapsible: false }
+  ]
+  expect(resizePanels([50, 50], limits, 0, -45, 'drag')).toEqual([40, 60])
+})
+
+test('Command: a key event without a key is ignored; closed by the parent, it opens again with an empty search', async () => {
+  let setOpen: (open: boolean) => void = () => {}
+  function Host() {
+    const [open, set] = useState(true)
+    setOpen = set
+    return <Command items={commands} open={open} onOpenChange={set} hotkey='k' />
+  }
+  await mount(<Host />)
+  await act(async () => {
+    document.dispatchEvent(new KeyboardEvent('keydown', { bubbles: true }))
+  })
+  const search = await until(() => document.querySelector<HTMLInputElement>('.vui-command input'), 'the search field')
+  await type(search, 'luu')
+  await act(async () => setOpen(false))
+  await act(async () => setOpen(true))
+  const again = await until(() => document.querySelector<HTMLInputElement>('.vui-command input'), 'the search field again')
+  expect(again.value).toBe('')
 })

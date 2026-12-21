@@ -1,6 +1,6 @@
 'use client'
 
-import { createContext, useContext, useEffect, useId, useRef, useState, type ComponentProps, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useId, useMemo, useRef, useState, type ComponentProps, type ReactNode } from 'react'
 
 import { cx, mergeRefs } from '@/registry/vui/lib/vui'
 
@@ -98,6 +98,7 @@ export function Table({
     return () => observer.disconnect()
   }, [])
   const { ref: wrapRef, className: wrapPropsClassName, style: wrapStyle, ...rest } = wrapProps ?? {}
+  const refs = useMemo(() => mergeRefs(frame, wrapRef), [wrapRef])
   const text = { ...LABELS, ...labels }
   const stuck = sticky === 'both' ? 'header column' : sticky
   return (
@@ -109,7 +110,7 @@ export function Table({
         tabIndex={scrolls ? 0 : undefined}
         {...rest}
         style={maxHeight ? ({ '--vui-table-max': maxHeight, ...wrapStyle } as ComponentProps<'div'>['style']) : wrapStyle}
-        ref={mergeRefs(frame, wrapRef)}
+        ref={refs}
         className={cx('vui-table-wrap', wrapClassName, wrapPropsClassName)}>
         <table
           className={cx('vui-table', className)}

@@ -27,7 +27,7 @@ function partsUntil(target: number, now: number): CountdownParts {
   }
 }
 
-/** Time left until `to`, updated on each whole second; stops at zero. */
+/** Time left until `to`, updated each time the shown second changes; stops at zero. */
 export function useCountdown(to: Date | number): CountdownParts {
   const target = typeof to === 'number' ? to : to.getTime()
   const [now, setNow] = useState(() => Date.now())
@@ -36,7 +36,9 @@ export function useCountdown(to: Date | number): CountdownParts {
     const tick = () => {
       const t = Date.now()
       setNow(t)
-      if (t < target) timer = setTimeout(tick, 1000 - (t % 1000) + 5)
+      // Wake just after the shown second changes, which follows the target, not the clock: so
+      // the last tick lands on the target and onDone is not up to a second late
+      if (t < target) timer = setTimeout(tick, ((target - t) % 1000 || 1000) + 1)
     }
     tick()
     return () => clearTimeout(timer)

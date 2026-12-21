@@ -2432,7 +2432,7 @@ import { VietQR } from '@/components/ui/vietqr'
 <VietQR bin='970415' bankName='VietinBank' account='CT1111' accountName='BAN VAN DONG CUU TRO TRUNG UONG' amount={200000} memo='Ủng hộ đồng bào' />
 ```
 
-`title` adds a line above the rows; `details={false}` hides the rows (the label still reads them); `labels` changes the Vietnamese row names. Invalid data throws `RangeError` at render: validate user input first.
+`title` adds a line above the rows; `details={false}` hides the rows (the label still reads them); `labels` changes the Vietnamese row names. Invalid data renders `labels.invalid` in place of the code (the error goes to the console) instead of throwing: still validate user input first.
 
 ## List
 

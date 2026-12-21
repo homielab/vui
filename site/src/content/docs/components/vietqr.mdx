@@ -163,8 +163,8 @@ import { VietQR } from '@/components/ui/vietqr'
 - `amount` tính bằng đồng, bỏ đi thì người chuyển tự nhập; `memo` nhận chữ có dấu, mã và dòng chữ dùng bản không dấu.
 - `bankName` và `accountName` chỉ để hiện và đọc, không nằm trong mã. Thiếu `bankName` thì dòng ngân hàng hiện mã BIN.
 - `details={false}` bỏ các dòng chữ khi trang đã ghi chúng ở chỗ khác; `aria-label` của mã vẫn đọc đủ.
-- `labels` đổi chữ của các dòng và của nhãn mã, ví dụ sang tiếng Anh: `labels={{ code: 'Bank transfer QR code', bank: 'Bank', account: 'Account number', accountName: 'Account holder', amount: 'Amount', memo: 'Message' }}`.
-- Dữ liệu sai (BIN, số tài khoản, số tiền, nội dung quá dài) làm component báo `RangeError` khi vẽ: kiểm tra dữ liệu người dùng gõ trước khi đưa vào.
+- `labels` đổi chữ của các dòng và của nhãn mã, ví dụ sang tiếng Anh: `labels={{ code: 'Bank transfer QR code', bank: 'Bank', account: 'Account number', accountName: 'Account holder', amount: 'Amount', memo: 'Message', invalid: 'Could not make the QR code: check the transfer details.' }}`.
+- Dữ liệu sai (BIN, số tài khoản, số tiền, nội dung quá dài) không làm vỡ trang: chỗ của mã hiện dòng `labels.invalid` (mặc định "Không tạo được mã QR: thông tin chuyển khoản chưa đúng.") và lỗi ghi ra console. Vẫn nên kiểm tra dữ liệu người dùng gõ trước khi đưa vào.
 
 Cài: `npx shadcn add @vui/vietqr`. Xem [React](/react/).
 

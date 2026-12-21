@@ -110,6 +110,12 @@ export function Command({
   const open = openProp ?? openState
   const [queryState, setQueryState] = useState('')
   const query = queryProp ?? queryState
+  // Closed by the parent through `open`: the next opening starts with an empty search too
+  const [wasOpen, setWasOpen] = useState(open)
+  if (wasOpen !== open) {
+    setWasOpen(open)
+    if (!open) setQueryState('')
+  }
 
   const setOpen = (next: boolean) => {
     if (openProp === undefined) setOpenState(next)
@@ -124,7 +130,7 @@ export function Command({
   useEffect(() => {
     if (!hotkey) return
     const onKey = (event: KeyboardEvent) => {
-      if (event.key.toLowerCase() !== hotkey.toLowerCase() || event.altKey || event.shiftKey) return
+      if (event.key?.toLowerCase() !== hotkey.toLowerCase() || event.altKey || event.shiftKey) return
       if (!(isMac() ? event.metaKey : event.ctrlKey)) return
       event.preventDefault()
       setOpen(!open)

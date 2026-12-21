@@ -54,7 +54,7 @@ import { Rating, RatingDisplay } from '@/components/ui/rating'
 ```
 
 - `Rating`: `max` (mặc định 5), `value` / `defaultValue` / `onValueChange` (số), `onChange` (sự kiện gốc của radio vừa chọn), `required`, `size`, `hint`, `error`, `itemLabel(value, max)` để đổi chữ đọc cho từng bông (mặc định "3 trên 5").
-- `RatingDisplay`: `value`, `max`, `size`, `label` (mặc định "3 trên 5 điểm"); điểm lẻ được làm tròn.
+- `RatingDisplay`: `value`, `max`, `size`, `label` (mặc định "3 trên 5 điểm"); điểm lẻ làm tròn tới nửa bông: 4,5 vẽ bốn bông rưỡi, 4,8 thành năm bông.
 
 Cài: `npx shadcn add @vui/rating`. Xem [React](/react/).
 

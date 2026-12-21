@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useId, useRef, useState, type ComponentProps, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useId, useMemo, useRef, useState, type ComponentProps, type CSSProperties, type ReactNode } from 'react'
 
 import { cx, mergeRefs } from '@/registry/vui/lib/vui'
 
@@ -49,6 +49,7 @@ export function Slider({
   const noteId = error || hint ? `${inputId}-note` : undefined
   const [own, setOwn] = useState(defaultValue)
   const inputRef = useRef<HTMLInputElement>(null)
+  const refs = useMemo(() => mergeRefs(inputRef, ref), [ref])
   // A form reset sends no change event: go back to the starting value
   useEffect(() => {
     const form = inputRef.current?.form
@@ -73,7 +74,7 @@ export function Slider({
         </output>
       </div>
       <input
-        ref={mergeRefs(inputRef, ref)}
+        ref={refs}
         id={inputId}
         type='range'
         className={cx('vui-slider', className)}

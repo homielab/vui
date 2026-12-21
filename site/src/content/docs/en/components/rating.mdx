@@ -54,7 +54,7 @@ import { Rating, RatingDisplay } from '@/components/ui/rating'
 ```
 
 - `Rating`: `max` (default 5), `value` / `defaultValue` / `onValueChange` (numbers), `onChange` (the native event of the radio that was picked), `required`, `size`, `hint`, `error`, `itemLabel(value, max)` for each flower's spoken words (default Vietnamese, "3 trên 5").
-- `RatingDisplay`: `value`, `max`, `size`, `label` (default Vietnamese, "3 trên 5 điểm"); fractions are rounded.
+- `RatingDisplay`: `value`, `max`, `size`, `label` (default Vietnamese, "3 trên 5 điểm"); fractions round to the nearest half flower: 4.5 draws four and a half, 4.8 five.
 
 Install: `npx shadcn add @vui/rating`. See [React](/en/react/).
 
