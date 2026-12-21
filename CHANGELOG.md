@@ -4,6 +4,8 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
+## 0.7.0 - 2026-12-21
+
 - New: `--vui-color-bg-fill` (Tailwind `bg-fill`), the fill for parts that sit inside a card. On sơn mài it is a step lighter than the card instead of a near-black hole. Neutral tags and badges, disabled and read-only fields, table headers, progress tracks and hover rows use it; `bg-sunken` is now for page-level areas only (sidebars, code blocks). (#1)
 - Changed: on sơn mài the soft tints of accent, success, info, highlight and danger move from step 900 to 800, so a chip, icon tile or band shows on a raised card (1.27:1 to 1.75:1 against raised; tone text on them stays at 4.5:1 or more). `primary-soft` stays at 900: cinnabar text on a lighter tint would drop below 4.5:1. Tags gain a hairline in their own colour so every tone keeps its shape on any surface. (#4)
 - Changed: the base link style (cinnabar, underlined, pink once visited) applies to links without a class only. An `<a>` with a class (a nav item, a card, a Next.js `<Link className>`) inherits its colour and has no underline; add `vui-link` to keep the link look. (#3)
