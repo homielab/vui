@@ -1,0 +1,56 @@
+name: Publish npm package
+
+# Every release tag (v*) publishes @homielab/vui at the version in package.json,
+# so npm and the registry on the docs move together. Trusted publishing (OIDC,
+# no token, no 2FA prompt): npm trusts this file name (publish-npm.yml) in
+# homielab/vui and the `npm` environment, which only release tags (v*) may use.
+# The npm CLI does the publish because bun publish has no OIDC support yet;
+# bun installs and builds. A version already on npm is skipped.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-npm
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/@homielab/vui
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          registry-url: https://registry.npmjs.org
+      - uses: oven-sh/setup-bun@v2
+      - name: Check the tag and whether npm has this version
+        id: check
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [ "${GITHUB_REF_TYPE}" = tag ] && [ "${GITHUB_REF_NAME}" != "v${version}" ]; then
+            echo "::error::tag ${GITHUB_REF_NAME} does not match package.json ${version}"
+            exit 1
+          fi
+          if [ "$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "https://registry.npmjs.org/@homielab/vui/${version}")" = 200 ]; then
+            echo "::notice::npm already has ${version}"
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.check.outputs.publish == 'true'
+        run: bun install --frozen-lockfile
+      - if: steps.check.outputs.publish == 'true'
+        name: Publish
+        run: npm publish --access public
