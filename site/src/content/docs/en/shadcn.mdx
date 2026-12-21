@@ -1,0 +1,50 @@
+---
+title: "Use with an existing shadcn/ui app"
+description: "Recolour an existing shadcn/ui app with the Men ngọc and Sơn mài themes by importing @homielab/vui/shadcn.css."
+---
+
+If your app already runs shadcn/ui, you do not need to replace your components to try the Men ngọc and Sơn mài palettes. `@homielab/vui/shadcn.css` maps every default shadcn colour and radius variable to a `--vui-*` token.
+
+## Setup
+
+Install `@homielab/vui`:
+
+```sh
+npm install @homielab/vui
+```
+
+In `app/globals.css`, keep `@import "tailwindcss"` and shadcn's `@theme inline` block, remove shadcn's `:root { … }` and `.dark { … }` colour blocks, and add the two imports:
+
+```css title="app/globals.css"
+@import 'tailwindcss';
+@import '@homielab/vui/tokens.css';
+@import '@homielab/vui/shadcn.css';
+
+@theme inline {
+  /* keep shadcn's @theme inline block */
+}
+```
+
+## What changes
+
+- All colours — surfaces, text, borders, inputs, focus ring (`--ring`), the five chart colours (`--chart-1`…`5`) and the `--sidebar-*` variables — in both themes.
+- `--radius` takes `--vui-radius-md` (8px).
+- `--primary` is cinnabar (đỏ son), the one accent of the palette — keep `variant="default"` buttons few (usually one primary button per screen).
+
+## What stays the same
+
+Component shapes stay shadcn's: the Mái đình eaves, fish-scale tiles and hoa thị marks come only with Vietnam UI components.
+
+When you want to bring in Vietnam UI components, add them from the `@vui` registry (see the full setup on the [React](/en/react/) page):
+
+```sh
+npx shadcn add @vui/button @vui/seal @vui/lotus @vui/theme-toggle
+```
+
+## Dark mode
+
+The bridge switches to Sơn mài with `.dark` (such as `next-themes` with `attribute="class"`) or `data-theme="dark"`. The operating system's dark setting alone does not switch a shadcn app: without `.dark` or `data-theme`, the app stays in Men ngọc. The `.dark` class has to be on `<html>` (shadcn's default): on an element further down it changes nothing.
+
+## Destructive button note
+
+shadcn's default `Button` hard-codes `text-white` on `variant="destructive"`. Against Sơn mài's lighter `--destructive` surface, white text only reaches 1.9:1 contrast. Change `text-white` in `button.tsx` to `text-destructive-foreground` so it passes in both themes.

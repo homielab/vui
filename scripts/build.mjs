@@ -4,6 +4,7 @@
 //   dist/tokens.json   resolved values per theme, for tools and native apps
 //   dist/vui.css       tokens + base + components, in @layer vui.*
 //   dist/tailwind.css  Tailwind v4 theme (bg-primary, text-ink, …) + dark: variant
+//   dist/shadcn.css    shadcn/ui theme variables mapped to --vui-*, light + .dark
 //   dist/patterns.css  the motifs and the zodiac glyphs as CSS masks
 //   dist/components.css  tokens + components, without base element styles
 //   dist/base.css      base element styles only
@@ -76,6 +77,8 @@ const dark = await themeTokens('dark')
 const body = (css) => css.slice(css.indexOf('{') + 1, css.lastIndexOf('}'))
 const lightVars = body(light.css['semantic.css'])
 const darkVars = body(dark.css['semantic.css'])
+const lightBlock = lightVars.replaceAll('\n  ', '\n    ')
+const darkBlock = darkVars.replaceAll('\n  ', '\n    ')
 
 const tokensCss = `${banner}/* Generated from src/tokens/ by scripts/build.mjs. Do not edit. */
 
@@ -88,12 +91,12 @@ ${light.css['primitive.css']}
 /* Sơn mài on screens only: paper is white, so every theme prints as Men ngọc (dark text) */
 @media screen {
   [data-theme='dark'] {
-    color-scheme: dark;${darkVars.replaceAll('\n  ', '\n    ')}  }
+    color-scheme: dark;${darkBlock}  }
 }
 
 @media screen and (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    color-scheme: dark;${darkVars.replaceAll('\n  ', '\n    ')}  }
+    color-scheme: dark;${darkBlock}  }
 }
 
 /* More contrast on request: muted text and hairlines take the strong values.
@@ -272,6 +275,85 @@ ${primitiveColors.join('\n')}
 }
 `
 await writeFile(path.join(dist, 'tailwind.css'), tailwindCss)
+
+// Bridge for existing shadcn/ui apps: maps every default shadcn variable to a
+// vui token, turns .dark into Sơn mài, and keeps the app light on a dark OS
+// unless .dark or data-theme is set.
+const SHADCN = {
+  radius: 'vui-radius-md',
+  background: 'vui-color-bg-canvas',
+  foreground: 'vui-color-text-default',
+  card: 'vui-color-bg-raised',
+  'card-foreground': 'vui-color-text-default',
+  popover: 'vui-color-bg-raised',
+  'popover-foreground': 'vui-color-text-default',
+  primary: 'vui-color-primary-default',
+  'primary-foreground': 'vui-color-primary-on',
+  secondary: 'vui-color-bg-fill',
+  'secondary-foreground': 'vui-color-text-default',
+  muted: 'vui-color-bg-fill',
+  'muted-foreground': 'vui-color-text-muted',
+  accent: 'vui-color-bg-fill',
+  'accent-foreground': 'vui-color-text-default',
+  destructive: 'vui-color-danger-default',
+  'destructive-foreground': 'vui-color-primary-on',
+  border: 'vui-color-border-default',
+  input: 'vui-color-border-strong',
+  ring: 'vui-color-focus',
+  'chart-1': 'vui-color-chart-1',
+  'chart-2': 'vui-color-chart-2',
+  'chart-3': 'vui-color-chart-3',
+  'chart-4': 'vui-color-chart-4',
+  'chart-5': 'vui-color-chart-5',
+  sidebar: 'vui-color-bg-sunken',
+  'sidebar-foreground': 'vui-color-text-default',
+  'sidebar-primary': 'vui-color-primary-default',
+  'sidebar-primary-foreground': 'vui-color-primary-on',
+  'sidebar-accent': 'vui-color-bg-fill',
+  'sidebar-accent-foreground': 'vui-color-text-default',
+  'sidebar-border': 'vui-color-border-default',
+  'sidebar-ring': 'vui-color-focus'
+}
+const shadcnVars = Object.entries(SHADCN)
+  .map(([k, v]) => `  --${k}: var(--${v});`)
+  .join('\n')
+const shadcnCss = `${banner}/* Bridge for existing shadcn/ui apps: import after @homielab/vui/tokens.css
+   (or @homielab/vui/vui.css) in place of the :root and .dark colour blocks of
+   shadcn's globals.css; shadcn's @theme inline stays. */
+
+:root {
+${shadcnVars}
+}
+
+/* Sơn mài on screens when shadcn switches dark with .dark */
+@media screen {
+  .dark:not([data-theme='light']) {
+    color-scheme: dark;${darkBlock}  }
+}
+
+/* A shadcn app stays light unless .dark (or data-theme) is set, even on a dark OS */
+@media screen and (prefers-color-scheme: dark) {
+  :root:not(.dark):not([data-theme]) {
+    color-scheme: light;${lightBlock}  }
+}
+
+/* The two blocks above outweigh the same requests in tokens.css, so they are repeated here */
+@media (prefers-contrast: more) {
+  :root:not(.dark):not([data-theme]),
+  .dark:not([data-theme='light']) {
+    --vui-color-text-muted: var(--vui-color-text-default);
+    --vui-color-border-default: var(--vui-color-border-strong);
+  }
+}
+
+@media (forced-colors: active) {
+  :root:not(.dark):not([data-theme]),
+  .dark:not([data-theme='light']) {
+    --vui-color-focus: Highlight;
+  }
+}
+`
+await writeFile(path.join(dist, 'shadcn.css'), shadcnCss)
 await writeFile(path.join(dist, 'patterns.css'), patternsCss)
 // Standalone lotus. Inline it to theme it: --vui-lotus-ink and
 // --vui-lotus-ground fall back to đỏ son on men ngọc when used as <img>.

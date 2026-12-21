@@ -68,6 +68,7 @@ export const NAV = [
     items: [
       ['tailwind', 'Tailwind CSS', 'Tailwind CSS'],
       ['react', 'React', 'React'],
+      ['shadcn', 'Dùng với shadcn/ui có sẵn', 'Use with an existing shadcn/ui app'],
       ['native', 'App native và Figma', 'Native apps and Figma'],
       ['editor-themes', 'VS Code, Zed và Terminal', 'VS Code, Zed and terminals'],
       ['ai-skill', 'Skill cho AI', 'AI skill']

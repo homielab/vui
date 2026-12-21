@@ -51,6 +51,7 @@
     "./android/*": "./dist/android/*",
     "./figma/*": "./dist/figma/*",
     "./tailwind.css": "./dist/tailwind.css",
+    "./shadcn.css": "./dist/shadcn.css",
     "./patterns.css": "./dist/patterns.css",
     "./patterns/*": "./dist/patterns/*",
     "./lotus.svg": "./dist/lotus.svg",

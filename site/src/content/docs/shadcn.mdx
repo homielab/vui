@@ -1,0 +1,50 @@
+---
+title: "Dùng với shadcn/ui có sẵn"
+description: "Đổi màu ứng dụng shadcn/ui có sẵn sang Men ngọc và Sơn mài chỉ bằng một dòng import @homielab/vui/shadcn.css."
+---
+
+Nếu ứng dụng của bạn đã dùng shadcn/ui, bạn không cần thay component để thử bảng màu Men ngọc và Sơn mài. `@homielab/vui/shadcn.css` ánh xạ mọi biến màu và bo góc mặc định của shadcn sang token `--vui-*`.
+
+## Cài đặt
+
+Cài gói `@homielab/vui`:
+
+```sh
+npm install @homielab/vui
+```
+
+Trong `app/globals.css`, giữ lại `@import "tailwindcss"` và khối `@theme inline` của shadcn, xoá hai khối màu `:root { … }` và `.dark { … }`, rồi thêm hai dòng import:
+
+```css title="app/globals.css"
+@import 'tailwindcss';
+@import '@homielab/vui/tokens.css';
+@import '@homielab/vui/shadcn.css';
+
+@theme inline {
+  /* giữ nguyên khối @theme inline của shadcn */
+}
+```
+
+## Những gì thay đổi
+
+- Toàn bộ màu nền, chữ, viền, ô nhập, vòng focus (`--ring`), năm màu biểu đồ (`--chart-1`…`5`) và các biến `--sidebar-*`, ở cả hai chế độ sáng và tối.
+- `--radius` lấy `--vui-radius-md` (8px).
+- `--primary` là đỏ son — sắc nhấn duy nhất của giao diện, nên giữ ít nút `variant="default"` (thường chỉ một nút chính trên mỗi màn hình).
+
+## Những gì giữ nguyên
+
+Hình dáng component vẫn là của shadcn/ui: góc mái đình, ngói vảy cá và hoa thị chỉ có ở component của Vietnam UI.
+
+Khi muốn thay dần từng phần bằng component của Vietnam UI, cài từ registry `@vui` (xem hướng dẫn đầy đủ ở trang [React](/react/)):
+
+```sh
+npx shadcn add @vui/button @vui/seal @vui/lotus @vui/theme-toggle
+```
+
+## Chế độ tối
+
+Cầu nối chuyển sang Sơn mài khi phần tử gốc có class `.dark` (ví dụ `next-themes` với `attribute="class"`) hoặc thuộc tính `data-theme="dark"`. Chỉ bật chế độ tối của hệ điều hành sẽ không tự đổi màu ứng dụng shadcn: không có `.dark` hay `data-theme`, ứng dụng vẫn giữ nền sáng Men ngọc. Class `.dark` phải nằm trên `<html>` (mặc định của shadcn): đặt trên một phần tử con thì không đổi màu.
+
+## Lưu ý với nút destructive
+
+Mẫu `Button` mặc định của shadcn viết cứng `text-white` cho `variant="destructive"`. Trên nền `--destructive` sáng của Sơn mài, chữ trắng chỉ đạt độ tương phản 1,9:1. Hãy đổi `text-white` trong `button.tsx` thành `text-destructive-foreground` để chữ đạt chuẩn tương phản ở cả hai chế độ.

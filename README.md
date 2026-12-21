@@ -62,6 +62,8 @@ Với React, thêm component từ registry:
 npx shadcn add @vui/button @vui/seal @vui/lotus @vui/theme-toggle
 ```
 
+Với ứng dụng shadcn/ui có sẵn, import `@homielab/vui/tokens.css` cùng `@homielab/vui/shadcn.css` để đổi màu sang Men ngọc / Sơn mài mà giữ nguyên component ([hướng dẫn](https://vui.homielab.com/shadcn/)).
+
 Cấu hình registry `@vui`, font và script chống nháy theme: xem [hướng dẫn cài đặt](https://vui.homielab.com/getting-started/).
 
 Muốn thử ngay: ba [dự án mẫu](https://vui.homielab.com/examples/) chạy được, chép về bằng một lệnh hoặc mở trong StackBlitz: [Vite + React](examples/vite-react), [Next.js](examples/nextjs), [HTML thuần](examples/html).

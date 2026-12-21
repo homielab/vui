@@ -4,6 +4,8 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
+- New: `@homielab/vui/shadcn.css` gives an existing shadcn/ui app the Men ngọc and Sơn mài colours with one import; its own components keep their shapes.
+
 - Fixed: the lunar calendar no longer shows day 0 for the last day of some months (7 May 2054 is the 30th of the 3rd month), and a death anniversary on the 30th stays in its month when a leap month follows (30/3 in 2031 falls on 20 April).
 - Fixed: `error={false}` on DatePicker, PhoneInput, CccdInput and AddressSelect no longer hides their own message or hint; HoaGiapPicker still sends the chosen year after you page to another 60-year cycle; a server-rendered Countdown shows the time left once the page loads, not the time when it was built; the focus ring shows on a calendar day or a can chi year that is both selected and current.
 - Fixed: CurrencyInput, PhoneInput and CccdInput keep the caret in place when you pass your own `ref`, and Backspace or Delete beside a dot or a space removes the digit next to it; CurrencyInput rounds a fractional amount to whole đồng; `form.reset()` empties or restores CurrencyInput, PhoneInput, CccdInput and DatePicker; Calendar marks today by the visitor's clock, without a hydration error, and leaves Alt, Cmd and Ctrl arrows to the browser; OtpInput calls `onComplete` once per code; a controlled HoaGiapPicker can be cleared with `value={null}`.
