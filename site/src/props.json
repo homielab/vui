@@ -3199,6 +3199,12 @@
      "default": "'horizontal'"
     },
     {
+     "name": "variant",
+     "type": "'bac-thang'",
+     "required": false,
+     "description": "'bac-thang': the steps climb like rice terraces, each on its plot (bare, flooded while current, planted when done)."
+    },
+    {
      "name": "labels",
      "type": "Partial<StepsLabels>",
      "required": false,

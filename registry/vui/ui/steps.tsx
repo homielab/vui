@@ -16,6 +16,8 @@ const LabelsContext = createContext<StepsLabels>(LABELS)
 
 export interface StepsProps extends ComponentProps<'ol'> {
   orientation?: 'horizontal' | 'vertical'
+  /** 'bac-thang': the steps climb like rice terraces, each on its plot (bare, flooded while current, planted when done). */
+  variant?: 'bac-thang'
   /** The words screen readers hear after a step's title, for all steps at once: labels={{ done: 'done', danger: 'has an error' }}. */
   labels?: Partial<StepsLabels>
 }
@@ -24,13 +26,14 @@ export interface StepsProps extends ComponentProps<'ol'> {
  * Where a task of several steps has got to. It only shows progress: moving between steps
  * is up to you. Name it: <Steps aria-label='Đăng ký giỗ họ'>.
  */
-export function Steps({ orientation = 'horizontal', labels, className, ...props }: StepsProps) {
+export function Steps({ orientation = 'horizontal', variant, labels, className, ...props }: StepsProps) {
   const inherited = useContext(LabelsContext)
   return (
     <LabelsContext.Provider value={labels ? { ...inherited, ...labels } : inherited}>
       <ol
         className={cx('vui-steps', className)}
         data-orientation={orientation === 'vertical' ? 'vertical' : undefined}
+        data-variant={variant}
         {...props}
       />
     </LabelsContext.Provider>

@@ -1877,6 +1877,7 @@ Where a task of several steps has got to. It only shows progress; moving between
 - Status: `data-status="done"` (tick on rice green), `data-status="danger"` (danger border and `!`), current = `aria-current="step"` (cinnabar), nothing = not reached. Numbers count themselves.
 - The marker is hidden from screen readers: a done or error step adds `<span class="vui-sr-only">, done</span>` after its title.
 - Horizontal for 3–5 short steps; many steps, long titles or narrow screens → `data-orientation="vertical"`.
+- `data-variant="bac-thang"` (React `variant='bac-thang'`): rice terraces, each step standing on a plot one level higher than the last (up to the 8th): bare earth with a dashed edge until reached, flooded with a cinnabar bank while current, rows of green rice when done. Works vertical too (plots step down and inwards).
 
 React (`npx shadcn add @vui/steps`):
 
@@ -1890,7 +1891,7 @@ import { Step, Steps } from '@/components/ui/steps'
 </Steps>
 ```
 
-- `status`: `'done'` | `'current'` | `'upcoming'` (default) | `'danger'`; `current` marks the step you are on when its status is `'danger'`. Hidden status words default to Vietnamese ("đã xong", "có lỗi"): set them once with `labels={{ done, danger }}` on `Steps`, or per step with `statusText`. `Steps` takes `orientation`.
+- `status`: `'done'` | `'current'` | `'upcoming'` (default) | `'danger'`; `current` marks the step you are on when its status is `'danger'`. Hidden status words default to Vietnamese ("đã xong", "có lỗi"): set them once with `labels={{ done, danger }}` on `Steps`, or per step with `statusText`. `Steps` takes `orientation` and `variant`.
 
 ## Breadcrumb
 

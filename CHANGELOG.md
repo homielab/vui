@@ -4,6 +4,7 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
+- New: Steps as rice terraces, `data-variant="bac-thang"` or React `variant='bac-thang'`: each step stands on a plot one level higher than the last, bare earth until reached, flooded while you are on it, planted with rows of rice when done.
 - Fix: the roof line (`--vui-mai-roof`: chosen tab, Navbar, dialog) is one even stroke; its middle was thinner than its curled tips and showed a step at each join.
 - Chat bubble has no tail: the curled eave tip is gone, the bottom is one straight line with square corners. Dock: the roof line over the current item is gone; its icon stands on a pale cinnabar ground instead.
 - New: lunar functions for ages and death anniversaries: the zodiac animal as Vietnam counts it (buffalo, cat, pig), the lunar year of a birthday (it turns at Tết, not on 1 January), tuổi mụ, and the next ngày giỗ, kept in the ordinary month after a leap-month death and on the 29th when the month is short.

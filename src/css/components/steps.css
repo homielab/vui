@@ -7,7 +7,9 @@
        <li class="vui-step" aria-current="step">…</li>
        <li class="vui-step">…</li></ol>
      data-status="done" | "error"; the current step has aria-current="step" (an error on it: both); the rest are not
-     reached yet. data-orientation="vertical" lists them top to bottom. */
+     reached yet. data-orientation="vertical" lists them top to bottom.
+     data-variant="bac-thang": the steps climb like terraces, each standing on its own plot,
+     bare earth until it is reached, flooded while it is worked, planted with rows of rice when done. */
   .vui-steps {
     counter-reset: vui-step;
     display: flex;
@@ -139,6 +141,73 @@
   .vui-step[data-status='danger'] .vui-step-title {
     color: var(--vui-color-danger-default);
     font-weight: var(--vui-font-weight-semibold);
+  }
+
+  /* Terraces (data-variant="bac-thang"): each step one level higher than the last (up to the
+     8th), standing on its plot. The plot is the ::after, here a flex item under the step */
+  .vui-steps[data-variant='bac-thang'] {
+    --vui-terrace-rise: var(--vui-space-3);
+    align-items: flex-end;
+    gap: var(--vui-space-1);
+  }
+  .vui-steps[data-variant='bac-thang'] > .vui-step {
+    /* Not reached: bare earth */
+    --vui-plot-edge: 2px dashed var(--vui-color-border-strong);
+    --vui-plot-fill: var(--vui-color-bg-sunken);
+  }
+  .vui-steps[data-variant='bac-thang'] > .vui-step:nth-child(2) { --vui-terrace-level: 1; }
+  .vui-steps[data-variant='bac-thang'] > .vui-step:nth-child(3) { --vui-terrace-level: 2; }
+  .vui-steps[data-variant='bac-thang'] > .vui-step:nth-child(4) { --vui-terrace-level: 3; }
+  .vui-steps[data-variant='bac-thang'] > .vui-step:nth-child(5) { --vui-terrace-level: 4; }
+  .vui-steps[data-variant='bac-thang'] > .vui-step:nth-child(6) { --vui-terrace-level: 5; }
+  .vui-steps[data-variant='bac-thang'] > .vui-step:nth-child(7) { --vui-terrace-level: 6; }
+  .vui-steps[data-variant='bac-thang'] > .vui-step:nth-child(n + 8) { --vui-terrace-level: 7; }
+  /* Being worked: flooded, a cinnabar edge */
+  .vui-steps[data-variant='bac-thang'] > .vui-step[aria-current='step'] {
+    --vui-plot-edge: 3px solid var(--vui-color-primary-default);
+    --vui-plot-fill: var(--vui-color-primary-soft);
+  }
+  /* Done: planted, rows of rice across the plot */
+  .vui-steps[data-variant='bac-thang'] > .vui-step[data-status='done'] {
+    --vui-plot-edge: 3px solid var(--vui-color-success-default);
+    --vui-plot-fill: repeating-linear-gradient(
+      90deg,
+      var(--vui-color-success-soft) 0 5px,
+      var(--vui-color-success-default) 5px 7px
+    );
+  }
+  .vui-steps[data-variant='bac-thang'] > .vui-step[data-status='danger'] {
+    --vui-plot-edge: 3px solid var(--vui-color-danger-default);
+    --vui-plot-fill: var(--vui-color-danger-soft);
+  }
+  /* :nth-child(n) lifts this above the plain bank between steps, horizontal or vertical */
+  .vui-steps[data-variant='bac-thang'] > .vui-step:nth-child(n)::after {
+    content: '';
+    position: static;
+    box-sizing: border-box;
+    flex: none;
+    order: 1;
+    block-size: calc(var(--vui-space-3) + var(--vui-terrace-level, 0) * var(--vui-terrace-rise));
+    margin: 0;
+    /* The outer edge of the plot rounds off like a terrace's bank; the inner one meets the hill */
+    border: 0;
+    border-block-start: var(--vui-plot-edge);
+    border-start-end-radius: var(--vui-mai-radius-lg);
+    background: var(--vui-plot-fill);
+  }
+  /* Top to bottom the terraces step down and inwards, each plot a band under its step */
+  .vui-steps[data-variant='bac-thang'][data-orientation='vertical'] {
+    align-items: stretch;
+  }
+  .vui-steps[data-variant='bac-thang'][data-orientation='vertical'] > .vui-step {
+    flex-wrap: wrap;
+    row-gap: var(--vui-space-2);
+    padding-block-end: var(--vui-space-4);
+    padding-inline-start: calc(var(--vui-terrace-level, 0) * var(--vui-space-5));
+  }
+  .vui-steps[data-variant='bac-thang'][data-orientation='vertical'] > .vui-step:nth-child(n)::after {
+    flex: 1 0 100%;
+    block-size: var(--vui-space-3);
   }
 
   @media (forced-colors: active) {

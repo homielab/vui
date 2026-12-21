@@ -643,7 +643,7 @@ test('Timeline and Steps: what the marker shows is also said in words, and the w
         <TimelineItem id='dated' status='done' statusText='past' time='1840' dateTime='1840' title='Second' />
         <TimelineItem id='now' status='current' title='Nay' />
       </Timeline>
-      <Steps aria-label='s' labels={{ danger: 'has an error' }}>
+      <Steps aria-label='s' variant='bac-thang' labels={{ danger: 'has an error' }}>
         <Step id='done' status='done' title='Một' />
         <Step id='bad' status='danger' current title='Hai' />
         <Step id='next' title='Ba' />
@@ -662,6 +662,7 @@ test('Timeline and Steps: what the marker shows is also said in words, and the w
   expect(bad.getAttribute('aria-current')).toBe('step')
   expect(bad.getAttribute('data-status')).toBe('danger')
   expect(host.querySelector('#next')!.hasAttribute('aria-current')).toBe(false)
+  expect(host.querySelector('.vui-steps')!.getAttribute('data-variant')).toBe('bac-thang')
 })
 
 test('List: a disabled link row goes nowhere and says it is disabled; every current row is aria-current="page"', async () => {

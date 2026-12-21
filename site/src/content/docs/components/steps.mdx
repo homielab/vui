@@ -4,9 +4,20 @@ description: "Một việc nhiều bước đã đi tới đâu: đã xong, đan
 ---
 
 import Preview from '../../../components/Preview.astro'
+import OriginPhoto from '../../../components/OriginPhoto.astro'
 import PropsTable from '../../../components/PropsTable.astro'
 
 Người H'Mông ở Mù Cang Chải khai phá sườn núi thành [ruộng bậc thang](/origins/#xanh-lúa-ruộng-bậc-thang-mù-cang-chải): từng thửa một, thửa trên nối thửa dưới bằng bờ ruộng, lúa non xanh dần theo mùa. Steps vẽ một việc nhiều bước như thế: mỗi bước là một thửa, bước đã xong xanh lúa và bờ tới thửa sau cũng xanh, bước đang làm đỏ son. Phần cách điệu: mỗi thửa mang góc đầu đao nhỏ của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component), thửa ruộng thật thì uốn theo đường đồng mức.
+
+<OriginPhoto
+  src='/origins/lua-mu-cang-chai.webp'
+  width={1280}
+  height={960}
+  maxWidth='32rem'
+  alt='Ruộng bậc thang lúa non xanh uốn theo sườn núi, xa xa có nhà sàn'
+  credit='Ảnh: Tiên Ông, CC BY-SA 3.0, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:Ch%E1%BA%BF_Cu_Nha,_M%C3%B9_Cang_Ch%E1%BA%A3i,_Y%C3%AAn_B%C3%A1i,_Vietnam_-_panoramio_(1).jpg'
+/>
 
 <Preview wide code={`<ol class="vui-steps" aria-label="Đăng ký giỗ họ">
   <li class="vui-step" data-status="done">
@@ -48,6 +59,56 @@ Người H'Mông ở Mù Cang Chải khai phá sườn núi thành [ruộng bậ
   </li>
 </ol>`} />
 
+## Ruộng bậc thang
+
+Đặt `data-variant="bac-thang"` (React `variant='bac-thang'`) để các bước leo lên như ruộng trên sườn núi trong ảnh đầu trang: mỗi bước đứng trên thửa ruộng của nó, thửa sau cao hơn thửa trước một bậc. Thửa chưa tới là đất trống, viền đứt; thửa đang làm đã đổ nước, bờ đỏ son; thửa đã xong đã cấy, kín hàng lúa xanh. Dùng cho việc có mùa vụ, có tiến độ rõ: đăng ký nhiều bước, quy trình làm hồ sơ, một mùa lúa.
+
+<Preview wide stack code={`<ol class="vui-steps" data-variant="bac-thang" aria-label="Mùa lúa ở Mù Cang Chải">
+  <li class="vui-step" data-status="done">
+    <span class="vui-step-marker" aria-hidden="true"></span>
+    <span class="vui-step-body"><span class="vui-step-title">Gieo mạ<span class="vui-sr-only">, đã xong</span></span><span class="vui-step-hint">Tháng Tư</span></span>
+  </li>
+  <li class="vui-step" data-status="done">
+    <span class="vui-step-marker" aria-hidden="true"></span>
+    <span class="vui-step-body"><span class="vui-step-title">Đổ nước<span class="vui-sr-only">, đã xong</span></span><span class="vui-step-hint">Tháng Năm</span></span>
+  </li>
+  <li class="vui-step" aria-current="step">
+    <span class="vui-step-marker" aria-hidden="true"></span>
+    <span class="vui-step-body"><span class="vui-step-title">Cấy lúa</span><span class="vui-step-hint">Đang cấy</span></span>
+  </li>
+  <li class="vui-step">
+    <span class="vui-step-marker" aria-hidden="true"></span>
+    <span class="vui-step-body"><span class="vui-step-title">Làm cỏ</span></span>
+  </li>
+  <li class="vui-step">
+    <span class="vui-step-marker" aria-hidden="true"></span>
+    <span class="vui-step-body"><span class="vui-step-title">Gặt</span></span>
+  </li>
+</ol>`} />
+
+Phần cách điệu: ruộng thật uốn theo đường đồng mức và bờ đắp bằng đất; ở đây mỗi thửa là một khối vuông, bờ là nét viền trên, góc ngoài bo theo [Mái đình](/origins/#mái-đình-thành-hình-dáng-component), hàng lúa là các vạch dọc màu `success`. Bậc lên tới bước thứ tám thì dừng, để danh sách dài không cao mãi. Trạng thái không chỉ nói bằng màu: ô số vẫn có dấu tích hay chữ `!`, viền đất trống là nét đứt, thửa đã cấy có vạch lúa, bước hiện tại mang `aria-current="step"`.
+
+Dọc, các thửa bậc xuống và lùi vào dần, mỗi thửa một dải dưới tên bước:
+
+<Preview stack code={`<ol class="vui-steps" data-variant="bac-thang" data-orientation="vertical" aria-label="Sửa nhà thờ họ">
+  <li class="vui-step" data-status="done">
+    <span class="vui-step-marker" aria-hidden="true"></span>
+    <span class="vui-step-body"><span class="vui-step-title">Họp hội đồng gia tộc<span class="vui-sr-only">, đã xong</span></span></span>
+  </li>
+  <li class="vui-step" data-status="danger">
+    <span class="vui-step-marker" aria-hidden="true"></span>
+    <span class="vui-step-body"><span class="vui-step-title">Thu tiền công đức<span class="vui-sr-only">, có lỗi</span></span><span class="vui-step-hint">Còn thiếu sổ của chi thứ ba</span></span>
+  </li>
+  <li class="vui-step" aria-current="step">
+    <span class="vui-step-marker" aria-hidden="true"></span>
+    <span class="vui-step-body"><span class="vui-step-title">Chọn thợ mộc</span></span>
+  </li>
+  <li class="vui-step">
+    <span class="vui-step-marker" aria-hidden="true"></span>
+    <span class="vui-step-body"><span class="vui-step-title">Lễ cất nóc</span></span>
+  </li>
+</ol>`} />
+
 ## Hướng dẫn
 
 - `<ol class="vui-steps">` với `aria-label`, mỗi bước là `<li class="vui-step">`. Số thứ tự tự đếm.
@@ -69,7 +130,7 @@ import { Step, Steps } from '@/components/ui/steps'
 </Steps>
 ```
 
-- `Steps`: `orientation` `'horizontal'` (mặc định) hoặc `'vertical'`; `labels={{ done, danger }}` đổi chữ ẩn cho mọi bước một lần (mặc định "đã xong", "có lỗi"); các props khác vào `<ol>`.
+- `Steps`: `orientation` `'horizontal'` (mặc định) hoặc `'vertical'`; `variant='bac-thang'` cho [ruộng bậc thang](#ruộng-bậc-thang); `labels={{ done, danger }}` đổi chữ ẩn cho mọi bước một lần (mặc định "đã xong", "có lỗi"); các props khác vào `<ol>`.
 - `Step`: `title`, `hint`, `status` (`'done'`, `'current'`, `'upcoming'` mặc định, `'danger'`), `current` cho bước đang làm mà trạng thái là thứ khác (`<Step status='danger' current />`). Chữ ẩn cho trình đọc màn hình tự thêm; `statusText` đổi riêng một bước.
 
 Cài: `npx shadcn add @vui/steps`. Xem [React](/react/).

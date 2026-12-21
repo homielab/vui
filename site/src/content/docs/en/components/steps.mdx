@@ -4,9 +4,20 @@ description: "Where a task of several steps has got to: done, current, not yet, 
 ---
 
 import Preview from '../../../../components/Preview.astro'
+import OriginPhoto from '../../../../components/OriginPhoto.astro'
 import PropsTable from '../../../../components/PropsTable.astro'
 
 The Hmong of Mù Cang Chải cut the mountainsides into [rice terraces](/en/origins/#rice-green-the-terraces-of-mù-cang-chải): one plot at a time, each joined to the next by an earth bank, the young rice turning green through the season. Steps draws a task of several steps the same way: each step is a plot, a step that is done turns rice green and so does the bank to the next one, the step being worked is cinnabar. The stylised part: each plot wears the small eave corners of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape); real terraces follow the contour of the hill.
+
+<OriginPhoto
+  src='/origins/lua-mu-cang-chai.webp'
+  width={1280}
+  height={960}
+  maxWidth='32rem'
+  alt='Terraces of young green rice curving along a mountainside, a stilt house in the distance'
+  credit='Photo: Tiên Ông, CC BY-SA 3.0, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:Ch%E1%BA%BF_Cu_Nha,_M%C3%B9_Cang_Ch%E1%BA%A3i,_Y%C3%AAn_B%C3%A1i,_Vietnam_-_panoramio_(1).jpg'
+/>
 
 <Preview wide code={`<ol class="vui-steps" aria-label="Register for the clan anniversary">
   <li class="vui-step" data-status="done">
@@ -48,6 +59,56 @@ The Hmong of Mù Cang Chải cut the mountainsides into [rice terraces](/en/orig
   </li>
 </ol>`} />
 
+## Rice terraces
+
+Set `data-variant="bac-thang"` (React `variant='bac-thang'`) and the steps climb like the terraces in the photo at the top of the page: each step stands on its own plot, every plot one level above the last. A plot not reached yet is bare earth with a dashed edge; the plot being worked is flooded, with a cinnabar bank; a plot that is done is planted, full of green rows of rice. Use it for work with a season and a clear progress: a sign-up of several steps, filing papers, a rice crop.
+
+<Preview wide stack code={`<ol class="vui-steps" data-variant="bac-thang" aria-label="A rice season in Mù Cang Chải">
+  <li class="vui-step" data-status="done">
+    <span class="vui-step-marker" aria-hidden="true"></span>
+    <span class="vui-step-body"><span class="vui-step-title">Sow seedlings<span class="vui-sr-only">, done</span></span><span class="vui-step-hint">April</span></span>
+  </li>
+  <li class="vui-step" data-status="done">
+    <span class="vui-step-marker" aria-hidden="true"></span>
+    <span class="vui-step-body"><span class="vui-step-title">Flood the plots<span class="vui-sr-only">, done</span></span><span class="vui-step-hint">May</span></span>
+  </li>
+  <li class="vui-step" aria-current="step">
+    <span class="vui-step-marker" aria-hidden="true"></span>
+    <span class="vui-step-body"><span class="vui-step-title">Transplant</span><span class="vui-step-hint">Under way</span></span>
+  </li>
+  <li class="vui-step">
+    <span class="vui-step-marker" aria-hidden="true"></span>
+    <span class="vui-step-body"><span class="vui-step-title">Weed</span></span>
+  </li>
+  <li class="vui-step">
+    <span class="vui-step-marker" aria-hidden="true"></span>
+    <span class="vui-step-body"><span class="vui-step-title">Harvest</span></span>
+  </li>
+</ol>`} />
+
+The stylised part: real terraces bend along the contour lines and their banks are packed earth; here each plot is a block, the bank is its top edge, the outer corner rounds off like the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape), and the rice is a row of vertical `success` strokes. The climb stops at the eighth step so a long list does not grow without end. Status is never told by colour alone: the marker still shows a tick or `!`, bare earth has a dashed edge, a planted plot has rows of rice, and the current step carries `aria-current="step"`.
+
+Vertical, the plots step down and inwards, each a band under its step:
+
+<Preview stack code={`<ol class="vui-steps" data-variant="bac-thang" data-orientation="vertical" aria-label="Repair the ancestral hall">
+  <li class="vui-step" data-status="done">
+    <span class="vui-step-marker" aria-hidden="true"></span>
+    <span class="vui-step-body"><span class="vui-step-title">Clan council<span class="vui-sr-only">, done</span></span></span>
+  </li>
+  <li class="vui-step" data-status="danger">
+    <span class="vui-step-marker" aria-hidden="true"></span>
+    <span class="vui-step-body"><span class="vui-step-title">Collect donations<span class="vui-sr-only">, has an error</span></span><span class="vui-step-hint">The third branch’s book is missing</span></span>
+  </li>
+  <li class="vui-step" aria-current="step">
+    <span class="vui-step-marker" aria-hidden="true"></span>
+    <span class="vui-step-body"><span class="vui-step-title">Choose the carpenter</span></span>
+  </li>
+  <li class="vui-step">
+    <span class="vui-step-marker" aria-hidden="true"></span>
+    <span class="vui-step-body"><span class="vui-step-title">Roof-raising rite</span></span>
+  </li>
+</ol>`} />
+
 ## Guidelines
 
 - `<ol class="vui-steps">` with `aria-label`, each step an `<li class="vui-step">`. Numbers count themselves.
@@ -69,7 +130,7 @@ import { Step, Steps } from '@/components/ui/steps'
 </Steps>
 ```
 
-- `Steps`: `orientation` `'horizontal'` (default) or `'vertical'`; `labels={{ done, danger }}` sets the hidden words of every step at once (default "đã xong", "có lỗi"); other props go to the `<ol>`.
+- `Steps`: `orientation` `'horizontal'` (default) or `'vertical'`; `variant='bac-thang'` for [rice terraces](#rice-terraces); `labels={{ done, danger }}` sets the hidden words of every step at once (default "đã xong", "có lỗi"); other props go to the `<ol>`.
 - `Step`: `title`, `hint`, `status` (`'done'`, `'current'`, `'upcoming'` by default, `'danger'`), `current` for the step you are on when its status is something else (`<Step status='danger' current />`). Hidden words for screen readers are added for you; `statusText` changes one step.
 
 Install: `npx shadcn add @vui/steps`. See [React](/en/react/).
