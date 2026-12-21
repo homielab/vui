@@ -77,6 +77,7 @@ Every Vietnamese app has to do the things below, and the habits brought over fro
 | Initials for an avatar | The first letter of the first word | "Nguyễn Thị Minh Khai" gives "N", like millions of other Nguyễns | `chuDau(…)` → "K": Vietnamese people go by their given name |
 | Dates | `toLocaleDateString()` | "12/21/2026" on a machine set to English | `dinhDangNgay(date)` → "21/12/2026" |
 | Numbers | `toLocaleString()` | "1,234,567.5": in Vietnam the comma marks the decimals | `dinhDangSo(1234567.5)` → "1.234.567,5" |
+| Form validation messages | The browser's default bubble | "Please fill out this field" on an English OS | `thongBaoLoi(el.validity, el)` → "Vui lòng điền ô này." |
 
 The functions live in one file with no dependency, `vi.ts`. Their names are Vietnamese, as the words they work on are:
 
@@ -85,7 +86,7 @@ npx shadcn add @vui/vi
 ```
 
 ```ts
-import { boDau, cachDay, chuDau, dinhDangNgay, dinhDangSo, khongDau, soSanhTen, tenGoi, tien, timKhongDau } from '@/lib/vi'
+import { boDau, cachDay, chuDau, dinhDangNgay, dinhDangSo, khongDau, soSanhTen, tenGoi, thongBaoLoi, tien, timKhongDau } from '@/lib/vi'
 
 boDau('Đường Nguyễn Huệ') // "Duong Nguyen Hue" (case kept)
 khongDau('Hà Nội') // "ha noi" (the key to compare by when searching)
@@ -103,12 +104,14 @@ cachDay(date) // "vừa xong", "5 phút trước", "hôm qua", "2 tuần trướ
 
 dinhDangSo(1234567.5) // "1.234.567,5"
 tien(1234567) // "1.234.567 ₫"
+thongBaoLoi(input.validity, input) // "Vui lòng điền ô này."
 ```
 
 - **Initials come from the given name.** One letter: the first letter of the last word. Two letters: family name, then given name ("NK"). A one-word name gives one letter. [Avatar](/en/components/avatar/) uses this very function through its `name` prop.
 - **The given name is the last word.** True of nearly every Vietnamese name; a double given name ("Minh Khai") still files under "Khai", as a school register does.
 - `cachDay` counts calendar days: 11 pm yesterday stays "hôm qua" (yesterday) all of today. Its second argument is the moment to count from, so a test or a server can fix it. It answers in Vietnamese only, and an invalid date (`NaN`) gives an empty string.
 - `dinhDangNgay` reads the date in the machine's time zone; an amount in words is on [Currency input](/en/components/currency-input/).
+- `thongBaoLoi` turns any `ValidityState` flag into a Vietnamese sentence (or English with `lang: 'en'`); React form fields call it automatically — see [Error messages](/en/components/fieldset/#error-messages).
 - [Combobox](/en/components/combobox/), [Command](/en/components/command/), [Tree view](/en/components/tree/) and the [data table](/en/app-screens/) block filter and sort with these same functions.
 
 ## In Vietnam UI

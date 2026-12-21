@@ -77,6 +77,7 @@ Mấy việc dưới đây app Việt nào cũng phải làm, và cách làm que
 | Chữ đầu cho avatar | Chữ đầu của từ đầu tiên | "Nguyễn Thị Minh Khai" ra "N", giống hàng triệu người họ Nguyễn | `chuDau(…)` → "K": người Việt gọi nhau bằng tên |
 | Ngày | `toLocaleDateString()` | "12/21/2026" trên máy đặt tiếng Anh | `dinhDangNgay(date)` → "21/12/2026" |
 | Số | `toLocaleString()` | "1,234,567.5": ở Việt Nam dấu phẩy là phần thập phân | `dinhDangSo(1234567.5)` → "1.234.567,5" |
+| Thông báo lỗi biểu mẫu | Bong bóng mặc định của trình duyệt | "Please fill out this field" trên máy đặt tiếng Anh | `thongBaoLoi(el.validity, el)` → "Vui lòng điền ô này." |
 
 Các hàm nằm trong một file không phụ thuộc gì, `vi.ts`:
 
@@ -85,7 +86,7 @@ npx shadcn add @vui/vi
 ```
 
 ```ts
-import { boDau, cachDay, chuDau, dinhDangNgay, dinhDangSo, khongDau, soSanhTen, tenGoi, tien, timKhongDau } from '@/lib/vi'
+import { boDau, cachDay, chuDau, dinhDangNgay, dinhDangSo, khongDau, soSanhTen, tenGoi, thongBaoLoi, tien, timKhongDau } from '@/lib/vi'
 
 boDau('Đường Nguyễn Huệ') // "Duong Nguyen Hue" (giữ hoa thường)
 khongDau('Hà Nội') // "ha noi" (khoá để so khi tìm)
@@ -103,12 +104,14 @@ cachDay(date) // "vừa xong", "5 phút trước", "hôm qua", "2 tuần trướ
 
 dinhDangSo(1234567.5) // "1.234.567,5"
 tien(1234567) // "1.234.567 ₫"
+thongBaoLoi(input.validity, input) // "Vui lòng điền ô này."
 ```
 
 - **Chữ đầu là chữ của tên gọi.** Một chữ: chữ đầu của từ cuối. Hai chữ: họ rồi tên ("NK"). Tên một từ ra một chữ. [Avatar](/components/avatar/) dùng đúng hàm này qua prop `name`.
 - **Tên gọi là từ cuối cùng.** Đúng với gần hết tên người Việt; tên kép ("Minh Khai") vẫn sắp theo "Khai", như sổ điểm ở trường.
 - `cachDay` đếm ngày theo lịch: 23 giờ hôm qua vẫn là "hôm qua" suốt cả hôm nay. Tham số thứ hai là mốc "bây giờ", để test hay máy chủ cố định được. Ngày không hợp lệ (`NaN`) cho chuỗi rỗng.
 - `dinhDangNgay` lấy ngày giờ theo múi giờ của máy; số tiền bằng chữ nằm ở [Currency input](/components/currency-input/#đọc-số-thành-chữ).
+- `thongBaoLoi` đổi mọi cờ của `ValidityState` thành câu tiếng Việt (hoặc tiếng Anh khi `lang: 'en'`); các ô nhập React tự gọi sẵn — xem [Thông báo lỗi](/components/fieldset/#thông-báo-lỗi).
 - [Combobox](/components/combobox/), [Command](/components/command/), [Tree view](/components/tree/) và mẫu [bảng dữ liệu](/app-screens/) lọc và sắp bằng chính các hàm này.
 
 ## Trong Vietnam UI

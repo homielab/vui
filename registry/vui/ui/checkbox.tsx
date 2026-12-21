@@ -2,6 +2,7 @@
 
 import { useId, useMemo, type ComponentProps, type ReactNode } from 'react'
 
+import { useNativeError } from '@/registry/vui/lib/use-validity'
 import { cx, mergeRefs } from '@/registry/vui/lib/vui'
 
 export interface CheckboxProps extends Omit<ComponentProps<'input'>, 'type' | 'size'> {
@@ -30,13 +31,19 @@ export function Checkbox({
   id,
   ref,
   required,
+  onInvalid,
+  onChange,
+  onInput,
   'aria-describedby': describedBy,
   'aria-invalid': invalid,
   ...props
 }: CheckboxProps) {
   const autoId = useId()
   const inputId = id ?? autoId
-  const noteId = error || hint ? `${inputId}-note` : undefined
+  const native = useNativeError(error)
+  const shownError = error || native.message || undefined
+  const noteId = shownError || hint ? `${inputId}-note` : undefined
+  const wrapped = Boolean(noteId || required)
 
   // indeterminate is a DOM property, not an attribute: set it on the node, and still
   // hand the node to the caller's ref.
@@ -49,7 +56,7 @@ export function Checkbox({
   )
 
   const control = (
-    <label className={cx('vui-check', !noteId && fieldClassName)}>
+    <label className={cx('vui-check', !wrapped && fieldClassName)}>
       <input
         ref={refs}
         id={inputId}
@@ -58,8 +65,20 @@ export function Checkbox({
         data-size={size === 'lg' ? 'lg' : undefined}
         required={required}
         {...props}
-        aria-invalid={error ? true : invalid}
+        aria-invalid={shownError ? true : invalid}
         aria-describedby={cx(describedBy, noteId) || undefined}
+        onInvalid={(event) => {
+          native.onInvalid(event)
+          onInvalid?.(event)
+        }}
+        onChange={(event) => {
+          native.onChange(event)
+          onChange?.(event)
+        }}
+        onInput={(event) => {
+          native.onInput(event)
+          onInput?.(event)
+        }}
       />
       <span>
         {label}
@@ -71,19 +90,21 @@ export function Checkbox({
       </span>
     </label>
   )
-  if (!noteId) return control
+  if (!wrapped) return control
 
   return (
-    <div className={cx('vui-check-item', fieldClassName)} data-invalid={error ? '' : undefined}>
+    <div className={cx('vui-check-item', fieldClassName)} data-invalid={shownError ? '' : undefined}>
       {control}
-      {error ? (
+      {shownError ? (
         <div key='error' id={noteId} className='vui-hint' role='alert'>
-          {error}
+          {shownError}
         </div>
       ) : (
-        <div key='hint' id={noteId} className='vui-check-hint'>
-          {hint}
-        </div>
+        hint && (
+          <div key='hint' id={noteId} className='vui-check-hint'>
+            {hint}
+          </div>
+        )
       )}
     </div>
   )

@@ -1,5 +1,8 @@
+'use client'
+
 import { useId, type ChangeEventHandler, type ComponentProps, type ReactNode } from 'react'
 
+import { useNativeError } from '@/registry/vui/lib/use-validity'
 import { cx } from '@/registry/vui/lib/vui'
 
 export interface RadioOption {
@@ -51,12 +54,16 @@ export function RadioGroup({
   hint,
   error,
   className,
+  onInvalidCapture,
   'aria-describedby': describedBy,
+  'aria-invalid': invalid,
   ...props
 }: RadioGroupProps) {
   const autoId = useId()
   const legendId = `${autoId}-legend`
-  const noteId = error || hint ? `${autoId}-note` : undefined
+  const native = useNativeError(error)
+  const shownError = error || native.message || undefined
+  const noteId = shownError || hint ? `${autoId}-note` : undefined
   const controlled = value !== undefined
 
   return (
@@ -64,12 +71,16 @@ export function RadioGroup({
       role='radiogroup'
       className={cx('vui-fieldset', className)}
       data-orientation={orientation}
-      data-invalid={error ? '' : undefined}
+      data-invalid={shownError ? '' : undefined}
       aria-labelledby={legendId}
       aria-required={required || undefined}
-      aria-invalid={error ? true : undefined}
       {...props}
-      aria-describedby={cx(describedBy, noteId) || undefined}>
+      aria-invalid={shownError ? true : invalid}
+      aria-describedby={cx(describedBy, noteId) || undefined}
+      onInvalidCapture={(event) => {
+        native.onInvalid(event)
+        onInvalidCapture?.(event)
+      }}>
       <legend id={legendId} className='vui-legend'>
         {legend}
         {required && (
@@ -93,15 +104,11 @@ export function RadioGroup({
               disabled={o.disabled}
               required={required}
               aria-describedby={hintId}
-              // No handler unless one was passed, so a server component can render the group
-              onChange={
-                onChange || onValueChange
-                  ? (event) => {
-                      onChange?.(event)
-                      onValueChange?.(o.value)
-                    }
-                  : undefined
-              }
+              onChange={(event) => {
+                native.onChange(event)
+                onChange?.(event)
+                onValueChange?.(o.value)
+              }}
             />
             <span>{o.label}</span>
           </label>
@@ -117,9 +124,9 @@ export function RadioGroup({
           radio
         )
       })}
-      {error ? (
+      {shownError ? (
         <div key='error' id={noteId} className='vui-hint' role='alert'>
-          {error}
+          {shownError}
         </div>
       ) : (
         hint && (

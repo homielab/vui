@@ -1,5 +1,8 @@
+'use client'
+
 import { useId, type ComponentProps, type ReactNode } from 'react'
 
+import { useNativeError } from '@/registry/vui/lib/use-validity'
 import { cx } from '@/registry/vui/lib/vui'
 
 export interface SelectProps extends Omit<ComponentProps<'select'>, 'size'> {
@@ -29,18 +32,23 @@ export function Select({
   children,
   value,
   defaultValue,
+  onInvalid,
+  onChange,
+  onInput,
   'aria-describedby': describedBy,
   'aria-invalid': invalid,
   ...props
 }: SelectProps) {
   const autoId = useId()
   const selectId = id ?? autoId
-  const noteId = error || hint ? `${selectId}-note` : undefined
+  const native = useNativeError(error)
+  const shownError = error || native.message || undefined
+  const noteId = shownError || hint ? `${selectId}-note` : undefined
   // Uncontrolled with a placeholder and no default: start on the placeholder.
   const initial = value === undefined && defaultValue === undefined && placeholder ? '' : defaultValue
 
   return (
-    <div className={cx('vui-field', fieldClassName)} data-invalid={error ? '' : undefined}>
+    <div className={cx('vui-field', fieldClassName)} data-invalid={shownError ? '' : undefined}>
       <label className='vui-label' htmlFor={selectId}>
         {label}
         {required && (
@@ -58,8 +66,20 @@ export function Select({
           value={value}
           defaultValue={value === undefined ? initial : undefined}
           {...props}
-          aria-invalid={error ? true : invalid}
-          aria-describedby={cx(describedBy, noteId) || undefined}>
+          aria-invalid={shownError ? true : invalid}
+          aria-describedby={cx(describedBy, noteId) || undefined}
+          onInvalid={(event) => {
+            native.onInvalid(event)
+            onInvalid?.(event)
+          }}
+          onChange={(event) => {
+            native.onChange(event)
+            onChange?.(event)
+          }}
+          onInput={(event) => {
+            native.onInput(event)
+            onInput?.(event)
+          }}>
           {placeholder && (
             <option value='' disabled hidden>
               {placeholder}
@@ -68,9 +88,9 @@ export function Select({
           {children}
         </select>
       </div>
-      {error ? (
+      {shownError ? (
         <div key='error' id={noteId} className='vui-hint' role='alert'>
-          {error}
+          {shownError}
         </div>
       ) : (
         hint && (

@@ -6,6 +6,59 @@ description: "Fieldset groups related form fields under one heading, read out by
 import Preview from '../../../../components/Preview.astro'
 import PropsTable from '../../../../components/PropsTable.astro'
 
+export const validate = `const loi = (el) => {
+  const v = el.validity
+  if (v.valid) return ''
+  if (v.valueMissing)
+    return el.type === 'checkbox'
+      ? 'Vui lòng đánh dấu ô này.'
+      : el.type === 'radio' || el.tagName === 'SELECT'
+        ? 'Vui lòng chọn một mục.'
+        : 'Vui lòng điền ô này.'
+  if (v.typeMismatch) return el.type === 'email' ? 'Email chưa đúng, ví dụ: ten@email.vn.' : 'Giá trị chưa đúng dạng.'
+  if (v.tooShort) return 'Cần ít nhất ' + el.minLength + ' ký tự (hiện có ' + el.value.length + ').'
+  if (v.patternMismatch) return el.title ? 'Chưa đúng định dạng: ' + el.title : 'Chưa đúng định dạng yêu cầu.'
+  return el.validationMessage
+}
+for (const form of document.querySelectorAll('form[data-vui-validate]:not([data-wired])')) {
+  form.dataset.wired = ''
+  for (const h of form.querySelectorAll('.vui-hint')) h.dataset.hint = h.textContent
+  const show = (el) => {
+    const field = el.closest('.vui-field, .vui-check-item, .vui-fieldset')
+    if (!field) return
+    const msg = loi(el)
+    let hint = field.querySelector('.vui-hint')
+    if (!hint && msg) {
+      hint = Object.assign(document.createElement('div'), { className: 'vui-hint', id: (el.id || el.name) + '-error' })
+      field.append(hint)
+      const ids = (el.getAttribute('aria-describedby') || '').split(/\\s+/).filter(Boolean)
+      if (!ids.includes(hint.id)) el.setAttribute('aria-describedby', [...ids, hint.id].join(' '))
+    }
+    if (msg) {
+      field.setAttribute('data-invalid', '')
+      el.setAttribute('aria-invalid', 'true')
+      hint.setAttribute('role', 'alert')
+      hint.textContent = msg
+    } else {
+      field.removeAttribute('data-invalid')
+      el.removeAttribute('aria-invalid')
+      if (hint) {
+        hint.removeAttribute('role')
+        hint.textContent = hint.dataset.hint || ''
+      }
+    }
+  }
+  form.addEventListener('invalid', (e) => {
+    e.preventDefault()
+    show(e.target)
+    const first = [...form.elements].find((x) => 'validity' in x && !x.validity.valid)
+    if (first === e.target) e.target.focus()
+  }, true)
+  form.addEventListener('input', (e) => {
+    if (e.target.closest('[data-invalid]')) show(e.target)
+  })
+}`
+
 Groups related fields under one heading.
 
 <Preview stack code={`<fieldset class="vui-fieldset">
@@ -49,5 +102,39 @@ import { Fieldset } from '@/components/ui/fieldset'
 - `orientation='horizontal'` lays the fields out in a row; other `<fieldset>` props (such as `disabled`) and `ref` go to it.
 
 Install: `npx shadcn add @vui/fieldset`. See [React](/en/react/).
+
+## Error messages
+
+Vietnam UI's React fields (`Input`, `Textarea`, `Select`, `NumberField`, `Checkbox`, `RadioGroup`) replace the browser's default validation bubble with an in-field message in the nearest page language (`lang="en"` gives English; Vietnamese otherwise).
+
+- Works automatically with native HTML constraints: `required`, `type="email"`, `type="url"`, `minLength`, `maxLength`, `min`, `max`, `step`, and `pattern` with `title`. When several fields fail on submit, focus moves only to the first invalid control, and the message clears as the user fixes it.
+- Passing `error` always overrides the automatic message.
+- For your own fields, call `thongBaoLoi(el.validity, el)` from `@vui/vi` directly (see [Designing UI for Vietnamese text](/en/vietnamese-text/#search-sorting-dates-and-numbers)).
+
+### Plain HTML (CSS only)
+
+Without React, add the self-contained script below for `<form data-vui-validate>`: it listens for `invalid` in the capture phase, calls `preventDefault()`, writes a Vietnamese message into `.vui-hint` (creating it with an `id` and `aria-describedby` if missing), sets `data-invalid` and `aria-invalid`, focuses the first invalid control, and clears on `input`.
+
+<Preview stack script={validate} code={`<form data-vui-validate onsubmit="return false" style="display:grid;gap:var(--vui-space-3);width:100%;max-width:320px">
+  <div class="vui-field">
+    <label class="vui-label" for="val-ten">Họ và tên <span class="vui-required" aria-hidden="true">*</span></label>
+    <input class="vui-input" id="val-ten" name="ten" required minlength="2">
+  </div>
+  <div class="vui-field">
+    <label class="vui-label" for="val-email">Email <span class="vui-required" aria-hidden="true">*</span></label>
+    <input class="vui-input" id="val-email" name="email" type="email" required>
+  </div>
+  <button class="vui-btn" data-variant="primary" type="submit">Gửi</button>
+</form>`} shown={`<form data-vui-validate style="display:grid;gap:var(--vui-space-3);width:100%;max-width:320px">
+  <div class="vui-field">
+    <label class="vui-label" for="val-ten">Họ và tên <span class="vui-required" aria-hidden="true">*</span></label>
+    <input class="vui-input" id="val-ten" name="ten" required minlength="2">
+  </div>
+  <div class="vui-field">
+    <label class="vui-label" for="val-email">Email <span class="vui-required" aria-hidden="true">*</span></label>
+    <input class="vui-input" id="val-email" name="email" type="email" required>
+  </div>
+  <button class="vui-btn" data-variant="primary" type="submit">Gửi</button>
+</form>`} />
 
 <PropsTable name="fieldset" lang="en" />

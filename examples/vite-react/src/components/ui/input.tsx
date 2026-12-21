@@ -1,5 +1,6 @@
 import { useId, type ComponentProps, type ReactNode } from 'react'
 
+import { useNativeError } from '@/lib/use-validity'
 import { cx } from '@/lib/vui'
 
 export interface InputProps extends Omit<ComponentProps<'input'>, 'size'> {
@@ -26,15 +27,20 @@ export function Input({
   fieldClassName,
   id,
   required,
+  onInvalid,
+  onChange,
+  onInput,
   'aria-describedby': describedBy,
   'aria-invalid': invalid,
   ...props
 }: InputProps) {
   const autoId = useId()
   const inputId = id ?? autoId
-  const noteId = error || hint ? `${inputId}-note` : undefined
+  const native = useNativeError(error)
+  const shownError = error || native.message || undefined
+  const noteId = shownError || hint ? `${inputId}-note` : undefined
   // The field looks invalid whether the error came as `error` or as the caller's aria-invalid
-  const isInvalid = Boolean(error) || (invalid !== undefined && invalid !== false && invalid !== 'false')
+  const isInvalid = Boolean(shownError) || (invalid !== undefined && invalid !== false && invalid !== 'false')
 
   return (
     <div className={cx('vui-field', fieldClassName)} data-invalid={isInvalid ? '' : undefined}>
@@ -52,13 +58,25 @@ export function Input({
         data-size={size === 'lg' ? 'lg' : undefined}
         required={required}
         {...props}
-        aria-invalid={error ? true : invalid}
+        aria-invalid={shownError ? true : invalid}
         aria-describedby={cx(describedBy, noteId) || undefined}
+        onInvalid={(event) => {
+          native.onInvalid(event)
+          onInvalid?.(event)
+        }}
+        onChange={(event) => {
+          native.onChange(event)
+          onChange?.(event)
+        }}
+        onInput={(event) => {
+          native.onInput(event)
+          onInput?.(event)
+        }}
       />
-      {error ? (
+      {shownError ? (
         // role="alert": read out when the error appears, not only when the field is focused
         <div key='error' id={noteId} className='vui-hint' role='alert'>
-          {error}
+          {shownError}
         </div>
       ) : (
         hint && (

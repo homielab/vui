@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-validity",
+  "title": "Form validation hook",
+  "description": "Internal hook that turns native invalid events into in-field Vietnamese (or English) messages through thongBaoLoi.",
+  "registryDependencies": [
+    "@vui/vi"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/lib/use-validity.ts",
+      "content": "'use client'\n\nimport { useEffect, useRef, useState, type ReactNode, type SyntheticEvent } from 'react'\n\nimport { thongBaoLoi } from '@/registry/vui/lib/vi'\n\ntype Validatable = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement\n\nfunction isValidatable(target: EventTarget | null): target is Validatable {\n  return (\n    target instanceof HTMLInputElement ||\n    target instanceof HTMLTextAreaElement ||\n    target instanceof HTMLSelectElement\n  )\n}\n\nfunction readMessage(el: Validatable): string {\n  const lang = el.closest('[lang]')?.getAttribute('lang')?.trim().toLowerCase().startsWith('en') ? 'en' : 'vi'\n  const isInput = el instanceof HTMLInputElement\n  const isText = isInput || el instanceof HTMLTextAreaElement\n  return thongBaoLoi(el.validity, {\n    lang,\n    type: el.type,\n    minLength: isText && el.minLength >= 0 ? el.minLength : undefined,\n    maxLength: isText && el.maxLength >= 0 ? el.maxLength : undefined,\n    min: isInput ? el.min : undefined,\n    max: isInput ? el.max : undefined,\n    step: isInput ? el.step : undefined,\n    title: el.title,\n    valueLength: el.value.length,\n    validationMessage: el.validationMessage,\n  })\n}\n\nfunction isFirstInvalid(el: Validatable): boolean {\n  const form = el.form\n  if (!form) return true\n  for (const control of Array.from(form.elements)) {\n    if ('validity' in control && !(control as Validatable).validity.valid) {\n      return control === el\n    }\n  }\n  return true\n}\n\n/**\n * Replaces the browser's validation bubble with a Vietnamese (or English under lang=\"en\")\n * message inside the field. The caller's `error` always wins; once shown, the message\n * updates as the user edits the field and clears when it becomes valid or the form resets.\n */\nexport function useNativeError(error?: ReactNode) {\n  const [native, setNative] = useState('')\n  const resetCleanup = useRef<(() => void) | null>(null)\n  useEffect(() => () => resetCleanup.current?.(), [])\n\n  const onInvalid = (event: SyntheticEvent<HTMLElement>) => {\n    const el = event.target\n    if (!isValidatable(el)) return\n    event.preventDefault()\n    setNative(readMessage(el))\n    if (isFirstInvalid(el)) el.focus()\n    if (el.form) {\n      resetCleanup.current?.()\n      const form = el.form\n      const onReset = () => setNative('')\n      form.addEventListener('reset', onReset, { once: true })\n      resetCleanup.current = () => form.removeEventListener('reset', onReset)\n    }\n  }\n\n  const sync = (event: SyntheticEvent<HTMLElement>) => {\n    if (!native) return\n    const el = event.target\n    if (!isValidatable(el)) return\n    setNative(readMessage(el))\n  }\n\n  const clear = () => {\n    if (native) setNative('')\n  }\n\n  return {\n    message: error ? '' : native,\n    onInvalid,\n    onChange: sync,\n    onInput: sync,\n    clear,\n  }\n}\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

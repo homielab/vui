@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState, type ComponentProps, type ReactNode } from 'react'
 
+import { useNativeError } from '@/registry/vui/lib/use-validity'
 import { cx, mergeRefs } from '@/registry/vui/lib/vui'
 
 export interface TextareaProps extends ComponentProps<'textarea'> {
@@ -41,14 +42,18 @@ export function Textarea({
   maxLength,
   value,
   defaultValue,
+  onInvalid,
   onChange,
+  onInput,
   'aria-describedby': describedBy,
   'aria-invalid': invalid,
   ...props
 }: TextareaProps) {
   const autoId = useId()
   const areaId = id ?? autoId
-  const note = error || hint
+  const native = useNativeError(error)
+  const shownError = error || native.message || undefined
+  const note = shownError || hint
   const noteId = note ? `${areaId}-note` : undefined
 
   // The count follows a controlled value, or tracks what is typed when uncontrolled.
@@ -71,7 +76,7 @@ export function Textarea({
   const countId = counted ? `${areaId}-count` : undefined
 
   return (
-    <div className={cx('vui-field', fieldClassName)} data-invalid={error ? '' : undefined}>
+    <div className={cx('vui-field', fieldClassName)} data-invalid={shownError ? '' : undefined}>
       <label className='vui-label' htmlFor={areaId}>
         {label}
         {required && (
@@ -90,18 +95,27 @@ export function Textarea({
         value={value}
         defaultValue={defaultValue}
         {...props}
-        aria-invalid={error ? true : invalid}
+        aria-invalid={shownError ? true : invalid}
         aria-describedby={cx(describedBy, noteId, countId) || undefined}
+        onInvalid={(event) => {
+          native.onInvalid(event)
+          onInvalid?.(event)
+        }}
+        onInput={(event) => {
+          native.onInput(event)
+          onInput?.(event)
+        }}
         onChange={(event) => {
           if (counted) setOwnLength(event.currentTarget.value.length)
+          native.onChange(event)
           onChange?.(event)
         }}
       />
       {(note || counted) && (
         <div className='vui-field-foot'>
-          {error ? (
+          {shownError ? (
             <div key='error' id={noteId} className='vui-hint' role='alert'>
-              {error}
+              {shownError}
             </div>
           ) : hint ? (
             <div key='hint' id={noteId} className='vui-hint'>

@@ -76,7 +76,8 @@
         }
       ],
       "registryDependencies": [
-        "@vui/vui-lib"
+        "@vui/vui-lib",
+        "@vui/use-validity"
       ]
     },
     {
@@ -174,7 +175,8 @@
         }
       ],
       "registryDependencies": [
-        "@vui/vui-lib"
+        "@vui/vui-lib",
+        "@vui/use-validity"
       ]
     },
     {
@@ -189,7 +191,8 @@
         }
       ],
       "registryDependencies": [
-        "@vui/vui-lib"
+        "@vui/vui-lib",
+        "@vui/use-validity"
       ]
     },
     {
@@ -204,7 +207,8 @@
         }
       ],
       "registryDependencies": [
-        "@vui/vui-lib"
+        "@vui/vui-lib",
+        "@vui/use-validity"
       ]
     },
     {
@@ -219,7 +223,8 @@
         }
       ],
       "registryDependencies": [
-        "@vui/vui-lib"
+        "@vui/vui-lib",
+        "@vui/use-validity"
       ]
     },
     {
@@ -348,7 +353,8 @@
         }
       ],
       "registryDependencies": [
-        "@vui/vui-lib"
+        "@vui/vui-lib",
+        "@vui/use-validity"
       ]
     },
     {
@@ -518,12 +524,27 @@
       "name": "vi",
       "type": "registry:lib",
       "title": "Vietnamese text helpers",
-      "description": "What every Vietnamese app rewrites: boDau and timKhongDau (search without marks, đ included), tenGoi, soSanhTen and chuDau (names sorted and abbreviated by the given name), dinhDangNgay (21/12/2026, \"Thứ Hai, 21 tháng 12\"), cachDay (\"5 phút trước\"), dinhDangSo and tien (1.234.567 ₫).",
+      "description": "What every Vietnamese app rewrites: boDau and timKhongDau (search without marks, đ included), tenGoi, soSanhTen and chuDau (names sorted and abbreviated by the given name), dinhDangNgay (21/12/2026, \"Thứ Hai, 21 tháng 12\"), cachDay (\"5 phút trước\"), dinhDangSo, tien (1.234.567 ₫) and thongBaoLoi (Vietnamese form validation messages).",
       "files": [
         {
           "path": "registry/vui/lib/vi.ts",
           "type": "registry:lib"
         }
+      ]
+    },
+    {
+      "name": "use-validity",
+      "type": "registry:lib",
+      "title": "Form validation hook",
+      "description": "Internal hook that turns native invalid events into in-field Vietnamese (or English) messages through thongBaoLoi.",
+      "files": [
+        {
+          "path": "registry/vui/lib/use-validity.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vi"
       ]
     },
     {

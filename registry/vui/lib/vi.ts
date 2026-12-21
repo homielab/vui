@@ -131,3 +131,137 @@ export function dinhDangSo(value: number, decimals = 3): string {
 export function tien(amount: number): string {
   return `${dinhDangSo(amount, 0)}\u00a0₫`
 }
+
+export interface ThongBaoLoiCtx {
+  lang?: 'vi' | 'en' | (string & {})
+  type?: string
+  minLength?: number
+  maxLength?: number
+  min?: string
+  max?: string
+  step?: string
+  title?: string
+  value?: string
+  valueLength?: number
+  validationMessage?: string
+}
+
+const formatCount = (n: number, en: boolean) => (en ? n.toLocaleString('en') : dinhDangSo(n, 0))
+
+function formatNumberBound(raw: string, en: boolean): string {
+  const trimmed = raw.trim()
+  const n = Number(trimmed)
+  if (!trimmed || Number.isNaN(n)) return raw
+  const dot = trimmed.indexOf('.')
+  const decimals = dot === -1 ? 3 : Math.max(3, trimmed.length - dot - 1)
+  return en ? n.toLocaleString('en', { maximumFractionDigits: decimals }) : dinhDangSo(n, decimals)
+}
+
+function formatBound(raw: string, type: string | undefined, en: boolean): string {
+  if (type === 'number' || type === 'range' || (!type && /^-?\d+(?:\.\d+)?$/.test(raw.trim()))) {
+    return formatNumberBound(raw, en)
+  }
+  if (!en) {
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw.trim())
+    if (match) return `${match[3]}/${match[2]}/${match[1]}`
+  }
+  return raw
+}
+
+/**
+ * Turns a field's `ValidityState` into a short Vietnamese sentence (or English when `lang`
+ * starts with `en`) so forms do not show the browser's OS-language bubble. Accepts an
+ * `<input>`, `<select>` or `<textarea>` directly as `ctx`, or a plain object with the same
+ * fields. Returns `''` when `validity.valid` is true.
+ */
+export function thongBaoLoi(validity: ValidityState, ctx: ThongBaoLoiCtx = {}): string {
+  if (validity.valid) return ''
+  const en = typeof ctx.lang === 'string' && ctx.lang.trim().toLowerCase().startsWith('en')
+  const type = ctx.type
+
+  if (validity.customError) {
+    return ctx.validationMessage || (en ? 'Enter a valid value.' : 'Giá trị chưa hợp lệ.')
+  }
+  if (validity.valueMissing) {
+    if (type === 'checkbox') return en ? 'Please tick this box.' : 'Vui lòng đánh dấu ô này.'
+    if (type === 'radio' || type === 'select-one' || type === 'select-multiple') {
+      return en ? 'Please choose an option.' : 'Vui lòng chọn một mục.'
+    }
+    if (type === 'file') return en ? 'Please choose a file.' : 'Vui lòng chọn tệp.'
+    return en ? 'Please fill in this field.' : 'Vui lòng điền ô này.'
+  }
+  if (validity.typeMismatch) {
+    if (type === 'email') return en ? 'Enter an email address, e.g. name@email.com.' : 'Email chưa đúng, ví dụ: ten@email.vn.'
+    if (type === 'url') return en ? 'Enter a web address, e.g. https://example.com.' : 'Địa chỉ web chưa đúng, ví dụ: https://vui.homielab.com.'
+    return en ? 'Enter a valid value.' : 'Giá trị chưa đúng dạng.'
+  }
+  if (validity.badInput) {
+    if (type === 'number') return en ? 'Please enter a number.' : 'Vui lòng nhập một số.'
+    return en ? 'Enter a valid value.' : 'Giá trị chưa đúng dạng.'
+  }
+  if (validity.tooShort) {
+    const min = ctx.minLength
+    const len = ctx.valueLength ?? (typeof ctx.value === 'string' ? ctx.value.length : undefined)
+    if (min !== undefined && min >= 0) {
+      const minText = formatCount(min, en)
+      const unit = min === 1 ? 'character' : 'characters'
+      if (len !== undefined) {
+        return en
+          ? `Use at least ${minText} ${unit} (you have ${formatCount(len, en)}).`
+          : `Cần ít nhất ${minText} ký tự (hiện có ${formatCount(len, en)}).`
+      }
+      return en ? `Use at least ${minText} ${unit}.` : `Cần ít nhất ${minText} ký tự.`
+    }
+    return en ? 'This value is too short.' : 'Nội dung quá ngắn.'
+  }
+  if (validity.tooLong) {
+    const max = ctx.maxLength
+    const len = ctx.valueLength ?? (typeof ctx.value === 'string' ? ctx.value.length : undefined)
+    if (max !== undefined && max >= 0) {
+      const maxText = formatCount(max, en)
+      const unit = max === 1 ? 'character' : 'characters'
+      if (len !== undefined) {
+        return en
+          ? `Use at most ${maxText} ${unit} (you have ${formatCount(len, en)}).`
+          : `Tối đa ${maxText} ký tự (hiện có ${formatCount(len, en)}).`
+      }
+      return en ? `Use at most ${maxText} ${unit}.` : `Tối đa ${maxText} ký tự.`
+    }
+    return en ? 'This value is too long.' : 'Nội dung quá dài.'
+  }
+  if (validity.rangeUnderflow) {
+    if (ctx.min) {
+      return en
+        ? `The lowest allowed is ${formatBound(ctx.min, type, true)}.`
+        : `Giá trị nhỏ nhất là ${formatBound(ctx.min, type, false)}.`
+    }
+    return en ? 'This value is too low.' : 'Giá trị quá nhỏ.'
+  }
+  if (validity.rangeOverflow) {
+    if (ctx.max) {
+      return en
+        ? `The highest allowed is ${formatBound(ctx.max, type, true)}.`
+        : `Giá trị lớn nhất là ${formatBound(ctx.max, type, false)}.`
+    }
+    return en ? 'This value is too high.' : 'Giá trị quá lớn.'
+  }
+  if (validity.stepMismatch) {
+    if (ctx.step) {
+      const step = formatBound(ctx.step, type, en)
+      if (ctx.min) {
+        const min = formatBound(ctx.min, type, en)
+        return en
+          ? `The value must be in steps of ${step}, starting from ${min}.`
+          : `Giá trị phải theo bước ${step}, tính từ ${min}.`
+      }
+      return en ? `The value must be in steps of ${step}.` : `Giá trị phải theo bước ${step}.`
+    }
+    return en ? 'Enter a valid step value.' : 'Giá trị chưa đúng bước cho phép.'
+  }
+  if (validity.patternMismatch) {
+    const title = ctx.title?.trim()
+    if (title) return en ? `Match the requested format: ${title}` : `Chưa đúng định dạng: ${title}`
+    return en ? 'Match the requested format.' : 'Chưa đúng định dạng yêu cầu.'
+  }
+  return ctx.validationMessage || (en ? 'Enter a valid value.' : 'Giá trị chưa hợp lệ.')
+}

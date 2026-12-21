@@ -262,7 +262,7 @@ One choice out of a few, under one question.
 - Always a `fieldset` with a `legend` asking the question.
 - Preselect the most sensible option unless the choice needs thought.
 - A hint or error for the group: a `.vui-hint` at the end of the `fieldset`, linked with `aria-describedby` on the `fieldset` (errors: `data-invalid` + `aria-invalid="true"`). Required: `required` on each radio, `aria-required="true"` on the `fieldset`.
-- React: `hint`, `error`, `required`; `value` + `onValueChange` or `defaultValue`; `onChange` gets the native event of the radio that was picked; other props go to the `<fieldset>`. No hooks beyond `useId`: fine in a server component.
+- React: `hint`, `error`, `required`; `value` + `onValueChange` or `defaultValue`; `onChange` gets the native event of the radio that was picked; other props go to the `<fieldset>`.
 
 React (`npx shadcn add @vui/radio-group`):
 
@@ -398,6 +398,7 @@ import { Fieldset } from '@/components/ui/fieldset'
 ```
 
 - `hint` is a note for the whole group; `error` replaces it (danger colour, warning mark, `role='alert'`); both are linked with `aria-describedby`. Plain HTML: `data-invalid` on the `<fieldset>`, a `.vui-hint` as its last child, `aria-describedby` pointing at it.
+- Validation messages: React `Input`, `Textarea`, `Select`, `NumberField`, `Checkbox` and `RadioGroup` replace the browser's bubble with an in-field Vietnamese message (English under `lang="en"`, overridden by `error`) using `thongBaoLoi` from `@vui/vi`.
 
 ## Join
 

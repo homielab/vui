@@ -3,6 +3,7 @@
 import { NumberField as BaseNumberField } from '@base-ui/react/number-field'
 import { useId, type ComponentProps, type ReactNode } from 'react'
 
+import { useNativeError } from '@/registry/vui/lib/use-validity'
 import { cx } from '@/registry/vui/lib/vui'
 
 type RootProps = ComponentProps<typeof BaseNumberField.Root>
@@ -41,16 +42,22 @@ export function NumberField({
   id,
   required,
   locale = 'vi-VN',
+  onValueChange,
   'aria-describedby': describedBy,
   ...props
 }: NumberFieldProps) {
   const { decrement = 'Giảm', increment = 'Tăng' } = labels
   const autoId = useId()
   const inputId = id ?? autoId
-  const noteId = error || hint ? `${inputId}-note` : undefined
+  const native = useNativeError(error)
+  const shownError = error || native.message || undefined
+  const noteId = shownError || hint ? `${inputId}-note` : undefined
 
   return (
-    <div className={cx('vui-field', fieldClassName)} data-invalid={error ? '' : undefined}>
+    <div
+      className={cx('vui-field', fieldClassName)}
+      data-invalid={shownError ? '' : undefined}
+      onInvalidCapture={native.onInvalid}>
       <label className='vui-label' htmlFor={inputId}>
         {label}
         {required && (
@@ -59,7 +66,15 @@ export function NumberField({
           </span>
         )}
       </label>
-      <BaseNumberField.Root id={inputId} required={required} locale={locale} {...props}>
+      <BaseNumberField.Root
+        id={inputId}
+        required={required}
+        locale={locale}
+        {...props}
+        onValueChange={(value, details) => {
+          native.clear()
+          onValueChange?.(value, details)
+        }}>
         <BaseNumberField.Group className='vui-number' data-size={size === 'lg' ? 'lg' : undefined}>
           <BaseNumberField.Decrement className='vui-number-step' aria-label={decrement}>
             <svg width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='currentColor' strokeWidth='1.8' strokeLinecap='round' aria-hidden='true'>
@@ -69,8 +84,10 @@ export function NumberField({
           <BaseNumberField.Input
             className={cx('vui-number-input', className)}
             placeholder={placeholder}
-            aria-invalid={error ? true : undefined}
+            aria-invalid={shownError ? true : undefined}
             aria-describedby={cx(describedBy, noteId) || undefined}
+            onChange={native.onChange}
+            onInput={native.onInput}
           />
           <BaseNumberField.Increment className='vui-number-step' aria-label={increment}>
             <svg width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='currentColor' strokeWidth='1.8' strokeLinecap='round' aria-hidden='true'>
@@ -79,9 +96,9 @@ export function NumberField({
           </BaseNumberField.Increment>
         </BaseNumberField.Group>
       </BaseNumberField.Root>
-      {error ? (
+      {shownError ? (
         <div key='error' id={noteId} className='vui-hint' role='alert'>
-          {error}
+          {shownError}
         </div>
       ) : (
         hint && (

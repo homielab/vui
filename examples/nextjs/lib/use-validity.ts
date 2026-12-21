@@ -1,0 +1,89 @@
+'use client'
+
+import { useEffect, useRef, useState, type ReactNode, type SyntheticEvent } from 'react'
+
+import { thongBaoLoi } from '@/lib/vi'
+
+type Validatable = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+
+function isValidatable(target: EventTarget | null): target is Validatable {
+  return (
+    target instanceof HTMLInputElement ||
+    target instanceof HTMLTextAreaElement ||
+    target instanceof HTMLSelectElement
+  )
+}
+
+function readMessage(el: Validatable): string {
+  const lang = el.closest('[lang]')?.getAttribute('lang')?.trim().toLowerCase().startsWith('en') ? 'en' : 'vi'
+  const isInput = el instanceof HTMLInputElement
+  const isText = isInput || el instanceof HTMLTextAreaElement
+  return thongBaoLoi(el.validity, {
+    lang,
+    type: el.type,
+    minLength: isText && el.minLength >= 0 ? el.minLength : undefined,
+    maxLength: isText && el.maxLength >= 0 ? el.maxLength : undefined,
+    min: isInput ? el.min : undefined,
+    max: isInput ? el.max : undefined,
+    step: isInput ? el.step : undefined,
+    title: el.title,
+    valueLength: el.value.length,
+    validationMessage: el.validationMessage,
+  })
+}
+
+function isFirstInvalid(el: Validatable): boolean {
+  const form = el.form
+  if (!form) return true
+  for (const control of Array.from(form.elements)) {
+    if ('validity' in control && !(control as Validatable).validity.valid) {
+      return control === el
+    }
+  }
+  return true
+}
+
+/**
+ * Replaces the browser's validation bubble with a Vietnamese (or English under lang="en")
+ * message inside the field. The caller's `error` always wins; once shown, the message
+ * updates as the user edits the field and clears when it becomes valid or the form resets.
+ */
+export function useNativeError(error?: ReactNode) {
+  const [native, setNative] = useState('')
+  const resetCleanup = useRef<(() => void) | null>(null)
+  useEffect(() => () => resetCleanup.current?.(), [])
+
+  const onInvalid = (event: SyntheticEvent<HTMLElement>) => {
+    const el = event.target
+    if (!isValidatable(el)) return
+    event.preventDefault()
+    setNative(readMessage(el))
+    if (isFirstInvalid(el)) el.focus()
+    if (el.form) {
+      resetCleanup.current?.()
+      const form = el.form
+      const onReset = () => setNative('')
+      form.addEventListener('reset', onReset, { once: true })
+      resetCleanup.current = () => form.removeEventListener('reset', onReset)
+    }
+  }
+
+  const sync = (event: SyntheticEvent<HTMLElement>) => {
+    if (!native) return
+    const el = event.target
+    if (!isValidatable(el)) return
+    setNative(readMessage(el))
+  }
+
+  const clear = () => {
+    if (native) setNative('')
+  }
+
+  return {
+    message: error ? '' : native,
+    onInvalid,
+    onChange: sync,
+    onInput: sync,
+    clear,
+  }
+}
