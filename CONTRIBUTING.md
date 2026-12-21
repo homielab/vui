@@ -25,7 +25,7 @@ bun run test:e2e
 
 ## Deploying the docs
 
-The docs site is an assets-only Cloudflare Worker named `vui`, served at https://vui.homielab.com (`site/cloudflare.config.ts`). Pushes to `main` deploy it through `.github/workflows/deploy-docs.yml`, which needs the repository secrets `CLOUDFLARE_API_TOKEN` (Workers Scripts: Edit, Workers Routes: Edit, Zone: Read for homielab.com) and `CLOUDFLARE_ACCOUNT_ID`.
+The docs site is an assets-only Cloudflare Worker named `vui`, served at https://vui.homielab.com (`site/cloudflare.config.ts`). Pushes to `main` deploy it through `.github/workflows/deploy-docs.yml` once `bun run check` passes there; it needs the repository secrets `CLOUDFLARE_API_TOKEN` (Workers Scripts: Edit, Workers Routes: Edit, Zone: Read for homielab.com) and `CLOUDFLARE_ACCOUNT_ID`.
 
 From your own machine:
 

@@ -86,7 +86,7 @@ jobs:
             echo "vsmarketplace=${vsmarketplace}"
             echo "zed=${zed}"
           } >> "${GITHUB_OUTPUT}"
-      - uses: oven-sh/setup-bun@v2
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         if: steps.check.outputs.openvsx == 'true' || steps.check.outputs.vsmarketplace == 'true'
       - name: Package
         if: steps.check.outputs.openvsx == 'true' || steps.check.outputs.vsmarketplace == 'true'
@@ -110,7 +110,7 @@ jobs:
       name: openvsx
       url: https://open-vsx.org/extension/homielab/vietnam-ui
     steps:
-      - uses: oven-sh/setup-bun@v2
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
       - uses: actions/download-artifact@v8
         with:
           name: vsix
@@ -128,7 +128,7 @@ jobs:
       name: vsmarketplace
       url: https://marketplace.visualstudio.com/items?itemName=homielab.vietnam-ui
     steps:
-      - uses: oven-sh/setup-bun@v2
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
       - uses: actions/download-artifact@v8
         with:
           name: vsix
@@ -151,7 +151,7 @@ jobs:
     steps:
       - name: Tag the commit with the extension version
         run: gh api "repos/${GITHUB_REPOSITORY}/git/refs" -f ref="refs/tags/${THEME_TAG}" -f sha="${GITHUB_SHA}"
-      - uses: huacnlee/zed-extension-action@v2
+      - uses: huacnlee/zed-extension-action@82920ff0876879f65ffbcfa3403589114a8919c6 # v2 branch; pinned because it gets the PAT
         with:
           extension-name: vietnam-ui-theme
           tag: ${{ env.THEME_TAG }}

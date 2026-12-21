@@ -6,6 +6,9 @@ on:
     paths: ['site/**', 'src/**', 'scripts/**', 'registry/**', 'package.json', 'bun.lock']
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
   group: deploy-docs
   cancel-in-progress: false
@@ -24,14 +27,15 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
-      - uses: oven-sh/setup-bun@v2
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
       - uses: actions/cache@v6
         with:
           path: ~/.bun/install/cache
           key: bun-${{ runner.os }}-${{ hashFiles('bun.lock', 'site/bun.lock') }}
           restore-keys: bun-${{ runner.os }}-
       - run: bun install --frozen-lockfile
-      - run: bun run build:all
+      # The whole check (build, tests, type-check, lint): a red main is not deployed
+      - run: bun run check
       - run: bun install --frozen-lockfile --cwd site
       - name: Build and deploy to Cloudflare Workers
         run: bun run --cwd site deploy
