@@ -33,6 +33,7 @@ import { Megamenu, MegamenuGroup, MegamenuLink } from '../../registry/vui/ui/meg
 import { HoverGallery } from '../../registry/vui/ui/hover-gallery'
 import { Hover3D } from '../../registry/vui/ui/hover-3d'
 import { TextRotate } from '../../registry/vui/ui/text-rotate'
+import { ThemeToggle } from '../../registry/vui/ui/theme-toggle'
 import { NavMenu, NavMenuGroup, NavMenuItem, NavMenuSub } from '../../registry/vui/ui/nav-menu'
 import { NumberField } from '../../registry/vui/ui/number-field'
 import { Combobox } from '../../registry/vui/ui/combobox'
@@ -875,6 +876,31 @@ test("Combobox and NumberField: size='lg' marks the frame", async () => {
   const numbers = host.querySelectorAll('.vui-number')
   expect(numbers[0].getAttribute('data-size')).toBe('lg')
   expect(numbers[1].hasAttribute('data-size')).toBe(false)
+})
+
+test('ThemeToggle: the default names what a press does; trong-dong is a pressed toggle named for the dark theme', async () => {
+  document.documentElement.dataset.theme = 'light'
+  const host = await mount(
+    <>
+      <ThemeToggle />
+      <ThemeToggle variant='trong-dong' />
+    </>
+  )
+  const [plain, sky] = host.querySelectorAll('button')
+  expect(plain.getAttribute('aria-label')).toBe('Chuyển sang giao diện tối')
+  expect(plain.hasAttribute('aria-pressed')).toBe(false)
+  expect(sky.getAttribute('aria-label')).toBe('Giao diện tối')
+  expect(sky.getAttribute('aria-pressed')).toBe('false')
+  expect(sky.querySelector('svg.vui-theme-toggle-sky')!.getAttribute('aria-hidden')).toBe('true')
+  await click(sky)
+  await until(() => document.documentElement.dataset.theme === 'dark', 'dark theme')
+  await until(() => sky.getAttribute('aria-pressed') === 'true', 'pressed')
+  expect(sky.getAttribute('aria-label')).toBe('Giao diện tối')
+  expect(plain.getAttribute('aria-label')).toBe('Chuyển sang giao diện sáng')
+  await click(plain)
+  await until(() => sky.getAttribute('aria-pressed') === 'false', 'not pressed')
+  localStorage.removeItem('vui-theme')
+  delete document.documentElement.dataset.theme
 })
 
 test('TextRotate: screen readers get every word once, the moving words are hidden and nothing is live', async () => {

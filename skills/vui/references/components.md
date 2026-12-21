@@ -126,7 +126,7 @@ React: `<Motif name='hoa-sen' strength='quiet' className='absolute inset-0 text-
 
 ## Theme toggle
 
-React: `<ThemeToggle />` (Vietnamese names by default; `toDarkLabel` / `toLightLabel` to change them; `className` is merged, `<button>` props and `ref` pass through). The name says what a press does; no `title` repeating it. Plain HTML: a `class="vui-btn" data-variant="secondary" data-size="sm" data-icon` button with `aria-label`, whose script toggles `<html data-theme>`, saves `localStorage['vui-theme']` and updates the label (docs › Theme toggle). Helpers from `vui-lib`: `THEME_INIT_SCRIPT`, `getTheme()`, `setTheme('light' | 'dark' | 'system')`, `followSystemTheme()`, `buttonProps()`, `cx()`.
+React: `<ThemeToggle />` (Vietnamese names by default; `toDarkLabel` / `toLightLabel` to change them; `variant='trong-dong'` draws the fourteen-ray sun of the Ngọc Lũ drum that grows into a full moon with a halo when dark: then the button is a toggle with `aria-pressed` (pressed = dark) and one fixed name, `label`, default "Giao diện tối"; plain HTML: `<svg class="vui-theme-toggle-sky">` with `.vui-theme-toggle-rays`, `-disc`, `-halo`, moved by the button's `aria-pressed`, still under reduced motion; `className` is merged, `<button>` props and `ref` pass through). The name says what a press does; no `title` repeating it. Plain HTML: a `class="vui-btn" data-variant="secondary" data-size="sm" data-icon` button with `aria-label`, whose script toggles `<html data-theme>`, saves `localStorage['vui-theme']` and updates the label (docs › Theme toggle). Helpers from `vui-lib`: `THEME_INIT_SCRIPT`, `getTheme()`, `setTheme('light' | 'dark' | 'system')`, `followSystemTheme()`, `buttonProps()`, `cx()`.
 
 ## Checkbox
 

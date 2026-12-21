@@ -3779,6 +3779,20 @@
      "required": false,
      "description": "Accessible name while the page is dark.",
      "default": "'Chuyển sang giao diện sáng'"
+    },
+    {
+     "name": "variant",
+     "type": "'default' | 'trong-dong'",
+     "required": false,
+     "description": "`trong-dong`: the sun of the Ngọc Lũ drum face turns into the full moon. The button is then a toggle (`aria-pressed`, pressed = dark) named by `label`, and the drawing shows the theme in use.",
+     "default": "'default'"
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "Accessible name of the `trong-dong` toggle: the dark theme it turns on.",
+     "default": "'Giao diện tối'"
     }
    ],
    "inherits": [

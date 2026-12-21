@@ -1,2 +1,42 @@
 /* @requires button */
-  /* Theme toggle: a .vui-btn; no styles of its own */
+  /* Theme toggle: a .vui-btn. The default icon needs no styles of its own. */
+
+  /* Trống đồng sky: an aria-pressed button ("Giao diện tối", pressed = dark) holding
+     <svg class="vui-theme-toggle-sky"> with three parts. Light: the fourteen-ray sun of
+     the Ngọc Lũ drum face. Dark: the rays draw in and turn away, the sun's disc grows
+     into the full moon (trăng rằm) inside a halo (quầng trăng) of fourteen dots, one per ray. */
+  .vui-theme-toggle-sky {
+    overflow: visible;
+  }
+  .vui-theme-toggle-sky > * {
+    transform-box: view-box;
+    transform-origin: 50% 50%;
+    transition:
+      transform 0.5s cubic-bezier(0.3, 0.7, 0.2, 1),
+      opacity var(--vui-duration-normal) ease-out;
+  }
+  .vui-theme-toggle-disc {
+    transform: scale(0.42);
+  }
+  .vui-theme-toggle-halo {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  [aria-pressed='true'] > .vui-theme-toggle-sky > .vui-theme-toggle-rays {
+    opacity: 0;
+    /* One ray's step (1/14 turn) while drawing in */
+    transform: rotate(25.7deg) scale(0.4);
+  }
+  [aria-pressed='true'] > .vui-theme-toggle-sky > .vui-theme-toggle-disc {
+    transform: none;
+  }
+  [aria-pressed='true'] > .vui-theme-toggle-sky > .vui-theme-toggle-halo {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vui-theme-toggle-sky > * {
+      transition: none;
+    }
+  }

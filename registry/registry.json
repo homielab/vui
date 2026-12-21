@@ -1274,7 +1274,7 @@
       "name": "theme-toggle",
       "type": "registry:ui",
       "title": "Theme toggle",
-      "description": "Switches between Men ngọc (light) and Sơn mài (dark).",
+      "description": "Switches between Men ngọc (light) and Sơn mài (dark); a trong-dong style turns the bronze drum's sun into a full moon.",
       "files": [
         {
           "path": "registry/vui/ui/theme-toggle.tsx",
