@@ -28,8 +28,9 @@ for (const theme of ['light', 'dark']) {
     count++
   }
 }
-// Zed extension: its version follows package.json, so a release tag matches it.
-const { version } = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'))
+// The editor extensions have their own version, apart from the package's: the one
+// in themes/vscode/package.json, bumped only when the published theme files change.
+const { version } = JSON.parse(await readFile(path.join(root, 'themes/vscode/package.json'), 'utf8'))
 await mkdir(path.join(root, 'themes/zed/themes'), { recursive: true })
 await writeFile(path.join(root, 'themes/zed/themes/vietnam-ui.json'), JSON.stringify(zedTheme(), null, 2) + '\n')
 await writeFile(

@@ -1,15 +1,21 @@
 name: Publish editor extensions
 
-# Packages themes/vscode once and publishes it to Open VSX and the VS Code
+# The editor extensions (themes/vscode, themes/zed) have one version of their
+# own, in themes/vscode/package.json, bumped only when the theme files change.
+# Every release tag (v*) runs this workflow; it publishes only where that
+# version is not out yet, and a tag whose themes did not change publishes nothing.
+#
+# themes/vscode is packaged once and published to Open VSX and the VS Code
 # Marketplace with trusted publishing (OIDC, no token). Both registries trust
 # this file name (publish-extension.yml) in homielab/vui and one environment
 # each, `openvsx` and `vsmarketplace`, which only release tags (v*) may use.
-# Publishing a version that is already there is skipped, so a tag can run again.
 #
 # The Zed extension (themes/zed) is released by a pull request to
 # zed-industries/extensions that bumps its submodule and version, opened from
 # the fork in ZED_EXTENSIONS_FORK with COMMITTER_TOKEN (a token with repo and
-# workflow scopes), both kept in the `zed` environment.
+# workflow scopes), both kept in the `zed` environment. The action reads the
+# version from a tag name, so the job first tags the commit `theme-vX.Y.Z`
+# (the extension version); that tag also marks the pull request as opened.
 on:
   push:
     tags: ['v*']
@@ -26,27 +32,67 @@ jobs:
   package:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      version: ${{ steps.check.outputs.version }}
+      openvsx: ${{ steps.check.outputs.openvsx }}
+      vsmarketplace: ${{ steps.check.outputs.vsmarketplace }}
+      zed: ${{ steps.check.outputs.zed }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
-      - uses: oven-sh/setup-bun@v2
-      - name: Check the tag matches the extension versions
-        if: github.ref_type == 'tag'
+      - name: Find where this extension version is not published yet
+        id: check
         run: |
           version=$(node -p "require('./themes/vscode/package.json').version")
-          if [ "${GITHUB_REF_NAME}" != "v${version}" ]; then
-            echo "::error::Tag ${GITHUB_REF_NAME} does not match themes/vscode version ${version}"
-            exit 1
-          fi
           if ! grep -qx "version = \"${version}\"" themes/zed/extension.toml; then
-            echo "::error::themes/zed/extension.toml is not at version ${version}"
+            echo "::error::themes/zed/extension.toml is not at version ${version}: run bun run build"
             exit 1
           fi
+
+          # Only a clear "it is there" skips a registry; on any other answer the
+          # publish step runs, and --skip-duplicate keeps that safe.
+          published() { [ "$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$1")" = 200 ]; }
+          openvsx=true
+          if published "https://open-vsx.org/api/homielab/vietnam-ui/${version}"; then
+            openvsx=false
+            echo "::notice::Open VSX already has ${version}"
+          fi
+          vsmarketplace=true
+          if published "https://marketplace.visualstudio.com/_apis/public/gallery/publishers/homielab/vsextensions/vietnam-ui/${version}/vspackage"; then
+            vsmarketplace=false
+            echo "::notice::The VS Code Marketplace already has ${version}"
+          fi
+
+          zed=false
+          if [ "${GITHUB_REF_TYPE}" = tag ]; then
+            registry=$(curl -fsS --max-time 30 https://raw.githubusercontent.com/zed-industries/extensions/main/extensions.toml)
+            listed=$(printf '%s\n' "${registry}" | awk '/^\[/ { on = ($0 == "[vietnam-ui-theme]") } on && /^version = / { gsub(/"/, "", $3); print $3 }')
+            if [ -z "${listed}" ]; then
+              echo "::notice::Zed: vietnam-ui-theme is not in zed-industries/extensions yet; its first listing is a pull request made by hand"
+            elif [ "${listed}" = "${version}" ]; then
+              echo "::notice::Zed already has ${version}"
+            elif git ls-remote --exit-code --tags origin "refs/tags/theme-v${version}" > /dev/null; then
+              echo "::notice::Zed: the pull request for ${version} is already open (tag theme-v${version})"
+            else
+              zed=true
+            fi
+          fi
+
+          {
+            echo "version=${version}"
+            echo "openvsx=${openvsx}"
+            echo "vsmarketplace=${vsmarketplace}"
+            echo "zed=${zed}"
+          } >> "${GITHUB_OUTPUT}"
+      - uses: oven-sh/setup-bun@v2
+        if: steps.check.outputs.openvsx == 'true' || steps.check.outputs.vsmarketplace == 'true'
       - name: Package
+        if: steps.check.outputs.openvsx == 'true' || steps.check.outputs.vsmarketplace == 'true'
         run: bun run package:vscode
       - uses: actions/upload-artifact@v7
+        if: steps.check.outputs.openvsx == 'true' || steps.check.outputs.vsmarketplace == 'true'
         with:
           name: vsix
           path: themes/vscode/vietnam-ui-*.vsix
@@ -55,6 +101,7 @@ jobs:
 
   openvsx:
     needs: package
+    if: needs.package.outputs.openvsx == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -72,6 +119,7 @@ jobs:
 
   vsmarketplace:
     needs: package
+    if: needs.package.outputs.vsmarketplace == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -89,16 +137,27 @@ jobs:
 
   zed:
     needs: package
-    if: github.ref_type == 'tag'
+    if: needs.package.outputs.zed == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: write
     environment:
       name: zed
       url: https://zed.dev/extensions?query=vietnam-ui-theme
+    env:
+      GH_TOKEN: ${{ github.token }}
+      THEME_TAG: theme-v${{ needs.package.outputs.version }}
     steps:
+      - name: Tag the commit with the extension version
+        run: gh api "repos/${GITHUB_REPOSITORY}/git/refs" -f ref="refs/tags/${THEME_TAG}" -f sha="${GITHUB_SHA}"
       - uses: huacnlee/zed-extension-action@v2
         with:
           extension-name: vietnam-ui-theme
+          tag: ${{ env.THEME_TAG }}
           push-to: ${{ vars.ZED_EXTENSIONS_FORK }}
         env:
           COMMITTER_TOKEN: ${{ secrets.COMMITTER_TOKEN }}
+      - name: Remove the tag when the pull request was not opened
+        if: failure()
+        run: gh api -X DELETE "repos/${GITHUB_REPOSITORY}/git/refs/tags/${THEME_TAG}" || true

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.5.1
 
 - Sơn Mài: the editor is as dark as the sidebar, so code stands out more; the current line is lit and floating widgets have a stronger outline. Men Ngọc is unchanged.
 
