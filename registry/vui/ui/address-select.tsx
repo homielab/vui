@@ -155,7 +155,7 @@ export function AddressSelect({
     if (!place) return false
     return matchesPlace(provinceFullName(place), query, [...(place.formerly ?? []), ...(ALSO_KNOWN_AS[place.code] ?? [])])
   }
-  const note = error ?? hint
+  const note = error || hint
 
   return (
     <fieldset

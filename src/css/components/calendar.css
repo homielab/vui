@@ -212,6 +212,13 @@
       0 0 0 2px var(--vui-focus-gap),
       0 0 0 4px var(--vui-color-focus);
   }
+  /* Selected and today: the today bar and the focus ring together */
+  .vui-calendar-grid td[aria-selected='true'] > .vui-calendar-day[aria-current='date']:focus-visible {
+    box-shadow:
+      inset 0 -2px 0 var(--vui-color-primary-on),
+      0 0 0 2px var(--vui-focus-gap),
+      0 0 0 4px var(--vui-color-focus);
+  }
   @media (prefers-reduced-motion: reduce) {
     .vui-calendar-day {
       transition: none;

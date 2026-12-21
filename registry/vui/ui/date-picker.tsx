@@ -318,7 +318,7 @@ export function DatePicker(props: DatePickerProps) {
     />
   )
 
-  const shownError = error ?? problem?.message
+  const shownError = error || problem?.message
   const noteId = shownError || hint ? `${inputId}-note` : undefined
   const editable = !disabled && !readOnly
   const sent = (day: Date | null) => (problem ? '' : toISODate(day))

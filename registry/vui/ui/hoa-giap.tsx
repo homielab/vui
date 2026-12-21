@@ -160,6 +160,9 @@ export function HoaGiapPicker({
     choose(year)
   }
 
+  // A chosen year outside the cycle on screen still goes with the form
+  const offScreen = chosen !== undefined && (chosen < start || chosen > start + 59)
+
   const jump = (label: string, glyph: string, by: number) => (
     <button
       type='button'
@@ -211,7 +214,7 @@ export function HoaGiapPicker({
               value={year}
               checked={chosen === year}
               disabled={year < min || year > max}
-              required={required}
+              required={required && !offScreen}
               onChange={(event) => {
                 onChange?.(event)
                 choose(year)
@@ -222,6 +225,7 @@ export function HoaGiapPicker({
           </label>
         ))}
       </div>
+      {offScreen && <input type='hidden' name={name ?? autoId} value={chosen} />}
       {error ? (
         <div key='error' id={noteId} className='vui-hint' role='alert'>
           {error}

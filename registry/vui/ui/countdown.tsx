@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState, type ComponentProps } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type ComponentProps } from 'react'
 
 import { cx } from '@/registry/vui/lib/vui'
 
@@ -46,6 +46,8 @@ export function useCountdown(to: Date | number): CountdownParts {
 
 export type CountdownUnit = 'days' | 'hours' | 'minutes' | 'seconds'
 
+const subscribe = () => () => {}
+
 const LABELS: Record<CountdownUnit, string> = { days: 'ngày', hours: 'giờ', minutes: 'phút', seconds: 'giây' }
 
 export interface CountdownProps extends Omit<ComponentProps<'div'>, 'children'> {
@@ -74,6 +76,9 @@ export function Countdown({
   ...props
 }: CountdownProps) {
   const parts = useCountdown(to)
+  // false while hydrating, then true: React keeps the server's text on hydration (the numbers were
+  // computed when the page was built), so the values get new keys once and show the time now
+  const hydrated = useSyncExternalStore(subscribe, () => true, () => false)
   const done = useRef(parts.done)
   useEffect(() => {
     if (parts.done && !done.current) onDone?.()
@@ -96,7 +101,7 @@ export function Countdown({
         return (
           <span className='vui-countdown-unit' key={unit}>
             {/* A new key per value replays the turn of the sheet (none with reduced motion) */}
-            <span className='vui-countdown-value' key={text} suppressHydrationWarning>
+            <span className='vui-countdown-value' key={hydrated ? text : `server-${text}`} suppressHydrationWarning>
               {text}
             </span>
             <span className='vui-countdown-label'>{labels?.[unit] ?? LABELS[unit]}</span>

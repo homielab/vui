@@ -72,7 +72,7 @@ function IdField<T>({
   const number = text ? kind.parse(text) : null
   // An unfinished number is only an error once the person has left the field
   const [left, setLeft] = useState(false)
-  const shownError = error ?? (left && text && !number ? invalidMessage : undefined)
+  const shownError = error || (left && text && !number ? invalidMessage : undefined)
   const readbackId = `${inputId}-readback`
   const noteId = shownError || hint ? `${inputId}-note` : undefined
   const input = useRef<HTMLInputElement>(null)
