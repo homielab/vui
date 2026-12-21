@@ -4238,7 +4238,7 @@
      "name": "bin",
      "type": "string",
      "required": true,
-     "description": "The bank's 6-digit BIN as NAPAS lists it, such as `970436` (Vietcombank)."
+     "description": "The bank's 6-digit BIN as NAPAS lists it, such as `970415` (VietinBank)."
     },
     {
      "name": "bankName",

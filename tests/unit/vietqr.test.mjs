@@ -58,8 +58,10 @@ test('payload: the published sample, field by field, with a valid CRC', () => {
 })
 
 test('payload: no amount is a reusable code (11), an amount a one-time code (12)', () => {
-  const open = vietQRPayload({ bin: '970436', account: '0011001234567' })
+  // An account number with letters, as banks give to organisations
+  const open = vietQRPayload({ bin: '970415', account: 'CT1111' })
   const value = Object.fromEntries(fields(open))
+  assert.deepEqual(fields(fields(value['38'])[1][1]), [['00', '970415'], ['01', 'CT1111']])
   assert.equal(value['01'], '11')
   assert.ok(!('54' in value) && !('62' in value))
   assert.equal(open.slice(-4), crc16(open.slice(0, -4)))
@@ -67,19 +69,19 @@ test('payload: no amount is a reusable code (11), an amount a one-time code (12)
 })
 
 test('payload: a card number, and content folded to plain letters', () => {
-  const memo = 'Công đức sửa đình – Nguyễn Văn Đức'
-  const payload = vietQRPayload({ bin: '970436', account: '9704361234567890', card: true, amount: 1, memo })
+  const memo = 'Ủng hộ đồng bào – Nguyễn Văn Đức'
+  const payload = vietQRPayload({ bin: '970415', account: '9704151234567890', card: true, amount: 1, memo })
   const value = Object.fromEntries(fields(payload))
   assert.equal(fields(value['38'])[2][1], 'QRIBFTTC')
-  assert.equal(vietQRMemo(`  ${memo}!  `), 'Cong duc sua dinh Nguyen Van Duc')
+  assert.equal(vietQRMemo(`  ${memo}!  `), 'Ung ho dong bao Nguyen Van Duc')
   assert.deepEqual(fields(value['62']), [['08', vietQRMemo(memo)]])
   assert.ok(/^[\x20-\x7e]+$/.test(payload))
   assert.equal(payload.slice(-4), crc16(payload.slice(0, -4)))
 })
 
 test('payload: what a bank would refuse is refused here', () => {
-  const ok = { bin: '970436', account: '0011001234567' }
-  assert.throws(() => vietQRPayload({ ...ok, bin: '97043' }), RangeError)
+  const ok = { bin: '970415', account: 'CT1111' }
+  assert.throws(() => vietQRPayload({ ...ok, bin: '97041' }), RangeError)
   assert.throws(() => vietQRPayload({ ...ok, bin: 'ABCDEF' }), RangeError)
   assert.throws(() => vietQRPayload({ ...ok, account: '' }), RangeError)
   assert.throws(() => vietQRPayload({ ...ok, account: '0011 001' }), RangeError)

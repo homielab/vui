@@ -1,12 +1,12 @@
   /* VietQR: a bank transfer as a QR code, with the same details in words beside it, the way a
      merit stele (bia công đức) names who gave and how much.
      <figure class="vui-vietqr">
-       <svg class="vui-vietqr-code" role="img" aria-label="Mã QR chuyển khoản: Vietcombank, 0011001234567, 200.000 ₫, Cong duc sua dinh"
+       <svg class="vui-vietqr-code" role="img" aria-label="Mã QR chuyển khoản: VietinBank, CT1111, 200.000 ₫, Ung ho dong bao"
          viewBox="-4 -4 57 57"><path d="…"/></svg>
        <figcaption>
          <dl class="vui-vietqr-details">
-           <div class="vui-vietqr-row"><dt>Ngân hàng</dt><dd>Vietcombank</dd></div>
-           <div class="vui-vietqr-row"><dt>Số tài khoản</dt><dd>0011001234567</dd></div>
+           <div class="vui-vietqr-row"><dt>Ngân hàng</dt><dd>VietinBank</dd></div>
+           <div class="vui-vietqr-row"><dt>Số tài khoản</dt><dd>CT1111</dd></div>
            <div class="vui-vietqr-row"><dt>Số tiền</dt><dd class="vui-vietqr-amount">200.000 ₫</dd></div>
          </dl>
        </figcaption>

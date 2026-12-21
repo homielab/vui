@@ -2206,17 +2206,17 @@ A bank transfer as a VietQR code (NAPAS / EMVCo), made in the browser. The code 
 ```html
 <figure class="vui-vietqr">
   <svg class="vui-vietqr-code" role="img" viewBox="-4 -4 57 57"
-    aria-label="Mã QR chuyển khoản: Vietcombank, 000000001234, 200.000 ₫, Cong duc sua dinh">
+    aria-label="Mã QR chuyển khoản: VietinBank, CT1111, 200.000 ₫, Ung ho dong bao">
     <path d="…"/> <!-- qrCode(vietQRPayload({…})).path; viewBox = -4 -4 size+8 size+8 -->
   </svg>
   <figcaption>
-    <p class="vui-vietqr-title">Công đức sửa đình làng</p> <!-- optional -->
+    <p class="vui-vietqr-title">Ủng hộ quỹ cứu trợ</p> <!-- optional -->
     <dl class="vui-vietqr-details">
-      <div class="vui-vietqr-row"><dt>Ngân hàng</dt><dd>Vietcombank</dd></div>
-      <div class="vui-vietqr-row"><dt>Số tài khoản</dt><dd>000000001234</dd></div>
-      <div class="vui-vietqr-row"><dt>Chủ tài khoản</dt><dd>BAN QUAN LY DINH LANG</dd></div>
+      <div class="vui-vietqr-row"><dt>Ngân hàng</dt><dd>VietinBank</dd></div>
+      <div class="vui-vietqr-row"><dt>Số tài khoản</dt><dd>CT1111</dd></div>
+      <div class="vui-vietqr-row"><dt>Chủ tài khoản</dt><dd>BAN VAN DONG CUU TRO TRUNG UONG</dd></div>
       <div class="vui-vietqr-row"><dt>Số tiền</dt><dd class="vui-vietqr-amount">200.000 ₫</dd></div>
-      <div class="vui-vietqr-row"><dt>Nội dung</dt><dd>Cong duc sua dinh</dd></div>
+      <div class="vui-vietqr-row"><dt>Nội dung</dt><dd>Ung ho dong bao</dd></div>
     </dl>
   </figcaption>
 </figure>
@@ -2233,7 +2233,7 @@ React (`npx shadcn add @vui/vietqr`):
 ```tsx
 import { VietQR } from '@/components/ui/vietqr'
 
-<VietQR bin='970436' bankName='Vietcombank' account='000000001234' accountName='BAN QUAN LY DINH LANG' amount={200000} memo='Công đức sửa đình' />
+<VietQR bin='970415' bankName='VietinBank' account='CT1111' accountName='BAN VAN DONG CUU TRO TRUNG UONG' amount={200000} memo='Ủng hộ đồng bào' />
 ```
 
 `title` adds a line above the rows; `details={false}` hides the rows (the label still reads them); `labels` changes the Vietnamese row names. Invalid data throws `RangeError` at render: validate user input first.

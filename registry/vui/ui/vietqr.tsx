@@ -23,7 +23,7 @@ const LABELS: VietQRLabels = {
 }
 
 export interface VietQRProps extends Omit<ComponentProps<'figure'>, 'children' | 'title'> {
-  /** The bank's 6-digit BIN as NAPAS lists it, such as `970436` (Vietcombank). */
+  /** The bank's 6-digit BIN as NAPAS lists it, such as `970415` (VietinBank). */
   bin: string
   /** The bank's name, shown in the details and read with the code. Without it the BIN is shown. */
   bankName?: string

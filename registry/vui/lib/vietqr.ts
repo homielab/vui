@@ -3,7 +3,7 @@
 // vietQRPayload writes the text of the code, qrCode draws any text as a QR code.
 
 export interface VietQROptions {
-  /** The bank's 6-digit BIN as NAPAS lists it, such as `970436` (Vietcombank). */
+  /** The bank's 6-digit BIN as NAPAS lists it, such as `970415` (VietinBank). */
   bin: string
   /** Account number (or card number with `card`): 1–19 letters and digits. */
   account: string

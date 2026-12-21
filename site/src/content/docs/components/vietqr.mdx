@@ -22,17 +22,17 @@ Tấm bia dưới đây ghi công đức xây đền ở Mỹ Đình năm 2008: 
 
 VietQR làm đúng tờ giấy ấy: mã ở trên, các dòng "tên mục, giá trị" ở dưới, kẻ chấm giữa các dòng như các hàng tên trên bia. Mã được tạo ngay trên trình duyệt theo chuẩn VietQR của NAPAS (cấu trúc EMVCo), không gọi dịch vụ nào, không gửi số tài khoản đi đâu. Phần cách điệu: chỉ có khung và các dòng chữ là của vui, với góc đầu đao của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component); bản thân mã QR là chuẩn, vui không vẽ lại, không bo tròn, không chèn logo, và luôn là đen trên trắng ở cả hai theme để máy nào cũng quét được. Bia đá ghi tiền đã góp; mã QR ghi tiền sắp chuyển.
 
-export const transfer = { bin: '970436', account: '000000001234', amount: 200000, memo: 'Công đức sửa đình' }
+export const transfer = { bin: '970415', account: 'CT1111', amount: 200000, memo: 'Ủng hộ đồng bào' }
 
 export const figure = (path, size, more = '') => `<figure class="vui-vietqr">
-  <svg class="vui-vietqr-code" role="img" aria-label="Mã QR chuyển khoản: Vietcombank, 000000001234, BAN QUAN LY DINH LANG, 200.000 ₫, Cong duc sua dinh" viewBox="-4 -4 ${size + 8} ${size + 8}"><path d="${path}"/></svg>
+  <svg class="vui-vietqr-code" role="img" aria-label="Mã QR chuyển khoản: VietinBank, CT1111, BAN VAN DONG CUU TRO TRUNG UONG, 200.000 ₫, Ung ho dong bao" viewBox="-4 -4 ${size + 8} ${size + 8}"><path d="${path}"/></svg>
   <figcaption>${more}
     <dl class="vui-vietqr-details">
-      <div class="vui-vietqr-row"><dt>Ngân hàng</dt><dd>Vietcombank</dd></div>
-      <div class="vui-vietqr-row"><dt>Số tài khoản</dt><dd>000000001234</dd></div>
-      <div class="vui-vietqr-row"><dt>Chủ tài khoản</dt><dd>BAN QUAN LY DINH LANG</dd></div>
+      <div class="vui-vietqr-row"><dt>Ngân hàng</dt><dd>VietinBank</dd></div>
+      <div class="vui-vietqr-row"><dt>Số tài khoản</dt><dd>CT1111</dd></div>
+      <div class="vui-vietqr-row"><dt>Chủ tài khoản</dt><dd>BAN VAN DONG CUU TRO TRUNG UONG</dd></div>
       <div class="vui-vietqr-row"><dt>Số tiền</dt><dd class="vui-vietqr-amount">200.000 ₫</dd></div>
-      <div class="vui-vietqr-row"><dt>Nội dung</dt><dd>Cong duc sua dinh</dd></div>
+      <div class="vui-vietqr-row"><dt>Nội dung</dt><dd>Ung ho dong bao</dd></div>
     </dl>
   </figcaption>
 </figure>`
@@ -41,13 +41,15 @@ export const sample = qrCode(vietQRPayload(transfer))
 
 <Preview code={figure(sample.path, sample.size)} shown={figure('M4 0h1v1h-1z…', sample.size)} />
 
-Các tài khoản trên trang này là bịa ra để làm ví dụ. Đừng chuyển tiền theo chúng.
+Tài khoản ví dụ: tài khoản cứu trợ của Mặt trận Tổ quốc Việt Nam, không phải của vui hay HomieLab.
 
 ### Có tiêu đề
 
 Một dòng `.vui-vietqr-title` trên các dòng chi tiết nói tiền này để làm gì.
 
-<Preview code={figure(sample.path, sample.size, '\n    <p class="vui-vietqr-title">Công đức sửa đình làng</p>')} shown={figure('M4 0h1v1h-1z…', sample.size, '\n    <p class="vui-vietqr-title">Công đức sửa đình làng</p>')} />
+<Preview code={figure(sample.path, sample.size, '\n    <p class="vui-vietqr-title">Ủng hộ quỹ cứu trợ</p>')} shown={figure('M4 0h1v1h-1z…', sample.size, '\n    <p class="vui-vietqr-title">Ủng hộ quỹ cứu trợ</p>')} />
+
+Tài khoản ví dụ: tài khoản cứu trợ của Mặt trận Tổ quốc Việt Nam, không phải của vui hay HomieLab.
 
 ### Tạo mã khi người dùng gõ
 
@@ -67,14 +69,14 @@ for (const demo of document.querySelectorAll('.vietqr-demo:not([data-wired])')) 
     const value = Number(amount.value.replace(/\\D/g, '').slice(0, 13))
     const content = vietQRMemo(memo.value).slice(0, 50).trim()
     const { size, path } = qrCode(
-      vietQRPayload({ bin: '970436', account: '000000001234', amount: value || undefined, memo: content })
+      vietQRPayload({ bin: '970415', account: 'CT1111', amount: value || undefined, memo: content })
     )
     const money = value ? group.format(value) + ' ₫' : ''
     code.setAttribute('viewBox', [-4, -4, size + 8, size + 8].join(' '))
     code.firstElementChild.setAttribute('d', path)
     code.setAttribute(
       'aria-label',
-      ['Mã QR chuyển khoản: Vietcombank', '000000001234', money, content].filter(Boolean).join(', ')
+      ['Mã QR chuyển khoản: VietinBank', 'CT1111', 'BAN VAN DONG CUU TRO TRUNG UONG', money, content].filter(Boolean).join(', ')
     )
     amountRow.hidden = !value
     amountRow.querySelector('dd').textContent = money
@@ -94,15 +96,16 @@ for (const demo of document.querySelectorAll('.vietqr-demo:not([data-wired])')) 
   </div>
   <div class="vui-field" style="width:100%">
     <label class="vui-label" for="qr-noi-dung">Nội dung</label>
-    <input class="vui-input" id="qr-noi-dung" maxlength="50" autocomplete="off" value="Mừng thọ ông nội" aria-describedby="qr-noi-dung-hint">
+    <input class="vui-input" id="qr-noi-dung" maxlength="50" autocomplete="off" value="Ủng hộ đồng bào" aria-describedby="qr-noi-dung-hint">
     <div class="vui-hint" id="qr-noi-dung-hint">Mã mang nội dung không dấu, tối đa 50 ký tự.</div>
   </div>
   <figure class="vui-vietqr">
     <svg class="vui-vietqr-code" role="img" aria-label="Mã QR chuyển khoản" viewBox="-4 -4 57 57"><path d=""/></svg>
     <figcaption>
       <dl class="vui-vietqr-details">
-        <div class="vui-vietqr-row"><dt>Ngân hàng</dt><dd>Vietcombank</dd></div>
-        <div class="vui-vietqr-row"><dt>Số tài khoản</dt><dd>000000001234</dd></div>
+        <div class="vui-vietqr-row"><dt>Ngân hàng</dt><dd>VietinBank</dd></div>
+        <div class="vui-vietqr-row"><dt>Số tài khoản</dt><dd>CT1111</dd></div>
+        <div class="vui-vietqr-row"><dt>Chủ tài khoản</dt><dd>BAN VAN DONG CUU TRO TRUNG UONG</dd></div>
         <div class="vui-vietqr-row" data-row><dt>Số tiền</dt><dd class="vui-vietqr-amount"></dd></div>
         <div class="vui-vietqr-row" data-row><dt>Nội dung</dt><dd></dd></div>
       </dl>
@@ -110,12 +113,14 @@ for (const demo of document.querySelectorAll('.vietqr-demo:not([data-wired])')) 
   </figure>
 </div>`} />
 
+Tài khoản ví dụ: tài khoản cứu trợ của Mặt trận Tổ quốc Việt Nam, không phải của vui hay HomieLab.
+
 ## Hướng dẫn
 
 - Luôn để các dòng chữ dưới mã. Người đang mở trang trên chính chiếc điện thoại có ứng dụng ngân hàng không tự quét được màn hình của mình: họ chép số tài khoản. Người dùng trình đọc màn hình nghe `aria-label` của mã, nên nhãn ấy phải nói đủ ngân hàng, số tài khoản, số tiền, nội dung.
 - Ghi tên chủ tài khoản. Tên không nằm trong mã: ứng dụng ngân hàng tự tra và hiện ra, người chuyển so với tên trên trang trước khi bấm chuyển.
 - `bin` là mã 6 chữ số của ngân hàng do NAPAS cấp, ví dụ Vietcombank `970436`, VietinBank `970415`, BIDV `970418`, Agribank `970405`, Techcombank `970407`, MB `970422`. vui không kèm danh sách ngân hàng: lấy mã từ ngân hàng của bạn hoặc danh sách NAPAS.
-- Nội dung trong mã là chữ không dấu, tối đa 50 ký tự: "Công đức sửa đình" thành "Cong duc sua dinh". Các dòng chữ hiện đúng bản không dấu ấy (`vietQRMemo`), để người chuyển thấy trên trang giống trong ứng dụng. Nội dung dùng để đối soát thì đặt mã ngắn: `DH1024`.
+- Nội dung trong mã là chữ không dấu, tối đa 50 ký tự: "Ủng hộ đồng bào" thành "Ung ho dong bao". Các dòng chữ hiện đúng bản không dấu ấy (`vietQRMemo`), để người chuyển thấy trên trang giống trong ứng dụng. Nội dung dùng để đối soát thì đặt mã ngắn: `DH1024`.
 - Có số tiền thì mã là mã dùng một lần cho giao dịch ấy; không có số tiền thì là mã dùng lại nhiều lần (tờ giấy cạnh hòm công đức), người chuyển tự nhập số tiền.
 - Mã luôn đen trên trắng, có lề trắng bốn ô quanh mã. Đừng đổi màu, đừng chèn logo vào giữa, đừng để mã nhỏ hơn khoảng 3 cm khi in.
 - Quét thử bằng ứng dụng ngân hàng của bạn trước khi đưa lên trang thật hay đem in: sai một chữ số là tiền sang tài khoản khác.
@@ -127,10 +132,10 @@ for (const demo of document.querySelectorAll('.vietqr-demo:not([data-wired])')) 
 ```ts
 import { qrCode, vietQRMemo, vietQRPayload } from '@/lib/vietqr'
 
-const payload = vietQRPayload({ bin: '970436', account: '000000001234', amount: 200000, memo: 'Công đức sửa đình' })
+const payload = vietQRPayload({ bin: '970415', account: 'CT1111', amount: 200000, memo: 'Ủng hộ đồng bào' })
 // "00020101021238…5802VN6221…6304ABCD": chuỗi VietQR, bốn ký tự cuối là CRC
 
-vietQRMemo('Công đức sửa đình')   // "Cong duc sua dinh"
+vietQRMemo('Ủng hộ đồng bào')   // "Ung ho dong bao"
 
 const { size, path } = qrCode(payload)
 // <svg viewBox={`-4 -4 ${size + 8} ${size + 8}`}><path d={path} /></svg>
@@ -145,13 +150,13 @@ const { size, path } = qrCode(payload)
 import { VietQR } from '@/components/ui/vietqr'
 
 <VietQR
-  bin='970436'
-  bankName='Vietcombank'
-  account='000000001234'
-  accountName='BAN QUAN LY DINH LANG'
+  bin='970415'
+  bankName='VietinBank'
+  account='CT1111'
+  accountName='BAN VAN DONG CUU TRO TRUNG UONG'
   amount={200000}
-  memo='Công đức sửa đình'
-  title='Công đức sửa đình làng'
+  memo='Ủng hộ đồng bào'
+  title='Ủng hộ quỹ cứu trợ'
 />
 ```
 

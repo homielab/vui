@@ -1330,16 +1330,16 @@ test('Landing block: one h1, one lotus, headings in order, named landmarks, the 
 
 test('VietQR: the code has a text alternative naming the transfer, and the same details in rows', async () => {
   const host = await mount(
-    <VietQR bin='970436' bankName='Vietcombank' account='0011001234567' accountName='BAN QUAN LY DINH' amount={200000} memo='Công đức sửa đình' />
+    <VietQR bin='970415' bankName='VietinBank' account='CT1111' accountName='BAN VAN DONG CUU TRO TRUNG UONG' amount={200000} memo='Ủng hộ đồng bào' />
   )
   const code = host.querySelector('svg[role=img]')!
   const label = code.getAttribute('aria-label')!
-  for (const part of ['Vietcombank', '0011001234567', 'BAN QUAN LY DINH', '200.000 ₫', 'Cong duc sua dinh']) expect(label).toContain(part)
+  for (const part of ['VietinBank', 'CT1111', 'BAN VAN DONG CUU TRO TRUNG UONG', '200.000 ₫', 'Ung ho dong bao']) expect(label).toContain(part)
   expect(code.querySelector('path')!.getAttribute('d')!.length).toBeGreaterThan(100)
   const rows = [...host.querySelectorAll('.vui-vietqr-row')].map((row) => [row.querySelector('dt')!.textContent, row.querySelector('dd')!.textContent])
   expect(rows.length).toBe(5)
-  expect(rows[1]).toEqual(['Số tài khoản', '0011001234567'])
-  expect(rows[4][1]).toBe('Cong duc sua dinh')
+  expect(rows[1]).toEqual(['Số tài khoản', 'CT1111'])
+  expect(rows[4][1]).toBe('Ung ho dong bao')
 })
 
 test('AgeCard block: a birthday before Tết keeps the lunar year before, says why, and the result is a live region', async () => {
