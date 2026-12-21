@@ -5,6 +5,7 @@ import { act, useState } from 'react'
 
 import { AgeCard } from '../../registry/vui/blocks/age-card'
 import { AnniversaryCard } from '../../registry/vui/blocks/anniversary-card'
+import { LunarConverter } from '../../registry/vui/blocks/lunar-converter'
 import { AppShell } from '../../registry/vui/blocks/app-shell'
 import { Dashboard } from '../../registry/vui/blocks/dashboard'
 import { DataTable } from '../../registry/vui/blocks/data-table'
@@ -1411,6 +1412,62 @@ test('AnniversaryCard block: the next solar day of a lunar death day, with a not
   const today = await mount(<AnniversaryCard defaultValue={{ month: 3, day: 10 }} today={new Date(2027, 3, 16)} />)
   expect(today.querySelector('[role=timer]')).toBeNull()
   expect(today.querySelector('[role=status]')!.textContent).toContain('Hôm nay')
+})
+
+test('LunarConverter block: solar and lunar follow each other, and a lunar date that does not exist is an error, not a guess', async () => {
+  const seen: (Date | null)[] = []
+  const host = await mount(<LunarConverter defaultValue={new Date(2027, 1, 6)} onValueChange={(date) => seen.push(date)} />)
+  const field = <T extends HTMLElement>(name: string) => host.querySelector<T>(`[name=${name}]`)!
+  const set = async (name: string, value: string | number) => {
+    const el = field<HTMLSelectElement | HTMLInputElement>(name)
+    const proto = el instanceof HTMLSelectElement ? HTMLSelectElement.prototype : HTMLInputElement.prototype
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(proto, 'value')!.set!.call(el, String(value))
+      el.dispatchEvent(new Event(el instanceof HTMLSelectElement ? 'change' : 'input', { bubbles: true }))
+    })
+  }
+  const status = host.querySelector('[role=status]')!
+  const values = () => [...status.querySelectorAll('.vui-stat-value')].map((el) => el.textContent)
+  const fieldset = host.querySelector('fieldset')!
+  const lunarFields = () => [field<HTMLSelectElement>('ngay').value, field<HTMLSelectElement>('thang').value, field<HTMLInputElement>('nam').value]
+
+  // Solar → lunar: 06/02/2027 is Tết Đinh Mùi
+  expect(lunarFields()).toEqual(['1', '1', '2027'])
+  expect(values()).toEqual(['06/02/2027', '1 tháng Giêng'])
+  expect(status.textContent).toContain('Đinh Mùi')
+
+  // Lunar → solar: mùng 10 tháng Ba Đinh Mùi is 16/04/2027
+  await set('thang', 3)
+  await set('ngay', 10)
+  expect(values()[0]).toBe('16/04/2027')
+  expect(field<HTMLInputElement>('duong').value).toBe('2027-04-16')
+  expect(seen.at(-1)).toEqual(new Date(2027, 3, 16))
+
+  // The third month of Đinh Mùi has 29 days: no 30th, and no solar date in its place
+  await set('ngay', 30)
+  expect(values()).toEqual([])
+  expect(field<HTMLInputElement>('duong').value).toBe('')
+  expect(seen.at(-1)).toBeNull()
+  expect(fieldset.hasAttribute('data-invalid')).toBe(true)
+  const alert = fieldset.querySelector('[role=alert]')!
+  expect(alert.textContent).toContain('29')
+  expect(fieldset.getAttribute('aria-describedby')).toContain(alert.id)
+
+  // A leap month the year does not have; Mậu Thân (2028) does repeat the fifth month
+  await set('ngay', 12)
+  await set('thang', 5)
+  expect(values()[0]).toBe('16/06/2027')
+  await click(field('nhuan'))
+  expect(values()).toEqual([])
+  expect(fieldset.querySelector('[role=alert]')!.textContent).toContain('không nhuận')
+  await set('nam', 2028)
+  expect(fieldset.querySelector('[role=alert]')).toBeNull()
+  expect(values()).toEqual(['04/07/2028', '12 tháng Năm nhuận'])
+
+  // A year that is empty or out of range is an error too
+  await set('nam', '')
+  expect(values()).toEqual([])
+  expect(fieldset.querySelector('[role=alert]')!.textContent).toContain('1900')
 })
 
 test('ZodiacIcon and LunarYear: the animal and the year name come from the lunar functions', async () => {

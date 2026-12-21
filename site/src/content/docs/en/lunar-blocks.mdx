@@ -1,6 +1,6 @@
 ---
 title: "Lunar calendar blocks"
-description: "Ready-made blocks on the Vietnamese lunar calendar: an age card (can chi year, zodiac animal, tuổi mụ) and a death anniversary card with a countdown."
+description: "Ready-made blocks on the Vietnamese lunar calendar: an age card, a death anniversary card with a countdown, and a two-way solar and lunar date converter."
 ---
 
 import OriginPhoto from '../../../components/OriginPhoto.astro'
@@ -8,7 +8,8 @@ import Preview from '../../../components/Preview.astro'
 import ReactDemo from '../../../components/ReactDemo.astro'
 import AgeCardDemo from '../../../demos/en/age-card.tsx'
 import AnniversaryCardDemo from '../../../demos/en/anniversary-card.tsx'
-import { ageCard, anniversaryCard, anniversaryLeap, anniversaryShort, countdownScript } from '../../../lunar-blocks-example.ts'
+import LunarConverterDemo from '../../../demos/en/lunar-converter.tsx'
+import { ageCard, anniversaryCard, anniversaryLeap, anniversaryShort, countdownScript, lunarConverter, lunarConverterLeap, lunarConverterShort } from '../../../lunar-blocks-example.ts'
 
 The tear-off calendar block (lịch bloc) on a Vietnamese wall writes each day twice: the solar date in large print in the middle, and under it the lunar day and month and the can chi name of the year. People read paperwork by the top line, and count ages, name their zodiac animal and keep death anniversaries by the bottom one. The blocks on this page do the bottom line's work: they take a solar date and answer in the lunar calendar, reckoned in Vietnam's time (UTC+7) with the [lunar functions](/en/components/calendar/) already there. The sample text is Vietnamese, as in the React blocks.
 
@@ -121,3 +122,64 @@ import { AnniversaryCard } from '@/components/anniversary-card'
 - `title`, `headingLevel` (`h2` by default); other props go to the `<article>`.
 
 Install: `npx shadcn add @vui/anniversary-card` (with `@vui/lunar`, Countdown, Select, Checkbox, Fieldset, Stat, Seal, Alert). See [React](/en/react/).
+
+## Lunar date converter
+
+Before the tear-off block, the calendar was the court's business: each year the Astronomy Bureau (Tư Thiên Giám) worked out the next year's calendar and the king granted it to the people. The page below is the summary sheet of the calendar granted for the 19th year of Cảnh Hưng (Mậu Dần, 1758): twelve months in twelve columns, each marked 大 (a full month of 30 days) or 小 (a short month of 29) under its name, and the leftmost column adds them up: 凡三百五十五日, 355 days in all. Which months are full, which are short and which month a leap year repeats have to be computed year by year; there is no rule to do in your head. So turning a lunar date into a solar one means looking it up, and some lunar dates do not exist.
+
+<OriginPhoto
+  src='/origins/lich-canh-hung.webp'
+  width={960}
+  height={712}
+  maxWidth='30rem'
+  alt='A calendar page in Chinese characters: twelve columns for twelve months, each marked full or short under its name, and a column on the left with the total of 355 days'
+  credit='Photo: the granted calendar of Cảnh Hưng 19 (1758), Tư Thiên Giám, public domain, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:%C4%90%E1%BA%A1i_Vi%E1%BB%87t_C%E1%BA%A3nh_H%C6%B0ng_th%E1%BA%ADp_c%E1%BB%ADu_ni%C3%AAn_tu%E1%BA%BF_th%E1%BB%A9_M%E1%BA%ADu_D%E1%BA%A7n_Kh%C3%A2m_Th%E1%BB%A5_l%E1%BB%8Bch_%E5%A4%A7%E8%B6%8A%E6%99%AF%E8%88%88%E5%8D%81%E4%B9%9D%E5%B9%B4%E6%AD%B3%E6%AC%A1%E6%88%8A%E5%AF%85%E6%AC%BD%E6%8E%88%E6%9B%86.png'
+/>
+
+This block is that lookup sheet for every year from 1900 to 2100: two date fields, solar and lunar, and changing either changes the other. What is stylised: the old sheet lists one lunar year and has no solar dates; here the full and short months are not printed as a table but sit inside the arithmetic, and show only when you choose a day that isn't there. The [zodiac glyph](/en/components/zodiac/) of the lunar year is vui's own touch, not the calendar's.
+
+<ReactDemo name="lunar-converter">
+  <LunarConverterDemo client:visible />
+</ReactDemo>
+
+### Lunar dates that do not exist
+
+The lunar date is chosen with three fields and a checkbox, so they can be combined into a date the calendar doesn't have. The block puts an error on the lunar group that says why and how to fix it, and **shows no solar date at all**: it does not fall back to the 29th or slide into the next month.
+
+- **The 30th of a short month**: the third month of Đinh Mùi (2027) has 29 days.
+
+<Preview wide stack code={lunarConverterShort} />
+
+- **A leap month the year doesn't have**: Bính Ngọ (2026) has no leap month. The error also says which month that year does repeat, if any.
+
+<Preview wide stack code={lunarConverterLeap} />
+
+(The death anniversary card above differs: by custom, an anniversary on the 30th is kept on the 29th in a short month, and the card says so. Here the visitor asks about one particular date, so the right answer is that it doesn't exist.)
+
+### Guidelines
+
+- The solar field is a [Date picker](/en/components/date-picker/) with the lunar calendar: each cell already carries its lunar day, so picking from the calendar is a lookup too.
+- The three lunar fields sit in a [Fieldset](/en/components/fieldset/) with the legend "Ngày âm lịch"; the error belongs to the group (`role="alert"`, `aria-describedby`), not to one field.
+- The result is in `role="status"`: the solar date (with its weekday) and the lunar date (with the can chi year and the zodiac animal), to compare.
+- Emptying the solar field hides the result and leaves the lunar fields as they are.
+
+### Plain HTML
+
+Without a script the two sides don't follow each other: the form has two submit buttons, one per direction (`name="chieu"`), and the server answers with `toLunar` / `fromLunar` and both sides filled in. For a lunar date that doesn't exist it returns the fieldset with `data-invalid` and the error, and an empty solar field.
+
+<Preview wide stack code={lunarConverter} />
+
+### React
+
+```tsx
+import { LunarConverter } from '@/components/lunar-converter'
+
+<LunarConverter defaultValue={new Date(2027, 1, 6)} onValueChange={(date) => setDate(date)} />
+```
+
+- `defaultValue`: the solar date shown first; `onValueChange(date)` gets the solar date, or `null` when the lunar date doesn't exist or the solar field is empty.
+- `solarOfLunar(lunar)` from the same file returns `{ date }` or `{ error }` (a sentence in Vietnamese) for use on its own; `leapMonthOf(year)` returns the year's leap month, `0` when it has none. `fromLunar` in `lunar.ts` does not catch the 30th of a short month (it returns the first of the next month), so check with `solarOfLunar`.
+- `title`, `headingLevel` (`h2` by default); other props go to the `<article>`.
+
+Install: `npx shadcn add @vui/lunar-converter` (with `@vui/lunar`, Date picker, Select, Input, Checkbox, Fieldset, Stat, Zodiac). See [React](/en/react/).

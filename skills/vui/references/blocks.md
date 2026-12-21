@@ -1,6 +1,6 @@
 # Vietnam UI screens (blocks)
 
-Three ready-made screens and two parts of a page (Hero, Footer) built from the components, as plain HTML; the React versions install with `npx shadcn add @vui/<name>` into `components/`. Docs page: `/blocks/`; the landing page parts (Features, Pricing, Testimonials, Cta, Landing) are on `/landing/`, the app screens (Dashboard, App shell, Data table) on `/app-screens/`, the lunar calendar blocks (Age card, Death anniversary card) on `/lunar-blocks/`.
+Three ready-made screens and two parts of a page (Hero, Footer) built from the components, as plain HTML; the React versions install with `npx shadcn add @vui/<name>` into `components/`. Docs page: `/blocks/`; the landing page parts (Features, Pricing, Testimonials, Cta, Landing) are on `/landing/`, the app screens (Dashboard, App shell, Data table) on `/app-screens/`, the lunar calendar blocks (Age card, Death anniversary card, Lunar date converter) on `/lunar-blocks/`.
 
 - No CSS or tokens of their own: the layout is a few `style` lines on tokens (`--vui-space-*`, `--vui-font-*`), so it moves to Tailwind or your own CSS as is.
 - One primary button per screen and at most one large accent (the lotus).
@@ -406,3 +406,17 @@ The date comes from `nextAnniversary` in `lunar.ts`, never your own arithmetic. 
 - the year has that month twice → kept in the first (ordinary) one.
 
 React: `<AnniversaryCard name='cụ Vạn Văn Phúc' defaultValue={{ month: 3, day: 10 }} onValueChange={…} />`; `today` sets the day to count from; `anniversaryFacts(death, from)` from the same file returns `{ date, lunarDay, lunarYear, shortMonth, leapYear }` for lists. Plain HTML: a GET form with the two selects and the checkbox, the result filled in by the server, and the Countdown markup with `data-to` and its script.
+
+### Lunar date converter (`@vui/lunar-converter`)
+
+Solar ↔ lunar, both ways: a Card with a large decorative Zodiac glyph of the lunar year, an `<h2>`, a solar date field "Ngày dương lịch" (React: DatePicker with `lunar`), a Fieldset "Ngày âm lịch" with a Select for the day (1–30), a Select for the month (Giêng…Chạp), a number Input for the year (1900–2100) and a Checkbox "Tháng nhuận", then one `role="status"` region with a vertical Stat group: the solar date as `dd/mm/yyyy` with its weekday, and the lunar date with the can chi year and the animal.
+
+A lunar date that doesn't exist is an error, never a guess: no solar date is shown, and the Fieldset carries the reason and the fix (`data-invalid`, `role="alert"` on the hint, `aria-describedby`):
+
+- a leap month the year doesn't have → "Năm Bính Ngọ (2026) không nhuận tháng Năm: năm ấy không có tháng nhuận. …" (it names the year's real leap month when there is one);
+- the 30th of a 29-day month → "Tháng Ba năm Đinh Mùi (2027) thiếu, chỉ có 29 ngày. Chọn ngày 29 hoặc một ngày trước đó.";
+- a year outside 1900–2100.
+
+`fromLunar` alone does not catch the 30th of a short month (it returns the first of the next month): convert back with `toLunar` and compare, or use `solarOfLunar(lunar)` from the block, which returns `{ date }` or `{ error }`; `leapMonthOf(year)` gives the leap month or `0`.
+
+React: `<LunarConverter defaultValue={new Date(2027, 1, 6)} onValueChange={(date) => …} />` (`date` is null while the lunar date doesn't exist). Plain HTML: one GET form with two submit buttons, one per direction (`name="chieu"`), the server filling both sides.

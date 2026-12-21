@@ -2,7 +2,9 @@
 // A server or a template fills in the result with the functions of lunar.ts; here the
 // build does. Sample content is Vietnamese, as in the React blocks.
 import { anniversaryFacts, type AnniversaryFacts, type DeathDay } from '../../registry/vui/blocks/anniversary-card.tsx'
-import { fromJulianDay, fromLunar, julianDay, lunarMonthName, lunarYearName, lunarYearOf, toLunar, tuoiMu, zodiac, type SolarDate } from '../../registry/vui/lib/lunar.ts'
+import { solarOfLunar } from '../../registry/vui/blocks/lunar-converter.tsx'
+import { ZODIAC_ANIMALS as ZODIAC_KEYS } from '../../registry/vui/ui/zodiac.tsx'
+import { fromJulianDay, fromLunar, julianDay, lunarMonthName, lunarYearName, lunarYearOf, toLunar, tuoiMu, zodiac, type LunarDate, type SolarDate } from '../../registry/vui/lib/lunar.ts'
 
 const two = (n: number) => String(n).padStart(2, '0')
 const iso = ({ year, month, day }: SolarDate) => `${year}-${two(month)}-${two(day)}`
@@ -165,3 +167,78 @@ export const countdownScript = `for (const timer of document.querySelectorAll('.
   }
   tick()
 }`
+
+/**
+ * The converter as a server would send it back: `lunar` is what the visitor asked for, and when it
+ * doesn't exist the fieldset carries the error and no result is shown.
+ */
+export function lunarConverterMarkup(lunar: LunarDate, id = 'doi-ngay') {
+  const check = solarOfLunar(lunar)
+  const options = (count: number, chosen: number, text: (n: number) => string | number) =>
+    Array.from({ length: count }, (_, i) => `<option value="${i + 1}"${i + 1 === chosen ? ' selected' : ''}>${text(i + 1)}</option>`).join('')
+  const result = check.date
+    ? `
+      <dl class="vui-stats" data-orientation="vertical">
+        <div class="vui-stat">
+          <dt class="vui-stat-label">Dương lịch</dt>
+          <dd class="vui-stat-value">${vi(check.date)}</dd>
+          <dd class="vui-stat-desc">${weekday(check.date)}</dd>
+        </div>
+        <div class="vui-stat">
+          <dt class="vui-stat-label">Âm lịch</dt>
+          <dd class="vui-stat-value">${lunar.day} tháng ${lunarMonthName(lunar.month)}${lunar.leap ? ' nhuận' : ''}</dd>
+          <dd class="vui-stat-desc">Năm ${lunarYearName(lunar.year)} (${lunar.year}), năm con ${zodiac(lunar.year).animal.toLowerCase()}</dd>
+        </div>
+      </dl>
+    `
+    : ''
+  return `<article class="vui-card" style="width:100%;max-width:30rem;margin-inline:auto">
+  <div class="vui-card-body" style="display:grid;gap:var(--vui-space-4)">
+    <div style="display:flex;align-items:center;gap:var(--vui-space-3)">
+      <span class="vui-zodiac" data-animal="${ZODIAC_KEYS[(((lunar.year + 8) % 12) + 12) % 12]}" data-size="lg" aria-hidden="true"></span>
+      <div style="display:grid;gap:var(--vui-space-1);min-width:0">
+        <h2 class="vui-card-title">Đổi ngày dương, ngày âm</h2>
+        <p class="vui-card-text">Nhập một bên rồi bấm nút của bên ấy. Lịch âm tính theo giờ Việt Nam.</p>
+      </div>
+    </div>
+    <form method="get" style="display:grid;gap:var(--vui-space-4)">
+      <div style="display:flex;flex-wrap:wrap;align-items:end;gap:var(--vui-space-3)">
+        <div class="vui-field" style="flex:1 1 12rem">
+          <label class="vui-label" for="${id}-duong">Ngày dương lịch</label>
+          <input class="vui-input" type="date" id="${id}-duong" name="duong" value="${check.date ? iso(check.date) : ''}" min="1900-01-31" max="2101-01-28">
+        </div>
+        <button class="vui-btn" type="submit" name="chieu" value="am">Đổi sang âm</button>
+      </div>
+      <fieldset class="vui-fieldset"${check.error ? ` data-invalid aria-describedby="${id}-loi"` : ''}>
+        <legend class="vui-legend">Ngày âm lịch</legend>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(6rem,1fr));gap:var(--vui-space-3)">
+          <div class="vui-field">
+            <label class="vui-label" for="${id}-ngay">Ngày</label>
+            <div class="vui-select-wrap"><select class="vui-select" id="${id}-ngay" name="ngay">${options(30, lunar.day, (n) => n)}</select></div>
+          </div>
+          <div class="vui-field">
+            <label class="vui-label" for="${id}-thang">Tháng</label>
+            <div class="vui-select-wrap"><select class="vui-select" id="${id}-thang" name="thang">${options(12, lunar.month, lunarMonthName)}</select></div>
+          </div>
+          <div class="vui-field">
+            <label class="vui-label" for="${id}-nam">Năm</label>
+            <input class="vui-input" type="number" inputmode="numeric" id="${id}-nam" name="nam" value="${lunar.year}" min="1900" max="2100">
+          </div>
+        </div>
+        <label class="vui-check"><input class="vui-checkbox" type="checkbox" name="nhuan"${lunar.leap ? ' checked' : ''}> <span>Tháng nhuận</span></label>${
+          check.error ? `\n        <div class="vui-hint" id="${id}-loi" role="alert">${check.error}</div>` : ''
+        }
+      </fieldset>
+      <div><button class="vui-btn" type="submit" name="chieu" value="duong">Đổi sang dương</button></div>
+    </form>
+    <div role="status">${result}</div>
+  </div>
+</article>`
+}
+
+/** Tết Đinh Mùi: mùng 1 tháng Giêng is 06/02/2027. */
+export const lunarConverter = lunarConverterMarkup({ year: 2027, month: 1, day: 1, leap: false })
+/** The third month of Đinh Mùi (2027) has 29 days: there is no 30th to convert. */
+export const lunarConverterShort = lunarConverterMarkup({ year: 2027, month: 3, day: 30, leap: false }, 'doi-thieu')
+/** Bính Ngọ (2026) has no leap month at all. */
+export const lunarConverterLeap = lunarConverterMarkup({ year: 2026, month: 5, day: 1, leap: true }, 'doi-nhuan')

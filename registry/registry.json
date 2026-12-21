@@ -1637,6 +1637,29 @@
         "@vui/select",
         "@vui/stat"
       ]
+    },
+    {
+      "name": "lunar-converter",
+      "type": "registry:block",
+      "title": "Lunar date converter",
+      "description": "A solar date and a lunar date kept in step both ways; a lunar date that doesn't exist (a leap month the year lacks, a 30th in a 29-day month) gets a clear error instead of a guess.",
+      "files": [
+        {
+          "path": "registry/vui/blocks/lunar-converter.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib",
+        "@vui/lunar",
+        "@vui/checkbox",
+        "@vui/date-picker",
+        "@vui/fieldset",
+        "@vui/input",
+        "@vui/select",
+        "@vui/stat",
+        "@vui/zodiac"
+      ]
     }
   ]
 }
