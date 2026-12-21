@@ -4,6 +4,7 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
+- New (docs): [From material to UI](https://vui.homielab.com/en/origins/) tells the story of the red flag with a yellow star, with its legal sources, and why it is the one thing Vietnam UI draws exactly instead of stylising; [Principles](https://vui.homielab.com/en/principles/) now tell the real flag, welcome where it means something, from red-and-gold gradients, which are not.
 - New: Vietnam flag (`VnFlag`, `vui-vn-flag`), cờ đỏ sao vàng drawn to the proportions of the 2013 Constitution and TCVN 2242:1977 (2:3, the star centred with one point up), in its own fixed red and yellow in both themes and in high contrast. Use it beside "Tiếng Việt" in a language picker or before +84; it carries the name "Cờ Việt Nam" on its own and hides from screen readers beside text that says the same.
 
 - New: Men Ngọc and Sơn Mài for Neovim (`themes/nvim/colors/vui-men-ngoc.lua`, `vui-son-mai.lua`: standard groups, Treesitter, LSP diagnostics, telescope.nvim, gitsigns.nvim, nvim-tree.lua), Helix (`themes/helix/*.toml`) and tmux (`themes/tmux/*.conf`), generated from the same mapping as the VS Code and Zed themes: syntax 7:1 on the editor and the current line, 4.5:1 on a selection or a search match.

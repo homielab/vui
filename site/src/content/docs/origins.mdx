@@ -422,6 +422,27 @@ Ba ô đo được H 177–194, trùng hue của thang `bich` (H 181–189). Nư
 
 </Steps>
 
+## Lá cờ đỏ sao vàng giữ nguyên hình
+
+Sáng 2 tháng 9 năm 1945, lá cờ đỏ sao vàng tung bay ở Quảng trường Ba Đình khi Tuyên ngôn độc lập được đọc. Ba ngày sau, Sắc lệnh số 5 chọn nó làm quốc kỳ. Hiến pháp 2013, Điều 13, tả lá cờ hôm nay: "Quốc kỳ nước Cộng hòa xã hội chủ nghĩa Việt Nam hình chữ nhật, chiều rộng bằng hai phần ba chiều dài, nền đỏ, ở giữa có ngôi sao vàng năm cánh." Tiêu chuẩn TCVN 2242:1977 nói cách vẽ sao: tâm sao ở giữa lá cờ, một cánh hướng thẳng lên, đầu mỗi cánh cách tâm 1/5 chiều dài cờ.
+
+<Preview code={`<svg class="vui-vn-flag" viewBox="0 0 30 20" role="img" aria-label="Cờ Việt Nam" style="inline-size:150px"><rect width="30" height="20" fill="#da251d"/><path d="M15 4L16.347 8.146H20.706L17.18 10.708L18.527 14.854L15 12.292L11.473 14.854L12.82 10.708L9.294 8.146H13.653Z" fill="#ff0"/></svg>`} />
+
+Màu men, mái đình và ấn son ở trên đều được cách điệu thành giao diện. Lá cờ thì không: [Vietnam flag](/components/vn-flag/) vẽ đúng các số đo trên (dài 30, cao 20, đầu cánh sao cách tâm 6), màu phẳng, không bo góc đầu đao, không đổi màu theo theme.
+
+<OriginSwatches
+  plain
+  items={[
+    { hex: '#da251d', name: 'Đỏ cờ', note: 'mã dùng phổ biến; luật chỉ ghi "nền đỏ"' },
+    { hex: '#ffff00', name: 'Vàng sao', note: 'luật chỉ ghi "sao vàng"' },
+    { hex: '#a8231a', name: 'son-600', note: 'đỏ son của Vietnam UI' }
+  ]}
+/>
+
+Đỏ son của Vietnam UI không lấy từ lá cờ mà từ [sơn son](#sơn-son-thếp-vàng-thành-chế-độ-tối) và ấn son: trầm hơn, ngả về nâu. Đặt cạnh nhau, hai màu đỏ dính vào nhau, nên cờ không nằm trên nền đỏ son. Bộ UI cũng không có gradient đỏ vàng "kiểu cờ" nào ([Nguyên tắc](/principles/#tránh)).
+
+Nguồn: Hiến pháp năm 2013, Điều 13; Sắc lệnh số 5 ngày 5/9/1945; TCVN 2242:1977, theo [bản vẽ cờ trên Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Flag_of_Vietnam_(construction_sheet).svg).
+
 ## Từ hiện vật tới component
 
 Ngoài màu, mái đình và con triện, một số component có hiện vật riêng. Mỗi trang dưới đây mở đầu bằng ảnh thật và nói rõ phần nào là cách điệu.
