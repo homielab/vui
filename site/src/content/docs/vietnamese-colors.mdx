@@ -26,11 +26,11 @@ Vàng thếp và chàm gần như trùng màu đo được; gạch nung chỉ đ
 
 ## Dùng trong dự án
 
-Mỗi màu có thang 11 bậc, từ 50 (nhạt nhất) đến 950 (đậm nhất), ở [Màu sắc](/colors/). Khi dùng Vietnam UI, đừng gọi thẳng màu gốc trong component: dùng token ngữ nghĩa như `--vui-color-primary` hay `--vui-color-danger`, vì chúng tự đổi bậc theo chế độ sáng, tối và đã được kiểm tra độ tương phản.
+Mỗi màu có thang 11 bậc, từ 50 (nhạt nhất) đến 950 (đậm nhất), ở [Màu sắc](/colors/). Khi dùng Vietnam UI, đừng gọi thẳng màu gốc trong component: dùng token ngữ nghĩa như `--vui-color-primary-default` hay `--vui-color-danger-default`, vì chúng tự đổi bậc theo chế độ sáng, tối và đã được kiểm tra độ tương phản.
 
 ```css
 .nut-luu {
-  background: var(--vui-color-primary); /* son-600 ở chế độ sáng, son-400 ở chế độ tối */
+  background: var(--vui-color-primary-default); /* son-600 ở chế độ sáng, son-400 ở chế độ tối */
 }
 ```
 

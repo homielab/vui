@@ -29,7 +29,7 @@ const activity = [
 export const dashboard = `<section aria-labelledby="db-title" style="display:grid;gap:var(--vui-space-5);width:100%">
   <div style="display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:var(--vui-space-3)">
     <div style="display:grid;gap:var(--vui-space-1)">
-      <h1 id="db-title" style="${h1}">Quỹ đình làng Phú Mỹ</h1>
+      <h2 id="db-title" style="${h1}">Quỹ đình làng Phú Mỹ</h2>
       <p style="${muted}">Năm 2026, số liệu đến sáng nay.</p>
     </div>
     <button class="vui-btn" data-variant="primary" type="button">Ghi khoản thu</button>
@@ -112,7 +112,7 @@ ${menu('            ')}
       </div>
     </div>
     ${main('style="flex:1;min-width:0;padding:var(--vui-space-5)"', `
-      <h1 style="${h1}">Tổng quan</h1>
+      <h2 style="${h1}">Tổng quan</h2>
       <p style="color:var(--vui-color-text-muted)">Nội dung của trang đặt ở đây.</p>
     `)}
   </div>
@@ -152,7 +152,7 @@ const head = `<thead>
 const table = (id, rows, query, filter) => `<section aria-labelledby="${id}-title" style="display:grid;gap:var(--vui-space-4);width:100%">
   <div style="display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:var(--vui-space-3)">
     <div style="display:grid;gap:var(--vui-space-1)">
-      <h1 id="${id}-title" style="${h1}">Sổ hội viên</h1>
+      <h2 id="${id}-title" style="${h1}">Sổ hội viên</h2>
       <p style="${muted}">Hội đồng hương Phú Mỹ tại TP.HCM</p>
     </div>
     <button class="vui-btn" data-variant="primary" type="button">Thêm hội viên</button>

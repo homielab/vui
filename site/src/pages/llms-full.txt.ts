@@ -3,10 +3,16 @@ import type { APIRoute } from 'astro'
 import { getCollection } from 'astro:content'
 
 import light from '../../../src/tokens/semantic.light.json'
+import * as appScreens from '../app-screens-example.mjs'
+import * as hoaGiap from '../hoa-giap-example.ts'
+import * as landing from '../landing-example.mjs'
+import * as lunarBlocks from '../lunar-blocks-example.ts'
 import { propsMarkdown } from '../props.mjs'
 import { registryTable } from '../registry.mjs'
 import { paletteTable } from '../palette.mjs'
 import { hueTable, llmsFullTxt, originPhoto, originSwatches, semanticTable } from '../llms.mjs'
+
+const previewVars = { ...appScreens, ...hoaGiap, ...landing, ...lunarBlocks }
 
 // English demo sources, by name (what <ReactDemo name="…"> prints under the live example)
 const demos = import.meta.glob<string>('../demos/en/*.tsx', { query: '?raw', import: 'default', eager: true })
@@ -30,6 +36,6 @@ const components = {
 }
 
 export const GET: APIRoute = async ({ site }) =>
-  new Response(llmsFullTxt(await getCollection('docs'), site, components), {
+  new Response(llmsFullTxt(await getCollection('docs'), site, components, previewVars), {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' }
   })

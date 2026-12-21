@@ -37,7 +37,7 @@
       "name": "motif",
       "type": "registry:ui",
       "title": "Motif",
-      "description": "One of the seven traditional motifs tiled over a box.",
+      "description": "One of the eleven traditional motifs tiled over a box.",
       "files": [
         {
           "path": "registry/vui/ui/motif.tsx",

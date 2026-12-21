@@ -119,7 +119,7 @@ Example account: the relief account of the Vietnam Fatherland Front, not an acco
 
 - Always keep the rows under the code. Someone reading the page on the very phone that has their banking app cannot scan their own screen: they copy the account number. Screen reader users hear the code's `aria-label`, so it must name the bank, the account number, the amount and the message.
 - Show the account holder's name. It is not in the code: the banking app looks it up and shows it, and the sender compares it with the name on the page before confirming.
-- `bin` is the bank's 6-digit code from NAPAS, for example Vietcombank `970436`, VietinBank `970415`, BIDV `970418`, Agribank `970405`, Techcombank `970407`, MB `970422`. vui ships no list of banks: take the code from your bank or from the NAPAS list.
+- `bin` is the bank's 6-digit code assigned by the State Bank of Vietnam, for example Vietcombank `970436`, VietinBank `970415`, BIDV `970418`, Agribank `970405`, Techcombank `970407`, MB `970422`. vui ships no list of banks: take the code from your bank or from the NAPAS list.
 - The message in the code is plain letters without Vietnamese marks, 25 characters at most (the EMVCo standard's limit for this field; `VIETQR_MEMO_MAX`): "Ủng hộ đồng bào" becomes "Ung ho dong bao". The rows show that same plain text (`vietQRMemo`), so the page matches what the app shows. For reconciling payments, use a short reference: `DH1024`.
 - With an amount, the code is a one-time code for that payment; without one it is reusable (the sheet by the donation box) and the sender types the amount.
 - The code is always black on white, with a white margin of four modules around it. Do not recolour it, do not put a logo in the middle, and do not print it smaller than about 3 cm.

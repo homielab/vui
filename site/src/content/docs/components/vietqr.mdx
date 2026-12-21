@@ -119,7 +119,7 @@ Tài khoản ví dụ: tài khoản cứu trợ của Mặt trận Tổ quốc V
 
 - Luôn để các dòng chữ dưới mã. Người đang mở trang trên chính chiếc điện thoại có ứng dụng ngân hàng không tự quét được màn hình của mình: họ chép số tài khoản. Người dùng trình đọc màn hình nghe `aria-label` của mã, nên nhãn ấy phải nói đủ ngân hàng, số tài khoản, số tiền, nội dung.
 - Ghi tên chủ tài khoản. Tên không nằm trong mã: ứng dụng ngân hàng tự tra và hiện ra, người chuyển so với tên trên trang trước khi bấm chuyển.
-- `bin` là mã 6 chữ số của ngân hàng do NAPAS cấp, ví dụ Vietcombank `970436`, VietinBank `970415`, BIDV `970418`, Agribank `970405`, Techcombank `970407`, MB `970422`. vui không kèm danh sách ngân hàng: lấy mã từ ngân hàng của bạn hoặc danh sách NAPAS.
+- `bin` là mã 6 chữ số của ngân hàng do Ngân hàng Nhà nước cấp, ví dụ Vietcombank `970436`, VietinBank `970415`, BIDV `970418`, Agribank `970405`, Techcombank `970407`, MB `970422`. vui không kèm danh sách ngân hàng: lấy mã từ ngân hàng của bạn hoặc danh sách NAPAS.
 - Nội dung trong mã là chữ không dấu, tối đa 25 ký tự (giới hạn của chuẩn EMVCo cho trường này; `VIETQR_MEMO_MAX`): "Ủng hộ đồng bào" thành "Ung ho dong bao". Các dòng chữ hiện đúng bản không dấu ấy (`vietQRMemo`), để người chuyển thấy trên trang giống trong ứng dụng. Nội dung dùng để đối soát thì đặt mã ngắn: `DH1024`.
 - Có số tiền thì mã là mã dùng một lần cho giao dịch ấy; không có số tiền thì là mã dùng lại nhiều lần (tờ giấy cạnh hòm công đức), người chuyển tự nhập số tiền.
 - Mã luôn đen trên trắng, có lề trắng bốn ô quanh mã. Đừng đổi màu, đừng chèn logo vào giữa, đừng để mã nhỏ hơn khoảng 3 cm khi in.

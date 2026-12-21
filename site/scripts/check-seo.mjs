@@ -5,10 +5,11 @@
 // Run after `bun run build`: `bun run check:seo`.
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 import { isTool, jsonLdProblems } from '../src/seo.mjs'
 
-const dist = new URL('../dist/', import.meta.url).pathname
+const dist = fileURLToPath(new URL('../dist/', import.meta.url))
 const SITE = 'https://vui.homielab.com'
 const problems = []
 const seen = { title: new Map(), description: new Map() }

@@ -133,3 +133,5 @@ Hoa sen được vẽ bằng hình học đơn giản. Họa tiết là hình v�
 ## Giấy phép
 
 [MIT](LICENSE) © HomieLab
+
+Ảnh trong `site/public/origins/` giữ giấy phép riêng của từng ảnh, liệt kê ở [README của thư mục đó](site/public/origins/README.md).

@@ -31,13 +31,13 @@ export function llmsTxt(entries, site) {
   return `${lines.join('\n')}\n`
 }
 
-export function llmsFullTxt(entries, site, components = {}) {
+export function llmsFullTxt(entries, site, components = {}, vars = {}) {
   const parts = [`# ${TITLE}\n\n> ${SUMMARY}`]
   for (const s of sections(entries)) {
     for (const p of s.pages) {
       const head = [`# ${p.data.title}`, '', `Source: ${pageUrl(p, site)}`]
       if (p.data.description) head.push('', `> ${p.data.description}`)
-      parts.push(`${head.join('\n')}\n\n${toMarkdown(p.body ?? '', components, site)}`)
+      parts.push(`${head.join('\n')}\n\n${toMarkdown(p.body ?? '', components, site, vars)}`)
     }
   }
   return `${parts.join('\n\n---\n\n').trim()}\n`
@@ -46,17 +46,86 @@ export function llmsFullTxt(entries, site, components = {}) {
 const FENCE = /^\s*(```|~~~)/
 const attr = (tag, name) => tag.match(new RegExp(`${name}=["']([^"']*)["']`))?.[1]
 
+/** Finds the last line index of a top-level JS `export ...` statement starting at `start`. */
+function exportEnd(lines, start) {
+  let quote = null
+  let inBlockComment = false
+  const tpl = [] // stack of brace depths inside active template literals
+  let paren = 0
+  let bracket = 0
+  let brace = 0
+  for (let j = start; j < lines.length; j++) {
+    const line = lines[j]
+    for (let k = 0; k < line.length; k++) {
+      const ch = line[k]
+      const next = line[k + 1]
+      if (inBlockComment) {
+        if (ch === '*' && next === '/') {
+          inBlockComment = false
+          k++
+        }
+        continue
+      }
+      if (quote) {
+        if (ch === '\\') k++
+        else if (ch === quote) quote = null
+        continue
+      }
+      if (tpl.length && tpl.at(-1) === 0) {
+        if (ch === '\\') k++
+        else if (ch === '`') tpl.pop()
+        else if (ch === '$' && next === '{') {
+          tpl[tpl.length - 1] = 1
+          k++
+        }
+        continue
+      }
+      if (ch === '/' && next === '/') break
+      if (ch === '/' && next === '*') {
+        inBlockComment = true
+        k++
+        continue
+      }
+      if (ch === "'" || ch === '"') {
+        quote = ch
+        continue
+      }
+      if (ch === '`') {
+        tpl.push(0)
+        continue
+      }
+      if (tpl.length) {
+        if (ch === '{') tpl[tpl.length - 1]++
+        else if (ch === '}') tpl[tpl.length - 1]--
+        continue
+      }
+      if (ch === '(') paren++
+      else if (ch === ')') paren--
+      else if (ch === '[') bracket++
+      else if (ch === ']') bracket--
+      else if (ch === '{') brace++
+      else if (ch === '}') brace--
+    }
+    if (!quote && !inBlockComment && !tpl.length && paren <= 0 && bracket <= 0 && brace <= 0) {
+      if (!/^\s*\./.test(lines[j + 1] ?? '')) return j
+    }
+  }
+  return lines.length - 1
+}
+
 /**
  * MDX body → Markdown. Code fences stay as they are; a <Preview code={`…`} />
- * becomes an html code block; decorative HTML (`not-content`) and imports go;
- * wrapper components keep their content. `components` maps a self-closing
- * component name (or the opening tag of a wrapper) to a function returning
- * Markdown (others are dropped).
+ * (or <Preview code={name} /> resolved from a plain template export or `vars`)
+ * becomes an html code block; decorative HTML (`not-content`), imports and
+ * `export` blocks go; wrapper components keep their content. `components` maps
+ * a self-closing component name (or the opening tag of a wrapper) to a function
+ * returning Markdown (others are dropped).
  * Root-relative links become absolute on `site`.
  */
-export function toMarkdown(body, components = {}, site) {
+export function toMarkdown(body, components = {}, site, vars = {}) {
   const lines = body.split('\n')
   const out = []
+  const exports = new Map()
   let fence = null
   let dedent = 0
   for (let i = 0; i < lines.length; i++) {
@@ -74,12 +143,36 @@ export function toMarkdown(body, components = {}, site) {
       continue
     }
     if (/^import\s.+\sfrom\s/.test(trimmed)) continue
+    if (/^export\s/.test(trimmed)) {
+      const end = exportEnd(lines, i)
+      const block = lines.slice(i, end + 1).join('\n').trim()
+      const plain = block.match(/^export\s+const\s+([A-Za-z_$][\w$]*)\s*=\s*`([\s\S]*)`;?\s*$/)
+      if (plain && !/(^|[^\\])\$\{/.test(plain[2])) {
+        exports.set(plain[1], plain[2].replace(/\\`/g, '`'))
+      }
+      i = end
+      continue
+    }
     const preview = trimmed.match(/^<Preview\b[^`]*code=\{`(.*)$/)
     if (preview) {
-      const code = [preview[1]]
-      while (!/`\}\s*\/>$/.test(code.at(-1)) && i + 1 < lines.length) code.push(lines[++i])
-      code[code.length - 1] = code.at(-1).replace(/`\}\s*\/>$/, '')
-      out.push('```html', ...code, '```')
+      const block = [line]
+      while (!/`\}\s*\/>$/.test(block.at(-1).trim()) && i + 1 < lines.length) block.push(lines[++i])
+      const raw = block.join('\n')
+      const shown = raw.match(/\bshown=\{`([\s\S]*?)`\}/)?.[1]
+      const code = raw.match(/\bcode=\{`([\s\S]*?)`\}/)?.[1]
+      const html = shown ?? code
+      if (html !== undefined) out.push('```html', html, '```')
+      continue
+    }
+    if (/^<Preview\b/.test(trimmed)) {
+      const block = [line]
+      while (!/\/>$/.test(block.at(-1).trim()) && i + 1 < lines.length) block.push(lines[++i])
+      const raw = block.join('\n')
+      const shownName = raw.match(/\bshown=\{([A-Za-z_$][\w$]*)\}/)?.[1]
+      const codeName = raw.match(/\bcode=\{([A-Za-z_$][\w$]*)\}/)?.[1]
+      const resolve = (name) => (name ? (exports.get(name) ?? (typeof vars[name] === 'string' ? vars[name] : undefined)) : undefined)
+      const html = resolve(shownName) ?? resolve(codeName)
+      if (html !== undefined) out.push('```html', html.trim(), '```')
       continue
     }
     if (/^<div\b[^>]*\bnot-content\b/.test(trimmed)) {
@@ -95,6 +188,12 @@ export function toMarkdown(body, components = {}, site) {
     if (aside) {
       const type = attr(aside[1], 'type') ?? 'note'
       out.push(`> **${type[0].toUpperCase()}${type.slice(1)}:** ${aside[2]}`)
+      continue
+    }
+    const paired = trimmed.match(/^<([A-Z]\w*)\b([^>]*)>.*<\/\1>$/)
+    if (paired) {
+      const render = components[paired[1]]
+      if (render) out.push(render(paired[2], site))
       continue
     }
     // A self-closing component, on one line or with its props on the lines below.

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "motif",
   "title": "Motif",
-  "description": "One of the seven traditional motifs tiled over a box.",
+  "description": "One of the eleven traditional motifs tiled over a box.",
   "registryDependencies": [
     "@vui/vui-lib"
   ],

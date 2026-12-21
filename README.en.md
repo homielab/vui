@@ -111,6 +111,7 @@ bun install
 bun install --cwd site
 bun run check         # build everything, tests, typecheck, lint
 bun run site:dev      # docs at http://localhost:4321
+bun run sync:examples # copy components from the registry into examples/ again (--check: only report drift)
 bun run site:build && bunx playwright install chromium && bun run test:e2e
 ```
 
@@ -132,3 +133,5 @@ The lotus is drawn from simple geometry. The motifs are original drawings after 
 ## License
 
 [MIT](LICENSE) © HomieLab
+
+Photos in `site/public/origins/` keep their own licences, listed in [that folder's README](site/public/origins/README.md).

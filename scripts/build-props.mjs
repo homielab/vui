@@ -16,6 +16,24 @@ export const OUTPUT = path.join(root, 'site/src/props.json')
 const PASS_THROUGH = new Set(['WithClassName', 'Partial', 'Required', 'Readonly', 'Pick'])
 // Element props, by the tag name in their first argument
 const ELEMENT_PROPS = /^(?:\w+\.)?(?:ComponentProps|ComponentPropsWithoutRef|ComponentPropsWithRef)$/
+const RENDER_PROP = {
+  name: 'render',
+  type: 'ReactElement | function',
+  required: false,
+  description: "Replaces the rendered element, as in Base UI: render={<a href='/' />}."
+}
+// Base UI parts that render no element of their own and take no `render` prop
+const NO_RENDER_BASE_UI = new Set([
+  'AlertDialog.Root',
+  'Combobox.Root',
+  'ContextMenu.Root',
+  'Dialog.Root',
+  'Menu.Root',
+  'Menu.SubmenuRoot',
+  'Popover.Root',
+  'PreviewCard.Root',
+  'Tooltip.Provider'
+])
 
 const text = (node, file) => node.getText(file).replace(/\s+/g, ' ').trim()
 
@@ -70,13 +88,19 @@ export function propsOfSource(code, fileName = 'component.tsx') {
     }
   }
 
-  /** `BaseDialog.Root` → "Base UI `Dialog.Root`"; other outside things by their own text. */
+  /** `BaseDialog.Root` → { props, inherits: ["Base UI `Dialog.Root`"] }; other outside things by their own text. */
   function outside(expr) {
     const source = text(expr, file)
     const [head, ...rest] = source.split('.')
     const from = imports.get(head)
-    if (from?.module.startsWith('@base-ui/react')) return `Base UI \`${[from.name, ...rest].join('.')}\``
-    return `\`${source}\``
+    if (from?.module.startsWith('@base-ui/react')) {
+      const part = [from.name, ...rest].join('.')
+      return {
+        props: NO_RENDER_BASE_UI.has(part) ? [] : [{ ...RENDER_PROP }],
+        inherits: [`Base UI \`${part}\``]
+      }
+    }
+    return { props: [], inherits: [`\`${source}\``] }
   }
 
   const empty = () => ({ props: [], inherits: [] })
@@ -132,7 +156,7 @@ export function propsOfSource(code, fileName = 'component.tsx') {
     const name = text(expr, file)
     if (functions.has(name)) return ofFunction(functions.get(name), seen)
     if (aliases.has(name)) return ofValue(aliases.get(name), seen)
-    return { props: [], inherits: [outside(expr)] }
+    return outside(expr)
   }
 
   function resolve(node, seen = new Set()) {
@@ -163,14 +187,21 @@ export function propsOfSource(code, fileName = 'component.tsx') {
     if (PASS_THROUGH.has(name) && args.length) return resolve(args[0], seen)
     if (ELEMENT_PROPS.test(name) && args.length === 1) {
       const arg = args[0]
-      if (ts.isLiteralTypeNode(arg) && ts.isStringLiteral(arg.literal)) return { props: [], inherits: [`\`<${arg.literal.text}>\``] }
+      if (ts.isLiteralTypeNode(arg) && ts.isStringLiteral(arg.literal)) {
+        const isUseRender = name.includes('.') && imports.get(name.split('.')[0])?.module === '@base-ui/react/use-render'
+        return { props: isUseRender ? [{ ...RENDER_PROP }] : [], inherits: [`\`<${arg.literal.text}>\``] }
+      }
       if (ts.isTypeQueryNode(arg)) return ofValue(arg.exprName, seen)
     }
     // Base UI's own props type: BaseCombobox.Root.Props<…>
     const owner = name.match(/^(\w+(?:\.\w+)*)\.Props$/)?.[1]
     if (owner && imports.get(owner.split('.')[0])?.module.startsWith('@base-ui/react')) {
       const [head, ...rest] = owner.split('.')
-      return { props: [], inherits: [`Base UI \`${[imports.get(head).name, ...rest].join('.')}\``] }
+      const part = [imports.get(head).name, ...rest].join('.')
+      return {
+        props: NO_RENDER_BASE_UI.has(part) ? [] : [{ ...RENDER_PROP }],
+        inherits: [`Base UI \`${part}\``]
+      }
     }
     return { props: [], inherits: [`\`${text(node, file)}\``] }
   }

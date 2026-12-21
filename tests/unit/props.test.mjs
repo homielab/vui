@@ -13,16 +13,26 @@ test('props.json is what the components declare', async () => {
 })
 
 test('own props with type, default and JSDoc; passed-on props only named', () => {
-  const [box, plain] = propsOfSource(`
+  const [box, plain, root, link] = propsOfSource(`
     import type { ComponentProps } from 'react'
+    import { Dialog as BaseDialog } from '@base-ui/react/dialog'
     import { Tabs as BaseTabs } from '@base-ui/react/tabs'
+    import { useRender } from '@base-ui/react/use-render'
     type Base = Omit<ComponentProps<'button'>, 'children'> & { /** How it looks. */ tone?: 'a' | 'b'; hidden?: boolean }
     export interface BoxProps extends Omit<Base, 'hidden'> { label: string }
     /** A box. */
     export function Box({ tone = 'a', label, ...props }: BoxProps) { return null }
     export const Plain = BaseTabs.Root
+    export const Root = BaseDialog.Root
+    export function Link(props: useRender.ComponentProps<'a'>) { return null }
     export const formatDate = (d: Date) => ''
   `)
+  const renderProp = {
+    name: 'render',
+    type: 'ReactElement | function',
+    required: false,
+    description: "Replaces the rendered element, as in Base UI: render={<a href='/' />}."
+  }
   assert.deepEqual(box, {
     name: 'Box',
     props: [
@@ -31,7 +41,9 @@ test('own props with type, default and JSDoc; passed-on props only named', () =>
     ],
     inherits: ['`<button>`']
   })
-  assert.deepEqual(plain, { name: 'Plain', props: [], inherits: ['Base UI `Tabs.Root`'] })
+  assert.deepEqual(plain, { name: 'Plain', props: [renderProp], inherits: ['Base UI `Tabs.Root`'] })
+  assert.deepEqual(root, { name: 'Root', props: [], inherits: ['Base UI `Dialog.Root`'] })
+  assert.deepEqual(link, { name: 'Link', props: [renderProp], inherits: ['`<a>`'] })
 })
 
 test('every component page has its props table, in both languages', async () => {

@@ -28,7 +28,14 @@ export const onRequest = defineRouteMiddleware((context) => {
   meta('name', 'twitter:image', image)
   if (OTHER_LOCALE[lang]) meta('property', 'og:locale:alternate', OTHER_LOCALE[lang])
 
-  if (entry.id === '404') return
+  if (entry.id === '404') {
+    for (let i = head.length - 1; i >= 0; i--) {
+      if (head[i].tag === 'link' && head[i].attrs?.rel === 'alternate' && 'hreflang' in (head[i].attrs ?? {})) {
+        head.splice(i, 1)
+      }
+    }
+    return
+  }
   // Component pages share their title in both languages; their <title> tells them apart
   const title = head.find((h) => h.tag === 'title')
   if (title && /^(en\/)?components\//.test(id)) title.content = pageTitle(id, entry.data.title, lang)
