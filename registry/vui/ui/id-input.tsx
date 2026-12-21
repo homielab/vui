@@ -1,9 +1,9 @@
 'use client'
 
-import { useId, useLayoutEffect, useRef, useState, type ChangeEvent, type ComponentProps, type ReactNode } from 'react'
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ChangeEvent, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react'
 
 import { formatCCCD, formatPhoneVN, parseCCCD, parsePhoneVN, type CccdVN, type PhoneVN } from '@/registry/vui/lib/vn-id'
-import { cx } from '@/registry/vui/lib/vui'
+import { cx, deleteOverSeparator, mergeRefs, onFormReset } from '@/registry/vui/lib/vui'
 
 type InputProps = ComponentProps<'input'>
 
@@ -62,6 +62,8 @@ function IdField<T>({
   required,
   disabled,
   onBlur,
+  onKeyDown,
+  ref,
   'aria-describedby': describedBy,
   ...props
 }: IdInputBaseProps<T> & { kind: Kind<T> }) {
@@ -76,6 +78,16 @@ function IdField<T>({
   const readbackId = `${inputId}-readback`
   const noteId = shownError || hint ? `${inputId}-note` : undefined
   const input = useRef<HTMLInputElement>(null)
+  const refs = useMemo(() => mergeRefs(input, ref), [ref])
+  // form.reset() brings back defaultValue
+  useEffect(
+    () =>
+      onFormReset(input.current, () => {
+        if (value === undefined) setOwn(kind.format(defaultValue))
+        setLeft(false)
+      }),
+    [kind, defaultValue, value]
+  )
   // Where the caret goes after the spaces move: after this many digits (and +)
   const caret = useRef<number | null>(null)
 
@@ -92,16 +104,29 @@ function IdField<T>({
     el.setSelectionRange(at, at)
   })
 
-  const onChange = (event: ChangeEvent<HTMLInputElement>) => {
-    const { value: typed, selectionStart } = event.target
+  /** Takes typed text; the caret goes after `marks` digits (and +) once the spaces move. */
+  const take = (typed: string, marks: number) => {
     // A letter, or a digit over the limit: React puts the text back as it was
     if (/[^\d\s.\-()+]/.test(typed) || !kind.fits(typed)) return
     const next = kind.format(typed)
     if (next === text) return
-    const before = selectionStart === null ? typed : typed.slice(0, selectionStart)
-    caret.current = before.replace(/[^\d+]/g, '').length
+    caret.current = marks
     if (value === undefined) setOwn(next)
     onValueChange?.(next, next ? kind.parse(next) : null)
+  }
+  const onChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const { value: typed, selectionStart } = event.target
+    const before = selectionStart === null ? typed : typed.slice(0, selectionStart)
+    take(typed, before.replace(/[^\d+]/g, '').length)
+  }
+  // Backspace on the space of 0912 345 deletes the 2 instead of doing nothing
+  const keyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    onKeyDown?.(event)
+    const el = event.currentTarget
+    const cut = event.defaultPrevented ? null : deleteOverSeparator(el.value, el.selectionStart, el.selectionEnd, event.key, /[\d+]/)
+    if (!cut) return
+    event.preventDefault()
+    take(cut.text, cut.before)
   }
 
   return (
@@ -119,7 +144,7 @@ function IdField<T>({
           {kind.plate}
         </span>
         <input
-          ref={input}
+          ref={refs}
           id={inputId}
           className={cx('vui-id-input', className)}
           {...kind.input}
@@ -128,6 +153,7 @@ function IdField<T>({
           {...props}
           value={text}
           onChange={onChange}
+          onKeyDown={keyDown}
           onBlur={(event) => {
             onBlur?.(event)
             setLeft(true)

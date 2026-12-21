@@ -1,6 +1,6 @@
 'use client'
 
-import { useId, type ChangeEvent, type ComponentProps, type ReactNode } from 'react'
+import { useId, useRef, type ChangeEvent, type ComponentProps, type ReactNode } from 'react'
 
 import { cx } from '@/registry/vui/lib/vui'
 
@@ -47,13 +47,19 @@ export function OtpInput({
   const length = Number.isFinite(wanted) ? Math.min(8, Math.max(4, Math.round(wanted))) : 6
   const noteId = error || hint ? `${inputId}-note` : undefined
   const keep = mode === 'numeric' ? /[^0-9]/g : /[^0-9a-zA-Z]/g
+  // The code last completed: a key pressed on a full field does not complete it again
+  const completed = useRef<string | null>(null)
 
   function handleChange(event: ChangeEvent<HTMLInputElement>) {
     const input = event.currentTarget
     const code = input.value.replace(keep, '').slice(0, length)
     if (code !== input.value) input.value = code
     onChange?.(event)
-    if (code.length === length) onComplete?.(code)
+    if (code.length < length) completed.current = null
+    else if (code !== completed.current) {
+      completed.current = code
+      onComplete?.(code)
+    }
   }
 
   return (

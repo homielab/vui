@@ -1830,9 +1830,9 @@
     },
     {
      "name": "value",
-     "type": "number",
+     "type": "number | null",
      "required": false,
-     "description": "The chosen lunar year. Controlled (with onValueChange); or defaultValue."
+     "description": "The chosen lunar year, null for none. Controlled (with onValueChange); or defaultValue."
     },
     {
      "name": "defaultValue",

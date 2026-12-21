@@ -68,8 +68,8 @@ export interface HoaGiapPickerProps extends Omit<ComponentProps<'fieldset'>, 'ch
   /** The question, shown as the group's legend. */
   legend: ReactNode
   name?: string
-  /** The chosen lunar year. Controlled (with onValueChange); or defaultValue. */
-  value?: number
+  /** The chosen lunar year, null for none. Controlled (with onValueChange); or defaultValue. */
+  value?: number | null
   defaultValue?: number
   onValueChange?: (year: number) => void
   /** The native change event of the radio that was picked, as on an <input>. */
@@ -116,13 +116,13 @@ export function HoaGiapPicker({
   const rangeId = `${autoId}-range`
   const noteId = error || hint ? `${autoId}-note` : undefined
   const [inner, setInner] = useState(defaultValue)
-  const chosen = value ?? inner
+  const chosen = value !== undefined ? (value ?? undefined) : inner
   const [start, setStart] = useState(() => hoaGiapStart(chosen ?? today ?? 1984))
   // A value set from outside opens its own cycle
   const [seen, setSeen] = useState(value)
   if (value !== seen) {
     setSeen(value)
-    if (value !== undefined) setStart(hoaGiapStart(value))
+    if (value !== undefined && value !== null) setStart(hoaGiapStart(value))
   }
   const group = useRef<HTMLDivElement>(null)
   const focusNext = useRef<number | null>(null)

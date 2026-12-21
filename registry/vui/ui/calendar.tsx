@@ -1,6 +1,6 @@
 'use client'
 
-import { type ComponentProps, type KeyboardEvent, useEffect, useId, useRef, useState } from 'react'
+import { type ComponentProps, type KeyboardEvent, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { holidays as vietnamHolidays, lunarMonthName, lunarYearName, toLunar, type LunarDate } from '@/registry/vui/lib/lunar'
 import { cx } from '@/registry/vui/lib/vui'
 
@@ -77,6 +77,21 @@ function addMonths(d: Date, n: number) {
   const last = new Date(d.getFullYear(), d.getMonth() + n + 1, 0).getDate()
   return new Date(d.getFullYear(), d.getMonth() + n, Math.min(d.getDate(), last))
 }
+// Today's midnight as a number (a stable snapshot), and a wake-up just after each midnight, so a
+// calendar left open overnight moves "today" on
+const todayNow = () => startOfDay(new Date()).getTime()
+function subscribeToday(onChange: () => void) {
+  let timer: ReturnType<typeof setTimeout>
+  const arm = () => {
+    timer = setTimeout(() => {
+      onChange()
+      arm()
+    }, addDays(new Date(todayNow()), 1).getTime() - Date.now() + 1000)
+  }
+  arm()
+  return () => clearTimeout(timer)
+}
+
 const lunarOf = (d: Date) => toLunar({ year: d.getFullYear(), month: d.getMonth() + 1, day: d.getDate() })
 
 const cap = (text: string) => text[0].toUpperCase() + text.slice(1)
@@ -141,12 +156,10 @@ export function Calendar(props: CalendarProps) {
   const vi = locale.toLowerCase().startsWith('vi')
   const words = { ...(vi ? WORDS.vi : WORDS.en), ...labels }
   const titleId = `${useId()}-title`
-  const [today, setToday] = useState(() => startOfDay(new Date()))
-  // A calendar left open overnight moves "today" on at midnight
-  useEffect(() => {
-    const timer = setTimeout(() => setToday(startOfDay(new Date())), addDays(today, 1).getTime() - Date.now() + 1000)
-    return () => clearTimeout(timer)
-  }, [today])
+  // Null on the server and while hydrating (the server's clock and time zone may differ), so
+  // "today" is marked by the browser's clock only
+  const todayTime = useSyncExternalStore(subscribeToday, todayNow, () => null)
+  const today = useMemo(() => (todayTime === null ? null : new Date(todayTime)), [todayTime])
   const minDay = min && startOfDay(min)
   const maxDay = max && startOfDay(max)
 
@@ -160,7 +173,7 @@ export function Calendar(props: CalendarProps) {
   const anchor = range?.start ?? single ?? null
 
   const clamp = (d: Date) => (minDay && d < minDay ? minDay : maxDay && d > maxDay ? maxDay : d)
-  const [focusedDay, setFocused] = useState(() => clamp(startOfDay(shownMonth ?? defaultMonth ?? anchor ?? today)))
+  const [focusedDay, setFocused] = useState(() => clamp(startOfDay(shownMonth ?? defaultMonth ?? anchor ?? today ?? new Date())))
   // A controlled value changed from outside (a reset, a "Today" button, a typed date): show its month
   const anchorTime = value !== undefined && anchor ? anchor.getTime() : null
   const [followed, setFollowed] = useState(anchorTime)
@@ -224,7 +237,8 @@ export function Calendar(props: CalendarProps) {
       PageDown: () => addMonths(focused, event.shiftKey ? 12 : 1),
     }
     const move = moves[event.key]
-    if (!move) return
+    // Alt + arrow, Cmd + arrow and Ctrl + arrow belong to the browser and the system
+    if (!move || event.altKey || event.metaKey || event.ctrlKey) return
     event.preventDefault()
     go(move(), true)
   }
@@ -335,7 +349,7 @@ export function Calendar(props: CalendarProps) {
                       aria-label={[fullDate.format(d), ...(names ?? []), l && words.lunarDate(l.day, words.lunarMonth(l.month, l.leap))]
                         .filter(Boolean)
                         .join(', ')}
-                      aria-current={sameDay(d, today) ? 'date' : undefined}
+                      aria-current={today && sameDay(d, today) ? 'date' : undefined}
                       aria-disabled={off || undefined}
                       data-lunar-day={l && (l.day === 1 || l.day === 15) ? l.day : undefined}
                       data-holiday={names ? '' : undefined}
