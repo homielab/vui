@@ -4,6 +4,8 @@
 
 - Sơn Mài: the editor is as dark as the sidebar, so code stands out more; the current line is lit and floating widgets have a stronger outline. The editor background of Men Ngọc is unchanged.
 - More contrast in both themes: every syntax colour reaches 7:1 on the editor and on the current line (comments 5.5:1); line numbers and git-ignored files reach 4.5:1; the selection is easier to see; in Sơn Mài the borders between editor, sidebar, panel and tab groups are stronger.
+- Each kind of code has its own colour: properties are violet, regular expressions brick, comments and punctuation a cool grey, so keywords, strings, numbers, functions, types and properties tell apart at a glance.
+- Sơn Mài: the editor, sidebar and panels are darker and nearly neutral, black lacquer with a faint warmth instead of red-brown.
 
 ## 0.3.0
 

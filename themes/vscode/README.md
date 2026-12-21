@@ -25,7 +25,8 @@ Black-brown lacquer with cinnabar and gold leaf, the palette of a Vietnamese lac
 | Numbers, constants | Vàng (gold) | Gold leaf beaten in Kiêu Kỵ village |
 | Functions, links | Chàm (indigo) | Chu Đậu blue-and-white ware |
 | Types, classes | Ngọc bích (jade) | The Nho Quế river in the dry season |
-| Regular expressions | Sen (lotus pink) | A lotus pond in summer |
+| Properties | Sen and chàm mixed (violet) | Lotus pink over Chu Đậu indigo |
+| Regular expressions | Gạch (brick) | The brick of the Cham towers at Mỹ Sơn |
 
 Each colour was measured from a photo of the real material: [the story behind every hue](https://vui.homielab.com/en/origins/).
 

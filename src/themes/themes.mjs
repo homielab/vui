@@ -18,6 +18,27 @@ const tok = (theme, name) => {
   if (!value) throw new Error(`unknown token ${name}`)
   return value
 }
+// Token values for the editor themes (VS Code, Zed, Neovim, Helix, tmux).
+// Sơn Mài's editor is darker and nearer neutral than the UI's canvas: black
+// lacquer with a faint warmth, not red-brown (the sunken surface with half of
+// its red taken out). Its surfaces and borders are the ink mixed into that
+// ground, so they stay neutral too. Terminal themes (palette()) keep the UI
+// tokens.
+const editorTok = (theme) => {
+  if (theme === 'light') return (n) => tok(theme, n)
+  const ground = mix(tok(theme, 'bg-sunken'), 0.5, '#0c0c0c')
+  const ink = tok(theme, 'text-default')
+  const over = {
+    'bg-canvas': ground,
+    'bg-raised': mix(ink, 0.07, ground),
+    'bg-sunken': mix('#000000', 0.4, ground),
+    'border-default': mix(ink, 0.16, ground),
+    'border-strong': mix(ink, 0.42, ground),
+    // Borders between editor, sidebar, panel and tab groups: 2:1
+    'border-region': mix(ink, 0.27, ground)
+  }
+  return (n) => over[n] ?? tok(theme, n)
+}
 // Share of đỏ son in the selection fill.
 const SELECTION = { light: 0.26, dark: 0.32 }
 const alpha = (hex, a) => hex + Math.round(a * 255).toString(16).padStart(2, '0')
@@ -54,33 +75,38 @@ export function palette(theme) {
 }
 
 // Syntax: keywords in đỏ son, strings in lúa, numbers in vàng, functions in
-// chàm, types in ngọc bích, comments in muted ink. Every colour reaches 7:1 on
-// the editor and on the current line (comments 5.5:1), and 4.5:1 on a selection
-// (tests/unit/themes.test.mjs). Properties sit one step from functions so the
-// two differ.
+// chàm, types in ngọc bích, properties in a violet mixed from sen and chàm,
+// regexps in gạch; comments and
+// punctuation in a cool grey, so no two kinds of code share a hue. Every
+// colour reaches 7:1 on the editor and on the current line (comments 5.5:1),
+// and 4.5:1 on a selection (tests/unit/themes.test.mjs).
 export function syntax(theme) {
   const t = (n) => tok(theme, n)
   const light = theme === 'light'
   const s = (lightStep, darkStep, hue) => t(`${hue}-${light ? lightStep : darkStep}`)
+  // Sơn Mài: son-300 is 6.3:1 on the current line and son-200 reads as pink;
+  // between them, a red that still reaches 7:1.
+  const keyword = light ? t('son-700') : mix(t('son-200'), 0.45, t('son-300'))
   return {
-    comment: light ? t('ngoc-700') : t('then-300'),
-    keyword: s(700, 200, 'son'),
-    storage: s(700, 200, 'son'),
+    // Sơn Mài: a neutral grey of the ink on the editor's ground, not beige
+    comment: light ? t('ngoc-700') : mix(t('text-default'), 0.65, editorTok(theme)('bg-canvas')),
+    keyword,
+    storage: keyword,
     string: s(800, 300, 'lua'),
     number: s(800, 300, 'vang'),
     constant: s(800, 300, 'vang'),
-    function: s(800, 300, 'cham'),
+    function: s(700, 300, 'cham'),
     type: s(800, 300, 'bich'),
-    tag: s(700, 200, 'son'),
+    tag: keyword,
     attribute: s(800, 300, 'vang'),
-    property: s(700, 200, 'cham'),
-    regexp: s(800, 300, 'sen'),
-    escape: s(800, 300, 'sen'),
-    operator: light ? t('ngoc-800') : t('then-200'),
-    punctuation: light ? t('ngoc-800') : t('then-200'),
+    property: mix(s(700, 300, 'sen'), 0.5, s(800, 300, 'cham')),
+    regexp: s(800, 200, 'gach'),
+    escape: s(800, 200, 'gach'),
+    operator: light ? t('ngoc-800') : t('ngoc-300'),
+    punctuation: light ? t('ngoc-800') : t('ngoc-300'),
     variable: t('text-default'),
-    heading: s(700, 200, 'son'),
-    link: s(800, 300, 'cham'),
+    heading: keyword,
+    link: s(700, 300, 'cham'),
     inserted: s(800, 300, 'lua'),
     changed: s(800, 300, 'vang'),
     deleted: t('danger-default'),
@@ -90,7 +116,7 @@ export function syntax(theme) {
 
 // ── VS Code ───────────────────────────────────────────────────────────────
 export function vscodeTheme(theme) {
-  const t = (n) => tok(theme, n)
+  const t = editorTok(theme)
   const p = palette(theme)
   const s = syntax(theme)
   const light = theme === 'light'
@@ -106,7 +132,7 @@ export function vscodeTheme(theme) {
   const widgetBorder = light ? t('border-default') : t('border-strong')
   // Borders between editor, sidebar, panel and tab groups: 2:1 in Sơn Mài,
   // where they are all that parts regions of one colour.
-  const regionBorder = light ? t('border-default') : t('then-600')
+  const regionBorder = light ? t('border-default') : t('border-region')
   // Line numbers and git-ignored files: quiet, still 4.5:1.
   const dim = light ? t('ngoc-600') : t('then-400')
 
@@ -349,7 +375,7 @@ const ORDER = ['black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'wh
 // editor on the raised surface in Men Ngọc and on the canvas, like the chrome,
 // in Sơn Mài; a cinnabar accent.
 function zedStyle(theme) {
-  const t = (n) => tok(theme, n)
+  const t = editorTok(theme)
   const p = palette(theme)
   const s = syntax(theme)
   const light = theme === 'light'
@@ -363,7 +389,7 @@ function zedStyle(theme) {
   // Guides are decoration; line numbers and ignored files are text: 4.5:1.
   const faint = light ? t('ngoc-500') : t('then-500')
   const dim = light ? t('ngoc-600') : t('then-400')
-  const regionBorder = light ? t('border-default') : t('then-600')
+  const regionBorder = light ? t('border-default') : t('border-region')
   const clear = '#00000000'
   const status = (name, color) => ({
     [name]: color,
@@ -629,14 +655,14 @@ export const terminals = {
 // Editors in a terminal have no alpha: fills are mixed with the editor
 // background here (the share in 1/255 steps, as an alpha channel has). Same
 // mapping as VS Code and Zed.
-const mix = (fill, share, bg) => {
+function mix(fill, share, bg) {
   const a = Math.round(share * 255) / 255
   return '#' + [1, 3, 5].map((i) => Math.round(parseInt(fill.slice(i, i + 2), 16) * a + parseInt(bg.slice(i, i + 2), 16) * (1 - a)).toString(16).padStart(2, '0')).join('')
 }
 
 /** Solid interface colours shared by the Neovim, Helix and tmux themes. */
 export function editorColors(theme) {
-  const t = (n) => tok(theme, n)
+  const t = editorTok(theme)
   const s = syntax(theme)
   const light = theme === 'light'
   const chrome = t('bg-canvas')
@@ -658,7 +684,7 @@ export function editorColors(theme) {
     selection: mix(t('primary-default'), SELECTION[theme], bg),
     search: mix(t('gold'), light ? 0.3 : 0.22, bg),
     word: mix(t('info-default'), light ? 0.14 : 0.12, bg),
-    border: light ? t('border-default') : t('then-600'),
+    border: light ? t('border-default') : t('border-region'),
     widgetBorder: light ? t('border-default') : t('border-strong'),
     primary: t('primary-default'),
     primaryOn: t('primary-on'),

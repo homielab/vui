@@ -5,30 +5,30 @@
 "constructor" = { fg = "#194743" }
 "constant" = { fg = "#594015" }
 "constant.numeric" = { fg = "#594015" }
-"constant.character.escape" = { fg = "#6c2b45" }
+"constant.character.escape" = { fg = "#4d2411" }
 "string" = { fg = "#2f4b22" }
-"string.regexp" = { fg = "#6c2b45" }
-"string.special" = { fg = "#6c2b45" }
+"string.regexp" = { fg = "#4d2411" }
+"string.special" = { fg = "#4d2411" }
 "string.special.symbol" = { fg = "#594015" }
 "comment" = { fg = "#4b5346", modifiers = ["italic"] }
 "variable" = { fg = "#1e211b" }
 "variable.builtin" = { fg = "#594015" }
-"variable.other.member" = { fg = "#22456b" }
-"label" = { fg = "#1c3550" }
+"variable.other.member" = { fg = "#5f395b" }
+"label" = { fg = "#22456b" }
 "punctuation" = { fg = "#2d332a" }
-"punctuation.special" = { fg = "#6c2b45" }
+"punctuation.special" = { fg = "#4d2411" }
 "keyword" = { fg = "#861a13" }
 "operator" = { fg = "#2d332a" }
-"function" = { fg = "#1c3550" }
+"function" = { fg = "#22456b" }
 "tag" = { fg = "#861a13" }
 "namespace" = { fg = "#194743" }
-"special" = { fg = "#6c2b45" }
+"special" = { fg = "#4d2411" }
 "markup.heading" = { fg = "#861a13", modifiers = ["bold"] }
 "markup.list" = { fg = "#861a13" }
 "markup.bold" = { modifiers = ["bold"] }
 "markup.italic" = { modifiers = ["italic"] }
-"markup.link.url" = { fg = "#1c3550", underline = { style = "line" } }
-"markup.link.text" = { fg = "#1c3550" }
+"markup.link.url" = { fg = "#22456b", underline = { style = "line" } }
+"markup.link.text" = { fg = "#22456b" }
 "markup.quote" = { fg = "#4b5346", modifiers = ["italic"] }
 "markup.raw" = { fg = "#2f4b22" }
 "diff.plus" = { fg = "#2f4b22" }
@@ -38,7 +38,7 @@
 "ui.text" = { fg = "#1e211b" }
 "ui.text.focus" = { fg = "#a8231a", modifiers = ["bold"] }
 "ui.text.inactive" = { fg = "#4b5346" }
-"ui.text.directory" = { fg = "#1c3550" }
+"ui.text.directory" = { fg = "#22456b" }
 "ui.cursor" = { fg = "#fbf3ea", bg = "#a8231a" }
 "ui.cursor.match" = { bg = "#ddd4b9", modifiers = ["bold"] }
 "ui.selection" = { bg = "#e0bfb9" }
@@ -68,10 +68,10 @@
 "ui.virtual.jump-label" = { fg = "#a8231a", modifiers = ["bold"] }
 "error" = { fg = "#5f2a10" }
 "warning" = { fg = "#594015" }
-"info" = { fg = "#1c3550" }
+"info" = { fg = "#22456b" }
 "hint" = { fg = "#4b5346" }
 "diagnostic.error" = { underline = { color = "#5f2a10", style = "curl" } }
 "diagnostic.warning" = { underline = { color = "#594015", style = "curl" } }
-"diagnostic.info" = { underline = { color = "#1c3550", style = "curl" } }
+"diagnostic.info" = { underline = { color = "#22456b", style = "curl" } }
 "diagnostic.hint" = { underline = { color = "#4b5346", style = "curl" } }
 "diagnostic.unnecessary" = { modifiers = ["dim"] }

@@ -17,12 +17,18 @@ const over = (fill, bg) => {
 const tokens = JSON.parse(await readFile(new URL('../../dist/tokens.json', import.meta.url), 'utf8'))
 useTokens(tokens)
 
-// Men Ngọc lifts the editor above the chrome; Sơn Mài keeps both on the canvas.
+// Men Ngọc lifts the editor above the chrome; Sơn Mài keeps editor and chrome
+// on one ground, black lacquer: darker and nearer neutral than its canvas, still warm.
 test('editor background: raised in the light themes, the sidebar colour in the dark ones', () => {
   const zed = zedTheme().themes
   for (const [theme, style] of [['light', zed[0].style], ['dark', zed[1].style]]) {
     const { colors } = vscodeTheme(theme)
-    const canvas = tokens.themes[theme]['vui-color-bg-canvas']
+    const canvas = theme === 'light' ? tokens.themes[theme]['vui-color-bg-canvas'] : colors['editor.background']
+    if (theme === 'dark') {
+      const [r, g, b] = [1, 3, 5].map((i) => parseInt(canvas.slice(i, i + 2), 16))
+      assert.ok(contrast(canvas, tokens.themes.dark['vui-color-bg-canvas']) > 1.02, 'darker than the canvas')
+      assert.ok(r >= g && g >= b && r - b <= 6, `warm, near neutral: ${canvas}`)
+    }
     const editor = theme === 'light' ? tokens.themes[theme]['vui-color-bg-raised'] : canvas
     assert.equal(colors['sideBar.background'], canvas)
     assert.equal(style['panel.background'], canvas)
@@ -62,9 +68,20 @@ test('dark: current line, selection, active tab, widgets and inputs differ from 
 })
 
 // Hue family of a colour: 'son' for son-700.
+// OKLab of a #rrggbb colour
+const oklab = (hex) => {
+  const lin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)
+  const [r, g, b] = [1, 3, 5].map((i) => lin(parseInt(hex.slice(i, i + 2), 16) / 255))
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b)
+  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b)
+  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b)
+  return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s]
+}
+const distance = (x, y) => Math.hypot(...oklab(x).map((v, i) => v - oklab(y)[i]))
+// The colour scale a syntax colour is (or is mixed from): the nearest primitive step.
 const family = (theme, color) => {
-  const hit = Object.entries(tokens.themes[theme]).find(([name, value]) => value === color && /^vui-color-[a-z]+-\d+$/.test(name))
-  return hit?.[0].split('-')[2]
+  const steps = Object.entries(tokens.themes[theme]).filter(([name, value]) => /^vui-color-[a-z]+-\d+$/.test(name) && /^#[0-9a-f]{6}$/i.test(value))
+  return steps.reduce((best, step) => (distance(step[1], color) < distance(best[1], color) ? step : best))[0].split('-')[2]
 }
 
 for (const theme of ['light', 'dark']) {
@@ -83,11 +100,21 @@ for (const theme of ['light', 'dark']) {
     }
   })
 
-  test(`${theme}: syntax keeps its hues, and properties differ from functions`, () => {
+  test(`${theme}: syntax keeps its hues, and each kind of code has its own colour`, () => {
     const s = syntax(theme)
-    const hues = { keyword: 'son', tag: 'son', string: 'lua', number: 'vang', function: 'cham', property: 'cham', type: 'bich', regexp: 'sen' }
+    const hues = { keyword: 'son', tag: 'son', string: 'lua', number: 'vang', function: 'cham', type: 'bich', regexp: 'gach' }
     for (const [role, hue] of Object.entries(hues)) assert.equal(family(theme, s[role]), hue, role)
-    assert.notEqual(s.property, s.function)
+    // Kinds of code tell apart at a glance: each pair this far apart in OKLab.
+    // Men Ngọc less: at 7:1 on a light ground every colour is dark, so only
+    // hue and chroma can differ.
+    const apart = theme === 'light' ? 0.055 : 0.065
+    const kinds = ['keyword', 'string', 'number', 'function', 'type', 'property', 'regexp', 'comment', 'variable']
+    for (const [i, x] of kinds.entries()) {
+      for (const y of kinds.slice(i + 1)) {
+        const d = distance(s[x], s[y])
+        assert.ok(d >= apart, `${x} ${s[x]} and ${y} ${s[y]}: ${d.toFixed(3)}`)
+      }
+    }
     assert.notEqual(s.comment, s.operator)
     assert.ok(contrast(s.comment, s.variable) >= 1.5, 'comments are quieter than code')
   })

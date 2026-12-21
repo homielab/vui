@@ -9,9 +9,9 @@
     "enum": "#194743",
     "type": "#194743",
     "typeParameter": "#194743",
-    "function": "#1c3550",
-    "method": "#1c3550",
-    "property": "#22456b",
+    "function": "#22456b",
+    "method": "#22456b",
+    "property": "#5f395b",
     "enumMember": "#594015",
     "variable.readonly": "#594015",
     "parameter": "#1e211b",
@@ -53,8 +53,8 @@
     "editorBracketMatch.background": "#a8843a40",
     "editorBracketMatch.border": "#a8843a",
     "editorBracketHighlight.foreground1": "#594015",
-    "editorBracketHighlight.foreground2": "#1c3550",
-    "editorBracketHighlight.foreground3": "#6c2b45",
+    "editorBracketHighlight.foreground2": "#22456b",
+    "editorBracketHighlight.foreground3": "#4d2411",
     "editorError.foreground": "#5f2a10",
     "editorWarning.foreground": "#7a5716",
     "editorInfo.foreground": "#22456b",
@@ -261,7 +261,7 @@
         "meta.function-call.generic"
       ],
       "settings": {
-        "foreground": "#1c3550"
+        "foreground": "#22456b"
       }
     },
     {
@@ -302,7 +302,7 @@
         "meta.object-literal.key"
       ],
       "settings": {
-        "foreground": "#22456b"
+        "foreground": "#5f395b"
       }
     },
     {
@@ -310,7 +310,7 @@
         "string.regexp"
       ],
       "settings": {
-        "foreground": "#6c2b45"
+        "foreground": "#4d2411"
       }
     },
     {
@@ -318,7 +318,7 @@
         "constant.character.escape"
       ],
       "settings": {
-        "foreground": "#6c2b45"
+        "foreground": "#4d2411"
       }
     },
     {
@@ -385,7 +385,7 @@
         "string.other.link"
       ],
       "settings": {
-        "foreground": "#1c3550"
+        "foreground": "#22456b"
       }
     },
     {
