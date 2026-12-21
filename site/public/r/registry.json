@@ -368,6 +368,22 @@
       ]
     },
     {
+      "name": "id-input",
+      "type": "registry:ui",
+      "title": "ID input",
+      "description": "Phone number and citizen ID (CCCD) fields: grouped as typed, checked when left, and read back under the field.",
+      "files": [
+        {
+          "path": "registry/vui/ui/id-input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib",
+        "@vui/vn-id"
+      ]
+    },
+    {
       "name": "combobox",
       "type": "registry:ui",
       "title": "Combobox",
@@ -460,6 +476,18 @@
       "files": [
         {
           "path": "registry/vui/lib/vnd.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "vn-id",
+      "type": "registry:lib",
+      "title": "Vietnamese phone and ID numbers",
+      "description": "parsePhoneVN reads a phone number typed as 0912 345 678 or +84 912 345 678, formatPhoneVN groups it; parseCCCD checks a 12-digit citizen ID number and reads its province, sex and birth year, formatCCCD groups it.",
+      "files": [
+        {
+          "path": "registry/vui/lib/vn-id.ts",
           "type": "registry:lib"
         }
       ]

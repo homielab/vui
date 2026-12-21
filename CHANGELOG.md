@@ -4,6 +4,7 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
+- New: ID input (`PhoneInput`, `CccdInput`, `vui-id`): a Vietnamese phone number (`0…` or `+84…`) or a 12-digit citizen ID, grouped as you type (0912 345 678, 001 090 012 345) and read back under the field: mobile or landline, or the province, sex and birth year the ID carries. A wrong number is flagged only after leaving the field, with the message in `aria-describedby`. `parsePhoneVN`, `formatPhoneVN`, `parseCCCD` and `formatCCCD` in `vn-id` check and group numbers on their own.
 - New: Theme toggle in the bronze drum style, `variant='trong-dong'`: by day the fourteen-ray sun of the Ngọc Lũ drum, and a press for dark draws in its rays and grows it into a full moon with a halo. It is a pressed / not pressed button named "Giao diện tối"; with reduced motion the drawing changes at once.
 - New: Currency input (`CurrencyInput`, `vui-currency`): type an amount of đồng, it groups as 1.000.000 ₫ as you type and writes the amount in words under the field, as on a bank form ("Một triệu đồng"), read by screen readers with the field. `docSoTienVND` in `vnd` reads any amount in words (linh or lẻ, mốt, lăm, tư, nghìn, triệu, tỷ).
 - New: Steps as rice terraces, `data-variant="bac-thang"` or React `variant='bac-thang'`: each step stands on a plot one level higher than the last, bare earth until reached, flooded while you are on it, planted with rows of rice when done.

@@ -1,0 +1,209 @@
+---
+title: "ID input"
+description: "Ô nhập số điện thoại và số căn cước công dân: tự chia nhóm khi gõ, kiểm tra khi rời ô, đọc lại số vừa gõ ngay dưới ô."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+import OriginPhoto from '../../../components/OriginPhoto.astro'
+import { formatCCCD, formatPhoneVN, parseCCCD, parsePhoneVN } from '@/registry/vui/lib/vn-id'
+
+Trong sảnh Bưu điện Trung tâm Sài Gòn (xây 1886–1891) có một dãy buồng điện thoại bằng gỗ. Mỗi cửa buồng gắn một biển số bằng đồng, trên mái là đồng hồ giờ của các thành phố xa. Trước khi nhà nhà có điện thoại, muốn gọi đi xa thì ra bưu điện: đăng ký ở quầy, chờ nối máy, rồi vào buồng mang số được gọi. Gọi nhầm số là mất tiền, mất công chờ.
+
+<OriginPhoto
+  src='/origins/buu-dien-sai-gon.webp'
+  width={1280}
+  height={960}
+  maxWidth='32rem'
+  alt='Dãy buồng điện thoại gỗ màu nâu đỏ trong Bưu điện Sài Gòn, cửa kính đánh số 8 đến 14 bằng biển đồng, trên mái treo đồng hồ ghi Washington, California, Paris, Canberra, London'
+  credit='Ảnh: WiNG, CC BY 3.0, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:Saigon_Central_Post_Office_Telephone_Booth.jpg'
+/>
+
+Số điện thoại hôm nay dài 10 chữ số, số căn cước công dân 12 chữ số: một dãy số liền nhau thì rất dễ gõ thừa, thiếu hay đảo một số. ID input chia nhóm khi gõ (`0912 345 678`, `001 090 012 345`), nhận cả `0…` lẫn `+84…`, và đọc lại số vừa gõ ngay dưới ô: di động hay máy bàn kèm dạng `+84`; với số căn cước là tỉnh, giới tính và năm sinh mà số đó mang. Năm sinh hiện sai là biết ngay mình gõ nhầm. Phần cách điệu: ô vuông nhỏ viền vàng thếp ở đầu ô lấy từ biển số đồng trên cửa buồng; khung là khung của [Input](/components/input/), góc đầu đao và thanh xà ở mép dưới lấy từ [Mái đình](/origins/#mái-đình-thành-hình-dáng-component). Mọi việc làm ngay trên trang, không gửi số đi đâu.
+
+export const wire = `{
+const formatPhoneVN = ${formatPhoneVN.toString()}
+const parsePhoneVN = ${parsePhoneVN.toString()}
+const formatCCCD = ${formatCCCD.toString()}
+const parseCCCD = ${parseCCCD.toString()}
+const kinds = {
+  tel: {
+    format: formatPhoneVN,
+    parse: parsePhoneVN,
+    fits: (text) => {
+      const d = text.replace(/\\D/g, '')
+      // From abroad: at most 10 digits after +84 / 0084 and a stray trunk 0
+      const abroad = /^\\s*\\+/.test(text) ? '84' : /^\\s*00/.test(text) ? '0084' : null
+      if (abroad) return d.startsWith(abroad) ? d.slice(abroad.length).replace(/^0/, '').length <= 10 : d.length <= 15
+      return d.length <= (d.startsWith('84') ? 12 : 11)
+    },
+    readback: (n) => (n.kind === 'mobile' ? 'Di động' : 'Máy bàn') + ' · ' + formatPhoneVN(n.international),
+    error: 'Số điện thoại gồm 10 số, bắt đầu bằng 03, 05, 07, 08 hoặc 09 (máy bàn: 11 số, bắt đầu bằng 02), hoặc viết +84.'
+  },
+  text: {
+    format: formatCCCD,
+    parse: (text) => parseCCCD(text),
+    fits: (text) => text.replace(/\\D/g, '').length <= 12,
+    readback: (n) => n.province + ' (mã ' + n.provinceCode + ') · ' + n.sex + ' · sinh năm ' + n.birthYear,
+    error: 'Số căn cước gồm 12 chữ số; ba số đầu là mã tỉnh nơi đăng ký khai sinh.'
+  }
+}
+for (const box of document.querySelectorAll('.vui-id:not([data-wired])')) {
+  box.dataset.wired = ''
+  const input = box.querySelector('.vui-id-input')
+  const field = input.closest('.vui-field')
+  const readback = field.querySelector('.vui-id-readback')
+  const kind = kinds[input.type]
+  const errorId = input.id + '-error'
+  let left = false
+  let last = input.value
+  const check = () => {
+    const number = input.value ? kind.parse(input.value) : null
+    readback.textContent = number ? kind.readback(number) : ''
+    const bad = left && input.value && !number
+    let note = document.getElementById(errorId)
+    const ids = (input.getAttribute('aria-describedby') || '').split(' ').filter((id) => id && id !== errorId)
+    if (bad && !note) {
+      note = document.createElement('div')
+      note.className = 'vui-hint'
+      note.id = errorId
+      note.setAttribute('role', 'alert')
+      note.textContent = kind.error
+      field.append(note)
+    } else if (!bad && note) note.remove()
+    if (bad) ids.push(errorId)
+    input.setAttribute('aria-describedby', ids.join(' '))
+    input.toggleAttribute('aria-invalid', Boolean(bad))
+    if (bad) input.setAttribute('aria-invalid', 'true')
+    field.toggleAttribute('data-invalid', Boolean(bad))
+  }
+  input.addEventListener('input', () => {
+    const typed = input.value
+    if (/[^\\d\\s.\\-()+]/.test(typed) || !kind.fits(typed)) {
+      // A letter, or a digit past the end: put the text and the caret back
+      const at = Math.max(0, input.selectionStart - (typed.length - last.length))
+      input.value = last
+      input.setSelectionRange(at, at)
+      return
+    }
+    // Keep the caret after the same digit once the spaces move
+    let count = typed.slice(0, input.selectionStart).replace(/[^\\d+]/g, '').length
+    input.value = last = kind.format(typed)
+    let at = 0
+    while (at < input.value.length && count > 0) if (/[\\d+]/.test(input.value[at++])) count--
+    input.setSelectionRange(at, at)
+    check()
+  })
+  input.addEventListener('blur', () => { left = true; check() })
+}
+}`
+
+<Preview stack script={wire} code={`<div class="vui-field" style="width:100%;max-width:360px">
+  <label class="vui-label" for="nguoi-nhan">Số điện thoại người nhận hàng</label>
+  <div class="vui-id">
+    <span class="vui-id-plate" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
+    <input class="vui-id-input" id="nguoi-nhan" type="tel" inputmode="tel" autocomplete="tel" value="0912 345 678" aria-describedby="nguoi-nhan-doc nguoi-nhan-hint">
+  </div>
+  <div class="vui-id-readback" id="nguoi-nhan-doc">Di động · +84 912 345 678</div>
+  <div class="vui-hint" id="nguoi-nhan-hint">Người giao hàng gọi số này trước khi tới.</div>
+</div>
+<div class="vui-field" style="width:100%;max-width:360px">
+  <label class="vui-label" for="can-cuoc">Số căn cước công dân</label>
+  <div class="vui-id">
+    <span class="vui-id-plate" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-1.5 1.6-2 3-2s2.5.5 3 2M15 10h3M15 14h3"/></svg></span>
+    <input class="vui-id-input" id="can-cuoc" type="text" inputmode="numeric" autocomplete="off" value="001 090 012 345" aria-describedby="can-cuoc-doc">
+  </div>
+  <div class="vui-id-readback" id="can-cuoc-doc">Hà Nội (mã 001) · nam · sinh năm 1990</div>
+</div>`} />
+
+### Trống, lỗi, tắt
+
+Số chưa đủ hay sai chỉ báo lỗi khi người dùng rời ô, không báo giữa lúc đang gõ. Lỗi đặt `data-invalid` trên `.vui-field`, `aria-invalid="true"` trên ô, lời nhắn trong `.vui-hint` (cũng nằm trong `aria-describedby`).
+
+<Preview stack script={wire} code={`<div class="vui-field" style="width:100%;max-width:360px">
+  <label class="vui-label" for="lien-he">Số điện thoại liên hệ</label>
+  <div class="vui-id">
+    <span class="vui-id-plate" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
+    <input class="vui-id-input" id="lien-he" type="tel" inputmode="tel" autocomplete="tel" placeholder="0912 345 678" aria-describedby="lien-he-doc">
+  </div>
+  <div class="vui-id-readback" id="lien-he-doc"></div>
+</div>
+<div class="vui-field" data-invalid style="width:100%;max-width:360px">
+  <label class="vui-label" for="may-ban">Điện thoại nhà</label>
+  <div class="vui-id">
+    <span class="vui-id-plate" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
+    <input class="vui-id-input" id="may-ban" type="tel" inputmode="tel" autocomplete="tel" value="024 3825 12" aria-invalid="true" aria-describedby="may-ban-doc may-ban-error">
+  </div>
+  <div class="vui-id-readback" id="may-ban-doc"></div>
+  <div class="vui-hint" id="may-ban-error" role="alert">Số máy bàn gồm 11 số, bắt đầu bằng 02: còn thiếu 2 số.</div>
+</div>
+<div class="vui-field" style="width:100%;max-width:360px">
+  <label class="vui-label" for="cccd-cu">Số căn cước đã đăng ký</label>
+  <div class="vui-id">
+    <span class="vui-id-plate" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-1.5 1.6-2 3-2s2.5.5 3 2M15 10h3M15 14h3"/></svg></span>
+    <input class="vui-id-input" id="cccd-cu" type="text" inputmode="numeric" value="079 305 000 001" disabled>
+  </div>
+</div>`} />
+
+### Cỡ lớn
+
+`data-size="lg"` trên `.vui-id`: cao 48px, chữ 17px, cho màn hình cảm ứng.
+
+<Preview stack script={wire} code={`<div class="vui-field" style="width:100%;max-width:360px">
+  <label class="vui-label" for="phu-huynh">Số điện thoại phụ huynh</label>
+  <div class="vui-id" data-size="lg">
+    <span class="vui-id-plate" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
+    <input class="vui-id-input" id="phu-huynh" type="tel" inputmode="tel" autocomplete="tel" value="+84 389 120 456" aria-describedby="phu-huynh-doc">
+  </div>
+  <div class="vui-id-readback" id="phu-huynh-doc">Di động · +84 389 120 456</div>
+</div>`} />
+
+## Hướng dẫn
+
+- Điện thoại: `type="tel" inputmode="tel" autocomplete="tel"` (bàn phím số, trình duyệt gợi ý số đã lưu). Căn cước: `type="text" inputmode="numeric" autocomplete="off"`; không dùng `type="number"`, kiểu đó bỏ số 0 ở đầu và không hiện được khoảng trắng.
+- Dòng đọc lại `.vui-id-readback` là mô tả của ô (`aria-describedby`): trình đọc màn hình đọc nó ngay sau số. Dòng ẩn khi trống, chỉ hiện khi số đủ và đúng.
+- Báo lỗi khi rời ô, không báo lúc đang gõ dở. Lời nhắn nói cần gì ("gồm 10 số, bắt đầu bằng…"), không chỉ "Sai định dạng".
+- Dòng đọc lại của số căn cước có giới tính và năm sinh: màn hình có người khác nhìn (quầy, ki-ốt) thì tắt nó (`readback={false}` trong React, bỏ `.vui-id-readback` ở HTML).
+- Gửi lên máy chủ số trơn (`0912345678`, `001090012345`), không gửi chữ có khoảng trắng: bản React làm việc này qua `name` (một `<input type="hidden">`). Máy chủ vẫn phải kiểm tra lại.
+- Mã OTP gửi qua tin nhắn dùng [OTP](/components/otp/); số tiền dùng [Currency input](/components/currency-input/).
+
+## Kiểm tra và chia nhóm
+
+`registry/vui/lib/vn-id.ts` dùng được riêng, không cần ô nhập (`npx shadcn add @vui/vn-id`):
+
+```ts
+import { formatCCCD, formatPhoneVN, parseCCCD, parsePhoneVN } from '@/lib/vn-id'
+
+parsePhoneVN('+84 (0) 912.345.678')
+// { national: '0912345678', international: '+84912345678', kind: 'mobile' }
+parsePhoneVN('0412 345 678')      // null: đầu 04 không còn dùng
+formatPhoneVN('02438251234')      // "024 3825 1234"
+formatPhoneVN('+84912345678')     // "+84 912 345 678"
+parseCCCD('079 305 000 001')
+// { digits: '079305000001', provinceCode: '079', province: 'TP. Hồ Chí Minh', sex: 'nữ', birthYear: 2005 }
+parseCCCD('003 090 012 345')      // null: 003 không phải mã tỉnh
+formatCCCD('001090012345')        // "001 090 012 345"
+```
+
+- Điện thoại: nhận `0…`, `+84…`, `+84 (0)…`, `0084…`, `84…`, bỏ qua khoảng trắng, dấu chấm, gạch ngang, ngoặc. Di động 10 số bắt đầu bằng 03, 05, 07, 08, 09; máy bàn 11 số bắt đầu bằng 02 (Hà Nội 024, TP.HCM 028 chia `024 3825 1234`, tỉnh khác `0236 382 1234`). Không đoán nhà mạng: số chuyển mạng giữ số cũ.
+- Căn cước: 12 chữ số = 3 số mã tỉnh nơi đăng ký khai sinh, 1 số giới tính và thế kỷ (0, 1: sinh 1900–1999; 2, 3: sinh 2000–2099; chẵn nam, lẻ nữ), 2 số cuối năm sinh, 6 số ngẫu nhiên. Mã tỉnh theo danh sách 63 tỉnh khi mã được cấp; sau khi sáp nhập tỉnh năm 2025 số căn cước không đổi, nên tên tỉnh đọc ra là tỉnh cũ. Năm sinh ở tương lai cũng là số sai.
+
+## React
+
+```tsx
+import { CccdInput, PhoneInput } from '@/components/ui/id-input'
+
+<PhoneInput label='Số điện thoại người nhận hàng' name='dien-thoai' required hint='Người giao hàng gọi số này trước khi tới.' />
+<CccdInput label='Số căn cước công dân' name='cccd' />
+<CccdInput label='Số căn cước (quầy)' readback={false} />
+```
+
+- `value` / `defaultValue` là chữ như đã gõ (ô tự chia nhóm); `onValueChange(text, number)`, `number` là kết quả của `parsePhoneVN` / `parseCCCD`, `null` khi chưa đủ hay sai.
+- `name`: form nhận số trơn qua một `<input type="hidden">`.
+- `readback`: đổi dòng đọc lại, ví dụ tiếng Anh, hoặc `false` để bỏ. `invalidMessage`: lời nhắn khi rời ô với số chưa đúng; `error` thay hẳn phần kiểm tra có sẵn (ví dụ lỗi từ máy chủ).
+- `size='lg'`, `label`, `hint`, `required`, `disabled` như [Input](/components/input/); `className` vào ô, `fieldClassName` vào khung ngoài.
+
+Cài: `npx shadcn add @vui/id-input`. Xem [React](/react/).
+
+<PropsTable name="id-input" />

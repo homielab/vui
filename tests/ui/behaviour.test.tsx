@@ -21,6 +21,7 @@ import { CurrencyInput } from '../../registry/vui/ui/currency-input'
 import { DatePicker } from '../../registry/vui/ui/date-picker'
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '../../registry/vui/ui/dialog'
 import { FileInput } from '../../registry/vui/ui/file-input'
+import { CccdInput, PhoneInput } from '../../registry/vui/ui/id-input'
 import { Input } from '../../registry/vui/ui/input'
 import { Accordion, AccordionItem } from '../../registry/vui/ui/accordion'
 import { List, ListItem } from '../../registry/vui/ui/list'
@@ -862,6 +863,45 @@ test('CurrencyInput: digits are grouped as typed, the words describe the field, 
   await type(input, '')
   expect(seen.at(-1)).toBe(null)
   expect(host.querySelector('.vui-currency-words')!.textContent).toBe('')
+})
+
+test('PhoneInput and CccdInput: grouped as typed, read back as the description, an error only after leaving', async () => {
+  const seen: (string | null)[] = []
+  const host = await mount(
+    <form>
+      <PhoneInput label='Số điện thoại' name='phone' onValueChange={(_, n) => seen.push(n?.national ?? null)} />
+      <CccdInput label='Số căn cước' name='cccd' />
+    </form>
+  )
+  const [phone, cccd] = host.querySelectorAll<HTMLInputElement>('.vui-id-input')
+  expect(phone.type).toBe('tel')
+  expect(cccd.getAttribute('inputmode')).toBe('numeric')
+  await type(phone, '+84912345678')
+  expect(phone.value).toBe('+84 912 345 678')
+  expect(seen.at(-1)).toBe('0912345678')
+  expect(referenced(phone, 'aria-describedby')).toEqual(['Di động · +84 912 345 678'])
+  expect(host.querySelector<HTMLInputElement>('input[type=hidden][name=phone]')!.value).toBe('0912345678')
+  // A letter is not taken; neither is a digit past the end
+  await type(phone, '+84912345678x')
+  await type(phone, '+8491234567890')
+  expect(phone.value).toBe('+84 912 345 678')
+  // Half typed: no error until the field is left
+  await type(phone, '0912')
+  expect(seen.at(-1)).toBe(null)
+  expect(phone.hasAttribute('aria-invalid')).toBe(false)
+  await blur(phone)
+  expect(phone.getAttribute('aria-invalid')).toBe('true')
+  expect(host.querySelector('[role=alert]')!.textContent).toContain('Số điện thoại gồm 10 số')
+  expect(referenced(phone, 'aria-describedby')).toContain(host.querySelector('[role=alert]')!.textContent!)
+  await type(phone, '0912345678')
+  expect(phone.hasAttribute('aria-invalid')).toBe(false)
+  await type(cccd, '001090012345')
+  expect(cccd.value).toBe('001 090 012 345')
+  expect(referenced(cccd, 'aria-describedby')).toEqual(['Hà Nội (mã 001) · nam · sinh năm 1990'])
+  expect(host.querySelector<HTMLInputElement>('input[type=hidden][name=cccd]')!.value).toBe('001090012345')
+  await type(cccd, '003090012345')
+  await blur(cccd)
+  expect(cccd.getAttribute('aria-invalid')).toBe('true')
 })
 
 test("Combobox and NumberField: size='lg' marks the frame", async () => {

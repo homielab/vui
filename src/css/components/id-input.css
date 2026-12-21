@@ -1,0 +1,112 @@
+/* @requires _field */
+  /* ID input: a phone number or a citizen ID (CCCD) number, grouped as it is typed, with what
+     the number says read back under the field.
+     <div class="vui-field">
+       <label class="vui-label" for="dien-thoai">Số điện thoại</label>
+       <div class="vui-id">
+         <span class="vui-id-plate" aria-hidden="true"><svg>…handset…</svg></span>
+         <input class="vui-id-input" id="dien-thoai" type="tel" inputmode="tel" autocomplete="tel-national"
+           value="0912 345 678" aria-describedby="dien-thoai-doc">
+       </div>
+       <div class="vui-id-readback" id="dien-thoai-doc">Di động · +84 912 345 678</div>
+     </div>
+     The read-back is the input's description (aria-describedby); an error goes in .vui-hint
+     with aria-invalid on the input, as on Input. A script groups the digits and checks them. */
+  .vui-id {
+    display: flex;
+    align-items: stretch;
+    box-sizing: border-box;
+    min-block-size: var(--vui-size-control-md);
+    overflow: hidden;
+    border: 1px solid var(--vui-color-border-strong);
+    /* The beam (xà), as on Input */
+    border-block-end-width: 2px;
+    border-radius: var(--vui-mai-radius-md);
+    background: var(--vui-color-bg-raised);
+    color: var(--vui-color-text-default);
+  }
+  .vui-id[data-size='lg'] {
+    min-block-size: var(--vui-size-control-lg);
+    font-size: var(--vui-font-size-body-lg);
+  }
+  /* The plate: like the brass number on each booth door at the Saigon post office, a small
+     framed square at the start */
+  .vui-id-plate {
+    display: grid;
+    place-items: center;
+    flex: none;
+    padding-inline: var(--vui-space-2);
+    border-inline-end: 1px solid var(--vui-color-border-default);
+    background: var(--vui-color-bg-sunken);
+    color: var(--vui-color-text-muted);
+  }
+  .vui-id-plate > svg {
+    box-sizing: content-box;
+    inline-size: 1em;
+    block-size: 1em;
+    padding: 3px;
+    border: 1px solid var(--vui-color-gold);
+    border-radius: var(--vui-mai-radius-xs);
+  }
+  /* Digits line up in their groups */
+  .vui-id-input {
+    flex: 1 1 auto;
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 8ch;
+    margin: 0;
+    padding-block: 0;
+    padding-inline: var(--vui-space-3);
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+    outline: 0;
+  }
+  .vui-id-input::placeholder {
+    color: var(--vui-color-text-muted);
+    letter-spacing: normal;
+  }
+  .vui-id:has(> .vui-id-input:focus-visible) {
+    outline: 2px solid var(--vui-color-focus);
+    outline-offset: 0;
+    border-color: var(--vui-color-focus);
+  }
+  .vui-id:has(> .vui-id-input[readonly]) {
+    background: var(--vui-color-bg-sunken);
+  }
+  .vui-id:has(> .vui-id-input:disabled) {
+    border-color: var(--vui-color-border-default);
+    border-style: dashed;
+    background: var(--vui-color-bg-sunken);
+    color: var(--vui-color-text-muted);
+    cursor: not-allowed;
+  }
+  .vui-id-input:disabled {
+    cursor: not-allowed;
+  }
+  .vui-field[data-invalid] .vui-id,
+  .vui-id:has(> .vui-id-input:is([aria-invalid='true'], :user-invalid)) {
+    border-color: var(--vui-color-danger-default);
+  }
+  /* What the number says, in small type under the field; empty until the number is whole */
+  .vui-id-readback {
+    color: var(--vui-color-text-muted);
+    font-size: var(--vui-font-size-small);
+    line-height: 1.5;
+  }
+  .vui-id-readback:empty {
+    display: none;
+  }
+
+  @media (forced-colors: active) {
+    .vui-id:has(> .vui-id-input:focus-visible) {
+      outline-color: Highlight;
+    }
+    .vui-field[data-invalid] .vui-id,
+    .vui-id:has(> .vui-id-input:is([aria-invalid='true'], :user-invalid)) {
+      border-width: 2px;
+    }
+  }

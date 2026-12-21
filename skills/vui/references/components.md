@@ -612,6 +612,39 @@ import { CurrencyInput } from '@/components/ui/currency-input'
 
 - `value` / `defaultValue` / `onValueChange(number | null)` in whole đồng; `max` (default 15 digits: extra digits are not taken); `name` sends the plain number; `words` changes the words (`(n) => ReactNode`) or hides them (`false`); `unit` (default `₫`); `size`, `label`, `hint`, `error`, `fieldClassName`.
 
+## ID input
+
+A Vietnamese phone number or a citizen ID (căn cước công dân, CCCD) number: grouped with spaces as you type, checked when the field is left, and what the number says read back in small type under the field (a slip shows at once). Nothing is sent anywhere. A code from an SMS takes OTP; an amount of money takes Currency input.
+
+```html
+<div class="vui-field">
+  <label class="vui-label" for="phone">Số điện thoại</label>
+  <div class="vui-id">
+    <span class="vui-id-plate" aria-hidden="true"><svg viewBox="0 0 24 24">…handset…</svg></span>
+    <input class="vui-id-input" id="phone" type="tel" inputmode="tel" autocomplete="tel"
+      value="0912 345 678" aria-describedby="phone-readback">
+  </div>
+  <div class="vui-id-readback" id="phone-readback">Di động · +84 912 345 678</div>
+</div>
+```
+
+- Phone: `type="tel" inputmode="tel" autocomplete="tel"`. CCCD: `type="text" inputmode="numeric" autocomplete="off"`, the plate holds an ID card icon.
+- The read-back is the input's description (`aria-describedby`) and stays empty (hidden) until the number is whole and valid. Error only after the field is left: `aria-invalid="true"` on the input, `data-invalid` on `.vui-field`, the message in `.vui-hint` (also in `aria-describedby`).
+- Send the plain number to the server (a hidden input): `0912345678`, `001090012345`.
+- `data-size="lg"` on `.vui-id`.
+- `vn-id.ts` (`npx shadcn add @vui/vn-id`): `parsePhoneVN(text)` → `{ national: '0912345678', international: '+84912345678', kind: 'mobile' | 'landline' }` or null; it takes `0…`, `+84…`, `+84 (0)…`, `0084…`, `84…`, with spaces, dots, dashes, brackets; mobile = 10 digits from 03 / 05 / 07 / 08 / 09, landline = 11 from 02. `formatPhoneVN(text)` → `0912 345 678`, `024 3825 1234`, `0236 382 1234`, `+84 912 345 678` (also half typed). `parseCCCD(text)` → `{ digits, provinceCode, province, sex: 'nam' | 'nữ', birthYear }` or null: 12 digits, a province code in use (the 63 codes, the province as it was before the 2025 merger), sex-and-century digit 0–3, birth year not in the future. `formatCCCD(text)` → `001 090 012 345`.
+
+React (`npx shadcn add @vui/id-input`):
+
+```tsx
+import { CccdInput, PhoneInput } from '@/components/ui/id-input'
+
+<PhoneInput label='Số điện thoại' name='phone' required />
+<CccdInput label='Số căn cước công dân' name='cccd' readback={false} />
+```
+
+`value` / `defaultValue` (text), `onValueChange(text, number | null)`, `name` (hidden input with the plain number), `readback` (function or false), `invalidMessage`, `hint`, `error` (replaces the built-in check), `size`.
+
 ## Combobox
 
 Type to narrow a long list, then choose from it. Under about seven options use Select or RadioGroup.

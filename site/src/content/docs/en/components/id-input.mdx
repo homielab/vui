@@ -1,0 +1,213 @@
+---
+title: "ID input"
+description: "Inputs for Vietnamese phone and citizen ID numbers: digits grouped as you type, checked when you leave the field, and the number read back under it."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+import OriginPhoto from '../../../../components/OriginPhoto.astro'
+import { formatCCCD, formatPhoneVN, parseCCCD, parsePhoneVN } from '@/registry/vui/lib/vn-id'
+
+The hall of the Saigon Central Post Office (built 1886–1891) holds a row of wooden telephone booths. Each door carries a brass number plate, and above them hang clocks showing the time in far-away cities. Before every home had a phone, a long-distance call meant a trip to the post office: book it at the counter, wait to be connected, then step into the booth with the number called out. A wrong number cost money and another long wait.
+
+<OriginPhoto
+  src='/origins/buu-dien-sai-gon.webp'
+  width={1280}
+  height={960}
+  maxWidth='32rem'
+  alt='A row of reddish-brown wooden telephone booths in the Saigon Post Office, glass doors numbered 8 to 14 on brass plates, clocks above them labelled Washington, California, Paris, Canberra, London'
+  credit='Photo: WiNG, CC BY 3.0, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:Saigon_Central_Post_Office_Telephone_Booth.jpg'
+/>
+
+A Vietnamese phone number today has 10 digits, a citizen ID (*căn cước công dân*, CCCD) 12: in one unbroken run it is easy to add, drop or swap a digit. ID input groups the digits as you type (`0912 345 678`, `001 090 012 345`), takes both `0…` and `+84…`, and reads the number back right under the field: mobile or landline with its `+84` form; for a citizen ID, the province, sex and birth year the number carries. A wrong birth year tells you at once that you mistyped. The stylised part: the small gold-edged cell at the start of the field comes from the brass plate on a booth door; the frame is the one of [Input](/en/components/input/), its eave corners and heavier bottom beam from the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape). Everything happens on the page; the number is sent nowhere.
+
+export const wire = `{
+const formatPhoneVN = ${formatPhoneVN.toString()}
+const parsePhoneVN = ${parsePhoneVN.toString()}
+const formatCCCD = ${formatCCCD.toString()}
+const parseCCCD = ${parseCCCD.toString()}
+const kinds = {
+  tel: {
+    format: formatPhoneVN,
+    parse: parsePhoneVN,
+    fits: (text) => {
+      const d = text.replace(/\\D/g, '')
+      // From abroad: at most 10 digits after +84 / 0084 and a stray trunk 0
+      const abroad = /^\\s*\\+/.test(text) ? '84' : /^\\s*00/.test(text) ? '0084' : null
+      if (abroad) return d.startsWith(abroad) ? d.slice(abroad.length).replace(/^0/, '').length <= 10 : d.length <= 15
+      return d.length <= (d.startsWith('84') ? 12 : 11)
+    },
+    readback: (n) => (n.kind === 'mobile' ? 'Mobile' : 'Landline') + ' · ' + formatPhoneVN(n.international),
+    error: 'A phone number has 10 digits starting with 03, 05, 07, 08 or 09 (a landline: 11 digits starting with 02), or starts with +84.'
+  },
+  text: {
+    format: formatCCCD,
+    parse: (text) => parseCCCD(text),
+    fits: (text) => text.replace(/\\D/g, '').length <= 12,
+    readback: (n) => n.province + ' (code ' + n.provinceCode + ') · ' + (n.sex === 'nam' ? 'male' : 'female') + ' · born ' + n.birthYear,
+    error: 'A citizen ID has 12 digits; the first three are the code of the province where the birth was registered.'
+  }
+}
+for (const box of document.querySelectorAll('.vui-id:not([data-wired])')) {
+  box.dataset.wired = ''
+  const input = box.querySelector('.vui-id-input')
+  const field = input.closest('.vui-field')
+  const readback = field.querySelector('.vui-id-readback')
+  const kind = kinds[input.type]
+  const errorId = input.id + '-error'
+  let left = false
+  let last = input.value
+  const check = () => {
+    const number = input.value ? kind.parse(input.value) : null
+    readback.textContent = number ? kind.readback(number) : ''
+    const bad = left && input.value && !number
+    let note = document.getElementById(errorId)
+    const ids = (input.getAttribute('aria-describedby') || '').split(' ').filter((id) => id && id !== errorId)
+    if (bad && !note) {
+      note = document.createElement('div')
+      note.className = 'vui-hint'
+      note.id = errorId
+      note.setAttribute('role', 'alert')
+      note.textContent = kind.error
+      field.append(note)
+    } else if (!bad && note) note.remove()
+    if (bad) ids.push(errorId)
+    input.setAttribute('aria-describedby', ids.join(' '))
+    input.toggleAttribute('aria-invalid', Boolean(bad))
+    if (bad) input.setAttribute('aria-invalid', 'true')
+    field.toggleAttribute('data-invalid', Boolean(bad))
+  }
+  input.addEventListener('input', () => {
+    const typed = input.value
+    if (/[^\\d\\s.\\-()+]/.test(typed) || !kind.fits(typed)) {
+      // A letter, or a digit past the end: put the text and the caret back
+      const at = Math.max(0, input.selectionStart - (typed.length - last.length))
+      input.value = last
+      input.setSelectionRange(at, at)
+      return
+    }
+    // Keep the caret after the same digit once the spaces move
+    let count = typed.slice(0, input.selectionStart).replace(/[^\\d+]/g, '').length
+    input.value = last = kind.format(typed)
+    let at = 0
+    while (at < input.value.length && count > 0) if (/[\\d+]/.test(input.value[at++])) count--
+    input.setSelectionRange(at, at)
+    check()
+  })
+  input.addEventListener('blur', () => { left = true; check() })
+}
+}`
+
+<Preview stack script={wire} code={`<div class="vui-field" style="width:100%;max-width:360px">
+  <label class="vui-label" for="nguoi-nhan">Recipient’s phone number</label>
+  <div class="vui-id">
+    <span class="vui-id-plate" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
+    <input class="vui-id-input" id="nguoi-nhan" type="tel" inputmode="tel" autocomplete="tel" value="0912 345 678" aria-describedby="nguoi-nhan-doc nguoi-nhan-hint">
+  </div>
+  <div class="vui-id-readback" id="nguoi-nhan-doc">Mobile · +84 912 345 678</div>
+  <div class="vui-hint" id="nguoi-nhan-hint">The courier calls this number before arriving.</div>
+</div>
+<div class="vui-field" style="width:100%;max-width:360px">
+  <label class="vui-label" for="can-cuoc">Citizen ID number</label>
+  <div class="vui-id">
+    <span class="vui-id-plate" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-1.5 1.6-2 3-2s2.5.5 3 2M15 10h3M15 14h3"/></svg></span>
+    <input class="vui-id-input" id="can-cuoc" type="text" inputmode="numeric" autocomplete="off" value="001 090 012 345" aria-describedby="can-cuoc-doc">
+  </div>
+  <div class="vui-id-readback" id="can-cuoc-doc">Hà Nội (code 001) · male · born 1990</div>
+</div>`} />
+
+### Empty, error, disabled
+
+A short or wrong number shows its error only when the user leaves the field, never while typing. An error puts `data-invalid` on `.vui-field`, `aria-invalid="true"` on the input, and the message in a `.vui-hint` that is also in `aria-describedby`.
+
+<Preview stack script={wire} code={`<div class="vui-field" style="width:100%;max-width:360px">
+  <label class="vui-label" for="lien-he">Contact phone number</label>
+  <div class="vui-id">
+    <span class="vui-id-plate" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
+    <input class="vui-id-input" id="lien-he" type="tel" inputmode="tel" autocomplete="tel" placeholder="0912 345 678" aria-describedby="lien-he-doc">
+  </div>
+  <div class="vui-id-readback" id="lien-he-doc"></div>
+</div>
+<div class="vui-field" data-invalid style="width:100%;max-width:360px">
+  <label class="vui-label" for="may-ban">Home phone</label>
+  <div class="vui-id">
+    <span class="vui-id-plate" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
+    <input class="vui-id-input" id="may-ban" type="tel" inputmode="tel" autocomplete="tel" value="024 3825 12" aria-invalid="true" aria-describedby="may-ban-doc may-ban-error">
+  </div>
+  <div class="vui-id-readback" id="may-ban-doc"></div>
+  <div class="vui-hint" id="may-ban-error" role="alert">A landline has 11 digits starting with 02: 2 digits are missing.</div>
+</div>
+<div class="vui-field" style="width:100%;max-width:360px">
+  <label class="vui-label" for="cccd-cu">Registered citizen ID</label>
+  <div class="vui-id">
+    <span class="vui-id-plate" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-1.5 1.6-2 3-2s2.5.5 3 2M15 10h3M15 14h3"/></svg></span>
+    <input class="vui-id-input" id="cccd-cu" type="text" inputmode="numeric" value="079 305 000 001" disabled>
+  </div>
+</div>`} />
+
+### Large
+
+`data-size="lg"` on `.vui-id`: 48px tall with 17px text, for touch screens.
+
+<Preview stack script={wire} code={`<div class="vui-field" style="width:100%;max-width:360px">
+  <label class="vui-label" for="phu-huynh">Parent’s phone number</label>
+  <div class="vui-id" data-size="lg">
+    <span class="vui-id-plate" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
+    <input class="vui-id-input" id="phu-huynh" type="tel" inputmode="tel" autocomplete="tel" value="+84 389 120 456" aria-describedby="phu-huynh-doc">
+  </div>
+  <div class="vui-id-readback" id="phu-huynh-doc">Mobile · +84 389 120 456</div>
+</div>`} />
+
+## Guidelines
+
+- Phone: `type="tel" inputmode="tel" autocomplete="tel"` (a number pad, and the browser offers saved numbers). Citizen ID: `type="text" inputmode="numeric" autocomplete="off"`; not `type="number"`, which drops a leading zero and cannot show spaces.
+- The readback line `.vui-id-readback` is the input's description (`aria-describedby`), so screen readers read it right after the number. It is hidden when empty and shows only once the number is complete and valid.
+- Report errors when the user leaves the field, not halfway through typing. Say what is needed ("10 digits starting with…"), not just "Invalid format".
+- The citizen ID readback shows sex and birth year: on a screen others can see (a counter, a kiosk) turn it off (`readback={false}` in React, leave out `.vui-id-readback` in HTML).
+- Send the plain number to the server (`0912345678`, `001090012345`), not the spaced text: the React version does it with `name` (an `<input type="hidden">`). The server still checks it again.
+- A one-time code sent by text message takes [OTP](/en/components/otp/); an amount of money takes [Currency input](/en/components/currency-input/).
+
+## Checking and grouping
+
+`registry/vui/lib/vn-id.ts` works on its own, without the input (`npx shadcn add @vui/vn-id`):
+
+```ts
+import { formatCCCD, formatPhoneVN, parseCCCD, parsePhoneVN } from '@/lib/vn-id'
+
+parsePhoneVN('+84 (0) 912.345.678')
+// { national: '0912345678', international: '+84912345678', kind: 'mobile' }
+parsePhoneVN('0412 345 678')      // null: 04 is no longer in use
+formatPhoneVN('02438251234')      // "024 3825 1234"
+formatPhoneVN('+84912345678')     // "+84 912 345 678"
+parseCCCD('079 305 000 001')
+// { digits: '079305000001', provinceCode: '079', province: 'TP. Hồ Chí Minh', sex: 'nữ', birthYear: 2005 }
+parseCCCD('003 090 012 345')      // null: 003 is not a province code
+formatCCCD('001090012345')        // "001 090 012 345"
+```
+
+- Phone: takes `0…`, `+84…`, `+84 (0)…`, `0084…`, `84…`, ignoring spaces, dots, dashes and brackets. A mobile has 10 digits starting with 03, 05, 07, 08 or 09; a landline 11 digits starting with 02 (Hà Nội 024 and Hồ Chí Minh City 028 group as `024 3825 1234`, other provinces as `0236 382 1234`). It does not guess the carrier: a number moved to another network keeps its prefix.
+- Citizen ID: 12 digits = a 3-digit code of the province where the birth was registered, 1 digit for sex and century (0, 1: born 1900–1999; 2, 3: born 2000–2099; even male, odd female), the last 2 digits of the birth year, and 6 random digits. Province codes follow the 63 provinces at the time the codes were issued; the 2025 province mergers did not change ID numbers, so the province read back is the old one. `sex` is `'nam'` (male) or `'nữ'` (female). A birth year in the future is also a wrong number.
+
+## React
+
+```tsx
+import { CccdInput, PhoneInput } from '@/components/ui/id-input'
+
+<PhoneInput label='Số điện thoại người nhận hàng' name='dien-thoai' required hint='Người giao hàng gọi số này trước khi tới.' />
+<CccdInput label='Số căn cước công dân' name='cccd' />
+<CccdInput
+  label='Citizen ID number'
+  readback={(id) => `${id.province} · ${id.sex === 'nam' ? 'male' : 'female'} · born ${id.birthYear}`}
+  invalidMessage='A citizen ID has 12 digits.'
+/>
+```
+
+- `value` / `defaultValue` is the text as typed (the input groups it); `onValueChange(text, number)`, where `number` is the result of `parsePhoneVN` / `parseCCCD`, or `null` while incomplete or wrong.
+- `name`: the form gets the plain number through an `<input type="hidden">`.
+- `readback`: write the readback another way, such as in English, or `false` to drop it. The default text is Vietnamese. `invalidMessage`: the message after leaving the field with a wrong number; `error` replaces the built-in check altogether (an error from the server, say).
+- `size='lg'`, `label`, `hint`, `required`, `disabled` as on [Input](/en/components/input/); `className` goes on the input, `fieldClassName` on the wrapper.
+
+Install: `npx shadcn add @vui/id-input`. See [React](/en/react/).
+
+<PropsTable name="id-input" lang="en" />

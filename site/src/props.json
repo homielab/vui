@@ -1736,6 +1736,160 @@
    ]
   }
  ],
+ "id-input": [
+  {
+   "name": "PhoneInput",
+   "props": [
+    {
+     "name": "label",
+     "type": "ReactNode",
+     "required": true,
+     "description": "Always shown."
+    },
+    {
+     "name": "hint",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "error",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Replaces the hint, in danger colour with a warning mark, and is read out when it appears."
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "required": false,
+     "description": "The text as typed (it is shown grouped). Set it to control the field; leave it out and use defaultValue."
+    },
+    {
+     "name": "defaultValue",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onValueChange",
+     "type": "(text: string, number: T | null) => void",
+     "required": false,
+     "description": "Called on every keystroke with the grouped text and the number read from it, T = PhoneVN or CccdVN from vn-id (null while not whole or not valid)."
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "description": "The form gets the plain number under this name (0912345678, 001090012345), not the spaced text."
+    },
+    {
+     "name": "readback",
+     "type": "((number: T) => ReactNode) | false",
+     "required": false,
+     "description": "What the number says, under the field once it is whole and valid (T = PhoneVN or CccdVN); false: nothing.",
+     "default": "phoneReadback"
+    },
+    {
+     "name": "invalidMessage",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Shown after the field loses focus with a number that is not whole or not valid.",
+     "default": "'Số điện thoại gồm 10 số, bắt đầu bằng 03, 05, 07, 08 hoặc 09 (máy bàn: 11 số, bắt đầu bằng 02), hoặc viết +84.'"
+    },
+    {
+     "name": "size",
+     "type": "'md' | 'lg'",
+     "required": false,
+     "description": "lg: 48px tall with 17px text, for touch screens."
+    },
+    {
+     "name": "fieldClassName",
+     "type": "string",
+     "required": false,
+     "description": "Classes for the wrapper; className goes on the <input>."
+    }
+   ],
+   "inherits": [
+    "`<input>`"
+   ]
+  },
+  {
+   "name": "CccdInput",
+   "props": [
+    {
+     "name": "label",
+     "type": "ReactNode",
+     "required": true,
+     "description": "Always shown."
+    },
+    {
+     "name": "hint",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "error",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Replaces the hint, in danger colour with a warning mark, and is read out when it appears."
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "required": false,
+     "description": "The text as typed (it is shown grouped). Set it to control the field; leave it out and use defaultValue."
+    },
+    {
+     "name": "defaultValue",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onValueChange",
+     "type": "(text: string, number: T | null) => void",
+     "required": false,
+     "description": "Called on every keystroke with the grouped text and the number read from it, T = PhoneVN or CccdVN from vn-id (null while not whole or not valid)."
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "description": "The form gets the plain number under this name (0912345678, 001090012345), not the spaced text."
+    },
+    {
+     "name": "readback",
+     "type": "((number: T) => ReactNode) | false",
+     "required": false,
+     "description": "What the number says, under the field once it is whole and valid (T = PhoneVN or CccdVN); false: nothing.",
+     "default": "cccdReadback"
+    },
+    {
+     "name": "invalidMessage",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Shown after the field loses focus with a number that is not whole or not valid.",
+     "default": "'Số căn cước gồm 12 chữ số; ba số đầu là mã tỉnh nơi đăng ký khai sinh.'"
+    },
+    {
+     "name": "size",
+     "type": "'md' | 'lg'",
+     "required": false,
+     "description": "lg: 48px tall with 17px text, for touch screens."
+    },
+    {
+     "name": "fieldClassName",
+     "type": "string",
+     "required": false,
+     "description": "Classes for the wrapper; className goes on the <input>."
+    }
+   ],
+   "inherits": [
+    "`<input>`"
+   ]
+  }
+ ],
  "indicator": [
   {
    "name": "Indicator",
