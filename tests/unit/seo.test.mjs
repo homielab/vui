@@ -6,7 +6,8 @@ import { join } from 'node:path'
 import { test } from 'node:test'
 
 import { COMPONENTS, RELATED } from '../../site/src/navigation.mjs'
-import { jsonLd, jsonLdProblems, pageTitle } from '../../site/src/seo.mjs'
+import { NAV } from '../../site/src/navigation.mjs'
+import { isTool, jsonLd, jsonLdProblems, pageTitle } from '../../site/src/seo.mjs'
 
 const root = new URL('../../site/src/content/docs/', import.meta.url).pathname
 const files = readdirSync(root, { recursive: true }).filter((f) => f.endsWith('.mdx'))
@@ -41,7 +42,7 @@ test('no two docs pages share a <title> or a description', () => {
 test('JSON-LD of the home page and of a docs page is valid', () => {
   const site = 'https://vui.homielab.com'
   const image = `${site}/og/index.png`
-  for (const [id, lang] of [['index', 'vi'], ['en', 'en'], ['colors', 'vi'], ['en/components/button', 'en']]) {
+  for (const [id, lang] of [['index', 'vi'], ['en', 'en'], ['colors', 'vi'], ['en/components/button', 'en'], ['tools/vietqr', 'vi'], ['en/tools/vietqr', 'en']]) {
     const nodes = jsonLd({ id, title: 'Title', description: 'Description', lang, site, image })
     assert.equal(nodes.length, 2)
     for (const node of JSON.parse(JSON.stringify(nodes))) assert.deepEqual(jsonLdProblems(node), [], `${id} ${node['@type']}`)
@@ -49,6 +50,24 @@ test('JSON-LD of the home page and of a docs page is valid', () => {
   assert.deepEqual(jsonLd({ id: 'index', title: 'T', description: 'D', lang: 'vi', site, image }).map((n) => n['@type']), ['WebSite', 'SoftwareSourceCode'])
   assert.deepEqual(jsonLd({ id: 'en/colors', title: 'T', description: 'D', lang: 'en', site, image }).map((n) => n['@type']), ['TechArticle', 'BreadcrumbList'])
   assert.ok(jsonLdProblems({ '@context': 'https://schema.org', '@type': 'TechArticle', headline: 'T' }).length > 0)
+})
+
+test('a tool page is a free WebApplication, in both languages and in the sidebar', () => {
+  const site = 'https://vui.homielab.com'
+  const tools = pages.filter((p) => isTool(p.id))
+  assert.ok(tools.length > 0)
+  const listed = NAV.flatMap(({ items }) => items.map(([slug]) => slug))
+  for (const { id, lang, title, description } of tools) {
+    const [app, breadcrumb] = jsonLd({ id, title, description, lang, site, image: `${site}/og/${id}.png` })
+    assert.equal(app['@type'], 'WebApplication', id)
+    assert.equal(app.offers.price, '0', id)
+    assert.equal(app.url, `${site}/${id}/`)
+    assert.equal(breadcrumb['@type'], 'BreadcrumbList')
+    const slug = id.replace(/^en\//, '')
+    assert.ok(listed.includes(slug), `${slug} is not in NAV`)
+    assert.ok(pages.some((p) => p.id === (lang === 'en' ? slug : `en/${slug}`)), `${id} has no page in the other language`)
+  }
+  assert.equal(isTool('components/vietqr'), false)
 })
 
 test('every component has three related components that exist', () => {

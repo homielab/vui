@@ -1,0 +1,40 @@
+---
+title: "Tra can chi, con giáp và tuổi mụ theo năm sinh"
+description: "Chọn năm sinh để biết năm can chi (Canh Ngọ, Bính Ngọ…), con giáp và tuổi mụ; nhập ngày sinh để tính đúng cho người sinh trước Tết."
+---
+
+import Tool from '../../../components/Tool.astro'
+import CanChiTool from '../../../tools/can-chi-tool.tsx'
+
+"Sinh năm 1990 là tuổi gì?" Chọn năm trong vòng sáu mươi năm dưới đây để xem tên can chi, con giáp và tuổi mụ. Người sinh tháng 1 hay tháng 2 dương lịch nên nhập cả ngày sinh ở thẻ bên dưới: năm âm lịch đổi ở Tết chứ không ở ngày 1 tháng 1.
+
+<Tool note="Tính trong trình duyệt của bạn theo giờ Việt Nam (UTC+7); không có gì được gửi đi.">
+  <CanChiTool client:load lang="vi" />
+</Tool>
+
+## Cách tính
+
+- **Tên năm gồm một can và một chi.** Mười can: Giáp, Ất, Bính, Đinh, Mậu, Kỷ, Canh, Tân, Nhâm, Quý. Mười hai chi: Tý, Sửu, Dần, Mão, Thìn, Tỵ, Ngọ, Mùi, Thân, Dậu, Tuất, Hợi. Mỗi năm can và chi cùng tiến một bậc, nên sau 60 năm (bội chung nhỏ nhất của 10 và 12) tên mới lặp lại: đó là một vòng hoa giáp.
+- **Tính nhẩm can:** lấy chữ số cuối của năm. 0 Canh, 1 Tân, 2 Nhâm, 3 Quý, 4 Giáp, 5 Ất, 6 Bính, 7 Đinh, 8 Mậu, 9 Kỷ.
+- **Tính nhẩm chi:** lấy năm chia 12, xem số dư. 0 Thân, 1 Dậu, 2 Tuất, 3 Hợi, 4 Tý, 5 Sửu, 6 Dần, 7 Mão, 8 Thìn, 9 Tỵ, 10 Ngọ, 11 Mùi. Năm 1990 có chữ số cuối 0 và chia 12 dư 10: Canh Ngọ.
+- **Con giáp Việt Nam:** Sửu là con trâu, Mão là con mèo (ở Trung Quốc là bò và thỏ).
+- **Năm ở đây là năm âm lịch.** Sinh ngày 20/1/1990 vẫn là tuổi Kỷ Tỵ, vì Tết Canh Ngọ tới 27/1/1990 mới đến. Thẻ "Tính theo ngày sinh" xét điều này và nói rõ vì sao.
+- **Tuổi mụ** là tuổi đếm theo lối xưa: lọt lòng là một tuổi, qua mỗi Tết thêm một tuổi. Bằng năm âm lịch hiện tại trừ năm âm lịch sinh, cộng một.
+
+## Dùng trong dự án của bạn
+
+Vòng chọn năm là [Hoa giáp](/components/hoa-giap/), thẻ bên dưới là mẫu ghép sẵn `AgeCard` của Vietnam UI; cả hai mã nguồn mở, giấy phép MIT. Thêm vào dự án React:
+
+```sh
+npx shadcn add @vui/hoa-giap @vui/age-card
+```
+
+```tsx
+import { AgeCard } from '@/components/age-card'
+import { HoaGiapPicker } from '@/components/ui/hoa-giap'
+
+<HoaGiapPicker legend='Năm sinh' value={year} onValueChange={setYear} />
+<AgeCard />
+```
+
+Chỉ cần hàm tính: `npx shadcn add @vui/lunar` rồi gọi `lunarYearName`, `zodiac`, `tuoiMu`. Xem thêm [Hoa giáp](/components/hoa-giap/), [Mẫu âm lịch](/lunar-blocks/#thẻ-tuổi) và hình 12 con giáp ở [Zodiac](/components/zodiac/).

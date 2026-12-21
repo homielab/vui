@@ -1,0 +1,41 @@
+---
+title: "Đọc số tiền bằng chữ"
+description: "Gõ số tiền, nhận ngay cách viết bằng chữ tiếng Việt như trên hoá đơn, hợp đồng, uỷ nhiệm chi: đúng linh, lẻ, mốt, tư, lăm. Có nút chép."
+---
+
+import Tool from '../../../components/Tool.astro'
+import MoneyTool from '../../../tools/money-tool.tsx'
+
+Hoá đơn, hợp đồng, phiếu thu, uỷ nhiệm chi đều có dòng "Số tiền bằng chữ". Gõ số tiền vào ô dưới đây, dòng chữ hiện ra ngay và chép được bằng một nút.
+
+<Tool note="Tính trong trình duyệt của bạn; số tiền bạn gõ không được gửi đi đâu.">
+  <MoneyTool client:load lang="vi" />
+</Tool>
+
+## Cách đọc
+
+Số được tách thành từng nhóm ba chữ số từ phải sang (đơn vị, nghìn, triệu, tỷ), đọc từng nhóm rồi ghép lại, chữ đầu viết hoa và kết thúc bằng "đồng":
+
+- **Linh hay lẻ:** hàng chục là 0 mà hàng đơn vị khác 0 thì thêm "linh" (cách nói miền Bắc, mặc định) hoặc "lẻ" (miền Nam): 105 là "một trăm linh năm" hoặc "một trăm lẻ năm". Hai cách đều đúng; chọn theo nơi bạn dùng giấy tờ.
+- **Mốt, tư, lăm:** sau hàng chục từ hai mươi trở lên, 1 đọc "mốt" (21: hai mươi mốt), 4 đọc "tư" (24: hai mươi tư); sau mọi hàng chục, 5 đọc "lăm" (15: mười lăm, 55: năm mươi lăm).
+- **Không trăm:** nhóm đứng sau một nhóm khác thì đọc đủ hàng trăm: 1.005 là "một nghìn không trăm linh năm". Nhóm toàn số 0 thì bỏ qua: 2.000.005.000 là "hai tỷ không trăm linh năm nghìn".
+- **Từ tỷ trở lên** lặp lại chữ "tỷ" cho mỗi chín chữ số.
+
+Công cụ nhận số tiền chẵn đồng, tối đa 15 chữ số. Một số giấy tờ thêm chữ "chẵn" hoặc dấu "./." ở cuối; đó là thói quen trình bày của từng nơi, công cụ không tự thêm.
+
+## Dùng trong dự án của bạn
+
+Ô nhập ở trên là [CurrencyInput](/components/currency-input/) của Vietnam UI, mã nguồn mở, giấy phép MIT; dòng chữ do hàm `docSoTienVND` viết. Hàm dùng riêng được, không phụ thuộc gì:
+
+```sh
+npx shadcn add @vui/vnd
+```
+
+```ts
+import { docSoTienVND } from '@/lib/vnd'
+
+docSoTienVND(1005)                 // "Một nghìn không trăm linh năm đồng"
+docSoTienVND(105, { linh: 'lẻ' })  // "Một trăm lẻ năm đồng"
+```
+
+Muốn cả ô nhập có nhóm ba chữ số và dòng chữ bên dưới: `npx shadcn add @vui/currency-input`, xem trang [CurrencyInput](/components/currency-input/).

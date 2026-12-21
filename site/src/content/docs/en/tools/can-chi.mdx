@@ -1,0 +1,40 @@
+---
+title: "Can chi, zodiac animal and tuổi mụ by birth year"
+description: "Pick a birth year to see its Vietnamese can chi name, zodiac animal and tuổi mụ; enter the birthday to get it right for someone born before Tết."
+---
+
+import Tool from '../../../../components/Tool.astro'
+import CanChiTool from '../../../../tools/can-chi-tool.tsx'
+
+"Born in 1990: which year is that?" Pick a year in the sixty-year cycle below to see its can chi name, its zodiac animal as Vietnam counts it, and tuổi mụ, the traditional age. For a birthday in January or February, enter the full date in the card under it: the lunar year turns at Tết, not on 1 January. The card's labels are in Vietnamese.
+
+<Tool note="Worked out in your browser on Vietnam's time (UTC+7); nothing is sent anywhere.">
+  <CanChiTool client:load lang="en" />
+</Tool>
+
+## How it is worked out
+
+- **A year's name is one can and one chi.** The ten can (heavenly stems): Giáp, Ất, Bính, Đinh, Mậu, Kỷ, Canh, Tân, Nhâm, Quý. The twelve chi (earthly branches): Tý, Sửu, Dần, Mão, Thìn, Tỵ, Ngọ, Mùi, Thân, Dậu, Tuất, Hợi. Each year both move one step, so a name returns after 60 years (the least common multiple of 10 and 12): one hoa giáp cycle.
+- **The can from the year's last digit:** 0 Canh, 1 Tân, 2 Nhâm, 3 Quý, 4 Giáp, 5 Ất, 6 Bính, 7 Đinh, 8 Mậu, 9 Kỷ.
+- **The chi from the remainder of the year divided by 12:** 0 Thân, 1 Dậu, 2 Tuất, 3 Hợi, 4 Tý, 5 Sửu, 6 Dần, 7 Mão, 8 Thìn, 9 Tỵ, 10 Ngọ, 11 Mùi. 1990 ends in 0 and leaves 10: Canh Ngọ.
+- **Vietnam's animals:** Sửu is the buffalo and Mão the cat (the ox and the rabbit in China).
+- **The year here is the lunar year.** Someone born on 20 January 1990 is still Kỷ Tỵ, because Tết Canh Ngọ only came on 27 January 1990. The card "From the exact birthday" takes this into account and says why.
+- **Tuổi mụ** is the age counted the old way: one at birth, one more at each Tết. It is the current lunar year minus the lunar year of birth, plus one.
+
+## Use it in your project
+
+The year picker is [Hoa giáp](/en/components/hoa-giap/) and the card under it is Vietnam UI's ready-made `AgeCard` block; both open source under the MIT licence. Add them to a React project:
+
+```sh
+npx shadcn add @vui/hoa-giap @vui/age-card
+```
+
+```tsx
+import { AgeCard } from '@/components/age-card'
+import { HoaGiapPicker } from '@/components/ui/hoa-giap'
+
+<HoaGiapPicker legend='Year of birth' value={year} onValueChange={setYear} />
+<AgeCard />
+```
+
+For the functions alone: `npx shadcn add @vui/lunar`, then call `lunarYearName`, `zodiac` and `tuoiMu`. See also [Hoa giáp](/en/components/hoa-giap/), [Lunar calendar blocks](/en/lunar-blocks/) and the twelve animals' glyphs in [Zodiac](/en/components/zodiac/).

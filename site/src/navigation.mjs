@@ -41,6 +41,15 @@ export const NAV = [
     ]
   },
   {
+    label: ['Công cụ', 'Tools'],
+    items: [
+      ['tools/lunar-converter', 'Đổi ngày âm dương', 'Lunar date converter'],
+      ['tools/money-to-words', 'Đọc số tiền bằng chữ', 'Đồng in words'],
+      ['tools/vietqr', 'Tạo mã VietQR', 'VietQR code maker'],
+      ['tools/can-chi', 'Tra can chi, con giáp', 'Can chi and zodiac lookup']
+    ]
+  },
+  {
     label: ['Quy ước', 'Conventions'],
     items: [['conventions', 'Quy ước của component', 'Component conventions']]
   },

@@ -1,0 +1,49 @@
+---
+title: "VietQR bank transfer code maker"
+description: "Make a VietQR bank transfer code for your own Vietnamese account: choose the bank, type the account, amount and content, download it. Made in your browser."
+---
+
+import Tool from '../../../../components/Tool.astro'
+import VietQRTool from '../../../../tools/vietqr-tool.tsx'
+
+Choose your bank and type your account number; the QR code appears at once and can be scanned by the apps of the banks that take NAPAS 247 instant transfers. Add an amount and a transfer content to spare the payer the typing, then download the picture to send or print.
+
+**Your data stays in your browser.** The code is worked out on this page by JavaScript; the account number, name and amount you type are not sent to any server, not stored, and gone when you close the page.
+
+<Tool note="Made in your browser; nothing is sent or stored.">
+  <VietQRTool client:load lang="en" />
+</Tool>
+
+## What the code carries
+
+VietQR is NAPAS's standard for bank transfer QR codes, written in the EMVCo format that payment codes around the world share. The code is a string of letters and digits with:
+
+- **The bank's BIN:** the 6 digits NAPAS gives each bank. The list in the field comes from the public list of VietQR.io (read on 21 December 2026); for a bank that is not in it, choose "Another bank" and type its BIN.
+- **The account number** that receives the money.
+- **The amount** (optional): with it the app fills the amount in; without it the payer types it.
+- **The content** (optional): without Vietnamese marks, at most 25 characters. The tool removes the marks ("Mừng thọ" becomes "Mung tho") and shows the content as the code will carry it.
+- **A check code (CRC)**, the last four characters, so an app can tell a damaged code.
+
+The account holder's name is **not in the code**: the banking app looks the name up from the account number. The name you type here is only printed under the code for the payer to check.
+
+## Before you use it
+
+- Scan the code with your own banking app and check the account holder's name it shows. One wrong digit sends the money to another account.
+- The tool cannot know whether an account exists: it only writes what you typed in the standard's form.
+- The downloaded picture is a black code on white with a four-module margin, ready to print and scan.
+
+## Use it in your project
+
+The code above is drawn by Vietnam UI's [VietQR](/en/components/vietqr/) component, open source under the MIT licence, with no call to any outside service. Add it to a React project:
+
+```sh
+npx shadcn add @vui/vietqr
+```
+
+```tsx
+import { VietQR } from '@/components/ui/vietqr'
+
+<VietQR bin={bin} bankName={bankName} account={account} amount={amount} memo={memo} />
+```
+
+For the VietQR string alone, or the grid of a QR code to draw yourself: `npx shadcn add @vui/vietqr-lib`, then call `vietQRPayload` and `qrCode`; see [VietQR](/en/components/vietqr/).

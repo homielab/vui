@@ -6,6 +6,8 @@
   .vui-select-wrap {
     position: relative;
     display: grid;
+    /* a long option must not make the select wider than its field */
+    grid-template-columns: minmax(0, 1fr);
   }
   .vui-select-wrap::after {
     content: '';
@@ -34,6 +36,8 @@
     cursor: pointer;
   }
   .vui-select-wrap > .vui-select {
+    min-inline-size: 0;
+    text-overflow: ellipsis;
     appearance: none;
     padding-inline-end: calc(var(--vui-space-3) + 20px);
   }

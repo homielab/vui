@@ -1,11 +1,12 @@
 // Checks the built site (dist/) for search engines: every page has a unique
-// <title> and description (50–160 characters), valid JSON-LD (src/seo.mjs),
+// <title> and description (50–160 characters), valid JSON-LD (src/seo.mjs;
+// WebApplication on the tool pages),
 // and is in the sitemap with both languages linked by hreflang.
 // Run after `bun run build`: `bun run check:seo`.
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
 
-import { jsonLdProblems } from '../src/seo.mjs'
+import { isTool, jsonLdProblems } from '../src/seo.mjs'
 
 const dist = new URL('../dist/', import.meta.url).pathname
 const SITE = 'https://vui.homielab.com'
@@ -47,8 +48,12 @@ for (const file of pages) {
       continue
     }
     for (const p of jsonLdProblems(node)) problems.push(`${url}: ${p}`)
-    if (node['@type'] === 'TechArticle' && node.url !== url) problems.push(`${url}: TechArticle.url is ${node.url}`)
+    if (['TechArticle', 'WebApplication'].includes(node['@type']) && node.url !== url) problems.push(`${url}: ${node['@type']}.url is ${node.url}`)
   }
+  // A tool page is a WebApplication, every other page but the home pages a TechArticle
+  const id = relative(dist, file).replace(/\/?index\.html$/, '')
+  const types = blocks.map(([, raw]) => raw.match(/"@type":"(\w+)"/)?.[1])
+  if (isTool(id) !== types.includes('WebApplication')) problems.push(`${url}: ${isTool(id) ? 'a tool page without WebApplication' : 'WebApplication on a page that is not a tool'}`)
 }
 
 // Sitemap: every page, each with a vi and an en alternate

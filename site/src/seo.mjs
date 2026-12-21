@@ -19,6 +19,9 @@ export function pageTitle(id, title, lang) {
   return `${name} | ${SITE_NAME}`
 }
 
+/** Tool pages (/tools/…): a working tool, not an article. */
+export const isTool = (id) => id.replace(/^en\//, '').startsWith('tools/')
+
 const isHome = (id) => id === 'index' || id === 'en' || id === 'en/index'
 
 /** Absolute URL of an entry id ('index', 'en', 'components/button', 'en/colors'). */
@@ -29,7 +32,8 @@ export function entryUrl(id, site) {
 
 /**
  * JSON-LD objects for one page: WebSite + SoftwareSourceCode on the home
- * page, TechArticle + BreadcrumbList on every other page.
+ * page, WebApplication + BreadcrumbList on a tool page, TechArticle +
+ * BreadcrumbList on every other page.
  */
 export function jsonLd({ id, title, description, lang, site, image }) {
   const url = entryUrl(id, site)
@@ -63,6 +67,35 @@ export function jsonLd({ id, title, description, lang, site, image }) {
       }
     ]
   }
+  const breadcrumb = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: HOME[lang] ?? HOME.vi, item: home },
+      { '@type': 'ListItem', position: 2, name: title, item: url }
+    ]
+  }
+  if (isTool(id)) {
+    return [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebApplication',
+        name: title,
+        description,
+        url,
+        image,
+        inLanguage: lang,
+        applicationCategory: 'UtilitiesApplication',
+        operatingSystem: 'Any',
+        browserRequirements: 'Requires JavaScript',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'VND' },
+        isPartOf: website,
+        publisher: PUBLISHER
+      },
+      breadcrumb
+    ]
+  }
   return [
     {
       '@context': 'https://schema.org',
@@ -76,14 +109,7 @@ export function jsonLd({ id, title, description, lang, site, image }) {
       publisher: PUBLISHER,
       author: PUBLISHER
     },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: HOME[lang] ?? HOME.vi, item: home },
-        { '@type': 'ListItem', position: 2, name: title, item: url }
-      ]
-    }
+    breadcrumb
   ]
 }
 
@@ -92,6 +118,7 @@ export const REQUIRED = {
   WebSite: ['name', 'url', 'description', 'inLanguage'],
   SoftwareSourceCode: ['name', 'description', 'codeRepository', 'license'],
   TechArticle: ['headline', 'description', 'url', 'inLanguage', 'image'],
+  WebApplication: ['name', 'description', 'url', 'inLanguage', 'image', 'applicationCategory', 'operatingSystem', 'offers'],
   BreadcrumbList: ['itemListElement']
 }
 

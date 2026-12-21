@@ -1,0 +1,49 @@
+---
+title: "Tạo mã VietQR chuyển khoản"
+description: "Tạo mã QR chuyển khoản VietQR cho tài khoản của bạn: chọn ngân hàng, nhập số tài khoản, số tiền, nội dung rồi tải ảnh. Mã tạo ngay trong trình duyệt."
+---
+
+import Tool from '../../../components/Tool.astro'
+import VietQRTool from '../../../tools/vietqr-tool.tsx'
+
+Chọn ngân hàng và nhập số tài khoản của bạn; mã QR hiện ra ngay, quét được bằng ứng dụng của các ngân hàng nhận chuyển khoản nhanh NAPAS 247. Thêm số tiền và nội dung nếu muốn người chuyển khỏi phải gõ, rồi tải ảnh về để gửi hay in.
+
+**Dữ liệu ở lại trong trình duyệt của bạn.** Mã được tính ngay trên trang này bằng JavaScript; số tài khoản, tên và số tiền bạn nhập không được gửi tới máy chủ nào, không lưu lại, và mất khi bạn đóng trang.
+
+<Tool note="Tạo trong trình duyệt của bạn; không có gì được gửi đi hay lưu lại.">
+  <VietQRTool client:load lang="vi" />
+</Tool>
+
+## Mã chứa gì
+
+VietQR là chuẩn mã QR chuyển khoản của NAPAS, viết theo định dạng EMVCo dùng chung cho mã thanh toán trên thế giới. Mã là một chuỗi chữ và số gồm:
+
+- **Mã BIN của ngân hàng:** 6 chữ số NAPAS cấp cho mỗi ngân hàng. Danh sách trong ô chọn lấy từ danh sách công khai của VietQR.io (đọc ngày 21/12/2026); ngân hàng không có trong đó thì chọn "Ngân hàng khác" và tự nhập BIN.
+- **Số tài khoản** nhận tiền.
+- **Số tiền** (không bắt buộc): có thì ứng dụng điền sẵn, không thì người chuyển tự nhập.
+- **Nội dung** (không bắt buộc): viết không dấu, tối đa 25 ký tự. Công cụ tự bỏ dấu ("Mừng thọ" thành "Mung tho") và cho thấy nội dung sẽ nằm trong mã.
+- **Mã kiểm tra (CRC)** bốn ký tự ở cuối, để ứng dụng phát hiện mã bị hỏng.
+
+Tên chủ tài khoản **không nằm trong mã**: ứng dụng ngân hàng tự tra tên theo số tài khoản. Tên bạn nhập ở đây chỉ in dưới mã để người chuyển đối chiếu.
+
+## Trước khi dùng
+
+- Quét thử mã bằng ứng dụng ngân hàng của chính bạn và xem tên chủ tài khoản hiện ra có đúng không. Sai một chữ số là tiền sang tài khoản khác.
+- Công cụ không biết tài khoản có tồn tại hay không: nó chỉ viết đúng chuẩn những gì bạn nhập.
+- Ảnh tải về là mã đen trên nền trắng có lề bốn ô, đủ để in và quét.
+
+## Dùng trong dự án của bạn
+
+Mã ở trên do component [VietQR](/components/vietqr/) của Vietnam UI vẽ, mã nguồn mở, giấy phép MIT, không gọi dịch vụ nào bên ngoài. Thêm vào dự án React:
+
+```sh
+npx shadcn add @vui/vietqr
+```
+
+```tsx
+import { VietQR } from '@/components/ui/vietqr'
+
+<VietQR bin={bin} bankName={bankName} account={account} amount={amount} memo={memo} />
+```
+
+Chỉ cần chuỗi VietQR hoặc lưới mã QR để tự vẽ: `npx shadcn add @vui/vietqr-lib` rồi gọi `vietQRPayload` và `qrCode`; xem trang [VietQR](/components/vietqr/#tạo-payload-và-mã-qr).

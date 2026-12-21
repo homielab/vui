@@ -1,0 +1,90 @@
+---
+// A tool page's working part: a React island from src/tools inside the frame of a preview.
+// Usage in an .mdx page: <Tool><MoneyTool client:load lang='vi' /></Tool>
+// It follows the page theme (the switch at the top). An optional `note` sits under it.
+interface Props {
+  note?: string
+}
+const { note } = Astro.props
+---
+
+<figure class='vui-preview vui-tool not-content'>
+  <div class='vui-preview-stage wide'>
+    <div class='vui-preview-pane stack'>
+      <slot />
+    </div>
+  </div>
+  {note && <figcaption>{note}</figcaption>}
+</figure>
+
+<style is:global>
+  .vui-tool figcaption {
+    padding: var(--vui-space-2) var(--vui-space-5);
+    border-top: 1px solid var(--vui-color-border-default);
+    color: var(--vui-color-text-muted);
+    font-size: var(--vui-font-size-label);
+  }
+  .vui-tool-body,
+  .vui-tool-form,
+  .vui-tool-output {
+    display: grid;
+    /* minmax(0, …): a long option of a select must not widen the column */
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--vui-space-4);
+    inline-size: 100%;
+    min-inline-size: 0;
+    align-content: start;
+  }
+  .vui-tool-output {
+    justify-items: start;
+  }
+  @media (min-width: 60rem) {
+    .vui-tool-split {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 18rem);
+      gap: var(--vui-space-6);
+    }
+  }
+  .vui-tool-result {
+    display: grid;
+    gap: var(--vui-space-1);
+    padding: var(--vui-space-4);
+    border: 1px solid var(--vui-color-border-default);
+    border-radius: var(--vui-radius-md);
+    background: var(--vui-color-bg-subtle);
+  }
+  .vui-tool-result-label,
+  .vui-tool-facts dt,
+  .vui-tool-note,
+  .vui-tool-status,
+  .vui-tool-empty,
+  .vui-tool-result-value[data-empty] {
+    margin: 0;
+    color: var(--vui-color-text-muted);
+    font-size: var(--vui-font-size-small);
+  }
+  .vui-tool-result-value {
+    font-size: var(--vui-font-size-body-lg);
+    line-height: var(--vui-font-line-height-normal);
+    overflow-wrap: anywhere;
+  }
+  .vui-tool-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--vui-space-3);
+  }
+  .vui-tool-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: var(--vui-space-4);
+    margin: 0;
+  }
+  .vui-tool-facts dd {
+    display: flex;
+    align-items: center;
+    gap: var(--vui-space-2);
+    margin: 0;
+    font-size: var(--vui-font-size-body-lg);
+    font-weight: 600;
+  }
+</style>

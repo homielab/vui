@@ -1,0 +1,41 @@
+---
+title: "Vietnamese đồng amount in words"
+description: "Type an amount of đồng and get it written in Vietnamese words, as invoices, contracts and bank forms in Vietnam require. Copy it with one button."
+---
+
+import Tool from '../../../../components/Tool.astro'
+import MoneyTool from '../../../../tools/money-tool.tsx'
+
+Invoices, contracts, receipts and payment orders in Vietnam carry a line "Số tiền bằng chữ": the amount in words. Type the amount below; the words appear at once, in Vietnamese, and one button copies them.
+
+<Tool note="Worked out in your browser; the amount you type is not sent anywhere.">
+  <MoneyTool client:load lang="en" />
+</Tool>
+
+## How the words are made
+
+The number is split into groups of three digits from the right (units, nghìn for thousands, triệu for millions, tỷ for billions). Each group is read and the groups are joined; the first letter is a capital and the line ends in "đồng":
+
+- **Linh or lẻ:** when the tens digit is 0 and the units digit is not, the word "linh" (the North, the default) or "lẻ" (the South) goes between: 105 is "một trăm linh năm" or "một trăm lẻ năm". Both are correct; choose by where the paper is used.
+- **Mốt, tư, lăm:** after a tens digit of two or more, 1 is read "mốt" (21: hai mươi mốt) and 4 is read "tư" (24: hai mươi tư); after any tens digit, 5 is read "lăm" (15: mười lăm, 55: năm mươi lăm).
+- **Không trăm:** a group that follows another is read in full, hundreds included: 1,005 is "một nghìn không trăm linh năm". A group of zeros is left out: 2,000,005,000 is "hai tỷ không trăm linh năm nghìn".
+- **From tỷ up,** the word "tỷ" repeats for every nine digits.
+
+The tool takes whole đồng, up to 15 digits. Some papers end the line with "chẵn" or "./."; that is a habit of presentation, and the tool does not add it.
+
+## Use it in your project
+
+The field above is Vietnam UI's [CurrencyInput](/en/components/currency-input/), open source under the MIT licence; the words come from the function `docSoTienVND`. The function works alone, with no dependencies:
+
+```sh
+npx shadcn add @vui/vnd
+```
+
+```ts
+import { docSoTienVND } from '@/lib/vnd'
+
+docSoTienVND(1005)                 // "Một nghìn không trăm linh năm đồng"
+docSoTienVND(105, { linh: 'lẻ' })  // "Một trăm lẻ năm đồng"
+```
+
+For the whole field, with grouped digits and the words under it: `npx shadcn add @vui/currency-input`; see [CurrencyInput](/en/components/currency-input/).

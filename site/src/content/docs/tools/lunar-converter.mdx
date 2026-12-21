@@ -1,0 +1,37 @@
+---
+title: "Đổi ngày âm sang dương, dương sang âm"
+description: "Đổi ngày dương lịch sang âm lịch Việt Nam và ngược lại, từ năm 1900 tới 2100, có tháng nhuận và tên năm can chi. Chạy ngay trong trình duyệt."
+---
+
+import Tool from '../../../components/Tool.astro'
+import LunarTool from '../../../tools/lunar-tool.tsx'
+
+Chọn một ngày dương lịch để xem ngày âm, hoặc chọn ngày, tháng, năm âm lịch để xem ngày dương. Hai phía luôn khớp nhau: đổi bên nào thì bên kia đổi theo. Công cụ mở ra ở ngày hôm nay.
+
+<Tool note="Tính trong trình duyệt của bạn theo giờ Việt Nam (UTC+7); không có gì được gửi đi.">
+  <LunarTool client:load lang="vi" />
+</Tool>
+
+## Cách tính
+
+- **Tháng âm bắt đầu ở ngày sóc**, ngày Mặt Trăng nằm giữa Trái Đất và Mặt Trời. Thời điểm sóc tính bằng thiên văn rồi đổi sang giờ Việt Nam (UTC+7, kinh tuyến 105° Đông): sóc rơi vào ngày nào theo giờ ấy thì ngày ấy là mồng một. Vì vậy tháng âm có 29 hoặc 30 ngày, không cố định.
+- **Tháng nhuận** là tháng không có trung khí (một trong 12 điểm chia đều đường đi của Mặt Trời trong năm) trong năm âm lịch có 13 tháng. Tháng nhuận mang số của tháng trước nó: sau tháng 6 là tháng 6 nhuận. Năm không có tháng nhuận mà chọn "Tháng nhuận" thì công cụ báo ngày ấy không tồn tại và nói năm đó nhuận tháng mấy.
+- **Lịch Việt Nam khác lịch Trung Quốc ở múi giờ.** Trung Quốc tính theo UTC+8, nên khi điểm sóc rơi sát nửa đêm, hai lịch lệch nhau một ngày, có khi một tháng. Năm 1985 Việt Nam đón Tết Ất Sửu ngày 21/1, Trung Quốc ngày 20/2. Công cụ này tính theo lịch Việt Nam.
+- **Phạm vi:** năm 1900 tới 2100. Thuật toán của Hồ Ngọc Đức (theo các công thức thiên văn của Jean Meeus), [mô tả đầy đủ ở đây](https://www.informatik.uni-leipzig.de/~duc/amlich/calrules.html).
+- Tên năm đi kèm (Bính Ngọ, Đinh Mùi…) là năm can chi; xem [Tra can chi, con giáp](/tools/can-chi/).
+
+## Dùng trong dự án của bạn
+
+Công cụ trên là mẫu ghép sẵn `LunarConverter` của Vietnam UI, mã nguồn mở, giấy phép MIT. Thêm vào dự án React:
+
+```sh
+npx shadcn add @vui/lunar-converter
+```
+
+```tsx
+import { LunarConverter } from '@/components/lunar-converter'
+
+<LunarConverter onValueChange={(date) => setDate(date)} />
+```
+
+Chỉ cần hàm tính, không cần giao diện: `npx shadcn add @vui/lunar` rồi gọi `toLunar` và `fromLunar`. Chi tiết, bản HTML thuần và các mẫu cùng họ (thẻ Tuổi, thẻ Ngày giỗ) ở trang [Mẫu âm lịch](/lunar-blocks/#đổi-ngày-dương-ngày-âm); lịch tháng có ngày âm ở [Calendar](/components/calendar/).
