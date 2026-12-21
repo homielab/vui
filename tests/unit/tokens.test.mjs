@@ -381,3 +381,39 @@ test('print stays light: the dark tokens apply on screen only', async () => {
   const outside = css.replace(/@media[^{]*\{(?:[^{}]*\{[^}]*\})*\s*\}/g, '')
   assert.doesNotMatch(outside, /\[data-theme='dark'\]/)
 })
+
+test('CSS font-size tokens use rem matching dist/tokens.json px values (16px base)', async () => {
+  const css = await readFile(new URL('../../dist/tokens.css', import.meta.url), 'utf8')
+  const entries = Object.entries(light).filter(([name]) => name.startsWith('vui-font-size-'))
+  assert.ok(entries.length >= 8)
+  for (const [name, pxVal] of entries) {
+    assert.match(pxVal, /^\d+(?:\.\d+)?px$/, `tokens.json keeps px for ${name}`)
+    const want = `${Number.parseFloat(pxVal) / 16}rem`
+    assert.ok(css.includes(`--${name}: ${want};`), `tokens.css should have --${name}: ${want}`)
+  }
+  const dir = new URL('../../src/css/components/', import.meta.url)
+  for (const file of await readdir(dir)) {
+    const src = (await readFile(new URL(file, dir), 'utf8')).replace(/\/\*[\s\S]*?\*\//g, '')
+    assert.deepEqual(src.match(/font-size:\s*[^;}]*\b\d+(?:\.\d+)?px\b/g) ?? [], [], file)
+  }
+})
+
+test('merit card: title and name reach 4.5:1 on the paper and on its sunburst rays', async () => {
+  const css = await readFile(new URL('../../src/css/components/merit-card.css', import.meta.url), 'utf8')
+  const tones = [...css.matchAll(/--vui-merit-tone:\s*var\(--vui-color-([\w-]+)\)/g)].map((m) => m[1])
+  const rays = [...css.matchAll(/--vui-merit-ray:\s*var\(--vui-color-([\w-]+)\)/g)].map((m) => m[1])
+  assert.equal(tones.length, 2)
+  assert.equal(rays.length, 2)
+  const paper = light['vui-color-then-50']
+  const mix = (a, b, p) => {
+    const parse = (h) => [0, 2, 4].map((i) => parseInt(h.slice(1 + i, 3 + i), 16))
+    const [pa, pb] = [parse(a), parse(b)]
+    return '#' + pa.map((x, i) => Math.round(x * p + pb[i] * (1 - p)).toString(16).padStart(2, '0')).join('')
+  }
+  for (let i = 0; i < tones.length; i++) {
+    const fg = light[`vui-color-${tones[i]}`]
+    const ray = mix(light[`vui-color-${rays[i]}`], paper, 0.6)
+    assert.ok(contrast(fg, paper) >= 4.5, `${tones[i]} on then-50: ${contrast(fg, paper).toFixed(2)}`)
+    assert.ok(contrast(fg, ray) >= 4.5, `${tones[i]} on ${rays[i]} ray: ${contrast(fg, ray).toFixed(2)}`)
+  }
+})

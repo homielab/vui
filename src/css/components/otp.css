@@ -56,11 +56,11 @@
   .vui-otp-input:focus {
     outline: none;
   }
-  /* Focus: every box takes the focus edge, like an input */
+  /* Focus: every box takes the focus edge, inset so overflow: clip never cuts it */
   .vui-otp:has(> .vui-otp-input:focus-visible) > .vui-otp-cells > * {
     border-color: var(--vui-color-focus);
     outline: 2px solid var(--vui-color-focus);
-    outline-offset: 0;
+    outline-offset: -2px;
   }
   .vui-otp:has(> .vui-otp-input:is([aria-invalid='true'], :user-invalid)) > .vui-otp-cells > *,
   .vui-field[data-invalid] .vui-otp-cells > * {

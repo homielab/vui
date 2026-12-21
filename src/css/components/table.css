@@ -197,8 +197,26 @@
       inset 0 -1px 0 var(--vui-color-border-strong),
       inset -1px 0 0 var(--vui-color-border-default);
   }
+  .vui-table[data-sticky~='column'][data-sticky~='header'] thead tr > :is(:first-child:not(.vui-table-select), .vui-table-select:first-child + *):dir(rtl) {
+    box-shadow:
+      inset 0 -1px 0 var(--vui-color-border-strong),
+      inset 1px 0 0 var(--vui-color-border-default);
+  }
   .vui-table[data-sticky~='column'] tbody tr[data-selected] > :first-child {
     box-shadow: inset 3px 0 0 var(--vui-color-primary-default);
+  }
+  .vui-table[data-sticky~='column'] tbody tr[data-selected] > :first-child:dir(rtl) {
+    box-shadow: inset -3px 0 0 var(--vui-color-primary-default);
+  }
+  .vui-table[data-sticky~='column'] tbody tr[data-selected] > :first-child:not(.vui-table-select) {
+    box-shadow:
+      inset 3px 0 0 var(--vui-color-primary-default),
+      inset -1px 0 0 var(--vui-color-border-default);
+  }
+  .vui-table[data-sticky~='column'] tbody tr[data-selected] > :first-child:not(.vui-table-select):dir(rtl) {
+    box-shadow:
+      inset -3px 0 0 var(--vui-color-primary-default),
+      inset 1px 0 0 var(--vui-color-border-default);
   }
   /* Nothing to show: one row with an Empty state across all columns */
   .vui-table-empty > td {
@@ -243,6 +261,9 @@
     }
     .vui-table tbody tr[data-selected] > :first-child {
       box-shadow: inset 4px 0 0 Highlight;
+    }
+    .vui-table tbody tr[data-selected] > :first-child:dir(rtl) {
+      box-shadow: inset -4px 0 0 Highlight;
     }
     .vui-table tbody tr[data-selected] {
       outline: 2px solid Highlight;

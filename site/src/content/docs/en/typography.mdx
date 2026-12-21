@@ -26,7 +26,7 @@ import Preview from '../../../components/Preview.astro'
 | `--vui-font-size-small` | 13px | captions, hints |
 | `--vui-font-size-label` | 12px | counts, marks without diacritics |
 
-Line height: `--vui-font-line-height-tight` (1.2) for headings, `normal` (1.6) for body, `relaxed` (1.7) for reading.
+In CSS `--vui-font-size-*` tokens emit `rem` (on a 16px root) so they follow the browser's default font size; JSON and native outputs keep pixel numbers. Line height: `--vui-font-line-height-tight` (1.2) for headings, `normal` (1.6) for body, `relaxed` (1.7) for reading.
 
 ## Vietnamese text
 

@@ -9,8 +9,10 @@
  * class on a VUI component (`vui-btn px-8`) wins without !important.
  *
  * Every key below uses a Tailwind namespace with the VUI token's own name
- * (rounded-md = --vui-radius-md, text-body = --vui-font-size-body), so
- * utilities and components share one scale. `inline` writes the --vui-*
+ * (text-body = --vui-font-size-body, h-control-md = --vui-size-control-md),
+ * so colour, type, shadow and control-height scales match components;
+ * rounded-sm/md/lg map the even --vui-radius-* scale while VUI components use
+ * the uneven eave corners --vui-mai-radius-*. `inline` writes the --vui-*
  * variable into each utility, so it follows the theme. `dark:` follows
  * <html data-theme="dark">, and stops inside a data-theme="light" region.
  *

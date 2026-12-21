@@ -259,8 +259,7 @@
     background: var(--vui-color-primary-default);
     rotate: 12deg;
   }
-  .vui-tree[data-variant='pha-do'] .vui-tree-row:hover,
-  .vui-tree[data-variant='pha-do']:not([role='tree']) span.vui-tree-row:hover {
+  .vui-tree[data-variant='pha-do'] .vui-tree-row:hover {
     background: var(--vui-color-bg-fill);
   }
   .vui-tree[data-variant='pha-do']:not([role='tree']) span.vui-tree-row:hover {

@@ -6,7 +6,7 @@
          <span class="vui-step-hint">Chi trưởng</span></span></li>
        <li class="vui-step" aria-current="step">…</li>
        <li class="vui-step">…</li></ol>
-     data-status="done" | "error"; the current step has aria-current="step" (an error on it: both); the rest are not
+     data-status="done" | "danger"; the current step has aria-current="step" (an error on it: both); the rest are not
      reached yet. data-orientation="vertical" lists them top to bottom.
      data-variant="bac-thang": the steps climb like terraces, each standing on its own plot,
      bare earth until it is reached, flooded while it is worked, planted with rows of rice when done. */

@@ -32,7 +32,7 @@ A button for one action. One cinnabar primary per screen.
 - `secondary`: `border-strong` outline. `quiet`: cinnabar text, no fill. `accent`: gold, for upgrades and precious things.
 - `danger`: outlined in fired brick, always behind a confirmation.
 - `data-icon`: square, icon only, `aria-label` required.
-- Labels start with a verb, sentence case: “Save changes”.
+- Labels start with a verb, sentence case: “Save changes”. Long labels wrap onto a second line on narrow screens instead of overflowing.
 - `md` is at least 40px tall, `sm` 32px, `lg` 48px. On touch screens use `lg`, or keep a 44px target with padding.
 - Busy: `aria-busy="true"` and `aria-disabled="true"` (not `disabled`, so the button keeps focus), with a `.vui-spinner` inside. Browsers still fire click on an `aria-disabled` button: your code must ignore it. The React `Button` does that itself when `loading` or `aria-disabled` is set.
 - Off for good: `disabled`. For a link that looks like a button: drop the `href`, add `role="link"` and `aria-disabled="true"`.

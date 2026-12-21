@@ -32,7 +32,7 @@ Nút cho một hành động. Một nút chính đỏ son mỗi màn hình.
 - `secondary`: viền `border-strong`. `quiet`: chữ đỏ son, không nền. `accent`: nền vàng cho nâng cấp, điều quý.
 - `danger`: nút viền màu gạch nung, luôn kèm hộp xác nhận.
 - `data-icon`: nút vuông chỉ có icon, bắt buộc `aria-label`.
-- Chữ trên nút bắt đầu bằng động từ, viết hoa chữ đầu: “Lưu thay đổi”.
+- Chữ trên nút bắt đầu bằng động từ, viết hoa chữ đầu: “Lưu thay đổi”. Nhãn dài tự xuống dòng trên màn hình hẹp thay vì tràn ngang.
 - Cỡ `md` cao tối thiểu 40px, `sm` 32px, `lg` 48px. Trên màn hình cảm ứng dùng `lg`, hoặc giữ vùng chạm 44px bằng khoảng đệm.
 - Đang xử lý: `aria-busy="true"` và `aria-disabled="true"` (không dùng `disabled`, để nút giữ focus), kèm một `.vui-spinner` trong nút. Trình duyệt vẫn phát sự kiện click trên nút `aria-disabled`: mã của bạn phải bỏ qua nó. `Button` của React tự làm việc này khi có `loading` hoặc `aria-disabled`.
 - Tắt hẳn: `disabled`. Với liên kết trông như nút: bỏ `href`, thêm `role="link"` và `aria-disabled="true"`.

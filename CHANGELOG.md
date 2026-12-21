@@ -19,6 +19,7 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 - Changed: `fromLunar` returns `null` for a lunar day that does not exist (the 30th of a 29-day month, month 13, a 31st) instead of a nearby date.
 - Fixed: the docs name tokens that exist, list every component in the AI skill, give each photo's licence, document `render` in props tables, and `/llms-full.txt` shows screen examples as HTML instead of source code.
 - Changed: the README screenshot shows the components as they look now, in both themes.
+- Fixed: CSS font-size tokens now emit `rem` so text follows the browser's default font size; OTP focus rings are no longer clipped; Button labels wrap on narrow screens; ScrollArea bars show while focused and on touch screens; MeritCard names reach 4.5:1 contrast at every width; Lịch bloc text stays at least 13px and menu Kbd keys at least 12px; Command's search beam thickens on focus; Table sticky/selected shadows and Hover 3D tilt mirror cleanly under right-to-left layouts.
 
 ## 0.7.0 - 2026-12-21
 

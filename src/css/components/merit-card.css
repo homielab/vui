@@ -5,7 +5,7 @@
      Fonts: Oswald (title), Great Vibes (name), Nunito (praise), all with Vietnamese;
      load them yourself (see the docs). Without them the card falls back to vui's fonts. */
   .vui-merit {
-    --vui-merit-tone: var(--vui-color-vang-500);
+    --vui-merit-tone: var(--vui-color-vang-700);
     --vui-merit-frame: var(--vui-color-vang-300);
     --vui-merit-ray: var(--vui-color-vang-100);
     --vui-merit-font-title: 'Oswald', 'Arial Narrow', var(--vui-font-family-sans);
@@ -18,7 +18,7 @@
     color-scheme: light;
   }
   .vui-merit[data-tone='sen'] {
-    --vui-merit-tone: var(--vui-color-sen-600);
+    --vui-merit-tone: var(--vui-color-sen-700);
     --vui-merit-frame: var(--vui-color-sen-400);
     --vui-merit-ray: var(--vui-color-sen-100);
   }

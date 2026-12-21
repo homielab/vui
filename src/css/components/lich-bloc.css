@@ -52,7 +52,7 @@
     padding: 3.5cqi 7cqi 6cqi;
     background: var(--vui-color-primary-default);
     color: var(--vui-color-primary-on);
-    font-size: max(0.75rem, 6cqi);
+    font-size: max(var(--vui-font-size-small), 6cqi);
     font-weight: var(--vui-font-weight-semibold);
     line-height: 1.3;
     letter-spacing: 0.04em;
@@ -74,7 +74,7 @@
     color: var(--vui-color-primary-default);
   }
   .vui-lich-bloc-weekday {
-    font-size: max(0.8125rem, 7.5cqi);
+    font-size: max(var(--vui-font-size-small), 7.5cqi);
     font-weight: var(--vui-font-weight-semibold);
     line-height: 1.3;
     letter-spacing: 0.06em;
@@ -82,7 +82,7 @@
   }
   .vui-lich-bloc-holiday {
     padding-inline: 6cqi;
-    font-size: max(0.75rem, 5.5cqi);
+    font-size: max(var(--vui-font-size-small), 5.5cqi);
     font-weight: var(--vui-font-weight-semibold);
     line-height: 1.35;
   }
@@ -96,7 +96,7 @@
     margin-block-start: 4cqi;
     padding-block-start: 4cqi;
     border-block-start: 1px solid var(--vui-color-border-default);
-    font-size: max(0.75rem, 5cqi);
+    font-size: max(var(--vui-font-size-small), 5cqi);
     line-height: 1.4;
     text-align: start;
   }
@@ -127,7 +127,7 @@
   .vui-lich-bloc-term {
     margin-block-start: 3cqi;
     padding-inline: 6cqi;
-    font-size: max(0.75rem, 5cqi);
+    font-size: max(var(--vui-font-size-small), 5cqi);
     font-weight: var(--vui-font-weight-semibold);
     line-height: 1.4;
   }

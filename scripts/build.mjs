@@ -80,9 +80,16 @@ const darkVars = body(dark.css['semantic.css'])
 const lightBlock = lightVars.replaceAll('\n  ', '\n    ')
 const darkBlock = darkVars.replaceAll('\n  ', '\n    ')
 
+// Font sizes in CSS use rem (16px base) so browser text-size settings scale them;
+// tokens.json and native outputs (SwiftUI pt, Android sp, JS, Figma) keep px numbers.
+const primitiveCss = light.css['primitive.css'].replace(
+  /(--vui-font-size-[a-z0-9-]+:\s*)(\d+(?:\.\d+)?)px;/g,
+  (_, prop, n) => `${prop}${Number(n) / 16}rem;`
+)
+
 const tokensCss = `${banner}/* Generated from src/tokens/ by scripts/build.mjs. Do not edit. */
 
-${light.css['primitive.css']}
+${primitiveCss}
 
 :root,
 [data-theme='light'] {

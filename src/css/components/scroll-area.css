@@ -50,9 +50,16 @@
     block-size: 10px;
     box-sizing: border-box;
   }
-  /* Shown while there is something to scroll and the pointer is on it, or it is scrolling */
-  .vui-scroll-area-bar:is([data-hovering], [data-scrolling]) {
+  /* Shown while the pointer is on it, while scrolling, or while keyboard focus is inside */
+  .vui-scroll-area-bar:is([data-hovering], [data-scrolling]),
+  .vui-scroll-area:focus-within > .vui-scroll-area-bar {
     opacity: 1;
+  }
+  /* Touch screens have no hover: keep the bars visible whenever the box overflows */
+  @media (hover: none) {
+    .vui-scroll-area-bar {
+      opacity: 1;
+    }
   }
   .vui-scroll-area-thumb {
     flex: 1;

@@ -9,8 +9,9 @@
     justify-content: center;
     gap: var(--vui-space-2);
     box-sizing: border-box;
+    max-inline-size: 100%;
     min-block-size: var(--vui-size-control-md);
-    padding-block: 0;
+    padding-block: var(--vui-space-2);
     padding-inline: var(--vui-space-4);
     /* The transparent border becomes the button's outline in forced colours */
     border: 1px solid transparent;
@@ -20,17 +21,19 @@
     font: inherit;
     font-size: var(--vui-font-size-body);
     font-weight: var(--vui-font-weight-semibold);
-    line-height: 1;
+    line-height: 1.25;
+    text-align: center;
+    white-space: normal;
     cursor: pointer;
     text-decoration: none;
     transition:
       background-color var(--vui-duration-fast) ease,
       border-color var(--vui-duration-fast) ease,
       color var(--vui-duration-fast) ease;
-    white-space: nowrap;
   }
   .vui-btn:where([data-size='sm']) {
     min-block-size: var(--vui-size-control-sm);
+    padding-block: var(--vui-space-1);
     padding-inline: var(--vui-space-3);
     border-radius: var(--vui-mai-radius-sm);
     font-size: var(--vui-font-size-small);
@@ -92,7 +95,10 @@
   /* Icon-only: data-icon, square; give it an aria-label */
   .vui-btn:where([data-icon]) {
     inline-size: var(--vui-size-control-md);
-    padding-inline: 0;
+    padding: 0;
+  }
+  .vui-btn > svg {
+    flex: none;
   }
   .vui-btn[data-icon]:where([data-size='sm']) {
     inline-size: var(--vui-size-control-sm);
