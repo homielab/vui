@@ -1,0 +1,6 @@
+/* Layer order first, so Tailwind classes win over vui */
+@layer theme, base, vui, components, utilities;
+@import 'tailwindcss';
+@import '@homielab/vui/vui.css';
+@import '@homielab/vui/patterns.css';
+@import '@homielab/vui/tailwind.css';

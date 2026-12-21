@@ -59,6 +59,8 @@ npx shadcn add @vui/button @vui/seal @vui/lotus @vui/theme-toggle
 
 Set up the `@vui` registry, fonts and the no-flash theme script in the [installation guide](https://vui.homielab.com/en/getting-started/).
 
+To try it at once: three [starter projects](https://vui.homielab.com/en/examples/) that run as they are, copied with one command or opened in StackBlitz: [Vite + React](examples/vite-react), [Next.js](examples/nextjs), [plain HTML](examples/html).
+
 ## What's inside
 
 | | |
@@ -87,6 +89,7 @@ vui/
 │   ├── lotus/         geometry of the lotus
 │   └── themes/        editor and terminal colour mapping
 ├── registry/          React components (shadcn registry source)
+├── examples/          starter projects that run at once: Vite + React, Next.js, plain HTML
 ├── site/              documentation (Astro Starlight, vi + en)
 ├── themes/            generated VS Code extension, Zed and terminal themes
 ├── skills/vui/        AI skill

@@ -1,0 +1,53 @@
+---
+title: "Starter projects"
+description: "Three Vietnam UI starter projects that run at once: Vite + React, Next.js and plain HTML. Copy one with a single command or open it in StackBlitz."
+---
+
+Three smallest working projects, so you can try Vietnam UI in a minute. All three show the same screen: a class sign-up form with a name field, a birthday with the lunar calendar, a fee written out in words, a primary button, a theme toggle and one lotus.
+
+Copy one with the command below (you need [Bun](https://bun.sh)), or open it in the browser with StackBlitz. The source is in [`examples/`](https://github.com/homielab/vui/tree/main/examples) in the repository.
+
+## Vite + React
+
+React 19, Tailwind CSS v4 and components from the `@vui` registry. The component code is already in `src/components/ui/` for you to edit; add more with `bunx shadcn add @vui/<name>`.
+
+```sh
+bunx degit homielab/vui/examples/vite-react my-app
+cd my-app
+bun install
+bun run dev
+```
+
+<p><a class="vui-btn" data-variant="secondary" href="https://stackblitz.com/github/homielab/vui/tree/main/examples/vite-react">Open in StackBlitz<span class="vui-sr-only">: Vite + React</span></a></p>
+
+## Next.js
+
+The App Router, fonts through `next/font`, and the theme script in `<head>`, so the page never flashes the wrong theme on load. The form is a client component; the rest renders on the server.
+
+```sh
+bunx degit homielab/vui/examples/nextjs my-app
+cd my-app
+bun install
+bun run dev
+```
+
+<p><a class="vui-btn" data-variant="secondary" href="https://stackblitz.com/github/homielab/vui/tree/main/examples/nextjs">Open in StackBlitz<span class="vui-sr-only">: Next.js</span></a></p>
+
+## Plain HTML
+
+One `index.html`, no framework: `vui.css` comes from a CDN, with a few lines of script for the theme toggle and the amount field. The birthday uses the browser's `<input type="date">`, because the lunar calendar needs the React component.
+
+```sh
+bunx degit homielab/vui/examples/html my-app
+cd my-app
+bun install
+bun run dev
+```
+
+<p><a class="vui-btn" data-variant="secondary" href="https://stackblitz.com/github/homielab/vui/tree/main/examples/html">Open in StackBlitz<span class="vui-sr-only">: Plain HTML</span></a></p>
+
+## Next
+
+- [Install](/en/getting-started/) Vietnam UI in a project you already have.
+- Registry setup and the list of components: [React](/en/react/).
+- The no-flash script and Next.js: [Light and dark](/en/theming/).

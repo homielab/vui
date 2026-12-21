@@ -59,6 +59,8 @@ npx shadcn add @vui/button @vui/seal @vui/lotus @vui/theme-toggle
 
 Cấu hình registry `@vui`, font và script chống nháy theme: xem [hướng dẫn cài đặt](https://vui.homielab.com/getting-started/).
 
+Muốn thử ngay: ba [dự án mẫu](https://vui.homielab.com/examples/) chạy được, chép về bằng một lệnh hoặc mở trong StackBlitz: [Vite + React](examples/vite-react), [Next.js](examples/nextjs), [HTML thuần](examples/html).
+
 ## Gồm những gì
 
 | | |
@@ -87,6 +89,7 @@ vui/
 │   ├── lotus/         hình học hoa sen
 │   └── themes/        ánh xạ màu cho editor và terminal
 ├── registry/          component React (nguồn registry shadcn)
+├── examples/          dự án mẫu chạy ngay: Vite + React, Next.js, HTML thuần
 ├── site/              trang tài liệu (Astro Starlight, vi + en)
 ├── themes/            extension VS Code, theme Zed và terminal (sinh tự động)
 ├── skills/vui/        skill cho AI

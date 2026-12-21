@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vietnam UI · HTML</title>
+    <script>
+      ;(function () {
+        try {
+          var t = localStorage.getItem('vui-theme')
+          if (t !== 'light' && t !== 'dark') {
+            t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          }
+          document.documentElement.dataset.theme = t
+        } catch (e) {}
+      })()
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400..900&family=Be+Vietnam+Pro:wght@400;600&display=swap" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@homielab/vui@0.5/dist/vui.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@homielab/vui@0.5/dist/patterns.css" />
+    <style>
+      :root {
+        --vui-font-family-sans: 'Be Vietnam Pro', system-ui, sans-serif;
+        --vui-font-family-display: 'Alegreya', Georgia, serif;
+      }
+      .page {
+        position: relative;
+        min-height: 100dvh;
+        overflow: hidden;
+      }
+      .page > .vui-lotus {
+        position: absolute;
+        right: -192px;
+        bottom: -192px;
+        width: 560px;
+        pointer-events: none;
+      }
+      .content {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: var(--vui-space-6);
+        max-width: 28rem;
+        margin: 0 auto;
+        padding: var(--vui-space-6) var(--vui-space-4);
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--vui-space-4);
+      }
+      h1 {
+        margin: 0;
+        font-size: var(--vui-font-size-title);
+      }
+      form.vui-card-body {
+        gap: var(--vui-space-4);
+      }
+      form .vui-btn {
+        align-self: flex-start;
+      }
+      [role='status'] {
+        margin: 0;
+        color: var(--vui-color-text-muted);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <!-- dist/lotus.svg, inline so it follows the theme -->
+      <svg class="vui-lotus" aria-hidden="true" focusable="false" viewBox="-420 -420 840 840"><path d="M0 -80C48 -89.9 100.8 -179 88.32 -264.8C76.8 -337.4 28.8 -377 0 -410C-28.8 -377 -76.8 -337.4 -88.32 -264.8C-100.8 -179 -48 -89.9 0 -80ZM56.57 -56.57C97.51 -29.63 197.85 -55.3 249.69 -124.79C292.88 -184.27 286.94 -246.21 289.91 -289.91C246.21 -286.94 184.27 -292.88 124.79 -249.69C55.3 -197.85 29.63 -97.51 56.57 -56.57ZM80 0C89.9 48 179 100.8 264.8 88.32C337.4 76.8 377 28.8 410 0C377 -28.8 337.4 -76.8 264.8 -88.32C179 -100.8 89.9 -48 80 0ZM56.57 56.57C29.63 97.51 55.3 197.85 124.79 249.69C184.27 292.88 246.21 286.94 289.91 289.91C286.94 246.21 292.88 184.27 249.69 124.79C197.85 55.3 97.51 29.63 56.57 56.57ZM0 80C-48 89.9 -100.8 179 -88.32 264.8C-76.8 337.4 -28.8 377 0 410C28.8 377 76.8 337.4 88.32 264.8C100.8 179 48 89.9 0 80ZM-56.57 56.57C-97.51 29.63 -197.85 55.3 -249.69 124.79C-292.88 184.27 -286.94 246.21 -289.91 289.91C-246.21 286.94 -184.27 292.88 -124.79 249.69C-55.3 197.85 -29.63 97.51 -56.57 56.57ZM-80 0C-89.9 -48 -179 -100.8 -264.8 -88.32C-337.4 -76.8 -377 -28.8 -410 0C-377 28.8 -337.4 76.8 -264.8 88.32C-179 100.8 -89.9 48 -80 0ZM-56.57 -56.57C-29.63 -97.51 -55.3 -197.85 -124.79 -249.69C-184.27 -292.88 -246.21 -286.94 -289.91 -289.91C-286.94 -246.21 -292.88 -184.27 -249.69 -124.79C-197.85 -55.3 -97.51 -29.63 -56.57 -56.57Z" fill="var(--vui-lotus-ground, #e4e9df)"/><path d="M0 -80C48 -89.9 100.8 -179 88.32 -264.8C76.8 -337.4 28.8 -377 0 -410C-28.8 -377 -76.8 -337.4 -88.32 -264.8C-100.8 -179 -48 -89.9 0 -80ZM56.57 -56.57C97.51 -29.63 197.85 -55.3 249.69 -124.79C292.88 -184.27 286.94 -246.21 289.91 -289.91C246.21 -286.94 184.27 -292.88 124.79 -249.69C55.3 -197.85 29.63 -97.51 56.57 -56.57ZM80 0C89.9 48 179 100.8 264.8 88.32C337.4 76.8 377 28.8 410 0C377 -28.8 337.4 -76.8 264.8 -88.32C179 -100.8 89.9 -48 80 0ZM56.57 56.57C29.63 97.51 55.3 197.85 124.79 249.69C184.27 292.88 246.21 286.94 289.91 289.91C286.94 246.21 292.88 184.27 249.69 124.79C197.85 55.3 97.51 29.63 56.57 56.57ZM0 80C-48 89.9 -100.8 179 -88.32 264.8C-76.8 337.4 -28.8 377 0 410C28.8 377 76.8 337.4 88.32 264.8C100.8 179 48 89.9 0 80ZM-56.57 56.57C-97.51 29.63 -197.85 55.3 -249.69 124.79C-292.88 184.27 -286.94 246.21 -289.91 289.91C-246.21 286.94 -184.27 292.88 -124.79 249.69C-55.3 197.85 -29.63 97.51 -56.57 56.57ZM-80 0C-89.9 -48 -179 -100.8 -264.8 -88.32C-337.4 -76.8 -377 -28.8 -410 0C-377 28.8 -337.4 76.8 -264.8 88.32C-179 100.8 -89.9 48 -80 0ZM-56.57 -56.57C-29.63 -97.51 -55.3 -197.85 -124.79 -249.69C-184.27 -292.88 -246.21 -286.94 -289.91 -289.91C-286.94 -246.21 -292.88 -184.27 -249.69 -124.79C-197.85 -55.3 -97.51 -29.63 -56.57 -56.57Z" fill="var(--vui-lotus-ink, #a8231a)" fill-opacity=".1" stroke="var(--vui-lotus-ink, #a8231a)" stroke-width="3" stroke-linejoin="round"/><path d="M0 -119.6L0 -363.8M11.52 -132.8Q59.52 -245 28.8 -344M-11.52 -132.8Q-59.52 -245 -28.8 -344M84.57 -84.57L257.25 -257.25M102.05 -85.76Q215.33 -131.15 263.61 -222.88M85.76 -102.05Q131.15 -215.33 222.88 -263.61M119.6 0L363.8 0M132.8 11.52Q245 59.52 344 28.8M132.8 -11.52Q245 -59.52 344 -28.8M84.57 84.57L257.25 257.25M85.76 102.05Q131.15 215.33 222.88 263.61M102.05 85.76Q215.33 131.15 263.61 222.88M0 119.6L0 363.8M-11.52 132.8Q-59.52 245 -28.8 344M11.52 132.8Q59.52 245 28.8 344M-84.57 84.57L-257.25 257.25M-102.05 85.76Q-215.33 131.15 -263.61 222.88M-85.76 102.05Q-131.15 215.33 -222.88 263.61M-119.6 0L-363.8 0M-132.8 -11.52Q-245 -59.52 -344 -28.8M-132.8 11.52Q-245 59.52 -344 28.8M-84.57 -84.57L-257.25 -257.25M-85.76 -102.05Q-131.15 -215.33 -222.88 -263.61M-102.05 -85.76Q-215.33 -131.15 -263.61 -222.88" fill="none" stroke="var(--vui-lotus-ink, #a8231a)" stroke-width="1.6" stroke-linecap="round" stroke-opacity=".7"/><path d="M30.61 -73.91C70.44 -65.53 136.92 -111.06 152.19 -175.09C164.37 -229.58 138.89 -272.6 126.29 -304.88C94.55 -290.97 46.11 -278.56 16.19 -231.42C-18.29 -175.35 -3.47 -96.15 30.61 -73.91ZM73.91 -30.61C96.15 3.47 175.35 18.29 231.42 -16.19C278.56 -46.11 290.97 -94.55 304.88 -126.29C272.6 -138.89 229.58 -164.37 175.09 -152.19C111.06 -136.92 65.53 -70.44 73.91 -30.61ZM73.91 30.61C65.53 70.44 111.06 136.92 175.09 152.19C229.58 164.37 272.6 138.89 304.88 126.29C290.97 94.55 278.56 46.11 231.42 16.19C175.35 -18.29 96.15 -3.47 73.91 30.61ZM30.61 73.91C-3.47 96.15 -18.29 175.35 16.19 231.42C46.11 278.56 94.55 290.97 126.29 304.88C138.89 272.6 164.37 229.58 152.19 175.09C136.92 111.06 70.44 65.53 30.61 73.91ZM-30.61 73.91C-70.44 65.53 -136.92 111.06 -152.19 175.09C-164.37 229.58 -138.89 272.6 -126.29 304.88C-94.55 290.97 -46.11 278.56 -16.19 231.42C18.29 175.35 3.47 96.15 -30.61 73.91ZM-73.91 30.61C-96.15 -3.47 -175.35 -18.29 -231.42 16.19C-278.56 46.11 -290.97 94.55 -304.88 126.29C-272.6 138.89 -229.58 164.37 -175.09 152.19C-111.06 136.92 -65.53 70.44 -73.91 30.61ZM-73.91 -30.61C-65.53 -70.44 -111.06 -136.92 -175.09 -152.19C-229.58 -164.37 -272.6 -138.89 -304.88 -126.29C-290.97 -94.55 -278.56 -46.11 -231.42 -16.19C-175.35 18.29 -96.15 3.47 -73.91 -30.61ZM-30.61 -73.91C3.47 -96.15 18.29 -175.35 -16.19 -231.42C-46.11 -278.56 -94.55 -290.97 -126.29 -304.88C-138.89 -272.6 -164.37 -229.58 -152.19 -175.09C-136.92 -111.06 -70.44 -65.53 -30.61 -73.91Z" fill="var(--vui-lotus-ground, #e4e9df)"/><path d="M30.61 -73.91C70.44 -65.53 136.92 -111.06 152.19 -175.09C164.37 -229.58 138.89 -272.6 126.29 -304.88C94.55 -290.97 46.11 -278.56 16.19 -231.42C-18.29 -175.35 -3.47 -96.15 30.61 -73.91ZM73.91 -30.61C96.15 3.47 175.35 18.29 231.42 -16.19C278.56 -46.11 290.97 -94.55 304.88 -126.29C272.6 -138.89 229.58 -164.37 175.09 -152.19C111.06 -136.92 65.53 -70.44 73.91 -30.61ZM73.91 30.61C65.53 70.44 111.06 136.92 175.09 152.19C229.58 164.37 272.6 138.89 304.88 126.29C290.97 94.55 278.56 46.11 231.42 16.19C175.35 -18.29 96.15 -3.47 73.91 30.61ZM30.61 73.91C-3.47 96.15 -18.29 175.35 16.19 231.42C46.11 278.56 94.55 290.97 126.29 304.88C138.89 272.6 164.37 229.58 152.19 175.09C136.92 111.06 70.44 65.53 30.61 73.91ZM-30.61 73.91C-70.44 65.53 -136.92 111.06 -152.19 175.09C-164.37 229.58 -138.89 272.6 -126.29 304.88C-94.55 290.97 -46.11 278.56 -16.19 231.42C18.29 175.35 3.47 96.15 -30.61 73.91ZM-73.91 30.61C-96.15 -3.47 -175.35 -18.29 -231.42 16.19C-278.56 46.11 -290.97 94.55 -304.88 126.29C-272.6 138.89 -229.58 164.37 -175.09 152.19C-111.06 136.92 -65.53 70.44 -73.91 30.61ZM-73.91 -30.61C-65.53 -70.44 -111.06 -136.92 -175.09 -152.19C-229.58 -164.37 -272.6 -138.89 -304.88 -126.29C-290.97 -94.55 -278.56 -46.11 -231.42 -16.19C-175.35 18.29 -96.15 3.47 -73.91 -30.61ZM-30.61 -73.91C3.47 -96.15 18.29 -175.35 -16.19 -231.42C-46.11 -278.56 -94.55 -290.97 -126.29 -304.88C-138.89 -272.6 -164.37 -229.58 -152.19 -175.09C-136.92 -111.06 -70.44 -65.53 -30.61 -73.91Z" fill="var(--vui-lotus-ink, #a8231a)" fill-opacity=".1" stroke="var(--vui-lotus-ink, #a8231a)" stroke-width="3" stroke-linejoin="round"/><path d="M42.1 -101.63L112.89 -272.54M54.79 -107.19Q124.27 -170.41 129.32 -249.5M37.05 -114.54Q32.63 -208.38 84.98 -267.87M101.63 -42.1L272.54 -112.89M114.54 -37.05Q208.38 -32.63 267.87 -84.98M107.19 -54.79Q170.41 -124.27 249.5 -129.32M101.63 42.1L272.54 112.89M107.19 54.79Q170.41 124.27 249.5 129.32M114.54 37.05Q208.38 32.63 267.87 84.98M42.1 101.63L112.89 272.54M37.05 114.54Q32.63 208.38 84.98 267.87M54.79 107.19Q124.27 170.41 129.32 249.5M-42.1 101.63L-112.89 272.54M-54.79 107.19Q-124.27 170.41 -129.32 249.5M-37.05 114.54Q-32.63 208.38 -84.98 267.87M-101.63 42.1L-272.54 112.89M-114.54 37.05Q-208.38 32.63 -267.87 84.98M-107.19 54.79Q-170.41 124.27 -249.5 129.32M-101.63 -42.1L-272.54 -112.89M-107.19 -54.79Q-170.41 -124.27 -249.5 -129.32M-114.54 -37.05Q-208.38 -32.63 -267.87 -84.98M-42.1 -101.63L-112.89 -272.54M-37.05 -114.54Q-32.63 -208.38 -84.98 -267.87M-54.79 -107.19Q-124.27 -170.41 -129.32 -249.5" fill="none" stroke="var(--vui-lotus-ink, #a8231a)" stroke-width="1.6" stroke-linecap="round" stroke-opacity=".7"/><path d="M0 -80C28 -84.68 58.8 -126.8 51.52 -167.36C44.8 -201.68 16.8 -220.4 0 -236C-16.8 -220.4 -44.8 -201.68 -51.52 -167.36C-58.8 -126.8 -28 -84.68 0 -80ZM56.57 -56.57C79.68 -40.08 131.24 -48.08 154.77 -81.91C174.29 -110.93 167.73 -143.97 166.88 -166.88C143.97 -167.73 110.93 -174.29 81.91 -154.77C48.08 -131.24 40.08 -79.68 56.57 -56.57ZM80 0C84.68 28 126.8 58.8 167.36 51.52C201.68 44.8 220.4 16.8 236 0C220.4 -16.8 201.68 -44.8 167.36 -51.52C126.8 -58.8 84.68 -28 80 0ZM56.57 56.57C40.08 79.68 48.08 131.24 81.91 154.77C110.93 174.29 143.97 167.73 166.88 166.88C167.73 143.97 174.29 110.93 154.77 81.91C131.24 48.08 79.68 40.08 56.57 56.57ZM0 80C-28 84.68 -58.8 126.8 -51.52 167.36C-44.8 201.68 -16.8 220.4 0 236C16.8 220.4 44.8 201.68 51.52 167.36C58.8 126.8 28 84.68 0 80ZM-56.57 56.57C-79.68 40.08 -131.24 48.08 -154.77 81.91C-174.29 110.93 -167.73 143.97 -166.88 166.88C-143.97 167.73 -110.93 174.29 -81.91 154.77C-48.08 131.24 -40.08 79.68 -56.57 56.57ZM-80 0C-84.68 -28 -126.8 -58.8 -167.36 -51.52C-201.68 -44.8 -220.4 -16.8 -236 0C-220.4 16.8 -201.68 44.8 -167.36 51.52C-126.8 58.8 -84.68 28 -80 0ZM-56.57 -56.57C-40.08 -79.68 -48.08 -131.24 -81.91 -154.77C-110.93 -174.29 -143.97 -167.73 -166.88 -166.88C-167.73 -143.97 -174.29 -110.93 -154.77 -81.91C-131.24 -48.08 -79.68 -40.08 -56.57 -56.57Z" fill="var(--vui-lotus-ground, #e4e9df)"/><path d="M0 -80C28 -84.68 58.8 -126.8 51.52 -167.36C44.8 -201.68 16.8 -220.4 0 -236C-16.8 -220.4 -44.8 -201.68 -51.52 -167.36C-58.8 -126.8 -28 -84.68 0 -80ZM56.57 -56.57C79.68 -40.08 131.24 -48.08 154.77 -81.91C174.29 -110.93 167.73 -143.97 166.88 -166.88C143.97 -167.73 110.93 -174.29 81.91 -154.77C48.08 -131.24 40.08 -79.68 56.57 -56.57ZM80 0C84.68 28 126.8 58.8 167.36 51.52C201.68 44.8 220.4 16.8 236 0C220.4 -16.8 201.68 -44.8 167.36 -51.52C126.8 -58.8 84.68 -28 80 0ZM56.57 56.57C40.08 79.68 48.08 131.24 81.91 154.77C110.93 174.29 143.97 167.73 166.88 166.88C167.73 143.97 174.29 110.93 154.77 81.91C131.24 48.08 79.68 40.08 56.57 56.57ZM0 80C-28 84.68 -58.8 126.8 -51.52 167.36C-44.8 201.68 -16.8 220.4 0 236C16.8 220.4 44.8 201.68 51.52 167.36C58.8 126.8 28 84.68 0 80ZM-56.57 56.57C-79.68 40.08 -131.24 48.08 -154.77 81.91C-174.29 110.93 -167.73 143.97 -166.88 166.88C-143.97 167.73 -110.93 174.29 -81.91 154.77C-48.08 131.24 -40.08 79.68 -56.57 56.57ZM-80 0C-84.68 -28 -126.8 -58.8 -167.36 -51.52C-201.68 -44.8 -220.4 -16.8 -236 0C-220.4 16.8 -201.68 44.8 -167.36 51.52C-126.8 58.8 -84.68 28 -80 0ZM-56.57 -56.57C-40.08 -79.68 -48.08 -131.24 -81.91 -154.77C-110.93 -174.29 -143.97 -167.73 -166.88 -166.88C-167.73 -143.97 -174.29 -110.93 -154.77 -81.91C-131.24 -48.08 -79.68 -40.08 -56.57 -56.57Z" fill="var(--vui-lotus-ink, #a8231a)" fill-opacity=".1" stroke="var(--vui-lotus-ink, #a8231a)" stroke-width="3" stroke-linejoin="round"/><path d="M0 -98.72L0 -214.16M6.72 -104.96Q34.72 -158 16.8 -204.8M-6.72 -104.96Q-34.72 -158 -16.8 -204.8M69.81 -69.81L151.43 -151.43M78.97 -69.47Q136.27 -87.17 156.69 -132.94M69.47 -78.97Q87.17 -136.27 132.94 -156.69M98.72 0L214.16 0M104.96 6.72Q158 34.72 204.8 16.8M104.96 -6.72Q158 -34.72 204.8 -16.8M69.81 69.81L151.43 151.43M69.47 78.97Q87.17 136.27 132.94 156.69M78.97 69.47Q136.27 87.17 156.69 132.94M0 98.72L0 214.16M-6.72 104.96Q-34.72 158 -16.8 204.8M6.72 104.96Q34.72 158 16.8 204.8M-69.81 69.81L-151.43 151.43M-78.97 69.47Q-136.27 87.17 -156.69 132.94M-69.47 78.97Q-87.17 136.27 -132.94 156.69M-98.72 0L-214.16 0M-104.96 -6.72Q-158 -34.72 -204.8 -16.8M-104.96 6.72Q-158 34.72 -204.8 16.8M-69.81 -69.81L-151.43 -151.43M-69.47 -78.97Q-87.17 -136.27 -132.94 -156.69M-78.97 -69.47Q-136.27 -87.17 -156.69 -132.94" fill="none" stroke="var(--vui-lotus-ink, #a8231a)" stroke-width="1.6" stroke-linecap="round" stroke-opacity=".7"/><path d="M-136 0a136 136 0 1 0 272 0a136 136 0 1 0 -272 0Z" fill="var(--vui-lotus-ground, #e4e9df)"/><path d="M0 -96L0 -124M12.53 -95.18L15.14 -115.01M24.85 -92.73L32.09 -119.77M36.74 -88.69L44.39 -107.17M48 -83.14L62 -107.39M58.44 -76.16L70.62 -92.03M67.88 -67.88L87.68 -87.68M76.16 -58.44L92.03 -70.62M83.14 -48L107.39 -62M88.69 -36.74L107.17 -44.39M92.73 -24.85L119.77 -32.09M95.18 -12.53L115.01 -15.14M96 0L124 0M95.18 12.53L115.01 15.14M92.73 24.85L119.77 32.09M88.69 36.74L107.17 44.39M83.14 48L107.39 62M76.16 58.44L92.03 70.62M67.88 67.88L87.68 87.68M58.44 76.16L70.62 92.03M48 83.14L62 107.39M36.74 88.69L44.39 107.17M24.85 92.73L32.09 119.77M12.53 95.18L15.14 115.01M0 96L0 124M-12.53 95.18L-15.14 115.01M-24.85 92.73L-32.09 119.77M-36.74 88.69L-44.39 107.17M-48 83.14L-62 107.39M-58.44 76.16L-70.62 92.03M-67.88 67.88L-87.68 87.68M-76.16 58.44L-92.03 70.62M-83.14 48L-107.39 62M-88.69 36.74L-107.17 44.39M-92.73 24.85L-119.77 32.09M-95.18 12.53L-115.01 15.14M-96 0L-124 0M-95.18 -12.53L-115.01 -15.14M-92.73 -24.85L-119.77 -32.09M-88.69 -36.74L-107.17 -44.39M-83.14 -48L-107.39 -62M-76.16 -58.44L-92.03 -70.62M-67.88 -67.88L-87.68 -87.68M-58.44 -76.16L-70.62 -92.03M-48 -83.14L-62 -107.39M-36.74 -88.69L-44.39 -107.17M-24.85 -92.73L-32.09 -119.77M-12.53 -95.18L-15.14 -115.01" stroke="var(--vui-lotus-ink, #a8231a)" stroke-width="2.4" stroke-linecap="round"/><path d="M-4.5 -128a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0ZM28.63 -123.64a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0ZM59.5 -110.85a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0ZM86.01 -90.51a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0ZM106.35 -64a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0ZM119.14 -33.13a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0ZM123.5 0a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0ZM119.14 33.13a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0ZM106.35 64a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0ZM86.01 90.51a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0ZM59.5 110.85a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0ZM28.63 123.64a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0ZM-4.5 128a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0ZM-37.63 123.64a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0ZM-68.5 110.85a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0ZM-95.01 90.51a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0ZM-115.35 64a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0ZM-128.14 33.13a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0ZM-132.5 0a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0ZM-128.14 -33.13a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0ZM-115.35 -64a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0ZM-95.01 -90.51a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0ZM-68.5 -110.85a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0ZM-37.63 -123.64a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0Z" fill="var(--vui-lotus-ink, #a8231a)"/><path d="M-84 0a84 84 0 1 0 168 0a84 84 0 1 0 -168 0Z" fill="var(--vui-lotus-ground, #e4e9df)"/><path d="M-84 0a84 84 0 1 0 168 0a84 84 0 1 0 -168 0Z" fill="var(--vui-lotus-ink, #a8231a)" fill-opacity=".16" stroke="var(--vui-lotus-ink, #a8231a)" stroke-width="3"/><path d="M-10 0a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM-8.5 -36a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0 -17 0ZM22.68 -18a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0 -17 0ZM22.68 18a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0 -17 0ZM-8.5 36a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0 -17 0ZM-39.68 18a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0 -17 0ZM-39.68 -18a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0 -17 0ZM9.05 -59.89a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM36.84 -43.84a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM52.89 -16.05a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM52.89 16.05a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM36.84 43.84a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM9.05 59.89a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM-23.05 59.89a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM-50.84 43.84a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM-66.89 16.05a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM-66.89 -16.05a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM-50.84 -43.84a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM-23.05 -59.89a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z" fill="var(--vui-lotus-ink, #a8231a)"/></svg>
+      <div class="content">
+        <header>
+          <h1>Vietnam UI</h1>
+          <button
+            class="vui-btn"
+            data-variant="secondary"
+            data-size="sm"
+            data-icon
+            type="button"
+            data-theme-toggle
+            aria-label="Chuyển sang giao diện tối">
+            <svg data-icon="moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+            </svg>
+            <svg data-icon="sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display: none">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+            </svg>
+          </button>
+        </header>
+        <main class="vui-card">
+          <form class="vui-card-body" id="signup">
+            <h2 class="vui-card-title">Đăng ký lớp học</h2>
+            <div class="vui-field">
+              <label class="vui-label" for="name">Họ và tên <span class="vui-required" aria-hidden="true">*</span></label>
+              <input class="vui-input" id="name" name="name" autocomplete="name" required />
+            </div>
+            <div class="vui-field">
+              <label class="vui-label" for="birthday">Ngày sinh</label>
+              <input class="vui-input" type="date" id="birthday" name="birthday" min="1900-01-01" />
+            </div>
+            <div class="vui-field">
+              <label class="vui-label" for="fee">Học phí</label>
+              <div class="vui-currency">
+                <input class="vui-currency-input" id="fee" inputmode="numeric" autocomplete="transaction-amount" value="1.500.000" aria-describedby="fee-words" />
+                <span class="vui-currency-unit" aria-hidden="true">₫</span>
+              </div>
+              <div class="vui-currency-words" id="fee-words">Một triệu năm trăm nghìn đồng</div>
+              <!-- The form sends the plain number, not the dotted text -->
+              <input type="hidden" name="fee" value="1500000" />
+            </div>
+            <button class="vui-btn" data-variant="primary" type="submit">Đăng ký</button>
+            <p role="status"></p>
+          </form>
+        </main>
+      </div>
+    </div>
+    <script>
+      // Theme toggle: switches <html data-theme> and remembers the choice
+      {
+        const root = document.documentElement
+        const saved = () => {
+          try {
+            return localStorage.getItem('vui-theme')
+          } catch {
+            return null
+          }
+        }
+        const button = document.querySelector('[data-theme-toggle]')
+        const sync = () => {
+          const dark = root.dataset.theme === 'dark'
+          button.setAttribute('aria-label', dark ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối')
+          button.querySelector('[data-icon=moon]').style.display = dark ? 'none' : ''
+          button.querySelector('[data-icon=sun]').style.display = dark ? '' : 'none'
+        }
+        button.addEventListener('click', () => {
+          const theme = root.dataset.theme === 'dark' ? 'light' : 'dark'
+          root.dataset.theme = theme
+          try {
+            localStorage.setItem('vui-theme', theme)
+          } catch {}
+        })
+        new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] })
+        sync()
+        // Until the user picks a theme, follow the system
+        matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+          if (!saved()) root.dataset.theme = e.matches ? 'dark' : 'light'
+        })
+      }
+
+      // An amount of đồng in words, as on a bank form: 1500000 → "Một triệu năm trăm nghìn đồng"
+      function docSoTienVND(amount) {
+        const DIGITS = ['không', 'một', 'hai', 'ba', 'bốn', 'năm', 'sáu', 'bảy', 'tám', 'chín']
+        const group = (g, full) => {
+          const h = Math.floor(g / 100)
+          const t = Math.floor(g / 10) % 10
+          const u = g % 10
+          const words = []
+          if (full || h > 0) words.push(DIGITS[h], 'trăm')
+          if (t === 0) {
+            if (u > 0 && words.length > 0) words.push('linh')
+            if (u > 0) words.push(DIGITS[u])
+          } else {
+            words.push(t === 1 ? 'mười' : `${DIGITS[t]} mươi`)
+            if (u === 1 && t > 1) words.push('mốt')
+            else if (u === 4 && t > 1) words.push('tư')
+            else if (u === 5) words.push('lăm')
+            else if (u > 0) words.push(DIGITS[u])
+          }
+          return words
+        }
+        const belowTy = (m, full) => {
+          const words = []
+          const parts = [
+            [Math.floor(m / 1000000), 'triệu'],
+            [Math.floor(m / 1000) % 1000, 'nghìn'],
+            [m % 1000, '']
+          ]
+          for (const [g, unit] of parts) {
+            if (g === 0) continue
+            words.push(...group(g, full || words.length > 0))
+            if (unit) words.push(unit)
+          }
+          return words
+        }
+        const read = (x, full) => {
+          if (x < 1000000000) return belowTy(x, full)
+          const high = read(Math.floor(x / 1000000000), full)
+          const low = x % 1000000000
+          return low === 0 ? [...high, 'tỷ'] : [...high, 'tỷ', ...belowTy(low, true)]
+        }
+        const words = amount === 0 ? ['không'] : read(amount, false)
+        const text = `${words.join(' ')} đồng`
+        return text.charAt(0).toUpperCase() + text.slice(1)
+      }
+
+      // Currency field: groups the digits with dots as you type and writes the amount in words
+      {
+        const group = new Intl.NumberFormat('vi-VN')
+        const digitsOf = (text) => text.replace(/\D/g, '').replace(/^0+(?=\d)/, '')
+        const input = document.getElementById('fee')
+        const words = document.getElementById('fee-words')
+        const plain = document.querySelector('input[name=fee]')
+        input.addEventListener('input', () => {
+          // Keep the caret after the same digit once the dots move
+          let left = digitsOf(input.value.slice(0, input.selectionStart)).length
+          const digits = digitsOf(input.value).slice(0, 15)
+          input.value = digits ? group.format(Number(digits)) : ''
+          words.textContent = digits ? docSoTienVND(Number(digits)) : ''
+          plain.value = digits
+          let at = 0
+          while (at < input.value.length && left > 0) if (/\d/.test(input.value[at++])) left--
+          input.setSelectionRange(at, at)
+        })
+      }
+
+      document.getElementById('signup').addEventListener('submit', (event) => {
+        event.preventDefault()
+        const name = new FormData(event.currentTarget).get('name').trim()
+        document.querySelector('[role=status]').textContent = `Đã ghi nhận đăng ký của ${name}.`
+      })
+    </script>
+  </body>
+</html>

@@ -84,7 +84,7 @@ for (const theme of ['light', 'dark'] as const) {
 }
 
 // Basic finish checks, on every page, at phone and desktop widths.
-const ALL_PAGES = ['/', '/getting-started/', '/principles/', '/colors/', '/chart-colors/', '/typography/', '/tokens/', '/theming/', '/customize/', '/motifs/',
+const ALL_PAGES = ['/', '/getting-started/', '/examples/', '/en/examples/', '/principles/', '/colors/', '/chart-colors/', '/typography/', '/tokens/', '/theming/', '/customize/', '/motifs/',
   '/components/button/', '/components/card/', '/components/input/', '/tailwind/', '/react/', '/editor-themes/', '/ai-skill/', '/blocks/', '/app-screens/', '/landing/', '/lunar-blocks/', '/native/', '/en/', '/en/colors/', '/en/blocks/', '/en/app-screens/', '/en/landing/', '/en/lunar-blocks/', '/en/native/']
 
 for (const width of [360, 1280]) {

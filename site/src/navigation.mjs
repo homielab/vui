@@ -16,6 +16,7 @@ export const NAV = [
     label: ['Bắt đầu', 'Start'],
     items: [
       ['getting-started', 'Cài đặt', 'Installation'],
+      ['examples', 'Dự án mẫu', 'Starter projects'],
       ['principles', 'Nguyên tắc', 'Principles']
     ]
   },

@@ -50,11 +50,11 @@ const display = Alegreya({ subsets: ['latin', 'vietnamese'], variable: '--font-d
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang='vi' suppressHydrationWarning>
+    <html lang='vi' className={`${sans.variable} ${display.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className={`${sans.variable} ${display.variable}`}>{children}</body>
+      <body>{children}</body>
     </html>
   )
 }

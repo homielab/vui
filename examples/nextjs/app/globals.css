@@ -1,0 +1,10 @@
+@layer theme, base, vui, components, utilities;
+@import 'tailwindcss';
+@import '@homielab/vui/vui.css';
+@import '@homielab/vui/patterns.css';
+@import '@homielab/vui/tailwind.css';
+
+:root {
+  --vui-font-family-sans: var(--font-sans-vn), system-ui, sans-serif;
+  --vui-font-family-display: var(--font-display-vn), Georgia, serif;
+}

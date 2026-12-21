@@ -1,0 +1,53 @@
+---
+title: "Dự án mẫu"
+description: "Ba dự án mẫu chạy ngay của Vietnam UI: Vite + React, Next.js và HTML thuần. Chép về bằng một lệnh hoặc mở trong StackBlitz."
+---
+
+Ba dự án nhỏ nhất chạy được, để bạn thử Vietnam UI trong một phút. Cả ba hiện cùng một màn hình: form đăng ký lớp học có ô họ tên, ngày sinh kèm lịch âm, học phí đọc thành chữ, một nút chính, nút đổi theme và một bông sen.
+
+Chép về máy bằng lệnh bên dưới (cần [Bun](https://bun.sh)), hoặc mở thẳng trong trình duyệt bằng StackBlitz. Mã nguồn nằm ở [`examples/`](https://github.com/homielab/vui/tree/main/examples) trong repo.
+
+## Vite + React
+
+React 19, Tailwind CSS v4 và component lấy từ registry `@vui`. Mã component nằm sẵn trong `src/components/ui/`, bạn sửa được; thêm component khác bằng `bunx shadcn add @vui/<tên>`.
+
+```sh
+bunx degit homielab/vui/examples/vite-react my-app
+cd my-app
+bun install
+bun run dev
+```
+
+<p><a class="vui-btn" data-variant="secondary" href="https://stackblitz.com/github/homielab/vui/tree/main/examples/vite-react">Mở trong StackBlitz<span class="vui-sr-only">: Vite + React</span></a></p>
+
+## Next.js
+
+App Router, font qua `next/font`, và script đặt theme trong `<head>` nên trang không nháy sai theme khi tải. Form là một client component, phần còn lại render ở server.
+
+```sh
+bunx degit homielab/vui/examples/nextjs my-app
+cd my-app
+bun install
+bun run dev
+```
+
+<p><a class="vui-btn" data-variant="secondary" href="https://stackblitz.com/github/homielab/vui/tree/main/examples/nextjs">Mở trong StackBlitz<span class="vui-sr-only">: Next.js</span></a></p>
+
+## HTML thuần
+
+Một file `index.html`, không framework: `vui.css` nạp từ CDN, vài dòng script cho nút đổi theme và ô tiền. Ngày sinh dùng `<input type="date">` của trình duyệt, vì lịch âm cần component React.
+
+```sh
+bunx degit homielab/vui/examples/html my-app
+cd my-app
+bun install
+bun run dev
+```
+
+<p><a class="vui-btn" data-variant="secondary" href="https://stackblitz.com/github/homielab/vui/tree/main/examples/html">Mở trong StackBlitz<span class="vui-sr-only">: HTML thuần</span></a></p>
+
+## Tiếp theo
+
+- [Cài đặt](/getting-started/) vào dự án đã có.
+- Cấu hình registry và danh sách component: [React](/react/).
+- Script chống nháy và Next.js: [Sáng và tối](/theming/).
