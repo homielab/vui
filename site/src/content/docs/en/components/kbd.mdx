@@ -1,15 +1,36 @@
 ---
 title: "Kbd"
-description: "Kbd shows a key or key combination, such as ⌘ K, in instructions and menus."
+description: "Kbd shows a key or key combination, such as ⌘ K, in instructions and menus; the mộc bản style cuts the key like a character on a woodblock."
 ---
 
 import Preview from '../../../../components/Preview.astro'
 import PropsTable from '../../../../components/PropsTable.astro'
+import OriginPhoto from '../../../../components/OriginPhoto.astro'
 
 A key on the keyboard.
 
 <Preview code={`<span>Find a person: <kbd class="vui-kbd">Ctrl</kbd> + <kbd class="vui-kbd">K</kbd></span>
 <span>Save: <kbd class="vui-kbd"><span aria-hidden="true">⌘</span><span class="vui-sr-only">Command</span></kbd> <kbd class="vui-kbd">S</kbd></span>`} />
+
+## Mộc bản (woodblock)
+
+The Nguyễn dynasty printed its histories, laws and gazetteers from woodblocks (mộc bản): each page was carved into a plank, the characters raised and mirrored so they print the right way round. The printer brushed ink over the block, laid a sheet of dó paper on it and rubbed until the characters took. More than 34,000 blocks survive; UNESCO put them on its Memory of the World register in 2009 and they are kept at National Archives Centre IV in Đà Lạt.
+
+<OriginPhoto
+  src='/origins/moc-ban-trieu-nguyen.webp'
+  width={1120}
+  height={840}
+  maxWidth='32rem'
+  alt='Close-up of a Nguyễn dynasty woodblock blackened by ink: raised, mirrored Chinese characters in columns separated by carved grooves, the middle column with a fishtail mark and the page number'
+  credit='Photo: Diane Selwyn, CC BY-SA 3.0, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:Woodblocks_of_the_Nguy%E1%BB%85n_Dynasty_02.jpg'
+/>
+
+`data-variant="moc-ban"` cuts the key like one character on that block: inked wood, the grain running down the column, the column's two edges catching the light like carved grooves, a raised glyph that casts a shadow, and the plank's thickness as a dark shoulder below. What is stylised: on a real block the characters are the colour of the wood and mirrored; vui paints them the colour of dó paper and writes them the right way round so they can be read. The key keeps its wood colour in both the light and the dark theme, as the block does; its corners are the smallest eave corners of [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape).
+
+<Preview code={`<span>Find a person: <kbd class="vui-kbd" data-variant="moc-ban">Ctrl</kbd> + <kbd class="vui-kbd" data-variant="moc-ban">K</kbd></span>
+<span>Typing marks with Telex: <kbd class="vui-kbd" data-variant="moc-ban">a</kbd> <kbd class="vui-kbd" data-variant="moc-ban">a</kbd> → â, <kbd class="vui-kbd" data-variant="moc-ban">d</kbd> <kbd class="vui-kbd" data-variant="moc-ban">d</kbd> → đ, <kbd class="vui-kbd" data-variant="moc-ban">s</kbd> → the sắc mark</span>
+<span>Save: <kbd class="vui-kbd" data-variant="moc-ban"><span aria-hidden="true">⌘</span><span class="vui-sr-only">Command</span></kbd> <kbd class="vui-kbd" data-variant="moc-ban">S</kbd></span>`} />
 
 ## Guidelines
 
@@ -17,6 +38,7 @@ A key on the keyboard.
 - Name keys for the person's system: Ctrl on Windows and Linux, ⌘ on macOS.
 - Symbols such as ⌘ are read out oddly: hide the symbol and add the key's name for screen readers (`<span aria-hidden="true">⌘</span><span class="vui-sr-only">Command</span>`).
 - Shape: the smallest eave corners (`--vui-mai-radius-xs`); the thicker bottom border is the key's edge.
+- The mộc bản style is heavier than the plain one: it suits guides, shortcut tables and welcome screens; in menus or text dense with keys, keep the plain style. One style per page.
 
 ## React
 
@@ -24,6 +46,7 @@ A key on the keyboard.
 import { Kbd } from '@/components/ui/kbd'
 
 <p>Find a person: <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd></p>
+<p>Type <Kbd variant='moc-ban'>d</Kbd> <Kbd variant='moc-ban'>d</Kbd> for the letter đ</p>
 ```
 
 Install: `npx shadcn add @vui/kbd`. See [React](/en/react/).

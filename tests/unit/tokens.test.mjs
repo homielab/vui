@@ -299,6 +299,13 @@ test('avatar initials (snow) reach 4.5:1 on every hue it uses', async () => {
   }
 })
 
+test('mộc bản key: the glyph reaches 4.5:1 on the wood and on its lightest grain line', () => {
+  for (const step of [800, 600]) {
+    const ratio = contrast(light['vui-color-then-50'], light[`vui-color-then-${step}`])
+    assert.ok(ratio >= 4.5, `then-50 on then-${step}: ${ratio.toFixed(2)}`)
+  }
+})
+
 // [ids, classes + attributes + pseudo-classes, elements]; :not() counts as what is inside it
 function specificity(selector) {
   const s = selector.replace(/:not\(/g, '(')

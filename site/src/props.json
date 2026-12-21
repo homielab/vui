@@ -1973,7 +1973,15 @@
  "kbd": [
   {
    "name": "Kbd",
-   "props": [],
+   "props": [
+    {
+     "name": "variant",
+     "type": "'default' | 'moc-ban'",
+     "required": false,
+     "description": "`moc-ban`: the key cut like one character of a woodblock (mộc bản), a pale raised glyph on inked wood",
+     "default": "'default'"
+    }
+   ],
    "inherits": [
     "`<kbd>`"
    ]

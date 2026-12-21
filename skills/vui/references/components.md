@@ -2560,12 +2560,14 @@ A key on the keyboard.
 ```html
 <span>Find a person: <kbd class="vui-kbd">Ctrl</kbd> + <kbd class="vui-kbd">K</kbd></span>
 <span>Save: <kbd class="vui-kbd"><span aria-hidden="true">⌘</span><span class="vui-sr-only">Command</span></kbd> <kbd class="vui-kbd">S</kbd></span>
+<span>Type <kbd class="vui-kbd" data-variant="moc-ban">d</kbd> <kbd class="vui-kbd" data-variant="moc-ban">d</kbd> for đ</span>
 ```
 
 - Use a real `<kbd>` so assistive technology knows it is a key.
 - Name keys for the person's system: Ctrl on Windows and Linux, ⌘ on macOS.
 - Symbols such as ⌘ are read out oddly: hide the symbol and add the key's name for screen readers (`<span aria-hidden="true">⌘</span><span class="vui-sr-only">Command</span>`).
 - Shape: the smallest eave corners (`--vui-mai-radius-xs`); the thicker bottom border is the key's edge.
+- `data-variant="moc-ban"` (React `variant='moc-ban'`): the key as one character of a Nguyễn dynasty printing woodblock, a pale raised glyph on inked wood, the same in both themes. Heavier than the plain style: for guides, shortcut tables and welcome screens, not menus or text dense with keys. One style per page.
 
 React (`npx shadcn add @vui/kbd`):
 
@@ -2573,6 +2575,7 @@ React (`npx shadcn add @vui/kbd`):
 import { Kbd } from '@/components/ui/kbd'
 
 <p>Find a person: <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd></p>
+<p>Type <Kbd variant='moc-ban'>d</Kbd> <Kbd variant='moc-ban'>d</Kbd> for the letter đ</p>
 ```
 
 ## Mask

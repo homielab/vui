@@ -1,15 +1,36 @@
 ---
 title: "Kbd"
-description: "Kbd hiển thị một phím hay tổ hợp phím, như ⌘ K, trong hướng dẫn và menu."
+description: "Kbd hiển thị một phím hay tổ hợp phím, như ⌘ K, trong hướng dẫn và menu; kiểu mộc bản khắc phím như một con chữ trên ván in gỗ."
 ---
 
 import Preview from '../../../components/Preview.astro'
 import PropsTable from '../../../components/PropsTable.astro'
+import OriginPhoto from '../../../components/OriginPhoto.astro'
 
 Một phím trên bàn phím.
 
 <Preview code={`<span>Tìm thành viên: <kbd class="vui-kbd">Ctrl</kbd> + <kbd class="vui-kbd">K</kbd></span>
 <span>Lưu: <kbd class="vui-kbd"><span aria-hidden="true">⌘</span><span class="vui-sr-only">Command</span></kbd> <kbd class="vui-kbd">S</kbd></span>`} />
+
+## Mộc bản
+
+Triều Nguyễn in sách sử, luật, địa chí bằng mộc bản: mỗi trang sách khắc vào một tấm ván gỗ, chữ nổi lên và khắc ngược để in ra thành xuôi. Thợ quét mực lên mặt ván, đặt giấy dó lên và xoa cho chữ ăn vào giấy. Hơn 34.000 tấm còn lại được UNESCO ghi vào Chương trình Ký ức Thế giới năm 2009 và đang giữ ở Trung tâm Lưu trữ Quốc gia IV, Đà Lạt.
+
+<OriginPhoto
+  src='/origins/moc-ban-trieu-nguyen.webp'
+  width={1120}
+  height={840}
+  maxWidth='32rem'
+  alt='Cận cảnh một tấm mộc bản triều Nguyễn đã ám mực đen: hàng chữ Hán nổi khắc ngược xếp thành cột, ngăn nhau bằng rãnh khắc, cột giữa có hình đuôi cá và số trang'
+  credit='Ảnh: Diane Selwyn, CC BY-SA 3.0, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:Woodblocks_of_the_Nguy%E1%BB%85n_Dynasty_02.jpg'
+/>
+
+`data-variant="moc-ban"` khắc phím như một con chữ trên tấm ván ấy: mặt gỗ ám mực, thớ gỗ chạy dọc theo cột chữ, hai mép cột bắt sáng như rãnh khắc, chữ nổi có bóng đổ, và bề dày tấm ván thành gờ tối ở dưới. Phần cách điệu: chữ trên ván thật cùng màu gỗ và khắc ngược; vui tô chữ màu giấy dó và viết xuôi để đọc được. Phím giữ màu gỗ ở cả giao diện sáng lẫn tối, như tấm ván thật; góc là góc đầu đao nhỏ nhất của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component).
+
+<Preview code={`<span>Tìm thành viên: <kbd class="vui-kbd" data-variant="moc-ban">Ctrl</kbd> + <kbd class="vui-kbd" data-variant="moc-ban">K</kbd></span>
+<span>Gõ dấu kiểu Telex: <kbd class="vui-kbd" data-variant="moc-ban">a</kbd> <kbd class="vui-kbd" data-variant="moc-ban">a</kbd> → â, <kbd class="vui-kbd" data-variant="moc-ban">d</kbd> <kbd class="vui-kbd" data-variant="moc-ban">d</kbd> → đ, <kbd class="vui-kbd" data-variant="moc-ban">s</kbd> → dấu sắc</span>
+<span>Lưu: <kbd class="vui-kbd" data-variant="moc-ban"><span aria-hidden="true">⌘</span><span class="vui-sr-only">Command</span></kbd> <kbd class="vui-kbd" data-variant="moc-ban">S</kbd></span>`} />
 
 ## Hướng dẫn
 
@@ -17,6 +38,7 @@ Một phím trên bàn phím.
 - Ghi tên phím theo hệ điều hành của người dùng: Ctrl trên Windows và Linux, ⌘ trên macOS.
 - Ký hiệu như ⌘ được đọc thành tên lạ: ẩn ký hiệu và kèm tên phím cho trình đọc màn hình (`<span aria-hidden="true">⌘</span><span class="vui-sr-only">Command</span>`).
 - Hình dáng: góc đầu đao nhỏ nhất (`--vui-mai-radius-xs`); viền dưới dày hơn là cạnh phím.
+- Kiểu mộc bản đậm hơn kiểu thường: hợp với trang hướng dẫn, bảng phím tắt, màn hình chào; trong menu hay câu văn dày đặc phím, giữ kiểu thường. Một trang dùng một kiểu.
 
 ## React
 
@@ -24,6 +46,7 @@ Một phím trên bàn phím.
 import { Kbd } from '@/components/ui/kbd'
 
 <p>Tìm thành viên: <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd></p>
+<p>Gõ <Kbd variant='moc-ban'>d</Kbd> <Kbd variant='moc-ban'>d</Kbd> được chữ đ</p>
 ```
 
 Cài: `npx shadcn add @vui/kbd`. Xem [React](/react/).

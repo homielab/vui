@@ -9,7 +9,7 @@
   "files": [
     {
       "path": "registry/vui/ui/kbd.tsx",
-      "content": "import type { ComponentProps } from 'react'\n\nimport { cx } from '@/registry/vui/lib/vui'\n\nexport type KbdProps = ComponentProps<'kbd'>\n\n/** A key on the keyboard: <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd> */\nexport function Kbd({ className, ...props }: KbdProps) {\n  return <kbd className={cx('vui-kbd', className)} {...props} />\n}\n",
+      "content": "import type { ComponentProps } from 'react'\n\nimport { cx } from '@/registry/vui/lib/vui'\n\nexport type KbdProps = ComponentProps<'kbd'> & {\n  /** `moc-ban`: the key cut like one character of a woodblock (mộc bản), a pale raised glyph on inked wood */\n  variant?: 'default' | 'moc-ban'\n}\n\n/** A key on the keyboard: <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd> */\nexport function Kbd({ className, variant = 'default', ...props }: KbdProps) {\n  return (\n    <kbd\n      className={cx('vui-kbd', className)}\n      data-variant={variant === 'default' ? undefined : variant}\n      {...props}\n    />\n  )\n}\n",
       "type": "registry:ui"
     }
   ],
