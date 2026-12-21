@@ -1,0 +1,197 @@
+---
+title: "Address select"
+description: "Choose an address in Vietnam on the two-level map of 1 July 2025: 34 provinces, then 3,321 wards and communes, with official codes and mark-free search."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+import ReactDemo from '../../../../components/ReactDemo.astro'
+import AddressSelectDemo from '../../../../demos/en/address-select.tsx'
+import { PROVINCES, sortByName } from '@/registry/vui/lib/vn-address'
+
+On the morning of 1 July 2025 Vietnam's administrative map changed overnight. Under Resolution 202/2025/QH15 the 63 provinces and cities became 34 (28 provinces, 6 cities); the district level, with its 696 districts and towns, stopped working; and 10,035 communes, wards and townships were rearranged into 3,321 units: 2,621 communes (*xã*), 687 wards (*phường*) and 13 special zones (*đặc khu*) such as Côn Đảo, Phú Quốc, Hoàng Sa and Trường Sa. An address went from three levels to two: a province, then a commune.
+
+That same morning every address form with three fields, "Province → District → Ward", became wrong: Bình Dương and Bà Rịa - Vũng Tàu were gone from the list of provinces (both joined Ho Chi Minh City), and the district field had nothing left to offer. Address select is the address form written for the new map: two linked fields, a province or city first, then the wards, communes and special zones of that place. Names and codes come from the list of the National Statistics Office and ship with the library; no service is called. The component has no artefact of its own: the two fields are two [Combobox](/en/components/combobox/) fields, their eave corners and heavier bottom beam come from the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape), and both sit in one [Fieldset](/en/components/fieldset/).
+
+<ReactDemo name="address-select">
+  <AddressSelectDemo client:visible />
+</ReactDemo>
+
+- Typing without marks ("ha noi"), initials ("hcm", "hn", "tphcm", "brvt") or the name of a province that was merged in ("binh duong", "sai gon") all find the new province.
+- The wards are fetched only once a province is chosen, one file per province (Hà Nội: 126 units, about 5 KB): a page never downloads all 3,321 rows.
+- Changing the province clears the chosen ward. If the list fails to load, the ward field shows an error with a "Try again" button.
+
+## Plain HTML
+
+Two `<select>` elements in a `<fieldset>`, and a short script that fills the wards when the province changes. The data is static JSON: download [`/address/provinces.json`](/address/provinces.json) and the 34 files `/address/<province code>.json` (for example [`/address/01.json`](/address/01.json)) and serve them from your own site; do not point at this one. A browser's `<select>` cannot search without marks; use the React version when people need to type to find.
+
+export const options = sortByName(PROVINCES)
+  .map((province) => `<option value="${province.code}">${province.name}</option>`)
+  .join('')
+
+export const wire = `{
+for (const box of document.querySelectorAll('.vui-address:not([data-wired])')) {
+  const [province, ward] = box.querySelectorAll('select')
+  if (!ward) continue
+  box.dataset.wired = ''
+  const field = ward.closest('.vui-field')
+  const note = field.querySelector('.vui-hint')
+  const say = (text, failed) => {
+    note.textContent = text
+    note.hidden = !text
+    field.toggleAttribute('data-invalid', Boolean(failed))
+    if (failed) {
+      ward.setAttribute('aria-invalid', 'true')
+      note.innerHTML = '<span class="vui-address-failed">' + text + ' <button type="button" class="vui-btn" data-variant="secondary" data-size="sm">Try again</button></span>'
+    } else ward.removeAttribute('aria-invalid')
+  }
+  const fill = async () => {
+    const code = province.value
+    // Another province: the ward chosen before goes, only the first (empty) option stays
+    ward.length = 1
+    ward.disabled = true
+    if (!code) return say('Choose a province or city first.')
+    say('Loading…')
+    try {
+      const response = await fetch('/address/' + code + '.json')
+      if (!response.ok) throw new Error(response.status)
+      const wards = await response.json()
+      if (province.value !== code) return
+      for (const [value, name] of wards) ward.add(new Option(name, value))
+      ward.disabled = false
+      say('')
+    } catch {
+      if (province.value === code) say('The list of wards did not load.', true)
+    }
+  }
+  province.addEventListener('change', fill)
+  note.addEventListener('click', (event) => { if (event.target.closest('button')) fill() })
+}
+}`
+
+export const plain = (provinces) => `<fieldset class="vui-fieldset vui-address" style="width:100%">
+  <legend class="vui-legend">Delivery address</legend>
+  <div class="vui-address-fields">
+    <div class="vui-field">
+      <label class="vui-label" for="province">Province or city <span class="vui-required" aria-hidden="true">*</span></label>
+      <div class="vui-select-wrap">
+        <select class="vui-select" id="province" name="province" required>
+          <option value="">Choose a province or city</option>
+          ${provinces}
+        </select>
+      </div>
+    </div>
+    <div class="vui-field">
+      <label class="vui-label" for="ward">Ward, commune or special zone <span class="vui-required" aria-hidden="true">*</span></label>
+      <div class="vui-select-wrap">
+        <select class="vui-select" id="ward" name="ward" required disabled aria-describedby="ward-note">
+          <option value="">Choose a ward, commune or special zone</option>
+        </select>
+      </div>
+      <div class="vui-hint" id="ward-note" aria-live="polite">Choose a province or city first.</div>
+    </div>
+  </div>
+</fieldset>`
+
+<Preview stack script={wire} code={plain(options)} shown={plain(`<option value="92">Cần Thơ</option>
+          <option value="01">Hà Nội</option>
+          <option value="79">Hồ Chí Minh</option>
+          <!-- … all 34 provinces and cities, the value is the province code -->`)} />
+
+### Errors
+
+The error of one field stays with that field: `data-invalid` on `.vui-field`, `aria-invalid="true"` on the control, the message in `.vui-hint`. Wards that fail to load are an error of the ward field, with a retry button (try it: the button loads the list). An error of the whole address (nothing chosen when the form is sent) puts `data-invalid` on the `<fieldset>` with one `.vui-hint` at the end of the group, as [Fieldset](/en/components/fieldset/) does.
+
+<Preview stack script={wire} code={`<fieldset class="vui-fieldset vui-address" style="width:100%">
+  <legend class="vui-legend">Home address</legend>
+  <div class="vui-address-fields">
+    <div class="vui-field">
+      <label class="vui-label" for="province-failed">Province or city</label>
+      <div class="vui-select-wrap">
+        <select class="vui-select" id="province-failed" name="province-failed">
+          <option value="">Choose a province or city</option>
+          <option value="01" selected>Hà Nội</option>
+          <option value="46">Huế</option>
+          <option value="79">Hồ Chí Minh</option>
+        </select>
+      </div>
+    </div>
+    <div class="vui-field" data-invalid>
+      <label class="vui-label" for="ward-failed">Ward, commune or special zone</label>
+      <div class="vui-select-wrap">
+        <select class="vui-select" id="ward-failed" name="ward-failed" disabled aria-invalid="true" aria-describedby="ward-failed-note">
+          <option value="">Choose a ward, commune or special zone</option>
+        </select>
+      </div>
+      <div class="vui-hint" id="ward-failed-note" aria-live="polite"><span class="vui-address-failed">The list of wards did not load. <button type="button" class="vui-btn" data-variant="secondary" data-size="sm">Try again</button></span></div>
+    </div>
+  </div>
+</fieldset>`} />
+
+## Guidelines
+
+- Each field has its own label; the `<legend>` says which address this is ("Home address", "Delivery address"). House number and street are a separate [Input](/en/components/input/), placed after these two.
+- The ward field is disabled until a province is chosen, and the line under it says why ("Choose a province or city first."); that line is the field's description (`aria-describedby`).
+- Send the **codes** to the server (province: 2 digits, `01`, `79`; ward: 5 digits, `00004`) and store the names next to them for printing. A name may change at the next rearrangement; the code is what other systems share. The server must still check that the ward belongs to the province.
+- Old three-level addresses already stored: keep the text as typed. Do not convert them to a new commune yourself, because one old commune may have been split between several new ones; let people choose again when they update.
+- Province codes here are not the 3-digit province codes inside a citizen ID number ([ID input](/en/components/id-input/)): an ID keeps the code of one of the 63 old provinces.
+
+## Data
+
+- **Source:** the conversion table of new and old administrative units ("Bảng chuyển đổi ĐVHC mới - cũ") of the National Statistics Office (Cục Thống kê, Ministry of Finance), at [danhmuchanhchinh.nso.gov.vn](https://danhmuchanhchinh.nso.gov.vn/). Codes follow the national list of administrative units and codes (Decision 19/2025/QĐ-TTg); the provinces follow Resolution 202/2025/QH15, the communes the 2025 resolutions of the National Assembly Standing Committee on commune-level units.
+- **Data date:** the Office's file updated on 23 October 2025, fetched on 21 December 2026. All 34 provinces and cities and 3,321 wards, communes and special zones; a test counts them on every run.
+- **Licence:** the list of administrative units is an administrative document of the State and is not covered by copyright (Article 15 of Vietnam's Law on Intellectual Property). The data files in vui are under vui's MIT licence.
+- **Updating:** after a new rearrangement, download the Office's new table and run `python3 scripts/tools/vn-address.py <file.xlsx>` in the vui repo; the script uses only the standard library and rewrites `vn-provinces.ts` and the 34 files `vn-wards-<province code>.ts`.
+
+## React
+
+```tsx
+import { AddressSelect } from '@/components/ui/address-select'
+
+<AddressSelect legend='Địa chỉ thường trú' name='address' required />
+<AddressSelect legend='Địa chỉ nhận hàng' value={address} onValueChange={setAddress} error={error} size='lg' />
+```
+
+- `value` / `defaultValue`: `{ province, ward }`, two codes or `null`. `onValueChange(value, { province, ward })`: the second argument holds the province and ward themselves (`code`, `name`, `kind`).
+- `name='address'`: the form gets four fields, `address.province` and `address.ward` (codes) and `address.provinceName` and `address.wardName` (official names: "Thành phố Hà Nội", "Phường Ba Đình").
+- Keyboard and screen readers as in [Combobox](/en/components/combobox/): ↓ ↑ move through the list, Enter chooses, Esc closes. While the wards load, the list says so and it is read out.
+- `required` marks both fields; `error` is an error of the whole address (it replaces `hint` and is read out when it appears); `provinceError` and `wardError` belong to one field. `disabled` and `size='lg'` apply to both.
+- `provinces`: limit the provinces offered, for example to where you deliver: `provinces={PROVINCES.filter((p) => ['01', '79'].includes(p.code))}`.
+- `labels={{ province, ward, provincePlaceholder, wardPlaceholder, provinceFirst, loading, empty, loadError, retry, clear, open }}` changes the words; they are Vietnamese by default (the demo above passes English ones).
+
+### Your own data
+
+By default the wards of a province come from a dynamic `import()` of that province's file. To take them from your API instead (your own list, only wards with a branch), pass a function as `loadWards`: it gets the province code and returns a `Promise` of `{ code, name, kind }` objects. If it throws, the ward field shows the error with "Try again", which calls it again.
+
+```tsx
+import { AddressSelect } from '@/components/ui/address-select'
+import type { Ward } from '@/lib/vn-address'
+
+async function loadWards(provinceCode: string): Promise<Ward[]> {
+  const response = await fetch(`/api/wards?province=${provinceCode}`)
+  if (!response.ok) throw new Error(`HTTP ${response.status}`)
+  return response.json() // [{ code: '00004', name: 'Phường Ba Đình', kind: 'phuong' }, …]
+}
+
+<AddressSelect legend='Địa chỉ chi nhánh' loadWards={loadWards} />
+```
+
+### The data on its own
+
+`registry/vui/lib/vn-address.ts` works without the component (`npx shadcn add @vui/vn-address`), on a server too:
+
+```ts
+import { PROVINCES, loadWards, matchesPlace, provinceFullName } from '@/lib/vn-address'
+
+PROVINCES.length                  // 34
+PROVINCES[0]                      // { code: '01', name: 'Hà Nội', kind: 'thanh-pho' }
+provinceFullName(PROVINCES[0])    // "Thành phố Hà Nội"
+PROVINCES.find((p) => p.code === '79')!.formerly
+// ['Bình Dương', 'Bà Rịa - Vũng Tàu']
+await loadWards('01')             // 126 units sorted by name: [{ code: '00004', name: 'Phường Ba Đình', kind: 'phuong' }, …]
+matchesPlace('Thành phố Hồ Chí Minh', 'hcm')   // true
+```
+
+Install: `npx shadcn add @vui/address-select`. See [React](/en/react/).
+
+<PropsTable name="address-select" lang="en" />

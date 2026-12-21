@@ -1,0 +1,22 @@
+/* @requires fieldset combobox select button */
+  /* Address select: a province, then its ward. Two fields of one fieldset, side by side where there is room. */
+  .vui-address-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    align-items: start;
+    gap: var(--vui-space-4);
+  }
+  /* A select is as wide as its longest option: let the column hold it in */
+  .vui-address-fields > * {
+    min-inline-size: 0;
+  }
+  .vui-address-fields .vui-select-wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* A failed load: the message and its retry button */
+  .vui-address-failed {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--vui-space-2);
+  }

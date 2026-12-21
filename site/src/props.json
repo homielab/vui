@@ -35,6 +35,113 @@
    ]
   }
  ],
+ "address-select": [
+  {
+   "name": "AddressSelect",
+   "props": [
+    {
+     "name": "legend",
+     "type": "ReactNode",
+     "required": true,
+     "description": "The question the two fields answer: 'Địa chỉ thường trú'."
+    },
+    {
+     "name": "value",
+     "type": "AddressValue",
+     "required": false,
+     "description": "Controlled: the codes chosen."
+    },
+    {
+     "name": "defaultValue",
+     "type": "AddressValue",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: AddressValue, chosen: { province: Province | null; ward: Ward | null }) => void",
+     "required": false,
+     "description": "The codes, then the province and ward themselves (code, name, kind)."
+    },
+    {
+     "name": "loadWards",
+     "type": "(provinceCode: string) => Promise<Ward[]>",
+     "required": false,
+     "description": "Where the wards of a province come from. The default imports the data file of that province; give your own to fetch them from your API.",
+     "default": "loadWardFile"
+    },
+    {
+     "name": "provinces",
+     "type": "Province[]",
+     "required": false,
+     "description": "The provinces offered; all 34 by default.",
+     "default": "PROVINCES"
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "description": "Sent with the form as four fields: `<name>.province` and `<name>.ward` hold the codes, `<name>.provinceName` and `<name>.wardName` the official names."
+    },
+    {
+     "name": "required",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "size",
+     "type": "'md' | 'lg'",
+     "required": false,
+     "description": "lg: 48px tall with 17px text, for touch screens."
+    },
+    {
+     "name": "hint",
+     "type": "ReactNode",
+     "required": false,
+     "description": "A note under both fields."
+    },
+    {
+     "name": "error",
+     "type": "ReactNode",
+     "required": false,
+     "description": "An error of the whole address; replaces the hint and is read out when it appears."
+    },
+    {
+     "name": "provinceError",
+     "type": "ReactNode",
+     "required": false,
+     "description": "An error of one field, under that field."
+    },
+    {
+     "name": "wardError",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "labels",
+     "type": "{ province?: ReactNode ward?: ReactNode provincePlaceholder?: string wardPlaceholder?: string /** Under the ward field while no province is chosen. */ provinceFirst?: ReactNode loading?: ReactNode empty?: ReactNode loadError?: ReactNode retry?: ReactNode /** Names of the two small buttons in each field, for screen readers. */ clear?: string open?: string }",
+     "required": false,
+     "description": "Words shown or read out; Vietnamese by default.",
+     "default": "{}"
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "inherits": []
+  }
+ ],
  "alert": [
   {
    "name": "Alert",

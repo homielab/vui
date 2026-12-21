@@ -99,6 +99,8 @@ export function Combobox<Multiple extends boolean | undefined = false>({
   const autoId = useId()
   const inputId = id ?? autoId
   const noteId = error || hint ? `${inputId}-note` : undefined
+  // The list carries the field's name too: a listbox without one fails an audit
+  const labelId = `${inputId}-label`
 
   const input = (
     <BaseCombobox.Input
@@ -119,7 +121,7 @@ export function Combobox<Multiple extends boolean | undefined = false>({
       multiple={multiple}
       {...(props as Omit<RootProps<Multiple>, 'items' | 'filter' | 'multiple'>)}>
       <div className={cx('vui-field', fieldClassName)} data-invalid={error ? '' : undefined}>
-        <label className='vui-label' htmlFor={inputId}>
+        <label id={labelId} className='vui-label' htmlFor={inputId}>
           {label}
           {required && (
             <span className='vui-required' aria-hidden='true'>
@@ -181,7 +183,7 @@ export function Combobox<Multiple extends boolean | undefined = false>({
               ) : null}
             </BaseCombobox.Status>
             <BaseCombobox.Empty className='vui-combobox-empty'>{loading ? null : empty}</BaseCombobox.Empty>
-            <BaseCombobox.List className='vui-combobox-list'>
+            <BaseCombobox.List className='vui-combobox-list' aria-labelledby={labelId}>
               {(item: ComboboxItem) => (
                 <BaseCombobox.Item key={item.value} value={item} disabled={item.disabled} className='vui-menu-item'>
                   <span className='vui-menu-check' aria-hidden='true'>

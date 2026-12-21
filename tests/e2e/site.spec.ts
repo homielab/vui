@@ -198,6 +198,14 @@ const DEMOS: [string, (page: import('@playwright/test').Page) => Promise<void>][
     await input.fill('da')
     await expect(input).toHaveAttribute('aria-expanded', 'true')
   }],
+  ['/components/address-select/', async (page) => {
+    const demo = page.locator('.vui-react-demo')
+    const province = demo.getByRole('combobox', { name: 'Tỉnh, thành phố' })
+    await province.fill('hn')
+    await page.getByRole('option', { name: 'Hà Nội' }).click()
+    // The wards of the province arrive: the second field opens up
+    await expect(demo.getByRole('combobox', { name: 'Phường, xã, đặc khu' })).toBeEnabled()
+  }],
   ['/components/date-picker/', async (page) => {
     await page.locator('.vui-react-demo').getByRole('textbox', { name: 'Ngày họp họ' }).press('ArrowDown')
     await expect(page.locator('.vui-calendar:focus-within')).toBeVisible()

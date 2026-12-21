@@ -727,6 +727,50 @@ const provinces = [{ value: 'HN', label: 'Hà Nội' }, { value: 'DN', label: '�
 - Matching ignores case and Vietnamese marks (`foldVietnamese`, exported); `filter={(item, query) => boolean}` replaces it. `loading` shows "Đang tải…" in the panel.
 - `size='lg'` (HTML: `data-size="lg"` on `.vui-combobox`): 48px tall, 17px text. `label`, `hint`, `error`; `labels={{ empty, loading, clear, open, remove }}` (Vietnamese by default); `className` on the input, `fieldClassName` on the wrapper.
 
+## Address select
+
+An address in Vietnam as it is since 1 July 2025, two levels: one of 34 provinces and cities, then one of its wards (phường), communes (xã) or special zones (đặc khu), 3,321 in all. There are no districts any more: never build a three-field province → district → ward form. House number and street are a separate Input after it.
+
+```html
+<fieldset class="vui-fieldset vui-address">
+  <legend class="vui-legend">Địa chỉ nhận hàng</legend>
+  <div class="vui-address-fields">
+    <div class="vui-field">
+      <label class="vui-label" for="province">Tỉnh, thành phố</label>
+      <div class="vui-select-wrap"><select class="vui-select" id="province" name="province">
+        <option value="">Chọn tỉnh, thành phố</option><option value="01">Hà Nội</option><option value="79">Hồ Chí Minh</option>
+      </select></div>
+    </div>
+    <div class="vui-field">
+      <label class="vui-label" for="ward">Phường, xã, đặc khu</label>
+      <div class="vui-select-wrap"><select class="vui-select" id="ward" name="ward" disabled aria-describedby="ward-note">
+        <option value="">Chọn phường, xã, đặc khu</option>
+      </select></div>
+      <div class="vui-hint" id="ward-note" aria-live="polite">Chọn tỉnh, thành phố trước.</div>
+    </div>
+  </div>
+</fieldset>
+```
+
+- Plain HTML needs a short script: on `change` of the province, empty the ward select, fetch that province's wards (static JSON `[[code, name], …]`, one file per province; the docs page has the script and the 35 JSON files to copy), fill and enable it. A failed load: `data-invalid` on the ward's `.vui-field`, `aria-invalid="true"`, the message and a retry button (`<span class="vui-address-failed">… <button class="vui-btn" data-variant="secondary" data-size="sm">Thử lại</button></span>`) in its `.vui-hint`.
+- Values are the official codes (province 2 digits `01`, ward 5 digits `00004`); store the names with them. The server checks that the ward belongs to the province.
+- An error of the whole address: `data-invalid` on the fieldset and one `.vui-hint` at its end (Fieldset convention).
+
+React (`npx shadcn add @vui/address-select`; two Combobox fields, the data comes with it):
+
+```tsx
+import { AddressSelect } from '@/components/ui/address-select'
+
+<AddressSelect legend='Địa chỉ thường trú' name='address' required />
+<AddressSelect legend='Địa chỉ nhận hàng' value={address} onValueChange={setAddress} loadWards={fromMyApi} />
+```
+
+- `value` / `defaultValue` `{ province: string | null, ward: string | null }` (codes); `onValueChange(value, { province, ward })` also gives the chosen objects. `name='address'` sends `address.province`, `address.ward` (codes), `address.provinceName`, `address.wardName` ("Thành phố Hà Nội", "Phường Ba Đình").
+- Search ignores marks and takes initials and merged provinces' names: "hcm", "hn", "binh duong", "sai gon". Changing the province clears the ward.
+- Wards load when a province is chosen: by default a dynamic import of one small file per province; `loadWards={(provinceCode) => Promise<Ward[]>}` (`{ code, name, kind: 'phuong' | 'xa' | 'dac-khu' }`) fetches from your API. If it throws, the ward field shows an error with a retry button.
+- `provinces` limits the list; `required`, `disabled`, `size='lg'`, `hint`, `error` (whole address), `provinceError`, `wardError`; `labels={{ province, ward, provincePlaceholder, wardPlaceholder, provinceFirst, loading, empty, loadError, retry, clear, open }}` (Vietnamese by default).
+- `vn-address.ts` (`npx shadcn add @vui/vn-address`) alone: `PROVINCES` (`{ code, name, kind: 'thanh-pho' | 'tinh', formerly? }`), `provinceFullName(p)`, `loadWards(code)`, `matchesPlace(name, query, also?)`, `sortByName`. Source: National Statistics Office list, file of 23 October 2025.
+
 ## Alert
 
 A message that stays on the page: information, success, warning, error.

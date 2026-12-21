@@ -400,6 +400,23 @@
       ]
     },
     {
+      "name": "address-select",
+      "type": "registry:ui",
+      "title": "Address select",
+      "description": "An address in Vietnam since 1 July 2025: a province or city, then its ward, commune or special zone; wards load when the province is chosen, and typing ignores marks.",
+      "files": [
+        {
+          "path": "registry/vui/ui/address-select.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib",
+        "@vui/combobox",
+        "@vui/vn-address"
+      ]
+    },
+    {
       "name": "combobox",
       "type": "registry:ui",
       "title": "Combobox",
@@ -516,6 +533,158 @@
       "files": [
         {
           "path": "registry/vui/lib/vn-id.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "vn-address",
+      "type": "registry:lib",
+      "title": "Vietnamese provinces and wards",
+      "description": "The 34 provinces and cities of Vietnam from 1 July 2025 with their official codes (PROVINCES), and loadWards, which fetches the wards, communes and special zones of one province from its own data file; matchesPlace finds a name typed without marks or by its initials.",
+      "files": [
+        {
+          "path": "registry/vui/lib/vn-address.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/vui/lib/vn-provinces.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/vui/lib/vn-wards-01.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/vui/lib/vn-wards-04.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/vui/lib/vn-wards-08.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/vui/lib/vn-wards-11.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/vui/lib/vn-wards-12.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/vui/lib/vn-wards-14.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/vui/lib/vn-wards-15.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/vui/lib/vn-wards-19.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/vui/lib/vn-wards-20.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/vui/lib/vn-wards-22.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/vui/lib/vn-wards-24.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/vui/lib/vn-wards-25.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/vui/lib/vn-wards-31.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/vui/lib/vn-wards-33.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/vui/lib/vn-wards-37.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/vui/lib/vn-wards-38.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/vui/lib/vn-wards-40.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/vui/lib/vn-wards-42.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/vui/lib/vn-wards-44.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/vui/lib/vn-wards-46.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/vui/lib/vn-wards-48.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/vui/lib/vn-wards-51.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/vui/lib/vn-wards-52.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/vui/lib/vn-wards-56.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/vui/lib/vn-wards-66.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/vui/lib/vn-wards-68.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/vui/lib/vn-wards-75.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/vui/lib/vn-wards-79.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/vui/lib/vn-wards-80.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/vui/lib/vn-wards-82.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/vui/lib/vn-wards-86.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/vui/lib/vn-wards-91.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/vui/lib/vn-wards-92.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/vui/lib/vn-wards-96.ts",
           "type": "registry:lib"
         }
       ]

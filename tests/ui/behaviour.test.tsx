@@ -43,6 +43,8 @@ import { ThemeToggle } from '../../registry/vui/ui/theme-toggle'
 import { NavMenu, NavMenuGroup, NavMenuItem, NavMenuSub } from '../../registry/vui/ui/nav-menu'
 import { NumberField } from '../../registry/vui/ui/number-field'
 import { Combobox } from '../../registry/vui/ui/combobox'
+import { AddressSelect, type AddressValue } from '../../registry/vui/ui/address-select'
+import type { Ward } from '../../registry/vui/lib/vn-address'
 import { Command, CommandTrigger } from '../../registry/vui/ui/command'
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from '../../registry/vui/ui/collapsible'
 import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuTrigger } from '../../registry/vui/ui/context-menu'
@@ -1575,4 +1577,116 @@ test('HoaGiapPicker: the keys move a year, a column and a cycle, and stop at min
   expect(chosen()).toEqual([])
   await click(radios()[2])
   expect(seen.at(-1)).toBe(1986)
+})
+
+// Wards the test hands over itself, so loading, failing and retrying happen when it says.
+const wardsOf: Record<string, Ward[]> = {
+  '01': [
+    { code: '00004', name: 'Phường Ba Đình', kind: 'phuong' },
+    { code: '00070', name: 'Phường Hoàn Kiếm', kind: 'phuong' }
+  ],
+  '79': [{ code: '26734', name: 'Phường Sài Gòn', kind: 'phuong' }]
+}
+
+test('AddressSelect: two named fields in a group; a province loads its wards, changing it clears the ward, and the form gets codes and names', async () => {
+  const seen: AddressValue[] = []
+  const asked: string[] = []
+  const host = await mount(
+    <form>
+      <AddressSelect
+        legend='Địa chỉ thường trú'
+        name='address'
+        required
+        hint='Theo sổ hộ khẩu.'
+        loadWards={async (code) => (asked.push(code), wardsOf[code])}
+        onValueChange={(value) => seen.push(value)}
+      />
+    </form>
+  )
+  const group = host.querySelector('fieldset.vui-fieldset.vui-address')!
+  expect(group.querySelector('legend')!.textContent).toBe('Địa chỉ thường trú')
+  expect(referenced(group, 'aria-describedby')).toEqual(['Theo sổ hộ khẩu.'])
+  const [province, ward] = [...host.querySelectorAll<HTMLInputElement>('input.vui-combobox-input')]
+  const labelOf = (input: HTMLInputElement) => host.querySelector(`label[for="${input.id}"]`)!.textContent
+  expect(labelOf(province)).toContain('Tỉnh, thành phố')
+  expect(labelOf(ward)).toContain('Phường, xã, đặc khu')
+  expect(province.getAttribute('role')).toBe('combobox')
+  expect([province, ward].map((input) => input.getAttribute('aria-required'))).toEqual(['true', 'true'])
+  // No province yet: the ward field waits and says why
+  expect(ward.disabled).toBe(true)
+  expect(referenced(ward, 'aria-describedby')).toEqual(['Chọn tỉnh, thành phố trước.'])
+  expect(asked).toEqual([])
+
+  const options = () => [...document.querySelectorAll('[role="option"]')].map((el) => el.textContent)
+  const field = (name: string) => host.querySelector<HTMLInputElement>(`input[type=hidden][name="address.${name}"]`)!.value
+  // Initials and a merged province's old name both find the city; the keyboard chooses it
+  await click(province)
+  // The list is named after its field
+  expect(referenced(document.querySelector('[role="listbox"]')!, 'aria-labelledby').join()).toContain('Tỉnh, thành phố')
+  await type(province, 'hn')
+  await until(() => options().includes('Hà Nội'), 'Hà Nội found by its initials')
+  await type(province, 'binh duong')
+  await until(() => options().join() === 'Hồ Chí Minh', 'Hồ Chí Minh found by a merged province')
+  await type(province, 'ha noi')
+  await until(() => options().join() === 'Hà Nội', 'Hà Nội found without marks')
+  await press('ArrowDown')
+  await press('Enter')
+  await until(() => !ward.disabled, 'the ward field to open up')
+  expect(asked).toEqual(['01'])
+  expect(seen.at(-1)).toEqual({ province: '01', ward: null })
+  expect(field('province')).toBe('01')
+  expect(field('provinceName')).toBe('Thành phố Hà Nội')
+  expect(ward.hasAttribute('aria-describedby')).toBe(false)
+
+  await click(ward)
+  await type(ward, 'ba dinh')
+  await until(() => options().join() === 'Phường Ba Đình', 'the ward found without marks')
+  await click(document.querySelector('[role="option"]')!)
+  await until(() => field('ward') === '00004', 'the ward code in the form')
+  expect(field('wardName')).toBe('Phường Ba Đình')
+  expect(seen.at(-1)).toEqual({ province: '01', ward: '00004' })
+  expect(ward.value).toBe('Phường Ba Đình')
+
+  // Another province: its own wards, and the old ward is gone
+  await click(province)
+  await type(province, 'hcm')
+  await until(() => options().includes('Hồ Chí Minh'), 'Hồ Chí Minh found by its initials')
+  await click([...document.querySelectorAll('[role="option"]')].find((el) => el.textContent === 'Hồ Chí Minh')!)
+  await until(() => field('province') === '79', 'the new province in the form')
+  expect(seen.at(-1)).toEqual({ province: '79', ward: null })
+  expect(field('ward')).toBe('')
+  expect(field('wardName')).toBe('')
+  await until(() => ward.value === '', 'the ward field emptied')
+  expect(asked).toEqual(['01', '79'])
+})
+
+test('AddressSelect: wards that fail to load say so with a retry button; a retry loads them', async () => {
+  let fail = true
+  const host = await mount(
+    <AddressSelect
+      legend='Nơi nhận'
+      defaultValue={{ province: '01', ward: '00070' }}
+      error='Chưa có địa chỉ nhận.'
+      loadWards={async (code) => {
+        if (fail) throw new Error('offline')
+        return wardsOf[code]
+      }}
+    />
+  )
+  const group = host.querySelector('fieldset')!
+  expect(group.hasAttribute('data-invalid')).toBe(true)
+  expect(group.querySelector(':scope > .vui-hint[role=alert]')!.textContent).toBe('Chưa có địa chỉ nhận.')
+  const [province, ward] = [...host.querySelectorAll<HTMLInputElement>('input.vui-combobox-input')]
+  expect(province.value).toBe('Hà Nội')
+  const retry = await until(() => host.querySelector<HTMLButtonElement>('.vui-address-failed button'), 'the retry button')
+  expect(retry.textContent).toBe('Thử lại')
+  expect(retry.type).toBe('button')
+  expect(host.querySelector('.vui-address-failed')!.closest('[role=alert]')).not.toBeNull()
+  expect(referenced(ward, 'aria-describedby').join()).toContain('Không tải được danh sách phường, xã.')
+  expect(ward.getAttribute('aria-invalid')).toBe('true')
+  fail = false
+  await click(retry)
+  await until(() => ward.value === 'Phường Hoàn Kiếm', 'the chosen ward shown once its list arrives')
+  expect(host.querySelector('.vui-address-failed')).toBeNull()
+  expect(ward.disabled).toBe(false)
 })

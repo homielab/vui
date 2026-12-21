@@ -1,0 +1,197 @@
+---
+title: "Address select"
+description: "Chọn địa chỉ Việt Nam theo bản đồ hai cấp từ 1/7/2025: 34 tỉnh, thành phố rồi 3.321 phường, xã, đặc khu, kèm mã chính thức; gõ không dấu vẫn tìm ra."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+import ReactDemo from '../../../components/ReactDemo.astro'
+import AddressSelectDemo from '../../../demos/address-select.tsx'
+import { PROVINCES, sortByName } from '@/registry/vui/lib/vn-address'
+
+Sáng 1/7/2025, bản đồ hành chính Việt Nam đổi trong một đêm. Theo Nghị quyết 202/2025/QH15, 63 tỉnh thành còn 34 (28 tỉnh, 6 thành phố); cấp huyện, với 696 quận, huyện, thị xã, thành phố thuộc tỉnh, thôi hoạt động; 10.035 xã, phường, thị trấn được sắp xếp lại thành 3.321 đơn vị: 2.621 xã, 687 phường và 13 đặc khu như Côn Đảo, Phú Quốc, Hoàng Sa, Trường Sa. Địa chỉ từ ba cấp còn hai cấp: tỉnh, rồi xã.
+
+Cũng sáng hôm đó, mọi form địa chỉ có ba ô "Tỉnh → Quận, huyện → Phường, xã" thành sai: Bình Dương, Bà Rịa - Vũng Tàu không còn trong danh sách tỉnh (cả hai nhập vào Thành phố Hồ Chí Minh), ô quận huyện không còn gì để chọn. Address select là form địa chỉ viết cho bản đồ mới: hai ô nối nhau, chọn tỉnh, thành phố rồi mới tới phường, xã, đặc khu của nơi đó. Tên và mã lấy từ danh mục của Cục Thống kê, nằm sẵn trong thư viện, không gọi dịch vụ nào. Component không có hiện vật riêng: hai ô là hai [Combobox](/components/combobox/), khung góc đầu đao và thanh xà ở mép dưới lấy từ [Mái đình](/origins/#mái-đình-thành-hình-dáng-component), cả hai nằm trong một [Fieldset](/components/fieldset/).
+
+<ReactDemo name="address-select">
+  <AddressSelectDemo client:visible />
+</ReactDemo>
+
+- Gõ không dấu ("ha noi"), viết tắt ("hcm", "hn", "tphcm", "brvt") hay tên tỉnh cũ đã nhập vào ("binh duong", "sai gon") đều ra tỉnh mới.
+- Danh sách xã chỉ được tải khi đã chọn tỉnh, mỗi tỉnh một file (Hà Nội 126 đơn vị, khoảng 5 KB): trang không phải tải cả 3.321 dòng.
+- Đổi tỉnh thì xã đã chọn bị xoá. Tải lỗi thì ô xã báo lỗi kèm nút "Thử lại".
+
+## HTML thuần
+
+Hai `<select>` trong một `<fieldset>`, và một đoạn script ngắn nạp xã khi tỉnh đổi. Dữ liệu là JSON tĩnh: tải [`/address/provinces.json`](/address/provinces.json) và 34 file `/address/<mã tỉnh>.json` (ví dụ [`/address/01.json`](/address/01.json)) về đặt trong site của bạn, đừng trỏ thẳng về trang này. `<select>` của trình duyệt không tìm bỏ dấu được; cần gõ để tìm thì dùng bản React.
+
+export const options = sortByName(PROVINCES)
+  .map((province) => `<option value="${province.code}">${province.name}</option>`)
+  .join('')
+
+export const wire = `{
+for (const box of document.querySelectorAll('.vui-address:not([data-wired])')) {
+  const [province, ward] = box.querySelectorAll('select')
+  if (!ward) continue
+  box.dataset.wired = ''
+  const field = ward.closest('.vui-field')
+  const note = field.querySelector('.vui-hint')
+  const say = (text, failed) => {
+    note.textContent = text
+    note.hidden = !text
+    field.toggleAttribute('data-invalid', Boolean(failed))
+    if (failed) {
+      ward.setAttribute('aria-invalid', 'true')
+      note.innerHTML = '<span class="vui-address-failed">' + text + ' <button type="button" class="vui-btn" data-variant="secondary" data-size="sm">Thử lại</button></span>'
+    } else ward.removeAttribute('aria-invalid')
+  }
+  const fill = async () => {
+    const code = province.value
+    // Another province: the ward chosen before goes, only the first (empty) option stays
+    ward.length = 1
+    ward.disabled = true
+    if (!code) return say('Chọn tỉnh, thành phố trước.')
+    say('Đang tải…')
+    try {
+      const response = await fetch('/address/' + code + '.json')
+      if (!response.ok) throw new Error(response.status)
+      const wards = await response.json()
+      if (province.value !== code) return
+      for (const [value, name] of wards) ward.add(new Option(name, value))
+      ward.disabled = false
+      say('')
+    } catch {
+      if (province.value === code) say('Không tải được danh sách phường, xã.', true)
+    }
+  }
+  province.addEventListener('change', fill)
+  note.addEventListener('click', (event) => { if (event.target.closest('button')) fill() })
+}
+}`
+
+export const plain = (provinces) => `<fieldset class="vui-fieldset vui-address" style="width:100%">
+  <legend class="vui-legend">Địa chỉ nhận hàng</legend>
+  <div class="vui-address-fields">
+    <div class="vui-field">
+      <label class="vui-label" for="tinh">Tỉnh, thành phố <span class="vui-required" aria-hidden="true">*</span></label>
+      <div class="vui-select-wrap">
+        <select class="vui-select" id="tinh" name="tinh" required>
+          <option value="">Chọn tỉnh, thành phố</option>
+          ${provinces}
+        </select>
+      </div>
+    </div>
+    <div class="vui-field">
+      <label class="vui-label" for="xa">Phường, xã, đặc khu <span class="vui-required" aria-hidden="true">*</span></label>
+      <div class="vui-select-wrap">
+        <select class="vui-select" id="xa" name="xa" required disabled aria-describedby="xa-note">
+          <option value="">Chọn phường, xã, đặc khu</option>
+        </select>
+      </div>
+      <div class="vui-hint" id="xa-note" aria-live="polite">Chọn tỉnh, thành phố trước.</div>
+    </div>
+  </div>
+</fieldset>`
+
+<Preview stack script={wire} code={plain(options)} shown={plain(`<option value="92">Cần Thơ</option>
+          <option value="01">Hà Nội</option>
+          <option value="79">Hồ Chí Minh</option>
+          <!-- … đủ 34 tỉnh, thành phố, value là mã tỉnh -->`)} />
+
+### Lỗi
+
+Lỗi của một ô nằm ở ô đó: `data-invalid` trên `.vui-field`, `aria-invalid="true"` trên ô, lời nhắn trong `.vui-hint`. Tải danh sách xã không được là lỗi của ô xã, kèm nút thử lại (bấm thử: nút tải lại danh sách). Lỗi của cả địa chỉ (chưa chọn gì khi gửi form) thì đặt `data-invalid` lên `<fieldset>` với một `.vui-hint` ở cuối nhóm, theo quy ước của [Fieldset](/components/fieldset/).
+
+<Preview stack script={wire} code={`<fieldset class="vui-fieldset vui-address" style="width:100%">
+  <legend class="vui-legend">Địa chỉ thường trú</legend>
+  <div class="vui-address-fields">
+    <div class="vui-field">
+      <label class="vui-label" for="tinh-loi">Tỉnh, thành phố</label>
+      <div class="vui-select-wrap">
+        <select class="vui-select" id="tinh-loi" name="tinh-loi">
+          <option value="">Chọn tỉnh, thành phố</option>
+          <option value="01" selected>Hà Nội</option>
+          <option value="46">Huế</option>
+          <option value="79">Hồ Chí Minh</option>
+        </select>
+      </div>
+    </div>
+    <div class="vui-field" data-invalid>
+      <label class="vui-label" for="xa-loi">Phường, xã, đặc khu</label>
+      <div class="vui-select-wrap">
+        <select class="vui-select" id="xa-loi" name="xa-loi" disabled aria-invalid="true" aria-describedby="xa-loi-note">
+          <option value="">Chọn phường, xã, đặc khu</option>
+        </select>
+      </div>
+      <div class="vui-hint" id="xa-loi-note" aria-live="polite"><span class="vui-address-failed">Không tải được danh sách phường, xã. <button type="button" class="vui-btn" data-variant="secondary" data-size="sm">Thử lại</button></span></div>
+    </div>
+  </div>
+</fieldset>`} />
+
+## Hướng dẫn
+
+- Hai ô có nhãn riêng; `<legend>` nói đây là địa chỉ nào ("Địa chỉ thường trú", "Địa chỉ nhận hàng"). Số nhà, tên đường là một [Input](/components/input/) riêng, đặt sau hai ô này.
+- Ô xã bị tắt khi chưa có tỉnh, và dòng nhắn dưới ô nói lý do ("Chọn tỉnh, thành phố trước."); dòng đó là mô tả của ô (`aria-describedby`).
+- Gửi lên máy chủ **mã** đơn vị hành chính (tỉnh 2 chữ số: `01`, `79`; xã 5 chữ số: `00004`), lưu kèm tên để in ra. Tên có thể đổi sau một đợt sắp xếp, mã là thứ các hệ thống khác dùng chung. Máy chủ vẫn phải kiểm tra mã xã thuộc đúng tỉnh.
+- Địa chỉ cũ ba cấp đã lưu: giữ nguyên chữ đã nhập. Đừng tự đổi sang xã mới, vì một xã cũ có thể được chia cho nhiều xã mới; để người dùng chọn lại khi họ cập nhật.
+- Mã tỉnh ở đây khác mã tỉnh 3 chữ số trong số căn cước ([ID input](/components/id-input/)): số căn cước giữ mã của 63 tỉnh cũ.
+
+## Dữ liệu
+
+- **Nguồn:** "Bảng chuyển đổi đơn vị hành chính mới - cũ" của Cục Thống kê (Bộ Tài chính), tại [danhmuchanhchinh.nso.gov.vn](https://danhmuchanhchinh.nso.gov.vn/). Mã theo Bảng danh mục và mã số các đơn vị hành chính Việt Nam (Quyết định 19/2025/QĐ-TTg); danh sách tỉnh theo Nghị quyết 202/2025/QH15, danh sách xã theo các nghị quyết sắp xếp cấp xã năm 2025 của Ủy ban Thường vụ Quốc hội.
+- **Ngày dữ liệu:** bản của Cục Thống kê cập nhật ngày 23/10/2025, lấy về ngày 21/12/2026. Đủ 34 tỉnh, thành phố và 3.321 phường, xã, đặc khu; có test đếm lại mỗi lần chạy.
+- **Giấy phép:** danh mục đơn vị hành chính là văn bản hành chính của Nhà nước, không thuộc phạm vi bảo hộ quyền tác giả (Điều 15 Luật Sở hữu trí tuệ). Các file dữ liệu trong vui theo giấy phép MIT của vui.
+- **Cập nhật:** khi có đợt sắp xếp mới, tải bảng mới của Cục Thống kê rồi chạy `python3 scripts/tools/vn-address.py <file.xlsx>` trong repo vui; script chỉ dùng thư viện chuẩn và viết lại `vn-provinces.ts` cùng 34 file `vn-wards-<mã tỉnh>.ts`.
+
+## React
+
+```tsx
+import { AddressSelect } from '@/components/ui/address-select'
+
+<AddressSelect legend='Địa chỉ thường trú' name='address' required />
+<AddressSelect legend='Địa chỉ nhận hàng' value={diaChi} onValueChange={setDiaChi} error={loi} size='lg' />
+```
+
+- `value` / `defaultValue`: `{ province, ward }`, hai mã hoặc `null`. `onValueChange(value, { province, ward })`: tham số thứ hai là chính tỉnh và xã đã chọn (`code`, `name`, `kind`).
+- `name='address'`: form nhận bốn trường `address.province`, `address.ward` (mã) và `address.provinceName`, `address.wardName` (tên chính thức: "Thành phố Hà Nội", "Phường Ba Đình").
+- Bàn phím và trình đọc màn hình như [Combobox](/components/combobox/): ↓ ↑ đi trong danh sách, Enter chọn, Esc đóng. Trong lúc tải, danh sách ghi "Đang tải…" và được đọc lên.
+- `required` đánh dấu cả hai ô; `error` là lỗi của cả địa chỉ (thay `hint`, được đọc lên khi xuất hiện); `provinceError`, `wardError` là lỗi của từng ô. `disabled`, `size='lg'` áp cho cả hai.
+- `provinces`: giới hạn danh sách tỉnh, ví dụ chỉ những nơi có giao hàng: `provinces={PROVINCES.filter((p) => ['01', '79'].includes(p.code))}`.
+- `labels={{ province, ward, provincePlaceholder, wardPlaceholder, provinceFirst, loading, empty, loadError, retry, clear, open }}` để đổi chữ, ví dụ sang tiếng Anh.
+
+### Tự cấp dữ liệu
+
+Mặc định, xã của một tỉnh được `import()` động từ file của tỉnh đó. Muốn lấy từ API của bạn (danh mục riêng, chỉ những xã có chi nhánh), đưa hàm vào `loadWards`: nhận mã tỉnh, trả `Promise` của mảng `{ code, name, kind }`. Hàm ném lỗi thì ô xã báo lỗi kèm nút "Thử lại", bấm là gọi lại hàm.
+
+```tsx
+import { AddressSelect } from '@/components/ui/address-select'
+import type { Ward } from '@/lib/vn-address'
+
+async function loadWards(provinceCode: string): Promise<Ward[]> {
+  const response = await fetch(`/api/wards?province=${provinceCode}`)
+  if (!response.ok) throw new Error(`HTTP ${response.status}`)
+  return response.json() // [{ code: '00004', name: 'Phường Ba Đình', kind: 'phuong' }, …]
+}
+
+<AddressSelect legend='Địa chỉ chi nhánh' loadWards={loadWards} />
+```
+
+### Dùng riêng dữ liệu
+
+`registry/vui/lib/vn-address.ts` dùng được không cần component (`npx shadcn add @vui/vn-address`), ở máy chủ cũng được:
+
+```ts
+import { PROVINCES, loadWards, matchesPlace, provinceFullName } from '@/lib/vn-address'
+
+PROVINCES.length                  // 34
+PROVINCES[0]                      // { code: '01', name: 'Hà Nội', kind: 'thanh-pho' }
+provinceFullName(PROVINCES[0])    // "Thành phố Hà Nội"
+PROVINCES.find((p) => p.code === '79')!.formerly
+// ['Bình Dương', 'Bà Rịa - Vũng Tàu']
+await loadWards('01')             // 126 đơn vị, xếp theo tên: [{ code: '00004', name: 'Phường Ba Đình', kind: 'phuong' }, …]
+matchesPlace('Thành phố Hồ Chí Minh', 'hcm')   // true
+```
+
+Cài: `npx shadcn add @vui/address-select`. Xem [React](/react/).
+
+<PropsTable name="address-select" />

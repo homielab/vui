@@ -36,7 +36,7 @@ const counts = (entries) => {
 }
 
 test('vui.css stays small enough to load whole (gzip)', () => {
-  const limit = 64_000
+  const limit = 66_000
   const gzip = gzipSync(read('vui.css')).length
   assert.ok(gzip < limit, `vui.css is ${gzip} bytes gzipped, over ${limit}`)
 })

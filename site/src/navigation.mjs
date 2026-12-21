@@ -4,7 +4,7 @@
 // the work.
 const COMPONENT_GROUPS = [
   [['Cơ bản', 'Basics'], ['button', 'swap', 'tag', 'badge', 'card', 'hover-3d', 'stack', 'scroll-area', 'divider', 'avatar', 'kbd', 'text-rotate', 'mockup', 'theme-toggle']],
-  [['Form', 'Forms'], ['input', 'number-field', 'currency-input', 'id-input', 'textarea', 'select', 'combobox', 'checkbox', 'radio-group', 'switch', 'slider', 'fieldset', 'join', 'toggle-group', 'otp', 'file-input', 'rating', 'calendar', 'date-picker']],
+  [['Form', 'Forms'], ['input', 'number-field', 'currency-input', 'id-input', 'textarea', 'select', 'combobox', 'address-select', 'checkbox', 'radio-group', 'switch', 'slider', 'fieldset', 'join', 'toggle-group', 'otp', 'file-input', 'rating', 'calendar', 'date-picker']],
   [['Phản hồi', 'Feedback'], ['alert', 'toast', 'progress', 'radial-progress', 'spinner', 'skeleton', 'status', 'indicator', 'countdown', 'empty-state']],
   [['Lớp phủ', 'Overlays'], ['dialog', 'drawer', 'popover', 'tooltip', 'dropdown-menu', 'context-menu', 'command', 'preview-card']],
   [['Điều hướng và dữ liệu', 'Navigation and data'], ['navbar', 'megamenu', 'nav-menu', 'dock', 'fab', 'link', 'tabs', 'accordion', 'collapsible', 'steps', 'breadcrumb', 'pagination', 'table', 'tree', 'stat', 'vietqr', 'list', 'timeline', 'chat-bubble', 'carousel', 'diff', 'hover-gallery']],
@@ -90,7 +90,8 @@ export const RELATED = {
   'id-input': ['input', 'otp', 'currency-input'],
   textarea: ['input', 'fieldset', 'file-input'],
   select: ['combobox', 'radio-group', 'dropdown-menu'],
-  combobox: ['select', 'command', 'input'],
+  combobox: ['select', 'address-select', 'command'],
+  'address-select': ['combobox', 'fieldset', 'id-input'],
   checkbox: ['switch', 'radio-group', 'fieldset'],
   'radio-group': ['checkbox', 'select', 'toggle-group'],
   switch: ['checkbox', 'swap', 'theme-toggle'],
