@@ -1,0 +1,61 @@
+name: Bug report / Báo lỗi
+description: Something looks or behaves wrong. Một thứ hiển thị hoặc chạy sai.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for the report. Vietnamese or English, whichever is easier.
+        Cảm ơn bạn đã báo lỗi. Viết tiếng Việt hay tiếng Anh đều được.
+  - type: input
+    id: version
+    attributes:
+      label: Version / Phiên bản
+      description: The version of `@homielab/vui` in your package.json, the version of the editor extension, or the commit you installed from GitHub.
+      placeholder: '0.5.0'
+    validations:
+      required: true
+  - type: dropdown
+    id: usage
+    attributes:
+      label: How do you use Vietnam UI? / Bạn dùng Vietnam UI theo cách nào?
+      multiple: true
+      options:
+        - Plain CSS (vui.css, components.css or single component files)
+        - Tailwind CSS v4
+        - React (shadcn registry @vui)
+        - Tokens for a native app (SwiftUI, Android, React Native, Figma)
+        - Editor or terminal theme (VS Code, Zed, Ghostty, Kitty…)
+        - AI skill
+        - The documentation site
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Component, token or page / Thành phần, token hoặc trang
+      placeholder: 'Date picker, --vui-color-primary-default, /components/combobox/'
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what did you expect? / Điều gì xảy ra, và bạn mong đợi gì?
+      description: A screenshot helps for anything visual. Say which theme (Men Ngọc light, Sơn Mài dark) when it matters.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / Các bước tái hiện
+      description: The smallest HTML or JSX that shows it, or a link to a StackBlitz made from one of the starter projects in `examples/`.
+      render: tsx
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, OS and assistive technology / Trình duyệt, hệ điều hành, công cụ hỗ trợ
+      placeholder: 'Safari 26 on iOS, VoiceOver'
+    validations:
+      required: false

@@ -11,6 +11,11 @@ for the web, apps and editors. Light and dark, accessible, in Vietnamese and Eng
 
 [Documentation](https://vui.homielab.com) · [Getting started](https://vui.homielab.com/en/getting-started/) · [Components](https://vui.homielab.com/en/components/button/) · [Tiếng Việt](README.md)
 
+[![npm](https://img.shields.io/npm/v/@homielab/vui?label=npm&color=a8201a)](https://www.npmjs.com/package/@homielab/vui)
+[![CI](https://github.com/homielab/vui/actions/workflows/ci.yml/badge.svg)](https://github.com/homielab/vui/actions/workflows/ci.yml)
+[![VS Code Marketplace](https://img.shields.io/open-vsx/v/homielab/vietnam-ui?label=VS%20Code%20%C2%B7%20Open%20VSX&color=2f6f5e)](https://marketplace.visualstudio.com/items?itemName=homielab.vietnam-ui)
+[![MIT licence](https://img.shields.io/npm/l/@homielab/vui?label=licence&color=555)](LICENSE)
+
 </div>
 
 <br />
@@ -109,7 +114,16 @@ bun run site:dev      # docs at http://localhost:4321
 bun run site:build && bunx playwright install chromium && bun run test:e2e
 ```
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+## Contributing
+
+Issues and pull requests are welcome in Vietnamese or English.
+
+- **A bug**, or **a proposal for a component, motif or colour**: [open an issue](https://github.com/homielab/vui/issues/new/choose). A proposal says where in Vietnam it comes from (an object, a building, a craft, a custom), because everything here starts from something real.
+- **Questions and ideas**: [Discussions](https://github.com/homielab/vui/discussions).
+- **Code**: read [CONTRIBUTING.md](CONTRIBUTING.md) (how to run it, which file to edit for what, the rules) before opening a pull request.
+- **A vulnerability**: do not open a public issue; see [SECURITY.md](SECURITY.md).
+
+Everyone takes part under the [Code of conduct](CODE_OF_CONDUCT.md).
 
 ## Credits
 

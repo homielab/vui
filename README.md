@@ -11,6 +11,11 @@ cho web, ứng dụng và trình soạn thảo. Sáng và tối, dễ đọc cho
 
 [Tài liệu](https://vui.homielab.com) · [Cài đặt](https://vui.homielab.com/getting-started/) · [Thành phần](https://vui.homielab.com/components/button/) · [English](README.en.md)
 
+[![npm](https://img.shields.io/npm/v/@homielab/vui?label=npm&color=a8201a)](https://www.npmjs.com/package/@homielab/vui)
+[![CI](https://github.com/homielab/vui/actions/workflows/ci.yml/badge.svg)](https://github.com/homielab/vui/actions/workflows/ci.yml)
+[![VS Code Marketplace](https://img.shields.io/open-vsx/v/homielab/vietnam-ui?label=VS%20Code%20%C2%B7%20Open%20VSX&color=2f6f5e)](https://marketplace.visualstudio.com/items?itemName=homielab.vietnam-ui)
+[![Giấy phép MIT](https://img.shields.io/npm/l/@homielab/vui?label=gi%E1%BA%A5y%20ph%C3%A9p&color=555)](LICENSE)
+
 </div>
 
 <br />
@@ -109,7 +114,16 @@ bun run site:dev      # tài liệu tại http://localhost:4321
 bun run site:build && bunx playwright install chromium && bun run test:e2e
 ```
 
-Đọc [CONTRIBUTING.md](CONTRIBUTING.md) trước khi gửi pull request.
+## Đóng góp
+
+Issue và pull request viết bằng tiếng Việt hay tiếng Anh đều được.
+
+- **Báo lỗi** hoặc **đề xuất thành phần, họa tiết, màu**: [mở issue](https://github.com/homielab/vui/issues/new/choose). Một đề xuất cần nêu nguồn gốc Việt Nam của nó (hiện vật, công trình, nghề, phong tục), vì mọi thứ ở đây đều bắt đầu từ một điều có thật.
+- **Câu hỏi và ý tưởng**: [Discussions](https://github.com/homielab/vui/discussions).
+- **Gửi code**: đọc [CONTRIBUTING.md](CONTRIBUTING.md) (cách chạy, file nào sửa ở đâu, các quy tắc) trước khi gửi pull request.
+- **Lỗ hổng bảo mật**: đừng mở issue công khai, xem [SECURITY.md](SECURITY.md).
+
+Mọi người tham gia theo [Quy tắc ứng xử](CODE_OF_CONDUCT.md).
 
 ## Ghi nhận
 

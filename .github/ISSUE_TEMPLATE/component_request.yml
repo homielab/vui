@@ -1,0 +1,45 @@
+name: Component, motif or colour proposal / Đề xuất thành phần, họa tiết, màu
+description: Something Vietnam UI should have. Một thứ Vietnam UI nên có.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Everything in Vietnam UI starts from something real in Vietnam: an object, a building, a craft, a custom. A proposal needs that source as much as it needs a use.
+        Mọi thứ trong Vietnam UI bắt đầu từ một điều có thật ở Việt Nam: hiện vật, công trình, nghề, phong tục. Một đề xuất cần nguồn gốc ấy không kém gì cần công dụng.
+  - type: input
+    id: what
+    attributes:
+      label: What do you propose? / Bạn đề xuất gì?
+      placeholder: 'A timeline of a family line; a motif after Đông Hồ prints'
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: What is it for? / Nó dùng để làm gì?
+      description: The screen or task where you needed it, and what you used instead.
+    validations:
+      required: true
+  - type: textarea
+    id: origin
+    attributes:
+      label: Its Vietnamese origin / Nguồn gốc Việt Nam của nó
+      description: |
+        What it comes from, with a source that can be checked: a museum object, a building, a book, a photograph under a free licence. Say what would be drawn after it and what would be stylised.
+        Nó đến từ đâu, kèm nguồn kiểm chứng được: hiện vật bảo tàng, công trình, sách, ảnh có giấy phép tự do. Nêu phần nào vẽ theo nguyên mẫu, phần nào cách điệu.
+    validations:
+      required: true
+  - type: textarea
+    id: behaviour
+    attributes:
+      label: Behaviour and accessibility / Hành vi và khả năng tiếp cận
+      description: For a component - what the keyboard does, what a screen reader should be told, and how it reads in Vietnamese (long words, stacked marks).
+    validations:
+      required: false
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Would you build it? / Bạn có muốn tự làm không?
+      options:
+        - label: I can open a pull request / Tôi có thể gửi pull request

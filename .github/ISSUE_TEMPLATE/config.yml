@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Question or idea / Câu hỏi, ý tưởng
+    url: https://github.com/homielab/vui/discussions
+    about: How to use something, or an idea that is not yet a proposal. Cách dùng một thứ, hoặc ý tưởng chưa thành đề xuất.
+  - name: Documentation / Tài liệu
+    url: https://vui.homielab.com
+    about: Installation, every component with live examples, tokens and theming. Cài đặt, từng thành phần kèm ví dụ chạy được, token và theme.
+  - name: Security report / Báo lỗ hổng bảo mật
+    url: https://github.com/homielab/vui/security/policy
+    about: Please do not open a public issue for a vulnerability. Xin đừng mở issue công khai cho lỗ hổng bảo mật.
