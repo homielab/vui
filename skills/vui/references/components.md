@@ -144,6 +144,14 @@ React (`npx shadcn add @vui/lich-bloc`): `<LichBloc date={new Date(2026, 1, 17)}
 
 React: `<Lotus animate className='absolute -right-48 top-1/2 w-[640px] -translate-y-1/2' />`, `<Lotus simple className='size-12' />` for icons, `label='…'` when it is a logo. Plain: inline `dist/lotus.svg` (or `lotus-icon.svg`) with class `vui-lotus` and `aria-hidden="true"` (as a logo: `role="img" aria-label="…"`, kept in high contrast) (add `vui-lotus-bloom` to animate once, `vui-lotus-son` to stay cinnabar in dark); it reads `--vui-lotus-ink` and `--vui-lotus-ground`. As `<img>` it is cinnabar on men ngọc.
 
+## Vietnam flag
+
+```html
+<svg class="vui-vn-flag" viewBox="0 0 30 20" role="img" aria-label="Cờ Việt Nam"><rect width="30" height="20" fill="#da251d"/><path d="M15 4L16.347 8.146H20.706L17.18 10.708L18.527 14.854L15 12.292L11.473 14.854L12.82 10.708L9.294 8.146H13.653Z" fill="#ff0"/></svg>
+```
+
+The flag as the 2013 Constitution (Art. 13) and TCVN 2242:1977 draw it: 2:3, five-pointed yellow star centred, tips 1/5 of the length from the centre, one tip up. Colours `#da251d` / `#ff0` are fixed, not tokens, in both themes and in high contrast; never reshape it (no Mái đình corners, tilt, border or gradient), never put it on cinnabar. Default 1.5em wide; resize with `inline-size`. Beside text that names the language or `+84`: `aria-hidden="true"`. React: `<VnFlag size={48} />` (`label` default 'Cờ Việt Nam'), `<Button variant='secondary'><VnFlag decorative /> Tiếng Việt</Button>`. Use it for a language picker or a country code, never as a decorative red-and-gold theme.
+
 ## Zodiac
 
 The twelve con giáp as one-colour glyphs, and a lunar year in a line of text. Vietnam's twelve: Sửu is the buffalo, Mão the cat (not the rabbit), Mùi the goat.

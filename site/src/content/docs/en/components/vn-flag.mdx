@@ -1,0 +1,62 @@
+---
+title: "Vietnam flag"
+description: "The red flag with a yellow star, drawn to its legal proportions, for a language picker or the +84 country code."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+export const flag = (attrs) => `<svg class="vui-vn-flag" viewBox="0 0 30 20" ${attrs}><rect width="30" height="20" fill="#da251d"/><path d="M15 4L16.347 8.146H20.706L17.18 10.708L18.527 14.854L15 12.292L11.473 14.854L12.82 10.708L9.294 8.146H13.653Z" fill="#ff0"/></svg>`
+
+Cờ đỏ sao vàng, the flag of Vietnam, drawn as the law describes it.
+
+<Preview code={`<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:center">
+  ${flag('role="img" aria-label="Flag of Vietnam" style="inline-size:96px"')}
+  ${flag('role="img" aria-label="Flag of Vietnam" style="inline-size:48px"')}
+  ${flag('role="img" aria-label="Flag of Vietnam"')}
+</div>`} />
+
+The 2013 Constitution, Article 13: "The national flag of the Socialist Republic of Vietnam is rectangular, its width two thirds of its length, with a red background and a five-pointed yellow star in the centre." The standard TCVN 2242:1977 says how to draw the star: its centre in the middle of the flag, one point straight up, each point 1/5 of the flag's length from the centre. A flag 30 long is 20 high, and the star's points are 6 from its centre.
+
+Hand-drawn flags tend to go wrong in three places: a star too big or off centre, a square or 1:2 flag like other countries', and a gradient. This component keeps the proportions above, in flat colour.
+
+## Examples
+
+A language button and a phone number with its country code. The text beside it already says "Tiếng Việt" or "+84", so the flag is decoration, hidden from screen readers:
+
+<Preview code={`<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:center">
+  <button class="vui-btn" data-variant="secondary">${flag('aria-hidden="true"')} Tiếng Việt</button>
+  <span style="display:inline-flex;gap:8px;align-items:center">${flag('aria-hidden="true"')} +84 912 345 678</span>
+</div>`} />
+
+## Guidelines
+
+- The flag's colours are fixed: red `#da251d`, yellow `#ff0`, in both themes. The law only says "red background" and "yellow star"; these two values are the ones in common use (the flag on Wikimedia Commons). The flag does not use semantic tokens like other components: the cinnabar `primary` is the colour of sơn son lacquer, not of the flag, and a flag must not change colour with the theme.
+- Keep the shape: no Mái đình corners, no tilt, no border or shadow, no gradient.
+- By default it is 1.5em wide, one line of text high. Set `inline-size` (React `size`) to resize it; the height follows at 2:3.
+- A flag on its own: `role="img"` and an `aria-label` (React `label`; the default is Vietnamese, "Cờ Việt Nam"). When text beside it says the same: `aria-hidden="true"` (React `decorative`).
+- Avoid placing it on a cinnabar background: the two reds run together.
+- In high contrast mode the flag keeps its real colours, like a photo.
+
+## HTML
+
+```html
+<svg class="vui-vn-flag" viewBox="0 0 30 20" role="img" aria-label="Flag of Vietnam">
+  <rect width="30" height="20" fill="#da251d"/>
+  <path d="M15 4L16.347 8.146H20.706L17.18 10.708L18.527 14.854L15 12.292L11.473 14.854L12.82 10.708L9.294 8.146H13.653Z" fill="#ff0"/>
+</svg>
+```
+
+## React
+
+```tsx
+import { VnFlag } from '@/components/ui/vn-flag'
+
+<VnFlag size={48} label='Flag of Vietnam' />
+<Button variant='secondary'><VnFlag decorative /> Tiếng Việt</Button>
+<span><VnFlag decorative /> +84 912 345 678</span>
+```
+
+Install: `npx shadcn add @vui/vn-flag`. See [React](/en/react/).
+
+<PropsTable name="vn-flag" lang="en" />

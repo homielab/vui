@@ -798,6 +798,21 @@
       ]
     },
     {
+      "name": "vn-flag",
+      "type": "registry:ui",
+      "title": "Vietnam flag",
+      "description": "Cờ đỏ sao vàng drawn to the legal proportions, for a language picker or +84.",
+      "files": [
+        {
+          "path": "registry/vui/ui/vn-flag.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
       "name": "zodiac",
       "type": "registry:ui",
       "title": "Zodiac",

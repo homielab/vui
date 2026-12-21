@@ -18,6 +18,7 @@ import { Button } from '../../registry/vui/ui/button'
 import { Divider } from '../../registry/vui/ui/divider'
 import { Seal } from '../../registry/vui/ui/seal'
 import { Tag } from '../../registry/vui/ui/tag'
+import { VnFlag } from '../../registry/vui/ui/vn-flag'
 import { LunarYear, ZODIAC_ANIMALS, ZodiacIcon } from '../../registry/vui/ui/zodiac'
 import { HoaGiap, HoaGiapPicker, hoaGiapStart } from '../../registry/vui/ui/hoa-giap'
 import { Calendar } from '../../registry/vui/ui/calendar'
@@ -93,6 +94,24 @@ test('Button: aria-disabled and loading ignore clicks and keep the button focusa
   expect(clicks).toBe(1)
   expect(submits).toBe(0)
   expect(host.querySelector('#busy')!.getAttribute('aria-busy')).toBe('true')
+})
+
+test('VnFlag: named on its own, hidden beside text, sized by width', async () => {
+  const host = await mount(
+    <>
+      <VnFlag id='alone' />
+      <VnFlag id='beside' decorative />
+      <VnFlag id='big' size={48} label='Flag of Vietnam' />
+    </>
+  )
+  const alone = host.querySelector('#alone')!
+  expect([alone.getAttribute('role'), alone.getAttribute('aria-label'), alone.getAttribute('aria-hidden')]).toEqual(['img', 'Cờ Việt Nam', null])
+  const beside = host.querySelector('#beside')!
+  expect([beside.getAttribute('role'), beside.getAttribute('aria-label'), beside.getAttribute('aria-hidden')]).toEqual([null, null, 'true'])
+  const big = host.querySelector('#big') as unknown as SVGElement
+  expect(big.getAttribute('aria-label')).toBe('Flag of Vietnam')
+  expect(big.style.inlineSize).toBe('48px')
+  expect(big.getAttribute('viewBox')).toBe('0 0 30 20')
 })
 
 test('Tag, Seal and Divider: tone, size and variant are data attributes, not classes', async () => {

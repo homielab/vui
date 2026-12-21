@@ -8,7 +8,7 @@ const COMPONENT_GROUPS = [
   [['Phản hồi', 'Feedback'], ['alert', 'toast', 'progress', 'radial-progress', 'spinner', 'skeleton', 'status', 'indicator', 'countdown', 'empty-state']],
   [['Lớp phủ', 'Overlays'], ['dialog', 'drawer', 'popover', 'tooltip', 'dropdown-menu', 'context-menu', 'command', 'preview-card']],
   [['Điều hướng và dữ liệu', 'Navigation and data'], ['navbar', 'megamenu', 'nav-menu', 'menubar', 'dock', 'fab', 'link', 'tabs', 'accordion', 'collapsible', 'steps', 'breadcrumb', 'pagination', 'table', 'tree', 'stat', 'vietqr', 'list', 'timeline', 'chat-bubble', 'carousel', 'diff', 'hover-gallery']],
-  [['Bản sắc', 'Signature'], ['seal', 'merit-card', 'lich-bloc', 'lotus', 'zodiac', 'hoa-giap', 'aura', 'motif', 'mask']]
+  [['Bản sắc', 'Signature'], ['seal', 'merit-card', 'lich-bloc', 'lotus', 'zodiac', 'hoa-giap', 'aura', 'motif', 'mask', 'vn-flag']]
 ]
 
 export const NAV = [
@@ -163,7 +163,8 @@ export const RELATED = {
   'hoa-giap': ['zodiac', 'calendar', 'radio-group'],
   aura: ['lotus', 'hover-3d', 'text-rotate'],
   motif: ['mask', 'card', 'divider'],
-  mask: ['motif', 'hover-gallery', 'avatar']
+  mask: ['motif', 'hover-gallery', 'avatar'],
+  'vn-flag': ['select', 'id-input', 'seal']
 }
 
 export const COMPONENTS = COMPONENT_GROUPS.flatMap(([, slugs]) => slugs)

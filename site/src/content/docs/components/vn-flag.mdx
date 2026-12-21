@@ -1,0 +1,62 @@
+---
+title: "Vietnam flag"
+description: "Lá cờ đỏ sao vàng vẽ đúng tỉ lệ luật định, cho ô chọn ngôn ngữ và mã vùng +84."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+export const flag = (attrs) => `<svg class="vui-vn-flag" viewBox="0 0 30 20" ${attrs}><rect width="30" height="20" fill="#da251d"/><path d="M15 4L16.347 8.146H20.706L17.18 10.708L18.527 14.854L15 12.292L11.473 14.854L12.82 10.708L9.294 8.146H13.653Z" fill="#ff0"/></svg>`
+
+Lá cờ đỏ sao vàng, vẽ đúng như luật quy định.
+
+<Preview code={`<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:center">
+  ${flag('role="img" aria-label="Cờ Việt Nam" style="inline-size:96px"')}
+  ${flag('role="img" aria-label="Cờ Việt Nam" style="inline-size:48px"')}
+  ${flag('role="img" aria-label="Cờ Việt Nam"')}
+</div>`} />
+
+Hiến pháp 2013, Điều 13: "Quốc kỳ nước Cộng hòa xã hội chủ nghĩa Việt Nam hình chữ nhật, chiều rộng bằng hai phần ba chiều dài, nền đỏ, ở giữa có ngôi sao vàng năm cánh." Tiêu chuẩn TCVN 2242:1977 nói rõ cách vẽ sao: tâm sao ở giữa lá cờ, một cánh hướng thẳng lên, từ tâm tới đầu mỗi cánh bằng 1/5 chiều dài cờ. Lá cờ dài 30 thì cao 20, đầu cánh sao cách tâm 6.
+
+Cờ tự vẽ hay sai ở ba chỗ: sao quá to hoặc lệch, cờ vuông hay dài 1:2 như cờ nước khác, và tô gradient. Component này vẽ đúng tỉ lệ trên, màu phẳng.
+
+## Ví dụ
+
+Nút đổi ngôn ngữ và số điện thoại có mã vùng. Chữ bên cạnh đã nói "Tiếng Việt" hay "+84", nên cờ là trang trí, ẩn khỏi trình đọc màn hình:
+
+<Preview code={`<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:center">
+  <button class="vui-btn" data-variant="secondary">${flag('aria-hidden="true"')} Tiếng Việt</button>
+  <span style="display:inline-flex;gap:8px;align-items:center">${flag('aria-hidden="true"')} +84 912 345 678</span>
+</div>`} />
+
+## Hướng dẫn
+
+- Màu cờ cố định: đỏ `#da251d`, vàng `#ff0`, ở cả hai theme. Luật chỉ ghi "nền đỏ", "sao vàng"; hai mã này là giá trị dùng phổ biến (bản cờ trên Wikimedia Commons). Cờ không dùng semantic token như component khác: đỏ son `primary` là màu sơn son, không phải màu cờ, và lá cờ không đổi màu theo theme.
+- Giữ nguyên hình: không bo góc Mái đình, không nghiêng, không thêm viền hay bóng, không tô gradient.
+- Mặc định rộng 1,5em, cao bằng một dòng chữ. Đổi cỡ bằng `inline-size` (React `size`), chiều cao tự theo tỉ lệ 2:3.
+- Cờ đứng riêng: `role="img"` và `aria-label="Cờ Việt Nam"` (React `label`, mặc định như vậy). Chữ bên cạnh đã nói cùng ý: `aria-hidden="true"` (React `decorative`).
+- Tránh đặt cờ trên nền đỏ son: hai màu đỏ dính vào nhau.
+- Ở chế độ tương phản cao cờ giữ màu thật, như một tấm ảnh.
+
+## HTML
+
+```html
+<svg class="vui-vn-flag" viewBox="0 0 30 20" role="img" aria-label="Cờ Việt Nam">
+  <rect width="30" height="20" fill="#da251d"/>
+  <path d="M15 4L16.347 8.146H20.706L17.18 10.708L18.527 14.854L15 12.292L11.473 14.854L12.82 10.708L9.294 8.146H13.653Z" fill="#ff0"/>
+</svg>
+```
+
+## React
+
+```tsx
+import { VnFlag } from '@/components/ui/vn-flag'
+
+<VnFlag size={48} />
+<Button variant='secondary'><VnFlag decorative /> Tiếng Việt</Button>
+<span><VnFlag decorative /> +84 912 345 678</span>
+```
+
+Cài: `npx shadcn add @vui/vn-flag`. Xem [React](/react/).
+
+<PropsTable name="vn-flag" />

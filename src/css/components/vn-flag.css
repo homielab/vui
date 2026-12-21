@@ -1,0 +1,11 @@
+  /* Vietnam flag: cờ đỏ sao vàng at 2:3. Its red and yellow are the flag's
+     own, not theme tokens, and stay in high contrast like a photo would. */
+  .vui-vn-flag {
+    display: inline-block;
+    flex: none;
+    inline-size: 1.5em;
+    block-size: auto;
+    aspect-ratio: 3 / 2;
+    vertical-align: -0.15em;
+    forced-color-adjust: none;
+  }

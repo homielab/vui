@@ -4750,6 +4750,35 @@
    ]
   }
  ],
+ "vn-flag": [
+  {
+   "name": "VnFlag",
+   "props": [
+    {
+     "name": "size",
+     "type": "number | string",
+     "required": false,
+     "description": "Width: a number is pixels, a string any CSS length. The height follows at 2:3. Default 1.5em (one line of text tall)."
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "Read by screen readers. Default 'Cờ Việt Nam'.",
+     "default": "'Cờ Việt Nam'"
+    },
+    {
+     "name": "decorative",
+     "type": "boolean",
+     "required": false,
+     "description": "Text beside it already names the language or country: hide it from screen readers."
+    }
+   ],
+   "inherits": [
+    "`<svg>`"
+   ]
+  }
+ ],
  "zodiac": [
   {
    "name": "ZodiacIcon",
