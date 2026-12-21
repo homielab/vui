@@ -338,11 +338,12 @@ test('a media block that overrides tokens on :root is not weaker than the system
     sets: /--vui-/.test(m[3]),
     at: m.index
   }))
-  const dark = blocks.find((b) => b.query === '(prefers-color-scheme: dark)')
+  // Dark themes apply on screen only, so print stays light
+  const dark = blocks.find((b) => b.query === 'screen and (prefers-color-scheme: dark)')
   assert.ok(dark, 'the system dark block')
   assert.equal(dark.selectors.length, 1)
   const base = specificity(dark.selectors[0])
-  const others = blocks.filter((b) => b !== dark && b.sets)
+  const others = blocks.filter((b) => b !== dark && b.query !== 'screen' && b.sets)
   assert.ok(others.some((b) => b.query === '(prefers-contrast: more)'), 'the contrast block')
   for (const block of others) {
     assert.ok(block.at > dark.at, `${block.query} comes after the system dark block`)
@@ -352,4 +353,31 @@ test('a media block that overrides tokens on :root is not weaker than the system
     // An explicit theme: [data-theme] must not lose to [data-theme='dark'] either
     assert.ok(block.selectors.some((x) => x.startsWith('[data-theme')), `${block.query} covers [data-theme]`)
   }
+})
+
+test('alert: links and quiet buttons reach 4.5:1 on every alert tint, in both themes', async () => {
+  const dir = new URL('../../src/css/components/', import.meta.url)
+  const alert = (await readFile(new URL('alert.css', dir), 'utf8')).replace(/\/\*[\s\S]*?\*\//g, '')
+  const rule = alert.match(/\.vui-alert :is\(([^{]*)\)\s*\{([^}]*)\}/)
+  assert.ok(rule && /\.vui-link/.test(rule[1]) && /quiet/.test(rule[1]), 'the alert rule for links and quiet buttons')
+  const fg = rule[2].match(/(?<![-\w])color:\s*var\(--vui-color-([\w-]+)\)/)?.[1]
+  assert.ok(fg, 'the rule sets a colour token')
+  const tone = await readFile(new URL('_tone.css', dir), 'utf8')
+  const softs = [...tone.matchAll(/--vui-tone-soft:\s*var\(--vui-color-([\w-]+)\)/g)].map((m) => m[1])
+  assert.ok(softs.length >= 4, 'every tone has a tint')
+  for (const [name, theme] of [['light', light], ['dark', dark]]) {
+    for (const soft of softs) {
+      const ratio = contrast(c(theme, fg), c(theme, soft))
+      assert.ok(ratio >= 4.5, `${name}: ${fg} on ${soft}: ${ratio.toFixed(2)}`)
+    }
+  }
+})
+
+test('print stays light: the dark tokens apply on screen only', async () => {
+  const css = (await readFile(new URL('../../dist/tokens.css', import.meta.url), 'utf8')).replace(/\/\*[\s\S]*?\*\//g, '')
+  const screen = [...css.matchAll(/@media\s*screen\b[^{]*\{\s*([^{]+)\{/g)].map((m) => m[1].trim())
+  assert.ok(screen.includes("[data-theme='dark']"), 'the explicit dark theme sits in @media screen')
+  assert.ok(screen.some((s) => s.startsWith(':root')), 'the system dark theme sits in @media screen')
+  const outside = css.replace(/@media[^{]*\{(?:[^{}]*\{[^}]*\})*\s*\}/g, '')
+  assert.doesNotMatch(outside, /\[data-theme='dark'\]/)
 })

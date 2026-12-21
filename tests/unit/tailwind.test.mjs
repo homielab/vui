@@ -119,8 +119,10 @@ test('utilities win over vui-* classes by layer order', () => {
   assert.deepEqual(layersAt(ruleIndex('.px-8')), ['utilities'])
 })
 
-test('dark: follows data-theme="dark"', () => {
+test('dark: follows data-theme="dark", but not inside a light region nested in it', () => {
   const i = css.indexOf('.dark\\:bg-raised:')
   assert.ok(i >= 0, 'dark:bg-raised not generated')
-  assert.match(css.slice(i, css.indexOf('{', i)), /\[data-theme='dark'\]/)
+  const selector = css.slice(i, css.indexOf('{', i))
+  assert.match(selector, /\[data-theme='dark'\]/)
+  assert.match(selector, /:not\([^)]*\[data-theme='dark'\] \[data-theme='light'\]/)
 })

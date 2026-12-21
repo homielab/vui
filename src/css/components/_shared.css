@@ -1,5 +1,7 @@
   /* Shared by components; lives here (not in base) so components.css works without the base styles */
-  :where(:root) {
+  /* [data-theme] too: a custom property keeps the colour it had where it was set, so a region
+     with its own theme sets the gap again from its own canvas */
+  :where(:root, [data-theme]) {
     /* The gap between a control and its focus ring: set it to the surface the control sits on. */
     --vui-focus-gap: var(--vui-color-bg-canvas);
   }

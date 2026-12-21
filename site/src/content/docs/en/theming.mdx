@@ -8,12 +8,14 @@ import Preview from '../../../components/Preview.astro'
 `dist/tokens.css` defines the semantic tokens three times:
 
 1. `:root, [data-theme='light']`: Men ngọc.
-2. `[data-theme='dark']`: Sơn mài.
-3. `@media (prefers-color-scheme: dark)` when the page sets no theme: the system decides.
+2. `[data-theme='dark']`: Sơn mài, on screen only.
+3. `@media screen and (prefers-color-scheme: dark)` when the page sets no theme: the system decides.
+
+Printing always uses Men ngọc: dark ink on white paper.
 
 On top, `@media (prefers-contrast: more)` raises muted text and hairlines to their strong values.
 
-A subtree can have its own theme: `<section data-theme="dark">`.
+A subtree can have its own theme: `<section data-theme="dark">`. It paints its own page colour and text colour, and focus rings leave a gap in its colour, so a light panel inside a dark page (or the reverse) reads right.
 
 <Preview code={`<div class="vui-card" style="padding:16px;max-width:260px"><span class="vui-seal" data-size="sm" aria-hidden="true"><span>1</span></span> <strong>Same markup</strong><p class="vui-card-text">Two themes, only data-theme differs.</p></div>`} />
 

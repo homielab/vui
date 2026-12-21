@@ -4306,13 +4306,33 @@
      "name": "loops",
      "type": "number | 'infinite'",
      "required": false,
-     "description": "Rounds before the words rest on the first. Default 2. 'infinite' never rests: then give the page a way to stop it (`paused`)."
+     "description": "Rounds before the words rest on the first. Default 2. 'infinite' never rests."
     },
     {
      "name": "paused",
      "type": "boolean",
      "required": false,
-     "description": "Stops the words on the first one."
+     "description": "Stops the words on the first one. Given, the stop button follows it (call onPausedChange to change it); left out, the button keeps its own state."
+    },
+    {
+     "name": "onPausedChange",
+     "type": "(paused: boolean) => void",
+     "required": false,
+     "description": "Called with the new state when the stop button is pressed."
+    },
+    {
+     "name": "pauseButton",
+     "type": "boolean",
+     "required": false,
+     "description": "The stop button after the words, shown when they move for more than 5 seconds (WCAG 2.2.2). false: the page gives its own. Default true.",
+     "default": "true"
+    },
+    {
+     "name": "labels",
+     "type": "{ /** Name of the stop button; aria-pressed tells its state. Default 'Dừng chữ chạy'. */ pause?: string }",
+     "required": false,
+     "description": "",
+     "default": "{}"
     }
    ],
    "inherits": [

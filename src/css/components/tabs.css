@@ -8,7 +8,9 @@
     display: flex;
     gap: var(--vui-space-1);
     overflow-x: auto;
-    border-block-end: 1px solid var(--vui-color-border-default);
+    /* The line is drawn inside the box (not a border) and the roof of the chosen tab covers it
+       without poking out, so the row never scrolls up and down by a pixel */
+    background: linear-gradient(var(--vui-color-border-default) 0 0) bottom / 100% 1px no-repeat;
     /* a thin bar, not none: it shows there are more tabs to scroll to */
     scrollbar-width: thin;
     scrollbar-color: var(--vui-color-border-strong) transparent;
@@ -38,7 +40,7 @@
     content: '';
     position: absolute;
     inset-inline: 2px;
-    inset-block-end: -1px;
+    inset-block-end: 0;
     block-size: 10px;
     background: var(--vui-color-primary-default);
     -webkit-mask: var(--vui-mai-roof);
@@ -80,7 +82,7 @@
     flex: none;
     flex-direction: column;
     max-inline-size: 40%;
-    border-block-end: 0;
+    background: none;
     border-inline-end: 1px solid var(--vui-color-border-default);
   }
   .vui-tabs[data-orientation='vertical'] .vui-tab {
@@ -104,6 +106,11 @@
     padding-block-start: 0;
   }
   @media (forced-colors: active) {
+    .vui-tabs:not([data-orientation='vertical']) > .vui-tablist,
+    .vui-tablist:not(.vui-tabs > *) {
+      background: none;
+      border-block-end: 1px solid CanvasText;
+    }
     .vui-tab:is(:disabled, [aria-disabled='true'], [data-disabled]) {
       color: GrayText;
       opacity: 1;

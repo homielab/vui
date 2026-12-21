@@ -1,3 +1,4 @@
+/* @requires button */
   /* Calendar: a month grid (APG date grid). Weeks start on Monday. The grid is a table with
      role="grid"; each day is a button in its cell, one of them tabbable (roving tabindex).
      <div class="vui-calendar" data-lunar>

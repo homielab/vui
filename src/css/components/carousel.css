@@ -1,3 +1,4 @@
+/* @requires button */
   /* Carousel: slides in a row that scrolls sideways and snaps, one at a time. It never moves by itself.
      <section class="vui-carousel" aria-roledescription="carousel" aria-label="Chất liệu">
        <div class="vui-carousel-track" tabindex="0">

@@ -3,15 +3,18 @@
      ring behind; set it to the colour of whatever the lotus sits on. */
   /* Ink follows the nearest themed ancestor: a light panel inside a dark
      page still gets đỏ son. A custom property inherits from the closest
-     declaration, which a [data-theme] .vui-lotus selector would not. */
+     declaration, which a [data-theme] .vui-lotus selector would not.
+     Dark ink on screen only: print is light, like the tokens. */
   :root,
   [data-theme='light'] {
     --vui-lotus-ink: var(--vui-color-primary-default);
   }
-  [data-theme='dark'] {
-    --vui-lotus-ink: var(--vui-color-gold);
+  @media screen {
+    [data-theme='dark'] {
+      --vui-lotus-ink: var(--vui-color-gold);
+    }
   }
-  @media (prefers-color-scheme: dark) {
+  @media screen and (prefers-color-scheme: dark) {
     :root:not([data-theme]) {
       --vui-lotus-ink: var(--vui-color-gold);
     }

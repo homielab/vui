@@ -2729,21 +2729,24 @@ One spot in a sentence shows its words in turn, like the paper figures of a trot
   <span class="vui-text-rotate">
     <span class="vui-sr-only">death anniversary, wedding or Tết</span>
     <span class="vui-text-rotate-words" aria-hidden="true"><span>death anniversary</span><span>wedding</span><span>Tết</span></span>
+    <button class="vui-btn vui-text-rotate-pause" data-variant="quiet" data-size="sm" data-icon type="button" aria-pressed="false" aria-label="Stop the moving words">…pause icon…</button>
   </span>.
 </p>
 ```
 
 - Two to six short words; the first is kept when it stops, so put the most important first. Screen readers hear the `vui-sr-only` phrase once; never `aria-live` on it.
-- Goes round twice (`--vui-text-rotate-loops`), 2.5 s a word (`--vui-text-rotate-step`), then rests on the first; the pointer pauses it. Over 5 s: put a stop button near it that sets `data-paused` on `.vui-text-rotate` (WCAG 2.2.2). `data-loops="infinite"` needs that button.
-- Reduced motion: every word shows, split by " / ". One per screen, usually in a heading.
+- Goes round twice (`--vui-text-rotate-loops`), 2.5 s a word (`--vui-text-rotate-step`), then rests on the first; the pointer or focus inside pauses it. Over 5 s it needs the stop button `.vui-text-rotate-pause` after the words: pressed (`aria-pressed="true"`), it sets `data-paused` on `.vui-text-rotate` (WCAG 2.2.2). `data-loops="infinite"` needs it too.
+- Reduced motion: every word shows, split by " / ", and the stop button hides. One per screen, usually in a heading.
 
 React (`npx shadcn add @vui/text-rotate`):
 
 ```tsx
 import { TextRotate } from '@/components/ui/text-rotate'
 
-<TextRotate words={['death anniversary', 'wedding', 'Tết']} label='death anniversary, wedding or Tết' paused={paused} />
+<TextRotate words={['death anniversary', 'wedding', 'Tết']} label='death anniversary, wedding or Tết' />
 ```
+
+- The stop button comes by itself over 5 s; `labels.pause` names it (default 'Dừng chữ chạy'). `paused` + `onPausedChange` control it; `pauseButton={false}` when the page has its own.
 
 ## Aura
 

@@ -1,3 +1,4 @@
+/* @requires button */
   /* Text rotate: one spot in a sentence shows its words in turn, like the paper figures of a
      đèn kéo quân passing one after another. Screen readers hear every word once, from the
      hidden text; the moving words are hidden from them, and nothing is a live region.
@@ -8,8 +9,11 @@
        </span>.
      </p>
      Two to six words. They go round --vui-text-rotate-loops times (2), then rest on the first;
-     --vui-text-rotate-step is each word's time (2.5s). The pointer over it pauses them;
-     data-paused on .vui-text-rotate stops them on the first word; data-loops="infinite" never rests. */
+     --vui-text-rotate-step is each word's time (2.5s). The pointer over it or focus inside pauses them;
+     data-paused on .vui-text-rotate stops them on the first word; data-loops="infinite" never rests.
+     Moving for more than 5 seconds needs a stop button that toggles data-paused (WCAG 2.2.2):
+     <button class="vui-btn vui-text-rotate-pause" data-variant="quiet" data-size="sm" data-icon
+       type="button" aria-pressed="false" aria-label="Dừng chữ chạy">…</button> inside it, after the words. */
   .vui-text-rotate {
     --vui-text-rotate-step: 2.5s;
     --vui-text-rotate-loops: 2;
@@ -21,6 +25,11 @@
     display: inline-grid;
     color: var(--vui-color-primary-default);
     font-weight: var(--vui-font-weight-semibold);
+  }
+  /* The stop button sits small after the words, on the text's middle */
+  .vui-text-rotate-pause {
+    margin-inline-start: 0.375em;
+    vertical-align: middle;
   }
   .vui-text-rotate-words > * {
     grid-area: 1 / 1;
@@ -63,7 +72,7 @@
     .vui-text-rotate[data-loops='infinite'] .vui-text-rotate-words > * {
       animation-iteration-count: infinite;
     }
-    .vui-text-rotate:hover .vui-text-rotate-words > * {
+    .vui-text-rotate:is(:hover, :focus-within) .vui-text-rotate-words > * {
       animation-play-state: paused;
     }
     .vui-text-rotate[data-paused] .vui-text-rotate-words > * {
@@ -99,6 +108,9 @@
   @media (prefers-reduced-motion: reduce) {
     .vui-text-rotate-words {
       display: inline;
+    }
+    .vui-text-rotate-pause {
+      display: none;
     }
     .vui-text-rotate-words > :not(:first-child) {
       opacity: 1;

@@ -61,8 +61,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :is(.vui-popover, .vui-menu, .vui-tooltip):is([data-open], [data-closed]),
-    .vui-tooltip-anchor > .vui-tooltip {
+    :is(.vui-popover, .vui-menu, .vui-tooltip):is([data-open], [data-closed]) {
       animation: none;
     }
     :is(.vui-popover, .vui-menu)[popover] {

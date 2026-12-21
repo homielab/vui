@@ -85,10 +85,13 @@ ${light.css['primitive.css']}
 [data-theme='light'] {
   color-scheme: light;${lightVars}}
 
-[data-theme='dark'] {
-  color-scheme: dark;${darkVars}}
+/* Sơn mài on screens only: paper is white, so every theme prints as Men ngọc (dark text) */
+@media screen {
+  [data-theme='dark'] {
+    color-scheme: dark;${darkVars.replaceAll('\n  ', '\n    ')}  }
+}
 
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;${darkVars.replaceAll('\n  ', '\n    ')}  }
 }

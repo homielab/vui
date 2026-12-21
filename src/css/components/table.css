@@ -1,4 +1,4 @@
-/* @requires checkbox */
+/* @requires checkbox skeleton */
   /* Table: wrap it in .vui-table-wrap so wide tables scroll on phones */
   .vui-table-wrap {
     /* Holds absolutely placed children (a .vui-sr-only header), so they scroll

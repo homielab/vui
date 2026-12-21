@@ -12,7 +12,7 @@
  * (rounded-md = --vui-radius-md, text-body = --vui-font-size-body), so
  * utilities and components share one scale. `inline` writes the --vui-*
  * variable into each utility, so it follows the theme. `dark:` follows
- * <html data-theme="dark">.
+ * <html data-theme="dark">, and stops inside a data-theme="light" region.
  *
  * Tokens without a Tailwind namespace: use the variable directly, e.g.
  * p-(--vui-space-5), duration-(--vui-duration-fast), z-(--vui-layer-overlay),
@@ -20,7 +20,7 @@
  * 32, 48, 64 px) is not mapped to --spacing-*: its steps differ from
  * Tailwind's (p-5 would turn 24px), which would change every p-*, m-*, gap-*.
  */
-@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *):where(:not([data-theme='dark'] [data-theme='light'], [data-theme='dark'] [data-theme='light'] *)));
 
 @theme inline {
   --color-canvas: var(--vui-color-bg-canvas);

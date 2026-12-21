@@ -1,3 +1,4 @@
+/* @requires spinner */
   /* Button: one primary (đỏ son) per screen.
      Kind, size and shape are attributes: data-variant, data-size, data-icon.
      :where() keeps each of them as light as the bare .vui-btn, so a class of

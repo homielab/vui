@@ -61,3 +61,9 @@
     display: block;
     animation: vui-pop-in var(--vui-duration-fast) ease-out;
   }
+  /* As heavy as the rule that starts the animation, or it would lose */
+  @media (prefers-reduced-motion: reduce) {
+    .vui-tooltip-anchor:is(:hover, :has(:focus-visible)):not([data-dismissed]) > .vui-tooltip {
+      animation: none;
+    }
+  }

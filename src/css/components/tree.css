@@ -243,8 +243,11 @@
     background: var(--vui-color-bg-raised);
     white-space: nowrap;
   }
+  /* A long name wraps between words inside its card (one very long word breaks as a last resort) */
   .vui-tree[data-variant='pha-do'] .vui-tree-label {
-    overflow-wrap: normal;
+    min-inline-size: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
   .vui-tree[data-variant='pha-do'] .vui-tree-label::before {
     content: '';
@@ -277,7 +280,9 @@
     margin-inline-start: var(--vui-space-1);
   }
   @media (prefers-reduced-motion: reduce) {
-    .vui-tree-toggle::before,
+    /* The selectors of the rules that set the transitions, so these weigh as much */
+    .vui-tree-item[aria-expanded] > .vui-tree-row > .vui-tree-toggle::before,
+    summary.vui-tree-row > .vui-tree-toggle::before,
     .vui-tree-check::before {
       transition: none;
     }

@@ -36,7 +36,7 @@ Check what the project already has before adding anything.
 - Vietnamese text helpers: `vi.ts` (`@vui/vi` in the registry, no dependency). Use them instead of writing your own: `boDau` / `khongDau` / `timKhongDau(haystack, query)` for search without marks (đ included, NFC or NFD), `tenGoi`, `soSanhTen(a, b)` (sort by the given name, Vietnamese alphabet) and `chuDau(name, 1 | 2)` for names, `dinhDangNgay(date, 'so' | 'chu' | 'day-du' | 'gio')` ("21/12/2026", "Thứ Hai, 21 tháng 12"), `cachDay(date, now?)` ("5 phút trước", "hôm qua"), `dinhDangSo` ("1.234.567,5") and `tien` ("1.234.567 ₫").
 - Overlays and tabs use native HTML (`<dialog>`, `popover`, `<details>`) in plain markup and Base UI in React, with the same classes.
 - Fonts are not bundled. Use Be Vietnam Pro (UI) and Alegreya (headings): `next/font/google` in Next.js, or `@fontsource/be-vietnam-pro` and `@fontsource-variable/alegreya`. Set `--vui-font-family-sans` / `--vui-font-family-display` if the font variable names differ.
-- Theme: `<html data-theme="light|dark">`. Add the no-flash init script in `<head>` (`THEME_INIT_SCRIPT` from `@vui/vui-lib`, storage key `vui-theme`) and `suppressHydrationWarning` on `<html>` in React frameworks.
+- Theme: `<html data-theme="light|dark">`. Add the no-flash init script in `<head>` (`THEME_INIT_SCRIPT` from `@vui/vui-lib`, storage key `vui-theme`) and `suppressHydrationWarning` on `<html>` in React frameworks. A region can carry its own `data-theme` (it paints its own background and text); Tailwind `dark:` skips a light region inside a dark one. Print is always light.
 
 ## 2. Use tokens, never raw colours
 

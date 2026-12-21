@@ -38,7 +38,7 @@ Cần Tailwind CSS 4.0 trở lên (đã thử với 4.3). Dòng `@layer` đầu 
 | `shadow-sm` `shadow-md` | `--vui-shadow-*`, đổi theo theme |
 | `h-control-sm` `min-h-control-md` `size-control-lg`… | `--vui-size-control-*`: 32, 40, 48px |
 
-Biến thể `dark:` theo `<html data-theme="dark">`, không theo `prefers-color-scheme`.
+Biến thể `dark:` theo `<html data-theme="dark">`, không theo `prefers-color-scheme`. Trong một vùng `data-theme="light"` nằm trong vùng tối, `dark:` không áp dụng.
 
 Mỗi khoá trùng tên token (`rounded-md` = `--vui-radius-md`), nên utility và component dùng chung một thang. Các khoá Tailwind không có trong Vietnam UI (`rounded-xl`, `shadow-lg`, `text-2xl`…) vẫn giữ giá trị mặc định của Tailwind; trong giao diện Vietnam UI nên dùng các khoá ở bảng trên. `shadow-sm` và `shadow-md` đọc nguyên biến của token, nên màu bóng kiểu `shadow-son-600` không áp được.
 

@@ -35,7 +35,7 @@ Needs Tailwind CSS 4.0 or newer (tested with 4.3). The first `@layer` line puts 
 | `shadow-sm` `shadow-md` | `--vui-shadow-*`, per theme |
 | `h-control-sm` `min-h-control-md` `size-control-lg`… | `--vui-size-control-*`: 32, 40, 48px |
 
-The `dark:` variant follows `<html data-theme="dark">`, not `prefers-color-scheme`.
+The `dark:` variant follows `<html data-theme="dark">`, not `prefers-color-scheme`. Inside a `data-theme="light"` region nested in a dark one, `dark:` does not apply.
 
 Each key has the token's name (`rounded-md` = `--vui-radius-md`), so utilities and components share one scale. Tailwind keys that Vietnam UI does not have (`rounded-xl`, `shadow-lg`, `text-2xl`…) keep Tailwind's defaults; in a Vietnam UI interface, prefer the keys in the table above. `shadow-sm` and `shadow-md` read the token as a whole, so shadow colours such as `shadow-son-600` do not apply to them.
 

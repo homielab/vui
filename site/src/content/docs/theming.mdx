@@ -8,12 +8,14 @@ import Preview from '../../components/Preview.astro'
 `dist/tokens.css` định nghĩa token ngữ nghĩa ba lần:
 
 1. `:root, [data-theme='light']`: Men ngọc.
-2. `[data-theme='dark']`: Sơn mài.
-3. `@media (prefers-color-scheme: dark)` khi trang không đặt theme: theo hệ điều hành.
+2. `[data-theme='dark']`: Sơn mài, chỉ trên màn hình.
+3. `@media screen and (prefers-color-scheme: dark)` khi trang không đặt theme: theo hệ điều hành.
+
+Khi in luôn dùng Men ngọc: chữ đậm trên giấy trắng.
 
 Thêm nữa, `@media (prefers-contrast: more)` đẩy chữ phụ và đường kẻ lên mức đậm.
 
-Một vùng có thể có theme riêng: `<section data-theme="dark">`.
+Một vùng có thể có theme riêng: `<section data-theme="dark">`. Vùng đó tự tô màu nền và màu chữ của theme mình, vòng focus chừa khe theo màu nền vùng, nên một khung sáng giữa trang tối (hay ngược lại) vẫn đọc rõ.
 
 <Preview code={`<div class="vui-card" style="padding:16px;max-width:260px"><span class="vui-seal" data-size="sm" aria-hidden="true"><span>1</span></span> <strong>Cùng một mã</strong><p class="vui-card-text">Hai theme, chỉ khác data-theme.</p></div>`} />
 

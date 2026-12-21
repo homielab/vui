@@ -9,6 +9,12 @@
     font-size: var(--vui-font-size-body);
     line-height: var(--vui-font-line-height-normal);
   }
+  /* A region with a theme of its own (<section data-theme="dark">) takes that theme's page
+     colours: inherited text would keep the outer theme's colour */
+  :where(body [data-theme]) {
+    background: var(--vui-color-bg-canvas);
+    color: var(--vui-color-text-default);
+  }
   /* Display font for titles and section headings only: Alegreya's thin
      strokes blur at card-heading sizes, above all light on dark. */
   :where(h1, h2) {

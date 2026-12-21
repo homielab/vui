@@ -38,8 +38,11 @@
   .vui-toggle-group[data-size='sm'] > .vui-toggle {
     min-block-size: var(--vui-size-control-sm);
     padding-inline: var(--vui-space-3);
-    border-radius: var(--vui-mai-radius-sm);
     font-size: var(--vui-font-size-small);
+  }
+  /* Lighter than the join's rules, so the joined corners stay square */
+  :where(.vui-toggle-group[data-size='sm']) > .vui-toggle {
+    border-radius: var(--vui-mai-radius-sm);
   }
   /* The radio covers its label: clicks and touch land on it, and it stays in the page for
      screen readers and arrow keys, only unseen */

@@ -36,7 +36,7 @@ const counts = (entries) => {
 }
 
 test('vui.css stays small enough to load whole (gzip)', () => {
-  const limit = 68_000
+  const limit = 70_000
   const gzip = gzipSync(read('vui.css')).length
   assert.ok(gzip < limit, `vui.css is ${gzip} bytes gzipped, over ${limit}`)
 })
@@ -87,7 +87,14 @@ test('rules whose order matters come from one file, or a reviewed file and one i
 
 test('each React component’s CSS file brings every class it uses', () => {
   const registry = JSON.parse(readFileSync(new URL('../../registry/registry.json', import.meta.url), 'utf8'))
-  const defined = (entries) => new Set(entries.flatMap((e) => e.sel.match(/(?<=\.)vui-[\w-]+/g) ?? []))
+  // A class a file styles on its own: in the first compound of a selector. `.vui-calendar .vui-btn`
+  // only adjusts a button inside the calendar, it does not make one
+  const defined = (entries) =>
+    new Set(
+      entries.flatMap((e) =>
+        e.sel.split(',').flatMap((part) => part.trim().split(/\s*[\s>+~]\s*/)[0].match(/(?<=\.)vui-[\w-]+/g) ?? [])
+      )
+    )
   const everywhere = defined(vui.entries)
   for (const item of registry.items) {
     if (!files[item.name]) continue
@@ -124,4 +131,12 @@ test('component files are named like the component pages', () => {
   assert.deepEqual(components.filter((n) => !pages.includes(n)), [], 'CSS files without a page')
   // Motif's CSS is patterns.css
   assert.deepEqual(pages.filter((p) => !components.includes(p) && p !== 'motif'), [], 'pages without a CSS file')
+})
+
+test('a region with its own data-theme paints its page colours and its focus gap', () => {
+  const css = read('vui.css').replace(/\/\*[\s\S]*?\*\//g, '')
+  const region = [...css.matchAll(/([^{}]*\[data-theme\][^{}]*)\{([^}]*)\}/g)].map((m) => m[2])
+  for (const prop of [/background(-color)?:\s*var\(--vui-color-bg-canvas\)/, /(?<![-\w])color:\s*var\(--vui-color-text-default\)/, /--vui-focus-gap:/]) {
+    assert.ok(region.some((body) => prop.test(body)), `[data-theme] lacks ${prop}`)
+  }
 })

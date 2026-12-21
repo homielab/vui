@@ -990,6 +990,27 @@ test('TextRotate: paused and endless loops are attributes the styles read', asyn
   expect(host.querySelector('.vui-sr-only')?.textContent).toBe('giỗ hay Tết')
 })
 
+test('TextRotate: words that move over 5 seconds get a stop button; short runs and pauseButton={false} do not', async () => {
+  const changes: boolean[] = []
+  const host = await mount(<TextRotate words={['giỗ', 'Tết']} onPausedChange={(paused) => changes.push(paused)} />)
+  const rotate = host.querySelector('.vui-text-rotate')!
+  const button = rotate.querySelector<HTMLButtonElement>('button.vui-text-rotate-pause')!
+  expect(button.getAttribute('aria-pressed')).toBe('false')
+  expect(button.getAttribute('aria-label')).toBeTruthy()
+  await click(button)
+  expect(rotate.hasAttribute('data-paused')).toBe(true)
+  expect(button.getAttribute('aria-pressed')).toBe('true')
+  await click(button)
+  expect(rotate.hasAttribute('data-paused')).toBe(false)
+  expect(changes).toEqual([true, false])
+  await cleanup()
+  const short = await mount(<TextRotate words={['giỗ', 'Tết']} interval={1} loops={2} />)
+  expect(short.querySelector('button')).toBeNull()
+  await cleanup()
+  const off = await mount(<TextRotate words={['giỗ', 'Tết']} loops='infinite' pauseButton={false} />)
+  expect(off.querySelector('button')).toBeNull()
+})
+
 test('Hover3D: the card comes first, then nine empty zones; render makes the whole thing a link', async () => {
   const host = await mount(
     <Hover3D render={<a href='/dinh-bang' />}>
