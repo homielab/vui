@@ -1,0 +1,163 @@
+/* @requires _field fieldset button zodiac */
+  /* Hoa giáp: the sixty-year cycle of can chi names (lục thập hoa giáp) as a table of six
+     columns, one per giáp: ten years each, read down a column, then the next column.
+     A picture: <ol class="vui-hoa-giap">
+       <li class="vui-hoa-giap-year"><span>Giáp</span> <span>Tý</span> <small>1984</small></li> …</ol>
+     With the animal: <span class="vui-hoa-giap-icon"><span class="vui-zodiac" data-animal="chuot" aria-hidden="true"></span></span> first in the cell.
+     A year picker, native radios, so the arrow keys and the form work without a script:
+     <fieldset class="vui-fieldset"><legend class="vui-legend" id="nam-ten">Năm sinh</legend>
+       <div class="vui-hoa-giap-header">
+         <button class="vui-btn" data-variant="quiet" data-size="sm" data-icon type="submit" name="hoi" value="1924" aria-label="60 năm trước"><span aria-hidden="true">‹</span></button>
+         <div class="vui-hoa-giap-range" id="nam-hoi" aria-live="polite">1984 – 2043</div> …</div>
+       <div class="vui-hoa-giap" role="radiogroup" aria-labelledby="nam-ten nam-hoi">
+         <label class="vui-hoa-giap-year"><input type="radio" name="nam" value="1984">
+           <span>Giáp</span> <span>Tý</span> <small>1984</small></label> …</div></fieldset> */
+  .vui-hoa-giap {
+    display: grid;
+    grid-template-rows: repeat(10, auto);
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: var(--vui-space-1);
+    inline-size: 100%;
+    max-inline-size: 28rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .vui-hoa-giap-year {
+    box-sizing: border-box;
+    position: relative;
+    display: block;
+    align-content: center;
+    min-block-size: var(--vui-size-control-lg);
+    padding: var(--vui-space-1) 0;
+    border: 1px solid var(--vui-color-border-default);
+    border-radius: var(--vui-mai-radius-sm);
+    background: var(--vui-color-bg-raised);
+    color: var(--vui-color-text-default);
+    font-size: var(--vui-font-size-small);
+    line-height: 1.2;
+    text-align: center;
+    transition:
+      background-color var(--vui-duration-fast) ease,
+      color var(--vui-duration-fast) ease;
+  }
+  /* The head of each column, the Giáp year that names it, carries the ridge of the roof */
+  .vui-hoa-giap-year:nth-child(10n + 1) {
+    border-block-start: 2px solid var(--vui-color-border-strong);
+    font-weight: var(--vui-font-weight-semibold);
+  }
+  /* Can and chi share a line where the column is wide enough, else stack */
+  .vui-hoa-giap-year > span:not([class]) {
+    display: inline-block;
+  }
+  .vui-hoa-giap-year > small {
+    display: block;
+    color: var(--vui-color-text-muted);
+    font-size: inherit;
+    font-variant-numeric: tabular-nums;
+  }
+  /* The animal of the year, a Zodiac glyph on a line of its own above the name */
+  .vui-hoa-giap-icon {
+    display: block;
+    margin-block-end: var(--vui-space-1);
+    line-height: 1;
+  }
+  /* This year, or the year the picture is about: a beam under it */
+  .vui-hoa-giap-year[aria-current] {
+    box-shadow: inset 0 -2px 0 var(--vui-color-primary-default);
+  }
+  /* The radio covers its cell, see-through */
+  .vui-hoa-giap-year > input {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .vui-hoa-giap-year:has(> input:enabled):hover {
+    background: var(--vui-color-bg-sunken);
+  }
+  .vui-hoa-giap-year:has(> input:checked) {
+    border-color: var(--vui-color-primary-default);
+    background: var(--vui-color-primary-default);
+    color: var(--vui-color-primary-on);
+    font-weight: var(--vui-font-weight-semibold);
+  }
+  .vui-hoa-giap-year:has(> input:checked):hover {
+    background: var(--vui-color-primary-hover);
+  }
+  .vui-hoa-giap-year:has(> input:checked) > small {
+    color: inherit;
+  }
+  .vui-hoa-giap-year:has(> input:checked)[aria-current] {
+    box-shadow: inset 0 -2px 0 var(--vui-color-primary-on);
+  }
+  .vui-hoa-giap-year:has(> input:focus-visible) {
+    z-index: var(--vui-layer-raised);
+    outline: 2px solid transparent;
+    box-shadow:
+      0 0 0 2px var(--vui-focus-gap),
+      0 0 0 4px var(--vui-color-focus);
+  }
+  /* A year outside min / max: struck through, not only paler */
+  .vui-hoa-giap-year:has(> input:disabled) {
+    border-style: dashed;
+    background: transparent;
+    color: var(--vui-color-text-muted);
+    text-decoration: line-through;
+  }
+  .vui-hoa-giap-year:has(> input:disabled) > input {
+    cursor: not-allowed;
+  }
+  /* The sixty years on show, between the buttons for the cycle before and after */
+  .vui-hoa-giap-header {
+    display: flex;
+    align-items: center;
+    gap: var(--vui-space-1);
+    inline-size: 100%;
+    max-inline-size: 28rem;
+    margin-block-end: var(--vui-space-2);
+  }
+  .vui-hoa-giap-header > .vui-btn > span:dir(rtl) {
+    display: inline-block;
+    scale: -1 1;
+  }
+  .vui-hoa-giap-range {
+    flex: 1;
+    font-weight: var(--vui-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vui-hoa-giap-year {
+      transition: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .vui-hoa-giap-year {
+      border-color: CanvasText;
+    }
+    .vui-hoa-giap-year[aria-current] {
+      box-shadow: none;
+      outline: 1px solid CanvasText;
+      outline-offset: -4px;
+    }
+    .vui-hoa-giap-year:has(> input:checked) {
+      forced-color-adjust: none;
+      border-color: Highlight;
+      background: Highlight;
+      color: HighlightText;
+    }
+    .vui-hoa-giap-year:has(> input:focus-visible) {
+      outline: 2px solid Highlight;
+      outline-offset: 2px;
+    }
+    .vui-hoa-giap-year:has(> input:disabled) {
+      border-color: GrayText;
+      color: GrayText;
+    }
+  }

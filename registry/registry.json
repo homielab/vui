@@ -615,6 +615,23 @@
       ]
     },
     {
+      "name": "hoa-giap",
+      "type": "registry:ui",
+      "title": "Hoa giáp",
+      "description": "The sixty-year cycle of can chi names as a picture (HoaGiap) and as a year picker with full keyboard support (HoaGiapPicker).",
+      "files": [
+        {
+          "path": "registry/vui/ui/hoa-giap.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib",
+        "@vui/lunar",
+        "@vui/zodiac"
+      ]
+    },
+    {
       "name": "status",
       "type": "registry:ui",
       "title": "Status",

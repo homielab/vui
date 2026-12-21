@@ -1,0 +1,66 @@
+---
+title: "Hoa giáp"
+description: "Vòng sáu mươi năm can chi (lục thập hoa giáp) thành một bảng sáu cột: làm hình minh hoạ (HoaGiap) và làm bộ chọn năm dùng trọn bằng bàn phím (HoaGiapPicker)."
+---
+
+import OriginPhoto from '../../../components/OriginPhoto.astro'
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+import ReactDemo from '../../../components/ReactDemo.astro'
+import HoaGiapDemo from '../../../demos/hoa-giap.tsx'
+import { picker, picture } from '../../../hoa-giap-example.ts'
+
+Cuốn lịch triều đình ban cho năm 1758 không mang con số 1758. Tên của nó là "Đại Việt Cảnh Hưng thập cửu niên tuế thứ Mậu Dần Khâm thụ lịch": lịch năm Cảnh Hưng thứ mười chín, năm Mậu Dần. Người xưa gọi năm bằng tên: một trong mười can (Giáp, Ất, Bính…) ghép với một trong mười hai chi (Tý, Sửu, Dần…). Mỗi năm can và chi cùng bước một bước, nên can chẵn chỉ gặp chi chẵn, can lẻ chỉ gặp chi lẻ: có 60 tên chứ không phải 120, và sau 60 năm thì tên quay lại. Mậu Dần là 1758, rồi 1818, 1878, 1938, 1998. Vì tên lặp lại nên tờ lịch phải ghi kèm niên hiệu, và vì thế tròn sáu mươi tuổi gọi là "lục tuần": đã đi hết một vòng hoa giáp, gặp lại năm sinh của mình.
+
+<OriginPhoto
+  src='/origins/lich-canh-hung.webp'
+  width={960}
+  height={712}
+  maxWidth='30rem'
+  alt='Trang lịch chữ Hán: mười hai cột cho mười hai tháng, dưới tên mỗi tháng ghi chữ đại hoặc tiểu, cột bên trái ghi tổng 355 ngày'
+  credit='Ảnh: Khâm thụ lịch năm Cảnh Hưng 19 (Mậu Dần, 1758), Tư Thiên Giám, public domain, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:%C4%90%E1%BA%A1i_Vi%E1%BB%87t_C%E1%BA%A3nh_H%C6%B0ng_th%E1%BA%ADp_c%E1%BB%ADu_ni%C3%AAn_tu%E1%BA%BF_th%E1%BB%A9_M%E1%BA%ADu_D%E1%BA%A7n_Kh%C3%A2m_Th%E1%BB%A5_l%E1%BB%8Bch_%E5%A4%A7%E8%B6%8A%E6%99%AF%E8%88%88%E5%8D%81%E4%B9%9D%E5%B9%B4%E6%AD%B3%E6%AC%A1%E6%88%8A%E5%AF%85%E6%AC%BD%E6%8E%88%E6%9B%86.png'
+/>
+
+Sáu mươi năm ấy xếp ở đây thành sáu cột, mỗi cột mười năm, đọc từ trên xuống như cột chữ của tờ lịch. Cột nào cũng mở đầu bằng một năm Giáp: Giáp Tý, Giáp Tuất, Giáp Thân, Giáp Ngọ, Giáp Thìn, Giáp Dần, tức "lục giáp". Phần cách điệu: tờ lịch viết chữ Hán và xếp cột từ phải sang trái, ở đây là chữ Quốc ngữ, cột từ trái sang phải; tờ lịch chỉ ghi một năm, không có bảng sáu mươi năm nào trên trang ấy; nét đậm trên đầu mỗi cột và góc ô theo mái đình là nét của vui.
+
+<Preview wide code={picture} />
+
+## Chọn năm
+
+Cùng bảng ấy, mỗi ô là một radio gốc của trình duyệt: phím mũi tên đổi năm, form gửi đi con số của năm, không cần script. Một tên ứng với nhiều năm, nên bộ chọn luôn ghi số năm dưới tên và nói rõ đang ở vòng nào (1924 – 1983). Hai nút hai bên là nút gửi form: máy chủ trả về vòng trước hoặc vòng sau.
+
+<Preview wide code={picker} />
+
+## Hướng dẫn
+
+- Dùng khi người dùng nghĩ bằng tên năm ("cụ tuổi Mậu Dần") hoặc khi tên năm là điều cần thấy. Chỉ cần một con số năm thì ô nhập số nhanh hơn.
+- Năm ở đây là năm âm lịch, đổi ở Tết: người sinh ngày 20/1/1990 thuộc năm Kỷ Tỵ (1989). Đổi từ một ngày bằng `lunarYearOf(date)` trong `lunar.ts`.
+- Hình minh hoạ là `<ol>`: thứ tự các năm có nghĩa. Đánh dấu một năm bằng `aria-current="true"` (thanh xà dưới ô).
+- Bộ chọn: `role="radiogroup"` mang tên của `<legend>` và dòng ghi vòng năm (`aria-labelledby` trỏ tới cả hai), để trình đọc màn hình đọc "Năm sinh của cụ 1924 – 1983". Mỗi radio đọc đủ tên và số: "Mậu Dần 1938".
+- Năm đang chọn nhận biết bằng nền đặc và chữ đậm, không chỉ bằng màu; năm ngoài khoảng cho phép (`disabled`) có viền đứt và chữ gạch ngang.
+- Thêm glyph [con giáp](/components/zodiac/) trên mỗi tên: đặt `<span class="vui-hoa-giap-icon"><span class="vui-zodiac" data-animal="…" aria-hidden="true"></span></span>` ở đầu ô (cần `patterns.css`).
+- Bảng rộng tối đa 28rem và co theo khung; ở màn hình hẹp can và chi tự xuống hai dòng. Mỗi ô cao ít nhất 48px.
+
+## React
+
+`HoaGiapPicker` thêm phần bàn phím mà radio gốc không có: Lên / Xuống đổi một năm và đi tiếp sang vòng kế bên khi hết cột; Trái / Phải nhảy mười năm (một cột); Page Up / Page Down nhảy sáu mươi năm; Home / End về đầu và cuối vòng. Hai nút đổi vòng chỉ đổi phần đang xem, không đổi năm đã chọn.
+
+<ReactDemo name="hoa-giap">
+  <HoaGiapDemo client:visible />
+</ReactDemo>
+
+```tsx
+import { HoaGiap, HoaGiapPicker } from '@/components/ui/hoa-giap'
+
+<HoaGiap current={2026} />                      {/* sáu mươi tên, đánh dấu Bính Ngọ */}
+<HoaGiap year={1990} current={1990} icons />    {/* vòng 1984 – 2043, có số năm và con giáp */}
+```
+
+- `HoaGiapPicker`: `value` + `onValueChange` (hoặc `defaultValue`), `name` để gửi form, `min` / `max`, `today` (năm âm lịch hiện tại: được đánh dấu, và là vòng mở ra khi chưa chọn gì), `required`, `hint`, `error`. Chữ cho trình đọc màn hình đổi bằng `labels`.
+- `HoaGiap`: không có `year` thì chỉ hiện sáu mươi tên; có `year` thì hiện vòng chứa năm đó kèm số năm. `icons` thêm glyph con giáp.
+- `hoaGiapStart(1990)` → 1984, năm Giáp Tý mở vòng; `hoaGiapYears(1990)` → sáu mươi năm của vòng ấy.
+
+Cài: `npx shadcn add @vui/hoa-giap` (kèm `@vui/lunar`, `@vui/zodiac`). Xem [React](/react/).
+
+<PropsTable name="hoa-giap" />

@@ -132,6 +132,37 @@ React: `<ZodiacIcon year={2026} />` (or `animal='meo'`; `size='sm' | 'lg'`, `lab
 - Beside words that name the animal it is decoration (`aria-hidden="true"`); alone it needs `role="img"` and `aria-label`.
 - A lunar year turns at Tết, not on 1 January: get it with `lunarYearOf(date)`, never from the solar year of a birthday. `datetime` holds the year's number.
 
+
+## Hoa giáp
+
+The sixty-year cycle of can chi year names (lục thập hoa giáp) as six columns of ten, read down each column: a picture, or a year picker. One name returns every 60 years (Mậu Dần: 1938, 1998), so a picker always shows the number too.
+
+```html
+<ol class="vui-hoa-giap">
+  <li class="vui-hoa-giap-year"><span>Giáp</span> <span>Tý</span></li> … <li class="vui-hoa-giap-year" aria-current="true"><span>Bính</span> <span>Ngọ</span></li> …
+</ol>
+
+<fieldset class="vui-fieldset">
+  <legend class="vui-legend" id="nam-ten">Năm sinh</legend>
+  <div class="vui-hoa-giap-header">
+    <button class="vui-btn" data-variant="quiet" data-size="sm" data-icon type="submit" name="hoi" value="1924" aria-label="60 năm trước"><span aria-hidden="true">‹</span></button>
+    <div class="vui-hoa-giap-range" id="nam-hoi">1984 – 2043</div>
+    <button class="vui-btn" data-variant="quiet" data-size="sm" data-icon type="submit" name="hoi" value="2044" aria-label="60 năm sau"><span aria-hidden="true">›</span></button>
+  </div>
+  <div class="vui-hoa-giap" role="radiogroup" aria-labelledby="nam-ten nam-hoi">
+    <label class="vui-hoa-giap-year"><input type="radio" name="nam" value="1984"><span>Giáp</span> <span>Tý</span> <small>1984</small></label> …
+  </div>
+</fieldset>
+```
+
+React: `<HoaGiapPicker legend='Năm sinh' name='nam' value={year} onValueChange={setYear} min={1900} max={2100} today={2026} />` (`defaultValue`, `required`, `hint`, `error`, `labels`), `<HoaGiap current={2026} />` (names only), `<HoaGiap year={1990} current={1990} icons />` (the cycle 1984 – 2043, numbered, with zodiac glyphs). `hoaGiapStart(1990)` → 1984; `hoaGiapYears(year)` → the sixty years. Install `@vui/hoa-giap`.
+
+- Always exactly 60 cells, starting at a Giáp Tý year (year ≡ 4 mod 60: 1924, 1984, 2044), in year order; the grid flows down the columns by itself.
+- Plain HTML: native radios give arrow keys and form submission with no script; the two header buttons submit for another cycle. React adds Left / Right (ten years), Page Up / Down (sixty), Home / End, and Up / Down across cycles.
+- Years are lunar years (they turn at Tết): from a date use `lunarYearOf(date)`.
+- The animal over a name: `<span class="vui-hoa-giap-icon"><span class="vui-zodiac" data-animal="chuot" aria-hidden="true"></span></span>` first in the cell (needs `patterns.css`).
+- A year outside the allowed span: `disabled` on its radio. This year: `aria-current="true"` on the cell.
+
 ## Motif
 
 ```html

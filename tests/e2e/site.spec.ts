@@ -178,6 +178,12 @@ for (const theme of ['light', 'dark'] as const) {
 // The React islands (src/demos): hydrate, open, and pass axe with the popup open.
 // Each check looks at what only the live demo does (the static examples share its text).
 const DEMOS: [string, (page: import('@playwright/test').Page) => Promise<void>][] = [
+  ['/components/hoa-giap/', async (page) => {
+    const demo = page.locator('.vui-react-demo')
+    await demo.getByRole('radio', { checked: true }).focus()
+    await page.keyboard.press('ArrowDown')
+    await expect(demo.getByRole('status')).toContainText('Tân Mùi (1991)')
+  }],
   ['/components/dialog/', async (page) => {
     await page.locator('.vui-react-demo').getByRole('button', { name: 'Xoá thành viên' }).click()
     await expect(page.locator('[role=dialog]:focus-within')).toBeVisible()

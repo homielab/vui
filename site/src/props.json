@@ -1679,6 +1679,122 @@
    ]
   }
  ],
+ "hoa-giap": [
+  {
+   "name": "HoaGiap",
+   "props": [
+    {
+     "name": "year",
+     "type": "number",
+     "required": false,
+     "description": "A lunar year: its cycle is shown with the number under each name. Without it, the sixty names alone."
+    },
+    {
+     "name": "current",
+     "type": "number",
+     "required": false,
+     "description": "The lunar year to mark (this year, a birth year): 2026 marks Bính Ngọ. Without `year`, it marks the name."
+    },
+    {
+     "name": "icons",
+     "type": "boolean",
+     "required": false,
+     "description": "The animal's glyph above each name (needs `patterns.css`)."
+    }
+   ],
+   "inherits": [
+    "`<ol>`"
+   ]
+  },
+  {
+   "name": "HoaGiapPicker",
+   "props": [
+    {
+     "name": "legend",
+     "type": "ReactNode",
+     "required": true,
+     "description": "The question, shown as the group's legend."
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "value",
+     "type": "number",
+     "required": false,
+     "description": "The chosen lunar year. Controlled (with onValueChange); or defaultValue."
+    },
+    {
+     "name": "defaultValue",
+     "type": "number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onValueChange",
+     "type": "(year: number) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onChange",
+     "type": "ChangeEventHandler<HTMLInputElement>",
+     "required": false,
+     "description": "The native change event of the radio that was picked, as on an <input>."
+    },
+    {
+     "name": "min",
+     "type": "number",
+     "required": false,
+     "description": "The earliest and latest lunar year that can be chosen.",
+     "default": "-Infinity"
+    },
+    {
+     "name": "max",
+     "type": "number",
+     "required": false,
+     "description": "",
+     "default": "Infinity"
+    },
+    {
+     "name": "today",
+     "type": "number",
+     "required": false,
+     "description": "This lunar year (`lunarYearOf(today)`): it is marked, and its cycle opens when nothing is chosen."
+    },
+    {
+     "name": "required",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "labels",
+     "type": "{ previous?: string; next?: string; today?: string }",
+     "required": false,
+     "description": "The words screen readers hear; Vietnamese by default."
+    },
+    {
+     "name": "hint",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "error",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Replaces the hint, in danger colour with a warning mark, and is read out when it appears."
+    }
+   ],
+   "inherits": [
+    "`<fieldset>`"
+   ]
+  }
+ ],
  "hover-3d": [
   {
    "name": "Hover3D",

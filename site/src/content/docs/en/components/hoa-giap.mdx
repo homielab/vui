@@ -1,0 +1,66 @@
+---
+title: "Hoa giáp"
+description: "The sixty-year cycle of Vietnamese year names (lục thập hoa giáp) in six columns: a picture (HoaGiap) and a keyboard-friendly year picker (HoaGiapPicker)."
+---
+
+import OriginPhoto from '../../../../components/OriginPhoto.astro'
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+import ReactDemo from '../../../../components/ReactDemo.astro'
+import HoaGiapDemo from '../../../../demos/en/hoa-giap.tsx'
+import { picker, picture } from '../../../../hoa-giap-example.ts'
+
+The calendar the court issued for 1758 does not carry the number 1758. Its title is "Đại Việt Cảnh Hưng thập cửu niên tuế thứ Mậu Dần Khâm thụ lịch": the calendar of the nineteenth year of Cảnh Hưng, the year Mậu Dần. A year had a name: one of ten stems (can: Giáp, Ất, Bính…) joined to one of twelve branches (chi: Tý, Sửu, Dần…). Stem and branch both step forward once a year, so an even stem only ever meets an even branch and an odd one an odd one: there are 60 names, not 120, and after 60 years a name comes back. Mậu Dần is 1758, then 1818, 1878, 1938, 1998. Because names repeat, the calendar gives the reign year beside it; and that is why turning sixty is a celebration (lục tuần): you have walked the whole cycle and met your birth year again.
+
+<OriginPhoto
+  src='/origins/lich-canh-hung.webp'
+  width={960}
+  height={712}
+  maxWidth='30rem'
+  alt='A calendar page in Chinese characters: twelve columns for the twelve months, each marked long or short under its name, and a column on the left giving the total of 355 days'
+  credit='Photo: Khâm thụ lịch, Cảnh Hưng 19 (Mậu Dần, 1758), Tư Thiên Giám, public domain, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:%C4%90%E1%BA%A1i_Vi%E1%BB%87t_C%E1%BA%A3nh_H%C6%B0ng_th%E1%BA%ADp_c%E1%BB%ADu_ni%C3%AAn_tu%E1%BA%BF_th%E1%BB%A9_M%E1%BA%ADu_D%E1%BA%A7n_Kh%C3%A2m_Th%E1%BB%A5_l%E1%BB%8Bch_%E5%A4%A7%E8%B6%8A%E6%99%AF%E8%88%88%E5%8D%81%E4%B9%9D%E5%B9%B4%E6%AD%B3%E6%AC%A1%E6%88%8A%E5%AF%85%E6%AC%BD%E6%8E%88%E6%9B%86.png'
+/>
+
+Here the sixty years stand in six columns of ten, read downwards like the columns of the calendar. Every column opens with a Giáp year: Giáp Tý, Giáp Tuất, Giáp Thân, Giáp Ngọ, Giáp Thìn, Giáp Dần, the "six giáp" (lục giáp). What is stylised: the calendar is written in Chinese characters with its columns running right to left, here it is the Latin Vietnamese script and the columns run left to right; the calendar is for one year only, and no table of sixty years is on that page; the heavy line over each column and the eave corners of the cells are vui's own.
+
+<Preview wide code={picture} />
+
+## Picking a year
+
+The same table, each cell a native radio: the arrow keys change the year and the form sends the year's number, with no script. One name belongs to many years, so the picker always writes the number under the name and says which cycle is on show (1924 – 1983). The two buttons submit the form: the server answers with the cycle before or after.
+
+<Preview wide code={picker} />
+
+## Guidelines
+
+- Use it when people think in year names ("cụ tuổi Mậu Dần": born in a Mậu Dần year) or when the name is what should be seen. For a plain year number, a number field is faster.
+- These are lunar years, which turn at Tết: someone born on 20 January 1990 belongs to Kỷ Tỵ (1989). Get the year of a date from `lunarYearOf(date)` in `lunar.ts`.
+- The picture is an `<ol>`: the order of the years means something. Mark a year with `aria-current="true"` (a beam under the cell).
+- The picker: `role="radiogroup"` is named by the `<legend>` and the line that gives the cycle (`aria-labelledby` points at both), so a screen reader says "Năm sinh của cụ 1924 – 1983". Each radio reads its name and number: "Mậu Dần 1938".
+- The chosen year shows as a solid fill and bold text, not by colour alone; a year outside the allowed span (`disabled`) has a dashed border and struck-through text.
+- To put the [zodiac](/en/components/zodiac/) glyph over each name, start the cell with `<span class="vui-hoa-giap-icon"><span class="vui-zodiac" data-animal="…" aria-hidden="true"></span></span>` (needs `patterns.css`).
+- The table is at most 28rem wide and shrinks with its container; on a narrow screen the stem and the branch take two lines. Each cell is at least 48px tall.
+
+## React
+
+`HoaGiapPicker` adds the keys native radios lack: Up / Down move one year and carry on into the next cycle at the end of a column; Left / Right jump ten years (a column); Page Up / Page Down jump sixty; Home / End go to the first and last year of the cycle. The two cycle buttons change what is on show, not the chosen year.
+
+<ReactDemo name="hoa-giap">
+  <HoaGiapDemo client:visible />
+</ReactDemo>
+
+```tsx
+import { HoaGiap, HoaGiapPicker } from '@/components/ui/hoa-giap'
+
+<HoaGiap current={2026} />                      {/* the sixty names, Bính Ngọ marked */}
+<HoaGiap year={1990} current={1990} icons />    {/* the cycle 1984 – 2043, with numbers and animals */}
+```
+
+- `HoaGiapPicker`: `value` + `onValueChange` (or `defaultValue`), `name` for the form, `min` / `max`, `today` (the current lunar year: it is marked, and its cycle opens when nothing is chosen), `required`, `hint`, `error`. The words screen readers hear are Vietnamese by default; change them with `labels`.
+- `HoaGiap`: without `year`, the sixty names alone; with `year`, the cycle that holds it, numbered. `icons` adds the zodiac glyphs.
+- `hoaGiapStart(1990)` → 1984, the Giáp Tý year that opens the cycle; `hoaGiapYears(1990)` → that cycle's sixty years.
+
+Install: `npx shadcn add @vui/hoa-giap` (with `@vui/lunar`, `@vui/zodiac`). See [React](/en/react/).
+
+<PropsTable name="hoa-giap" lang="en" />

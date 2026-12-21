@@ -19,6 +19,7 @@ import { Divider } from '../../registry/vui/ui/divider'
 import { Seal } from '../../registry/vui/ui/seal'
 import { Tag } from '../../registry/vui/ui/tag'
 import { LunarYear, ZODIAC_ANIMALS, ZodiacIcon } from '../../registry/vui/ui/zodiac'
+import { HoaGiap, HoaGiapPicker, hoaGiapStart } from '../../registry/vui/ui/hoa-giap'
 import { Calendar } from '../../registry/vui/ui/calendar'
 import { Checkbox } from '../../registry/vui/ui/checkbox'
 import { CurrencyInput } from '../../registry/vui/ui/currency-input'
@@ -1508,4 +1509,70 @@ test('ZodiacIcon and LunarYear: the animal and the year name come from the lunar
   const beforeTet = document.getElementById('before-tet')!
   expect(beforeTet.textContent).toBe('Kỷ Tỵ (1989)')
   expect(beforeTet.getAttribute('datetime')).toBe('1989')
+})
+
+test('HoaGiap: sixty names from Giáp Tý to Quý Hợi, and the marked year', async () => {
+  const host = await mount(
+    <>
+      <HoaGiap id='names' current={2026} />
+      <HoaGiap id='years' year={1990} current={1990} icons />
+    </>
+  )
+  expect([1984, 1990, 2043, 2044, 1983].map(hoaGiapStart)).toEqual([1984, 1984, 1984, 2044, 1924])
+  const names = [...document.getElementById('names')!.querySelectorAll('li')]
+  expect(names.length).toBe(60)
+  expect(names[0].textContent).toBe('Giáp Tý')
+  expect(names[59].textContent).toBe('Quý Hợi')
+  // Without a cycle of its own, the name of the year is marked
+  expect(host.querySelector('#names [aria-current]')!.textContent).toBe('Bính Ngọ')
+  const marked = host.querySelector('#years [aria-current]')!
+  expect(marked.textContent).toBe('Canh Ngọ 1990')
+  expect(marked.querySelector('.vui-zodiac')!.getAttribute('aria-hidden')).toBe('true')
+})
+
+test('HoaGiapPicker: the keys move a year, a column and a cycle, and stop at min', async () => {
+  const seen: number[] = []
+  const host = await mount(<HoaGiapPicker legend='Năm sinh' name='nam' defaultValue={1990} min={1930} today={2026} onValueChange={(year) => seen.push(year)} />)
+  const radios = () => [...host.querySelectorAll<HTMLInputElement>('input[type="radio"]')]
+  const chosen = () => radios().filter((radio) => radio.checked).map((radio) => Number(radio.value))
+  const group = host.querySelector('[role="radiogroup"]')!
+  expect(group.getAttribute('aria-labelledby')!.split(' ').map((id) => document.getElementById(id)!.textContent).join(' ')).toBe('Năm sinh 1984 – 2043')
+  expect(radios().length).toBe(60)
+  expect(radios()[0].closest('label')!.textContent).toBe('Giáp Tý 1984')
+  expect(host.querySelector('label[aria-current]')!.textContent).toBe('Bính Ngọ 2026, năm nay')
+  expect(chosen()).toEqual([1990])
+
+  radios()[6].focus()
+  const steps: [string, number][] = [
+    ['ArrowDown', 1991],
+    ['ArrowRight', 2001],
+    ['ArrowLeft', 1991],
+    ['ArrowUp', 1990],
+    ['End', 2043],
+    // Past the last year of the cycle the next cycle opens
+    ['ArrowDown', 2044],
+    ['PageUp', 1984],
+    ['Home', 1984],
+    // 1924 is before min: the earliest year allowed
+    ['PageUp', 1930],
+    ['ArrowUp', 1930],
+  ]
+  for (const [key, year] of steps) {
+    await press(key)
+    expect(chosen()).toEqual([year])
+    expect((document.activeElement as HTMLInputElement).value).toBe(String(year))
+  }
+  expect(seen).toEqual([1991, 2001, 1991, 1990, 2043, 2044, 1984, 1930])
+  expect(radios()[0].value).toBe('1924')
+  expect(radios()[5].disabled).toBe(true)
+  expect(radios()[6].disabled).toBe(false)
+
+  const [previous, next] = host.querySelectorAll<HTMLButtonElement>('.vui-hoa-giap-header button')
+  expect(previous.disabled).toBe(true)
+  await click(next)
+  expect(radios()[0].value).toBe('1984')
+  // Looking at another cycle chooses nothing
+  expect(chosen()).toEqual([])
+  await click(radios()[2])
+  expect(seen.at(-1)).toBe(1986)
 })
