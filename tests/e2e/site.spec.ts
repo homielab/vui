@@ -85,7 +85,7 @@ for (const theme of ['light', 'dark'] as const) {
 
 // Basic finish checks, on every page, at phone and desktop widths.
 const ALL_PAGES = ['/', '/getting-started/', '/principles/', '/colors/', '/chart-colors/', '/typography/', '/tokens/', '/theming/', '/customize/', '/motifs/',
-  '/components/button/', '/components/card/', '/components/input/', '/tailwind/', '/react/', '/editor-themes/', '/ai-skill/', '/blocks/', '/app-screens/', '/landing/', '/native/', '/en/', '/en/colors/', '/en/blocks/', '/en/app-screens/', '/en/landing/', '/en/native/']
+  '/components/button/', '/components/card/', '/components/input/', '/tailwind/', '/react/', '/editor-themes/', '/ai-skill/', '/blocks/', '/app-screens/', '/landing/', '/lunar-blocks/', '/native/', '/en/', '/en/colors/', '/en/blocks/', '/en/app-screens/', '/en/landing/', '/en/lunar-blocks/', '/en/native/']
 
 for (const width of [360, 1280]) {
   test(`no page scrolls sideways or cuts header labels at ${width}px`, async ({ page }) => {
@@ -158,7 +158,7 @@ test('the lotus takes the colour of its own theme panel, not the page', async ({
 const COMPONENT_PAGES = readdirSync(new URL('../../site/src/content/docs/components/', import.meta.url))
   .filter((f) => f.endsWith('.mdx'))
   .map((f) => `/components/${f.replace('.mdx', '')}/`)
-  .concat('/blocks/', '/en/blocks/', '/app-screens/', '/en/app-screens/', '/landing/', '/en/landing/')
+  .concat('/blocks/', '/en/blocks/', '/app-screens/', '/en/app-screens/', '/landing/', '/en/landing/', '/lunar-blocks/', '/en/lunar-blocks/')
 
 for (const theme of ['light', 'dark'] as const) {
   test(`every component page passes axe (${theme})`, async ({ page }) => {

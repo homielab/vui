@@ -4,6 +4,7 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
+- New: Age card block (`AgeCard`, `@vui/age-card`): enter a solar birthday and read its lunar date, can chi year, zodiac animal and tuổi mụ; a birthday before Tết (20/1/1990 is Kỷ Tỵ, not Canh Ngọ) comes with the reason and that year's Tết date, and screen readers hear the result when the date changes. Docs page: Lunar calendar blocks, with the plain HTML a server fills in.
 - New: VietQR (`VietQR`, `vui-vietqr`): a bank transfer as a VietQR code (the NAPAS standard banking apps in Vietnam scan), made in the browser from the bank BIN, account number, amount and message, with no service called and no dependency. The same details sit in rows under the code and in its text alternative, for people who cannot scan. `vietQRPayload` and `qrCode` in `vietqr-lib` work on their own; `qrCode` draws any text as a QR code.
 - New: two more Spinner shapes, `data-variant="den-keo-quan"` (the Mid-Autumn revolving lantern, a row of figures filing across its paper wall) and `"chong-chong"` (the four-vane paper pinwheel); React `variant`. With reduced motion the figures stand still and the shape fades in and out.
 - New: Kbd in the woodblock style, `data-variant="moc-ban"` or React `variant='moc-ban'`: the key cut like one character of a Nguyễn dynasty printing block, a pale raised glyph on inked wood, the same in the light and dark theme.

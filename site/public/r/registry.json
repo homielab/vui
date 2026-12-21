@@ -1578,6 +1578,26 @@
         "@vui/cta",
         "@vui/footer"
       ]
+    },
+    {
+      "name": "age-card",
+      "type": "registry:block",
+      "title": "Age card",
+      "description": "A solar birthday read the lunar way: the lunar date, the can chi year, the zodiac animal and tuổi mụ, with the reason when a birthday before Tết belongs to the year before.",
+      "files": [
+        {
+          "path": "registry/vui/blocks/age-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib",
+        "@vui/lunar",
+        "@vui/alert",
+        "@vui/date-picker",
+        "@vui/seal",
+        "@vui/stat"
+      ]
     }
   ]
 }

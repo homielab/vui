@@ -1,0 +1,61 @@
+---
+title: "Lunar calendar blocks"
+description: "Ready-made blocks on the Vietnamese lunar calendar: an age card that turns a birthday into its lunar date, can chi year, zodiac animal and tuổi mụ."
+---
+
+import OriginPhoto from '../../../components/OriginPhoto.astro'
+import Preview from '../../../components/Preview.astro'
+import ReactDemo from '../../../components/ReactDemo.astro'
+import AgeCardDemo from '../../../demos/en/age-card.tsx'
+import { ageCard } from '../../../lunar-blocks-example.ts'
+
+The tear-off calendar block (lịch bloc) on a Vietnamese wall writes each day twice: the solar date in large print in the middle, and under it the lunar day and month and the can chi name of the year. People read paperwork by the top line, and count ages, name their zodiac animal and keep death anniversaries by the bottom one. The blocks on this page do the bottom line's work: they take a solar date and answer in the lunar calendar, reckoned in Vietnam's time (UTC+7) with the [lunar functions](/en/components/calendar/) already there. The sample text is Vietnamese, as in the React blocks.
+
+<OriginPhoto
+  src='/origins/lich-bloc.webp'
+  width={480}
+  height={640}
+  maxWidth='16rem'
+  alt='A 2019 (Year of the Pig) tear-off calendar block, still in its plastic wrap, hanging under a red card that wishes a happy new year'
+  credit='Photo: Vietnamese Wikipedia user "Đói ăn - khát uống - có bệnh chữa - sai sửa", public domain, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:L%E1%BB%8Bch_treo_t%C6%B0%E1%BB%9Dng_2019.JPG'
+/>
+
+## Age card
+
+"Which animal are you?" is what elders ask a child, and the answer is not on the birth certificate. The lunar year turns at Tết, not on 1 January, so someone born in January or early February usually belongs to the year before: a birthday of 20 January 1990 is Kỷ Tỵ (the snake), because Tết Canh Ngọ only came on 27 January 1990. Tuổi mụ, the traditional age, follows Tết too: one at birth, one more at each Tết.
+
+The card is laid out like a calendar sheet: the solar date on top, the lunar reading under it. The can chi year sits in a [seal](/en/components/seal/), the card's one accent; the frame is [Card](/en/components/card/) with the eave corner of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape). What is stylised: a real sheet prints nobody's age and carries no seal; the seal is borrowed from the family book, and tuổi mụ is the card's own sum.
+
+<ReactDemo name="age-card">
+  <AgeCardDemo client:visible />
+</ReactDemo>
+
+### Guidelines
+
+- Ask for the solar birthday (the one on the birth certificate) and say so in the label; the lunar calendar is the answer, not the question.
+- The result is one `role="status"` region: when the birthday changes, a screen reader reads the lunar date, the animal, tuổi mụ and the explanation again.
+- Born before Tết: always give the explanation, with that year's Tết date. Without it people think the card is wrong.
+- The animals are Vietnam's: Sửu is the buffalo, Mão the cat, Hợi the pig.
+- Tuổi mụ is counted to the visitor's today; the card is not for matching ages or picking lucky days.
+
+### Plain HTML
+
+No JavaScript: a form sends the birthday (`<input type="date">`, `max` is today), a server or a template works it out with `lunar.ts` and sends the card back with the result. The result region is still `role="status"`, so a page that updates in place has it read out.
+
+<Preview wide stack code={ageCard} />
+
+### React
+
+```tsx
+import { AgeCard } from '@/components/age-card'
+
+<AgeCard defaultValue={new Date(1990, 0, 20)} onValueChange={(birth) => save(birth)} />
+```
+
+- `defaultValue`: the birthday shown first (`null` for none); `onValueChange(birth)` when it changes.
+- `today`: the day tuổi mụ is counted on, the visitor's today by default (read in the browser, so that row appears once the page runs).
+- `title`, `description`, `headingLevel` (`h2` by default); other props go to the `<article>`.
+- The field is a [Date picker](/en/components/date-picker/) with the lunar calendar; it refuses days after today.
+
+Install: `npx shadcn add @vui/age-card` (with `@vui/lunar`, Date picker, Stat, Seal, Alert). See [React](/en/react/).

@@ -49,7 +49,8 @@ export const NAV = [
     items: [
       ['blocks', 'Màn hình mẫu', 'Screens'],
       ['landing', 'Trang giới thiệu', 'Landing page'],
-      ['app-screens', 'Màn hình ứng dụng', 'App screens']
+      ['app-screens', 'Màn hình ứng dụng', 'App screens'],
+      ['lunar-blocks', 'Mẫu âm lịch', 'Lunar calendar blocks']
     ]
   },
   {

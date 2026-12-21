@@ -3,6 +3,7 @@
 import { afterEach, expect, test } from 'bun:test'
 import { act, useState } from 'react'
 
+import { AgeCard } from '../../registry/vui/blocks/age-card'
 import { AppShell } from '../../registry/vui/blocks/app-shell'
 import { Dashboard } from '../../registry/vui/blocks/dashboard'
 import { DataTable } from '../../registry/vui/blocks/data-table'
@@ -1336,4 +1337,34 @@ test('VietQR: the code has a text alternative naming the transfer, and the same 
   expect(rows.length).toBe(5)
   expect(rows[1]).toEqual(['Số tài khoản', '0011001234567'])
   expect(rows[4][1]).toBe('Cong duc sua dinh')
+})
+
+test('AgeCard block: a birthday before Tết keeps the lunar year before, says why, and the result is a live region', async () => {
+  const host = await mount(<AgeCard defaultValue={new Date(1990, 0, 20)} today={new Date(2026, 11, 21)} />)
+  const status = host.querySelector('[role=status]')!
+  const values = () => [...status.querySelectorAll('.vui-stat-value')].map((el) => el.textContent)
+  // 20 January 1990 is a week before Tết Canh Ngọ (27 January): still Kỷ Tỵ, the snake
+  expect(status.textContent).toContain('Kỷ Tỵ (1989)')
+  expect(values()).toEqual(['24 tháng Chạp', 'Rắn', '38 tuổi'])
+  expect(status.querySelector('.vui-alert')!.textContent).toContain('27/01/1990')
+  expect(host.querySelector('.vui-seal')!.textContent).toBe('KỷTỵ')
+  expect(host.querySelectorAll('h2').length).toBe(1)
+
+  // After Tết the lunar year is the solar one: no puzzle to explain
+  const input = host.querySelector<HTMLInputElement>('.vui-date-picker-input')!
+  await type(input, '15/6/1990')
+  await blur(input)
+  expect(status.textContent).toContain('Canh Ngọ (1990)')
+  expect(values()).toEqual(['23 tháng Năm', 'Ngựa', '37 tuổi'])
+  expect(status.querySelector('.vui-alert')).toBeNull()
+
+  // A day after today is refused and the result stays
+  await type(input, '1/1/2030')
+  await blur(input)
+  expect(input.getAttribute('aria-invalid')).toBe('true')
+  expect(values()[1]).toBe('Ngựa')
+
+  await click(host.querySelector('.vui-date-picker-clear')!)
+  expect(status.querySelector('.vui-stats')).toBeNull()
+  expect(status.textContent).toBeTruthy()
 })

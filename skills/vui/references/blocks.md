@@ -1,6 +1,6 @@
 # Vietnam UI screens (blocks)
 
-Three ready-made screens and two parts of a page (Hero, Footer) built from the components, as plain HTML; the React versions install with `npx shadcn add @vui/<name>` into `components/`. Docs page: `/blocks/`; the landing page parts (Features, Pricing, Testimonials, Cta, Landing) are on `/landing/`, the app screens (Dashboard, App shell, Data table) on `/app-screens/`.
+Three ready-made screens and two parts of a page (Hero, Footer) built from the components, as plain HTML; the React versions install with `npx shadcn add @vui/<name>` into `components/`. Docs page: `/blocks/`; the landing page parts (Features, Pricing, Testimonials, Cta, Landing) are on `/landing/`, the app screens (Dashboard, App shell, Data table) on `/app-screens/`, the lunar calendar blocks (Age card) on `/lunar-blocks/`.
 
 - No CSS or tokens of their own: the layout is a few `style` lines on tokens (`--vui-space-*`, `--vui-font-*`), so it moves to Tailwind or your own CSS as is.
 - One primary button per screen and at most one large accent (the lotus).
@@ -359,3 +359,38 @@ React: `<AppShell brand='…' links={[{ href, label, icon, current }]}><Dashboar
 ### Data table (`@vui/data-table`)
 
 A `role="search"` area with a search Input and a ToggleGroup filter, a `role="status"` line (row count, or "Đã chọn N hội viên" with an action button), Table with select-all, sortable headers and Tag cells, an empty row holding an EmptyState with "Xoá bộ lọc" (secondary), and Pagination. Search folds Vietnamese marks (`normalize('NFD')`, strip marks, `đ` → `d`), so "binh" finds "Bình". Vietnamese names sort by the given name (the last word) with `localeCompare(…, 'vi')`, not by the family name. It works on the data it is given; for server data, lift `query`, `filter`, `sort`, `page` up and fetch by them.
+
+## Lunar calendar blocks
+
+Blocks that take a solar date and answer in the Vietnamese lunar calendar; the full plain HTML is on the docs page `/lunar-blocks/`. Every lunar value comes from `lunar.ts` (`@vui/lunar`), never from your own arithmetic: the lunar year turns at Tết, not on 1 January.
+
+### Age card (`@vui/age-card`)
+
+A Card with a large Seal holding the can chi year (`aria-hidden`, the text says it too; the card's one accent), an `<h2>`, a field for the solar birthday (labelled as solar; no day after today) and one `role="status"` region with the result: a vertical Stat group (lunar date "24 tháng Chạp" + "năm Kỷ Tỵ (1989)", the animal "Rắn" + "tuổi Tỵ", tuổi mụ "38 tuổi") and, for a birthday before Tết, an info Alert that names that year's Tết date and says why the year is the one before (20/01/1990 is Kỷ Tỵ, not Canh Ngọ: Tết came on 27/01/1990). Without the explanation people think the result is wrong.
+
+```html
+<article class="vui-card" style="width:100%;max-width:30rem;margin-inline:auto">
+  <div class="vui-card-body" style="display:grid;gap:var(--vui-space-4)">
+    <div style="display:flex;align-items:center;gap:var(--vui-space-3)">
+      <span class="vui-seal" data-size="lg" aria-hidden="true"><span><span>Kỷ</span><span>Tỵ</span></span></span>
+      <div><h2 class="vui-card-title">Tuổi theo âm lịch</h2><p class="vui-card-text">…</p></div>
+    </div>
+    <form method="get" style="display:flex;flex-wrap:wrap;align-items:end;gap:var(--vui-space-3)">
+      <div class="vui-field" style="flex:1 1 12rem">
+        <label class="vui-label" for="ngay-sinh">Ngày sinh (dương lịch)</label>
+        <input class="vui-input" type="date" id="ngay-sinh" name="ngay-sinh" value="1990-01-20" max="2026-12-21" required>
+      </div>
+      <button class="vui-btn" data-variant="primary" type="submit">Xem tuổi</button>
+    </form>
+    <div role="status" style="display:grid;gap:var(--vui-space-4)">
+      <dl class="vui-stats" data-orientation="vertical"><!-- .vui-stat × 3: label, value, desc --></dl>
+      <div class="vui-alert" data-tone="info">
+        <p class="vui-alert-title">Vì sao là Kỷ Tỵ mà không phải Canh Ngọ?</p>
+        <p class="vui-alert-text">Năm âm lịch đổi ở Tết chứ không ở ngày 1 tháng 1. Tết Canh Ngọ rơi vào ngày 27/01/1990…</p>
+      </div>
+    </div>
+  </div>
+</article>
+```
+
+Plain HTML has no script: the form sends the birthday and the server fills the result with `toLunar`, `lunarYearName`, `zodiac`, `tuoiMu`. React: `<AgeCard defaultValue={new Date(1990, 0, 20)} onValueChange={…} />` works it out as the date is typed or picked (DatePicker with the lunar calendar); `today` sets the day tuổi mụ is counted on, `title`, `description`, `headingLevel`.

@@ -9,7 +9,7 @@
     "noEmit": true,
     "skipLibCheck": true,
     "types": [],
-    "paths": { "@/components/ui/*": ["./vui/ui/*"], "@/*": ["../*"] }
+    "paths": { "@/components/ui/*": ["./vui/ui/*"], "@/components/*": ["./vui/blocks/*"], "@/*": ["../*"] }
   },
   "include": ["vui/**/*.ts", "vui/**/*.tsx", "../site/src/demos/**/*.tsx"]
 }

@@ -1,0 +1,61 @@
+---
+title: "Mẫu âm lịch"
+description: "Mẫu ghép sẵn tính theo âm lịch Việt Nam: thẻ Tuổi đổi ngày sinh dương ra ngày âm, năm can chi, con giáp và tuổi mụ."
+---
+
+import OriginPhoto from '../../components/OriginPhoto.astro'
+import Preview from '../../components/Preview.astro'
+import ReactDemo from '../../components/ReactDemo.astro'
+import AgeCardDemo from '../../demos/age-card.tsx'
+import { ageCard } from '../../lunar-blocks-example.ts'
+
+Cuốn lịch bloc treo tường ghi một ngày theo hai cách: số dương lịch in to ở giữa, bên dưới là ngày, tháng âm lịch và tên năm can chi. Người Việt đọc giấy tờ theo dòng trên, còn tính tuổi, xem con giáp, làm giỗ theo dòng dưới. Các mẫu ở trang này làm việc của dòng dưới: nhận một ngày dương và trả lời bằng âm lịch, tính theo giờ Việt Nam (UTC+7) bằng [các hàm âm lịch](/components/calendar/) có sẵn.
+
+<OriginPhoto
+  src='/origins/lich-bloc.webp'
+  width={480}
+  height={640}
+  maxWidth='16rem'
+  alt='Cuốn lịch bloc năm Kỷ Hợi 2019 còn bọc nilon, treo dưới tấm bìa đỏ in chữ Chúc mừng năm mới'
+  credit='Ảnh: thành viên Wikipedia tiếng Việt "Đói ăn - khát uống - có bệnh chữa - sai sửa", public domain, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:L%E1%BB%8Bch_treo_t%C6%B0%E1%BB%9Dng_2019.JPG'
+/>
+
+## Thẻ Tuổi
+
+"Cháu tuổi con gì?" là câu người lớn hay hỏi, và câu trả lời không nằm trong giấy khai sinh. Năm âm lịch đổi ở Tết chứ không ở ngày 1 tháng 1, nên ai sinh trong tháng 1 hay đầu tháng 2 dương lịch thường thuộc năm trước: sinh ngày 20/1/1990 là tuổi Kỷ Tỵ (con rắn), vì Tết Canh Ngọ tới 27/1/1990 mới đến. Tuổi mụ cũng đếm theo Tết: lọt lòng là một tuổi, qua mỗi Tết thêm một tuổi.
+
+Thẻ xếp như một tờ lịch: ngày dương ở trên, phần âm lịch bên dưới. Tên năm can chi nằm trong [con triện](/components/seal/), điểm nhấn duy nhất của thẻ; khung là [Card](/components/card/) với góc đầu đao của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component). Phần cách điệu: tờ lịch thật không in tuổi của ai và không đóng triện; con triện mượn từ gia phả, còn tuổi mụ là thẻ tính thêm.
+
+<ReactDemo name="age-card">
+  <AgeCardDemo client:visible />
+</ReactDemo>
+
+### Hướng dẫn
+
+- Hỏi ngày sinh dương lịch (ngày trong giấy khai sinh) và nói rõ điều đó trên nhãn; kết quả mới là âm lịch.
+- Kết quả nằm trong một vùng `role="status"`: đổi ngày sinh thì trình đọc màn hình đọc lại cả ngày âm, con giáp, tuổi mụ và lời giải thích.
+- Sinh trước Tết: luôn kèm lời giải thích có ngày Tết của năm đó. Không có nó, người dùng sẽ tưởng thẻ tính sai.
+- Con giáp theo cách gọi của người Việt: Sửu là trâu, Mão là mèo, Hợi là lợn.
+- Tuổi mụ tính tới hôm nay của người xem; không dùng thẻ này để xem tuổi hợp, ngày tốt.
+
+### HTML thuần
+
+Không cần JavaScript: form gửi ngày sinh (`<input type="date">`, `max` là hôm nay), server hoặc template tính bằng `lunar.ts` rồi trả về thẻ với kết quả. Vùng kết quả vẫn là `role="status"` để khi trang cập nhật tại chỗ, kết quả được đọc lên.
+
+<Preview wide stack code={ageCard} />
+
+### React
+
+```tsx
+import { AgeCard } from '@/components/age-card'
+
+<AgeCard defaultValue={new Date(1990, 0, 20)} onValueChange={(birth) => save(birth)} />
+```
+
+- `defaultValue`: ngày sinh hiện lúc đầu (`null` để trống); `onValueChange(birth)` khi người dùng đổi ngày.
+- `today`: ngày dùng để tính tuổi mụ, mặc định là hôm nay của người xem (lấy trong trình duyệt, nên dòng tuổi mụ hiện sau khi trang chạy).
+- `title`, `description`, `headingLevel` (mặc định `h2`); prop khác đi vào `<article>`.
+- Ô ngày là [Date picker](/components/date-picker/) có lịch âm, không nhận ngày sau hôm nay.
+
+Cài: `npx shadcn add @vui/age-card` (kèm `@vui/lunar`, Date picker, Stat, Seal, Alert). Xem [React](/react/).
