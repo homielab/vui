@@ -1,6 +1,6 @@
 # Vietnam UI for Zed
 
-Men Ngọc (light) and Sơn Mài (dark) as one Zed theme family. Generated from the design tokens by `scripts/build-themes.mjs`, with `extension.toml`; change the tokens, not these files. Every syntax colour reaches 4.5:1 on the editor.
+Men Ngọc (light) and Sơn Mài (dark) as one Zed theme family. Generated from the design tokens by `scripts/build-themes.mjs`, with `extension.toml`; change the tokens, not these files. Every syntax colour reaches 7:1 on the editor and on the current line (comments 5.5:1).
 
 ## Install
 

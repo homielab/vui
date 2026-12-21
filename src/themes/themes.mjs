@@ -18,6 +18,8 @@ const tok = (theme, name) => {
   if (!value) throw new Error(`unknown token ${name}`)
   return value
 }
+// Share of đỏ son in the selection fill.
+const SELECTION = { light: 0.26, dark: 0.32 }
 const alpha = (hex, a) => hex + Math.round(a * 255).toString(16).padStart(2, '0')
 
 // ── Palettes ──────────────────────────────────────────────────────────────
@@ -52,32 +54,36 @@ export function palette(theme) {
 }
 
 // Syntax: keywords in đỏ son, strings in lúa, numbers in vàng, functions in
-// chàm, types in ngọc bích, comments in muted ink. Light numbers are vàng-800,
-// not 700, so they stay apart from đỏ son keywords with deuteranopia; light
-// properties are chàm-600 so they differ from functions.
+// chàm, types in ngọc bích, comments in muted ink. Every colour reaches 7:1 on
+// the editor and on the current line (comments 5.5:1), and 4.5:1 on a selection
+// (tests/unit/themes.test.mjs). Properties sit one step from functions so the
+// two differ.
 export function syntax(theme) {
   const t = (n) => tok(theme, n)
   const light = theme === 'light'
   const s = (lightStep, darkStep, hue) => t(`${hue}-${light ? lightStep : darkStep}`)
   return {
-    comment: light ? t('ngoc-600') : t('then-400'),
-    keyword: s(600, 300, 'son'),
-    storage: s(600, 300, 'son'),
-    string: s(700, 300, 'lua'),
+    comment: light ? t('ngoc-700') : t('then-300'),
+    keyword: s(700, 200, 'son'),
+    storage: s(700, 200, 'son'),
+    string: s(800, 300, 'lua'),
     number: s(800, 300, 'vang'),
     constant: s(800, 300, 'vang'),
-    function: s(700, 300, 'cham'),
-    type: s(700, 300, 'bich'),
-    tag: s(600, 300, 'son'),
+    function: s(800, 300, 'cham'),
+    type: s(800, 300, 'bich'),
+    tag: s(700, 200, 'son'),
     attribute: s(800, 300, 'vang'),
-    property: s(600, 200, 'cham'),
-    regexp: s(700, 300, 'sen'),
-    escape: s(700, 300, 'sen'),
-    operator: t('text-muted'),
-    punctuation: t('text-muted'),
+    property: s(700, 200, 'cham'),
+    regexp: s(800, 300, 'sen'),
+    escape: s(800, 300, 'sen'),
+    operator: light ? t('ngoc-800') : t('then-200'),
+    punctuation: light ? t('ngoc-800') : t('then-200'),
     variable: t('text-default'),
-    heading: s(600, 300, 'son'),
-    link: s(700, 300, 'cham'),
+    heading: s(700, 200, 'son'),
+    link: s(800, 300, 'cham'),
+    inserted: s(800, 300, 'lua'),
+    changed: s(800, 300, 'vang'),
+    deleted: t('danger-default'),
     invalid: t('danger-default')
   }
 }
@@ -98,6 +104,11 @@ export function vscodeTheme(theme) {
 
   // Floating widgets share the dark editor's colour: a strong outline parts them.
   const widgetBorder = light ? t('border-default') : t('border-strong')
+  // Borders between editor, sidebar, panel and tab groups: 2:1 in Sơn Mài,
+  // where they are all that parts regions of one colour.
+  const regionBorder = light ? t('border-default') : t('then-600')
+  // Line numbers and git-ignored files: quiet, still 4.5:1.
+  const dim = light ? t('ngoc-600') : t('then-400')
 
   const colors = {
     focusBorder: t('focus'),
@@ -111,13 +122,14 @@ export function vscodeTheme(theme) {
 
     'editor.background': editorBg,
     'editor.foreground': t('text-default'),
-    'editorLineNumber.foreground': light ? t('ngoc-500') : t('then-500'),
+    'editorLineNumber.foreground': dim,
     'editorLineNumber.activeForeground': t('primary-default'),
     'editorCursor.foreground': t('primary-default'),
-    // Selection and match fills stay faint so syntax colours stay readable on
-    // them (tests/unit/themes.test.mjs); find matches stand out by their border.
-    'editor.selectionBackground': alpha(t('primary-default'), light ? 0.18 : 0.22),
-    'editor.inactiveSelectionBackground': alpha(t('primary-default'), light ? 0.09 : 0.11),
+    // The selection is 1.5:1 against the editor and syntax colours stay 4.5:1
+    // on it; match fills stay faint (tests/unit/themes.test.mjs) and find
+    // matches stand out by their border.
+    'editor.selectionBackground': alpha(t('primary-default'), SELECTION[theme]),
+    'editor.inactiveSelectionBackground': alpha(t('primary-default'), SELECTION[theme] / 2),
     'editor.selectionHighlightBackground': alpha(t('info-default'), light ? 0.14 : 0.12),
     'editor.wordHighlightBackground': alpha(t('info-default'), 0.1),
     'editor.wordHighlightStrongBackground': alpha(t('info-default'), light ? 0.14 : 0.12),
@@ -168,17 +180,17 @@ export function vscodeTheme(theme) {
     'activityBar.background': chrome,
     'activityBar.foreground': t('text-default'),
     'activityBar.inactiveForeground': t('text-muted'),
-    'activityBar.border': t('border-default'),
+    'activityBar.border': regionBorder,
     'activityBar.activeBorder': t('primary-default'),
     'activityBarBadge.background': t('primary-default'),
     'activityBarBadge.foreground': t('primary-on'),
     'sideBar.background': chrome,
     'sideBar.foreground': t('text-default'),
-    'sideBar.border': t('border-default'),
+    'sideBar.border': regionBorder,
     'sideBarTitle.foreground': t('text-default'),
     'sideBarSectionHeader.background': chrome,
     'sideBarSectionHeader.foreground': t('text-default'),
-    'sideBarSectionHeader.border': t('border-default'),
+    'sideBarSectionHeader.border': regionBorder,
     'list.activeSelectionBackground': t('primary-soft'),
     'list.activeSelectionForeground': t('text-default'),
     'list.inactiveSelectionBackground': alpha(t('primary-soft'), 0.6),
@@ -194,11 +206,11 @@ export function vscodeTheme(theme) {
     'tab.activeBorderTop': t('primary-default'),
     'tab.inactiveBackground': chrome,
     'tab.inactiveForeground': t('text-muted'),
-    'tab.border': t('border-default'),
+    'tab.border': regionBorder,
     'tab.hoverBackground': light ? editorBg : t('bg-raised'),
     'editorGroupHeader.tabsBackground': chrome,
-    'editorGroupHeader.tabsBorder': t('border-default'),
-    'editorGroup.border': t('border-default'),
+    'editorGroupHeader.tabsBorder': regionBorder,
+    'editorGroup.border': regionBorder,
     'breadcrumb.foreground': t('text-muted'),
     'breadcrumb.focusForeground': t('text-default'),
 
@@ -206,10 +218,10 @@ export function vscodeTheme(theme) {
     'titleBar.activeForeground': t('text-default'),
     'titleBar.inactiveBackground': chrome,
     'titleBar.inactiveForeground': t('text-muted'),
-    'titleBar.border': t('border-default'),
+    'titleBar.border': regionBorder,
     'statusBar.background': chrome,
     'statusBar.foreground': t('text-muted'),
-    'statusBar.border': t('border-default'),
+    'statusBar.border': regionBorder,
     'statusBar.noFolderBackground': chrome,
     'statusBar.debuggingBackground': t('accent-default'),
     'statusBar.debuggingForeground': t('accent-on'),
@@ -217,7 +229,7 @@ export function vscodeTheme(theme) {
     'statusBarItem.remoteForeground': t('primary-on'),
     'statusBarItem.hoverBackground': alpha(t('bg-sunken'), 0.8),
     'panel.background': chrome,
-    'panel.border': t('border-default'),
+    'panel.border': regionBorder,
     'panelTitle.activeBorder': t('primary-default'),
     'panelTitle.activeForeground': t('text-default'),
     'panelTitle.inactiveForeground': t('text-muted'),
@@ -260,7 +272,7 @@ export function vscodeTheme(theme) {
     'gitDecoration.modifiedResourceForeground': t('accent-default'),
     'gitDecoration.deletedResourceForeground': t('danger-default'),
     'gitDecoration.conflictingResourceForeground': t('highlight-default'),
-    'gitDecoration.ignoredResourceForeground': light ? t('ngoc-500') : t('then-500'),
+    'gitDecoration.ignoredResourceForeground': dim,
     'diffEditor.insertedTextBackground': alpha(t('success-default'), 0.16),
     'diffEditor.removedTextBackground': alpha(t('danger-default'), 0.16),
 
@@ -299,9 +311,9 @@ export function vscodeTheme(theme) {
     rule(['markup.italic'], s.variable, 'italic'),
     rule(['markup.underline.link', 'string.other.link'], s.link),
     rule(['markup.inline.raw', 'markup.fenced_code'], s.string),
-    rule(['markup.inserted'], t('success-default')),
-    rule(['markup.deleted'], t('danger-default')),
-    rule(['markup.changed'], t('accent-default')),
+    rule(['markup.inserted'], s.inserted),
+    rule(['markup.deleted'], s.deleted),
+    rule(['markup.changed'], s.changed),
     rule(['invalid', 'invalid.illegal'], s.invalid)
   ]
 
@@ -348,7 +360,10 @@ function zedStyle(theme) {
   const deep = t('bg-sunken')
   // What sits on the dark editor (current line, hovered tab) is lit, not sunk.
   const lineBg = light ? alpha(deep, 0.6) : t('bg-raised')
+  // Guides are decoration; line numbers and ignored files are text: 4.5:1.
   const faint = light ? t('ngoc-500') : t('then-500')
+  const dim = light ? t('ngoc-600') : t('then-400')
+  const regionBorder = light ? t('border-default') : t('then-600')
   const clear = '#00000000'
   const status = (name, color) => ({
     [name]: color,
@@ -359,7 +374,7 @@ function zedStyle(theme) {
   const player = (color) => ({
     cursor: color,
     background: color,
-    selection: alpha(color, light ? 0.18 : 0.22)
+    selection: alpha(color, SELECTION[theme])
   })
   const style = (color, extra) => ({ color, ...extra })
 
@@ -381,14 +396,14 @@ function zedStyle(theme) {
     'toolbar.background': editorBg,
     'drop_target.background': alpha(t('primary-default'), 0.2),
 
-    border: t('border-default'),
-    'border.variant': t('border-default'),
+    border: regionBorder,
+    'border.variant': regionBorder,
     'border.focused': t('focus'),
     'border.selected': t('primary-default'),
     'border.transparent': clear,
     'border.disabled': t('border-default'),
     'pane.focused_border': t('primary-default'),
-    'pane_group.border': t('border-default'),
+    'pane_group.border': regionBorder,
     'panel.focused_border': t('focus'),
     'panel.indent_guide': t('border-default'),
     'panel.indent_guide_hover': faint,
@@ -408,11 +423,11 @@ function zedStyle(theme) {
     text: t('text-default'),
     'text.muted': t('text-muted'),
     'text.placeholder': t('text-muted'),
-    'text.disabled': faint,
+    'text.disabled': dim,
     'text.accent': t('primary-default'),
     icon: t('text-muted'),
     'icon.muted': t('text-muted'),
-    'icon.disabled': faint,
+    'icon.disabled': dim,
     'icon.placeholder': t('text-muted'),
     'icon.accent': t('primary-default'),
     'link_text.hover': t('info-default'),
@@ -423,7 +438,7 @@ function zedStyle(theme) {
     'editor.subheader.background': light ? chrome : t('bg-raised'),
     'editor.active_line.background': lineBg,
     'editor.highlighted_line.background': alpha(t('gold'), 0.08),
-    'editor.line_number': faint,
+    'editor.line_number': dim,
     'editor.active_line_number': t('primary-default'),
     'editor.invisible': t('border-default'),
     'editor.wrap_guide': t('border-default'),
@@ -453,14 +468,14 @@ function zedStyle(theme) {
     ...status('success', t('success-default')),
     ...status('info', t('info-default')),
     ...status('hint', t('text-muted')),
-    ...status('predictive', faint),
+    ...status('predictive', dim),
     ...status('created', t('success-default')),
     ...status('modified', t('accent-default')),
     ...status('deleted', t('danger-default')),
     ...status('renamed', t('info-default')),
     ...status('conflict', t('highlight-default')),
-    ...status('ignored', faint),
-    ...status('hidden', faint),
+    ...status('ignored', dim),
+    ...status('hidden', dim),
     ...status('unreachable', t('text-muted')),
 
     // You first, in cinnabar; collaborators in the other hues

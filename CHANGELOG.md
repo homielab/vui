@@ -5,7 +5,7 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 ## Unreleased
 
 - New: three starter projects in `examples/` (Vite + React, Next.js, plain HTML) showing the same sign-up form; copy one with a single command or open it in StackBlitz from the new [Starter projects](https://vui.homielab.com/en/examples/) page.
-- Changed: the Sơn Mài (dark) theme for VS Code and Zed has an editor as dark as the sidebar, so code stands out more. The current line is lit instead of sunk, floating widgets have a stronger outline, and in Zed the open tab is lit. Men Ngọc (light) is unchanged.
+- Changed: the Sơn Mài (dark) theme for VS Code and Zed has an editor as dark as the sidebar, so code stands out more. The current line is lit instead of sunk, floating widgets have a stronger outline, and in Zed the open tab is lit. Both themes now have more contrast: every syntax colour reaches 7:1 on the editor and on the current line (comments 5.5:1), line numbers and git-ignored files reach 4.5:1, the selection is easier to see, and in Sơn Mài the borders between editor, sidebar, panel and tab groups are stronger. Terminal themes are unchanged.
 
 ## 0.5.0 - 2026-12-21
 

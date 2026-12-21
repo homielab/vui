@@ -31,7 +31,7 @@ Each colour was measured from a photo of the real material: [the story behind ev
 
 ## Made for reading code
 
-- **Readable everywhere.** Every syntax colour reaches 4.5:1 (WCAG AA) on the editor, and stays readable on selections and find matches.
+- **Readable everywhere.** Every syntax colour reaches 7:1 (WCAG AAA) on the editor and on the current line, comments 5.5:1, and all stay at 4.5:1 on selections and find matches. Line numbers and secondary labels reach 4.5:1.
 - **Checked for colour blindness.** Keywords stay apart from numbers and strings with deuteranopia, the most common red-green colour blindness.
 - **Quiet where it should be.** Comments, punctuation, inlay hints and line numbers step back, so the code comes first.
 - **Matching terminal.** The integrated terminal uses a 16-colour ANSI palette from the same materials.
