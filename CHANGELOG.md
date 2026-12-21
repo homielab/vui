@@ -4,6 +4,8 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
+## 0.5.0 - 2026-12-21
+
 - New: Hoa giáp (`HoaGiap`, `HoaGiapPicker`, `vui-hoa-giap`): the sixty-year cycle of can chi year names, Giáp Tý to Quý Hợi, as a table of six columns. Use it as a picture, or as a year picker where each year shows its name and number: in plain HTML it is a group of radios that works with the arrow keys and a form without a script; in React, Left and Right also jump ten years, Page Up and Page Down sixty, and two buttons show the cycle before and after.
 - Changed: VietQR transfer content is limited to 25 characters after the marks are removed, down from 50: that is the length the EMVCo merchant-presented QR specification (v1.1, Table 3.7, ID "08") gives the field, and a banking app may refuse or cut a longer one. The limit is exported as `VIETQR_MEMO_MAX`; `vietQRPayload` throws a `RangeError` beyond it.
 - Docs: every VietQR example (docs, skill reference, tests) now uses the public relief account of the Vietnam Fatherland Front (VietinBank `970415`, `CT1111`, BAN VAN DONG CUU TRO TRUNG UONG) instead of a made-up account number, with a line under each scannable code saying whose account it is: a transfer sent by mistake goes to the relief fund, not to a stranger.
