@@ -1,0 +1,97 @@
+---
+title: "Menubar"
+description: "The bar of an application's menus (File, Edit, View): arrow keys move between menus, items with shortcut keys, checkbox items and submenus."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+import ReactDemo from '../../../../components/ReactDemo.astro'
+import MenubarDemo from '../../../../demos/en/menubar.tsx'
+
+Under the tiles of a communal house (đình) a wooden beam runs the whole length of the roof, and the bays open below it. Menubar is that beam for an application: one bar that stays put, each name on it opening a menu underneath. The open menu wears the cinnabar **roof line** with its curled tips, the same mark as the chosen tab and the current link of [Navbar](/en/components/navbar/); the line is traced from a photo of Đình Bảng communal house, see [The communal house roof becomes the component shape](/en/origins/#the-communal-house-roof-becomes-the-component-shape). What is stylised: nothing hangs from the real beam; only its place (right under the roof, end to end) and the curve of the eave are borrowed. The panel is the panel of [Dropdown menu](/en/components/dropdown-menu/).
+
+<ReactDemo name="menubar"><MenubarDemo client:visible /></ReactDemo>
+
+## Plain HTML
+
+A row of buttons, each opening the `popover` menu right after it (no JavaScript):
+
+<Preview code={`<div class="vui-menubar" role="group" aria-label="Family book menus">
+  <button class="vui-menubar-trigger" type="button" popovertarget="mb-file">File</button>
+  <div class="vui-menu" id="mb-file" popover role="group" aria-label="File">
+    <button class="vui-menu-item" type="button" aria-keyshortcuts="Control+N">Add a member<span class="vui-menu-shortcut" aria-hidden="true"><kbd class="vui-kbd">Ctrl</kbd><kbd class="vui-kbd">N</kbd></span></button>
+    <button class="vui-menu-item" type="button" aria-keyshortcuts="Control+S">Save<span class="vui-menu-shortcut" aria-hidden="true"><kbd class="vui-kbd">Ctrl</kbd><kbd class="vui-kbd">S</kbd></span></button>
+    <hr class="vui-menu-separator">
+    <button class="vui-menu-item" type="button" aria-keyshortcuts="Control+P">Print<span class="vui-menu-shortcut" aria-hidden="true"><kbd class="vui-kbd">Ctrl</kbd><kbd class="vui-kbd">P</kbd></span></button>
+  </div>
+  <button class="vui-menubar-trigger" type="button" popovertarget="mb-edit">Edit</button>
+  <div class="vui-menu" id="mb-edit" popover role="group" aria-label="Edit">
+    <button class="vui-menu-item" type="button" aria-keyshortcuts="Control+Z">Undo<span class="vui-menu-shortcut" aria-hidden="true"><kbd class="vui-kbd">Ctrl</kbd><kbd class="vui-kbd">Z</kbd></span></button>
+    <button class="vui-menu-item" type="button" disabled>Redo</button>
+    <hr class="vui-menu-separator">
+    <button class="vui-menu-item" data-tone="danger" type="button">Remove from tree</button>
+  </div>
+  <button class="vui-menubar-trigger" type="button" popovertarget="mb-view">View</button>
+  <div class="vui-menu" id="mb-view" popover role="group" aria-label="View">
+    <button class="vui-menu-item" type="button">Zoom in</button>
+    <button class="vui-menu-item" type="button">Zoom out</button>
+  </div>
+</div>`} />
+
+The plain HTML version is a group of buttons, not `role="menubar"`, so it does less than the React one:
+
+- Every menu name is a Tab stop; Left and Right do not move between menus, and hovering another name does not open its menu.
+- Inside a menu: Tab moves through the items, Enter picks, Esc or a click outside closes and focus returns to the button; no Up / Down arrows, no typing to jump.
+- No submenus, checkbox items or radio items.
+- Where the browser has no CSS anchor positioning the menu shows in the middle of the screen instead of under its name.
+- The roof line on the open menu's name needs `:has()` and `:popover-open`; the menu must come right after its button.
+
+When you need those, use the React version.
+
+## Guidelines
+
+- For applications with many commands in groups (editors, spreadsheets, admin tools). A website usually wants [Navbar](/en/components/navbar/); a few actions behind one button want [Dropdown menu](/en/components/dropdown-menu/).
+- Menu names are short, one word: "File", "Edit", "View". Items inside start with a verb.
+- Name the bar with `aria-label`.
+- A shortcut shows as [Kbd](/en/components/kbd/) keys at the end of the item (`aria-hidden`) and reaches screen readers through `aria-keyshortcuts` on the item. The menu only shows the shortcut: listening for the keys is the application's job.
+- Disable a command that cannot be used now (`disabled`), do not hide it: people remember where commands are.
+- Destructive actions go last, after a separator, in fired brick.
+- The open menu does not differ by colour alone: its name is stronger and has the roof line under it; high contrast mode replaces the roof line with a straight bar.
+- On a narrow bar the names wrap; on a phone, gather the commands in one Dropdown menu.
+
+## React
+
+```tsx
+import { Menubar, MenubarCheckboxItem, MenubarContent, MenubarItem, MenubarMenu, MenubarSeparator, MenubarSub, MenubarSubContent, MenubarSubTrigger, MenubarTrigger } from '@/components/ui/menubar'
+
+<Menubar aria-label='Family book menus'>
+  <MenubarMenu>
+    <MenubarTrigger>File</MenubarTrigger>
+    <MenubarContent>
+      <MenubarItem shortcut={['Ctrl', 'S']} keyshortcuts='Control+S' onClick={save}>Save</MenubarItem>
+      <MenubarSub>
+        <MenubarSubTrigger>Export the family book</MenubarSubTrigger>
+        <MenubarSubContent>
+          <MenubarItem onClick={exportPdf}>PDF file</MenubarItem>
+        </MenubarSubContent>
+      </MenubarSub>
+    </MenubarContent>
+  </MenubarMenu>
+  <MenubarMenu>
+    <MenubarTrigger>View</MenubarTrigger>
+    <MenubarContent>
+      <MenubarCheckboxItem checked={portraits} onCheckedChange={setPortraits}>Show portraits</MenubarCheckboxItem>
+    </MenubarContent>
+  </MenubarMenu>
+</Menubar>
+```
+
+- Built on Base UI Menubar, following the WAI-ARIA menubar pattern: the whole bar is one Tab stop; ← → move between the names, ↓ or Enter opens a menu; while a menu is open, ← → open its neighbour, and so does hovering another name; Esc closes and focus returns to the menu's name.
+- `MenubarItem`: `icon`, `shortcut` (a string or an array of keys, one Kbd each), `keyshortcuts` (the form for screen readers, by default the keys joined with `+`), `tone='danger'`.
+- Submenus: `MenubarSub` + `MenubarSubTrigger` + `MenubarSubContent`; opened by hover, Enter or the arrow key pointing at it, closed by the opposite arrow. Keep to one level.
+- `MenubarCheckboxItem`, `MenubarRadioGroup` + `MenubarRadioItem`, `MenubarGroup`, `MenubarLabel`, `MenubarSeparator` are Dropdown menu's items, renamed. Checkbox and radio items keep the menu open (`closeOnClick` to close it).
+- `orientation='vertical'` stacks the names in a column (↑ ↓ move between menus).
+
+Install: `npx shadcn add @vui/menubar`. See [React](/en/react/).
+
+<PropsTable name="menubar" lang="en" />

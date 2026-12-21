@@ -1449,6 +1449,57 @@ import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator,
 
 - Base UI ContextMenu (long press on touch included). Items are Dropdown menu's, renamed `ContextMenu*`: `Item`, `CheckboxItem`, `RadioGroup` + `RadioItem`, `Group`, `Label`, `Separator`. The trigger renders `div.vui-context-area`.
 
+## Menubar
+
+The bar of an application's menus (Tệp, Sửa, Xem…); each name opens a `.vui-menu`. The open menu's name wears the roof line.
+
+```html
+<div class="vui-menubar" role="group" aria-label="Menu của sổ gia phả">
+  <button class="vui-menubar-trigger" type="button" popovertarget="mb-tep">Tệp</button>
+  <div class="vui-menu" id="mb-tep" popover role="group" aria-label="Tệp">
+    <button class="vui-menu-item" type="button" aria-keyshortcuts="Control+S">Lưu<span class="vui-menu-shortcut" aria-hidden="true"><kbd class="vui-kbd">Ctrl</kbd><kbd class="vui-kbd">S</kbd></span></button>
+    <hr class="vui-menu-separator">
+    <button class="vui-menu-item" type="button">In</button>
+  </div>
+  <button class="vui-menubar-trigger" type="button" popovertarget="mb-sua">Sửa</button>
+  <div class="vui-menu" id="mb-sua" popover role="group" aria-label="Sửa">…</div>
+</div>
+```
+
+- Plain HTML is a group of buttons with `popover` menus, no script; each menu right after its button (the roof line uses `:has(+ .vui-menu:popover-open)`). It is not `role="menubar"`: every name is a Tab stop, no arrow keys between menus or items, no submenus, checkbox or radio items. For those use React.
+- For applications with many grouped commands; a website uses Navbar, a few actions use Dropdown menu. Name the bar with `aria-label`; menu names of one word.
+- Shortcuts: Kbd keys in `.vui-menu-shortcut` (`aria-hidden`) plus `aria-keyshortcuts` on the item; the menu only shows them. Disable unavailable commands, do not hide them.
+
+React (`npx shadcn add @vui/menubar`):
+
+```tsx
+import { Menubar, MenubarCheckboxItem, MenubarContent, MenubarItem, MenubarMenu, MenubarSub, MenubarSubContent, MenubarSubTrigger, MenubarTrigger } from '@/components/ui/menubar'
+
+<Menubar aria-label='Menu của sổ gia phả'>
+  <MenubarMenu>
+    <MenubarTrigger>Tệp</MenubarTrigger>
+    <MenubarContent>
+      <MenubarItem shortcut={['Ctrl', 'S']} keyshortcuts='Control+S' onClick={save}>Lưu</MenubarItem>
+      <MenubarSub>
+        <MenubarSubTrigger>Xuất gia phả</MenubarSubTrigger>
+        <MenubarSubContent>
+          <MenubarItem onClick={exportPdf}>Tệp PDF</MenubarItem>
+        </MenubarSubContent>
+      </MenubarSub>
+    </MenubarContent>
+  </MenubarMenu>
+  <MenubarMenu>
+    <MenubarTrigger>Xem</MenubarTrigger>
+    <MenubarContent>
+      <MenubarCheckboxItem checked={portraits} onCheckedChange={setPortraits}>Hiện ảnh chân dung</MenubarCheckboxItem>
+    </MenubarContent>
+  </MenubarMenu>
+</Menubar>
+```
+
+- Base UI Menubar (WAI-ARIA menubar): one Tab stop; ← → move between names and, with a menu open, open the neighbour; ↓ / Enter open; Esc closes and returns focus. `orientation='vertical'` for a column.
+- `MenubarItem`: `icon`, `shortcut` (string or array of keys, one Kbd each), `keyshortcuts`, `tone='danger'`. Also `MenubarCheckboxItem`, `MenubarRadioGroup` + `MenubarRadioItem`, `MenubarGroup`, `MenubarLabel`, `MenubarSeparator` (Dropdown menu's items, renamed).
+
 ## Preview card
 
 A glance at what a link leads to, on hover or keyboard focus of the link. It only repeats what the linked page has: no buttons or links inside, hidden from screen readers.
@@ -2039,6 +2090,39 @@ import { ScrollArea } from '@/components/ui/scroll-area'
 ```
 
 - Base UI ScrollArea: draws its own bars (`.vui-scroll-area-bar` / `-thumb`, shown on hover or while scrolling); the viewport takes focus only when it overflows. `label` → `role="region"`; `orientation` `'vertical'` (default), `'horizontal'`, `'both'`.
+
+## Resizable
+
+Panes side by side or stacked, with a handle between each two. A pane's size is its `flex-grow`, in percent.
+
+```html
+<div class="vui-resizable" data-orientation="horizontal" style="block-size: 24rem">
+  <div class="vui-resizable-panel" id="rs-chi" style="flex-grow: 30">…</div>
+  <div class="vui-resizable-handle" role="separator" tabindex="0" aria-orientation="vertical" aria-controls="rs-chi"
+    aria-label="Đổi cỡ khung: Các chi" aria-valuenow="30" aria-valuemin="20" aria-valuemax="60"></div>
+  <div class="vui-resizable-panel" style="flex-grow: 70">…</div>
+</div>
+```
+
+- Plain HTML needs a script (the docs page has a short one): on `pointerdown` capture the pointer and turn the distance moved into percent (the two panes' percent over their width together); ← → / ↑ ↓ step by 5, Home / End go to `aria-valuemin` / `aria-valuemax`; write the two `flex-grow`s and `aria-valuenow`. On a right-to-left page reverse the horizontal direction.
+- The handle is the WAI-ARIA window splitter: focusable `role="separator"`, `aria-valuenow` = the size of the pane before it, `aria-controls` = that pane, `aria-orientation` across the group's direction (`vertical` for panes side by side), and a name.
+- `data-orientation="vertical"` stacks the panes and needs a height. A folded pane gets `data-collapsed` (not displayed). Padding goes on an element inside a pane. A group nested in a pane fills it.
+- For long working screens (list beside detail, editor beside preview); a fixed layout uses a grid. On phones stack the panes instead.
+
+React (`npx shadcn add @vui/resizable`):
+
+```tsx
+import { Resizable, ResizablePanel } from '@/components/ui/resizable'
+
+<Resizable style={{ blockSize: '24rem' }} onSizesChange={saveSizes}>
+  <ResizablePanel defaultSize={30} min={20} max={50} collapsible label='Các chi'>…</ResizablePanel>
+  <ResizablePanel min={40}>…</ResizablePanel>
+</Resizable>
+```
+
+- No dependency. `Resizable` adds the handles itself; its direct children must be `ResizablePanel`s. `defaultSize` / `min` (10) / `max` (100) in percent; panes without `defaultSize` share the rest. A handle changes only its two neighbours.
+- `collapsible`: folds when dragged past half the minimum, on the arrow key after the minimum, on Home / End, or with Enter (Enter again restores the size). Double click on a handle restores the first sizes.
+- `orientation='vertical'`, `step` (arrow key step, 5), `onSizesChange(sizes)` to save the layout, `locale='en'` / `labels={{ resize }}` for the handles' names.
 
 ## Steps
 

@@ -3,11 +3,11 @@
 // title is used. A page appears once its .mdx exists, so the list can lead
 // the work.
 const COMPONENT_GROUPS = [
-  [['Cơ bản', 'Basics'], ['button', 'swap', 'tag', 'badge', 'card', 'hover-3d', 'stack', 'scroll-area', 'divider', 'avatar', 'kbd', 'text-rotate', 'mockup', 'theme-toggle']],
+  [['Cơ bản', 'Basics'], ['button', 'swap', 'tag', 'badge', 'card', 'hover-3d', 'stack', 'scroll-area', 'resizable', 'divider', 'avatar', 'kbd', 'text-rotate', 'mockup', 'theme-toggle']],
   [['Form', 'Forms'], ['input', 'number-field', 'currency-input', 'id-input', 'textarea', 'select', 'combobox', 'address-select', 'checkbox', 'radio-group', 'switch', 'slider', 'fieldset', 'join', 'toggle-group', 'otp', 'file-input', 'rating', 'calendar', 'date-picker']],
   [['Phản hồi', 'Feedback'], ['alert', 'toast', 'progress', 'radial-progress', 'spinner', 'skeleton', 'status', 'indicator', 'countdown', 'empty-state']],
   [['Lớp phủ', 'Overlays'], ['dialog', 'drawer', 'popover', 'tooltip', 'dropdown-menu', 'context-menu', 'command', 'preview-card']],
-  [['Điều hướng và dữ liệu', 'Navigation and data'], ['navbar', 'megamenu', 'nav-menu', 'dock', 'fab', 'link', 'tabs', 'accordion', 'collapsible', 'steps', 'breadcrumb', 'pagination', 'table', 'tree', 'stat', 'vietqr', 'list', 'timeline', 'chat-bubble', 'carousel', 'diff', 'hover-gallery']],
+  [['Điều hướng và dữ liệu', 'Navigation and data'], ['navbar', 'megamenu', 'nav-menu', 'menubar', 'dock', 'fab', 'link', 'tabs', 'accordion', 'collapsible', 'steps', 'breadcrumb', 'pagination', 'table', 'tree', 'stat', 'vietqr', 'list', 'timeline', 'chat-bubble', 'carousel', 'diff', 'hover-gallery']],
   [['Bản sắc', 'Signature'], ['seal', 'merit-card', 'lich-bloc', 'lotus', 'zodiac', 'hoa-giap', 'aura', 'motif', 'mask']]
 ]
 
@@ -78,6 +78,7 @@ export const RELATED = {
   'hover-3d': ['card', 'aura', 'hover-gallery'],
   stack: ['card', 'carousel', 'avatar'],
   'scroll-area': ['table', 'list', 'tree'],
+  resizable: ['scroll-area', 'collapsible', 'drawer'],
   divider: ['fieldset', 'list', 'motif'],
   avatar: ['badge', 'indicator', 'chat-bubble'],
   kbd: ['command', 'tooltip', 'dropdown-menu'],
@@ -120,6 +121,7 @@ export const RELATED = {
   tooltip: ['popover', 'kbd', 'preview-card'],
   'dropdown-menu': ['context-menu', 'select', 'command'],
   'context-menu': ['dropdown-menu', 'command', 'popover'],
+  menubar: ['dropdown-menu', 'navbar', 'kbd'],
   command: ['combobox', 'dropdown-menu', 'kbd'],
   'preview-card': ['popover', 'tooltip', 'link'],
   navbar: ['megamenu', 'nav-menu', 'drawer'],

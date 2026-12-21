@@ -1,0 +1,98 @@
+/* @requires dropdown-menu kbd */
+  /* Menubar: the bar of an application's menus (Tệp, Sửa, Xem…). Each name opens a .vui-menu.
+     Plain HTML is a row of buttons, each with its own popover menu right after it:
+     <div class="vui-menubar" role="group" aria-label="Menu ứng dụng">
+       <button class="vui-menubar-trigger" type="button" popovertarget="menu-tep">Tệp</button>
+       <div class="vui-menu" id="menu-tep" popover role="group" aria-label="Tệp">…</div>
+     </div> */
+  .vui-menubar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--vui-space-1);
+    box-sizing: border-box;
+    padding: var(--vui-space-1);
+    border: 1px solid var(--vui-color-border-default);
+    border-radius: var(--vui-mai-radius-md);
+    background: var(--vui-color-bg-raised);
+    color: var(--vui-color-text-default);
+    --vui-focus-gap: var(--vui-color-bg-raised);
+  }
+  .vui-menubar[data-orientation='vertical'] {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .vui-menubar-trigger {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--vui-space-2);
+    min-block-size: var(--vui-size-control-sm);
+    padding-block: 0;
+    padding-inline: var(--vui-space-3);
+    border: 0;
+    border-radius: var(--vui-mai-radius-sm);
+    background: none;
+    color: var(--vui-color-text-muted);
+    font: inherit;
+    font-weight: var(--vui-font-weight-medium);
+    cursor: pointer;
+    user-select: none;
+  }
+  .vui-menubar-trigger:is(:hover, :focus-visible, [data-popup-open], [aria-expanded='true'], :has(+ .vui-menu:popover-open)) {
+    color: var(--vui-color-text-default);
+  }
+  .vui-menubar-trigger:focus-visible {
+    outline: 2px solid var(--vui-color-focus);
+    outline-offset: -2px;
+  }
+  /* The menu that is open wears the roof line (đường mái), as the chosen tab does */
+  .vui-menubar-trigger:is([data-popup-open], [aria-expanded='true'], :has(+ .vui-menu:popover-open))::after {
+    content: '';
+    position: absolute;
+    inset-inline: var(--vui-space-2);
+    inset-block-end: 0;
+    block-size: 10px;
+    background: var(--vui-color-primary-default);
+    -webkit-mask: var(--vui-mai-roof);
+    mask: var(--vui-mai-roof);
+  }
+  .vui-menubar-trigger:is(:disabled, [data-disabled]) {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  .vui-menubar-trigger:is(:disabled, [data-disabled]):hover {
+    color: var(--vui-color-text-muted);
+  }
+  /* Shortcut keys at the end of an item */
+  .vui-menu-shortcut:has(.vui-kbd) {
+    display: inline-flex;
+    gap: 2px;
+  }
+  /* An item that opens a submenu: an arrow at the end, pointing where the submenu opens */
+  .vui-menu-chevron {
+    margin-inline-start: auto;
+    color: var(--vui-color-text-muted);
+  }
+  .vui-menu-chevron:dir(rtl) {
+    scale: -1 1;
+  }
+  .vui-menu-item:is(:hover, :focus-visible, [data-highlighted], [data-popup-open]) .vui-menu-chevron {
+    color: inherit;
+  }
+  @media (forced-colors: active) {
+    .vui-menubar-trigger:focus-visible {
+      outline-color: Highlight;
+    }
+    /* Masks are dropped with the colours: a straight bar marks the open menu */
+    .vui-menubar-trigger:is([data-popup-open], [aria-expanded='true'], :has(+ .vui-menu:popover-open))::after {
+      block-size: 3px;
+      background: Highlight;
+      -webkit-mask: none;
+      mask: none;
+    }
+    .vui-menubar-trigger:is(:disabled, [data-disabled]) {
+      color: GrayText;
+      opacity: 1;
+    }
+  }

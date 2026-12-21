@@ -1,0 +1,106 @@
+---
+title: "Resizable"
+description: "Các khung chia ngang hoặc dọc, giữa hai khung là tay kéo: kéo bằng chuột, ngón tay hoặc phím mũi tên, có cỡ nhỏ nhất, lớn nhất và gập khung."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+import ReactDemo from '../../../components/ReactDemo.astro'
+import ResizableDemo from '../../../demos/resizable.tsx'
+
+Nhà gỗ truyền thống không chia phòng bằng tường mà bằng **gian**: khoảng trống giữa hai hàng cột. Đình Đình Bảng (Từ Sơn, Bắc Ninh) có bảy gian hai chái dưới một mái. Resizable chia màn hình theo cách ấy: các khung nằm cạnh nhau dưới một đường bao, giữa hai khung là một nét mảnh như hàng cột, có một tay nắm nhỏ ở giữa. Phần cách điệu: cột thật đứng yên, bề rộng gian định từ lúc dựng nhà; ở đây "hàng cột" dời được, và người dùng tự chia lại gian. Đường bao và tay nắm mang góc đầu đao của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component); khi đang kéo hay có focus, nét và tay nắm chuyển đỏ son.
+
+<ReactDemo name="resizable"><ResizableDemo client:visible /></ReactDemo>
+
+## HTML thuần
+
+Cỡ của một khung là `flex-grow` của nó (tính theo phần trăm). Tay kéo là một `role="separator"` có focus; đoạn script ngắn bên dưới lo việc kéo và phím:
+
+<Preview wide code={`<div class="vui-resizable" data-orientation="horizontal" style="block-size: 10rem">
+  <div class="vui-resizable-panel" id="rs-chi" style="flex-grow: 30"><div style="padding: 0.75rem 1rem"><strong>Các chi</strong><p>Chi trưởng · Chi hai</p></div></div>
+  <div class="vui-resizable-handle" role="separator" tabindex="0" aria-orientation="vertical" aria-controls="rs-chi" aria-label="Đổi cỡ khung: Các chi" aria-valuenow="30" aria-valuemin="20" aria-valuemax="60"></div>
+  <div class="vui-resizable-panel" style="flex-grow: 70"><div style="padding: 0.75rem 1rem"><strong>Vạn Văn Minh</strong><p>Đời thứ 7, chi trưởng.</p></div></div>
+</div>`} script={`for (const handle of document.querySelectorAll('.vui-resizable-handle')) {
+  const group = handle.parentElement
+  const before = handle.previousElementSibling
+  const after = handle.nextElementSibling
+  const horizontal = group.dataset.orientation !== 'vertical'
+  const total = Number(before.style.flexGrow) + Number(after.style.flexGrow)
+  // Sizes are logical: in a right-to-left row the first panel is on the right
+  const sign = () => (horizontal && getComputedStyle(group).direction === 'rtl' ? -1 : 1)
+  const set = (size) => {
+    const min = Number(handle.getAttribute('aria-valuemin'))
+    const max = Number(handle.getAttribute('aria-valuemax'))
+    size = Math.min(max, Math.max(min, size))
+    before.style.flexGrow = size
+    after.style.flexGrow = total - size
+    handle.setAttribute('aria-valuenow', Math.round(size))
+  }
+  handle.addEventListener('keydown', (event) => {
+    const now = Number(before.style.flexGrow)
+    if (event.key === (horizontal ? 'ArrowRight' : 'ArrowDown')) set(now + 5 * sign())
+    else if (event.key === (horizontal ? 'ArrowLeft' : 'ArrowUp')) set(now - 5 * sign())
+    else if (event.key === 'Home') set(0)
+    else if (event.key === 'End') set(100)
+    else return
+    event.preventDefault()
+  })
+  handle.addEventListener('pointerdown', (event) => {
+    const from = horizontal ? event.clientX : event.clientY
+    const start = Number(before.style.flexGrow)
+    // The two panels share their percent over the room they take together
+    const room = horizontal ? before.offsetWidth + after.offsetWidth : before.offsetHeight + after.offsetHeight
+    const perPixel = (sign() * total) / room
+    const move = (e) => set(start + ((horizontal ? e.clientX : e.clientY) - from) * perPixel)
+    handle.setPointerCapture(event.pointerId)
+    handle.addEventListener('pointermove', move)
+    handle.addEventListener('lostpointercapture', () => handle.removeEventListener('pointermove', move), { once: true })
+    event.preventDefault()
+  })
+}`} />
+
+Bản HTML thuần đổi cỡ hai khung cạnh tay kéo trong khoảng `aria-valuemin` tới `aria-valuemax`; gập khung, nhấp đúp để về cỡ ban đầu và `onSizesChange` chỉ có ở bản React.
+
+## Hướng dẫn
+
+- Cho màn hình làm việc lâu, nơi mỗi người cần một cách chia riêng: danh sách bên cạnh chi tiết, trình soạn thảo bên cạnh bản xem trước. Bố cục cố định thì dùng grid, đừng thêm tay kéo.
+- Đặt cỡ nhỏ nhất đủ để nội dung của khung còn dùng được; khung phụ (danh sách, thanh bên) có thể gập hẳn (`collapsible`).
+- Tay kéo theo mẫu window splitter của WAI-ARIA: `role="separator"` có focus, `aria-valuenow` là cỡ của khung đứng trước nó (phần trăm), `aria-controls` chỉ tới khung ấy. Phím: ← → (nhóm ngang) hoặc ↑ ↓ (nhóm dọc) dời một bước, Home / End về cỡ nhỏ nhất / lớn nhất, Enter gập và mở lại khung gập được.
+- Tay kéo nào cũng có tên (`aria-label`); nhiều tay kéo thì tên nói rõ khung nào: "Đổi cỡ khung: Các chi".
+- Nét vẽ mảnh 1px nhưng vùng bắt con trỏ rộng 24px, đủ cho ngón tay; `touch-action: none` để kéo không cuộn trang.
+- Cỡ tính theo hướng đọc: ở trang viết từ phải sang trái, khung đầu nằm bên phải và phím mũi tên, hướng kéo đảo theo.
+- Khung gập còn trong DOM nhưng không hiển thị (`data-collapsed`): Tab không đi vào, trình đọc màn hình bỏ qua; trạng thái bên trong vẫn giữ.
+- HTML thuần: đặt padding ở phần tử bên trong khung, không đặt trên khung, để tay kéo luôn nằm dưới con trỏ. Bản React tự trừ padding của khung.
+- Nhóm dọc cần chiều cao (`block-size`) trên `.vui-resizable`. Trên điện thoại, xếp các khung thành một cột thường thay vì chia khung.
+- Chế độ tương phản cao: nét và tay nắm dùng màu hệ thống; khi có focus hay đang kéo dùng `Highlight`.
+
+## React
+
+```tsx
+import { Resizable, ResizablePanel } from '@/components/ui/resizable'
+
+<Resizable style={{ blockSize: '24rem' }} onSizesChange={luuCo}>
+  <ResizablePanel defaultSize={30} min={20} max={50} collapsible label='Các chi'>
+    …
+  </ResizablePanel>
+  <ResizablePanel min={40}>
+    <Resizable orientation='vertical'>
+      <ResizablePanel defaultSize={60} min={30} label='Thành viên'>…</ResizablePanel>
+      <ResizablePanel min={20}>…</ResizablePanel>
+    </Resizable>
+  </ResizablePanel>
+</Resizable>
+```
+
+- Không dùng thư viện nào: pointer events và flexbox. `Resizable` tự đặt tay kéo giữa các khung; con trực tiếp của nó phải là `ResizablePanel` (nó đọc `defaultSize`, `min`, `max`, `collapsible`, `label` từ đó).
+- `defaultSize`, `min` (mặc định 10), `max` (mặc định 100) tính bằng phần trăm của nhóm. Khung không có `defaultSize` chia đều phần còn lại.
+- Một tay kéo chỉ đổi cỡ hai khung cạnh nó, mỗi khung trong giới hạn của mình.
+- `collapsible`: kéo quá nửa cỡ nhỏ nhất thì khung gập hẳn; phím mũi tên dừng ở cỡ nhỏ nhất rồi mới gập ở lần bấm sau; Enter gập và mở lại đúng cỡ trước đó.
+- Nhấp đúp tay kéo: mọi khung về cỡ ban đầu.
+- `onSizesChange(sizes)` nhận cỡ của mọi khung sau mỗi lần đổi: lưu lại (localStorage, cookie) rồi truyền vào `defaultSize` ở lần sau.
+- `step` (mặc định 5) là bước của phím mũi tên; `locale='en'` hoặc `labels={{ resize }}` đổi tên tay kéo.
+- Lồng nhóm dọc trong một khung của nhóm ngang để chia cả hai chiều; nhóm bên trong tự lấp đầy khung và bỏ đường bao.
+
+Cài: `npx shadcn add @vui/resizable`. Xem [React](/react/).
+
+<PropsTable name="resizable" />

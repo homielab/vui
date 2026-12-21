@@ -1,0 +1,106 @@
+---
+title: "Resizable"
+description: "Panes side by side or stacked with a handle between each two: drag it with a mouse, a finger or the arrow keys; minimum, maximum and folding panes."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+import ReactDemo from '../../../../components/ReactDemo.astro'
+import ResizableDemo from '../../../../demos/en/resizable.tsx'
+
+A traditional Vietnamese timber house is not divided by walls but by **bays** (gian): the space between two rows of columns. Đình Bảng communal house (Từ Sơn, Bắc Ninh) has seven bays and two side bays under one roof. Resizable divides a screen the same way: panes side by side inside one frame, and between two panes a thin line like a row of columns, with a small grip in the middle. What is stylised: real columns stay where they are, and the width of a bay is set when the house is raised; here the "row of columns" moves and people divide the bays themselves. The frame and the grip have the eave corners of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape) shape; while dragged or focused, the line and the grip turn cinnabar.
+
+<ReactDemo name="resizable"><ResizableDemo client:visible /></ReactDemo>
+
+## Plain HTML
+
+A pane's size is its `flex-grow` (in percent). The handle is a focusable `role="separator"`; the short script below does the dragging and the keys:
+
+<Preview wide code={`<div class="vui-resizable" data-orientation="horizontal" style="block-size: 10rem">
+  <div class="vui-resizable-panel" id="rs-branches" style="flex-grow: 30"><div style="padding: 0.75rem 1rem"><strong>Branches</strong><p>Eldest · Second</p></div></div>
+  <div class="vui-resizable-handle" role="separator" tabindex="0" aria-orientation="vertical" aria-controls="rs-branches" aria-label="Resize panel: Branches" aria-valuenow="30" aria-valuemin="20" aria-valuemax="60"></div>
+  <div class="vui-resizable-panel" style="flex-grow: 70"><div style="padding: 0.75rem 1rem"><strong>Vạn Văn Minh</strong><p>7th generation, eldest branch.</p></div></div>
+</div>`} script={`for (const handle of document.querySelectorAll('.vui-resizable-handle')) {
+  const group = handle.parentElement
+  const before = handle.previousElementSibling
+  const after = handle.nextElementSibling
+  const horizontal = group.dataset.orientation !== 'vertical'
+  const total = Number(before.style.flexGrow) + Number(after.style.flexGrow)
+  // Sizes are logical: in a right-to-left row the first panel is on the right
+  const sign = () => (horizontal && getComputedStyle(group).direction === 'rtl' ? -1 : 1)
+  const set = (size) => {
+    const min = Number(handle.getAttribute('aria-valuemin'))
+    const max = Number(handle.getAttribute('aria-valuemax'))
+    size = Math.min(max, Math.max(min, size))
+    before.style.flexGrow = size
+    after.style.flexGrow = total - size
+    handle.setAttribute('aria-valuenow', Math.round(size))
+  }
+  handle.addEventListener('keydown', (event) => {
+    const now = Number(before.style.flexGrow)
+    if (event.key === (horizontal ? 'ArrowRight' : 'ArrowDown')) set(now + 5 * sign())
+    else if (event.key === (horizontal ? 'ArrowLeft' : 'ArrowUp')) set(now - 5 * sign())
+    else if (event.key === 'Home') set(0)
+    else if (event.key === 'End') set(100)
+    else return
+    event.preventDefault()
+  })
+  handle.addEventListener('pointerdown', (event) => {
+    const from = horizontal ? event.clientX : event.clientY
+    const start = Number(before.style.flexGrow)
+    // The two panels share their percent over the room they take together
+    const room = horizontal ? before.offsetWidth + after.offsetWidth : before.offsetHeight + after.offsetHeight
+    const perPixel = (sign() * total) / room
+    const move = (e) => set(start + ((horizontal ? e.clientX : e.clientY) - from) * perPixel)
+    handle.setPointerCapture(event.pointerId)
+    handle.addEventListener('pointermove', move)
+    handle.addEventListener('lostpointercapture', () => handle.removeEventListener('pointermove', move), { once: true })
+    event.preventDefault()
+  })
+}`} />
+
+The plain HTML version resizes the two panes beside a handle between `aria-valuemin` and `aria-valuemax`; folding a pane, the double click that restores the first sizes, and `onSizesChange` are in the React version only.
+
+## Guidelines
+
+- For screens people work in for a long time, where each person wants their own split: a list beside the detail, an editor beside its preview. For a fixed layout use a grid and add no handle.
+- Set a minimum at which the pane's content still works; a secondary pane (a list, a sidebar) may fold away entirely (`collapsible`).
+- The handle follows the WAI-ARIA window splitter pattern: a focusable `role="separator"`, `aria-valuenow` is the size of the pane before it (percent), `aria-controls` points at that pane. Keys: ← → (horizontal group) or ↑ ↓ (vertical group) move one step, Home / End go to the smallest / largest size, Enter folds a collapsible pane and brings it back.
+- Every handle has a name (`aria-label`); with several handles the name says which pane: "Resize panel: Branches".
+- The line drawn is 1px but the area that takes the pointer is 24px wide, enough for a finger; `touch-action: none` so dragging does not scroll the page.
+- Sizes follow the reading direction: on a right-to-left page the first pane is on the right, and the arrow keys and the drag direction turn with it.
+- A folded pane stays in the DOM but is not displayed (`data-collapsed`): Tab does not enter it and screen readers skip it; its state is kept.
+- Plain HTML: put padding on an element inside the pane, not on the pane, so the handle stays under the pointer. The React version allows for a pane's own padding.
+- A vertical group needs a height (`block-size`) on `.vui-resizable`. On a phone, stack the panes in one plain column instead of splitting.
+- High contrast mode: the line and the grip use system colours; `Highlight` while focused or dragged.
+
+## React
+
+```tsx
+import { Resizable, ResizablePanel } from '@/components/ui/resizable'
+
+<Resizable locale='en' style={{ blockSize: '24rem' }} onSizesChange={saveSizes}>
+  <ResizablePanel defaultSize={30} min={20} max={50} collapsible label='Branches'>
+    …
+  </ResizablePanel>
+  <ResizablePanel min={40}>
+    <Resizable locale='en' orientation='vertical'>
+      <ResizablePanel defaultSize={60} min={30} label='Member'>…</ResizablePanel>
+      <ResizablePanel min={20}>…</ResizablePanel>
+    </Resizable>
+  </ResizablePanel>
+</Resizable>
+```
+
+- No library behind it: pointer events and flexbox. `Resizable` puts the handles between the panes itself; its direct children must be `ResizablePanel`s (it reads `defaultSize`, `min`, `max`, `collapsible` and `label` from them).
+- `defaultSize`, `min` (10 by default) and `max` (100 by default) are percent of the group. Panes without a `defaultSize` share what is left.
+- A handle changes only the two panes beside it, each within its own limits.
+- `collapsible`: dragged past half its minimum, the pane folds away; the arrow keys stop at the minimum and fold on the next press; Enter folds it and brings back the size it had.
+- A double click on a handle puts every pane back to its first size.
+- `onSizesChange(sizes)` gets the size of every pane after each change: save them (localStorage, a cookie) and pass them as `defaultSize` next time.
+- `step` (5 by default) is the step of the arrow keys; `locale='en'` or `labels={{ resize }}` change the handles' names.
+- Nest a vertical group in a pane of a horizontal one to split both ways; the inner group fills the pane and drops its frame.
+
+Install: `npx shadcn add @vui/resizable`. See [React](/en/react/).
+
+<PropsTable name="resizable" lang="en" />

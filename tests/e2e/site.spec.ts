@@ -214,6 +214,33 @@ const DEMOS: [string, (page: import('@playwright/test').Page) => Promise<void>][
       await expect(demo.getByRole('img', { name: /Bính Ngọ/ })).toBeVisible({ timeout: 500 })
     }).toPass()
   }],
+  ['/components/menubar/', async (page) => {
+    const bar = page.locator('.vui-react-demo').getByRole('menubar')
+    // Right moves along the bar; with a menu open it opens the next one
+    await expect(async () => {
+      await bar.getByRole('menuitem', { name: 'Tệp' }).press('ArrowDown')
+      await expect(page.getByRole('menuitem', { name: 'Lưu' })).toBeVisible({ timeout: 500 })
+    }).toPass()
+    await page.keyboard.press('ArrowRight')
+    await expect(page.getByRole('menuitem', { name: 'Hoàn tác' })).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(bar.getByRole('menuitem', { name: 'Sửa' })).toBeFocused()
+    await expect(page.getByRole('menu')).toHaveCount(0)
+  }],
+  ['/components/resizable/', async (page) => {
+    const handle = page.locator('.vui-react-demo').getByRole('separator', { name: 'Đổi cỡ khung: Các chi' })
+    await expect(async () => {
+      await handle.press('End')
+      await expect(handle).toHaveAttribute('aria-valuenow', '50', { timeout: 500 })
+    }).toPass()
+    // Dragging far past the minimum folds the pane
+    const box = (await handle.boundingBox())!
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+    await page.mouse.down()
+    await page.mouse.move(box.x - 600, box.y + box.height / 2, { steps: 5 })
+    await page.mouse.up()
+    await expect(handle).toHaveAttribute('aria-valuenow', '0')
+  }],
   ['/components/date-picker/', async (page) => {
     await page.locator('.vui-react-demo').getByRole('textbox', { name: 'Ngày họp họ' }).press('ArrowDown')
     await expect(page.locator('.vui-calendar:focus-within')).toBeVisible()

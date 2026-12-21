@@ -1062,6 +1062,26 @@
       ]
     },
     {
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "description": "The bar of an application's menus: arrow keys move between the menus, items with shortcut keys, checkbox and radio items, submenus.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/vui/ui/menubar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib",
+        "@vui/dropdown-menu",
+        "@vui/kbd"
+      ]
+    },
+    {
       "name": "preview-card",
       "type": "registry:ui",
       "title": "Preview card",
@@ -1090,6 +1110,21 @@
       "files": [
         {
           "path": "registry/vui/ui/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "resizable",
+      "type": "registry:ui",
+      "title": "Resizable",
+      "description": "Panes side by side or stacked, with a handle between each two to drag or move with the arrow keys; minimum, maximum and collapsible panes, no dependency.",
+      "files": [
+        {
+          "path": "registry/vui/ui/resizable.tsx",
           "type": "registry:ui"
         }
       ],

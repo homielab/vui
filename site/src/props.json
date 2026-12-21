@@ -2489,6 +2489,96 @@
    ]
   }
  ],
+ "menubar": [
+  {
+   "name": "Menubar",
+   "props": [],
+   "inherits": [
+    "Base UI `Menubar`"
+   ]
+  },
+  {
+   "name": "MenubarMenu",
+   "props": [],
+   "inherits": [
+    "Base UI `Menu.Root`"
+   ]
+  },
+  {
+   "name": "MenubarTrigger",
+   "props": [],
+   "inherits": [
+    "Base UI `Menu.Trigger`"
+   ]
+  },
+  {
+   "name": "MenubarContent",
+   "props": [],
+   "inherits": [
+    "`DropdownMenuContentProps`"
+   ]
+  },
+  {
+   "name": "MenubarItem",
+   "props": [
+    {
+     "name": "icon",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Decoration before the text; hidden from screen readers."
+    },
+    {
+     "name": "shortcut",
+     "type": "string | string[]",
+     "required": false,
+     "description": "The keys of its shortcut, shown at the end as Kbd: \"⌘S\" or ['Ctrl', 'S']. The menu only shows it; listen for the keys yourself."
+    },
+    {
+     "name": "keyshortcuts",
+     "type": "string",
+     "required": false,
+     "description": "The same shortcut for screen readers, in aria-keyshortcuts form, e.g. \"Control+S\". Defaults to the keys joined with \"+\"."
+    },
+    {
+     "name": "tone",
+     "type": "'danger'",
+     "required": false,
+     "description": "danger: for deleting. Put it last, after a separator."
+    }
+   ],
+   "inherits": [
+    "Base UI `Menu.Item`"
+   ]
+  },
+  {
+   "name": "MenubarSub",
+   "props": [],
+   "inherits": [
+    "Base UI `Menu.SubmenuRoot`"
+   ]
+  },
+  {
+   "name": "MenubarSubTrigger",
+   "props": [
+    {
+     "name": "icon",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Decoration before the text; hidden from screen readers."
+    }
+   ],
+   "inherits": [
+    "Base UI `Menu.SubmenuTrigger`"
+   ]
+  },
+  {
+   "name": "MenubarSubContent",
+   "props": [],
+   "inherits": [
+    "`DropdownMenuContentProps`"
+   ]
+  }
+ ],
  "merit-card": [
   {
    "name": "MeritCard",
@@ -3332,6 +3422,87 @@
    ],
    "inherits": [
     "`<span>`"
+   ]
+  }
+ ],
+ "resizable": [
+  {
+   "name": "ResizablePanel",
+   "props": [
+    {
+     "name": "defaultSize",
+     "type": "number",
+     "required": false,
+     "description": "Its share of the group at first, in percent. Panels without one share what is left."
+    },
+    {
+     "name": "min",
+     "type": "number",
+     "required": false,
+     "description": "The smallest share it can be given, in percent."
+    },
+    {
+     "name": "max",
+     "type": "number",
+     "required": false,
+     "description": "The largest share it can be given, in percent."
+    },
+    {
+     "name": "collapsible",
+     "type": "boolean",
+     "required": false,
+     "description": "It can fold away to nothing: by dragging past half its minimum, by Enter on the handle, or by Home / End."
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "What the panel holds, for the name of its handle: \"Đổi cỡ khung: Danh sách\"."
+    }
+   ],
+   "inherits": [
+    "`<div>`"
+   ]
+  },
+  {
+   "name": "Resizable",
+   "props": [
+    {
+     "name": "orientation",
+     "type": "'horizontal' | 'vertical'",
+     "required": false,
+     "description": "horizontal: panels side by side; vertical: stacked.",
+     "default": "'horizontal'"
+    },
+    {
+     "name": "step",
+     "type": "number",
+     "required": false,
+     "description": "How far one press of an arrow key moves a handle, in percent.",
+     "default": "5"
+    },
+    {
+     "name": "onSizesChange",
+     "type": "(sizes: number[]) => void",
+     "required": false,
+     "description": "Called with the share of every panel, in percent, each time one changes; save them and pass them back as defaultSize."
+    },
+    {
+     "name": "locale",
+     "type": "'vi' | 'en'",
+     "required": false,
+     "description": "Language of the handles' names.",
+     "default": "'vi'"
+    },
+    {
+     "name": "labels",
+     "type": "ResizableLabels",
+     "required": false,
+     "description": "Your own words for the handles."
+    }
+   ],
+   "inherits": [
+    "`<div>`"
    ]
   }
  ],

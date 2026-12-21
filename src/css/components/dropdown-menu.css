@@ -30,14 +30,14 @@
     outline: 2px solid var(--vui-color-focus);
     outline-offset: -2px;
   }
-  .vui-menu-item:is(:hover, :focus-visible, [data-highlighted]) {
+  .vui-menu-item:is(:hover, :focus-visible, [data-highlighted], [data-popup-open]) {
     background: var(--vui-color-primary-soft);
     color: var(--vui-color-primary-default);
   }
   .vui-menu-item[data-tone='danger'] {
     color: var(--vui-color-danger-default);
   }
-  .vui-menu-item[data-tone='danger']:is(:hover, :focus-visible, [data-highlighted]) {
+  .vui-menu-item[data-tone='danger']:is(:hover, :focus-visible, [data-highlighted], [data-popup-open]) {
     background: var(--vui-color-danger-soft);
     color: var(--vui-color-danger-default);
   }
@@ -47,7 +47,7 @@
     opacity: 0.6;
   }
   /* A disabled item does not light up under the pointer or the arrow keys */
-  .vui-menu-item:is(:disabled, [data-disabled]):is(:hover, :focus-visible, [data-highlighted]) {
+  .vui-menu-item:is(:disabled, [data-disabled]):is(:hover, :focus-visible, [data-highlighted], [data-popup-open]) {
     background: none;
     color: var(--vui-color-text-muted);
   }
@@ -84,14 +84,21 @@
     background: var(--vui-color-border-default);
   }
   @media (forced-colors: active) {
-    .vui-menu-item:is(:hover, :focus-visible, [data-highlighted]) {
+    .vui-menu-item:is(:hover, :focus-visible, [data-highlighted], [data-popup-open]) {
+      /* Without this the browser paints a Canvas plate behind the text, hiding it on Highlight */
+      forced-color-adjust: none;
       background: Highlight;
       color: HighlightText;
+    }
+    .vui-menu-item:is(:hover, :focus-visible, [data-highlighted], [data-popup-open]) .vui-menu-shortcut {
+      color: inherit;
     }
     .vui-menu-item:focus-visible {
       outline-color: Highlight;
     }
     .vui-menu-item:is(:disabled, [data-disabled]) {
+      forced-color-adjust: auto;
+      background: none;
       color: GrayText;
       opacity: 1;
     }

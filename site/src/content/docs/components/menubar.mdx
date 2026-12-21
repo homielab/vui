@@ -1,0 +1,97 @@
+---
+title: "Menubar"
+description: "Thanh menu ngang của ứng dụng (Tệp, Sửa, Xem): mũi tên trái phải chuyển menu, mục có phím tắt, mục tích chọn và menu con."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+import ReactDemo from '../../../components/ReactDemo.astro'
+import MenubarDemo from '../../../demos/menubar.tsx'
+
+Dưới mép ngói của ngôi đình là một cây xà gỗ chạy suốt chiều dài mái, các gian mở ra bên dưới nó. Menubar là cây xà ấy của một ứng dụng: một thanh ngang nằm yên, mỗi tên trên thanh mở ra một menu bên dưới. Menu đang mở mang **đường mái** đỏ son cong vểnh hai đầu, cùng dấu với tab đang chọn và link trang đang mở của [Navbar](/components/navbar/); đường ấy đồ từ ảnh đình Đình Bảng, xem [Mái đình thành hình dáng component](/origins/#mái-đình-thành-hình-dáng-component). Phần cách điệu: xà thật không treo gì bên dưới; ở đây chỉ mượn vị trí của nó (ngay dưới mái, chạy suốt) và đường cong của mép mái. Tấm menu là tấm của [Dropdown menu](/components/dropdown-menu/).
+
+<ReactDemo name="menubar"><MenubarDemo client:visible /></ReactDemo>
+
+## HTML thuần
+
+Một hàng nút, mỗi nút mở menu `popover` đứng ngay sau nó (không cần JavaScript):
+
+<Preview code={`<div class="vui-menubar" role="group" aria-label="Menu của sổ gia phả">
+  <button class="vui-menubar-trigger" type="button" popovertarget="mb-tep">Tệp</button>
+  <div class="vui-menu" id="mb-tep" popover role="group" aria-label="Tệp">
+    <button class="vui-menu-item" type="button" aria-keyshortcuts="Control+N">Thêm thành viên<span class="vui-menu-shortcut" aria-hidden="true"><kbd class="vui-kbd">Ctrl</kbd><kbd class="vui-kbd">N</kbd></span></button>
+    <button class="vui-menu-item" type="button" aria-keyshortcuts="Control+S">Lưu<span class="vui-menu-shortcut" aria-hidden="true"><kbd class="vui-kbd">Ctrl</kbd><kbd class="vui-kbd">S</kbd></span></button>
+    <hr class="vui-menu-separator">
+    <button class="vui-menu-item" type="button" aria-keyshortcuts="Control+P">In<span class="vui-menu-shortcut" aria-hidden="true"><kbd class="vui-kbd">Ctrl</kbd><kbd class="vui-kbd">P</kbd></span></button>
+  </div>
+  <button class="vui-menubar-trigger" type="button" popovertarget="mb-sua">Sửa</button>
+  <div class="vui-menu" id="mb-sua" popover role="group" aria-label="Sửa">
+    <button class="vui-menu-item" type="button" aria-keyshortcuts="Control+Z">Hoàn tác<span class="vui-menu-shortcut" aria-hidden="true"><kbd class="vui-kbd">Ctrl</kbd><kbd class="vui-kbd">Z</kbd></span></button>
+    <button class="vui-menu-item" type="button" disabled>Làm lại</button>
+    <hr class="vui-menu-separator">
+    <button class="vui-menu-item" data-tone="danger" type="button">Gỡ khỏi cây</button>
+  </div>
+  <button class="vui-menubar-trigger" type="button" popovertarget="mb-xem">Xem</button>
+  <div class="vui-menu" id="mb-xem" popover role="group" aria-label="Xem">
+    <button class="vui-menu-item" type="button">Phóng to</button>
+    <button class="vui-menu-item" type="button">Thu nhỏ</button>
+  </div>
+</div>`} />
+
+Bản HTML thuần là nhóm nút, không phải `role="menubar"`, nên ít hơn bản React ở mấy chỗ:
+
+- Mỗi tên menu là một điểm dừng của Tab; mũi tên trái / phải không chuyển menu, rê chuột sang tên khác không tự mở menu đó.
+- Trong menu: Tab đi qua từng mục, Enter chọn, Esc hoặc bấm ra ngoài đóng và focus về nút mở; không có mũi tên lên / xuống hay gõ chữ để nhảy.
+- Không có menu con, mục tích chọn hay mục chọn một.
+- Trình duyệt chưa có CSS anchor positioning thì menu hiện giữa màn hình thay vì dưới tên của nó.
+- Đường mái trên tên menu đang mở cần `:has()` và `:popover-open`; menu phải đứng ngay sau nút của nó.
+
+Cần đủ các thứ trên thì dùng bản React.
+
+## Hướng dẫn
+
+- Cho ứng dụng có nhiều lệnh xếp theo nhóm (trình soạn thảo, bảng tính, công cụ quản trị). Trang web thường dùng [Navbar](/components/navbar/); vài thao tác sau một nút dùng [Dropdown menu](/components/dropdown-menu/).
+- Tên menu ngắn, một hai chữ: "Tệp", "Sửa", "Xem". Mục bên trong mở đầu bằng động từ.
+- Đặt tên cho thanh bằng `aria-label`.
+- Phím tắt hiện bằng [Kbd](/components/kbd/) ở cuối mục (`aria-hidden`) và báo cho trình đọc màn hình bằng `aria-keyshortcuts` trên mục. Menu chỉ hiển thị phím tắt: việc bắt phím là của ứng dụng.
+- Lệnh chưa dùng được thì khoá (`disabled`), đừng ẩn: người dùng nhớ vị trí của lệnh.
+- Hành động nguy hiểm ở cuối menu, sau đường kẻ, màu gạch nung.
+- Menu đang mở không chỉ khác màu: tên đậm màu hơn và có đường mái bên dưới; chế độ tương phản cao thay đường mái bằng vạch thẳng.
+- Thanh hẹp thì các tên xuống dòng; trên điện thoại nên gom lệnh vào một Dropdown menu.
+
+## React
+
+```tsx
+import { Menubar, MenubarCheckboxItem, MenubarContent, MenubarItem, MenubarMenu, MenubarSeparator, MenubarSub, MenubarSubContent, MenubarSubTrigger, MenubarTrigger } from '@/components/ui/menubar'
+
+<Menubar aria-label='Menu của sổ gia phả'>
+  <MenubarMenu>
+    <MenubarTrigger>Tệp</MenubarTrigger>
+    <MenubarContent>
+      <MenubarItem shortcut={['Ctrl', 'S']} keyshortcuts='Control+S' onClick={luu}>Lưu</MenubarItem>
+      <MenubarSub>
+        <MenubarSubTrigger>Xuất gia phả</MenubarSubTrigger>
+        <MenubarSubContent>
+          <MenubarItem onClick={xuatPdf}>Tệp PDF</MenubarItem>
+        </MenubarSubContent>
+      </MenubarSub>
+    </MenubarContent>
+  </MenubarMenu>
+  <MenubarMenu>
+    <MenubarTrigger>Xem</MenubarTrigger>
+    <MenubarContent>
+      <MenubarCheckboxItem checked={hienAnh} onCheckedChange={setHienAnh}>Hiện ảnh chân dung</MenubarCheckboxItem>
+    </MenubarContent>
+  </MenubarMenu>
+</Menubar>
+```
+
+- Dựng trên Base UI Menubar, theo mẫu menubar của WAI-ARIA: cả thanh là một điểm dừng của Tab; ← → chuyển giữa các tên, ↓ hoặc Enter mở menu; khi một menu đang mở, ← → mở menu bên cạnh, rê chuột sang tên khác cũng vậy; Esc đóng và focus về tên menu.
+- `MenubarItem`: `icon`, `shortcut` (một chuỗi hoặc mảng phím, mỗi phím một Kbd), `keyshortcuts` (dạng cho trình đọc màn hình, mặc định là các phím nối bằng `+`), `tone='danger'`.
+- Menu con: `MenubarSub` + `MenubarSubTrigger` + `MenubarSubContent`; mở bằng rê chuột, Enter hoặc mũi tên chỉ về phía nó, đóng bằng mũi tên ngược lại. Chỉ nên một tầng.
+- `MenubarCheckboxItem`, `MenubarRadioGroup` + `MenubarRadioItem`, `MenubarGroup`, `MenubarLabel`, `MenubarSeparator` là các mục của Dropdown menu, đổi tên. Mục tích chọn giữ menu mở (`closeOnClick` để đóng).
+- `orientation='vertical'` xếp các tên thành cột (↑ ↓ chuyển menu).
+
+Cài: `npx shadcn add @vui/menubar`. Xem [React](/react/).
+
+<PropsTable name="menubar" />

@@ -1,0 +1,137 @@
+  /* Resizable: panes that share a row or a column, with a handle between each two.
+     <div class="vui-resizable" data-orientation="horizontal">
+       <div class="vui-resizable-panel" id="khung-1" style="flex-grow: 30">…</div>
+       <div class="vui-resizable-handle" role="separator" tabindex="0" aria-orientation="vertical"
+         aria-controls="khung-1" aria-label="Đổi cỡ khung" aria-valuenow="30" aria-valuemin="20" aria-valuemax="60"></div>
+       <div class="vui-resizable-panel" style="flex-grow: 70">…</div>
+     </div>
+     A panel's share is its flex-grow; the script (React, or the short one in the docs) changes it. */
+  .vui-resizable {
+    display: flex;
+    box-sizing: border-box;
+    inline-size: 100%;
+    overflow: hidden;
+    border: 1px solid var(--vui-color-border-default);
+    border-radius: var(--vui-mai-radius-md);
+    background: var(--vui-color-bg-raised);
+    color: var(--vui-color-text-default);
+    --vui-focus-gap: var(--vui-color-bg-raised);
+  }
+  .vui-resizable[data-orientation='vertical'] {
+    flex-direction: column;
+  }
+  /* While a handle is dragged nothing gets selected and the cursor keeps its shape over the panels */
+  .vui-resizable[data-dragging] {
+    cursor: col-resize;
+    user-select: none;
+  }
+  .vui-resizable[data-orientation='vertical'][data-dragging] {
+    cursor: row-resize;
+  }
+  .vui-resizable-panel {
+    flex: 1 1 0;
+    box-sizing: border-box;
+    min-inline-size: 0;
+    min-block-size: 0;
+    overflow: auto;
+  }
+  /* A folded panel leaves the row, padding and all */
+  .vui-resizable-panel[data-collapsed] {
+    display: none;
+  }
+  /* A group inside a panel fills it and leaves the frame to the outer group */
+  .vui-resizable-panel > .vui-resizable {
+    block-size: 100%;
+    border: 0;
+    border-radius: 0;
+  }
+  /* The handle: a column between two bays. A hairline with a grip; the area that takes
+     the pointer is wider than what is drawn (24px), so a finger finds it */
+  .vui-resizable-handle {
+    position: relative;
+    flex: none;
+    inline-size: 1px;
+    background: var(--vui-color-border-default);
+    cursor: col-resize;
+    touch-action: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .vui-resizable[data-orientation='vertical'] > .vui-resizable-handle {
+    inline-size: auto;
+    block-size: 1px;
+    cursor: row-resize;
+  }
+  .vui-resizable-handle::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline: -12px;
+  }
+  .vui-resizable[data-orientation='vertical'] > .vui-resizable-handle::before {
+    inset-block: -12px;
+    inset-inline: 0;
+  }
+  /* The grip: a small plaque with eave corners */
+  .vui-resizable-handle::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    box-sizing: border-box;
+    inline-size: 8px;
+    block-size: 32px;
+    translate: -50% -50%;
+    border: 1px solid var(--vui-color-border-strong);
+    border-radius: var(--vui-mai-radius-xs);
+    background: var(--vui-color-bg-raised);
+    transition:
+      background-color var(--vui-duration-fast),
+      border-color var(--vui-duration-fast);
+  }
+  .vui-resizable-handle:dir(rtl)::after {
+    translate: 50% -50%;
+  }
+  .vui-resizable[data-orientation='vertical'] > .vui-resizable-handle::after {
+    inline-size: 32px;
+    block-size: 8px;
+  }
+  /* Under the pointer, with focus or while dragged the line and the grip turn cinnabar */
+  .vui-resizable-handle:is(:hover, :focus-visible, [data-dragging]) {
+    background: var(--vui-color-primary-default);
+  }
+  .vui-resizable-handle:is(:hover, :focus-visible, [data-dragging])::after {
+    border-color: var(--vui-color-primary-default);
+    background: var(--vui-color-primary-default);
+  }
+  .vui-resizable-handle:focus {
+    outline: 2px solid transparent;
+  }
+  .vui-resizable-handle:focus-visible {
+    outline: 2px solid var(--vui-color-focus);
+    outline-offset: 1px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .vui-resizable-handle::after {
+      transition: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .vui-resizable-handle {
+      background: CanvasText;
+    }
+    .vui-resizable-handle::after {
+      border-color: ButtonText;
+      background: ButtonFace;
+    }
+    .vui-resizable-handle:is(:hover, :focus-visible, [data-dragging]) {
+      background: Highlight;
+    }
+    .vui-resizable-handle:is(:hover, :focus-visible, [data-dragging])::after {
+      border-color: Highlight;
+      background: Highlight;
+    }
+    .vui-resizable-handle:focus-visible {
+      outline-color: Highlight;
+    }
+  }

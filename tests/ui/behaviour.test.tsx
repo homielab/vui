@@ -22,6 +22,8 @@ import { LunarYear, ZODIAC_ANIMALS, ZodiacIcon } from '../../registry/vui/ui/zod
 import { HoaGiap, HoaGiapPicker, hoaGiapStart } from '../../registry/vui/ui/hoa-giap'
 import { Calendar } from '../../registry/vui/ui/calendar'
 import { LichBloc } from '../../registry/vui/ui/lich-bloc'
+import { Menubar, MenubarCheckboxItem, MenubarContent, MenubarItem, MenubarMenu, MenubarSub, MenubarSubContent, MenubarSubTrigger, MenubarTrigger } from '../../registry/vui/ui/menubar'
+import { Resizable, ResizablePanel } from '../../registry/vui/ui/resizable'
 import { Checkbox } from '../../registry/vui/ui/checkbox'
 import { CurrencyInput } from '../../registry/vui/ui/currency-input'
 import { DatePicker } from '../../registry/vui/ui/date-picker'
@@ -1754,4 +1756,202 @@ test('LichBloc: a leap month and a solar term are on the sheet; controlled, with
   expect(plain.hasAttribute('data-red')).toBe(false)
   expect(plain.querySelector('.vui-lich-bloc-holiday')).toBeNull()
   expect(plain.querySelector('.vui-lich-bloc-term')).toBeNull()
+})
+
+test('Menubar: one Tab stop; Left and Right move between the menus, also while one is open; Esc closes and focus returns', async () => {
+  let saved = 0
+  const view = await mount(
+    <Menubar aria-label='Menu ứng dụng'>
+      <MenubarMenu>
+        <MenubarTrigger>Tệp</MenubarTrigger>
+        <MenubarContent>
+          <MenubarItem shortcut={['Ctrl', 'S']} keyshortcuts='Control+S' onClick={() => saved++}>Lưu</MenubarItem>
+          <MenubarSub>
+            <MenubarSubTrigger>Xuất</MenubarSubTrigger>
+            <MenubarSubContent>
+              <MenubarItem>PDF</MenubarItem>
+            </MenubarSubContent>
+          </MenubarSub>
+        </MenubarContent>
+      </MenubarMenu>
+      <MenubarMenu>
+        <MenubarTrigger>Xem</MenubarTrigger>
+        <MenubarContent>
+          <MenubarCheckboxItem defaultChecked>Thanh bên</MenubarCheckboxItem>
+        </MenubarContent>
+      </MenubarMenu>
+    </Menubar>
+  )
+  const bar = view.querySelector('.vui-menubar')!
+  expect(bar.getAttribute('role')).toBe('menubar')
+  const [file, look] = [...bar.querySelectorAll<HTMLElement>('.vui-menubar-trigger')]
+  const menu = () => document.querySelector('[role="menu"]')
+  // Roving focus: only one of the names is in the Tab order
+  expect([file, look].filter((el) => el.tabIndex === 0)).toHaveLength(1)
+
+  await focus(file)
+  await press('ArrowRight')
+  expect(document.activeElement).toBe(look)
+  await press('ArrowLeft')
+  expect(document.activeElement).toBe(file)
+
+  await press('ArrowDown')
+  await until(() => menu()?.textContent?.includes('Lưu'), 'the Tệp menu')
+  expect(file.hasAttribute('data-popup-open')).toBe(true)
+  // The shortcut is drawn as keys, hidden from screen readers, and told to them on the item
+  const save = [...document.querySelectorAll('[role="menuitem"]')].find((el) => el.textContent?.includes('Lưu'))!
+  expect(save.getAttribute('aria-keyshortcuts')).toBe('Control+S')
+  expect([...save.querySelectorAll('.vui-menu-shortcut[aria-hidden="true"] kbd')].map((el) => el.textContent)).toEqual(['Ctrl', 'S'])
+  const sub = [...document.querySelectorAll('[role="menuitem"]')].find((el) => el.textContent?.includes('Xuất'))!
+  expect(sub.getAttribute('aria-haspopup')).toBe('menu')
+
+  // With a menu open, Right opens the next menu
+  await until(() => menu()?.contains(document.activeElement) || document.activeElement === menu(), 'focus inside the open menu')
+  await press('ArrowRight')
+  await until(() => look.hasAttribute('data-popup-open'), 'the Xem menu open')
+  await until(() => !file.hasAttribute('data-popup-open'), 'the Tệp menu closed')
+  expect(document.querySelector('[role="menuitemcheckbox"]')!.getAttribute('aria-checked')).toBe('true')
+
+  await until(() => document.activeElement !== look && document.activeElement !== document.body, 'focus inside the Xem menu')
+  await press('Escape')
+  await until(() => !look.hasAttribute('data-popup-open'), 'the menu closed')
+  await until(() => document.activeElement === look, 'focus back on the name of the menu')
+  expect(saved).toBe(0)
+})
+
+/** A drag as the browser sends it: down on the handle, moves, up. */
+async function drag(handle: Element, from: number, to: number, axis: 'clientX' | 'clientY' = 'clientX') {
+  const at = (type: string, where: number) =>
+    handle.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, button: 0, pointerType: 'mouse', pointerId: 1, [axis]: where }))
+  await act(async () => void at('pointerdown', from))
+  await act(async () => void at('pointermove', to))
+  await act(async () => void at('pointerup', to))
+}
+
+/** The test DOM lays nothing out: give a panel a size, as a browser would. */
+function sized(panel: Element, width: number, height: number) {
+  panel.getBoundingClientRect = () => ({ x: 0, y: 0, left: 0, top: 0, right: width, bottom: height, width, height, toJSON: () => ({}) })
+}
+
+test('Resizable: keys and a drag move the handle within min and max, and it reports the size', async () => {
+  const seen: number[][] = []
+  const view = await mount(
+    <Resizable onSizesChange={(sizes) => seen.push(sizes)}>
+      <ResizablePanel defaultSize={30} min={20} max={60} label='Danh sách'>a</ResizablePanel>
+      <ResizablePanel min={30}>b</ResizablePanel>
+    </Resizable>
+  )
+  const group = view.querySelector('.vui-resizable')!
+  const [first, second] = [...group.querySelectorAll<HTMLElement>('.vui-resizable-panel')]
+  const handle = group.querySelector<HTMLElement>('[role="separator"]')!
+  const now = () => Number(handle.getAttribute('aria-valuenow'))
+  expect(handle.tabIndex).toBe(0)
+  expect(handle.getAttribute('aria-orientation')).toBe('vertical')
+  expect(handle.getAttribute('aria-controls')).toBe(first.id)
+  expect(handle.getAttribute('aria-label')).toBe('Đổi cỡ khung: Danh sách')
+  expect([now(), handle.getAttribute('aria-valuemin'), handle.getAttribute('aria-valuemax')]).toEqual([30, '20', '60'])
+  expect([first.style.flexGrow, second.style.flexGrow]).toEqual(['30', '70'])
+
+  await focus(handle)
+  await press('ArrowRight')
+  expect(now()).toBe(35)
+  expect(seen.at(-1)).toEqual([35, 65])
+  await press('ArrowLeft')
+  await press('ArrowLeft')
+  await press('ArrowLeft')
+  await press('ArrowLeft')
+  // 15 would be under the minimum
+  expect(now()).toBe(20)
+  await press('End')
+  expect(now()).toBe(60)
+  await press('ArrowRight')
+  expect(now()).toBe(60)
+  await press('Home')
+  expect(now()).toBe(20)
+  // Up and Down belong to a vertical group
+  await press('ArrowDown')
+  expect(now()).toBe(20)
+
+  sized(first, 200, 400)
+  sized(second, 800, 400)
+  await drag(handle, 200, 300)
+  expect(now()).toBe(30)
+  expect([first.style.flexGrow, second.style.flexGrow]).toEqual(['30', '70'])
+  expect(group.hasAttribute('data-dragging')).toBe(false)
+  await drag(handle, 300, 950)
+  expect(now()).toBe(60)
+  await drag(handle, 600, 0)
+  expect(now()).toBe(20)
+})
+
+test('Resizable: right to left the first panel is on the right; vertical uses Up and Down; a collapsible panel folds', async () => {
+  const rtl = await mount(
+    <div dir='rtl' style={{ direction: 'rtl' }}>
+      <Resizable locale='en'>
+        <ResizablePanel defaultSize={40}>a</ResizablePanel>
+        <ResizablePanel>b</ResizablePanel>
+        <ResizablePanel defaultSize={20}>c</ResizablePanel>
+      </Resizable>
+    </div>
+  )
+  const handles = [...rtl.querySelectorAll<HTMLElement>('[role="separator"]')]
+  expect(handles.map((el) => el.getAttribute('aria-label'))).toEqual(['Resize panel 1', 'Resize panel 2'])
+  expect(handles.map((el) => el.getAttribute('aria-valuenow'))).toEqual(['40', '40'])
+  await focus(handles[0])
+  await press('ArrowLeft')
+  expect(handles[0].getAttribute('aria-valuenow')).toBe('45')
+  // Only the two panels beside the handle change
+  expect(handles[1].getAttribute('aria-valuenow')).toBe('35')
+  expect(rtl.querySelectorAll<HTMLElement>('.vui-resizable-panel')[2].style.flexGrow).toBe('20')
+  await press('ArrowRight')
+  expect(handles[0].getAttribute('aria-valuenow')).toBe('40')
+  // The two panels beside the first handle hold 80% of the group in 800px
+  const beside = [...rtl.querySelectorAll('.vui-resizable-panel')]
+  sized(beside[0], 400, 400)
+  sized(beside[1], 400, 400)
+  // Dragging towards the left grows the panel on the right
+  await drag(handles[0], 600, 500)
+  expect(handles[0].getAttribute('aria-valuenow')).toBe('50')
+  await cleanup()
+
+  const view = await mount(
+    <Resizable orientation='vertical'>
+      <ResizablePanel defaultSize={30} min={20} collapsible>a</ResizablePanel>
+      <ResizablePanel>b</ResizablePanel>
+    </Resizable>
+  )
+  const group = view.querySelector('.vui-resizable')!
+  const panel = group.querySelector<HTMLElement>('.vui-resizable-panel')!
+  const handle = group.querySelector<HTMLElement>('[role="separator"]')!
+  const now = () => handle.getAttribute('aria-valuenow')
+  expect(group.getAttribute('data-orientation')).toBe('vertical')
+  expect(handle.getAttribute('aria-orientation')).toBe('horizontal')
+  expect(handle.getAttribute('aria-valuemin')).toBe('0')
+  await focus(handle)
+  await press('ArrowDown')
+  expect(now()).toBe('35')
+  await press('ArrowRight')
+  expect(now()).toBe('35')
+  await press('Enter')
+  expect(now()).toBe('0')
+  expect(panel.hasAttribute('data-collapsed')).toBe(true)
+  await press('Enter')
+  expect(now()).toBe('35')
+  expect(panel.hasAttribute('data-collapsed')).toBe(false)
+  // Keys: down to the minimum first, then folded; one step up brings the minimum back
+  await press('ArrowUp')
+  await press('ArrowUp')
+  await press('ArrowUp')
+  expect(now()).toBe('20')
+  await press('ArrowUp')
+  expect(now()).toBe('0')
+  await press('ArrowDown')
+  expect(now()).toBe('20')
+  // A drag folds it once past half the minimum
+  sized(panel, 300, 200)
+  sized(group.querySelectorAll('.vui-resizable-panel')[1], 300, 800)
+  await drag(handle, 200, 120, 'clientY')
+  expect(now()).toBe('20')
+  await drag(handle, 200, 50, 'clientY')
+  expect(now()).toBe('0')
 })
