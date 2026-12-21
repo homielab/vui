@@ -1,5 +1,3 @@
-'use client'
-
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 
 import { cx } from '@/lib/vui'

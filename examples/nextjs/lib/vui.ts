@@ -1,3 +1,5 @@
+// Small helpers shared by the VUI components.
+
 import type { Ref, RefCallback } from 'react'
 
 /** Joins class names, skipping falsy ones. */

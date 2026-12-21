@@ -1,5 +1,3 @@
-'use client'
-
 import { useEffect, useSyncExternalStore, type ComponentProps } from 'react'
 
 import { buttonProps, cx, followSystemTheme, getTheme, setTheme } from '@/lib/vui'

@@ -1,0 +1,92 @@
+// Copies the registry components the starter projects in examples/ use, so they
+// match the current registry. Each file in an example's components/ui/ and lib/
+// is replaced by its registry source, with the imports rewritten the way
+// `shadcn add` writes them (@/registry/vui/ui/x → @/components/ui/x, files of
+// type registry:lib → @/lib/x) and 'use client' dropped when components.json
+// says rsc: false. Local files a component newly imports are copied too.
+// Run before each release: `bun run sync:examples`; `--check` only reports.
+import { existsSync } from 'node:fs'
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const root = fileURLToPath(new URL('../', import.meta.url))
+const check = process.argv.includes('--check')
+const registry = JSON.parse(await readFile(path.join(root, 'registry/registry.json'), 'utf8'))
+
+// Registry source (path without extension, e.g. registry/vui/ui/lotus-paths) → where it lands in a project
+const targets = new Map()
+for (const item of registry.items) {
+  for (const file of item.files ?? []) {
+    const key = file.path.replace(/\.tsx?$/, '')
+    if (targets.has(key)) continue
+    const dir = file.type === 'registry:lib' ? 'lib' : file.type === 'registry:ui' ? 'components/ui' : 'components'
+    targets.set(key, { source: file.path, target: `${dir}/${path.basename(file.path)}` })
+  }
+}
+const byTarget = new Map([...targets.values()].map((t) => [t.target, t]))
+
+const IMPORT = /(from\s+|import\s*\(\s*|import\s+)'([^']+)'/g
+
+function transform(code, rsc) {
+  code = code.replace(IMPORT, (all, lead, spec) => {
+    if (!spec.startsWith('@/registry/')) return all
+    const t = targets.get(spec.slice(2))
+    if (!t) throw new Error(`no registry file for ${spec}`)
+    return `${lead}'@/${t.target.replace(/\.tsx?$/, '')}'`
+  })
+  if (!rsc) code = code.replace(/^'use client'\n+/, '')
+  return code
+}
+
+const packageName = (spec) => spec.split('/').slice(0, spec.startsWith('@') ? 2 : 1).join('/')
+
+let failed = false
+for (const name of (await readdir(path.join(root, 'examples'))).sort()) {
+  const dir = path.join(root, 'examples', name)
+  if (!existsSync(path.join(dir, 'components.json'))) continue
+  const { rsc } = JSON.parse(await readFile(path.join(dir, 'components.json'), 'utf8'))
+  const base = existsSync(path.join(dir, 'src')) ? path.join(dir, 'src') : dir
+  const pkg = JSON.parse(await readFile(path.join(dir, 'package.json'), 'utf8'))
+  const deps = new Set(Object.keys({ ...pkg.dependencies, ...pkg.devDependencies }))
+
+  const queue = []
+  for (const sub of ['components/ui', 'lib']) {
+    if (!existsSync(path.join(base, sub))) continue
+    for (const file of await readdir(path.join(base, sub))) {
+      const t = byTarget.get(`${sub}/${file}`)
+      if (t) queue.push(t)
+      else console.warn(`${name}: ${sub}/${file} is not in the registry, left as it is`)
+    }
+  }
+
+  const done = new Set()
+  let changed = 0
+  while (queue.length) {
+    const t = queue.shift()
+    if (done.has(t.target)) continue
+    done.add(t.target)
+    const code = transform(await readFile(path.join(root, t.source), 'utf8'), rsc)
+    for (const [, , spec] of code.matchAll(IMPORT)) {
+      if (spec.startsWith('@/')) {
+        const next = [...targets.values()].find((x) => x.target.replace(/\.tsx?$/, '') === spec.slice(2))
+        if (next) queue.push(next)
+      } else if (!spec.startsWith('.') && !spec.startsWith('node:') && !deps.has(packageName(spec))) {
+        console.error(`${name}: ${t.target} imports ${packageName(spec)}, missing from package.json`)
+        failed = true
+      }
+    }
+    const out = path.join(base, t.target)
+    const old = existsSync(out) ? await readFile(out, 'utf8') : null
+    if (old === code) continue
+    changed++
+    console.log(`${name}: ${old === null ? 'new' : 'updated'} ${path.relative(dir, out)}`)
+    if (!check) {
+      await mkdir(path.dirname(out), { recursive: true })
+      await writeFile(out, code)
+    }
+  }
+  if (check && changed) failed = true
+  console.log(`${name}: ${done.size} files, ${changed} ${check ? 'out of date' : 'changed'}`)
+}
+if (failed) process.exit(1)

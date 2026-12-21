@@ -111,6 +111,7 @@ bun install
 bun install --cwd site
 bun run check         # build tất cả, test, typecheck, lint
 bun run site:dev      # tài liệu tại http://localhost:4321
+bun run sync:examples # chép lại component từ registry vào examples/ (--check: chỉ báo lệch)
 bun run site:build && bunx playwright install chromium && bun run test:e2e
 ```
 

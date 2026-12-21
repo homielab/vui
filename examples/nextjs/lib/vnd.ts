@@ -1,3 +1,6 @@
+// Vietnamese đồng: write an amount the way a bank form does, in figures (1.000.000 ₫)
+// and in words ("Một triệu đồng").
+
 export interface DocSoOptions {
   /** The word for a zero tens digit before a unit (105): "linh" (default, the North) or "lẻ" (the South). */
   linh?: 'linh' | 'lẻ'

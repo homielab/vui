@@ -1,5 +1,3 @@
-'use client'
-
 import { useId, useLayoutEffect, useRef, useState, type ChangeEvent, type ComponentProps, type ReactNode } from 'react'
 
 import { docSoTienVND, parseVND } from '@/lib/vnd'

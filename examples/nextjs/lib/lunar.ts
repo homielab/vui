@@ -1,3 +1,9 @@
+// The Vietnamese lunar calendar: solar ↔ lunar dates, computed for Vietnam's time
+// zone (UTC+7). Hồ Ngọc Đức's published algorithm (astronomical new moons and
+// solar terms, after Jean Meeus), no dependencies.
+// https://www.informatik.uni-leipzig.de/~duc/amlich/calrules.html
+
+/** A day of the Gregorian calendar; `month` is 1–12. */
 export interface SolarDate {
   year: number
   month: number
@@ -164,6 +170,77 @@ const CHI = ['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi', 
 /** The can chi name of a lunar year: 2026 → "Bính Ngọ". */
 export function lunarYearName(year: number) {
   return `${CAN[(((year + 6) % 10) + 10) % 10]} ${CHI[(((year + 8) % 12) + 12) % 12]}`
+}
+
+/** The can chi name of a day: 1 January 2000 → "Mậu Ngọ". The 60-day cycle runs on without regard to months. */
+export function dayName(date: SolarDate) {
+  const jd = julianDay(date)
+  return `${CAN[(jd + 9) % 10]} ${CHI[(jd + 1) % 12]}`
+}
+
+/**
+ * The can chi name of a lunar month: Giêng is always Dần, and its can follows the year
+ * (Giêng of Bính Ngọ 2026 → "Canh Dần"). A leap month has the name of the month it repeats.
+ */
+export function lunarMonthCanChi({ year, month }: Pick<LunarDate, 'year' | 'month'>) {
+  return `${CAN[(year * 12 + month + 3) % 10]} ${CHI[(month + 1) % 12]}`
+}
+
+/** How many days the lunar month of a day has: 30 (tháng đủ) or 29 (tháng thiếu). */
+export function lunarMonthDays(date: SolarDate): 29 | 30 {
+  const first = julianDay(date) - toLunar(date).day + 1
+  return toLunar(fromJulianDay(first + 29)).day === 30 ? 30 : 29
+}
+
+// The 24 solar terms (tiết khí), from the sun's longitude 0° (the spring equinox), 15° each
+const TERMS = [
+  ['Xuân phân', 'Spring equinox'],
+  ['Thanh minh', 'Clear and bright'],
+  ['Cốc vũ', 'Grain rain'],
+  ['Lập hạ', 'Start of summer'],
+  ['Tiểu mãn', 'Grain buds'],
+  ['Mang chủng', 'Grain in ear'],
+  ['Hạ chí', 'Summer solstice'],
+  ['Tiểu thử', 'Lesser heat'],
+  ['Đại thử', 'Greater heat'],
+  ['Lập thu', 'Start of autumn'],
+  ['Xử thử', 'End of heat'],
+  ['Bạch lộ', 'White dew'],
+  ['Thu phân', 'Autumn equinox'],
+  ['Hàn lộ', 'Cold dew'],
+  ['Sương giáng', 'Frost descends'],
+  ['Lập đông', 'Start of winter'],
+  ['Tiểu tuyết', 'Lesser snow'],
+  ['Đại tuyết', 'Greater snow'],
+  ['Đông chí', 'Winter solstice'],
+  ['Tiểu hàn', 'Lesser cold'],
+  ['Đại hàn', 'Greater cold'],
+  ['Lập xuân', 'Start of spring'],
+  ['Vũ thủy', 'Rain water'],
+  ['Kinh trập', 'Awakening of insects']
+]
+
+/** One of the 24 solar terms (tiết khí). */
+export interface SolarTerm {
+  /** 0–23, counted from the spring equinox (Xuân phân). */
+  index: number
+  /** "Đông chí" */
+  name: string
+  /** "Winter solstice" */
+  en: string
+}
+
+/**
+ * The solar term that begins on a day (Vietnam's time), or null on the other days:
+ * 22 December 2026 → Đông chí. The sun's position is approximate (within minutes), so a term
+ * that begins right at midnight may land a day off the printed calendar.
+ */
+export function solarTermOn(date: SolarDate): SolarTerm | null {
+  const jd = julianDay(date)
+  const at = (day: number) => int((sunLongitude(day - 0.5 - TIME_ZONE / 24) / Math.PI) * 12)
+  const index = at(jd + 1)
+  if (index === at(jd)) return null
+  return { index, name: TERMS[index][0], en: TERMS[index][1] }
 }
 
 const MONTH_NAMES = ['Giêng', 'Hai', 'Ba', 'Tư', 'Năm', 'Sáu', 'Bảy', 'Tám', 'Chín', 'Mười', 'Mười một', 'Chạp']

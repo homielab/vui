@@ -62,6 +62,7 @@
     "build:skill": "node scripts/build-skill-tokens.mjs",
     "build:registry": "shadcn build registry/registry.json --output site/public/r",
     "build:props": "node scripts/build-props.mjs",
+    "sync:examples": "node scripts/sync-examples.mjs",
     "build:all": "bun run build && bun run build:lotus && bun run build:themes && bun run build:skill && bun run build:registry && bun run build:props",
     "test": "node --test tests/unit/*.test.mjs && bun run test:ui",
     "test:ui": "bun test --preload ./tests/ui/setup.ts tests/ui",
