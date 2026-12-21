@@ -20,7 +20,7 @@ import PropsTable from '../../../components/PropsTable.astro'
 
 ## Hướng dẫn
 
-- Chữ cái đầu lấy từ **tên** (chữ cuối): người Việt gọi nhau bằng tên, nên "Nguyễn Văn An" là "A", không phải "N". Hai chữ thì thêm họ: "NA".
+- Chữ cái đầu lấy từ **tên** (chữ cuối): người Việt gọi nhau bằng tên, nên "Nguyễn Văn An" là "A", không phải "N". Hai chữ thì thêm họ: "NA". Đó là hàm `chuDau` trong [`vi.ts`](/vietnamese-text/#tìm-kiếm-sắp-xếp-ngày-và-số), Avatar xuất lại với tên `initials`.
 - Màu nền chọn theo tên, cùng một tên luôn cùng màu. Dùng bậc 700 của sắc gốc: chữ trắng đạt từ 5,6:1.
 - Tên đã viết ngay bên cạnh thì đánh dấu `decorative` để trình đọc màn hình không đọc hai lần.
 - Ảnh: `<img src="…" alt="" width="40" height="40" loading="lazy">` trong `.vui-avatar` (tên đã nằm ở `aria-label` của khung). Kích thước ghi sẵn để trang không giật khi ảnh tải xong.

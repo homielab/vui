@@ -2,6 +2,7 @@
 
 import { useId, useMemo, useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react'
 
+import { khongDau } from '@/registry/vui/lib/vi'
 import { cx } from '@/registry/vui/lib/vui'
 
 export interface TreeNode {
@@ -43,14 +44,6 @@ interface Visible {
   node: TreeNode
   parentId?: string
 }
-
-/** Typing "d" finds "Đình", "e" finds "Ếch". */
-const fold = (text: string) =>
-  text
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[đĐ]/g, 'd')
-    .toLowerCase()
 
 const textOf = (node: TreeNode) => node.textValue ?? (typeof node.label === 'string' ? node.label : '')
 
@@ -209,13 +202,13 @@ export function Tree({
         } else if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
           // Type to jump: letters typed within half a second add up ("Va", "Van")
           const now = event.timeStamp
-          typed.current = { text: (now - typed.current.at < 500 ? typed.current.text : '') + fold(event.key), at: now }
+          typed.current = { text: (now - typed.current.at < 500 ? typed.current.text : '') + khongDau(event.key), at: now }
           const order = [...visible.slice(at + 1), ...visible.slice(0, at + 1)]
           const search = typed.current.text
           const repeat = search.length > 1 && [...search].every((letter) => letter === search[0])
           const hit =
-            order.find((item) => fold(textOf(item.node)).startsWith(search)) ??
-            (repeat ? order.find((item) => fold(textOf(item.node)).startsWith(search[0])) : undefined)
+            order.find((item) => khongDau(textOf(item.node)).startsWith(search)) ??
+            (repeat ? order.find((item) => khongDau(textOf(item.node)).startsWith(search[0])) : undefined)
           moveTo(hit?.node.id)
         } else handled = false
     }

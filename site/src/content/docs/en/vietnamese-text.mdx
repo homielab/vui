@@ -64,6 +64,53 @@ const plain = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd
 
 <Preview code={`<p lang="vi" style="margin:0;max-width:16rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;line-height:var(--vui-font-line-height-normal)">Ủy ban nhân dân phường Hoàn Kiếm, thành phố Hà Nội</p>`} />
 
+## Search, sorting, dates and numbers
+
+Every Vietnamese app has to do the things below, and the habits brought over from English usually give a wrong result.
+
+| Task | The usual way | What comes out | Right |
+| --- | --- | --- | --- |
+| Remove marks for search | `normalize('NFD')`, then strip the marks | "Đà Nẵng" becomes "Đa Nang": typing "da nang" finds nothing, because đ is a letter of its own that Unicode does not decompose | `boDau('Đà Nẵng')` → "Da Nang" |
+| Compare while filtering | `includes()` on the raw strings | "Huế" stored with combining marks does not match "Huế" stored precomposed | `timKhongDau('Thừa Thiên Huế', 'hue')` → `true` |
+| Sort a list of people | `sort()` on the full name | The class is ordered by family name: half of it sits under N (Nguyễn) | `soSanhTen`: by the given name, then the family name; "Lê Văn An" before "Bùi Thị Bình" |
+| Alphabetical order | the default `sort()` (by Unicode value) | "Ân" and "Đạt" fall to the end, after "Vũ" | `soSanhTen` uses the Vietnamese alphabet: a ă â, d đ, o ô ơ |
+| Initials for an avatar | The first letter of the first word | "Nguyễn Thị Minh Khai" gives "N", like millions of other Nguyễns | `chuDau(…)` → "K": Vietnamese people go by their given name |
+| Dates | `toLocaleDateString()` | "12/21/2026" on a machine set to English | `dinhDangNgay(date)` → "21/12/2026" |
+| Numbers | `toLocaleString()` | "1,234,567.5": in Vietnam the comma marks the decimals | `dinhDangSo(1234567.5)` → "1.234.567,5" |
+
+The functions live in one file with no dependency, `vi.ts`. Their names are Vietnamese, as the words they work on are:
+
+```sh
+npx shadcn add @vui/vi
+```
+
+```ts
+import { boDau, cachDay, chuDau, dinhDangNgay, dinhDangSo, khongDau, soSanhTen, tenGoi, tien, timKhongDau } from '@/lib/vi'
+
+boDau('Đường Nguyễn Huệ') // "Duong Nguyen Hue" (case kept)
+khongDau('Hà Nội') // "ha noi" (the key to compare by when searching)
+timKhongDau('Đà Nẵng', 'da nang') // true
+
+tenGoi('Nguyễn Thị Minh Khai') // "Khai", the given name
+members.sort((a, b) => soSanhTen(a.name, b.name))
+chuDau('Nguyễn Thị Minh Khai') // "K"; chuDau(…, 2) → "NK"
+
+dinhDangNgay(date) // "21/12/2026"
+dinhDangNgay(date, 'chu') // "Thứ Hai, 21 tháng 12"
+dinhDangNgay(date, 'day-du') // "Thứ Hai, 21 tháng 12 năm 2026"
+dinhDangNgay(date, 'gio') // "14:05 21/12/2026"
+cachDay(date) // "vừa xong", "5 phút trước", "hôm qua", "2 tuần trước"
+
+dinhDangSo(1234567.5) // "1.234.567,5"
+tien(1234567) // "1.234.567 ₫"
+```
+
+- **Initials come from the given name.** One letter: the first letter of the last word. Two letters: family name, then given name ("NK"). A one-word name gives one letter. [Avatar](/en/components/avatar/) uses this very function through its `name` prop.
+- **The given name is the last word.** True of nearly every Vietnamese name; a double given name ("Minh Khai") still files under "Khai", as a school register does.
+- `cachDay` counts calendar days: 11 pm yesterday stays "hôm qua" (yesterday) all of today. Its second argument is the moment to count from, so a test or a server can fix it. It answers in Vietnamese only.
+- `dinhDangNgay` reads the date in the machine's time zone; an amount in words is on [Currency input](/en/components/currency-input/).
+- [Combobox](/en/components/combobox/), [Command](/en/components/command/), [Tree view](/en/components/tree/) and the [data table](/en/app-screens/) block filter and sort with these same functions.
+
 ## In Vietnam UI
 
 The type scale, line heights and the three fonts are on [Typography](/en/typography/). Inputs and buttons take their height from size tokens; [Navbar](/en/components/navbar/) truncates a long name with an ellipsis inside a 40px line, so no mark is cut.

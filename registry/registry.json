@@ -431,7 +431,8 @@
         }
       ],
       "registryDependencies": [
-        "@vui/vui-lib"
+        "@vui/vui-lib",
+        "@vui/vi"
       ]
     },
     {
@@ -450,7 +451,8 @@
       ],
       "registryDependencies": [
         "@vui/vui-lib",
-        "@vui/combobox"
+        "@vui/combobox",
+        "@vui/vi"
       ]
     },
     {
@@ -509,6 +511,18 @@
       "files": [
         {
           "path": "registry/vui/lib/vnd.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "vi",
+      "type": "registry:lib",
+      "title": "Vietnamese text helpers",
+      "description": "What every Vietnamese app rewrites: boDau and timKhongDau (search without marks, đ included), tenGoi, soSanhTen and chuDau (names sorted and abbreviated by the given name), dinhDangNgay (21/12/2026, \"Thứ Hai, 21 tháng 12\"), cachDay (\"5 phút trước\"), dinhDangSo and tien (1.234.567 ₫).",
+      "files": [
+        {
+          "path": "registry/vui/lib/vi.ts",
           "type": "registry:lib"
         }
       ]
@@ -1504,7 +1518,8 @@
         }
       ],
       "registryDependencies": [
-        "@vui/vui-lib"
+        "@vui/vui-lib",
+        "@vui/vi"
       ]
     },
     {
@@ -1519,7 +1534,8 @@
         }
       ],
       "registryDependencies": [
-        "@vui/vui-lib"
+        "@vui/vui-lib",
+        "@vui/vi"
       ]
     },
     {
@@ -1742,7 +1758,8 @@
         "@vui/pagination",
         "@vui/table",
         "@vui/tag",
-        "@vui/toggle-group"
+        "@vui/toggle-group",
+        "@vui/vi"
       ]
     },
     {

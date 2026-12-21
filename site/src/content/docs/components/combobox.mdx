@@ -97,7 +97,7 @@ const tinhThanh = [
 ```
 
 - Dựng trên Combobox của Base UI, theo mẫu combobox của APG: ↓ ↑ đi trong danh sách, Enter chọn, Esc đóng, chỉ chọn được mục có trong danh sách. Giá trị gửi theo form là `value` của mục.
-- Lọc bỏ qua hoa thường và dấu tiếng Việt: "ha noi" ra "Hà Nội", "da" ra "Đà Nẵng". Hàm `foldVietnamese` được xuất kèm; `filter={(item, query) => …}` để tự lọc.
+- Lọc bỏ qua hoa thường và dấu tiếng Việt: "ha noi" ra "Hà Nội", "da" ra "Đà Nẵng". Hàm `foldVietnamese` được xuất kèm (chính là `khongDau` trong [`vi.ts`](/vietnamese-text/#tìm-kiếm-sắp-xếp-ngày-và-số)); `filter={(item, query) => …}` để tự lọc.
 - `items`: mảng `{ value, label, disabled? }`. `value` / `defaultValue` / `onValueChange` nhận một mục (hoặc `null`), hay một mảng khi có `multiple`.
 - `multiple`: các mục đã chọn hiện thành [Tag](/components/tag/) trong khung, mỗi tag có nút bỏ; Backspace ở đầu ô xoá mục cuối, ← đi vào các tag.
 - `loading`: danh sách đang được tải, tấm thả xuống ghi "Đang tải…" thay cho "Không tìm thấy mục nào"; cả hai được đọc lên. Lỗi khi tải hay lỗi của ô đưa vào `error`.

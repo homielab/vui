@@ -64,6 +64,53 @@ const plain = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd
 
 <Preview code={`<p lang="vi" style="margin:0;max-width:16rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;line-height:var(--vui-font-line-height-normal)">Ủy ban nhân dân phường Hoàn Kiếm, thành phố Hà Nội</p>`} />
 
+## Tìm kiếm, sắp xếp, ngày và số
+
+Mấy việc dưới đây app Việt nào cũng phải làm, và cách làm quen tay từ tiếng Anh thường cho kết quả sai.
+
+| Việc | Cách hay gặp | Kết quả | Đúng |
+| --- | --- | --- | --- |
+| Bỏ dấu để tìm kiếm | `normalize('NFD')` rồi xoá dấu | "Đà Nẵng" thành "Đa Nang": gõ "da nang" không ra, vì đ là một chữ cái riêng, Unicode không tách được | `boDau('Đà Nẵng')` → "Da Nang" |
+| So chuỗi khi lọc | `includes()` trên chuỗi gốc | "Huế" lưu dạng tổ hợp không khớp "Huế" lưu dạng dựng sẵn | `timKhongDau('Thừa Thiên Huế', 'hue')` → `true` |
+| Sắp danh sách người | `sort()` theo cả họ tên | Cả lớp xếp theo họ: một nửa nằm dưới chữ N (Nguyễn) | `soSanhTen`: theo tên gọi rồi mới tới họ, "Lê Văn An" trước "Bùi Thị Bình" |
+| Thứ tự chữ cái | `sort()` mặc định (theo mã Unicode) | "Ân" và "Đạt" rơi xuống cuối, sau cả "Vũ" | `soSanhTen` dùng bảng chữ cái Việt: a ă â, d đ, o ô ơ |
+| Chữ đầu cho avatar | Chữ đầu của từ đầu tiên | "Nguyễn Thị Minh Khai" ra "N", giống hàng triệu người họ Nguyễn | `chuDau(…)` → "K": người Việt gọi nhau bằng tên |
+| Ngày | `toLocaleDateString()` | "12/21/2026" trên máy đặt tiếng Anh | `dinhDangNgay(date)` → "21/12/2026" |
+| Số | `toLocaleString()` | "1,234,567.5": ở Việt Nam dấu phẩy là phần thập phân | `dinhDangSo(1234567.5)` → "1.234.567,5" |
+
+Các hàm nằm trong một file không phụ thuộc gì, `vi.ts`:
+
+```sh
+npx shadcn add @vui/vi
+```
+
+```ts
+import { boDau, cachDay, chuDau, dinhDangNgay, dinhDangSo, khongDau, soSanhTen, tenGoi, tien, timKhongDau } from '@/lib/vi'
+
+boDau('Đường Nguyễn Huệ') // "Duong Nguyen Hue" (giữ hoa thường)
+khongDau('Hà Nội') // "ha noi" (khoá để so khi tìm)
+timKhongDau('Đà Nẵng', 'da nang') // true
+
+tenGoi('Nguyễn Thị Minh Khai') // "Khai"
+members.sort((a, b) => soSanhTen(a.name, b.name))
+chuDau('Nguyễn Thị Minh Khai') // "K"; chuDau(…, 2) → "NK"
+
+dinhDangNgay(date) // "21/12/2026"
+dinhDangNgay(date, 'chu') // "Thứ Hai, 21 tháng 12"
+dinhDangNgay(date, 'day-du') // "Thứ Hai, 21 tháng 12 năm 2026"
+dinhDangNgay(date, 'gio') // "14:05 21/12/2026"
+cachDay(date) // "vừa xong", "5 phút trước", "hôm qua", "2 tuần trước"
+
+dinhDangSo(1234567.5) // "1.234.567,5"
+tien(1234567) // "1.234.567 ₫"
+```
+
+- **Chữ đầu là chữ của tên gọi.** Một chữ: chữ đầu của từ cuối. Hai chữ: họ rồi tên ("NK"). Tên một từ ra một chữ. [Avatar](/components/avatar/) dùng đúng hàm này qua prop `name`.
+- **Tên gọi là từ cuối cùng.** Đúng với gần hết tên người Việt; tên kép ("Minh Khai") vẫn sắp theo "Khai", như sổ điểm ở trường.
+- `cachDay` đếm ngày theo lịch: 23 giờ hôm qua vẫn là "hôm qua" suốt cả hôm nay. Tham số thứ hai là mốc "bây giờ", để test hay máy chủ cố định được.
+- `dinhDangNgay` lấy ngày giờ theo múi giờ của máy; số tiền bằng chữ nằm ở [Currency input](/components/currency-input/#đọc-số-thành-chữ).
+- [Combobox](/components/combobox/), [Command](/components/command/), [Tree view](/components/tree/) và mẫu [bảng dữ liệu](/app-screens/) lọc và sắp bằng chính các hàm này.
+
 ## Trong Vietnam UI
 
 Thang cỡ chữ, line-height và ba font nằm ở trang [Chữ](/typography/). Ô nhập và nút lấy chiều cao từ token kích thước; [Navbar](/components/navbar/) cắt tên dài bằng dấu ba chấm trong một dòng cao 40px, nên dấu không bị cắt.

@@ -2,6 +2,7 @@
 
 import { useId, useState, type ComponentProps } from 'react'
 
+import { soSanhTen, timKhongDau } from '@/registry/vui/lib/vi'
 import { Button } from '@/registry/vui/ui/button'
 import { EmptyState } from '@/registry/vui/ui/empty-state'
 import { Input } from '@/registry/vui/ui/input'
@@ -42,13 +43,8 @@ const SAMPLE: RosterMember[] = [
   { id: '8', name: 'Bùi Thị Ánh', hometown: 'Xóm Bến, Phú Mỹ', joined: 2013, paid: true }
 ]
 
-/** Lower case without Vietnamese marks, so "binh" finds "Bình". */
-const fold = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/gi, 'd').toLowerCase()
 /** Vietnamese names sort by the given name, the last word: "Trần Thị Hoa" files under H. */
-const byGivenName = (a: RosterMember, b: RosterMember) => {
-  const given = (name: string) => name.split(' ').at(-1) ?? name
-  return given(a.name).localeCompare(given(b.name), 'vi') || a.name.localeCompare(b.name, 'vi')
-}
+const byGivenName = (a: RosterMember, b: RosterMember) => soSanhTen(a.name, b.name)
 
 const h1 = {
   margin: 0,
@@ -94,7 +90,7 @@ export function DataTable({
   const found = members.filter(
     (m) =>
       (filter === 'all' || m.paid === (filter === 'paid')) &&
-      (fold(m.name).includes(fold(query.trim())) || fold(m.hometown).includes(fold(query.trim())))
+      (timKhongDau(m.name, query) || timKhongDau(m.hometown, query))
   )
   const sorted = sort
     ? [...found].sort((a, b) => (sort.direction === 'ascending' ? 1 : -1) * (sort.column === 'joined' ? a.joined - b.joined : byGivenName(a, b)))

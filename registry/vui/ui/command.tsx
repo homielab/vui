@@ -4,8 +4,8 @@ import { Autocomplete } from '@base-ui/react/autocomplete'
 import { Dialog as BaseDialog } from '@base-ui/react/dialog'
 import { useEffect, useMemo, useState, type ComponentProps, type ReactNode } from 'react'
 
+import { timKhongDau } from '@/registry/vui/lib/vi'
 import { cx, type WithClassName } from '@/registry/vui/lib/vui'
-import { foldVietnamese } from '@/registry/vui/ui/combobox'
 
 export interface CommandItem {
   /** Unique among the items. */
@@ -32,8 +32,7 @@ interface CommandGroup {
 
 /** Matches the label and keywords, ignoring case and Vietnamese marks: 'ha noi' finds 'Hà Nội'. */
 export function matchCommand(item: CommandItem, query: string) {
-  const folded = foldVietnamese(query.trim())
-  return [item.label, ...(item.keywords ?? [])].some((text) => foldVietnamese(text).includes(folded))
+  return [item.label, ...(item.keywords ?? [])].some((text) => timKhongDau(text, query))
 }
 
 export interface CommandProps {

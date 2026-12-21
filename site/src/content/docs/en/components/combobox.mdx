@@ -99,7 +99,7 @@ const provinces = [
 ```
 
 - Built on Base UI's Combobox, after the APG combobox pattern: ↓ ↑ move in the list, Enter chooses, Esc closes, and only items of the list can be chosen. The form gets the item's `value`.
-- Matching ignores case and Vietnamese marks: "ha noi" finds "Hà Nội", "da" finds "Đà Nẵng". `foldVietnamese` is exported too; `filter={(item, query) => …}` replaces the matching.
+- Matching ignores case and Vietnamese marks: "ha noi" finds "Hà Nội", "da" finds "Đà Nẵng". `foldVietnamese` is exported too (it is `khongDau` of [`vi.ts`](/en/vietnamese-text/#search-sorting-dates-and-numbers)); `filter={(item, query) => …}` replaces the matching.
 - `items`: an array of `{ value, label, disabled? }`. `value` / `defaultValue` / `onValueChange` take one item (or `null`), or an array with `multiple`.
 - `multiple`: chosen items show as [Tag](/en/components/tag/)s in the frame, each with a remove button; Backspace at the start of the input removes the last one, ← walks into the tags.
 - `loading`: the list is being fetched, and the panel says "Đang tải…" instead of "Không tìm thấy mục nào"; both are read out. A failed fetch or a field error goes in `error`.

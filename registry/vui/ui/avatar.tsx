@@ -2,6 +2,7 @@
 
 import { Children, useState, type ComponentProps } from 'react'
 
+import { chuDau } from '@/registry/vui/lib/vi'
 import { cx } from '@/registry/vui/lib/vui'
 
 const HUES = ['son', 'cham', 'lua', 'sen', 'vang', 'bich', 'gach', 'ngoc', 'then'] as const
@@ -10,16 +11,9 @@ const PIXELS = { sm: 28, md: 40, lg: 64 } as const
 /**
  * Initials for a Vietnamese name. People are called by their given name,
  * which comes last: "Nguyễn Văn An" → "A". With two letters, the family
- * name joins it: "NA".
+ * name joins it: "NA". The same function as `chuDau` of `lib/vi`.
  */
-export function initials(name: string, letters: 1 | 2 = 1) {
-  const words = name.trim().split(/\s+/).filter(Boolean)
-  if (words.length === 0) return ''
-  // By code point, so a letter outside the BMP or an emoji is not cut in half
-  const first = (w: string) => (Array.from(w.normalize('NFC'))[0] ?? '').toLocaleUpperCase('vi')
-  const given = first(words[words.length - 1])
-  return letters === 2 && words.length > 1 ? first(words[0]) + given : given
-}
+export const initials = chuDau
 
 /** The same name always gets the same hue. */
 export function hueFor(name: string) {

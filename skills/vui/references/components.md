@@ -753,7 +753,7 @@ const provinces = [{ value: 'HN', label: 'Hà Nội' }, { value: 'DN', label: '�
 ```
 
 - `items`: `{ value, label, disabled? }[]`; `value` / `defaultValue` / `onValueChange` take an item or `null` (an array with `multiple`, shown as Tags with remove buttons). The form gets the item's `value`.
-- Matching ignores case and Vietnamese marks (`foldVietnamese`, exported); `filter={(item, query) => boolean}` replaces it. `loading` shows "Đang tải…" in the panel.
+- Matching ignores case and Vietnamese marks (`foldVietnamese`, exported; the same as `khongDau` of `vi.ts`); `filter={(item, query) => boolean}` replaces it. `loading` shows "Đang tải…" in the panel.
 - `size='lg'` (HTML: `data-size="lg"` on `.vui-combobox`): 48px tall, 17px text. `label`, `hint`, `error`; `labels={{ empty, loading, clear, open, remove }}` (Vietnamese by default); `className` on the input, `fieldClassName` on the wrapper.
 
 ## Address select
@@ -2776,7 +2776,7 @@ A photo, or the initial of a name on one of the nine hues.
 </span>
 ```
 
-- The initial comes from the **given name** (the last word): Vietnamese people go by their given name, so "Nguyễn Văn An" is "A", not "N". With two letters, the family name joins: "NA".
+- The initial comes from the **given name** (the last word): Vietnamese people go by their given name, so "Nguyễn Văn An" is "A", not "N". With two letters, the family name joins: "NA". The function is `chuDau` of `vi.ts` (exported from Avatar as `initials`).
 - The colour follows the name: the same name always gets the same hue. The 700 step of each primitive keeps white at 5.6:1 or more.
 - When the name is written right beside it, mark it `decorative` so screen readers don't read it twice.
 - Photos: `<img src="…" alt="" width="40" height="40" loading="lazy">` inside `.vui-avatar` (the name is already the frame's `aria-label`). The size is set so the page does not jump when the photo arrives.

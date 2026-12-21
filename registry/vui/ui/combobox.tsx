@@ -3,6 +3,7 @@
 import { Combobox as BaseCombobox } from '@base-ui/react/combobox'
 import { useId, type ReactNode } from 'react'
 
+import { khongDau, timKhongDau } from '@/registry/vui/lib/vi'
 import { cx } from '@/registry/vui/lib/vui'
 
 export interface ComboboxItem {
@@ -13,19 +14,10 @@ export interface ComboboxItem {
   disabled?: boolean
 }
 
-/**
- * Lower case without tone or vowel marks, and đ as d: 'Hà Nội' → 'ha noi',
- * so typing without marks still finds the name.
- */
-export function foldVietnamese(text: string) {
-  return text
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[đĐ]/g, 'd')
-    .toLowerCase()
-}
+/** Lower case without tone or vowel marks, and đ as d: 'Hà Nội' → 'ha noi'. The same function as `khongDau` of `lib/vi`. */
+export const foldVietnamese = khongDau
 
-const matches = (item: ComboboxItem, query: string) => foldVietnamese(item.label).includes(foldVietnamese(query.trim()))
+const matches = (item: ComboboxItem, query: string) => timKhongDau(item.label, query)
 
 type RootProps<Multiple extends boolean | undefined> = BaseCombobox.Root.Props<ComboboxItem, Multiple>
 
