@@ -1598,6 +1598,29 @@
         "@vui/seal",
         "@vui/stat"
       ]
+    },
+    {
+      "name": "anniversary-card",
+      "type": "registry:block",
+      "title": "Death anniversary card",
+      "description": "A lunar day of death in, the solar day of the next death anniversary (ngày giỗ) and the one after out, with a countdown and a note for a leap month or a 29-day month.",
+      "files": [
+        {
+          "path": "registry/vui/blocks/anniversary-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib",
+        "@vui/lunar",
+        "@vui/alert",
+        "@vui/checkbox",
+        "@vui/countdown",
+        "@vui/fieldset",
+        "@vui/seal",
+        "@vui/select",
+        "@vui/stat"
+      ]
     }
   ]
 }

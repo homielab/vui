@@ -1,13 +1,14 @@
 ---
 title: "Lunar calendar blocks"
-description: "Ready-made blocks on the Vietnamese lunar calendar: an age card that turns a birthday into its lunar date, can chi year, zodiac animal and tuổi mụ."
+description: "Ready-made blocks on the Vietnamese lunar calendar: an age card (can chi year, zodiac animal, tuổi mụ) and a death anniversary card with a countdown."
 ---
 
 import OriginPhoto from '../../../components/OriginPhoto.astro'
 import Preview from '../../../components/Preview.astro'
 import ReactDemo from '../../../components/ReactDemo.astro'
 import AgeCardDemo from '../../../demos/en/age-card.tsx'
-import { ageCard } from '../../../lunar-blocks-example.ts'
+import AnniversaryCardDemo from '../../../demos/en/anniversary-card.tsx'
+import { ageCard, anniversaryCard, anniversaryLeap, anniversaryShort, countdownScript } from '../../../lunar-blocks-example.ts'
 
 The tear-off calendar block (lịch bloc) on a Vietnamese wall writes each day twice: the solar date in large print in the middle, and under it the lunar day and month and the can chi name of the year. People read paperwork by the top line, and count ages, name their zodiac animal and keep death anniversaries by the bottom one. The blocks on this page do the bottom line's work: they take a solar date and answer in the lunar calendar, reckoned in Vietnam's time (UTC+7) with the [lunar functions](/en/components/calendar/) already there. The sample text is Vietnamese, as in the React blocks.
 
@@ -59,3 +60,64 @@ import { AgeCard } from '@/components/age-card'
 - The field is a [Date picker](/en/components/date-picker/) with the lunar calendar; it refuses days after today.
 
 Install: `npx shadcn add @vui/age-card` (with `@vui/lunar`, Date picker, Stat, Seal, Alert). See [React](/en/react/).
+
+## Death anniversary card
+
+A family register (gia phả) gives each person a column, and usually the lunar day they died on (ngày kỵ), so their descendants know when to hold the anniversary (giỗ). Everyone at home knows that day by heart, "the tenth of the third month", but it lands on a different solar day each year, so each year someone has to look it up on the calendar. This card looks it up: choose the lunar day of death, and it gives the solar day and weekday of the next anniversary, the one after it, and a countdown.
+
+<OriginPhoto
+  src='/origins/gia-pha.webp'
+  width={960}
+  height={873}
+  maxWidth='24rem'
+  alt='Two handwritten pages of a family register in Nôm script, in vertical columns on dó paper, each name marked in vermilion'
+  credit='Photo: author unknown, public domain, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:GiaPhaNom.jpg'
+/>
+
+The day and month of death sit in a [seal](/en/components/seal/), like the vermilion marks on a register page; the countdown is the calendar sheets of [Countdown](/en/components/countdown/). What is stylised: a register does not count down and gives no solar dates, and the seal here is in figures so it is easy to read, not in Nôm as in the photo.
+
+<ReactDemo name="anniversary-card">
+  <AnniversaryCardDemo client:visible />
+</ReactDemo>
+
+### Leap months and short months
+
+Three cases move the anniversary off the day of death, and the card says which one applies instead of silently changing the date (the reckoning many families keep, in `nextAnniversary`):
+
+- **Died on the 30th, and the month is short this year** (29 days): the anniversary is on the 29th, the last day. The third month of Đinh Mùi (2027) is short, so a death on the 30th of the third month is remembered on 05/05/2027.
+
+<Preview wide stack code={anniversaryShort} />
+
+- **Died in a leap month**: a leap month comes back only after many years, so the anniversary is kept in the ordinary month of that number.
+- **A year with the month twice**: Mậu Thân (2028) has a leap fifth month; the anniversary is in the first fifth month, not the leap one.
+
+<Preview wide stack code={anniversaryLeap} />
+
+### Guidelines
+
+- The label says the date is lunar; the result always gives the solar date, the weekday and the lunar date to check against.
+- The result is in `role="status"`, so it is read again when the day changes. The countdown (`role="timer"`) stays outside it: it changes all the time, and inside a live region a screen reader would never stop reading.
+- On the day itself the card replaces the countdown with "Hôm nay là ngày giỗ…".
+- Many families make an offering the day before (tiên thường); the card gives the day itself only.
+
+### Plain HTML
+
+A form sends the day, the month and the "leap month" box; a server or a template works it out with `nextAnniversary` from `lunar.ts` and sends the card back. The countdown is [Countdown](/en/components/countdown/) with `data-to` and its short script.
+
+<Preview wide stack code={anniversaryCard} script={countdownScript} />
+
+### React
+
+```tsx
+import { AnniversaryCard } from '@/components/anniversary-card'
+
+<AnniversaryCard name='cụ Vạn Văn Phúc' defaultValue={{ month: 3, day: 10 }} onValueChange={(death) => save(death)} />
+```
+
+- `name`: whose anniversary, as the family says it; `defaultValue`: the lunar day of death `{ month, day, leap? }`; `onValueChange(death)` when it changes.
+- `today`: the day to count from, the visitor's today by default (read in the browser).
+- `anniversaryFacts(death, from)` in the same file returns `{ date, lunarDay, lunarYear, shortMonth, leapYear }` to use on its own, for a list of a whole clan's anniversaries for example.
+- `title`, `headingLevel` (`h2` by default); other props go to the `<article>`.
+
+Install: `npx shadcn add @vui/anniversary-card` (with `@vui/lunar`, Countdown, Select, Checkbox, Fieldset, Stat, Seal, Alert). See [React](/en/react/).

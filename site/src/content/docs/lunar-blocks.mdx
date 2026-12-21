@@ -1,13 +1,14 @@
 ---
 title: "Mẫu âm lịch"
-description: "Mẫu ghép sẵn tính theo âm lịch Việt Nam: thẻ Tuổi đổi ngày sinh dương ra ngày âm, năm can chi, con giáp và tuổi mụ."
+description: "Mẫu ghép sẵn tính theo âm lịch Việt Nam: thẻ Tuổi (năm can chi, con giáp, tuổi mụ từ ngày sinh) và thẻ Ngày giỗ đếm ngược tới ngày dương."
 ---
 
 import OriginPhoto from '../../components/OriginPhoto.astro'
 import Preview from '../../components/Preview.astro'
 import ReactDemo from '../../components/ReactDemo.astro'
 import AgeCardDemo from '../../demos/age-card.tsx'
-import { ageCard } from '../../lunar-blocks-example.ts'
+import AnniversaryCardDemo from '../../demos/anniversary-card.tsx'
+import { ageCard, anniversaryCard, anniversaryLeap, anniversaryShort, countdownScript } from '../../lunar-blocks-example.ts'
 
 Cuốn lịch bloc treo tường ghi một ngày theo hai cách: số dương lịch in to ở giữa, bên dưới là ngày, tháng âm lịch và tên năm can chi. Người Việt đọc giấy tờ theo dòng trên, còn tính tuổi, xem con giáp, làm giỗ theo dòng dưới. Các mẫu ở trang này làm việc của dòng dưới: nhận một ngày dương và trả lời bằng âm lịch, tính theo giờ Việt Nam (UTC+7) bằng [các hàm âm lịch](/components/calendar/) có sẵn.
 
@@ -59,3 +60,64 @@ import { AgeCard } from '@/components/age-card'
 - Ô ngày là [Date picker](/components/date-picker/) có lịch âm, không nhận ngày sau hôm nay.
 
 Cài: `npx shadcn add @vui/age-card` (kèm `@vui/lunar`, Date picker, Stat, Seal, Alert). Xem [React](/react/).
+
+## Thẻ Ngày giỗ
+
+Gia phả ghi mỗi người một cột, và thường ghi cả ngày mất theo âm lịch (ngày kỵ) để con cháu biết ngày làm giỗ. Ngày ấy ai trong nhà cũng thuộc, "mười tháng Ba", nhưng mỗi năm nó rơi vào một ngày dương khác, nên năm nào cũng có người phải giở lịch ra dò. Thẻ này dò giúp: chọn ngày mất âm lịch, thẻ cho biết giỗ sắp tới là ngày dương nào, thứ mấy, lần sau đó là ngày nào, và đếm ngược tới hôm ấy.
+
+<OriginPhoto
+  src='/origins/gia-pha.webp'
+  width={960}
+  height={873}
+  maxWidth='24rem'
+  alt='Hai trang gia phả viết tay chữ Nôm theo cột dọc trên giấy dó, tên từng người đánh dấu son'
+  credit='Ảnh: không rõ tác giả, public domain, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:GiaPhaNom.jpg'
+/>
+
+Ngày và tháng mất nằm trong [con triện](/components/seal/) như dấu son trên trang gia phả; phần đếm ngược là những tờ lịch bloc của [Countdown](/components/countdown/). Phần cách điệu: gia phả không đếm ngược và không ghi ngày dương; con triện ở đây ghi bằng chữ số cho dễ đọc, không phải chữ Nôm như trong ảnh.
+
+<ReactDemo name="anniversary-card">
+  <AnniversaryCardDemo client:visible />
+</ReactDemo>
+
+### Tháng nhuận và tháng thiếu
+
+Ba trường hợp làm ngày giỗ lệch khỏi ngày mất, thẻ nói rõ từng trường hợp thay vì lặng lẽ đổi ngày (cách tính theo lệ nhiều nhà vẫn giữ, có ở hàm `nextAnniversary`):
+
+- **Mất ngày 30, năm nay tháng ấy thiếu** (chỉ 29 ngày): giỗ làm ngày 29, ngày cuối tháng. Tháng Ba năm Đinh Mùi (2027) thiếu, nên người mất ngày 30 tháng Ba được giỗ vào 05/05/2027.
+
+<Preview wide stack code={anniversaryShort} />
+
+- **Mất vào tháng nhuận**: tháng nhuận nhiều năm mới lặp lại, nên giỗ giữ ở tháng thường cùng số.
+- **Năm có hai tháng trùng tên**: năm Mậu Thân (2028) nhuận tháng Năm; giỗ làm ở tháng Năm đầu, không làm ở tháng nhuận.
+
+<Preview wide stack code={anniversaryLeap} />
+
+### Hướng dẫn
+
+- Nhãn nói rõ đây là ngày âm lịch; kết quả luôn kèm cả ngày dương, thứ trong tuần và ngày âm để đối chiếu.
+- Kết quả nằm trong `role="status"` nên được đọc lại khi đổi ngày. Phần đếm ngược (`role="timer"`) nằm ngoài vùng đó: nó đổi liên tục, đặt trong vùng live thì trình đọc màn hình sẽ đọc không ngừng.
+- Đúng ngày giỗ, thẻ thay đếm ngược bằng câu "Hôm nay là ngày giỗ…".
+- Nhiều nhà cúng tiên thường vào hôm trước ngày giỗ; thẻ chỉ tính chính kỵ.
+
+### HTML thuần
+
+Form gửi ngày, tháng và ô "tháng nhuận"; server hoặc template tính bằng `nextAnniversary` trong `lunar.ts` rồi trả về thẻ. Đếm ngược là [Countdown](/components/countdown/) với `data-to` và đoạn script ngắn của nó.
+
+<Preview wide stack code={anniversaryCard} script={countdownScript} />
+
+### React
+
+```tsx
+import { AnniversaryCard } from '@/components/anniversary-card'
+
+<AnniversaryCard name='cụ Vạn Văn Phúc' defaultValue={{ month: 3, day: 10 }} onValueChange={(death) => save(death)} />
+```
+
+- `name`: người được giỗ, như cách gia đình gọi; `defaultValue`: ngày mất âm lịch `{ month, day, leap? }`; `onValueChange(death)` khi đổi.
+- `today`: ngày bắt đầu tính, mặc định là hôm nay của người xem (lấy trong trình duyệt).
+- `anniversaryFacts(death, from)` trong cùng file trả về `{ date, lunarDay, lunarYear, shortMonth, leapYear }` để dùng riêng, ví dụ cho danh sách giỗ của cả họ.
+- `title`, `headingLevel` (mặc định `h2`); prop khác đi vào `<article>`.
+
+Cài: `npx shadcn add @vui/anniversary-card` (kèm `@vui/lunar`, Countdown, Select, Checkbox, Fieldset, Stat, Seal, Alert). Xem [React](/react/).

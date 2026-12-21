@@ -4,6 +4,7 @@ import { afterEach, expect, test } from 'bun:test'
 import { act, useState } from 'react'
 
 import { AgeCard } from '../../registry/vui/blocks/age-card'
+import { AnniversaryCard } from '../../registry/vui/blocks/anniversary-card'
 import { AppShell } from '../../registry/vui/blocks/app-shell'
 import { Dashboard } from '../../registry/vui/blocks/dashboard'
 import { DataTable } from '../../registry/vui/blocks/data-table'
@@ -1367,4 +1368,46 @@ test('AgeCard block: a birthday before Tết keeps the lunar year before, says w
   await click(host.querySelector('.vui-date-picker-clear')!)
   expect(status.querySelector('.vui-stats')).toBeNull()
   expect(status.textContent).toBeTruthy()
+})
+
+test('AnniversaryCard block: the next solar day of a lunar death day, with a note for a short month, a leap month and a leap year', async () => {
+  const pick = async (host: Element, name: string, value: number) => {
+    const select = host.querySelector<HTMLSelectElement>(`select[name=${name}]`)!
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value')!.set!.call(select, String(value))
+      select.dispatchEvent(new Event('change', { bubbles: true }))
+    })
+  }
+  const host = await mount(<AnniversaryCard defaultValue={{ month: 3, day: 10 }} today={new Date(2026, 11, 21)} />)
+  const status = host.querySelector('[role=status]')!
+  const dates = () => [...status.querySelectorAll('.vui-stat-value')].map((el) => el.textContent)
+  // Mùng 10 tháng Ba of Bính Ngọ has passed by December 2026: the next is in Đinh Mùi
+  expect(dates()).toEqual(['16/04/2027', '04/04/2028'])
+  expect(status.textContent).toContain('10 tháng Ba năm Đinh Mùi')
+  expect(status.querySelector('.vui-alert')).toBeNull()
+  // The countdown ticks, so it must not sit in the live region
+  const timer = host.querySelector('[role=timer]')!
+  expect(timer.getAttribute('aria-label')).toBeTruthy()
+  expect(status.contains(timer)).toBe(false)
+
+  // The third month of Đinh Mùi has 29 days: the 30th is kept on the 29th
+  await pick(host, 'ngay', 30)
+  expect(dates()[0]).toBe('05/05/2027')
+  expect(status.querySelector('.vui-alert')!.textContent).toContain('29')
+
+  await pick(host, 'ngay', 12)
+  await click(host.querySelector('input[type=checkbox]')!)
+  expect(status.querySelectorAll('.vui-alert').length).toBe(1)
+  expect(status.querySelector('.vui-alert')!.textContent).toContain('nhuận')
+  await cleanup()
+
+  // Mậu Thân (2028) has the fifth month twice: the anniversary is in the first
+  const leap = await mount(<AnniversaryCard defaultValue={{ month: 5, day: 12 }} today={new Date(2028, 1, 1)} />)
+  expect(leap.querySelector('[role=status] .vui-stat-value')!.textContent).toBe('04/06/2028')
+  expect(leap.querySelector('[role=status] .vui-alert')!.textContent).toContain('hai tháng Năm')
+  await cleanup()
+
+  const today = await mount(<AnniversaryCard defaultValue={{ month: 3, day: 10 }} today={new Date(2027, 3, 16)} />)
+  expect(today.querySelector('[role=timer]')).toBeNull()
+  expect(today.querySelector('[role=status]')!.textContent).toContain('Hôm nay')
 })

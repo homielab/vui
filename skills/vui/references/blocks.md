@@ -1,6 +1,6 @@
 # Vietnam UI screens (blocks)
 
-Three ready-made screens and two parts of a page (Hero, Footer) built from the components, as plain HTML; the React versions install with `npx shadcn add @vui/<name>` into `components/`. Docs page: `/blocks/`; the landing page parts (Features, Pricing, Testimonials, Cta, Landing) are on `/landing/`, the app screens (Dashboard, App shell, Data table) on `/app-screens/`, the lunar calendar blocks (Age card) on `/lunar-blocks/`.
+Three ready-made screens and two parts of a page (Hero, Footer) built from the components, as plain HTML; the React versions install with `npx shadcn add @vui/<name>` into `components/`. Docs page: `/blocks/`; the landing page parts (Features, Pricing, Testimonials, Cta, Landing) are on `/landing/`, the app screens (Dashboard, App shell, Data table) on `/app-screens/`, the lunar calendar blocks (Age card, Death anniversary card) on `/lunar-blocks/`.
 
 - No CSS or tokens of their own: the layout is a few `style` lines on tokens (`--vui-space-*`, `--vui-font-*`), so it moves to Tailwind or your own CSS as is.
 - One primary button per screen and at most one large accent (the lotus).
@@ -394,3 +394,15 @@ A Card with a large Seal holding the can chi year (`aria-hidden`, the text says 
 ```
 
 Plain HTML has no script: the form sends the birthday and the server fills the result with `toLunar`, `lunarYearName`, `zodiac`, `tuoiMu`. React: `<AgeCard defaultValue={new Date(1990, 0, 20)} onValueChange={…} />` works it out as the date is typed or picked (DatePicker with the lunar calendar); `today` sets the day tuổi mụ is counted on, `title`, `description`, `headingLevel`.
+
+### Death anniversary card (`@vui/anniversary-card`)
+
+For a ngày giỗ: a Card with a large Seal holding the lunar day and month of death (`aria-hidden`), an `<h2>`, a Fieldset "Ngày mất (âm lịch)" with two Selects (day 1–30, month Giêng…Chạp) and a Checkbox "Mất vào tháng nhuận", then one `role="status"` region: a vertical Stat group (the next anniversary as `dd/mm/yyyy` with the weekday and the lunar date under it, and the one after), plus an info Alert for each case that moves the date. A Countdown (`role="timer"`, days, hours, minutes) follows **outside** the status region, since it changes all the time; on the day itself a sentence replaces it.
+
+The date comes from `nextAnniversary` in `lunar.ts`, never your own arithmetic. Say which rule applied instead of silently changing the date:
+
+- died on the 30th and the month has 29 days that year → kept on the 29th ("Tháng Ba năm Đinh Mùi thiếu");
+- died in a leap month → kept in the ordinary month of that number every year;
+- the year has that month twice → kept in the first (ordinary) one.
+
+React: `<AnniversaryCard name='cụ Vạn Văn Phúc' defaultValue={{ month: 3, day: 10 }} onValueChange={…} />`; `today` sets the day to count from; `anniversaryFacts(death, from)` from the same file returns `{ date, lunarDay, lunarYear, shortMonth, leapYear }` for lists. Plain HTML: a GET form with the two selects and the checkbox, the result filled in by the server, and the Countdown markup with `data-to` and its script.
