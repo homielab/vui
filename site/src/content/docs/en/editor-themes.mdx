@@ -1,11 +1,11 @@
 ---
 title: "VS Code, Zed and terminals"
-description: "Men Ngọc and Sơn Mài for VS Code, Zed, Neovim, Helix, tmux, Ghostty, Kitty, Alacritty, WezTerm, Windows Terminal and iTerm2."
+description: "Men Ngọc and Sơn Mài for VS Code, Zed, Neovim, Helix, tmux, Ghostty, Kitty, Alacritty, WezTerm, Windows Terminal, iTerm2, GNOME Terminal and Ptyxis."
 ---
 
 import ThemePreview from '../../../components/ThemePreview.astro'
 
-Two themes for VS Code, Zed, Neovim, Helix, tmux and six terminals, generated from Vietnam UI tokens. Keywords in cinnabar, strings in rice green, numbers in gold, functions in indigo, types in jade; the active tab carries a cinnabar stripe like a seal. Every syntax colour reaches 7:1 on the editor and on the current line (comments 5.5:1), and stays at 4.5:1 on a selection.
+Two themes for VS Code, Zed, Neovim, Helix, tmux and eight terminals, generated from Vietnam UI tokens. Keywords in cinnabar, strings in rice green, numbers in gold, functions in indigo, types in jade; the active tab carries a cinnabar stripe like a seal. Every syntax colour reaches 7:1 on the editor and on the current line (comments 5.5:1), and stays at 4.5:1 on a selection.
 
 ## Vietnam UI Men Ngọc
 
@@ -108,5 +108,9 @@ The files are in `themes/terminal/`:
 - **WezTerm** (`wezterm/*.toml`): copy to `~/.config/wezterm/colors/`, then `config.color_scheme = 'Vietnam UI Sơn Mài'`
 - **Windows Terminal** (`windows-terminal/*.json`): add to `"schemes"` in `settings.json`
 - **iTerm2** (`iterm2/*.itermcolors`): Settings → Profiles → Colors → Color Presets → Import
+- **GNOME Terminal** (`gnome-terminal/install.sh`, `*.dconf`): GNOME Terminal keeps its profiles in dconf and reads no theme files, so run `sh themes/terminal/gnome-terminal/install.sh` from a clone of the repo. It adds two profiles, Vietnam UI Men Ngọc and Vietnam UI Sơn Mài, and leaves your other profiles and the default profile alone; running it again only updates the colours of these two. Then pick the profile under Profile in the menu
+- **Ptyxis** (`ptyxis/vietnam-ui.palette`), the default Terminal app on recent Fedora and Ubuntu: copy to `~/.local/share/org.gnome.Ptyxis/palettes/` (Flatpak: `~/.var/app/app.devsuite.Ptyxis/data/app.devsuite.Ptyxis/palettes/`), then pick Vietnam UI in Preferences → Appearance. One file holds both themes and follows the system's light or dark style
+
+GNOME Console (kgx) takes no custom colours, so there is no theme for it.
 
 ANSI colours: cinnabar, rice, gold, indigo, lotus, jade. Every colour but black reaches 4.5:1 on the terminal background.

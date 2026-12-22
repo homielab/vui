@@ -3,15 +3,15 @@
 //   themes/vscode/themes/*.json   VS Code colour themes (light + dark)
 //   themes/zed/                   Zed extension: extension.toml + themes/vietnam-ui.json
 //   themes/terminal/<app>/…       Ghostty, Kitty, Alacritty, WezTerm,
-//                                 Windows Terminal, iTerm2
+//                                 Windows Terminal, iTerm2, GNOME Terminal, Ptyxis
 //   themes/nvim/colors/*.lua      Neovim colorschemes
 //   themes/helix/*.toml           Helix themes
 //   themes/tmux/*.conf            tmux themes
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { chmod, mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { SLUGS, helixTheme, nvimColorscheme, palette, terminals, tmuxTheme, useTokens, vscodeTheme, zedTheme } from '../src/themes/themes.mjs'
+import { SLUGS, helixTheme, nvimColorscheme, palette, terminalShared, terminals, tmuxTheme, useTokens, vscodeTheme, zedTheme } from '../src/themes/themes.mjs'
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 useTokens(JSON.parse(await readFile(path.join(root, 'dist/tokens.json'), 'utf8')))
@@ -40,6 +40,13 @@ for (const theme of ['light', 'dark']) {
     await writeFile(out, text)
     count++
   }
+}
+for (const { file, text, mode } of terminalShared()) {
+  const out = path.join(root, 'themes/terminal', file)
+  await mkdir(path.dirname(out), { recursive: true })
+  await writeFile(out, text)
+  if (mode) await chmod(out, mode)
+  count++
 }
 // The editor extensions have their own version, apart from the package's: the one
 // in themes/vscode/package.json, bumped only when the published theme files change.

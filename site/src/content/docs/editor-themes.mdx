@@ -1,11 +1,11 @@
 ---
 title: "VS Code, Zed và Terminal"
-description: "Theme Men Ngọc và Sơn Mài cho VS Code, Zed, Neovim, Helix, tmux, Ghostty, Kitty, Alacritty, WezTerm, Windows Terminal và iTerm2."
+description: "Theme Men Ngọc và Sơn Mài cho VS Code, Zed, Neovim, Helix, tmux, Ghostty, Kitty, Alacritty, WezTerm, Windows Terminal, iTerm2, GNOME Terminal và Ptyxis."
 ---
 
 import ThemePreview from '../../components/ThemePreview.astro'
 
-Hai theme cho VS Code, Zed, Neovim, Helix, tmux và sáu terminal, sinh từ chính token của Vietnam UI. Từ khoá đỏ son, chuỗi xanh lúa, số vàng, hàm chàm, kiểu ngọc bích; tab đang mở có vạch đỏ son như con dấu. Mọi màu cú pháp đạt 7:1 trên nền editor và trên dòng hiện tại (chú thích 5.5:1), và vẫn đạt 4.5:1 trên vùng chọn.
+Hai theme cho VS Code, Zed, Neovim, Helix, tmux và tám terminal, sinh từ chính token của Vietnam UI. Từ khoá đỏ son, chuỗi xanh lúa, số vàng, hàm chàm, kiểu ngọc bích; tab đang mở có vạch đỏ son như con dấu. Mọi màu cú pháp đạt 7:1 trên nền editor và trên dòng hiện tại (chú thích 5.5:1), và vẫn đạt 4.5:1 trên vùng chọn.
 
 ## Vietnam UI Men Ngọc
 
@@ -108,5 +108,9 @@ Tệp nằm trong `themes/terminal/`:
 - **WezTerm** (`wezterm/*.toml`): chép vào `~/.config/wezterm/colors/`, rồi `config.color_scheme = 'Vietnam UI Sơn Mài'`
 - **Windows Terminal** (`windows-terminal/*.json`): thêm vào `"schemes"` trong `settings.json`
 - **iTerm2** (`iterm2/*.itermcolors`): Settings → Profiles → Colors → Color Presets → Import
+- **GNOME Terminal** (`gnome-terminal/install.sh`, `*.dconf`): GNOME Terminal lưu profile trong dconf chứ không đọc tệp theme, nên chạy `sh themes/terminal/gnome-terminal/install.sh` từ bản clone của repo. Lệnh thêm hai profile Vietnam UI Men Ngọc và Vietnam UI Sơn Mài, không đụng tới các profile khác hay profile mặc định; chạy lại chỉ cập nhật màu của hai profile này. Sau đó chọn profile trong menu Profile
+- **Ptyxis** (`ptyxis/vietnam-ui.palette`), app Terminal mặc định trên Fedora và Ubuntu mới: chép vào `~/.local/share/org.gnome.Ptyxis/palettes/` (bản Flatpak: `~/.var/app/app.devsuite.Ptyxis/data/app.devsuite.Ptyxis/palettes/`), rồi chọn Vietnam UI trong Preferences → Appearance. Một tệp chứa cả hai theme và đổi theo chế độ sáng / tối của hệ thống
+
+GNOME Console (kgx) không nhận màu tuỳ biến nên không có theme.
 
 Màu ANSI: đỏ son, lúa, vàng, chàm, sen, ngọc bích. Mọi màu trừ black đạt 4.5:1 trên nền terminal.

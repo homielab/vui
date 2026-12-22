@@ -2,9 +2,12 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
-import { readFile } from 'node:fs/promises'
+import { spawnSync } from 'node:child_process'
+import { chmod, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
 
-import { editorColors, helixScopes, helixTheme, nvimColorscheme, nvimHighlights, palette, syntax, tmuxOptions, tmuxTheme, useTokens, vscodeTheme, zedTheme } from '../../src/themes/themes.mjs'
+import { GNOME_TERMINAL_IDS, editorColors, helixScopes, helixTheme, nvimColorscheme, nvimHighlights, palette, syntax, terminalShared, terminals, tmuxOptions, tmuxTheme, useTokens, vscodeTheme, zedTheme } from '../../src/themes/themes.mjs'
 import { contrast } from './tokens.test.mjs'
 
 // Paint a #rrggbbaa fill over a solid #rrggbb background.
@@ -303,3 +306,123 @@ for (const theme of ['light', 'dark']) {
     }
   })
 }
+
+// \u2500\u2500 GNOME Terminal and Ptyxis \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+const ANSI = ['black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white']
+const sixteen = (p) => [...ANSI.map((n) => p.ansi[n]), ...ANSI.map((n) => p.ansi['bright' + n[0].toUpperCase() + n.slice(1)])]
+// Key files: { group: { key: value } }, comments and blank lines dropped.
+const keyFile = (text) => {
+  const groups = {}
+  let group
+  for (const line of text.split('\n')) {
+    if (!line || line.startsWith('#')) continue
+    const head = line.match(/^\[(.+)\]$/)
+    if (head) group = groups[head[1]] = {}
+    else {
+      const at = line.indexOf('=')
+      assert.ok(group && at > 0, 'a key=value line inside a group: ' + line)
+      group[line.slice(0, at)] = line.slice(at + 1)
+    }
+  }
+  return groups
+}
+const readable = (colors, background, foreground) => {
+  colors.slice(1).forEach((c, i) => assert.ok(contrast(c, background) >= 4.5, 'colour ' + (i + 1) + ' ' + c + ' on ' + background))
+  assert.ok(contrast(foreground, background) >= 7)
+}
+
+for (const theme of ['light', 'dark']) {
+  test(theme + ': the GNOME Terminal profile carries the palette', () => {
+    const p = palette(theme)
+    const { file, text } = terminals['gnome-terminal'](theme, p)
+    assert.match(file, /^gnome-terminal\/vui-[a-z-]+\.dconf$/)
+    const groups = keyFile(text)
+    assert.deepEqual(Object.keys(groups), ['/'])
+    const profile = groups['/']
+    const str = (key) => profile[key].match(/^'(.*)'$/)[1]
+    assert.equal(str('background-color'), p.background)
+    assert.equal(str('foreground-color'), p.foreground)
+    assert.equal(str('cursor-background-color'), p.cursor)
+    assert.equal(str('cursor-foreground-color'), p.cursorText)
+    assert.equal(str('highlight-background-color'), p.selectionBackground)
+    assert.equal(str('highlight-foreground-color'), p.selectionForeground)
+    // Without these three the colours above are ignored.
+    assert.equal(profile['use-theme-colors'], 'false')
+    assert.equal(profile['cursor-colors-set'], 'true')
+    assert.equal(profile['highlight-colors-set'], 'true')
+    const colors = JSON.parse(profile.palette.replaceAll("'", '"'))
+    assert.deepEqual(colors, sixteen(p))
+    readable(colors, str('background-color'), str('foreground-color'))
+    assert.ok(contrast(str('highlight-foreground-color'), str('highlight-background-color')) >= 7)
+    assert.ok(contrast(str('cursor-foreground-color'), str('cursor-background-color')) >= 4.5)
+  })
+
+  test(theme + ': the Ptyxis palette carries the palette', () => {
+    const p = palette(theme)
+    const { text } = terminalShared().find((f) => f.file.endsWith('.palette'))
+    const groups = keyFile(text)
+    assert.deepEqual(Object.keys(groups), ['Palette', 'Light', 'Dark'])
+    assert.ok(groups.Palette.Name)
+    const face = groups[theme === 'light' ? 'Light' : 'Dark']
+    assert.equal(face.Background, p.background)
+    assert.equal(face.Foreground, p.foreground)
+    assert.equal(face.Cursor, p.cursor)
+    assert.equal(face.CursorForeground, p.cursorText)
+    const colors = sixteen(p).map((_, i) => face['Color' + i])
+    assert.deepEqual(colors, sixteen(p))
+    readable(colors, face.Background, face.Foreground)
+  })
+}
+
+// install.sh against a stand-in dconf that keeps each key in a file.
+test('GNOME Terminal install.sh adds its two profiles once and leaves the rest alone', async (t) => {
+  const dir = await mkdtemp(path.join(tmpdir(), 'vui-gnome-terminal-'))
+  t.after(() => rm(dir, { recursive: true, force: true }))
+  const bin = path.join(dir, 'bin')
+  const theme = path.join(dir, 'theme')
+  await mkdir(bin)
+  await mkdir(theme)
+  for (const mode of ['light', 'dark']) {
+    const { file, text } = terminals['gnome-terminal'](mode, palette(mode))
+    await writeFile(path.join(theme, path.basename(file)), text)
+  }
+  const install = terminalShared().find((f) => f.file.endsWith('install.sh'))
+  assert.equal(install.mode, 0o755)
+  const script = path.join(theme, 'install.sh')
+  await writeFile(script, install.text)
+  for (const shell of ['sh', 'bash']) assert.equal(spawnSync(shell, ['-n', script]).status, 0, shell + ' -n')
+  await writeFile(
+    path.join(bin, 'dconf'),
+    '#!/bin/sh\nkey=$DB/$(printf %s "$2" | tr "/:" "__")\ncase $1 in\n  read) [ -f "$key" ] && cat "$key" ;;\n  write) printf "%s\\n" "$3" > "$key" ;;\n  load) cat > "$key" ;;\n  *) exit 2 ;;\nesac\n[ "$1" = read ] || echo "$1 $2" >> "$DB/log"\nexit 0\n'
+  )
+  // No schema installed: the script falls back to GNOME Terminal's built-in list.
+  await writeFile(path.join(bin, 'gsettings'), '#!/bin/sh\nexit 1\n')
+  await chmod(path.join(bin, 'dconf'), 0o755)
+  await chmod(path.join(bin, 'gsettings'), 0o755)
+
+  const root = '/org/gnome/terminal/legacy/profiles:'
+  const flat = (key) => key.replace(/[/:]/g, '_')
+  const ids = [GNOME_TERMINAL_IDS.light, GNOME_TERMINAL_IDS.dark]
+  assert.ok(ids.every((id) => /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(id)) && ids[0] !== ids[1])
+  const cases = [
+    ["['11111111-aaaa-4aaa-8aaa-111111111111', '22222222-bbbb-4bbb-8bbb-222222222222']", ['11111111-aaaa-4aaa-8aaa-111111111111', '22222222-bbbb-4bbb-8bbb-222222222222']],
+    [null, ['b1dcc9dd-5262-4d8d-a863-c897e6d979b9']]
+  ]
+  for (const [stored, kept] of cases) {
+    const db = await mkdtemp(path.join(dir, 'db-'))
+    if (stored) await writeFile(path.join(db, flat(root + '/list')), stored + '\n')
+    const env = { PATH: bin + ':/usr/bin:/bin', DB: db }
+    for (let run = 0; run < 2; run++) {
+      const out = spawnSync('sh', [script], { env, encoding: 'utf8' })
+      assert.equal(out.status, 0, out.stderr)
+    }
+    const list = JSON.parse((await readFile(path.join(db, flat(root + '/list')), 'utf8')).replaceAll("'", '"'))
+    assert.deepEqual(list, [...kept, ...ids])
+    // Written: the list and the two profiles, nothing else (not "default", no other profile).
+    const files = (await readdir(db)).filter((f) => f !== 'log').sort()
+    assert.deepEqual(files, [flat(root + '/list'), ...ids.map((id) => flat(root + '/:' + id + '/'))].sort())
+    const log = (await readFile(path.join(db, 'log'), 'utf8')).trim().split('\n')
+    assert.equal(log.filter((l) => l.startsWith('write ')).length, 2, 'the second run writes no list')
+    assert.match(await readFile(path.join(db, flat(root + '/:' + ids[1] + '/')), 'utf8'), /^palette=\[/m)
+  }
+})
