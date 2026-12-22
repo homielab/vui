@@ -2,6 +2,8 @@
 
 Men Ngọc (light) and Sơn Mài (dark) for editors and terminals. Everything here is generated from the design tokens by `scripts/build-themes.mjs` (mapping in `src/themes/themes.mjs`); change those, not these files. How to install each, with previews: [vui.homielab.com/en/editor-themes](https://vui.homielab.com/en/editor-themes/).
 
+The README picture of both themes, `.github/assets/editor-themes.png`, is drawn from `vscode/themes/*.json`: after the themes change, run `node scripts/tools/editor-themes.mjs` (needs Chrome, and `bun install --cwd site` for the fonts) and commit the picture.
+
 | For | Files | Install |
 | --- | --- | --- |
 | VS Code | [`vscode/`](vscode/) | The **Vietnam UI** extension, on the VS Code Marketplace and Open VSX |
