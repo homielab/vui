@@ -13,7 +13,7 @@ bun run site:dev     # docs at http://localhost:4321
 
 The docs read `dist/` straight from the repo: after changing `src/`, `bun run build` is enough, no reinstall of `site/`.
 
-CI runs `bun run check` and verifies that generated files are committed; it skips changes that only touch root `*.md` files, `LICENSE` or `.github/assets/`.
+CI (`.github/workflows/ci.yml`) runs `bun run check` and verifies that generated files are committed. It runs on release tags (`v*`) and when started by hand from the Actions tab, not on pull requests: run `bun run check` yourself before you send one. A push to `main` that changes the package or the site is checked by the docs deploy.
 
 End-to-end checks (axe in both themes, on the built site) do not run in CI. Run them on your machine before each release, and when you change CSS, tokens or docs:
 

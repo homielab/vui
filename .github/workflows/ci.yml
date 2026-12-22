@@ -1,12 +1,12 @@
 name: CI
 
+# Runs on release tags and by hand. Pushes to main are checked by deploy-docs.yml
+# before it deploys; run `bun run check` on your machine before a pull request.
 # End-to-end checks (axe on the built site) run locally before a release: see CONTRIBUTING.md.
 on:
   push:
-    branches: [main]
-    paths-ignore: ['*.md', 'LICENSE', '.github/assets/**', '.github/ISSUE_TEMPLATE/**', '.github/*.md', 'examples/**']
-  pull_request:
-    paths-ignore: ['*.md', 'LICENSE', '.github/assets/**', '.github/ISSUE_TEMPLATE/**', '.github/*.md', 'examples/**']
+    tags: ['v*']
+  workflow_dispatch:
 
 permissions:
   contents: read
