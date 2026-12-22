@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.2
+
+- The Marketplace page lists GNOME Terminal and Ptyxis among the terminals that have the same palettes.
+
 ## 0.5.1
 
 - Sơn Mài: the editor is as dark as the sidebar, so code stands out more; the current line is lit and floating widgets have a stronger outline. The editor background of Men Ngọc is unchanged.

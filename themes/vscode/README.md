@@ -60,7 +60,7 @@ Then open **Preferences: Color Theme** and choose **Vietnam UI Men Ngọc** or *
 
 ## Also for your terminal
 
-The same palettes are available for Ghostty, Kitty, Alacritty, WezTerm, Windows Terminal and iTerm2: [vui.homielab.com/en/editor-themes](https://vui.homielab.com/en/editor-themes/).
+The same palettes are available for Ghostty, Kitty, Alacritty, WezTerm, Windows Terminal, iTerm2, GNOME Terminal and Ptyxis: [vui.homielab.com/en/editor-themes](https://vui.homielab.com/en/editor-themes/).
 
 ## Part of Vietnam UI
 
