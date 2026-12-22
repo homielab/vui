@@ -18,7 +18,8 @@ export const NAV = [
       ['getting-started', 'Cài đặt', 'Installation'],
       ['examples', 'Dự án mẫu', 'Starter projects'],
       ['frameworks', 'Framework khác', 'Other frameworks'],
-      ['principles', 'Nguyên tắc', 'Principles']
+      ['principles', 'Nguyên tắc', 'Principles'],
+      ['changelog', 'Có gì mới', "What's new"]
     ]
   },
   {

@@ -1,0 +1,58 @@
+---
+// Every released version, from the repo's CHANGELOG.md (src/content.config.ts).
+// The notes are in English on both pages; route-data.ts lists the versions in
+// the page's contents (an h3 with an id would have to be listed there too).
+import { getCollection } from 'astro:content'
+
+import { sectionTitle } from '../changelog.mjs'
+
+const lang = Astro.currentLocale === 'en' ? 'en' : 'vi'
+const releases = (await getCollection('releases')).map(({ data }) => data).sort((a, b) => a.order - b.order)
+const day = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'vi-VN', { dateStyle: 'long', timeZone: 'UTC' })
+// A wide table scrolls on a phone: the keyboard must reach it
+const scrollable = (html: string) => html.replaceAll('<table>', '<table tabindex="0">')
+---
+
+{
+  releases.map(({ version, date, anchor, url, sections }) => (
+    <section class='release' aria-labelledby={anchor}>
+      <h2 id={anchor}>{version}</h2>
+      <p class='release-meta'>
+        <time datetime={date}>{day.format(new Date(date))}</time>
+        {url && (
+          <a href={url} aria-label={lang === 'en' ? `Version ${version} on GitHub` : `Bản ${version} trên GitHub`}>
+            {lang === 'en' ? 'On GitHub' : 'Xem trên GitHub'}
+          </a>
+        )}
+      </p>
+      {sections.map(({ title, html }) => (
+        <>
+          {title && <h3>{sectionTitle(title, lang)}</h3>}
+          <div lang='en' set:html={scrollable(html)} />
+        </>
+      ))}
+    </section>
+  ))
+}
+
+<style>
+  .release h2 {
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid color-mix(in srgb, var(--vui-color-gold) 50%, transparent);
+    font-variant-numeric: lining-nums;
+  }
+  .release h3 {
+    margin-top: 1.25rem;
+    font-family: var(--vui-font-family-sans);
+    font-size: var(--sl-text-lg);
+    font-weight: 600;
+  }
+  .release-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin-top: 0.5rem;
+    color: var(--vui-color-text-muted);
+    font-size: var(--sl-text-sm);
+  }
+</style>

@@ -1,4 +1,5 @@
 import { defineRouteMiddleware } from '@astrojs/starlight/route-data'
+import { getCollection } from 'astro:content'
 
 import { relatedTitle, relatedSlugs } from './navigation.mjs'
 import { jsonLd, pageTitle } from './seo.mjs'
@@ -8,9 +9,10 @@ const OTHER_LOCALE: Record<string, string> = { vi: 'en', en: 'vi' }
 /**
  * Adds to each page's head its share picture (src/pages/og), the other
  * language, its <title> and its structured data (src/seo.mjs); puts the
- * Related section (src/components/MarkdownContent.astro) in the contents.
+ * Related section (src/components/MarkdownContent.astro) and the versions of the
+ * What's new page (src/components/Changelog.astro) in the contents.
  */
-export const onRequest = defineRouteMiddleware((context) => {
+export const onRequest = defineRouteMiddleware(async (context) => {
   const route = context.locals.starlightRoute
   const { entry, head, lang } = route
   // The home page's id is empty here and "index" in the collection; 404 has no picture of
@@ -42,6 +44,11 @@ export const onRequest = defineRouteMiddleware((context) => {
   const { description = '' } = entry.data
   for (const node of jsonLd({ id, title: entry.data.title, description, lang, site: context.site, image })) {
     head.push({ tag: 'script', attrs: { type: 'application/ld+json' }, content: JSON.stringify(node) })
+  }
+
+  if (route.toc && /^(en\/)?changelog$/.test(entry.id)) {
+    const releases = (await getCollection('releases')).sort((a, b) => a.data.order - b.data.order)
+    route.toc.items.push(...releases.map(({ data }) => ({ depth: 2, slug: data.anchor, text: data.version, children: [] })))
   }
 
   if (route.toc && relatedSlugs(entry.id).length) {

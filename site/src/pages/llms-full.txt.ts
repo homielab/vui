@@ -29,7 +29,11 @@ const demo = (props: string) => {
   return `\`\`\`tsx\n${source.trim()}\n\`\`\``
 }
 
+const releases = (await getCollection('releases')).sort((a, b) => a.data.order - b.data.order)
+
 const components = {
+  // Old versions name classes that are gone: only the list, with links
+  Changelog: () => releases.map(({ data }) => `- ${data.version} (${data.date})${data.url ? `: ${data.url}` : ''}`).join('\n'),
   HueGallery: () => hueTable(tokens.themes),
   MotifOrigin: originPhoto,
   OriginPhoto: originPhoto,
