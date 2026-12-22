@@ -7,6 +7,8 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 - New: form fields show the error in Vietnamese (or English under `lang="en"`) inside the field instead of the browser's bubble; `thongBaoLoi` turns a `ValidityState` into that sentence.
 - New: the docs have a lunar calendar page for each year from 2026 to 2030 (Tools › Lịch âm theo năm): twelve months with lunar days, Tết and the holidays with their weekday, the leap month and a countdown to Tết.
 - New: the lunar calendar, đồng in words, Vietnamese text, phone / CCCD, VietQR and address helpers can be imported without React: `@homielab/vui/lunar`, `/vi`, `/vnd`, `/vn-id`, `/vietqr`, `/vn-address`.
+- Changed: the docs' share images are 16-colour PNGs, about a fifth lighter, and identical from one build to the next.
+- Changed: Getting started shows the measured size of the per-component CSS example, bundled once and through Tailwind CSS v4, minified and not.
 - New: `@homielab/vui/shadcn.css` gives an existing shadcn/ui app the Men ngọc and Sơn mài colours with one import; its own components keep their shapes.
 
 - Fixed: the lunar calendar no longer shows day 0 for the last day of some months (7 May 2054 is the 30th of the 3rd month), and a death anniversary on the 30th stays in its month when a leap month follows (30/3 in 2031 falls on 20 April).

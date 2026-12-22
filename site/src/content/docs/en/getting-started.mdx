@@ -71,7 +71,7 @@ Set up the `@vui` registry: see [React](/en/react/).
 @import '@homielab/vui/components/dialog.css';
 ```
 
-Each file imports what it needs (`dialog.css` brings `button.css`; files starting with `_` are shared parts), so the order of the lines doesn't matter and the result looks exactly like `vui.css`. Vite, PostCSS and Lightning CSS take the shared parts once; Tailwind CSS v4 and plain `<link>` tags repeat them, which still looks right and adds almost nothing after gzip. Motifs are in `patterns.css`. React components (`@vui`) don't change: import the CSS of the components you added.
+Each file imports what it needs (`dialog.css` brings `button.css`; files starting with `_` are shared parts), so the order of the lines doesn't matter and the result looks exactly like `vui.css`. Vite, PostCSS and Lightning CSS take the shared parts once, and a browser downloads each `<link>` file once. Tailwind CSS v4 copies the shared parts in for every import: the result still looks right, minifying merges most of the repeats and after gzip the difference is close to nothing (measured in the table below). Motifs are in `patterns.css`. React components (`@vui`) don't change: import the CSS of the components you added.
 
 <details>
 <summary>Size of each file</summary>

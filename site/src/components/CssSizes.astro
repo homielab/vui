@@ -1,6 +1,7 @@
 ---
-// Size of each file in dist/components/ with what it imports, gzipped,
-// from the sizes.json the build writes.
+// Size of each file in dist/components/ with what it imports, gzipped, and
+// the measured size of the eight-component example, from the sizes.json the
+// build writes.
 import sizes from '@homielab/vui/components/sizes.json'
 
 interface Props {
@@ -8,9 +9,36 @@ interface Props {
 }
 const { lang = 'vi' } = Astro.props
 const t = {
-  vi: { file: 'File', gzip: 'Gzip, kèm phần nó import', all: 'Mọi component' },
-  en: { file: 'File', gzip: 'Gzip, with what it imports', all: 'Every component' }
+  vi: {
+    file: 'File',
+    gzip: 'Gzip, kèm phần nó import',
+    all: 'Mọi component',
+    example: 'tokens.css, base.css và 8 component',
+    how: 'Cách gộp',
+    raw: 'Chưa minify',
+    min: 'Đã minify',
+    minGzip: 'Minify + gzip',
+    once: 'Phần dùng chung một lần (Vite, PostCSS, Lightning CSS)',
+    tailwind: 'Tailwind CSS v4 (lặp phần dùng chung)'
+  },
+  en: {
+    file: 'File',
+    gzip: 'Gzip, with what it imports',
+    all: 'Every component',
+    example: 'tokens.css, base.css and 8 components',
+    how: 'Bundled by',
+    raw: 'Not minified',
+    min: 'Minified',
+    minGzip: 'Minified + gzip',
+    once: 'Shared parts once (Vite, PostCSS, Lightning CSS)',
+    tailwind: 'Tailwind CSS v4 (repeats the shared parts)'
+  }
 }[lang]
+const example = sizes.example
+const exampleRows = [
+  [t.once, example.once],
+  [t.tailwind, example.tailwind]
+] as const
 const kb = (bytes: number) =>
   `${(bytes / 1024).toLocaleString(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} KB`
 const prefix = lang === 'en' ? '/en' : ''
@@ -18,6 +46,25 @@ const rows = Object.entries(sizes.components as Record<string, { gzip: number }>
   a.localeCompare(b)
 )
 ---
+
+<p>{t.example} (<code>{example.components.join(', ')}</code>):</p>
+<table>
+  <thead>
+    <tr><th>{t.how}</th><th>{t.raw}</th><th>{t.min}</th><th>{t.minGzip}</th></tr>
+  </thead>
+  <tbody>
+    {
+      exampleRows.map(([label, size]) => (
+        <tr>
+          <td>{label}</td>
+          <td>{kb(size.bytes)}</td>
+          <td>{kb(size.minified.bytes)}</td>
+          <td>{kb(size.minified.gzip)}</td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>
 
 <table>
   <thead>

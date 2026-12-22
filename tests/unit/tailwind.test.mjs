@@ -126,3 +126,26 @@ test('dark: follows data-theme="dark", but not inside a light region nested in i
   assert.match(selector, /\[data-theme='dark'\]/)
   assert.match(selector, /:not\([^)]*\[data-theme='dark'\] \[data-theme='light'\]/)
 })
+
+test('the per-component example through Tailwind and a minifier stays near the same components taken once', async () => {
+  const { transform } = await import('lightningcss')
+  const { gzipSync } = await import('node:zlib')
+  const sizes = JSON.parse(await readFile(path.join(root, 'dist/components/sizes.json'), 'utf8')).example
+  const lines = ['tokens', 'base', ...sizes.components.map((name) => `components/${name}`)]
+  const example = await compile(lines.map((file) => `@import '@homielab/vui/${file}.css';`).join('\n'), {
+    base: root,
+    loadStylesheet: async (id, base) => {
+      const file = id.startsWith('@homielab/vui/')
+        ? path.join(root, 'dist', id.slice('@homielab/vui/'.length))
+        : path.resolve(base, id)
+      return { path: file, base: path.dirname(file), content: await readFile(file, 'utf8') }
+    }
+  })
+  const out = transform({ filename: 'example.css', code: Buffer.from(example.build([])), minify: true }).code
+  // What ships: no larger than the unminified bundle + 10%, and within 10% of the minified bundle once gzipped
+  assert.ok(out.length <= sizes.once.bytes * 1.1, `${out.length} bytes, bundle is ${sizes.once.bytes}`)
+  const gzip = gzipSync(out).length
+  assert.ok(gzip <= sizes.once.minified.gzip * 1.1, `${gzip} bytes gzipped, bundle is ${sizes.once.minified.gzip}`)
+  // The docs table shows the build's figures: they describe this output
+  assert.ok(Math.abs(out.length - sizes.tailwind.minified.bytes) <= out.length * 0.02)
+})

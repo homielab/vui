@@ -21,6 +21,8 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import StyleDictionary from 'style-dictionary'
+import { transform } from 'lightningcss'
+import { compile as compileTailwind } from 'tailwindcss'
 
 import { lotusSvg } from '../src/lotus/lotus.mjs'
 import { nativeOutputs } from './native-tokens.mjs'
@@ -178,8 +180,8 @@ ${components}}
 
 // One file per component for importing only what a page uses, after
 // tokens.css (and base.css): each imports what it needs, so a bundler that
-// skips repeated imports (Vite, Tailwind, Lightning CSS, postcss-import)
-// takes the shared parts once.
+// skips repeated imports (Vite, Lightning CSS, postcss-import) takes the
+// shared parts once; Tailwind CSS v4 writes them again for every import.
 const layerOrder = '@layer vui.base, vui.components;\n'
 const componentCss = (name) => {
   const imports = sources[name].requires.map((dep) => `@import './${dep}.css';\n`).join('')
@@ -261,6 +263,33 @@ await writeFile(path.join(dist, 'base.css'), `${banner}${layerOrder}\n@layer vui
 for (const name of order) {
   await writeFile(path.join(dist, 'components', `${name}.css`), componentCss(name))
 }
+// The docs example (tokens, base and eight components), measured: the shared
+// parts once, as Vite, PostCSS and Lightning CSS take them, and through
+// Tailwind CSS v4, which writes them again for every import. Each also minified.
+const EXAMPLE = ['button', 'input', 'dialog', 'card', 'tabs', 'select', 'checkbox', 'toast']
+const layered = (name) => `@layer vui.components {\n${sources[name].css}}\n`
+const exampleOnce =
+  `${tokensCss}\n${layerOrder}\n@layer vui.base {\n${baseCss}}\n` +
+  [...new Set(EXAMPLE.flatMap((name) => [...closure(name)]))].map(layered).join('')
+const exampleFiles = { 'tokens.css': tokensCss, 'base.css': `${layerOrder}\n@layer vui.base {\n${baseCss}}\n` }
+for (const name of Object.keys(sources)) exampleFiles[`components/${name}.css`] = componentCss(name)
+const exampleEntry = ['tokens', 'base', ...EXAMPLE.map((name) => `components/${name}`)]
+  .map((file) => `@import './${file}.css';`)
+  .join('\n')
+const exampleTailwind = (
+  await compileTailwind(exampleEntry, {
+    base: '/',
+    loadStylesheet: async (id, base) => {
+      const file = path.posix.join(base, id)
+      return { path: file, base: path.posix.dirname(file), content: exampleFiles[file.slice(1)] }
+    }
+  })
+).build([])
+const measured = (css) => ({
+  ...size(css),
+  minified: size(transform({ filename: 'example.css', code: Buffer.from(css), minify: true }).code.toString())
+})
+sizes.example = { components: EXAMPLE, once: measured(exampleOnce), tailwind: measured(exampleTailwind) }
 await writeFile(path.join(dist, 'components', 'sizes.json'), JSON.stringify(sizes, null, 2) + '\n')
 // Components without the base element styles (body, a, h1-h3, focus), for
 // sites that already have their own: Starlight, Docusaurus, an existing app.

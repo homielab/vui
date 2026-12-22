@@ -71,7 +71,7 @@ Cấu hình registry `@vui`: xem [React](/react/).
 @import '@homielab/vui/components/dialog.css';
 ```
 
-Mỗi file tự import phần nó cần (`dialog.css` kéo theo `button.css`; file bắt đầu bằng `_` là phần dùng chung), nên thứ tự các dòng không quan trọng và giao diện giống hệt `vui.css`. Vite, PostCSS và Lightning CSS chỉ lấy phần dùng chung một lần; Tailwind CSS v4 và thẻ `<link>` thuần lặp lại nó, giao diện vẫn đúng, dung lượng sau gzip gần như không tăng. Motif nằm ở `patterns.css`. Component React (`@vui`) không đổi: import CSS của những component bạn đã thêm.
+Mỗi file tự import phần nó cần (`dialog.css` kéo theo `button.css`; file bắt đầu bằng `_` là phần dùng chung), nên thứ tự các dòng không quan trọng và giao diện giống hệt `vui.css`. Vite, PostCSS và Lightning CSS chỉ lấy phần dùng chung một lần, trình duyệt cũng chỉ tải mỗi file `<link>` một lần. Tailwind CSS v4 chép lại phần dùng chung ở mỗi dòng import: giao diện vẫn đúng, bước minify gộp gần hết phần lặp và sau gzip gần như không chênh (số đo ở bảng dưới). Motif nằm ở `patterns.css`. Component React (`@vui`) không đổi: import CSS của những component bạn đã thêm.
 
 <details>
 <summary>Dung lượng từng file</summary>
