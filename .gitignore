@@ -11,4 +11,5 @@ site/.cloudflare/
 site/public/fonts/
 site/public/origins/480/
 site/public/origins/800/
+site/public/wallpapers/
 site/src/styles/fonts.css

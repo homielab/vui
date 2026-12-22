@@ -10,6 +10,8 @@
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /og/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/wallpapers/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /r/*
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 /llms.txt

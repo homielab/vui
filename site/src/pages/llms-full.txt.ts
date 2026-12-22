@@ -10,6 +10,7 @@ import * as lunarBlocks from '../lunar-blocks-example.ts'
 import { propsMarkdown } from '../props.mjs'
 import { registryTable } from '../registry.mjs'
 import { paletteTable } from '../palette.mjs'
+import { wallpaperLinks } from '../wallpapers.mjs'
 import { hueTable, llmsFullTxt, originPhoto, originSwatches, semanticTable } from '../llms.mjs'
 
 const previewVars = { ...appScreens, ...hoaGiap, ...landing, ...lunarBlocks }
@@ -31,6 +32,7 @@ const components = {
   ReactDemo: demo,
   PropsTable: (props: string) => propsMarkdown(props.match(/name="([^"]+)"/)?.[1] ?? '', /lang="en"/.test(props) ? 'en' : 'vi'),
   RegistryTable: () => registryTable(),
+  Wallpaper: (props: string, site?: URL) => wallpaperLinks(props.match(/design="([^"]+)"/)?.[1] ?? '', site),
   TraditionalPalette: () => paletteTable(tokens.themes),
   SemanticSwatches: (props: string) => semanticTable(light, tokens.themes, /group="chart"/.test(props))
 }

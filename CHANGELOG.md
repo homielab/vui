@@ -4,6 +4,7 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
+- New: wallpapers for phones and desktops (up to 5K) in Men Ngọc and Sơn Mài, from four materials: roof tiles, water, the lotus and the bronze drum. Download them from the docs.
 - New: Men Ngọc and Sơn Mài for GNOME Terminal (two profiles added by `themes/terminal/gnome-terminal/install.sh`) and Ptyxis (one palette that follows light and dark).
 - New: form fields show the error in Vietnamese (or English under `lang="en"`) inside the field instead of the browser's bubble; `thongBaoLoi` turns a `ValidityState` into that sentence.
 - New: the docs have a lunar calendar page for each year from 2026 to 2030 (Tools › Lịch âm theo năm): twelve months with lunar days, Tết and the holidays with their weekday, the leap month and a countdown to Tết.

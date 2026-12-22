@@ -1,0 +1,93 @@
+---
+// One wallpaper design: previews in both themes and a download link per size.
+// The pictures are written to public/wallpapers by scripts/wallpapers.mjs.
+import { SIZES, fileName, thumbName } from '../wallpapers.mjs'
+
+interface Props {
+  design: string
+  /** What the picture shows, for the desktop preview. */
+  alt: string
+  lang?: 'vi' | 'en'
+}
+const { design, alt, lang = 'vi' } = Astro.props
+const en = lang === 'en'
+const themes = [
+  ['light', 'Men Ngọc'],
+  ['dark', 'Sơn Mài']
+] as const
+const labels: Record<string, string> = { phone: en ? 'Phone' : 'Điện thoại', desktop: 'Desktop 4K', 'desktop-5k': 'Desktop 5K' }
+const url = (file: string) => `/wallpapers/${file}`
+---
+
+<div class='wallpaper not-content'>
+  {
+    themes.map(([theme, name]) => (
+      <figure>
+        <div class='shots'>
+          <img src={url(thumbName(design, theme, 'desktop'))} width='800' height='450' alt={`${alt}, ${name}`} loading='lazy' decoding='async' />
+          <img src={url(thumbName(design, theme, 'phone'))} width='360' height='800' alt='' loading='lazy' decoding='async' />
+        </div>
+        <figcaption>
+          <strong>{name}</strong>
+          <ul aria-label={en ? `Download ${name}` : `Tải ${name}`}>
+            {Object.entries(SIZES).map(([size, { width, height }]) => (
+              <li>
+                <a href={url(fileName(design, theme, size))} download>
+                  {labels[size]} <span>{width} × {height}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </figcaption>
+      </figure>
+    ))
+  }
+</div>
+
+<style>
+  .wallpaper {
+    display: grid;
+    gap: 1.5rem;
+    margin: 1rem 0 1.5rem;
+  }
+  figure {
+    margin: 0;
+  }
+  /* A 16:9 and a 9:20 picture at one height */
+  .shots {
+    display: grid;
+    grid-template-columns: 3.95fr 1fr;
+    gap: 0.75rem;
+  }
+  img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    border: 1px solid var(--vui-color-border-default);
+    border-radius: var(--vui-radius-md);
+  }
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    margin-block-start: 0.5rem;
+    font-size: var(--vui-font-size-small);
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  a {
+    display: inline-block;
+    padding-block: 0.25rem;
+    color: var(--sl-color-text-accent);
+  }
+  a span {
+    color: var(--vui-color-text-muted);
+  }
+</style>

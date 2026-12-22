@@ -113,7 +113,7 @@ for (const width of [360, 390]) {
 
 // Basic finish checks, on every page, at phone and desktop widths.
 const ALL_PAGES = ['/', '/getting-started/', '/examples/', '/en/examples/', '/principles/', '/colors/', '/chart-colors/', '/typography/', '/tokens/', '/theming/', '/customize/', '/motifs/',
-  '/components/button/', '/components/card/', '/components/input/', '/tailwind/', '/react/', '/editor-themes/', '/ai-skill/', '/blocks/', '/app-screens/', '/landing/', '/lunar-blocks/', '/native/', '/en/', '/en/colors/', '/en/blocks/', '/en/app-screens/', '/en/landing/', '/en/lunar-blocks/', '/en/native/',
+  '/components/button/', '/components/card/', '/components/input/', '/tailwind/', '/react/', '/editor-themes/', '/wallpapers/', '/en/wallpapers/', '/ai-skill/', '/blocks/', '/app-screens/', '/landing/', '/lunar-blocks/', '/native/', '/en/', '/en/colors/', '/en/blocks/', '/en/app-screens/', '/en/landing/', '/en/lunar-blocks/', '/en/native/',
   '/tools/lunar-converter/', '/tools/money-to-words/', '/tools/vietqr/', '/tools/can-chi/', '/en/tools/lunar-converter/', '/en/tools/money-to-words/', '/en/tools/vietqr/', '/en/tools/can-chi/', '/tools/lich-am-2027/', '/en/tools/lich-am-2027/']
 
 for (const width of [360, 1280]) {

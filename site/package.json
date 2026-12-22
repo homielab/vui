@@ -5,8 +5,8 @@
   "description": "Documentation site of Vietnam UI (vui).",
   "scripts": {
     "fonts": "node scripts/fonts.mjs",
-    "predev": "node scripts/fonts.mjs && node scripts/images.mjs",
-    "prebuild": "node scripts/fonts.mjs && node scripts/images.mjs",
+    "predev": "node scripts/fonts.mjs && node scripts/images.mjs && node scripts/wallpapers.mjs",
+    "prebuild": "node scripts/fonts.mjs && node scripts/images.mjs && node scripts/wallpapers.mjs",
     "dev": "astro dev",
     "build": "astro build && node scripts/page-css.mjs",
     "check:seo": "node scripts/check-seo.mjs",

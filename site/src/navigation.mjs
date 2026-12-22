@@ -75,6 +75,7 @@ export const NAV = [
       ['shadcn', 'Dùng với shadcn/ui có sẵn', 'Use with an existing shadcn/ui app'],
       ['native', 'App native và Figma', 'Native apps and Figma'],
       ['editor-themes', 'VS Code, Zed và Terminal', 'VS Code, Zed and terminals'],
+      ['wallpapers', 'Hình nền', 'Wallpapers'],
       ['ai-skill', 'Skill cho AI', 'AI skill']
     ]
   }
