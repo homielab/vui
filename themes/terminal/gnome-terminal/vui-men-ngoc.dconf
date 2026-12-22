@@ -3,7 +3,7 @@
 [/]
 visible-name='Vietnam UI Men Ngọc'
 use-theme-colors=false
-background-color='#e4e9df'
+background-color='#fdfdfc'
 foreground-color='#1e211b'
 bold-color-same-as-fg=true
 bold-is-bright=false
@@ -13,4 +13,4 @@ cursor-foreground-color='#fbf3ea'
 highlight-colors-set=true
 highlight-background-color='#f1d6cf'
 highlight-foreground-color='#1e211b'
-palette=['#1e211b', '#a8231a', '#3d6829', '#7a5716', '#22456b', '#a23d66', '#1f5f5b', '#576152', '#4b5346', '#861a13', '#2f4b22', '#594015', '#1c3550', '#6c2b45', '#194743', '#2d332a']
+palette=['#1e211b', '#b3141f', '#2a6b00', '#7d5500', '#0b56b5', '#a3206c', '#00666c', '#576152', '#4b5346', '#a3000e', '#1f5a00', '#694800', '#0048a8', '#92005c', '#00565c', '#2d332a']

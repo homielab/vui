@@ -3,7 +3,7 @@
 [/]
 visible-name='Vietnam UI Sơn Mài'
 use-theme-colors=false
-background-color='#160d0a'
+background-color='#0d0a09'
 foreground-color='#f5ece1'
 bold-color-same-as-fg=true
 bold-is-bright=false

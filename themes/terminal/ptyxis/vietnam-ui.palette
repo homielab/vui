@@ -3,29 +3,29 @@
 Name=Vietnam UI
 
 [Light]
-Background=#e4e9df
+Background=#fdfdfc
 Foreground=#1e211b
 Cursor=#a8231a
 CursorForeground=#fbf3ea
 Color0=#1e211b
-Color1=#a8231a
-Color2=#3d6829
-Color3=#7a5716
-Color4=#22456b
-Color5=#a23d66
-Color6=#1f5f5b
+Color1=#b3141f
+Color2=#2a6b00
+Color3=#7d5500
+Color4=#0b56b5
+Color5=#a3206c
+Color6=#00666c
 Color7=#576152
 Color8=#4b5346
-Color9=#861a13
-Color10=#2f4b22
-Color11=#594015
-Color12=#1c3550
-Color13=#6c2b45
-Color14=#194743
+Color9=#a3000e
+Color10=#1f5a00
+Color11=#694800
+Color12=#0048a8
+Color13=#92005c
+Color14=#00565c
 Color15=#2d332a
 
 [Dark]
-Background=#160d0a
+Background=#0d0a09
 Foreground=#f5ece1
 Cursor=#e35d4b
 CursorForeground=#1a0b08

@@ -3,19 +3,13 @@ title: "VS Code, Zed và Terminal"
 description: "Theme Men Ngọc và Sơn Mài cho VS Code, Zed, Neovim, Helix, tmux, Ghostty, Kitty, Alacritty, WezTerm, Windows Terminal, iTerm2, GNOME Terminal và Ptyxis."
 ---
 
-import ThemePreview from '../../components/ThemePreview.astro'
+import ThemeShots from '../../components/ThemeShots.astro'
 
 Hai theme cho VS Code, Zed, Neovim, Helix, tmux và tám terminal, sinh từ chính token của Vietnam UI. Từ khoá đỏ son, chuỗi xanh lúa, số vàng, hàm chàm, kiểu ngọc bích; tab đang mở có vạch đỏ son như con dấu. Mọi màu cú pháp đạt 7:1 trên nền editor và trên dòng hiện tại (chú thích 5.5:1), và vẫn đạt 4.5:1 trên vùng chọn.
 
-## Vietnam UI Men Ngọc
-
-<ThemePreview theme="light" />
-
-## Vietnam UI Sơn Mài
-
-<ThemePreview theme="dark" />
-
 ## VS Code
+
+<ThemeShots app="vscode" name="VS Code" />
 
 Tìm **Vietnam UI** trong mục Extensions, hoặc cài từ [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=homielab.vietnam-ui). Cursor, Windsurf, VSCodium và các editor dùng [Open VSX](https://open-vsx.org/extension/homielab/vietnam-ui) cũng tìm thấy ở đó.
 
@@ -33,7 +27,11 @@ Chọn **Preferences: Color Theme**. Để theo hệ điều hành:
 }
 ```
 
+Theme tô màu cả cửa sổ, không chỉ phần code: diff và xung đột merge, debug, test, biểu đồ nhánh git, chart, notebook và chat.
+
 ## Zed
+
+<ThemeShots app="zed" name="Zed" />
 
 Cài [**Vietnam UI Theme**](https://zed.dev/extensions?query=vietnam-ui-theme) từ kho extension của Zed (**zed: extensions**), hoặc chép `themes/zed/themes/vietnam-ui.json` vào `~/.config/zed/themes/`. Rồi chạy **theme selector: toggle** và chọn theme. Để theo hệ điều hành:
 
@@ -48,6 +46,8 @@ Cài [**Vietnam UI Theme**](https://zed.dev/extensions?query=vietnam-ui-theme) t
 ```
 
 ## Neovim
+
+<ThemeShots app="nvim" name="Neovim" />
 
 Hai colorscheme `vui-son-mai` và `vui-men-ngoc` cho Neovim 0.9 trở lên: các nhóm highlight chuẩn, Treesitter, LSP diagnostics, cùng telescope.nvim, gitsigns.nvim và nvim-tree.lua. File nằm ở `themes/nvim/colors/`. Với [lazy.nvim](https://lazy.folke.io), thêm repo rồi đưa thư mục `themes/nvim` của nó vào runtime path:
 
@@ -73,6 +73,8 @@ curl -o ~/.config/nvim/colors/vui-men-ngoc.lua https://raw.githubusercontent.com
 
 ## Helix
 
+<ThemeShots app="helix" name="Helix" />
+
 Chép các file trong `themes/helix/` vào thư mục themes của Helix và ghi tên theme vào config, hoặc thử trước bằng `:theme vui-son-mai`:
 
 ```sh
@@ -87,6 +89,8 @@ theme = "vui-son-mai"
 
 ## tmux
 
+<ThemeShots app="tmux" name="tmux" />
+
 Cho tmux 3.2 trở lên: thanh trạng thái, viền pane, thông báo và copy mode, tên session nằm trên nền đỏ son như con triện. File nằm ở `themes/tmux/`. Chép một file rồi nạp từ config; `tmux source-file ~/.config/tmux/tmux.conf` áp dụng cho server đang chạy:
 
 ```sh
@@ -99,6 +103,8 @@ source-file ~/.config/tmux/vui-son-mai.conf
 ```
 
 ## Terminal
+
+<ThemeShots app="terminal" name="Terminal" />
 
 Tệp nằm trong `themes/terminal/`:
 
@@ -113,4 +119,4 @@ Tệp nằm trong `themes/terminal/`:
 
 GNOME Console (kgx) không nhận màu tuỳ biến nên không có theme.
 
-Màu ANSI: đỏ son, lúa, vàng, chàm, sen, ngọc bích. Mọi màu trừ black đạt 4.5:1 trên nền terminal.
+Màu ANSI: đỏ son, lúa, vàng, chàm, sen, ngọc bích. Mọi màu trừ black đạt 4.5:1 trên nền terminal. Nền này trùng với nền editor, nên mở Neovim hay Helix trong terminal không thấy ranh giới. Terminal nào có thiết lập riêng thì file theme cũng tô màu tab, đường chia khung, link, kết quả tìm kiếm, hint và copy mode. Màu tìm kiếm trong file Ghostty cần Ghostty 1.3 trở lên.

@@ -18,17 +18,26 @@ const tok = (theme, name) => {
   if (!value) throw new Error(`unknown token ${name}`)
   return value
 }
-// Token values for the editor themes (VS Code, Zed, Neovim, Helix, tmux).
+// Token values for the editor and terminal themes.
 // Sơn Mài's editor is darker and nearer neutral than the UI's canvas: black
 // lacquer with a faint warmth, not red-brown (the sunken surface with half of
 // its red taken out). Its surfaces and borders are the ink mixed into that
-// ground, so they stay neutral too. Terminal themes (palette()) keep the UI
-// tokens.
+// ground, so they stay neutral too.
 const editorTok = (theme) => {
   // Men Ngọc's editor is nearly white with a breath of celadon: more room for
   // vivid syntax colours at 7:1, and a clear step up from the sidebar.
   if (theme === 'light') {
-    const light = { 'bg-raised': mix('#ffffff', 0.8, tok(theme, 'bg-raised')), 'border-region': tok(theme, 'ngoc-400') }
+    const light = {
+      'bg-raised': mix('#ffffff', 0.8, tok(theme, 'bg-raised')),
+      'border-region': tok(theme, 'ngoc-400'),
+      // Status colours as vivid as the code; errors in red, not brick, so
+      // they never pass for a warning.
+      'danger-default': VIVID.son,
+      'success-default': VIVID.lua,
+      'accent-default': VIVID.vang,
+      'info-default': VIVID.cham,
+      'highlight-default': VIVID.sen
+    }
     return (n) => light[n] ?? tok(theme, n)
   }
   const ground = mix(tok(theme, 'bg-sunken'), 0.5, '#0c0c0c')
@@ -40,7 +49,11 @@ const editorTok = (theme) => {
     'border-default': mix(ink, 0.16, ground),
     'border-strong': mix(ink, 0.42, ground),
     // Borders between editor, sidebar, panel and tab groups: 2:1
-    'border-region': mix(ink, 0.27, ground)
+    'border-region': mix(ink, 0.27, ground),
+    // Errors in red: brick reads as a warning next to gold
+    'danger-default': SON_DARK(theme),
+    // The selected row: son-900 sinks into the black ground
+    'primary-soft': mix(tok(theme, 'son-800'), 0.75, ground)
   }
   return (n) => over[n] ?? tok(theme, n)
 }
@@ -49,8 +62,11 @@ const editorTok = (theme) => {
 // too muted for that: these are the same hues near the most vivid sRGB allows.
 const VIVID = {
   son: '#a3000e', lua: '#1f5a00', vang: '#694800', cham: '#0048a8',
-  bich: '#00565c', tim: '#7a12b0', gach: '#6b2400'
+  bich: '#00565c', tim: '#7a12b0', gach: '#6b2400', sen: '#92005c'
 }
+// Sơn Mài: son-300 is 6.3:1 on the current line and son-200 reads as pink;
+// between them, a red that still reaches 7:1.
+const SON_DARK = (theme) => mix(tok(theme, 'son-200'), 0.45, tok(theme, 'son-300'))
 // Share of đỏ son in the selection fill.
 const SELECTION = { light: 0.26, dark: 0.32 }
 const alpha = (hex, a) => hex + Math.round(a * 255).toString(16).padStart(2, '0')
@@ -59,22 +75,34 @@ const alpha = (hex, a) => hex + Math.round(a * 255).toString(16).padStart(2, '0'
 // ANSI colours: normal ones stay readable on the background (4.5:1 in the
 // light theme, where terminal "white" is a mid grey, as in most light themes).
 export function palette(theme) {
-  const t = (n) => tok(theme, n)
+  const t = editorTok(theme)
   const light = theme === 'light'
   return {
-    background: t('bg-canvas'),
+    // The editors' background, so Neovim or Helix in a terminal shows no seam
+    background: light ? t('bg-raised') : t('bg-canvas'),
     foreground: t('text-default'),
     cursor: t('primary-default'),
     cursorText: t('primary-on'),
     selectionBackground: light ? t('son-100') : t('son-900'),
     selectionForeground: t('text-default'),
+    // Around the grid: tab bar, splits, links, search. Each terminal takes the
+    // ones it has a setting for.
+    muted: t('text-muted'),
+    bar: light ? t('bg-canvas') : t('bg-raised'),
+    border: t('border-region'),
+    link: light ? VIVID.cham : t('cham-300'),
+    match: light ? t('vang-100') : t('vang-800'),
+    focusedMatch: t('gold'),
+    focusedMatchText: light ? t('text-default') : t('bg-canvas'),
     ansi: light
       ? {
-          black: t('ngoc-900'), red: t('son-600'), green: t('lua-700'), yellow: t('vang-700'),
-          blue: t('cham-700'), magenta: t('sen-700'), cyan: t('bich-700'), white: t('ngoc-600'),
-          brightBlack: t('ngoc-700'), brightRed: t('son-700'), brightGreen: t('lua-800'),
-          brightYellow: t('vang-800'), brightBlue: t('cham-800'), brightMagenta: t('sen-800'),
-          brightCyan: t('bich-800'), brightWhite: t('ngoc-800')
+          // Vivid for the same reason as the syntax colours; bright ones are the
+          // darker, stronger step (7:1), since bold text uses them.
+          black: t('ngoc-900'), red: '#b3141f', green: '#2a6b00', yellow: '#7d5500',
+          blue: '#0b56b5', magenta: '#a3206c', cyan: '#00666c', white: t('ngoc-600'),
+          brightBlack: t('ngoc-700'), brightRed: VIVID.son, brightGreen: VIVID.lua,
+          brightYellow: VIVID.vang, brightBlue: VIVID.cham, brightMagenta: VIVID.sen,
+          brightCyan: VIVID.bich, brightWhite: t('ngoc-800')
         }
       : {
           black: t('then-800'), red: t('son-400'), green: t('lua-300'), yellow: t('vang-300'),
@@ -96,9 +124,7 @@ export function syntax(theme) {
   const t = (n) => tok(theme, n)
   const light = theme === 'light'
   const s = (darkStep, hue) => (light ? VIVID[hue] : t(`${hue}-${darkStep}`))
-  // Sơn Mài: son-300 is 6.3:1 on the current line and son-200 reads as pink;
-  // between them, a red that still reaches 7:1.
-  const keyword = light ? VIVID.son : mix(t('son-200'), 0.45, t('son-300'))
+  const keyword = light ? VIVID.son : SON_DARK(theme)
   return {
     // Sơn Mài: a neutral grey of the ink on the editor's ground, not beige
     comment: light ? mix(t('ngoc-600'), 0.4, t('ngoc-700')) : mix(t('text-default'), 0.65, editorTok(theme)('bg-canvas')),
@@ -121,8 +147,190 @@ export function syntax(theme) {
     link: s(300, 'cham'),
     inserted: s(300, 'lua'),
     changed: s(300, 'vang'),
-    deleted: t('danger-default'),
-    invalid: t('danger-default')
+    deleted: keyword,
+    invalid: keyword
+  }
+}
+
+// The parts of VS Code beyond the editor and its frame: debugging, tests, merges,
+// source control, charts, chat, notebooks, settings. Left out, each falls back
+// to VS Code's own blue, orange and grey. Check against the installed VS Code
+// with scripts/tools/vscode-colors.mjs.
+function vscodeDetails(theme) {
+  const t = editorTok(theme)
+  const s = syntax(theme)
+  const light = theme === 'light'
+  const chrome = t('bg-canvas')
+  const editorBg = light ? t('bg-raised') : chrome
+  const ink = t('text-default')
+  const muted = t('text-muted')
+  const dim = light ? t('ngoc-600') : t('then-400')
+  const primary = t('primary-default')
+  const onPrimary = t('primary-on')
+  const [error, warning, info, ok, gold] = ['danger', 'accent', 'info', 'success'].map((n) => t(`${n}-default`)).concat(t('gold'))
+  const purple = s.property
+  const shadow = light ? '#1e211b33' : '#000000aa'
+  const rail = t('border-default')
+  // Text on a filled badge
+  const on = (color) => (color === primary ? onPrimary : light ? '#ffffff' : chrome)
+  const all = (value, ...keys) => Object.fromEntries(keys.map((k) => [k, value]))
+  return {
+    // Text
+    ...all(ink, 'strongForeground', 'dropdown.foreground', 'checkbox.foreground', 'menu.foreground', 'settings.headerForeground', 'walkthrough.stepTitle.foreground', 'keybindingLabel.foreground', 'peekViewTitleLabel.foreground', 'peekViewResult.fileForeground', 'peekViewResult.selectionForeground', 'activityBarTop.foreground', 'activityBarTop.activeBorder', 'list.hoverForeground', 'list.inactiveSelectionForeground', 'list.activeSelectionIconForeground', 'tab.hoverForeground', 'inputOption.activeForeground', 'notificationCenterHeader.foreground', 'panelSectionHeader.foreground'),
+    ...all(muted, 'peekViewResult.lineForeground', 'peekViewTitleDescription.foreground', 'activityBarTop.inactiveForeground', 'editorHint.foreground', 'editor.inlineValuesForeground', 'editor.foldPlaceholderForeground', 'extensionIcon.privateForeground', 'testing.iconSkipped', 'testing.iconUnset', 'debugIcon.breakpointDisabledForeground', 'debugIcon.breakpointUnverifiedForeground'),
+    ...all(dim, 'disabledForeground', 'list.deemphasizedForeground', 'editorCodeLens.foreground', 'editorGhostText.foreground', 'terminal.initialHintForeground', 'chat.checkpointSeparator'),
+    'activityBarTop.activeBorder': primary,
+    'editorActiveLineNumber.foreground': primary,
+    'agentSessionNeedsInput.foreground': warning,
+
+    // Lines and shadows
+    ...all(rail, 'tree.indentGuidesStroke', 'tree.tableColumnsBorder', 'textSeparator.foreground', 'welcomePage.tileBorder', 'pickerGroup.border', 'chat.requestBorder', 'simpleFindWidget.sashBorder', 'notebook.cellToolbarSeparator', 'chart.guide', 'keybindingLabel.border', 'keybindingLabel.bottomBorder', 'menu.border', 'panelSectionHeader.border', 'radio.inactiveBorder', 'panelInput.border', 'multiDiffEditor.border'),
+    'chart.axis': t('border-strong'),
+    'chart.line': info,
+    'scrollbar.shadow': shadow,
+    'diffEditor.unchangedRegionShadow': shadow,
+
+    // Hover, press, drag and drop
+    ...all(alpha(ink, 0.09), 'toolbar.hoverBackground', 'inputOption.hoverBackground', 'commandCenter.activeBackground', 'notebook.cellStatusBarItemHoverBackground', 'statusBarItem.compactHoverBackground'),
+    ...all(alpha(ink, 0.05), 'commandCenter.background', 'keybindingLabel.background', 'panelSectionHeader.background', 'quickInputTitle.background', 'diffEditor.unchangedCodeBackground', 'notebook.symbolHighlightBackground', 'textPreformat.background'),
+    ...all(alpha(ink, 0.16), 'toolbar.activeBackground', 'statusBarItem.activeBackground'),
+    ...all(alpha(primary, 0.16), 'editorGroup.dropBackground', 'list.dropBackground'),
+    'activityBarTop.dropBorder': primary,
+    ...all(t('bg-raised'), 'editorStickyScrollHover.background', 'terminalStickyScrollHover.background', 'multiDiffEditor.headerBackground'),
+    ...all(t('bg-sunken'), 'textBlockQuote.background', 'walkThrough.embeddedEditorBackground', 'chat.avatarBackground'),
+    'textBlockQuote.border': primary,
+    'debugToolBar.background': chrome,
+    'listFilterWidget.outline': primary,
+    'listFilterWidget.noMatchesOutline': error,
+
+    // Status: error, warning, info
+    ...all(error, 'activityErrorBadge.background', 'statusBarItem.offlineBackground', 'statusBarItem.errorBackground', 'terminalCommandDecoration.errorBackground', 'editorOverviewRuler.errorForeground', 'minimap.errorHighlight', 'editorBracketHighlight.unexpectedBracket.foreground', 'debugExceptionWidget.border', 'testing.iconFailed', 'testing.iconErrored'),
+    ...all(on(error), 'activityErrorBadge.foreground', 'statusBarItem.errorForeground', 'statusBarItem.offlineForeground'),
+    ...all(warning, 'activityWarningBadge.background', 'statusBarItem.warningBackground', 'inputValidation.warningBorder', 'list.invalidItemForeground', 'chat.mcpCompatibilityWarningForeground', 'chat.editedFileForeground', 'tab.activeModifiedBorder', 'settings.modifiedItemIndicator', 'testing.iconQueued'),
+    ...all(on(warning), 'activityWarningBadge.foreground', 'statusBarItem.warningForeground'),
+    'inputValidation.infoBorder': info,
+    'inputValidation.infoBackground': t(light ? 'cham-100' : 'cham-900'),
+    'inputValidation.warningBackground': t(light ? 'vang-100' : 'vang-900'),
+    'debugExceptionWidget.background': t(light ? 'son-100' : 'son-900'),
+    'debugView.exceptionLabelBackground': error,
+    'debugView.exceptionLabelForeground': on(error),
+    'debugView.stateLabelBackground': alpha(ink, 0.12),
+    'debugView.stateLabelForeground': ink,
+    'debugView.valueChangedHighlight': alpha(info, 0.4),
+    'statusBarItem.prominentBackground': alpha(ink, 0.1),
+    'statusBarItem.prominentForeground': ink,
+    'profileBadge.background': primary,
+    'profileBadge.foreground': onPrimary,
+    ...Object.fromEntries([['Error', error], ['Warning', warning], ['Info', info]].map(([n, c]) => [`editorMarkerNavigation${n}.background`, c])),
+    'editorLightBulb.foreground': warning,
+    'editorLightBulbAutoFix.foreground': info,
+    'editorLink.activeForeground': info,
+    'editorHoverWidget.linkForeground': info,
+    // Unused code fades, but stays readable
+    'editorUnnecessaryCode.opacity': '#000000aa',
+
+    // Editing
+    'editor.linkedEditingBackground': alpha(primary, 0.16),
+    'editor.compositionBorder': ink,
+    'inlineEdit.gutterIndicator.background': alpha(ink, 0.09),
+    'editor.inlineValuesBackground': alpha(gold, 0.14),
+    'editor.snippetTabstopHighlightBackground': alpha(ink, 0.12),
+    'editor.snippetFinalTabstopHighlightBorder': t('border-strong'),
+    'editorSuggestWidget.focusHighlightForeground': light ? primary : error,
+    'peekViewEditor.matchHighlightBackground': alpha(gold, 0.3),
+    'peekViewResult.matchHighlightBackground': alpha(gold, 0.3),
+    'peekViewResult.selectionBackground': t('primary-soft'),
+    'editorOverviewRuler.findMatchForeground': alpha(gold, 0.8),
+    'editorOverviewRuler.rangeHighlightForeground': alpha(gold, 0.5),
+    ...all(alpha(info, 0.5), 'editorOverviewRuler.selectionHighlightForeground', 'editorOverviewRuler.wordHighlightForeground', 'editorOverviewRuler.wordHighlightStrongForeground'),
+    'editorOverviewRuler.bracketMatchForeground': gold,
+    'terminalOverviewRuler.cursorForeground': alpha(primary, 0.7),
+    'terminalCommandDecoration.defaultBackground': t('border-strong'),
+    'terminalCommandDecoration.successBackground': ok,
+
+    // Diffs and merges: yours in lúa, theirs in chàm, the base in grey
+    'diffEditor.insertedLineBackground': alpha(ok, 0.08),
+    'diffEditor.removedLineBackground': alpha(error, 0.08),
+    'diffEditor.diagonalFill': alpha(ink, 0.14),
+    'diffEditor.move.border': alpha(info, 0.5),
+    'diffEditor.moveActive.border': info,
+    'merge.currentHeaderBackground': alpha(ok, 0.34),
+    'merge.currentContentBackground': alpha(ok, 0.12),
+    'merge.incomingHeaderBackground': alpha(info, 0.34),
+    'merge.incomingContentBackground': alpha(info, 0.12),
+    'merge.commonHeaderBackground': alpha(ink, 0.24),
+    'merge.commonContentBackground': alpha(ink, 0.08),
+    'mergeEditor.change.background': alpha(ok, 0.12),
+    'mergeEditor.change.word.background': alpha(ok, 0.24),
+    'mergeEditor.changeBase.background': alpha(error, 0.12),
+    'mergeEditor.changeBase.word.background': alpha(error, 0.24),
+    'mergeEditor.conflictingLines.background': alpha(gold, 0.18),
+    'mergeEditor.conflict.unhandledFocused.border': warning,
+    'mergeEditor.conflict.unhandledUnfocused.border': alpha(warning, 0.5),
+    'mergeEditor.conflict.unhandled.minimapOverViewRuler': warning,
+    'mergeEditor.conflict.handledFocused.border': t('border-strong'),
+    'mergeEditor.conflict.handledUnfocused.border': alpha(t('border-strong'), 0.5),
+    'mergeEditor.conflict.handled.minimapOverViewRuler': t('border-strong'),
+
+    // Debugging and tests: the seal is the breakpoint, gold the line it stopped at
+    'debugIcon.breakpointForeground': primary,
+    ...all(gold, 'debugIcon.breakpointCurrentStackframeForeground', 'extensionIcon.starForeground', 'mcpIcon.starForeground'),
+    ...all(ok, 'debugIcon.breakpointStackframeForeground', 'debugIcon.startForeground', 'debugIcon.restartForeground', 'testing.iconPassed', 'chat.linesAddedForeground', 'scmGraph.historyItemHoverAdditionsForeground', 'extensionIcon.preReleaseForeground'),
+    ...all(error, 'debugIcon.stopForeground', 'debugIcon.disconnectForeground', 'debugTokenExpression.error', 'chat.linesRemovedForeground', 'scmGraph.historyItemHoverDeletionsForeground'),
+    ...all(info, 'debugIcon.continueForeground', 'debugIcon.pauseForeground', 'debugIcon.stepBackForeground', 'debugIcon.stepIntoForeground', 'debugIcon.stepOutForeground', 'debugIcon.stepOverForeground'),
+    'editor.stackFrameHighlightBackground': alpha(gold, 0.2),
+    'editor.focusedStackFrameHighlightBackground': alpha(ok, 0.18),
+    'debugTokenExpression.name': s.property,
+    'debugTokenExpression.type': s.type,
+    'debugTokenExpression.value': ink,
+    'debugTokenExpression.string': s.string,
+    'debugTokenExpression.number': s.number,
+    'debugTokenExpression.boolean': s.constant,
+
+    // Charts and the source control graph
+    'charts.foreground': ink,
+    'charts.lines': t('border-strong'),
+    'charts.red': error,
+    'charts.blue': info,
+    'charts.yellow': warning,
+    'charts.orange': s.regexp,
+    'charts.green': ok,
+    'charts.purple': purple,
+    ...Object.fromEntries([ok, info, warning, purple, s.type].map((c, i) => [`scmGraph.foreground${i + 1}`, c])),
+    'scmGraph.historyItemRefColor': info,
+    'scmGraph.historyItemRemoteRefColor': purple,
+    'scmGraph.historyItemBaseRefColor': warning,
+    'scmGraph.historyItemHoverLabelForeground': on(info),
+
+    // Symbols in the outline, breadcrumbs and suggestions: the colour they have in code
+    ...all(s.type, ...['class', 'constructor', 'enumerator', 'interface', 'struct', 'module', 'namespace', 'package', 'typeParameter'].map((n) => `symbolIcon.${n}Foreground`)),
+    ...all(s.function, 'symbolIcon.functionForeground', 'symbolIcon.methodForeground', 'symbolIcon.eventForeground'),
+    ...all(s.property, 'symbolIcon.fieldForeground', 'symbolIcon.propertyForeground', 'symbolIcon.keyForeground'),
+    ...all(s.constant, 'symbolIcon.constantForeground', 'symbolIcon.enumeratorMemberForeground', 'symbolIcon.numberForeground', 'symbolIcon.booleanForeground', 'symbolIcon.nullForeground', 'symbolIcon.unitForeground'),
+    'symbolIcon.stringForeground': s.string,
+    'symbolIcon.keywordForeground': s.keyword,
+    'symbolIcon.operatorForeground': s.operator,
+    'symbolIcon.variableForeground': ink,
+
+    // Chat and agents
+    'chat.slashCommandBackground': alpha(info, 0.14),
+    'chat.slashCommandForeground': info,
+    'chat.requestBackground': alpha(ink, 0.05),
+    'chat.requestCodeBorder': rail,
+    'chat.avatarForeground': ink,
+    'chat.thinkingShimmer': ink,
+    ...all(primary, 'chat.workingProgressStableIconForeground', 'chat.workingProgressInsidersIconForeground', 'chat.fusionBadgeGradientStart'),
+    'chat.fusionBadgeGradientEnd': gold,
+    'agentsCIBanner.border': warning,
+    'agentsCIBanner.buttonBackground': primary,
+    'agentsCIBanner.buttonHoverBackground': t('primary-hover'),
+    'agentsCIBanner.buttonForeground': onPrimary,
+    'agentsWindowGraphic.orange': primary,
+    'extensionIcon.sponsorForeground': t('highlight-default'),
+    'notebook.focusedCellBorder': primary,
+    'notebook.selectedCellBackground': alpha(primary, 0.08),
+    'notebook.cellBorderColor': rail,
+    'notebook.cellEditorBackground': light ? alpha(t('bg-canvas'), 0.4) : t('bg-raised')
   }
 }
 
@@ -141,7 +349,7 @@ export function vscodeTheme(theme) {
   const lineBg = light ? alpha(deep, 0.45) : t('bg-raised')
 
   // Floating widgets share the dark editor's colour: a strong outline parts them.
-  const widgetBorder = light ? t('border-default') : t('border-strong')
+  const widgetBorder = t(light ? 'border-region' : 'border-strong')
   // Borders between editor, sidebar, panel and tab groups: 2:1 in Sơn Mài,
   // where they are all that parts regions of one colour.
   const regionBorder = t('border-region')
@@ -149,6 +357,7 @@ export function vscodeTheme(theme) {
   const dim = light ? t('ngoc-600') : t('then-400')
 
   const colors = {
+    ...vscodeDetails(theme),
     focusBorder: t('focus'),
     foreground: t('text-default'),
     descriptionForeground: t('text-muted'),
@@ -203,7 +412,7 @@ export function vscodeTheme(theme) {
     'editorSuggestWidget.background': chrome,
     'editorSuggestWidget.border': widgetBorder,
     'editorSuggestWidget.selectedBackground': t('primary-soft'),
-    'editorSuggestWidget.highlightForeground': t('primary-default'),
+    'editorSuggestWidget.highlightForeground': light ? t('primary-default') : t('danger-default'),
     'peekView.border': t('primary-default'),
     'peekViewEditor.background': chrome,
     'peekViewResult.background': deep,
@@ -234,7 +443,7 @@ export function vscodeTheme(theme) {
     'list.inactiveSelectionBackground': alpha(t('primary-soft'), 0.6),
     'list.hoverBackground': alpha(t('bg-sunken'), 0.7),
     'list.focusOutline': t('focus'),
-    'list.highlightForeground': t('primary-default'),
+    'list.highlightForeground': light ? t('primary-default') : t('danger-default'),
     'list.errorForeground': t('danger-default'),
     'list.warningForeground': t('accent-default'),
 
@@ -278,15 +487,14 @@ export function vscodeTheme(theme) {
     'button.secondaryBackground': t('bg-sunken'),
     'button.secondaryForeground': t('text-default'),
     'badge.background': t('primary-soft'),
-    'badge.foreground': t('primary-default'),
+    'badge.foreground': light ? t('primary-default') : t('danger-default'),
     'input.background': editorBg,
     'input.foreground': t('text-default'),
     'input.border': t('border-strong'),
     'input.placeholderForeground': t('text-muted'),
     'inputOption.activeBorder': t('focus'),
     'inputValidation.errorBorder': t('danger-default'),
-    // Sơn Mài keeps the 900 step: the editor input is not on a raised card like the components' tint
-    'inputValidation.errorBackground': light ? t('danger-soft') : t('gach-900'),
+    'inputValidation.errorBackground': light ? t('son-100') : t('son-900'),
     'dropdown.background': editorBg,
     'dropdown.border': t('border-strong'),
     'checkbox.background': editorBg,
@@ -306,14 +514,14 @@ export function vscodeTheme(theme) {
     // Quick input and the find widget share the editor's colour in Sơn Mài
     ...(light ? {} : { 'widget.border': widgetBorder }),
 
-    'gitDecoration.addedResourceForeground': light ? s.inserted : t('success-default'),
-    'gitDecoration.untrackedResourceForeground': light ? s.inserted : t('success-default'),
-    'gitDecoration.modifiedResourceForeground': light ? s.changed : t('accent-default'),
+    'gitDecoration.addedResourceForeground': t('success-default'),
+    'gitDecoration.untrackedResourceForeground': t('success-default'),
+    'gitDecoration.modifiedResourceForeground': t('accent-default'),
     'gitDecoration.deletedResourceForeground': t('danger-default'),
     'gitDecoration.conflictingResourceForeground': t('highlight-default'),
     'gitDecoration.ignoredResourceForeground': dim,
-    'diffEditor.insertedTextBackground': alpha(t('success-default'), 0.16),
-    'diffEditor.removedTextBackground': alpha(t('danger-default'), 0.16),
+    'diffEditor.insertedTextBackground': alpha(t('success-default'), 0.14),
+    'diffEditor.removedTextBackground': alpha(t('danger-default'), 0.14),
 
     'terminal.background': chrome,
     'terminal.foreground': p.foreground,
@@ -492,6 +700,45 @@ function zedStyle(theme) {
 
     'scrollbar.thumb.background': alpha(t('border-strong'), 0.35),
     'scrollbar.thumb.hover_background': alpha(t('border-strong'), 0.55),
+    'editor.code_lens.foreground': dim,
+    'editor.hover_line_number': t('text-default'),
+    'editor.debugger_active_line.background': alpha(t('gold'), 0.2),
+    'debugger.accent': t('primary-default'),
+    'search.active_match_background': alpha(t('gold'), light ? 0.4 : 0.24),
+    'element.selection_background': alpha(t('primary-default'), SELECTION[theme]),
+    'drop_target.border': t('primary-default'),
+    'panel.overlay_background': chrome,
+    'panel.overlay_hover': light ? deep : t('bg-raised'),
+    ...Object.fromEntries([['added', 'success'], ['deleted', 'danger']].flatMap(([k, n]) => [
+      [`editor.diff_hunk.${k}.background`, alpha(t(`${n}-default`), 0.12)],
+      [`editor.diff_hunk.${k}.hollow_background`, alpha(t(`${n}-default`), 0.05)],
+      [`editor.diff_hunk.${k}.hollow_border`, alpha(t(`${n}-default`), 0.4)],
+      [`version_control.word_${k}`, alpha(t(`${n}-default`), 0.24)]
+    ])),
+    'version_control.added': t('success-default'),
+    'version_control.modified': t('accent-default'),
+    'version_control.deleted': t('danger-default'),
+    'version_control.renamed': t('info-default'),
+    'version_control.conflict': t('highlight-default'),
+    'version_control.ignored': dim,
+    'version_control.conflict_marker.ours': alpha(t('success-default'), 0.12),
+    'version_control.conflict_marker.theirs': alpha(t('info-default'), 0.12),
+    // Vim and Helix modes: normal in cinnabar, like the seal
+    ...Object.fromEntries(Object.entries({
+      normal: t('primary-default'), helix_normal: t('primary-default'), insert: t('success-default'), replace: t('danger-default'),
+      visual: t('accent-default'), visual_line: t('accent-default'), visual_block: t('accent-default'), helix_select: t('accent-default')
+    }).flatMap(([mode, color]) => [
+      [`vim.${mode}.background`, color],
+      [`vim.${mode}.foreground`, color === t('primary-default') ? t('primary-on') : light ? '#ffffff' : chrome]
+    ])),
+    'vim.yank.background': alpha(t('gold'), 0.3),
+    'vim.helix_jump_label.foreground': t('primary-default'),
+
+    'scrollbar.thumb.active_background': alpha(t('border-strong'), 0.75),
+    'minimap.thumb.background': alpha(t('border-strong'), 0.25),
+    'minimap.thumb.hover_background': alpha(t('border-strong'), 0.4),
+    'minimap.thumb.active_background': alpha(t('border-strong'), 0.55),
+    'minimap.thumb.border': clear,
     'scrollbar.thumb.border': clear,
     'scrollbar.track.background': clear,
     'scrollbar.track.border': clear,
@@ -532,15 +779,20 @@ function zedStyle(theme) {
     syntax: {
       attribute: style(s.attribute),
       boolean: style(s.constant),
+      class: style(s.type),
       comment: style(s.comment, { font_style: 'italic' }),
       'comment.doc': style(s.comment, { font_style: 'italic' }),
       constant: style(s.constant),
+      'constant.builtin': style(s.constant),
       constructor: style(s.type),
+      'diff.minus': style(s.deleted),
+      'diff.plus': style(s.inserted),
       embedded: style(s.variable),
       emphasis: style(s.variable, { font_style: 'italic' }),
       'emphasis.strong': style(s.variable, { font_weight: 700 }),
       enum: style(s.type),
       function: style(s.function),
+      'function.builtin': style(s.function),
       hint: style(s.operator),
       keyword: style(s.keyword),
       label: style(s.function),
@@ -556,6 +808,7 @@ function zedStyle(theme) {
       punctuation: style(s.punctuation),
       'punctuation.bracket': style(s.punctuation),
       'punctuation.delimiter': style(s.punctuation),
+      'punctuation.markup': style(s.punctuation),
       'punctuation.list_marker': style(s.keyword),
       'punctuation.special': style(s.escape),
       string: style(s.string),
@@ -564,10 +817,13 @@ function zedStyle(theme) {
       'string.special': style(s.escape),
       'string.special.symbol': style(s.constant),
       tag: style(s.tag),
+      'tag.doctype': style(s.keyword),
       'text.literal': style(s.string),
       title: style(s.heading, { font_weight: 700 }),
       type: style(s.type),
+      'type.builtin': style(s.type),
       variable: style(s.variable),
+      'variable.parameter': style(s.variable),
       'variable.special': style(s.constant),
       variant: style(s.constant)
     }
@@ -603,7 +859,7 @@ export const terminals = {
     file: `ghostty/${SLUGS[theme]}`,
     text:
       header(theme) +
-      `background = ${p.background}\nforeground = ${p.foreground}\ncursor-color = ${p.cursor}\ncursor-text = ${p.cursorText}\nselection-background = ${p.selectionBackground}\nselection-foreground = ${p.selectionForeground}\n` +
+      `background = ${p.background}\nforeground = ${p.foreground}\ncursor-color = ${p.cursor}\ncursor-text = ${p.cursorText}\nselection-background = ${p.selectionBackground}\nselection-foreground = ${p.selectionForeground}\nsearch-background = ${p.match}\nsearch-foreground = ${p.foreground}\nsearch-selected-background = ${p.focusedMatch}\nsearch-selected-foreground = ${p.focusedMatchText}\nsplit-divider-color = ${p.border}\n` +
       all16(p).map((c, i) => `palette = ${i}=${c}`).join('\n') + '\n'
   }),
   kitty: (theme, p) => ({
@@ -611,13 +867,26 @@ export const terminals = {
     text:
       header(theme) +
       `background ${p.background}\nforeground ${p.foreground}\ncursor ${p.cursor}\ncursor_text_color ${p.cursorText}\nselection_background ${p.selectionBackground}\nselection_foreground ${p.selectionForeground}\n` +
+      Object.entries({
+        url_color: p.link, visual_bell_color: p.selectionBackground,
+        active_border_color: p.cursor, inactive_border_color: p.border, bell_border_color: p.ansi.yellow,
+        active_tab_foreground: p.foreground, active_tab_background: p.background, inactive_tab_foreground: p.muted, inactive_tab_background: p.bar,
+        tab_bar_background: p.bar, tab_bar_margin_color: p.bar, macos_titlebar_color: p.bar, wayland_titlebar_color: p.bar,
+        mark1_foreground: p.background, mark1_background: p.ansi.blue, mark2_foreground: p.background, mark2_background: p.ansi.yellow, mark3_foreground: p.background, mark3_background: p.ansi.magenta
+      }).map(([key, value]) => `${key} ${value}\n`).join('') +
       all16(p).map((c, i) => `color${i} ${c}`).join('\n') + '\n'
   }),
   alacritty: (theme, p) => ({
     file: `alacritty/${SLUGS[theme]}.toml`,
     text:
       header(theme) +
-      `[colors.primary]\nbackground = "${p.background}"\nforeground = "${p.foreground}"\n\n[colors.cursor]\ncursor = "${p.cursor}"\ntext = "${p.cursorText}"\n\n[colors.selection]\nbackground = "${p.selectionBackground}"\ntext = "${p.selectionForeground}"\n\n[colors.normal]\n` +
+      `[colors.primary]\nbackground = "${p.background}"\nforeground = "${p.foreground}"\n\n[colors.cursor]\ncursor = "${p.cursor}"\ntext = "${p.cursorText}"\n\n[colors.vi_mode_cursor]\ncursor = "${p.ansi.blue}"\ntext = "${p.background}"\n\n[colors.selection]\nbackground = "${p.selectionBackground}"\ntext = "${p.selectionForeground}"\n\n` +
+      Object.entries({
+        'search.matches': [p.foreground, p.match], 'search.focused_match': [p.focusedMatchText, p.focusedMatch],
+        'hints.start': [p.cursorText, p.cursor], 'hints.end': [p.foreground, p.selectionBackground],
+        line_indicator: [p.cursorText, p.cursor], footer_bar: [p.foreground, p.bar]
+      }).map(([key, [fg, bg]]) => `[colors.${key}]\nforeground = "${fg}"\nbackground = "${bg}"\n\n`).join('') +
+      `[colors.normal]\n` +
       ORDER.map((n) => `${n} = "${p.ansi[n]}"`).join('\n') +
       '\n\n[colors.bright]\n' +
       ORDER.map((n) => `${n} = "${p.ansi[`bright${n[0].toUpperCase()}${n.slice(1)}`]}"`).join('\n') + '\n'
@@ -626,7 +895,15 @@ export const terminals = {
     file: `wezterm/${SLUGS[theme]}.toml`,
     text:
       header(theme) +
-      `[colors]\nbackground = "${p.background}"\nforeground = "${p.foreground}"\ncursor_bg = "${p.cursor}"\ncursor_border = "${p.cursor}"\ncursor_fg = "${p.cursorText}"\nselection_bg = "${p.selectionBackground}"\nselection_fg = "${p.selectionForeground}"\nansi = [${all16(p).slice(0, 8).map((c) => `"${c}"`).join(', ')}]\nbrights = [${all16(p).slice(8).map((c) => `"${c}"`).join(', ')}]\n\n[metadata]\nname = "${NAMES[theme]}"\n`
+      `[colors]\nbackground = "${p.background}"\nforeground = "${p.foreground}"\ncursor_bg = "${p.cursor}"\ncursor_border = "${p.cursor}"\ncursor_fg = "${p.cursorText}"\nselection_bg = "${p.selectionBackground}"\nselection_fg = "${p.selectionForeground}"\nansi = [${all16(p).slice(0, 8).map((c) => `"${c}"`).join(', ')}]\nbrights = [${all16(p).slice(8).map((c) => `"${c}"`).join(', ')}]\nsplit = "${p.border}"\nscrollbar_thumb = "${p.border}"\nvisual_bell = "${p.selectionBackground}"\ncompose_cursor = "${p.ansi.yellow}"\n` +
+      Object.entries({
+        copy_mode_active_highlight: [p.focusedMatchText, p.focusedMatch], copy_mode_inactive_highlight: [p.foreground, p.match],
+        quick_select_label: [p.cursorText, p.cursor], quick_select_match: [p.foreground, p.selectionBackground]
+      }).map(([key, [fg, bg]]) => `${key}_fg = { Color = "${fg}" }\n${key}_bg = { Color = "${bg}" }\n`).join('') +
+      `\n[colors.tab_bar]\nbackground = "${p.bar}"\ninactive_tab_edge = "${p.border}"\n` +
+      Object.entries({ active_tab: [p.foreground, p.background], inactive_tab: [p.muted, p.bar], inactive_tab_hover: [p.foreground, p.background], new_tab: [p.muted, p.bar], new_tab_hover: [p.foreground, p.background] })
+        .map(([key, [fg, bg]]) => `\n[colors.tab_bar.${key}]\nfg_color = "${fg}"\nbg_color = "${bg}"\n`).join('') +
+      `\n[metadata]\nname = "${NAMES[theme]}"\n`
   }),
   'windows-terminal': (theme, p) => ({
     file: `windows-terminal/${SLUGS[theme]}.json`,
@@ -648,14 +925,15 @@ export const terminals = {
   }),
   iterm2: (theme, p) => {
     const comp = (hex) => [1, 3, 5].map((i) => (parseInt(hex.slice(i, i + 2), 16) / 255).toFixed(6))
-    const entry = (key, hex) => {
+    const entry = (key, hex, a = 1) => {
       const [r, g, b] = comp(hex)
-      return `\t<key>${key}</key>\n\t<dict>\n\t\t<key>Color Space</key>\n\t\t<string>sRGB</string>\n\t\t<key>Red Component</key>\n\t\t<real>${r}</real>\n\t\t<key>Green Component</key>\n\t\t<real>${g}</real>\n\t\t<key>Blue Component</key>\n\t\t<real>${b}</real>\n\t\t<key>Alpha Component</key>\n\t\t<real>1</real>\n\t</dict>\n`
+      return `\t<key>${key}</key>\n\t<dict>\n\t\t<key>Color Space</key>\n\t\t<string>sRGB</string>\n\t\t<key>Red Component</key>\n\t\t<real>${r}</real>\n\t\t<key>Green Component</key>\n\t\t<real>${g}</real>\n\t\t<key>Blue Component</key>\n\t\t<real>${b}</real>\n\t\t<key>Alpha Component</key>\n\t\t<real>${a}</real>\n\t</dict>\n`
     }
     let body = all16(p).map((c, i) => entry(`Ansi ${i} Color`, c)).join('')
     body += entry('Background Color', p.background) + entry('Foreground Color', p.foreground)
     body += entry('Bold Color', p.foreground) + entry('Cursor Color', p.cursor) + entry('Cursor Text Color', p.cursorText)
     body += entry('Selection Color', p.selectionBackground) + entry('Selected Text Color', p.selectionForeground)
+    body += entry('Link Color', p.link) + entry('Tab Color', p.bar) + entry('Badge Color', p.cursor, 0.5) + entry('Cursor Guide Color', p.cursor, 0.12)
     return {
       file: `iterm2/${SLUGS[theme]}.itermcolors`,
       text: `<?xml version="1.0" encoding="UTF-8"?>\n<!-- ${NAMES[theme]}: Vietnam UI (vui). Generated by scripts/build-themes.mjs. -->\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0">\n<dict>\n${body}</dict>\n</plist>\n`
@@ -758,7 +1036,7 @@ export function editorColors(theme) {
     search: mix(t('gold'), light ? 0.3 : 0.22, bg),
     word: mix(t('info-default'), light ? 0.14 : 0.12, bg),
     border: t('border-region'),
-    widgetBorder: light ? t('border-default') : t('border-strong'),
+    widgetBorder: t('border-strong'),
     primary: t('primary-default'),
     primaryOn: t('primary-on'),
     primarySoft: t('primary-soft'),
@@ -788,6 +1066,12 @@ export function nvimHighlights(theme) {
     ['FloatBorder', { fg: c.widgetBorder, bg: c.bar }],
     ['FloatTitle', { fg: c.primary, bg: c.bar, bold: true }],
     ['Cursor', { fg: c.primaryOn, bg: c.primary }],
+    ['lCursor', link('Cursor')],
+    ['CursorIM', link('Cursor')],
+    ['TermCursor', link('Cursor')],
+    ['FloatFooter', { fg: c.muted, bg: c.bar }],
+    ['CursorLineSign', { fg: c.dim, bg: c.line }],
+    ['CursorLineFold', { fg: c.dim, bg: c.line }],
     ['CursorLine', { bg: c.line }],
     ['CursorColumn', { bg: c.line }],
     ['ColorColumn', { bg: c.line }],
@@ -808,6 +1092,23 @@ export function nvimHighlights(theme) {
     ['WinBarNC', { fg: c.muted, bg: c.bg }],
     ['Pmenu', { fg: c.fg, bg: c.bar }],
     ['PmenuSel', { fg: c.fg, bg: c.primarySoft }],
+    ['PmenuKind', { fg: s.type, bg: c.bar }],
+    ['PmenuKindSel', { fg: s.type, bg: c.primarySoft }],
+    ['PmenuExtra', { fg: c.muted, bg: c.bar }],
+    ['PmenuExtraSel', { fg: c.muted, bg: c.primarySoft }],
+    ['PmenuMatch', { fg: c.primary, bg: c.bar, bold: true }],
+    ['PmenuMatchSel', { fg: s.keyword, bg: c.primarySoft, bold: true }],
+    ['PmenuBorder', link('FloatBorder')],
+    ['ComplHint', { fg: c.dim }],
+    ['ComplHintMore', { fg: c.info }],
+    ['SnippetTabstop', { bg: c.word }],
+    ['SnippetTabstopActive', { bg: c.search }],
+    ['StatusLineTerm', link('StatusLine')],
+    ['StatusLineTermNC', link('StatusLineNC')],
+    ['MsgArea', { fg: c.fg }],
+    ['MsgSeparator', { fg: c.border, bg: c.bar }],
+    ['OkMsg', { fg: c.ok }],
+    ['StderrMsg', { fg: c.error }],
     ['PmenuSbar', { bg: c.deep }],
     ['PmenuThumb', { bg: c.faint }],
     ['WildMenu', link('PmenuSel')],
@@ -839,6 +1140,7 @@ export function nvimHighlights(theme) {
     ['DiffChange', { bg: tint(c.warning) }],
     ['DiffDelete', { fg: c.error, bg: tint(c.error) }],
     ['DiffText', { bg: tint(c.warning, 0.24) }],
+    ['DiffTextAdd', { bg: tint(c.ok, 0.24) }],
     ['Added', { fg: s.inserted }],
     ['Changed', { fg: s.changed }],
     ['Removed', { fg: s.deleted }],
@@ -879,6 +1181,22 @@ export function nvimHighlights(theme) {
     ['Error', { fg: s.invalid }],
     ['Todo', { fg: c.primary, bold: true }],
 
+    // Vim's own TypeScript, JSX and CSS syntax, for a Neovim without Treesitter
+    // parsers: it links names, braces and arguments to keyword groups.
+    ...Object.entries({
+      Identifier: ['typescriptCall', 'typescriptFuncCallArg', 'typescriptArrowFuncArg', 'typescriptDestructureVariable', 'typescriptParamImpl', 'typescriptIdentifierName', 'cssPseudoClassId'],
+      Delimiter: ['typescriptBraces', 'typescriptParens', 'typescriptEndColons', 'typescriptTypeBrackets', 'typescriptOptionalMark', 'typescriptTemplateSB', 'cssBraces', 'htmlTag', 'htmlEndTag'],
+      Operator: ['typescriptArrowFunc', 'typescriptFuncTypeArrow'],
+      '@property': ['typescriptMember', 'typescriptObjectLabel', 'typescriptDestructureLabel', 'cssProp', ...['Array', 'String', 'Number', 'Function', 'RegExp', 'ES6Map', 'ES6Set'].map((n) => `typescript${n}Prop`), 'typescriptMathStaticProp', 'typescriptNumberStaticProp', 'typescriptDOMElemAttrs', ...['BOMWindow', 'BOMNavigator', 'BOMLocation', 'BOMHistory', 'DOMNode', 'DOMDoc', 'DOMEvent', 'DOMForm', 'DOMStorage', 'FileReader', 'Request', 'Response', 'XHR', 'URLUtils'].map((n) => `typescript${n}Prop`)],
+      Function: ['Array', 'String', 'Number', 'Object', 'Function', 'RegExp', 'Date', 'Promise', 'Console', 'ES6Map', 'ES6Set', 'ArrayStatic', 'StringStatic', 'NumberStatic', 'ObjectStatic', 'DateStatic', 'JSONStatic', 'MathStatic', 'PromiseStatic', 'Global', 'BOMWindow', 'DOMNode', 'DOMDoc', 'DOMEvent', 'DOMEventTarget', 'DOMForm', 'DOMStorage', 'Headers', 'Request', 'Response', 'XHR'].map((n) => `typescript${n}Method`),
+      Type: ['typescriptTypeReference', 'typescriptAliasDeclaration', 'typescriptInterfaceName', 'typescriptTypeParameter', 'typescriptClassName', 'cssClassName', 'cssClassNameDot'],
+      Statement: ['typescriptVariable', 'typescriptEnumKeyword', 'cssImportant'],
+      Constant: ['typescriptIdentifier'],
+      Tag: ['tsxTagName', 'tsxIntrinsicTagName', 'htmlTagName', 'cssTagName'],
+      '@tag.attribute': ['tsxAttrib', 'htmlArg'],
+      '@string.regexp': ['typescriptRegexpString']
+    }).flatMap(([to, groups]) => groups.map((group) => [group, link(to)])),
+
     // Treesitter
     ['@variable', { fg: s.variable }],
     ['@variable.builtin', { fg: s.constant }],
@@ -888,6 +1206,14 @@ export function nvimHighlights(theme) {
     ['@constant', { fg: s.constant }],
     ['@constant.builtin', { fg: s.constant }],
     ['@module', { fg: s.type }],
+    ['@module.builtin', { fg: s.type }],
+    ['@attribute.builtin', { fg: s.attribute }],
+    ['@character.special', { fg: s.escape }],
+    ['@constant.macro', { fg: s.constant }],
+    ['@number.float', { fg: s.number }],
+    ['@type.definition', { fg: s.type }],
+    ['@function.macro', { fg: s.function }],
+    ['@variable.parameter.builtin', { fg: s.constant }],
     ['@label', { fg: s.function }],
     ['@string', { fg: s.string }],
     ['@string.regexp', { fg: s.regexp }],
@@ -911,12 +1237,24 @@ export function nvimHighlights(theme) {
     ['@punctuation.bracket', { fg: s.punctuation }],
     ['@punctuation.special', { fg: s.escape }],
     ['@comment', link('Comment')],
+    ['@comment.error', { fg: c.error, bold: true }],
+    ['@comment.warning', { fg: c.warning, bold: true }],
+    ['@comment.note', { fg: c.info, bold: true }],
+    ['@comment.todo', link('Todo')],
     ['@tag', { fg: s.tag }],
+    ['@tag.builtin', { fg: s.tag }],
     ['@tag.attribute', { fg: s.attribute }],
     ['@tag.delimiter', { fg: s.punctuation }],
     ['@markup.heading', { fg: s.heading, bold: true }],
     ['@markup.strong', { bold: true }],
     ['@markup.italic', { italic: true }],
+    ['@markup.underline', { underline: true }],
+    ['@markup.strikethrough', { strikethrough: true }],
+    ['@markup.math', { fg: s.number }],
+    ['@markup.link.label', { fg: s.link }],
+    ['@markup.raw.block', { fg: s.variable }],
+    ['@markup.list.checked', { fg: c.ok }],
+    ['@markup.list.unchecked', { fg: s.comment }],
     ['@markup.link', { fg: s.link }],
     ['@markup.link.url', { fg: s.link, underline: true }],
     ['@markup.raw', { fg: s.string }],
@@ -932,7 +1270,15 @@ export function nvimHighlights(theme) {
       [`DiagnosticVirtualText${name}`, { fg: color, bg: tint(color, 0.08) }],
       [`DiagnosticUnderline${name}`, { undercurl: true, sp: color }]
     ]),
+    // Language server tokens add to Treesitter's: read-only names are constants
+    ['@lsp.typemod.variable.readonly', { fg: s.constant }],
+    ['@lsp.typemod.variable.defaultLibrary', { fg: s.constant }],
+    ['@lsp.mod.deprecated', link('DiagnosticDeprecated')],
+    ['DiagnosticDeprecated', { strikethrough: true, sp: c.muted }],
     ['DiagnosticUnnecessary', { fg: c.muted }],
+    ['LspCodeLens', { fg: c.dim }],
+    ['LspCodeLensSeparator', { fg: c.dim }],
+    ['LspReferenceTarget', { bg: c.word }],
     ['LspReferenceText', { bg: c.word }],
     ['LspReferenceRead', { bg: c.word }],
     ['LspReferenceWrite', { bg: c.word }],
@@ -944,7 +1290,7 @@ export function nvimHighlights(theme) {
     ['TelescopeBorder', link('FloatBorder')],
     ['TelescopeTitle', link('FloatTitle')],
     ['TelescopeSelection', { fg: c.fg, bg: c.primarySoft }],
-    ['TelescopeSelectionCaret', { fg: c.primary, bg: c.primarySoft }],
+    ['TelescopeSelectionCaret', { fg: s.keyword, bg: c.primarySoft }],
     ['TelescopeMatching', { fg: c.primary, bold: true }],
     ['TelescopePromptPrefix', { fg: c.primary }],
 
@@ -1032,19 +1378,47 @@ export function helixScopes(theme) {
     'diff.minus': fg(s.deleted),
     'diff.delta': fg(s.changed),
 
-    'ui.background': { bg: c.bg },
+    'markup.strikethrough': { modifiers: ['crossed_out'] },
+    'markup.list.checked': fg(c.ok),
+    'markup.list.unchecked': fg(c.muted),
+    'markup.raw.block': fg(s.variable),
+    'diff.delta.conflict': fg(s.deleted),
+    'diff.delta.moved': fg(s.link),
+    'string.special.url': { fg: s.link, underline: { style: 'line' } },
+    embedded: fg(s.variable),
+    tabstop: { bg: c.word },
+
+    'ui.background': { fg: c.fg, bg: c.bg },
+    'ui.background.separator': fg(c.border),
     'ui.text': fg(c.fg),
     'ui.text.focus': fg(c.primary, ['bold']),
     'ui.text.inactive': fg(c.muted),
     'ui.text.directory': fg(s.function),
     'ui.cursor': { fg: c.primaryOn, bg: c.primary },
+    'ui.cursor.insert': { fg: c.bg, bg: c.ok },
+    'ui.cursor.select': { fg: c.bg, bg: c.warning },
+    'ui.cursor.primary': { fg: c.primaryOn, bg: c.primary },
+    'ui.cursor.primary.insert': { fg: c.bg, bg: c.ok },
+    'ui.cursor.primary.select': { fg: c.bg, bg: c.warning },
     'ui.cursor.match': { bg: c.search, modifiers: ['bold'] },
     'ui.selection': { bg: c.selection },
     'ui.cursorline.primary': { bg: c.line },
+    'ui.cursorline.secondary': { bg: c.line },
+    'ui.cursorcolumn.secondary': { bg: c.line },
     'ui.cursorcolumn.primary': { bg: c.line },
     'ui.linenr': fg(c.dim),
     'ui.linenr.selected': fg(c.primary, ['bold']),
     'ui.gutter': { bg: c.bg },
+    'ui.gutter.selected': { bg: c.line },
+    'ui.debug.breakpoint': fg(c.primary),
+    'ui.debug.active': fg(c.warning),
+    'ui.highlight.frameline': { bg: c.search },
+    'ui.text.info': fg(c.fg),
+    'ui.text.symlink': fg(s.type),
+    'ui.picker.header.column': fg(c.muted, ['bold']),
+    'ui.picker.header.column.active': fg(c.primary, ['bold']),
+    'ui.statusline.separator': fg(c.border),
+    'ui.bufferline.background': { bg: c.bar },
     'ui.statusline': { fg: c.fg, bg: c.bar },
     'ui.statusline.inactive': { fg: c.muted, bg: c.bar },
     // The seal: the mode in cinnabar
@@ -1062,6 +1436,9 @@ export function helixScopes(theme) {
     'ui.menu.scroll': { fg: c.faint, bg: c.deep },
     'ui.highlight': { bg: c.line },
     'ui.virtual': fg(c.faint),
+    'ui.virtual.indent-guide': fg(c.border),
+    'ui.virtual.whitespace': fg(c.border),
+    'ui.virtual.wrap': fg(c.faint),
     'ui.virtual.ruler': { bg: c.line },
     'ui.virtual.inlay-hint': { fg: c.muted, bg: c.line },
     'ui.virtual.jump-label': fg(c.primary, ['bold']),
@@ -1074,7 +1451,8 @@ export function helixScopes(theme) {
     'diagnostic.warning': curl(c.warning),
     'diagnostic.info': curl(c.info),
     'diagnostic.hint': curl(c.muted),
-    'diagnostic.unnecessary': { modifiers: ['dim'] }
+    'diagnostic.unnecessary': { modifiers: ['dim'] },
+    'diagnostic.deprecated': { modifiers: ['crossed_out'] }
   }
 }
 
@@ -1113,6 +1491,20 @@ export function tmuxOptions(theme) {
     ['mode-style', { fg: c.fg, bg: c.selection }],
     ['copy-mode-match-style', { fg: c.fg, bg: c.search }],
     ['copy-mode-current-match-style', { fg: c.goldOn, bg: c.gold, bold: true }],
+    // Newer than 3.2; -q skips the ones a tmux does not know
+    ['window-status-last-style', { fg: c.fg, bg: c.bar }],
+    ['copy-mode-mark-style', { fg: c.fg, bg: c.word }],
+    ['copy-mode-line-number-style', { fg: c.dim }],
+    ['copy-mode-current-line-number-style', { fg: c.primary, bold: true }],
+    ['menu-style', { fg: c.fg, bg: c.bar }],
+    ['menu-selected-style', { fg: c.primaryOn, bg: c.primary }],
+    ['menu-border-style', { fg: c.widgetBorder, bg: c.bar }],
+    ['popup-style', { fg: c.fg, bg: c.bg }],
+    ['popup-border-style', { fg: c.widgetBorder, bg: c.bg }],
+    ['pane-scrollbars-style', { fg: c.faint, bg: c.deep }],
+    ['tree-mode-border-style', { fg: c.widgetBorder, bg: c.bg }],
+    ['switch-mode-match-style', { fg: c.primary, bold: true }],
+    ['display-panes-border-style', { fg: c.widgetBorder, bg: c.bg }],
     ['display-panes-colour', c.border],
     ['display-panes-active-colour', c.primary],
     ['clock-mode-colour', c.primary]
@@ -1125,7 +1517,7 @@ export function tmuxTheme(theme) {
   return (
     `# ${NAMES[theme]}: Vietnam UI (vui) theme for tmux 3.2 or later.\n` +
     '# Generated by scripts/build-themes.mjs from the design tokens; do not edit.\n' +
-    tmuxOptions(theme).map(([option, value]) => `set -g ${option} "${style(value)}"`).join('\n') +
+    tmuxOptions(theme).map(([option, value]) => `set -gq ${option} "${style(value)}"`).join('\n') +
     '\nset -g status-left " #S "\n'
   )
 }

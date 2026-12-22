@@ -1,6 +1,6 @@
 # Vietnam UI terminal themes
 
-Men Ngọc (light) and Sơn Mài (dark) for eight terminals. Generated from the design tokens by `scripts/build-themes.mjs`; change the tokens, not these files. Every ANSI colour except black reaches 4.5:1 on the background.
+Men Ngọc (light) and Sơn Mài (dark) for eight terminals. Generated from the design tokens by `scripts/build-themes.mjs`; change the tokens, not these files. Every ANSI colour except black reaches 4.5:1 on the background. In Men Ngọc they are more vivid than the token steps, to tell apart on a light ground. The search colours in the Ghostty files need Ghostty 1.3 or later.
 
 | Terminal | Files | Install |
 | --- | --- | --- |
@@ -43,10 +43,10 @@ GNOME Console (kgx) takes no custom colours, so there is no theme for it.
 
 | ANSI | Men Ngọc | Sơn Mài | From |
 | --- | --- | --- | --- |
-| red | đỏ son 600 | đỏ son 400 | cinnabar |
-| green | lúa 700 | lúa 300 | rice |
-| yellow | vàng 700 | vàng 300 | gold |
-| blue | chàm 700 | chàm 300 | indigo |
-| magenta | sen 700 | sen 300 | lotus |
-| cyan | ngọc bích 700 | ngọc bích 300 | jade |
+| red | đỏ son | đỏ son 400 | cinnabar |
+| green | lúa | lúa 300 | rice |
+| yellow | vàng | vàng 300 | gold |
+| blue | chàm | chàm 300 | indigo |
+| magenta | sen | sen 300 | lotus |
+| cyan | ngọc bích | ngọc bích 300 | jade |
 | cursor | đỏ son | đỏ son | the seal |

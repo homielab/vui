@@ -7,6 +7,14 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 ### Changed
 
 - Men Ngọc editor themes (VS Code, Zed, Neovim, Helix, tmux): vivid syntax colours on a nearly white editor, so kinds of code tell apart at a glance; stronger borders between regions.
+- Terminal themes have the same background as the editor themes, so Neovim or Helix in a terminal shows no seam; Men Ngọc's ANSI colours are more vivid.
+- Editor themes show errors in red instead of brick, so they no longer look like warnings.
+
+### Added
+
+- The VS Code and Zed themes cover the whole window: diffs, merges, debugging, tests, source control, charts, notebooks, chat, Vim modes.
+- Terminal themes colour tabs, splits, links, search and hints where the terminal has settings for them; Neovim, Helix and tmux themes cover the groups and options of current versions. Neovim's built-in TypeScript, JSX and CSS syntax is coloured correctly without Treesitter.
+- Screenshots of every app on the editor themes page.
 
 ## 0.8.0 - 2026-12-22
 

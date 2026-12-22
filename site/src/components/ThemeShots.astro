@@ -1,0 +1,52 @@
+---
+// One app in both themes, as pictures that open full size. VS Code and Zed are
+// shots of the real apps; the others come from scripts/tools/terminal-shots.mjs.
+interface Props {
+  app: 'vscode' | 'zed' | 'nvim' | 'helix' | 'tmux' | 'terminal'
+  /** The app's name, for the alternative text */
+  name: string
+}
+const { app, name } = Astro.props
+const wide = app === 'vscode' || app === 'zed'
+const [width, height] = wide ? [2880, 1800] : [1664, 1188]
+const shots = [['men-ngoc', 'Men Ngọc'], ['son-mai', 'Sơn Mài']].map(([slug, theme]) => ({
+  src: app === 'vscode' ? `/vscode/${slug}.png` : `/themes/${app}-${slug}.webp`,
+  theme
+}))
+---
+
+<div class='theme-shots not-content'>
+  {shots.map(({ src, theme }) => (
+    <figure>
+      <a href={src}><img src={src} width={width} height={height} loading='lazy' decoding='async' alt={`${name}, Vietnam UI ${theme}`} /></a>
+      <figcaption>{theme}</figcaption>
+    </figure>
+  ))}
+</div>
+
+<style>
+  .theme-shots {
+    display: grid;
+    gap: 1.25rem;
+    margin-block: 1.25rem;
+  }
+  figure {
+    margin: 0;
+  }
+  a {
+    display: block;
+    border-radius: 10px;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 0 0 1px var(--vui-color-border-default);
+  }
+  figcaption {
+    margin-top: 0.5rem;
+    color: var(--vui-color-text-muted);
+    font-size: 0.875rem;
+  }
+</style>

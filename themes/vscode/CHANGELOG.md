@@ -4,7 +4,11 @@
 
 - Men Ngọc: code is easier to tell apart. Syntax colours are much more vivid (keywords, strings, numbers, functions, types, properties and regular expressions), still 7:1 on the editor and on the current line.
 - Men Ngọc: the editor is nearly white, so it stands out from the sidebar and panels; borders between regions and git colours in the file tree are stronger.
-- Sơn Mài is unchanged.
+- Both themes now colour all of VS Code: debugging, tests, diffs and merge conflicts, the source control graph, charts, notebooks, settings, chat, symbol icons and notices no longer fall back to VS Code's default blue and orange.
+- Errors are red in both themes, so they no longer look like warnings.
+- Sơn Mài: the selected row in lists is easier to see.
+- Zed: Vim and Helix mode labels, diff hunks, version control, the minimap, the debugger and search have their own colours.
+- New screenshots.
 
 ## 0.5.2
 

@@ -172,6 +172,56 @@ for (const theme of ['light', 'dark']) {
     }
   })
 
+  // Badges, buttons, banners, mode labels: text on its own fill.
+  test(`${theme}: text on filled labels and notices reaches 4.5:1`, () => {
+    const { colors } = vscodeTheme(theme)
+    const style = zedTheme().themes[theme === 'light' ? 0 : 1].style
+    const check = (name, fg, bg, ground) => {
+      const ratio = contrast(fg, over(bg, ground))
+      assert.ok(ratio >= 4.5, `${name} ${fg} on ${bg}: ${ratio.toFixed(2)}`)
+    }
+    for (const key of ['activityErrorBadge', 'activityWarningBadge', 'activityBarBadge', 'badge', 'button', 'profileBadge', 'statusBarItem.error', 'statusBarItem.warning', 'statusBarItem.prominent', 'statusBarItem.remote', 'statusBarItem.offline', 'chat.slashCommand', 'keybindingLabel', 'debugView.exceptionLabel', 'debugView.stateLabel']) {
+      const [fg, bg] = key.includes('.') ? [`${key}Foreground`, `${key}Background`] : [`${key}.foreground`, `${key}.background`]
+      check(key, colors[fg], colors[bg], colors['sideBar.background'])
+    }
+    for (const kind of ['error', 'warning', 'info']) check(`inputValidation.${kind}`, colors['input.foreground'], colors[`inputValidation.${kind}Background`], colors['editor.background'])
+    for (const key of ['disabledForeground', 'list.deemphasizedForeground', 'editorCodeLens.foreground', 'editorGhostText.foreground', 'debugIcon.startForeground', 'debugIcon.stopForeground', 'charts.orange', 'charts.purple', 'symbolIcon.classForeground', 'symbolIcon.functionForeground', 'testing.iconPassed']) {
+      check(key, colors[key], colors['sideBar.background'], colors['sideBar.background'])
+    }
+    for (const mode of ['normal', 'insert', 'replace', 'visual', 'visual_line', 'visual_block', 'helix_normal', 'helix_select']) check(`vim.${mode}`, style[`vim.${mode}.foreground`], style[`vim.${mode}.background`], style.background)
+  })
+
+  // A changed word sits on two fills: its line's and its own.
+  test(`${theme}: code stays readable in diffs, and the selected row stands out`, () => {
+    const { colors } = vscodeTheme(theme)
+    const editor = colors['editor.background']
+    for (const kind of ['inserted', 'removed']) {
+      const bg = over(colors[`diffEditor.${kind}TextBackground`], over(colors[`diffEditor.${kind}LineBackground`], editor))
+      for (const [role, color] of Object.entries(syntax(theme))) assert.ok(contrast(color, bg) >= 4.5, `${role} ${color} on ${kind} ${bg}: ${contrast(color, bg).toFixed(2)}`)
+    }
+    const row = colors['list.activeSelectionBackground']
+    assert.ok(contrast(row, colors['sideBar.background']) >= (theme === 'light' ? 1.1 : 1.25), `selected row ${row}`)
+    for (const key of ['list.highlightForeground', 'gitDecoration.modifiedResourceForeground', 'gitDecoration.untrackedResourceForeground', 'list.errorForeground']) {
+      assert.ok(contrast(colors[key], row) >= 4.5, `${key} ${colors[key]} on ${row}: ${contrast(colors[key], row).toFixed(2)}`)
+    }
+  })
+
+  // An error never looks like a warning.
+  test(`${theme}: error, warning, info and success tell apart`, () => {
+    const { colors } = vscodeTheme(theme)
+    const status = [colors['editorError.foreground'], colors['editorWarning.foreground'], colors['editorInfo.foreground'], colors['testing.iconPassed']]
+    for (const [i, x] of status.entries()) for (const y of status.slice(i + 1)) assert.ok(distance(x, y) >= 0.1, `${x} and ${y}: ${distance(x, y).toFixed(3)}`)
+  })
+
+  test(`${theme}: terminal tabs, search matches and links stay readable`, () => {
+    const p = palette(theme)
+    for (const [name, fg, bg, min] of [
+      ['active tab', p.foreground, p.background, 7], ['inactive tab', p.muted, p.bar, 4.5], ['link', p.link, p.background, 4.5],
+      ['match', p.foreground, p.match, 4.5], ['focused match', p.focusedMatchText, p.focusedMatch, 4.5], ['cursor', p.cursorText, p.cursor, 4.5], ['selection', p.selectionForeground, p.selectionBackground, 7]
+    ]) assert.ok(contrast(fg, bg) >= min, `${name} ${fg} on ${bg}: ${contrast(fg, bg).toFixed(2)}`)
+    for (const make of Object.values(terminals)) assert.doesNotMatch(make(theme, p).text, /undefined|\[object|NaN/)
+  })
+
   // You see what is selected (1.5:1 against the editor) and still read it.
   test(`${theme}: the selection stands out from the editor`, () => {
     const { colors } = vscodeTheme(theme)
@@ -266,7 +316,7 @@ for (const theme of ['light', 'dark']) {
     const groups = new Map(nvimHighlights(theme))
     assert.equal(groups.size, nvimHighlights(theme).length, 'a group is defined twice')
     // Guides, borders and filler are decoration.
-    const decoration = /^(NonText|Whitespace|SpecialKey|EndOfBuffer|WinSeparator|FloatBorder|NvimTreeWinSeparator|NvimTreeIndentMarker)$/
+    const decoration = /^(NonText|Whitespace|SpecialKey|EndOfBuffer|WinSeparator|FloatBorder|NvimTreeWinSeparator|NvimTreeIndentMarker|MsgSeparator)$/
     const roles = new Set(Object.values(syntax(theme)))
     for (const [group, spec] of groups) {
       if (spec.link) {
@@ -296,7 +346,7 @@ for (const theme of ['light', 'dark']) {
     const c = editorColors(theme)
     const scopes = helixScopes(theme)
     for (const [scope, spec] of Object.entries(scopes)) {
-      if (!spec.fg || /^ui\.(virtual$|window|menu\.scroll)/.test(scope)) continue
+      if (!spec.fg || /^ui\.(virtual($|\.(indent-guide|whitespace|wrap))|window|menu\.scroll|background\.separator|statusline\.separator)/.test(scope)) continue
       const bg = spec.bg ?? c.bg
       const ratio = contrast(spec.fg, bg)
       assert.ok(ratio >= 4.5, `${scope} ${spec.fg} on ${bg}: ${ratio.toFixed(2)}`)
@@ -310,7 +360,8 @@ for (const theme of ['light', 'dark']) {
     for (const [option, value] of tmuxOptions(theme)) {
       if (typeof value === 'string' || !value.bg) continue
       const ratio = contrast(value.fg, value.bg)
-      assert.ok(ratio >= 4.5, `${option} ${value.fg} on ${value.bg}: ${ratio.toFixed(2)}`)
+      if (option === 'pane-scrollbars-style') continue
+      assert.ok(ratio >= (option.includes('border') ? 3 : 4.5), `${option} ${value.fg} on ${value.bg}: ${ratio.toFixed(2)}`)
     }
   })
 }

@@ -3,19 +3,13 @@ title: "VS Code, Zed and terminals"
 description: "Men Ngọc and Sơn Mài for VS Code, Zed, Neovim, Helix, tmux, Ghostty, Kitty, Alacritty, WezTerm, Windows Terminal, iTerm2, GNOME Terminal and Ptyxis."
 ---
 
-import ThemePreview from '../../../components/ThemePreview.astro'
+import ThemeShots from '../../../components/ThemeShots.astro'
 
 Two themes for VS Code, Zed, Neovim, Helix, tmux and eight terminals, generated from Vietnam UI tokens. Keywords in cinnabar, strings in rice green, numbers in gold, functions in indigo, types in jade; the active tab carries a cinnabar stripe like a seal. Every syntax colour reaches 7:1 on the editor and on the current line (comments 5.5:1), and stays at 4.5:1 on a selection.
 
-## Vietnam UI Men Ngọc
-
-<ThemePreview theme="light" />
-
-## Vietnam UI Sơn Mài
-
-<ThemePreview theme="dark" />
-
 ## VS Code
+
+<ThemeShots app="vscode" name="VS Code" />
 
 Search **Vietnam UI** in the Extensions view, or install from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=homielab.vietnam-ui). Cursor, Windsurf, VSCodium and other editors that use [Open VSX](https://open-vsx.org/extension/homielab/vietnam-ui) find it there too.
 
@@ -33,7 +27,11 @@ Choose **Preferences: Color Theme**. To follow the OS:
 }
 ```
 
+The themes colour the whole window, not only the code: diffs and merge conflicts, debugging, tests, the source control graph, charts, notebooks and chat.
+
 ## Zed
+
+<ThemeShots app="zed" name="Zed" />
 
 Install [**Vietnam UI Theme**](https://zed.dev/extensions?query=vietnam-ui-theme) from Zed's extensions (**zed: extensions**), or copy `themes/zed/themes/vietnam-ui.json` to `~/.config/zed/themes/`. Then run **theme selector: toggle** and pick a theme. To follow the OS:
 
@@ -48,6 +46,8 @@ Install [**Vietnam UI Theme**](https://zed.dev/extensions?query=vietnam-ui-theme
 ```
 
 ## Neovim
+
+<ThemeShots app="nvim" name="Neovim" />
 
 Two colorschemes, `vui-son-mai` and `vui-men-ngoc`, for Neovim 0.9 or later: the standard highlight groups, Treesitter, LSP diagnostics, and telescope.nvim, gitsigns.nvim and nvim-tree.lua. The files are in `themes/nvim/colors/`. With [lazy.nvim](https://lazy.folke.io), add the repository and put its `themes/nvim` folder on the runtime path:
 
@@ -73,6 +73,8 @@ curl -o ~/.config/nvim/colors/vui-men-ngoc.lua https://raw.githubusercontent.com
 
 ## Helix
 
+<ThemeShots app="helix" name="Helix" />
+
 Copy the files in `themes/helix/` to Helix's themes folder and name one in the config, or try it first with `:theme vui-son-mai`:
 
 ```sh
@@ -87,6 +89,8 @@ theme = "vui-son-mai"
 
 ## tmux
 
+<ThemeShots app="tmux" name="tmux" />
+
 For tmux 3.2 or later: status line, pane borders, messages and copy mode, with the session name on cinnabar like a seal. The files are in `themes/tmux/`. Copy one and load it from your config; `tmux source-file ~/.config/tmux/tmux.conf` applies it to a running server:
 
 ```sh
@@ -99,6 +103,8 @@ source-file ~/.config/tmux/vui-son-mai.conf
 ```
 
 ## Terminal
+
+<ThemeShots app="terminal" name="Terminal" />
 
 The files are in `themes/terminal/`:
 
@@ -113,4 +119,4 @@ The files are in `themes/terminal/`:
 
 GNOME Console (kgx) takes no custom colours, so there is no theme for it.
 
-ANSI colours: cinnabar, rice, gold, indigo, lotus, jade. Every colour but black reaches 4.5:1 on the terminal background.
+ANSI colours: cinnabar, rice, gold, indigo, lotus, jade. Every colour but black reaches 4.5:1 on the terminal background, which is the same as the editors', so Neovim or Helix in a terminal shows no seam. Where the terminal has settings for them, the files also colour tabs, splits, links, search matches, hints and the copy mode. The search colours in the Ghostty files need Ghostty 1.3 or later.
