@@ -1,0 +1,25 @@
+---
+// Links to the components whose plain HTML comes with a script.
+import { scriptedComponents } from '../scripted.ts'
+
+interface Props {
+  lang?: 'vi' | 'en'
+}
+const { lang = 'vi' } = Astro.props
+---
+
+<ul class="vui-docs-columns">
+  {
+    scriptedComponents(lang).map(({ name, url }) => (
+      <li>
+        <a href={url}>{name}</a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .vui-docs-columns {
+    columns: 11rem;
+  }
+</style>

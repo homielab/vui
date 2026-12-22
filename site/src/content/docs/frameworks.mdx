@@ -1,0 +1,242 @@
+---
+title: "Framework khác"
+description: "Dùng Vietnam UI với Vue, Svelte, Astro và framework bất kỳ: cài đặt, import CSS, đổi theme, hàm JavaScript và component cần script."
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components'
+
+import ScriptedComponents from '../../components/ScriptedComponents.astro'
+
+Chỉ component React trong registry `@vui` cần React. Phần còn lại của Vietnam UI là CSS và JavaScript thuần, nên chạy như nhau trong Vue, Svelte, Astro hay framework bất kỳ: bạn viết HTML với class `vui-*`, mỗi trang component đều có đoạn HTML để chép.
+
+Muốn thử ngay thì lấy dự án mẫu [Vue](/examples/#vue), [Svelte](/examples/#svelte) hoặc [Astro](/examples/#astro).
+
+## Cài đặt
+
+Cài gói và hai font:
+
+```sh
+npm install @homielab/vui @fontsource/be-vietnam-pro @fontsource-variable/alegreya
+```
+
+Rồi import CSS một lần, ở file khởi động của ứng dụng:
+
+<Tabs syncKey="framework">
+<TabItem label="Vue">
+
+```js title="src/main.js"
+import '@fontsource/be-vietnam-pro/400.css'
+import '@fontsource/be-vietnam-pro/600.css'
+import '@fontsource-variable/alegreya'
+import '@homielab/vui/vui.css'
+import '@homielab/vui/patterns.css'
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```js title="src/main.js"
+import '@fontsource/be-vietnam-pro/400.css'
+import '@fontsource/be-vietnam-pro/600.css'
+import '@fontsource-variable/alegreya'
+import '@homielab/vui/vui.css'
+import '@homielab/vui/patterns.css'
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro title="src/layouts/Layout.astro"
+---
+import '@fontsource/be-vietnam-pro/400.css'
+import '@fontsource/be-vietnam-pro/600.css'
+import '@fontsource-variable/alegreya'
+import '@homielab/vui/vui.css'
+import '@homielab/vui/patterns.css'
+---
+```
+
+</TabItem>
+</Tabs>
+
+Trang chỉ dùng vài component thì import từng file: xem [Chỉ lấy component cần dùng](/getting-started/#chỉ-lấy-component-cần-dùng). Dự án có Tailwind CSS: xem [Tailwind CSS](/tailwind/).
+
+## Viết giao diện
+
+Class và thuộc tính `data-*` viết thẳng trong template, không cần component bọc ngoài:
+
+<Tabs syncKey="framework">
+<TabItem label="Vue">
+
+```vue title="SaveButton.vue"
+<script setup>
+defineProps({ saving: Boolean })
+</script>
+
+<template>
+  <button class="vui-btn" data-variant="primary" :disabled="saving">
+    {{ saving ? 'Đang lưu…' : 'Lưu' }}
+  </button>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte title="SaveButton.svelte"
+<script>
+  let { saving = false } = $props()
+</script>
+
+<button class="vui-btn" data-variant="primary" disabled={saving}>
+  {saving ? 'Đang lưu…' : 'Lưu'}
+</button>
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro title="SaveButton.astro"
+---
+const { saving = false } = Astro.props
+---
+
+<button class="vui-btn" data-variant="primary" disabled={saving}>
+  {saving ? 'Đang lưu…' : 'Lưu'}
+</button>
+```
+
+</TabItem>
+</Tabs>
+
+## Đổi theme
+
+Đặt [script chống nháy](/theming/#nhớ-lựa-chọn-không-nháy) vào `<head>`, trước CSS. File cần sửa:
+
+| Dự án | Đặt script ở |
+|---|---|
+| Vue, Svelte với Vite | `index.html` |
+| SvelteKit | `src/app.html` |
+| Nuxt | `app.head.script` trong `nuxt.config.ts`, dùng `innerHTML` |
+| Astro | `<script is:inline>` trong `<head>` của layout |
+
+Nút đổi theme chỉ cần đổi `data-theme` trên `<html>` và nhớ lựa chọn:
+
+<Tabs syncKey="framework">
+<TabItem label="Vue">
+
+```vue title="ThemeToggle.vue"
+<script setup>
+function toggle() {
+  const root = document.documentElement
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'
+  localStorage.setItem('vui-theme', root.dataset.theme)
+}
+</script>
+
+<template>
+  <button class="vui-btn" data-variant="secondary" type="button" @click="toggle">Đổi giao diện sáng, tối</button>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte title="ThemeToggle.svelte"
+<script>
+  function toggle() {
+    const root = document.documentElement
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'
+    localStorage.setItem('vui-theme', root.dataset.theme)
+  }
+</script>
+
+<button class="vui-btn" data-variant="secondary" type="button" onclick={toggle}>Đổi giao diện sáng, tối</button>
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro title="ThemeToggle.astro"
+<button class="vui-btn" data-variant="secondary" type="button" data-theme-toggle>Đổi giao diện sáng, tối</button>
+
+<script>
+  document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
+    const root = document.documentElement
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'
+    localStorage.setItem('vui-theme', root.dataset.theme)
+  })
+</script>
+```
+
+</TabItem>
+</Tabs>
+
+Mẫu đầy đủ có biểu tượng mặt trăng, mặt trời, tên nút đổi theo theme và tự theo hệ điều hành khi người dùng chưa chọn: xem `ThemeToggle` trong ba dự án mẫu.
+
+## Hàm JavaScript
+
+Lịch âm, đọc số tiền, tên người Việt và các hàm khác không cần React, import thẳng trong component. Danh sách ở [Hàm tiện ích không cần React](/getting-started/#hàm-tiện-ích-không-cần-react).
+
+<Tabs syncKey="framework">
+<TabItem label="Vue">
+
+```vue title="Fee.vue"
+<script setup>
+import { docSoTienVND } from '@homielab/vui/vnd'
+import { lunarYearName, toLunar } from '@homielab/vui/lunar'
+
+const fee = 1500000
+const lunar = toLunar({ year: 2027, month: 2, day: 6 })
+</script>
+
+<template>
+  <p>Học phí: {{ docSoTienVND(fee) }}</p>
+  <p>Âm lịch: {{ lunar.day }}/{{ lunar.month }} {{ lunarYearName(lunar.year) }}</p>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte title="Fee.svelte"
+<script>
+  import { docSoTienVND } from '@homielab/vui/vnd'
+  import { lunarYearName, toLunar } from '@homielab/vui/lunar'
+
+  const fee = 1500000
+  const lunar = toLunar({ year: 2027, month: 2, day: 6 })
+</script>
+
+<p>Học phí: {docSoTienVND(fee)}</p>
+<p>Âm lịch: {lunar.day}/{lunar.month} {lunarYearName(lunar.year)}</p>
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro title="Fee.astro"
+---
+import { docSoTienVND } from '@homielab/vui/vnd'
+import { lunarYearName, toLunar } from '@homielab/vui/lunar'
+
+const fee = 1500000
+const lunar = toLunar({ year: 2027, month: 2, day: 6 })
+---
+
+<p>Học phí: {docSoTienVND(fee)}</p>
+<p>Âm lịch: {lunar.day}/{lunar.month} {lunarYearName(lunar.year)}</p>
+```
+
+</TabItem>
+</Tabs>
+
+## Component cần script
+
+Phần lớn component chỉ là HTML và CSS. Dialog, Drawer, Popover và DropdownMenu dùng `<dialog>` và `popover` có sẵn của trình duyệt nên cũng không cần script. Những component sau cần một đoạn script ngắn; đoạn đó in ngay dưới ví dụ HTML ở trang của từng component:
+
+<ScriptedComponents />
+
+Script tìm phần tử bằng `document.querySelectorAll`, nên phải chạy sau khi phần tử đã có trên trang: trong `onMounted` (Vue), `onMount` (Svelte) hoặc thẻ `<script>` của component (Astro). Phần tử hiện ra sau đó, như trong `v-if` hay `{#if}`, thì chạy script khi nó hiện ra. Script gắn sự kiện vào `document` hay `window` thì gỡ khi component bị huỷ.
+
+Trong Astro, nếu cần đúng component React của `@vui`, thêm tích hợp `@astrojs/react` rồi làm theo trang [React](/react/).

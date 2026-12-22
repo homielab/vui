@@ -1,0 +1,21 @@
+---
+const { label, name } = Astro.props
+---
+
+<div class="vui-field" data-date-field>
+  <label class="vui-label" for={name}>{label}</label>
+  <input class="vui-input" id={name} type="date" name={name} min="1900-01-01" aria-describedby={`${name}-lunar`} />
+  <div class="vui-hint" id={`${name}-lunar`}></div>
+</div>
+
+<script>
+  import { lunarText } from '../lib/format.js'
+
+  for (const field of document.querySelectorAll('[data-date-field]')) {
+    const input = field.querySelector('input')
+    const show = () => (field.querySelector('.vui-hint').textContent = lunarText(input.value))
+    input.addEventListener('input', show)
+    // A browser may bring back the typed date after a reload
+    show()
+  }
+</script>

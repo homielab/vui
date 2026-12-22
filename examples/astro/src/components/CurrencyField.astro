@@ -1,0 +1,35 @@
+---
+import { grouped, inWords } from '../lib/format.js'
+
+const { label, name, initial = null } = Astro.props
+---
+
+<div class="vui-field" data-currency-field>
+  <label class="vui-label" for={name}>{label}</label>
+  <div class="vui-currency">
+    <input
+      class="vui-currency-input"
+      id={name}
+      inputmode="numeric"
+      autocomplete="transaction-amount"
+      value={grouped(initial)}
+      aria-describedby={`${name}-words`} />
+    <span class="vui-currency-unit" aria-hidden="true">₫</span>
+  </div>
+  <div class="vui-currency-words" id={`${name}-words`}>{inWords(initial)}</div>
+  <!-- The form sends the plain number, not the dotted text -->
+  <input type="hidden" name={name} value={initial ?? ''} />
+</div>
+
+<script>
+  import { inWords, typeAmount } from '../lib/format.js'
+
+  for (const field of document.querySelectorAll('[data-currency-field]')) {
+    const input = field.querySelector('.vui-currency-input')
+    input.addEventListener('input', () => {
+      const amount = typeAmount(input)
+      field.querySelector('.vui-currency-words').textContent = inWords(amount)
+      field.querySelector('input[type=hidden]').value = amount ?? ''
+    })
+  }
+</script>

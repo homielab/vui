@@ -1,0 +1,42 @@
+---
+import lotus from '@homielab/vui/lotus.svg?raw'
+
+import CurrencyField from '../components/CurrencyField.astro'
+import DateField from '../components/DateField.astro'
+import ThemeToggle from '../components/ThemeToggle.astro'
+import Layout from '../layouts/Layout.astro'
+---
+
+<Layout title="Vietnam UI · Astro">
+  <div class="page">
+    <div class="vui-lotus lotus" aria-hidden="true" set:html={lotus} />
+    <div class="content">
+      <header class="top">
+        <h1>Vietnam UI</h1>
+        <ThemeToggle />
+      </header>
+      <main class="vui-card">
+        <form class="vui-card-body" id="signup">
+          <h2 class="vui-card-title">Đăng ký lớp học</h2>
+          <div class="vui-field">
+            <label class="vui-label" for="name">Họ và tên <span class="vui-required" aria-hidden="true">*</span></label>
+            <input class="vui-input" id="name" name="name" autocomplete="name" required />
+          </div>
+          <DateField label="Ngày sinh" name="birthday" />
+          <CurrencyField label="Học phí" name="fee" initial={1500000} />
+          <button class="vui-btn" data-variant="primary" type="submit">Đăng ký</button>
+          <p class="done" role="status"></p>
+        </form>
+      </main>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const form = document.getElementById('signup')
+  form.addEventListener('submit', (event) => {
+    event.preventDefault()
+    const name = new FormData(form).get('name').trim()
+    form.querySelector('[role=status]').textContent = `Đã ghi nhận đăng ký của ${name}.`
+  })
+</script>

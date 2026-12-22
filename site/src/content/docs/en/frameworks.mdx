@@ -1,0 +1,242 @@
+---
+title: "Other frameworks"
+description: "Use Vietnam UI with Vue, Svelte, Astro or any framework: install, import the CSS, switch themes, the JavaScript helpers, and which components need a script."
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components'
+
+import ScriptedComponents from '../../../components/ScriptedComponents.astro'
+
+Only the React components of the `@vui` registry need React. The rest of Vietnam UI is plain CSS and JavaScript, so it works the same in Vue, Svelte, Astro or any other framework: you write HTML with the `vui-*` classes, and every component page has the HTML to copy.
+
+To try it at once, take the [Vue](/en/examples/#vue), [Svelte](/en/examples/#svelte) or [Astro](/en/examples/#astro) starter project.
+
+## Install
+
+Add the package and the two fonts:
+
+```sh
+npm install @homielab/vui @fontsource/be-vietnam-pro @fontsource-variable/alegreya
+```
+
+Then import the CSS once, in the file that starts your app:
+
+<Tabs syncKey="framework">
+<TabItem label="Vue">
+
+```js title="src/main.js"
+import '@fontsource/be-vietnam-pro/400.css'
+import '@fontsource/be-vietnam-pro/600.css'
+import '@fontsource-variable/alegreya'
+import '@homielab/vui/vui.css'
+import '@homielab/vui/patterns.css'
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```js title="src/main.js"
+import '@fontsource/be-vietnam-pro/400.css'
+import '@fontsource/be-vietnam-pro/600.css'
+import '@fontsource-variable/alegreya'
+import '@homielab/vui/vui.css'
+import '@homielab/vui/patterns.css'
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro title="src/layouts/Layout.astro"
+---
+import '@fontsource/be-vietnam-pro/400.css'
+import '@fontsource/be-vietnam-pro/600.css'
+import '@fontsource-variable/alegreya'
+import '@homielab/vui/vui.css'
+import '@homielab/vui/patterns.css'
+---
+```
+
+</TabItem>
+</Tabs>
+
+A page that uses only a few components can import them one by one: see [Only the components you use](/en/getting-started/#only-the-components-you-use). With Tailwind CSS: see [Tailwind CSS](/en/tailwind/).
+
+## Write the interface
+
+Classes and `data-*` attributes go straight into the template, with no wrapper component:
+
+<Tabs syncKey="framework">
+<TabItem label="Vue">
+
+```vue title="SaveButton.vue"
+<script setup>
+defineProps({ saving: Boolean })
+</script>
+
+<template>
+  <button class="vui-btn" data-variant="primary" :disabled="saving">
+    {{ saving ? 'Saving…' : 'Save' }}
+  </button>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte title="SaveButton.svelte"
+<script>
+  let { saving = false } = $props()
+</script>
+
+<button class="vui-btn" data-variant="primary" disabled={saving}>
+  {saving ? 'Saving…' : 'Save'}
+</button>
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro title="SaveButton.astro"
+---
+const { saving = false } = Astro.props
+---
+
+<button class="vui-btn" data-variant="primary" disabled={saving}>
+  {saving ? 'Saving…' : 'Save'}
+</button>
+```
+
+</TabItem>
+</Tabs>
+
+## Switch themes
+
+Put the [no-flash script](/en/theming/#remember-the-choice-no-flash) in `<head>`, before the CSS. The file to edit:
+
+| Project | Where the script goes |
+|---|---|
+| Vue, Svelte with Vite | `index.html` |
+| SvelteKit | `src/app.html` |
+| Nuxt | `app.head.script` in `nuxt.config.ts`, with `innerHTML` |
+| Astro | `<script is:inline>` in the `<head>` of the layout |
+
+The toggle only changes `data-theme` on `<html>` and remembers the choice:
+
+<Tabs syncKey="framework">
+<TabItem label="Vue">
+
+```vue title="ThemeToggle.vue"
+<script setup>
+function toggle() {
+  const root = document.documentElement
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'
+  localStorage.setItem('vui-theme', root.dataset.theme)
+}
+</script>
+
+<template>
+  <button class="vui-btn" data-variant="secondary" type="button" @click="toggle">Switch between light and dark</button>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte title="ThemeToggle.svelte"
+<script>
+  function toggle() {
+    const root = document.documentElement
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'
+    localStorage.setItem('vui-theme', root.dataset.theme)
+  }
+</script>
+
+<button class="vui-btn" data-variant="secondary" type="button" onclick={toggle}>Switch between light and dark</button>
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro title="ThemeToggle.astro"
+<button class="vui-btn" data-variant="secondary" type="button" data-theme-toggle>Switch between light and dark</button>
+
+<script>
+  document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
+    const root = document.documentElement
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'
+    localStorage.setItem('vui-theme', root.dataset.theme)
+  })
+</script>
+```
+
+</TabItem>
+</Tabs>
+
+For a complete one, with moon and sun icons, a name that follows the theme, and the system setting until the user chooses, see `ThemeToggle` in the three starter projects.
+
+## JavaScript helpers
+
+The lunar calendar, amounts in words, Vietnamese names and the other helpers need no React; import them in your component. The list is in [Utilities without React](/en/getting-started/#utilities-without-react).
+
+<Tabs syncKey="framework">
+<TabItem label="Vue">
+
+```vue title="Fee.vue"
+<script setup>
+import { docSoTienVND } from '@homielab/vui/vnd'
+import { lunarYearName, toLunar } from '@homielab/vui/lunar'
+
+const fee = 1500000
+const lunar = toLunar({ year: 2027, month: 2, day: 6 })
+</script>
+
+<template>
+  <p>Fee: {{ docSoTienVND(fee) }}</p>
+  <p>Lunar date: {{ lunar.day }}/{{ lunar.month }} {{ lunarYearName(lunar.year) }}</p>
+</template>
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte title="Fee.svelte"
+<script>
+  import { docSoTienVND } from '@homielab/vui/vnd'
+  import { lunarYearName, toLunar } from '@homielab/vui/lunar'
+
+  const fee = 1500000
+  const lunar = toLunar({ year: 2027, month: 2, day: 6 })
+</script>
+
+<p>Fee: {docSoTienVND(fee)}</p>
+<p>Lunar date: {lunar.day}/{lunar.month} {lunarYearName(lunar.year)}</p>
+```
+
+</TabItem>
+<TabItem label="Astro">
+
+```astro title="Fee.astro"
+---
+import { docSoTienVND } from '@homielab/vui/vnd'
+import { lunarYearName, toLunar } from '@homielab/vui/lunar'
+
+const fee = 1500000
+const lunar = toLunar({ year: 2027, month: 2, day: 6 })
+---
+
+<p>Fee: {docSoTienVND(fee)}</p>
+<p>Lunar date: {lunar.day}/{lunar.month} {lunarYearName(lunar.year)}</p>
+```
+
+</TabItem>
+</Tabs>
+
+## Components that need a script
+
+Most components are only HTML and CSS. Dialog, Drawer, Popover and DropdownMenu use the browser's own `<dialog>` and `popover`, so they need no script either. The components below need a short one, printed under the HTML example on each page:
+
+<ScriptedComponents lang="en" />
+
+The scripts find their elements with `document.querySelectorAll`, so run them once the elements are on the page: in `onMounted` (Vue), `onMount` (Svelte) or the component's `<script>` (Astro). For an element that appears later, inside `v-if` or `{#if}`, run the script when it appears. When a script listens on `document` or `window`, remove the listener when the component goes away.
+
+In Astro, to use the React components of `@vui` themselves, add the `@astrojs/react` integration and follow the [React](/en/react/) page.

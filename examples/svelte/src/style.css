@@ -1,0 +1,41 @@
+.page {
+  position: relative;
+  min-height: 100dvh;
+  overflow: hidden;
+}
+.lotus {
+  position: absolute;
+  right: -192px;
+  bottom: -192px;
+  width: 560px;
+  pointer-events: none;
+}
+.content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--vui-space-6);
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: var(--vui-space-6) var(--vui-space-4);
+}
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--vui-space-4);
+}
+.top h1 {
+  margin: 0;
+  font-size: var(--vui-font-size-title);
+}
+form.vui-card-body {
+  gap: var(--vui-space-4);
+}
+form .vui-btn {
+  align-self: flex-start;
+}
+.done {
+  margin: 0;
+  color: var(--vui-color-text-muted);
+}
