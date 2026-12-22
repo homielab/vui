@@ -1630,7 +1630,7 @@
       "title": "VUI helpers",
       "description": "cx() and the theme helpers: THEME_INIT_SCRIPT, getTheme, setTheme.",
       "dependencies": [
-        "@homielab/vui@^0.7.0"
+        "@homielab/vui@^0.8.0"
       ],
       "files": [
         {
