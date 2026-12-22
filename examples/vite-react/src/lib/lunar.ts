@@ -1,7 +1,7 @@
 // The Vietnamese lunar calendar: solar ↔ lunar dates, computed for Vietnam's time
-// zone (UTC+7). Hồ Ngọc Đức's published algorithm (astronomical new moons and
-// solar terms, after Jean Meeus), no dependencies.
-// https://www.informatik.uni-leipzig.de/~duc/amlich/calrules.html
+// zone: UTC+7 from 1968, UTC+8 before (see `timeZone`). Hồ Ngọc Đức's published
+// algorithm (astronomical new moons and solar terms, after Jean Meeus), no
+// dependencies. https://www.xemamlich.uhm.vn/calrules.html
 
 /** A day of the Gregorian calendar; `month` is 1–12. */
 export interface SolarDate {
@@ -18,7 +18,14 @@ export interface LunarDate {
   leap: boolean
 }
 
-const TIME_ZONE = 7
+// Vietnam's calendar has been reckoned at UTC+7 since 1 January 1968 (Julian day
+// 2439857). Before that it followed the one computed for UTC+8, so a new moon
+// between 23:00 and midnight Hanoi time began the month a day later than UTC+7
+// gives: Tết 1965 was 2 February. Checked against the year tables Hồ Ngọc Đức
+// publishes (1900–1967: all but 5 months agree; four of those predate 1929).
+// The South kept UTC+8 until 1975; like those tables, this follows the North.
+const UTC7_FROM = 2439857
+const timeZone = (day: number) => (day < UTC7_FROM ? 8 : 7)
 const MONTH = 29.530588853
 const EPOCH = 2415021.076998695
 const DR = Math.PI / 180
@@ -71,26 +78,32 @@ function newMoon(k: number) {
   return jd + c - deltaT
 }
 
-/** The sun's longitude (radians, 0–2π) at a Julian day. */
-function sunLongitude(jdn: number) {
+/**
+ * The sun's longitude (radians, 0–2π) at a Julian day. `apparent` adds nutation and
+ * aberration (about 12 minutes later): the 24 terms use it, as printed calendars do;
+ * the months keep the geometric longitude of the published rules.
+ */
+function sunLongitude(jdn: number, apparent = false) {
   const t = (jdn - 2451545.0) / 36525
   const t2 = t * t
   const m = 357.5291 + 35999.0503 * t - 0.0001559 * t2 - 0.00000048 * t * t2
   const l0 = 280.46645 + 36000.76983 * t + 0.0003032 * t2
   let dl = (1.9146 - 0.004817 * t - 0.000014 * t2) * Math.sin(DR * m)
   dl += (0.019993 - 0.000101 * t) * Math.sin(DR * 2 * m) + 0.00029 * Math.sin(DR * 3 * m)
-  const l = (l0 + dl) * DR
+  const correction = apparent ? 0.00569 + 0.00478 * Math.sin((125.04 - 1934.136 * t) * DR) : 0
+  const l = (l0 + dl - correction) * DR
   return l - 2 * Math.PI * int(l / (2 * Math.PI))
 }
 
 /** Which of the 12 major solar terms (0–11) a local day falls in. */
 function solarTerm(dayNumber: number) {
-  return int((sunLongitude(dayNumber - 0.5 - TIME_ZONE / 24) / Math.PI) * 6)
+  return int((sunLongitude(dayNumber - 0.5 - timeZone(dayNumber) / 24) / Math.PI) * 6)
 }
 
 /** The local day on which the k-th new moon falls. */
 function newMoonDay(k: number) {
-  return int(newMoon(k) + 0.5 + TIME_ZONE / 24)
+  const jd = newMoon(k) + 0.5
+  return int(jd + timeZone(jd + 7 / 24) / 24)
 }
 
 /** First day of the 11th lunar month (the one holding the winter solstice) of a year. */
@@ -242,12 +255,13 @@ export interface SolarTerm {
 
 /**
  * The solar term that begins on a day (Vietnam's time), or null on the other days:
- * 22 December 2026 → Đông chí. The sun's position is approximate (within minutes), so a term
- * that begins right at midnight may land a day off the printed calendar.
+ * 22 December 2026 → Đông chí. The sun's position is approximate (within a quarter of an hour
+ * of the published times), so a term that begins right at midnight may land a day off the
+ * printed calendar.
  */
 export function solarTermOn(date: SolarDate): SolarTerm | null {
   const jd = julianDay(date)
-  const at = (day: number) => int((sunLongitude(day - 0.5 - TIME_ZONE / 24) / Math.PI) * 12)
+  const at = (day: number) => int((sunLongitude(day - 0.5 - timeZone(day) / 24, true) / Math.PI) * 12)
   const index = at(jd + 1)
   if (index === at(jd)) return null
   return { index, name: TERMS[index][0], en: TERMS[index][1] }

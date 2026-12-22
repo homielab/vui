@@ -2,8 +2,9 @@
 // anniversary on the wrong date), so these dates are checked against the
 // published Vietnamese calendar.
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import test from 'node:test'
-import { fromLunar, lunarMonthName, lunarYearName, toLunar } from '../../registry/vui/lib/lunar.ts'
+import { fromLunar, julianDay, fromJulianDay, lunarMonthName, lunarYearName, toLunar } from '../../registry/vui/lib/lunar.ts'
 
 const solar = (s) => {
   const [year, month, day] = s.split('-').map(Number)
@@ -93,4 +94,38 @@ test('names: can chi years and lunar months', () => {
   assert.equal(lunarYearName(1945), 'Ất Dậu')
   assert.equal(lunarMonthName(1), 'Giêng')
   assert.equal(lunarMonthName(12), 'Chạp')
+})
+
+// Before 1968 Vietnam's calendar was the one computed for UTC+8. These months begin a day
+// later than UTC+7 gives; the dates are those of Hồ Ngọc Đức's published year tables
+// (amlich-hnd.js, 1900–1999), which follow the calendar in use at the time.
+test('months before 1968 begin on the days of the published tables (UTC+8)', () => {
+  // first day of a lunar month → [lunar year, month, leap]
+  const firsts = {
+    '1903-01-29': [1903, 1], '1905-11-27': [1905, 11], '1908-06-29': [1908, 6], '1911-01-01': [1910, 12],
+    '1916-04-03': [1916, 3], '1917-03-23': [1917, 2, true], '1917-04-21': [1917, 3], '1922-06-25': [1922, 5, true],
+    '1922-07-24': [1922, 6], '1933-07-23': [1933, 6], '1933-11-18': [1933, 10], '1935-02-04': [1935, 1],
+    '1937-01-13': [1936, 12], '1938-08-25': [1938, 7, true], '1938-09-24': [1938, 8], '1939-04-20': [1939, 3],
+    '1947-03-23': [1947, 2, true], '1950-08-14': [1950, 7], '1951-06-05': [1951, 5], '1953-08-10': [1953, 7],
+    '1956-11-03': [1956, 10], '1957-03-02': [1957, 2], '1957-11-22': [1957, 10], '1961-05-15': [1961, 4],
+    '1964-10-06': [1964, 9], '1965-02-02': [1965, 1], '1967-12-02': [1967, 11],
+  }
+  for (const [date, [year, month, leap = false]] of Object.entries(firsts)) {
+    const lunar = { year, month, day: 1, leap }
+    assert.deepEqual(toLunar(solar(date)), lunar, date)
+    assert.deepEqual(fromLunar(lunar), solar(date), `back to ${date}`)
+  }
+  // UTC+7 from 1 January 1968: Tết Mậu Thân is 29 January (30 January at UTC+8)
+  assert.deepEqual(toLunar(solar('1967-12-31')), { year: 1967, month: 12, day: 1, leap: false })
+  assert.deepEqual(toLunar(solar('1968-01-29')), { year: 1968, month: 1, day: 1, leap: false })
+})
+
+test('no lunar date from 1968 to 2100 has changed', () => {
+  const hash = createHash('sha256')
+  for (let jd = julianDay(solar('1968-01-01')); jd <= julianDay(solar('2100-12-31')); jd++) {
+    const { year, month, day, leap } = toLunar(fromJulianDay(jd))
+    hash.update(`${year}-${month}-${day}${leap ? 'n' : ''};`)
+  }
+  // Changing this fingerprint moves someone's giỗ or tuổi: only with a published source
+  assert.equal(hash.digest('hex'), '1b629cb43cd8932a254a155d97ad001992bae61df2d51c168086f48e0e65a6ac')
 })

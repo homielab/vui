@@ -50,7 +50,7 @@ ${lichBlocMarkup('2026-12-22', 'en')}
 - The whole sheet is one image: `role="img"` with an `aria-label` that reads the solar date, the holiday, the lunar date, the can chi names and the solar term in one sentence. The words on the sheet are not read a second time.
 - `data-red` on `.vui-lich-bloc` prints the day in cinnabar, for Sundays and holidays. Colour is not the only signal: the weekday line says Sunday, and a holiday has its name right under.
 - Every size follows the sheet's width (`cqi`); a sheet is at most 15rem wide, set `max-inline-size` to change that. Small text never goes under 13px.
-- Lunar dates are reckoned in Vietnam's time (UTC+7). Solar terms come from the sun's position, accurate to a few minutes: a term that begins right at midnight may be a day off the printed calendar.
+- Lunar dates are reckoned in Vietnam's time (UTC+7; UTC+8 before 1968, as the calendar then was). Solar terms come from the sun's apparent longitude, within about 15 minutes of the times the Hong Kong Observatory publishes (2019–2027, every day agrees): a term that begins right at midnight may still be a day off the printed calendar.
 - There are no lucky hours and no good or bad days, and do not add them: no source for them can be checked.
 - For a whole month use [Calendar](/en/components/calendar/); to count down to a day use [Countdown](/en/components/countdown/).
 
