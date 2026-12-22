@@ -1,0 +1,35 @@
+/* @requires _chart */
+  /* Donut chart: the parts of one whole. Each slice has its shape outside the ring, the same one
+     as beside its name in the list. */
+  .vui-chart-ring {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--vui-space-4) var(--vui-space-5);
+  }
+  .vui-chart-ring > .vui-chart-svg {
+    flex: none;
+  }
+  .vui-chart-ring > .vui-chart-legend {
+    flex: 1 1 10rem;
+    flex-direction: column;
+    max-inline-size: 20rem;
+  }
+  .vui-chart-ring > .vui-chart-legend > li > strong {
+    margin-inline-start: auto;
+    font-variant-numeric: tabular-nums;
+  }
+  .vui-chart-slice {
+    fill: none;
+    stroke: var(--vui-chart-color);
+  }
+  .vui-chart-center {
+    fill: var(--vui-color-text-default);
+    font-weight: var(--vui-font-weight-semibold);
+  }
+
+  @media (forced-colors: active) {
+    .vui-chart-slice {
+      stroke: CanvasText;
+    }
+  }

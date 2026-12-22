@@ -1,0 +1,45 @@
+---
+title: "Donut chart"
+description: "The parts of one whole: a ring with the total in the middle and each part’s name and share beside it, drawn as one SVG without a chart library."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+import { feastChartEn } from '../../../../chart-examples.tsx'
+
+Shows how a total divides: the cost of an anniversary feast, where a fund's money comes from. Names and shares stand right beside the ring, the total in the middle.
+
+<Preview stack code={feastChartEn} />
+
+## Guidelines
+
+- Only when the parts add up to a total that means something, with two to about six parts. To compare parts that are nearly equal, a [Bar chart](/en/components/bar-chart/) reads better.
+- Sort from largest to smallest with "Other" last. Past eight parts the component folds the last ones into "Other"; the data table still lists every part.
+- Each slice has a shape at its outer edge, the same one as beside its name, so it reads without telling colours apart.
+- The middle holds the total; shorten a long one with `centerValue` and put the unit in `centerLabel`.
+- A part cannot be negative: a negative or zero value has no slice and shows 0% in the table.
+- A chart is a `<figure class="vui-chart">`: the name in the `<figcaption>`, one SVG with `role="img"` named by it, then the data table. The table is for screen readers (`vui-sr-only`); `showTable` shows it to everyone.
+- The name says what is measured, where and when. If there is something to notice, write it in `summary`; without one the component makes a summary for screen readers.
+- The HTML version is a static SVG you can copy: colours come from `data-color` (`1` to `8`), and a slice is one `<circle>` with a `stroke-dasharray`.
+
+## React
+
+```tsx
+import { DonutChart } from '@/components/ui/donut-chart'
+
+<DonutChart
+  title='Cost of the 2024 founder’s day'
+  format='vnd'
+  centerValue='24.6M'
+  centerLabel='đồng'
+  items={[
+    { name: 'Offerings', value: 9_800_000 },
+    { name: 'Feast', value: 8_600_000 },
+    { name: 'Other', value: 3_700_000, color: 8 }
+  ]}
+/>
+```
+
+Install: `npx shadcn add @vui/donut-chart`. See [React](/en/react/).
+
+<PropsTable name="donut-chart" lang="en" />

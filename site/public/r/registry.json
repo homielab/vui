@@ -558,6 +558,24 @@
       ]
     },
     {
+      "name": "chart",
+      "type": "registry:lib",
+      "title": "Chart parts",
+      "description": "What the charts share: scales, number formats, text fitting, the frame with legend and data table.",
+      "files": [
+        {
+          "path": "registry/vui/lib/chart.tsx",
+          "type": "registry:lib"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib",
+        "@vui/vi",
+        "@vui/locale",
+        "@vui/table"
+      ]
+    },
+    {
       "name": "use-validity",
       "type": "registry:lib",
       "title": "Form validation hook",
@@ -1520,6 +1538,72 @@
       ]
     },
     {
+      "name": "bar-chart",
+      "type": "registry:ui",
+      "title": "Bar chart",
+      "description": "Amounts side by side, upright or lying down, one series or a group; one SVG with a data table, no chart library.",
+      "files": [
+        {
+          "path": "registry/vui/ui/bar-chart.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/chart",
+        "@vui/locale"
+      ]
+    },
+    {
+      "name": "line-chart",
+      "type": "registry:ui",
+      "title": "Line chart",
+      "description": "One to four series over time, each with its own dashes and its name at the end; the area under them on request.",
+      "files": [
+        {
+          "path": "registry/vui/ui/line-chart.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/chart",
+        "@vui/locale"
+      ]
+    },
+    {
+      "name": "donut-chart",
+      "type": "registry:ui",
+      "title": "Donut chart",
+      "description": "The parts of one whole as a ring, with names and shares beside it and the total in the middle.",
+      "files": [
+        {
+          "path": "registry/vui/ui/donut-chart.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/chart",
+        "@vui/locale",
+        "@vui/vi"
+      ]
+    },
+    {
+      "name": "sparkline",
+      "type": "registry:ui",
+      "title": "Sparkline",
+      "description": "A line the size of a word, for a figure or a table cell; read out as a summary and the numbers.",
+      "files": [
+        {
+          "path": "registry/vui/ui/sparkline.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib",
+        "@vui/chart",
+        "@vui/locale"
+      ]
+    },
+    {
       "name": "list",
       "type": "registry:ui",
       "title": "List",
@@ -1811,7 +1895,7 @@
       "name": "dashboard",
       "type": "registry:block",
       "title": "Dashboard screen",
-      "description": "An overview: a row of figures, the latest entries in a table and a timeline of what happened.",
+      "description": "An overview: a row of figures, a column chart, the latest entries in a table and a timeline of what happened.",
       "files": [
         {
           "path": "registry/vui/blocks/dashboard.tsx",
@@ -1819,6 +1903,7 @@
         }
       ],
       "registryDependencies": [
+        "@vui/bar-chart",
         "@vui/button",
         "@vui/link",
         "@vui/stat",

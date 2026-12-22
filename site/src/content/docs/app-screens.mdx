@@ -17,7 +17,7 @@ Ba màn hình cho phần bên trong của một app, ghép từ Stat, Table, Tim
 
 ## Tổng quan
 
-Stat cho bốn con số, bảng năm khoản thu gần nhất (mật độ gọn) và Timeline việc đã làm, đang làm, sắp tới. Hai cột xuống thành một khi hẹp. Điểm nhấn duy nhất là nút "Ghi khoản thu".
+Stat cho bốn con số, [BarChart](/components/bar-chart/) thu chi sáu tháng, bảng năm khoản thu gần nhất (mật độ gọn) và Timeline việc đã làm, đang làm, sắp tới. Hai cột xuống thành một khi hẹp. Điểm nhấn duy nhất là nút "Ghi khoản thu".
 
 <Preview wide stack code={dashboard} />
 
@@ -29,6 +29,7 @@ import { Dashboard } from '@/components/dashboard'
 <Dashboard
   title='Quỹ đình làng Phú Mỹ'
   stats={[{ label: 'Quỹ hiện có', value: '128,4 triệu ₫', trend: 'up', change: '8%' }]}
+  chart={{ title: 'Thu chi 6 tháng qua', format: 'vnd', labels: months, series: [{ name: 'Thu', values: income }, { name: 'Chi', values: spending }] }}
   entries={latest}
   activity={events}
   entriesHref='/quy/khoan-thu'

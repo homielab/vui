@@ -1,0 +1,60 @@
+---
+title: "Bar chart"
+description: "Compare amounts with columns or horizontal bars, one series or a group, drawn as one SVG without a chart library."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+import ReactDemo from '../../../../components/ReactDemo.astro'
+import BarChartDemo from '../../../../demos/en/bar-chart.tsx'
+import { hamletsChartEn, viewsChartEn } from '../../../../chart-examples.tsx'
+
+Compare amounts side by side: quarters, hamlets, family branches. Bars are always measured from zero, so a bar twice as tall means twice as many.
+
+<ReactDemo name="bar-chart">
+  <BarChartDemo client:visible />
+</ReactDemo>
+
+## Plain HTML
+
+A group of three series:
+
+<Preview stack code={viewsChartEn} />
+
+Long names go horizontal, with the value at the end of each bar:
+
+<Preview stack code={hamletsChartEn} />
+
+## Guidelines
+
+- Many items or long names: `orientation='horizontal'`. Upright, long names break between words; when it is too narrow only every second or third is written, and the data table still has them all.
+- Sort in an order that means something: keep time as it is, put the rest from largest to smallest.
+- In a group each series has its own colour and its own shape at the end of the bar, the same as in the legend, so it reads without telling colours apart. Past four series, split it into several charts.
+- Negative values go to the other side of the zero line. A `null` leaves its place empty.
+- `showValues` writes the number on each bar, good for a few bars; a number that does not fit is left out.
+- A chart is a `<figure class="vui-chart">`: the name in the `<figcaption>`, one SVG with `role="img"` named by it, then the data table. The table is for screen readers (`vui-sr-only`); `showTable` shows it to everyone.
+- The name says what is measured, where and when. If there is something to notice, write it in `summary`; without one the component makes a summary for screen readers.
+- The HTML version is a static SVG you can copy: colours come from `data-color` (`1` to `8`, `seq-1` to `seq-5`), and text keeps its size while the SVG shows at its own width. The React version measures its place and redraws to fit.
+
+## React
+
+```tsx
+import { BarChart } from '@/components/ui/bar-chart'
+
+<BarChart
+  title='Family book views per quarter, 2024'
+  labels={['Q1', 'Q2', 'Q3', 'Q4']}
+  series={[
+    { name: 'Eldest branch', values: [120, 150, 90, 210] },
+    { name: 'Second branch', values: [80, 110, 70, 160] }
+  ]}
+/>
+<BarChart orientation='horizontal' showValues title='Gifts by hamlet' format='vnd' labels={hamlets} series={[{ name: 'Gifts', values: amounts }]} />
+```
+
+- `format`: `'number'` (default), `'vnd'` (đồng, shortened on the axis) or your own function. `formatTick` changes only the axis. Numbers are written the Vietnamese way (`1.234,5`) unless the app is wrapped in [`VuiProvider locale='en'`](/en/react/#language).
+- Colours follow the order of the series: `chart-1`, `chart-2`…; set `color` on a series to keep its colour while others are hidden. See [Chart colours](/en/chart-colors/).
+
+Install: `npx shadcn add @vui/bar-chart`. See [React](/en/react/).
+
+<PropsTable name="bar-chart" lang="en" />

@@ -2,6 +2,7 @@
 
 import { useId, type ComponentProps } from 'react'
 
+import { BarChart, type BarChartProps } from '@/registry/vui/ui/bar-chart'
 import { Button } from '@/registry/vui/ui/button'
 import { Link } from '@/registry/vui/ui/link'
 import { Stat, Stats, type StatProps } from '@/registry/vui/ui/stat'
@@ -50,6 +51,18 @@ const ACTIVITY: FundActivity[] = [
   { id: '4', time: '27/1', dateTime: '2027-01-27', title: 'Lễ khao vọng đầu xuân', description: 'Mời các cụ từ 70 tuổi trở lên.' }
 ]
 
+const FUNDS: BarChartProps = {
+  title: 'Thu chi 6 tháng qua',
+  format: 'vnd',
+  height: 220,
+  labelHeading: 'Tháng',
+  labels: ['Tháng 7', 'Tháng 8', 'Tháng 9', 'Tháng 10', 'Tháng 11', 'Tháng 12'],
+  series: [
+    { name: 'Thu', values: [9_400_000, 12_100_000, 7_800_000, 10_500_000, 16_300_000, 18_200_000] },
+    { name: 'Chi', values: [5_200_000, 8_700_000, 4_100_000, 13_600_000, 7_900_000, 6_500_000] }
+  ]
+}
+
 const money = (amount: number) => `${new Intl.NumberFormat('vi-VN').format(amount)} ₫`
 
 const h1 = {
@@ -71,6 +84,8 @@ export interface DashboardProps extends Omit<ComponentProps<'section'>, 'title'>
   /** A line under the title: what the figures cover. */
   description?: string
   stats?: StatProps[]
+  /** The columns under the figures; null leaves them out. */
+  chart?: BarChartProps | null
   /** The latest entries, newest first; only these are shown. */
   entries?: FundEntry[]
   activity?: FundActivity[]
@@ -79,11 +94,12 @@ export interface DashboardProps extends Omit<ComponentProps<'section'>, 'title'>
   onAdd?: () => void
 }
 
-/** An overview screen: title and one primary button, a row of Stat, the latest entries in a Table and a Timeline of what happened. */
+/** An overview screen: title and one primary button, a row of Stat, a BarChart, the latest entries in a Table and a Timeline of what happened. */
 export function Dashboard({
   title = 'Quỹ đình làng Phú Mỹ',
   description = 'Năm 2026, số liệu đến sáng nay.',
   stats = STATS,
+  chart = FUNDS,
   entries = ENTRIES,
   activity = ACTIVITY,
   entriesHref = '#khoan-thu',
@@ -110,6 +126,7 @@ export function Dashboard({
           <Stat key={String(stat.label)} {...stat} />
         ))}
       </Stats>
+      {chart && <BarChart {...chart} />}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 22rem), 1fr))', alignItems: 'start', gap: 'var(--vui-space-5)' }}>
         <section aria-labelledby={entriesId} style={{ display: 'grid', gap: 'var(--vui-space-3)', minInlineSize: 0 }}>
           <h2 id={entriesId} style={h2}>

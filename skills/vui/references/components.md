@@ -2422,6 +2422,30 @@ import { Stat, Stats } from '@/components/ui/stat'
 
 - `Stat`: `label`, `value`, `description`, `icon`, `trend`, `change`, `trendText` (default Vietnamese "Tăng" / "Giảm" / "Không đổi"). Outside `Stats` it renders its own `<dl>`. `Stats` takes `orientation`.
 
+## Charts: BarChart, LineChart, DonutChart, Sparkline
+
+One SVG each on the `chart-*` tokens, no chart library. A name, a summary and a data table (for screen readers, or shown with `showTable`) are built in; series differ by shape or dashes as well as colour. For other chart types use a library with the colours from `tokens.js`.
+
+React (`npx shadcn add @vui/bar-chart @vui/line-chart @vui/donut-chart @vui/sparkline`):
+
+```tsx
+import { BarChart } from '@/components/ui/bar-chart'
+import { DonutChart } from '@/components/ui/donut-chart'
+import { LineChart } from '@/components/ui/line-chart'
+import { Sparkline } from '@/components/ui/sparkline'
+
+<BarChart title='Thu chi 6 tháng qua' format='vnd' labels={months} series={[{ name: 'Thu', values: income }, { name: 'Chi', values: spending }]} />
+<BarChart orientation='horizontal' showValues title='Đóng góp theo xóm' labels={hamlets} series={[{ name: 'Đóng góp', values }]} />
+<LineChart area title='Khách theo tuần' labels={weeks} series={[{ name: 'Khách', values: [180, null, 210] }]} />
+<DonutChart title='Chi phí giỗ tổ' format='vnd' centerValue='24,6 tr' centerLabel='đồng' items={[{ name: 'Lễ vật', value: 9_800_000 }]} />
+<Sparkline label='Lượt xem 8 tuần qua' values={[31, 34, 30, 38]} />
+```
+
+- Compare amounts → BarChart (horizontal for long names); change over time → LineChart (1 to 4 series); parts of one total → DonutChart (2 to 6 parts); the trend beside a written figure → Sparkline.
+- `format`: `'number'` (1.234,5), `'vnd'` (1.234.500 ₫; "1,2 tr" on the axis) or a function. `null` in `values` is a gap. `summary` says what to notice.
+- Colours follow the order of the series; set `color` (1 to 8, or `'seq-1'` to `'seq-5'`) on a series to keep its colour when others hide. Never two axes in one chart.
+- Plain HTML: `<figure class="vui-chart">` with `<figcaption><span class="vui-chart-title">`, an SVG `role="img"` whose groups carry `data-color="1"` (marks `.vui-chart-bar`, `.vui-chart-line[data-dash]`, `.vui-chart-slice`), and a table in `.vui-sr-only`. Copy a full sample from the docs page.
+
 ## VietQR
 
 A bank transfer as a VietQR code (NAPAS / EMVCo), made in the browser. The code is for banking apps; the rows under it are for people (someone on their own phone cannot scan their own screen) and the `aria-label` for screen readers.

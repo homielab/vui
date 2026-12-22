@@ -11,6 +11,7 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 - A Tết card maker on the docs site: type a greeting and your name, choose a card, download the picture.
 - React components speak English: wrap your app in `<VuiProvider locale='en'>` and the calendar, form fields, error messages, pagination and tables use English words.
 - Three commerce blocks: `bank-transfer` (VietQR with copy buttons and a time limit), `shipping-address` and `invoice`, which prints on A4.
+- Charts without a chart library: `BarChart`, `LineChart`, `DonutChart` and `Sparkline`, each with a data table for screen readers. The `dashboard` block has one.
 
 ## 0.9.0 - 2026-12-22
 

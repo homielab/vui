@@ -1,0 +1,117 @@
+/* @requires table */
+  /* What every chart shares. data-color ("1" to "8", "seq-1" to "seq-5") on a group picks the
+     token; text keeps the text colours. Axes and grid stay quiet: the data is what stands out. */
+  .vui-chart {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--vui-space-3);
+    min-inline-size: 0;
+    inline-size: 100%;
+    margin: 0;
+  }
+  .vui-chart > figcaption {
+    display: grid;
+    gap: var(--vui-space-1);
+  }
+  .vui-chart-title {
+    font-weight: var(--vui-font-weight-semibold);
+  }
+  .vui-chart-summary,
+  .vui-chart-empty {
+    margin: 0;
+    color: var(--vui-color-text-muted);
+    font-size: var(--vui-font-size-small);
+  }
+  .vui-chart-empty {
+    padding: var(--vui-space-6) var(--vui-space-4);
+    border: 1px dashed var(--vui-color-border-strong);
+    border-radius: var(--vui-radius-md);
+    text-align: center;
+  }
+  .vui-chart-svg {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+    overflow: visible;
+    direction: ltr;
+    font-family: var(--vui-font-family-sans);
+    font-variant-numeric: tabular-nums;
+  }
+  .vui-chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--vui-space-1) var(--vui-space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--vui-font-size-small);
+  }
+  .vui-chart-legend > li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--vui-space-2);
+    margin: 0;
+  }
+  .vui-chart-key {
+    flex: none;
+    overflow: visible;
+  }
+  :where(.vui-chart, .vui-sparkline) [data-color='1'] { --vui-chart-color: var(--vui-color-chart-1); }
+  :where(.vui-chart, .vui-sparkline) [data-color='2'] { --vui-chart-color: var(--vui-color-chart-2); }
+  :where(.vui-chart, .vui-sparkline) [data-color='3'] { --vui-chart-color: var(--vui-color-chart-3); }
+  :where(.vui-chart, .vui-sparkline) [data-color='4'] { --vui-chart-color: var(--vui-color-chart-4); }
+  :where(.vui-chart, .vui-sparkline) [data-color='5'] { --vui-chart-color: var(--vui-color-chart-5); }
+  :where(.vui-chart, .vui-sparkline) [data-color='6'] { --vui-chart-color: var(--vui-color-chart-6); }
+  :where(.vui-chart, .vui-sparkline) [data-color='7'] { --vui-chart-color: var(--vui-color-chart-7); }
+  :where(.vui-chart, .vui-sparkline) [data-color='8'] { --vui-chart-color: var(--vui-color-chart-8); }
+  :where(.vui-chart, .vui-sparkline) [data-color='seq-1'] { --vui-chart-color: var(--vui-color-chart-seq-1); }
+  :where(.vui-chart, .vui-sparkline) [data-color='seq-2'] { --vui-chart-color: var(--vui-color-chart-seq-2); }
+  :where(.vui-chart, .vui-sparkline) [data-color='seq-3'] { --vui-chart-color: var(--vui-color-chart-seq-3); }
+  :where(.vui-chart, .vui-sparkline) [data-color='seq-4'] { --vui-chart-color: var(--vui-color-chart-seq-4); }
+  :where(.vui-chart, .vui-sparkline) [data-color='seq-5'] { --vui-chart-color: var(--vui-color-chart-seq-5); }
+  .vui-chart-symbol,
+  .vui-chart-point {
+    fill: var(--vui-chart-color);
+  }
+  .vui-chart-line {
+    fill: none;
+    stroke: var(--vui-chart-color);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  .vui-chart-line[data-dash='1'] { stroke-dasharray: 7 5; }
+  .vui-chart-line[data-dash='2'] { stroke-dasharray: 1 5; }
+  .vui-chart-line[data-dash='3'] { stroke-dasharray: 10 5 1 5; }
+  .vui-chart-grid {
+    fill: none;
+    stroke: var(--vui-color-border-default);
+  }
+  .vui-chart-grid[data-zero] {
+    stroke: var(--vui-color-border-strong);
+  }
+  .vui-chart-tick,
+  .vui-chart-label {
+    fill: var(--vui-color-text-muted);
+    font-size: var(--vui-font-size-label);
+  }
+  .vui-chart-label {
+    font-size: var(--vui-font-size-small);
+  }
+
+  @media (forced-colors: active) {
+    .vui-chart-symbol,
+    .vui-chart-point {
+      fill: CanvasText;
+    }
+    .vui-chart-line {
+      stroke: CanvasText;
+    }
+    .vui-chart-grid {
+      stroke: GrayText;
+    }
+    .vui-chart-svg text {
+      fill: CanvasText;
+    }
+  }

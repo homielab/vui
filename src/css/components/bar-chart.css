@@ -1,0 +1,28 @@
+/* @requires _chart */
+  /* Bar chart: amounts side by side from a zero line. The markup is a .vui-chart figure around one
+     SVG; in a group each bar carries the shape of its series past its end, as in the legend. */
+  .vui-chart-bar {
+    fill: var(--vui-chart-color);
+  }
+  .vui-chart-value {
+    fill: var(--vui-color-text-default);
+    font-size: var(--vui-font-size-label);
+    font-weight: var(--vui-font-weight-medium);
+  }
+  /* The whole band answers the pointer: a pale ground and the browser's own tooltip */
+  .vui-chart-band {
+    fill: transparent;
+  }
+  .vui-chart-hit:hover > .vui-chart-band {
+    fill: var(--vui-color-bg-fill);
+  }
+
+  @media (forced-colors: active) {
+    .vui-chart-bar {
+      fill: CanvasText;
+    }
+    .vui-chart-hit:hover > .vui-chart-band {
+      fill: transparent;
+      stroke: Highlight;
+    }
+  }

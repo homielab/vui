@@ -10,6 +10,7 @@ import ts from 'typescript'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const SOURCES = path.join(root, 'registry/vui/ui')
+const LIB = path.join(root, 'registry/vui/lib')
 export const OUTPUT = path.join(root, 'site/src/props.json')
 
 // Generic wrappers that keep the props of their first argument
@@ -35,12 +36,12 @@ const NO_RENDER_BASE_UI = new Set([
   'Tooltip.Provider'
 ])
 
-const text = (node, file) => node.getText(file).replace(/\s+/g, ' ').trim()
+const text = (node) => node.getText().replace(/\s+/g, ' ').trim()
 
 /** The JSDoc comment right above a node, as one line (tags like @default left out). */
-function docOf(node, file) {
+function docOf(node) {
   if (!node) return ''
-  const code = file.getFullText()
+  const code = node.getSourceFile().getFullText()
   const start = node.getFullStart()
   // a comment on the line of the token before it counts as trailing that token
   const ranges = [...(ts.getTrailingCommentRanges(code, start) ?? []), ...(ts.getLeadingCommentRanges(code, start) ?? [])]
@@ -56,8 +57,13 @@ function docOf(node, file) {
     .trim()
 }
 
-/** One component file → [{ name, props, inherits }] in source order. */
-export function propsOfSource(code, fileName = 'component.tsx') {
+const isTypeNode = (node) => ts.isInterfaceDeclaration(node) || ts.isTypeAliasDeclaration(node)
+
+/**
+ * One component file → [{ name, props, inherits }] in source order.
+ * `lib`: module → source, for props types the components share.
+ */
+export function propsOfSource(code, fileName = 'component.tsx', lib = {}) {
   const file = ts.createSourceFile(fileName, code, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
   const types = new Map() // local interfaces and type aliases
   const functions = new Map() // local functions, exported or not
@@ -72,7 +78,12 @@ export function propsOfSource(code, fileName = 'component.tsx') {
       for (const el of node.importClause.namedBindings.elements) {
         imports.set(el.name.text, { module: node.moduleSpecifier.text, name: (el.propertyName ?? el.name).text })
       }
-    } else if (ts.isInterfaceDeclaration(node) || ts.isTypeAliasDeclaration(node)) {
+      const shared = lib[node.moduleSpecifier.text]
+      if (shared) {
+        const source = ts.createSourceFile('lib.tsx', shared, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
+        for (const type of source.statements.filter(isTypeNode)) if (!types.has(type.name.text) && !PASS_THROUGH.has(type.name.text)) types.set(type.name.text, type)
+      }
+    } else if (isTypeNode(node)) {
       types.set(node.name.text, node)
     } else if (ts.isFunctionDeclaration(node) && node.name) {
       functions.set(node.name.text, node)
@@ -90,7 +101,7 @@ export function propsOfSource(code, fileName = 'component.tsx') {
 
   /** `BaseDialog.Root` → { props, inherits: ["Base UI `Dialog.Root`"] }; other outside things by their own text. */
   function outside(expr) {
-    const source = text(expr, file)
+    const source = text(expr)
     const [head, ...rest] = source.split('.')
     const from = imports.get(head)
     if (from?.module.startsWith('@base-ui/react')) {
@@ -142,18 +153,18 @@ export function propsOfSource(code, fileName = 'component.tsx') {
       if (!ts.isPropertySignature(member) && !ts.isMethodSignature(member)) continue
       if (!member.name || (!ts.isIdentifier(member.name) && !ts.isStringLiteral(member.name))) continue
       const type = ts.isMethodSignature(member)
-        ? `(${member.parameters.map((p) => text(p, file)).join(', ')}) => ${member.type ? text(member.type, file) : 'void'}`
+        ? `(${member.parameters.map((p) => text(p)).join(', ')}) => ${member.type ? text(member.type) : 'void'}`
         : member.type
-          ? text(member.type, file)
+          ? text(member.type)
           : 'unknown'
-      props.push({ name: member.name.text, type, required: !member.questionToken, description: docOf(member, file) })
+      props.push({ name: member.name.text, type, required: !member.questionToken, description: docOf(member) })
     }
     return props
   }
 
   /** The props of a component named in `typeof X`. */
   function ofValue(expr, seen) {
-    const name = text(expr, file)
+    const name = text(expr)
     if (functions.has(name)) return ofFunction(functions.get(name), seen)
     if (aliases.has(name)) return ofValue(aliases.get(name), seen)
     return outside(expr)
@@ -166,11 +177,11 @@ export function propsOfSource(code, fileName = 'component.tsx') {
     if (ts.isIntersectionTypeNode(node)) return merge(node.types.map((t) => resolve(t, seen)))
     if (ts.isUnionTypeNode(node)) return merge(node.types.map((t) => resolve(t, seen)), true)
     if (ts.isInterfaceDeclaration(node)) {
-      const parents = (node.heritageClauses ?? []).flatMap((clause) => clause.types).map((t) => reference(text(t.expression, file), t.typeArguments ?? [], t, seen))
+      const parents = (node.heritageClauses ?? []).flatMap((clause) => clause.types).map((t) => reference(text(t.expression), t.typeArguments ?? [], t, seen))
       return merge([...parents, { props: members(node.members), inherits: [] }])
     }
     if (ts.isTypeAliasDeclaration(node)) return resolve(node.type, seen)
-    if (ts.isTypeReferenceNode(node)) return reference(text(node.typeName, file), node.typeArguments ?? [], node, seen)
+    if (ts.isTypeReferenceNode(node)) return reference(text(node.typeName), node.typeArguments ?? [], node, seen)
     return empty()
   }
 
@@ -203,7 +214,7 @@ export function propsOfSource(code, fileName = 'component.tsx') {
         inherits: [`Base UI \`${part}\``]
       }
     }
-    return { props: [], inherits: [`\`${text(node, file)}\``] }
+    return { props: [], inherits: [`\`${text(node)}\``] }
   }
 
   function ofFunction(fn, seen = new Set()) {
@@ -214,8 +225,8 @@ export function propsOfSource(code, fileName = 'component.tsx') {
       for (const el of param.name.elements) {
         if (!el.initializer || el.dotDotDotToken) continue
         const key = el.propertyName ?? el.name
-        const prop = out.props.find((p) => p.name === (ts.isStringLiteral(key) ? key.text : text(key, file)))
-        if (prop) prop.default = text(el.initializer, file)
+        const prop = out.props.find((p) => p.name === (ts.isStringLiteral(key) ? key.text : text(key)))
+        if (prop) prop.default = text(el.initializer)
       }
     }
     return out
@@ -231,8 +242,10 @@ export function propsOfSource(code, fileName = 'component.tsx') {
 /** Every component file → { 'tabs': [...], … }, keyed like the docs pages. */
 export async function buildProps() {
   const out = {}
+  const lib = {}
+  for (const name of await readdir(LIB)) lib[`@/registry/vui/lib/${name.replace(/\.tsx?$/, '')}`] = await readFile(path.join(LIB, name), 'utf8')
   for (const name of (await readdir(SOURCES)).filter((f) => f.endsWith('.tsx')).sort()) {
-    out[name.replace(/\.tsx$/, '')] = propsOfSource(await readFile(path.join(SOURCES, name), 'utf8'), name)
+    out[name.replace(/\.tsx$/, '')] = propsOfSource(await readFile(path.join(SOURCES, name), 'utf8'), name, lib)
   }
   return out
 }

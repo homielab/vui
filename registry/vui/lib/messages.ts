@@ -112,3 +112,38 @@ export const tableText = {
     selectAll: 'Select all'
   }
 }
+
+type ChartPoint = { name: string; label: string }
+
+export const chartText = {
+  vi: {
+    empty: 'Chưa có số liệu',
+    table: 'Bảng số liệu',
+    heading: 'Mục',
+    value: 'Giá trị',
+    share: 'Tỉ lệ',
+    other: 'Khác',
+    units: [[1e9, '\u00a0tỷ'], [1e6, '\u00a0tr'], [1e3, '\u00a0nghìn']] as [number, string][],
+    extremes: (high: ChartPoint, highValue: string, low: ChartPoint, lowValue: string) =>
+      `Cao nhất: ${high.name}, ${high.label}, ${highValue}. Thấp nhất: ${low.name}, ${low.label}, ${lowValue}.`,
+    trend: (name: string, first: string, last: string, low: string, high: string) =>
+      `${name}: từ ${first} đến ${last}, thấp nhất ${low}, cao nhất ${high}.`,
+    parts: (total: string, name: string, share: string) => `Tổng ${total}. Lớn nhất: ${name}, ${share}.`,
+    line: (first: string, last: string, low: string, high: string) => `từ ${first} đến ${last}, thấp nhất ${low}, cao nhất ${high}. Số liệu:`
+  },
+  en: {
+    empty: 'No data yet',
+    table: 'Data table',
+    heading: 'Item',
+    value: 'Value',
+    share: 'Share',
+    other: 'Other',
+    units: [[1e9, 'B'], [1e6, 'M'], [1e3, 'K']] as [number, string][],
+    extremes: (high: ChartPoint, highValue: string, low: ChartPoint, lowValue: string) =>
+      `Highest: ${high.name}, ${high.label}, ${highValue}. Lowest: ${low.name}, ${low.label}, ${lowValue}.`,
+    trend: (name: string, first: string, last: string, low: string, high: string) =>
+      `${name}: from ${first} to ${last}, lowest ${low}, highest ${high}.`,
+    parts: (total: string, name: string, share: string) => `Total ${total}. Largest: ${name}, ${share}.`,
+    line: (first: string, last: string, low: string, high: string) => `from ${first} to ${last}, lowest ${low}, highest ${high}. Data:`
+  }
+}

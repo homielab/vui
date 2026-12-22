@@ -1,0 +1,60 @@
+---
+title: "Biểu đồ cột"
+description: "So sánh số lượng bằng cột đứng hoặc thanh ngang, một chuỗi hay một nhóm, vẽ bằng một SVG không cần thư viện."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+import ReactDemo from '../../../components/ReactDemo.astro'
+import BarChartDemo from '../../../demos/bar-chart.tsx'
+import { hamletsChart, viewsChart } from '../../../chart-examples.tsx'
+
+So sánh các số lượng cạnh nhau: từng quý, từng xóm, từng chi. Cột luôn đo từ số 0 nên cột cao gấp đôi là nhiều gấp đôi.
+
+<ReactDemo name="bar-chart">
+  <BarChartDemo client:visible />
+</ReactDemo>
+
+## HTML thuần
+
+Nhóm ba chuỗi:
+
+<Preview stack code={viewsChart} />
+
+Tên dài thì nằm ngang, ghi số ở đầu thanh:
+
+<Preview stack code={hamletsChart} />
+
+## Hướng dẫn
+
+- Nhiều mục hoặc tên dài: `orientation='horizontal'`. Khi đứng, tên dài xuống hàng giữa các từ; hẹp quá thì chỉ ghi cách quãng, bảng số liệu vẫn đủ.
+- Sắp theo thứ tự có nghĩa: thời gian giữ nguyên, còn lại xếp từ lớn tới nhỏ.
+- Trong nhóm, mỗi chuỗi có màu và hình riêng ở đầu cột, giống trong chú giải, nên không phân biệt màu vẫn đọc được. Trên bốn chuỗi thì nên tách thành nhiều biểu đồ.
+- Số âm vẽ về phía bên kia của vạch 0. Giá trị `null` để trống chỗ.
+- `showValues` ghi số lên từng cột, hợp khi ít cột; số không vừa thì không ghi.
+- Biểu đồ là `<figure class="vui-chart">`: tên trong `<figcaption>`, hình là một SVG `role="img"` lấy tên từ đó, rồi bảng số liệu. Bảng chỉ dành cho trình đọc màn hình (`vui-sr-only`); `showTable` hiện nó cho mọi người.
+- Tên nói rõ đo gì, ở đâu, khi nào. Có điều muốn người đọc thấy thì viết ra trong `summary`; không viết thì component tự tóm tắt cho trình đọc màn hình.
+- Bản HTML là SVG tĩnh, chép được: màu theo `data-color` (`1` đến `8`, `seq-1` đến `seq-5`), chữ giữ cỡ khi SVG hiện đúng bề rộng của nó. Bản React đo chỗ đứng rồi vẽ lại cho vừa.
+
+## React
+
+```tsx
+import { BarChart } from '@/components/ui/bar-chart'
+
+<BarChart
+  title='Lượt xem gia phả theo quý, năm 2024'
+  labels={['Q1', 'Q2', 'Q3', 'Q4']}
+  series={[
+    { name: 'Chi trưởng', values: [120, 150, 90, 210] },
+    { name: 'Chi thứ', values: [80, 110, 70, 160] }
+  ]}
+/>
+<BarChart orientation='horizontal' showValues title='Đóng góp theo xóm' format='vnd' labels={xom} series={[{ name: 'Đóng góp', values: tien }]} />
+```
+
+- `format`: `'number'` (mặc định, `1.234,5`), `'vnd'` (`1.234.500 ₫`, trên trục viết gọn `1,2 tr`) hoặc hàm của bạn. `formatTick` đổi riêng số trên trục.
+- Màu theo thứ tự chuỗi: `chart-1`, `chart-2`…; `color` trong một chuỗi để giữ màu của nó khi các chuỗi khác ẩn đi. Xem [Màu biểu đồ](/chart-colors/).
+
+Cài: `npx shadcn add @vui/bar-chart`. Xem [React](/react/).
+
+<PropsTable name="bar-chart" />

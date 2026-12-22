@@ -336,6 +336,93 @@
    ]
   }
  ],
+ "bar-chart": [
+  {
+   "name": "BarChart",
+   "props": [
+    {
+     "name": "title",
+     "type": "ReactNode",
+     "required": true,
+     "description": "The name of the chart: what is measured, where, when."
+    },
+    {
+     "name": "summary",
+     "type": "ReactNode",
+     "required": false,
+     "description": "One or two sentences on what the chart shows, under the title. Without it a summary for screen readers is made from the data."
+    },
+    {
+     "name": "showTable",
+     "type": "boolean",
+     "required": false,
+     "description": "Shows the data table under the chart; otherwise only screen readers get it."
+    },
+    {
+     "name": "format",
+     "type": "ChartFormat",
+     "required": false,
+     "description": "How values are written: 'number' (1.234,5), 'vnd' (1.234.500 ₫, shorter on the axis) or your own function.",
+     "default": "'number'"
+    },
+    {
+     "name": "labels",
+     "type": "readonly string[]",
+     "required": true,
+     "description": "The categories or points in time, in order."
+    },
+    {
+     "name": "series",
+     "type": "readonly ChartSeries[]",
+     "required": true,
+     "description": "The rows of numbers: { name, values, color? }, one value per label; null leaves a gap."
+    },
+    {
+     "name": "width",
+     "type": "number",
+     "required": false,
+     "description": "Width the drawing starts with, in px, until the page measures its place: for server rendering and copied SVG.",
+     "default": "480"
+    },
+    {
+     "name": "formatTick",
+     "type": "(value: number) => string",
+     "required": false,
+     "description": "Numbers on the axis; defaults to `format`, shortened for 'vnd'."
+    },
+    {
+     "name": "labelHeading",
+     "type": "string",
+     "required": false,
+     "description": "The heading of the first table column: \"Quý\", \"Tháng\"."
+    },
+    {
+     "name": "orientation",
+     "type": "'vertical' | 'horizontal'",
+     "required": false,
+     "description": "'horizontal' for long names or many of them: each name gets its own row.",
+     "default": "'vertical'"
+    },
+    {
+     "name": "showValues",
+     "type": "boolean",
+     "required": false,
+     "description": "Writes each value at the end of its bar, where it fits.",
+     "default": "false"
+    },
+    {
+     "name": "height",
+     "type": "number",
+     "required": false,
+     "description": "Height of the drawing in px when vertical; horizontal bars take what their rows need.",
+     "default": "240"
+    }
+   ],
+   "inherits": [
+    "`<figure>`"
+   ]
+  }
+ ],
  "breadcrumb": [
   {
    "name": "Breadcrumb",
@@ -1595,6 +1682,72 @@
    ]
   }
  ],
+ "donut-chart": [
+  {
+   "name": "DonutChart",
+   "props": [
+    {
+     "name": "title",
+     "type": "ReactNode",
+     "required": true,
+     "description": "The name of the chart: what is measured, where, when."
+    },
+    {
+     "name": "summary",
+     "type": "ReactNode",
+     "required": false,
+     "description": "One or two sentences on what the chart shows, under the title. Without it a summary for screen readers is made from the data."
+    },
+    {
+     "name": "showTable",
+     "type": "boolean",
+     "required": false,
+     "description": "Shows the data table under the chart; otherwise only screen readers get it."
+    },
+    {
+     "name": "format",
+     "type": "ChartFormat",
+     "required": false,
+     "description": "How values are written: 'number' (1.234,5), 'vnd' (1.234.500 ₫, shorter on the axis) or your own function.",
+     "default": "'number'"
+    },
+    {
+     "name": "items",
+     "type": "readonly DonutChartItem[]",
+     "required": true,
+     "description": "The parts, largest first. Past eight, the last ones are drawn as one slice \"Khác\" (\"Other\")."
+    },
+    {
+     "name": "centerValue",
+     "type": "string",
+     "required": false,
+     "description": "The big text in the middle; defaults to the total."
+    },
+    {
+     "name": "centerLabel",
+     "type": "string",
+     "required": false,
+     "description": "A small line under it, e.g. \"đồng\"."
+    },
+    {
+     "name": "labelHeading",
+     "type": "string",
+     "required": false,
+     "description": "The heading of the first table column."
+    },
+    {
+     "name": "size",
+     "type": "number",
+     "required": false,
+     "description": "Width of the ring in px.",
+     "default": "176"
+    }
+   ],
+   "inherits": [
+    "`<figure>`"
+   ]
+  }
+ ],
  "drawer": [
   {
    "name": "Drawer",
@@ -2561,6 +2714,93 @@
    ],
    "inherits": [
     "`<div>`"
+   ]
+  }
+ ],
+ "line-chart": [
+  {
+   "name": "LineChart",
+   "props": [
+    {
+     "name": "title",
+     "type": "ReactNode",
+     "required": true,
+     "description": "The name of the chart: what is measured, where, when."
+    },
+    {
+     "name": "summary",
+     "type": "ReactNode",
+     "required": false,
+     "description": "One or two sentences on what the chart shows, under the title. Without it a summary for screen readers is made from the data."
+    },
+    {
+     "name": "showTable",
+     "type": "boolean",
+     "required": false,
+     "description": "Shows the data table under the chart; otherwise only screen readers get it."
+    },
+    {
+     "name": "format",
+     "type": "ChartFormat",
+     "required": false,
+     "description": "How values are written: 'number' (1.234,5), 'vnd' (1.234.500 ₫, shorter on the axis) or your own function.",
+     "default": "'number'"
+    },
+    {
+     "name": "labels",
+     "type": "readonly string[]",
+     "required": true,
+     "description": "The categories or points in time, in order."
+    },
+    {
+     "name": "series",
+     "type": "readonly ChartSeries[]",
+     "required": true,
+     "description": "The rows of numbers: { name, values, color? }, one value per label; null leaves a gap."
+    },
+    {
+     "name": "width",
+     "type": "number",
+     "required": false,
+     "description": "Width the drawing starts with, in px, until the page measures its place: for server rendering and copied SVG.",
+     "default": "480"
+    },
+    {
+     "name": "formatTick",
+     "type": "(value: number) => string",
+     "required": false,
+     "description": "Numbers on the axis; defaults to `format`, shortened for 'vnd'."
+    },
+    {
+     "name": "labelHeading",
+     "type": "string",
+     "required": false,
+     "description": "The heading of the first table column: \"Quý\", \"Tháng\"."
+    },
+    {
+     "name": "area",
+     "type": "boolean",
+     "required": false,
+     "description": "Tints the space between each line and zero; the axis then starts at zero.",
+     "default": "false"
+    },
+    {
+     "name": "fromZero",
+     "type": "boolean",
+     "required": false,
+     "description": "Starts the axis at zero; otherwise it covers the data.",
+     "default": "false"
+    },
+    {
+     "name": "height",
+     "type": "number",
+     "required": false,
+     "description": "Height of the drawing in px.",
+     "default": "240"
+    }
+   ],
+   "inherits": [
+    "`<figure>`"
    ]
   }
  ],
@@ -4152,6 +4392,63 @@
    ],
    "inherits": [
     "`<input>`"
+   ]
+  }
+ ],
+ "sparkline": [
+  {
+   "name": "Sparkline",
+   "props": [
+    {
+     "name": "values",
+     "type": "readonly (number | null)[]",
+     "required": true,
+     "description": "The numbers in order; null leaves a gap."
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "description": "What the line shows: \"Lượt xem 12 tuần qua\". Read out with a summary and the numbers."
+    },
+    {
+     "name": "color",
+     "type": "ChartColor",
+     "required": false,
+     "description": "",
+     "default": "1"
+    },
+    {
+     "name": "format",
+     "type": "ChartFormat",
+     "required": false,
+     "description": "",
+     "default": "'number'"
+    },
+    {
+     "name": "width",
+     "type": "number",
+     "required": false,
+     "description": "",
+     "default": "96"
+    },
+    {
+     "name": "height",
+     "type": "number",
+     "required": false,
+     "description": "",
+     "default": "28"
+    },
+    {
+     "name": "decorative",
+     "type": "boolean",
+     "required": false,
+     "description": "Hides it from screen readers, when the same numbers stand beside it.",
+     "default": "false"
+    }
+   ],
+   "inherits": [
+    "`<span>`"
    ]
   }
  ],

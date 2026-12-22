@@ -1,5 +1,6 @@
 // Plain-HTML versions of the app screen blocks, shared by the vi and en docs pages.
 // Sample content is Vietnamese, as in the React blocks.
+import { fundsChart } from './chart-examples.tsx'
 
 const h1 = 'margin:0;font-family:var(--vui-font-family-display);font-size:var(--vui-font-size-heading);line-height:var(--vui-font-line-height-tight)'
 const h2 = 'margin:0;font-family:var(--vui-font-family-display);font-size:var(--vui-font-size-title);line-height:var(--vui-font-line-height-tight)'
@@ -41,6 +42,7 @@ ${stats.map(([label, value, desc]) => `    <div class="vui-stat">
       <dd class="vui-stat-desc">${desc}</dd>
     </div>`).join('\n')}
   </dl>
+  ${fundsChart}
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));align-items:start;gap:var(--vui-space-5)">
     <section aria-labelledby="db-entries" style="display:grid;gap:var(--vui-space-3);min-width:0">
       <h2 id="db-entries" style="${h2}">Khoản thu gần đây</h2>

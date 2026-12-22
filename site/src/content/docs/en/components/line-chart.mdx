@@ -1,0 +1,59 @@
+---
+title: "Line chart"
+description: "Change over time for one to four series, with an optional tinted area and names at the line ends, drawn as one SVG without a chart library."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+import ReactDemo from '../../../../components/ReactDemo.astro'
+import LineChartDemo from '../../../../demos/en/line-chart.tsx'
+import { temperaturesChartEn, visitorsChartEn } from '../../../../chart-examples.tsx'
+
+Shows a number going up and down over time. Each line has its own dashes and its name at the end, so there is no legend to look up.
+
+<ReactDemo name="line-chart">
+  <LineChartDemo client:visible />
+</ReactDemo>
+
+## Plain HTML
+
+<Preview stack code={temperaturesChartEn} />
+
+A tinted area (`area`) for one series; the line breaks at the week without data:
+
+<Preview stack code={visitorsChartEn} />
+
+## Guidelines
+
+- One to four series. More become a tangle: split the chart, or draw only the series to compare.
+- Names sit at the line ends while there is room; when it is too narrow or the names are long they become a legend above, with the same dashes.
+- The axis does not start at zero, so small changes show. Use `fromZero` when the size itself is the point; `area` always starts at zero.
+- An area suits one series. Areas cover each other, so keep plain lines for several.
+- Pass `null` for missing data: the line breaks there instead of pretending.
+- Pointing at the chart shows a rule and the numbers of that moment; people without a mouse have the data table.
+- Two quantities with different units are two charts, never two axes.
+- A chart is a `<figure class="vui-chart">`: the name in the `<figcaption>`, one SVG with `role="img"` named by it, then the data table. The table is for screen readers (`vui-sr-only`); `showTable` shows it to everyone.
+- The name says what is measured, where and when. If there is something to notice, write it in `summary`; without one the component makes a summary for screen readers.
+- The HTML version is a static SVG you can copy: colours come from `data-color` (`1` to `8`, `seq-1` to `seq-5`), and text keeps its size while the SVG shows at its own width. The React version measures its place and redraws to fit.
+
+## React
+
+```tsx
+import { LineChart } from '@/components/ui/line-chart'
+
+<LineChart
+  title='Average temperature by month (°C)'
+  labels={['Jan', 'Feb', 'Mar']}
+  series={[
+    { name: 'Hà Nội', values: [16.4, 17, 20.2] },
+    { name: 'Huế', values: [20, 20.9, 23.1] }
+  ]}
+/>
+<LineChart area title='Visitors per week' labels={weeks} series={[{ name: 'Visitors', values: [180, null, 210] }]} />
+```
+
+- `format`, `formatTick`, `labelHeading`, `summary` and `showTable` work as in [Bar chart](/en/components/bar-chart/).
+
+Install: `npx shadcn add @vui/line-chart`. See [React](/en/react/).
+
+<PropsTable name="line-chart" lang="en" />

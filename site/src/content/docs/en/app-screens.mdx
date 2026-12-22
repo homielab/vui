@@ -17,7 +17,7 @@ Three screens for the inside of an app, built from Stat, Table, Timeline, Navbar
 
 ## Overview
 
-Stat for four figures, a table of the five latest entries (compact) and a Timeline of what was done, is under way and comes next. The two columns become one when narrow. The only accent is the "Ghi khoản thu" (record an entry) button.
+Stat for four figures, a [BarChart](/en/components/bar-chart/) of six months of money in and out, a table of the five latest entries (compact) and a Timeline of what was done, is under way and comes next. The two columns become one when narrow. The only accent is the "Ghi khoản thu" (record an entry) button.
 
 <Preview wide stack code={dashboard} />
 
@@ -29,6 +29,7 @@ import { Dashboard } from '@/components/dashboard'
 <Dashboard
   title='Quỹ đình làng Phú Mỹ'
   stats={[{ label: 'Quỹ hiện có', value: '128,4 triệu ₫', trend: 'up', change: '8%' }]}
+  chart={{ title: 'Thu chi 6 tháng qua', format: 'vnd', labels: months, series: [{ name: 'Thu', values: income }, { name: 'Chi', values: spending }] }}
   entries={latest}
   activity={events}
   entriesHref='/fund/entries'

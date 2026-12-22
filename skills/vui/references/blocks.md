@@ -335,7 +335,7 @@ Screens for the inside of an app; the full plain HTML is on the docs page `/app-
 
 ### Dashboard (`@vui/dashboard`)
 
-Stat group (four figures), a compact Table of the latest entries with a Link to all, and a Timeline of what was done, is under way and comes next; two columns that become one when narrow. Props: `title`, `description`, `stats`, `entries`, `activity`, `entriesHref`, `onAdd`.
+Stat group (four figures), a BarChart of money in and out, a compact Table of the latest entries with a Link to all, and a Timeline of what was done, is under way and comes next; two columns that become one when narrow. Props: `title`, `description`, `stats`, `chart` (the props of `BarChart`, `null` for none), `entries`, `activity`, `entriesHref`, `onAdd`.
 
 ### App shell (`@vui/app-shell`)
 

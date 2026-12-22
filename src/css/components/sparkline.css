@@ -1,0 +1,15 @@
+/* @requires _chart */
+  /* Sparkline: a line the size of a word, beside a figure or in a table cell.
+     <span class="vui-sparkline"><span class="vui-sr-only">Lượt xem: từ 3 đến 8…</span><svg data-color="1" aria-hidden="true">…</svg></span> */
+  .vui-sparkline {
+    position: relative;
+    display: inline-block;
+    line-height: 0;
+    vertical-align: middle;
+  }
+  .vui-sparkline > .vui-sr-only {
+    line-height: normal;
+  }
+  .vui-sparkline > svg {
+    direction: ltr;
+  }

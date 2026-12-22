@@ -187,7 +187,7 @@ h1#_top {
   outline: 2px solid var(--vui-color-focus);
   outline-offset: -2px;
 }
-.vui-react-demo figcaption {
+.vui-react-demo > figcaption {
   padding: var(--vui-space-2) var(--vui-space-5);
   border-top: 1px solid var(--vui-color-border-default);
   color: var(--vui-color-text-muted);

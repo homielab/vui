@@ -1,0 +1,41 @@
+/* @requires _chart */
+  /* Line chart: change over time. Lines differ by their dashes (data-dash) and carry their name at
+     the end; the pointer brings out a rule, the points of that moment and the browser's tooltip. */
+  .vui-chart-area {
+    fill: var(--vui-chart-color);
+    fill-opacity: 0.14;
+  }
+  .vui-chart-name {
+    fill: var(--vui-color-text-default);
+    font-size: var(--vui-font-size-small);
+    font-weight: var(--vui-font-weight-medium);
+  }
+  .vui-chart-target {
+    fill: transparent;
+  }
+  .vui-chart-cursor,
+  .vui-chart-dot {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .vui-chart-cursor {
+    stroke: var(--vui-color-border-strong);
+  }
+  .vui-chart-dot {
+    fill: var(--vui-chart-color);
+  }
+  .vui-chart-hit:hover > :is(.vui-chart-cursor, .vui-chart-dot) {
+    opacity: 1;
+  }
+
+  @media (forced-colors: active) {
+    .vui-chart-area {
+      fill: none;
+    }
+    .vui-chart-dot {
+      fill: Highlight;
+    }
+    .vui-chart-cursor {
+      stroke: Highlight;
+    }
+  }
