@@ -56,6 +56,30 @@
     "./patterns/*": "./dist/patterns/*",
     "./lotus.svg": "./dist/lotus.svg",
     "./lotus-icon.svg": "./dist/lotus-icon.svg",
+    "./lunar": {
+      "types": "./dist/lib/lunar.d.ts",
+      "default": "./dist/lib/lunar.js"
+    },
+    "./vi": {
+      "types": "./dist/lib/vi.d.ts",
+      "default": "./dist/lib/vi.js"
+    },
+    "./vnd": {
+      "types": "./dist/lib/vnd.d.ts",
+      "default": "./dist/lib/vnd.js"
+    },
+    "./vn-id": {
+      "types": "./dist/lib/vn-id.d.ts",
+      "default": "./dist/lib/vn-id.js"
+    },
+    "./vietqr": {
+      "types": "./dist/lib/vietqr.d.ts",
+      "default": "./dist/lib/vietqr.js"
+    },
+    "./vn-address": {
+      "types": "./dist/lib/vn-address.d.ts",
+      "default": "./dist/lib/vn-address.js"
+    },
     "./package.json": "./package.json"
   },
   "scripts": {

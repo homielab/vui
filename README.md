@@ -64,6 +64,8 @@ npx shadcn add @vui/button @vui/seal @vui/lotus @vui/theme-toggle
 
 Với ứng dụng shadcn/ui có sẵn, import `@homielab/vui/tokens.css` cùng `@homielab/vui/shadcn.css` để đổi màu sang Men ngọc / Sơn mài mà giữ nguyên component ([hướng dẫn](https://vui.homielab.com/shadcn/)).
 
+Lịch âm, đọc số tiền, tên người Việt, số điện thoại / CCCD, VietQR và địa chỉ dùng được không cần React: `import { toLunar } from '@homielab/vui/lunar'` (cùng `/vi`, `/vnd`, `/vn-id`, `/vietqr`, `/vn-address`; [hướng dẫn](https://vui.homielab.com/getting-started/#hàm-tiện-ích-không-cần-react)).
+
 Cấu hình registry `@vui`, font và script chống nháy theme: xem [hướng dẫn cài đặt](https://vui.homielab.com/getting-started/).
 
 Muốn thử ngay: ba [dự án mẫu](https://vui.homielab.com/examples/) chạy được, chép về bằng một lệnh hoặc mở trong StackBlitz: [Vite + React](examples/vite-react), [Next.js](examples/nextjs), [HTML thuần](examples/html).

@@ -105,6 +105,45 @@ Với Next.js, dùng `next/font/google`: xem [Sáng và tối](/theming/#nextjs-
 
 </Steps>
 
+## Hàm tiện ích không cần React
+
+Lịch âm, đọc số tiền, tên người Việt, số điện thoại, mã VietQR và địa chỉ 34 tỉnh thành là các module JavaScript thuần (ESM, có sẵn kiểu TypeScript), dùng được ở trình duyệt, Node hay bất kỳ framework nào, không cần React hay CSS của vui.
+
+| Import | Có gì |
+|---|---|
+| `@homielab/vui/lunar` | Đổi ngày âm dương, can chi, tiết khí, ngày lễ, tuổi mụ, ngày giỗ |
+| `@homielab/vui/vi` | Bỏ dấu, tìm không dấu, tên gọi, sắp xếp theo tên, ngày giờ và số kiểu Việt |
+| `@homielab/vui/vnd` | Đọc số tiền bằng chữ, viết và đọc `1.250.000 ₫` |
+| `@homielab/vui/vn-id` | Kiểm tra và viết số điện thoại, số CCCD |
+| `@homielab/vui/vietqr` | Chuỗi VietQR chuyển khoản và ma trận mã QR |
+| `@homielab/vui/vn-address` | 34 tỉnh thành và phường xã của từng tỉnh |
+
+```js
+import { toLunar, lunarYearName } from '@homielab/vui/lunar'
+toLunar({ year: 2027, month: 2, day: 6 }) // { year: 2027, month: 1, day: 1, leap: false }
+lunarYearName(2027) // 'Đinh Mùi'
+
+import { boDau, tenGoi } from '@homielab/vui/vi'
+boDau('Nguyễn Thị Ánh') // 'Nguyen Thi Anh'
+tenGoi('Nguyễn Thị Ánh') // 'Ánh'
+
+import { docSoTienVND, formatVND } from '@homielab/vui/vnd'
+docSoTienVND(1250000) // 'Một triệu hai trăm năm mươi nghìn đồng'
+formatVND(1250000) // '1.250.000 ₫'
+
+import { parsePhoneVN } from '@homielab/vui/vn-id'
+parsePhoneVN('0912 345 678') // { national: '0912345678', international: '+84912345678', kind: 'mobile' }
+
+import { vietQRPayload } from '@homielab/vui/vietqr'
+vietQRPayload({ bin: '970415', account: '113366668888', amount: 50000, memo: 'Mừng thọ' }) // '00020101021238…6304B3C5'
+
+import { PROVINCES, loadWards } from '@homielab/vui/vn-address'
+PROVINCES[0] // { code: '01', name: 'Hà Nội', kind: 'thanh-pho' }
+await loadWards('01') // [{ code: '09877', name: 'Xã An Khánh', kind: 'xa' }, …]
+```
+
+`loadWards` chỉ tải file của tỉnh được hỏi, nên import `@homielab/vui/vn-address` không kéo theo cả 3.321 phường xã.
+
 ## Tiếp theo
 
 - Thử ngay với một [dự án mẫu](/examples/): Vite + React, Next.js hoặc HTML thuần.

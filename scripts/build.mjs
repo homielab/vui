@@ -11,6 +11,7 @@
 //   dist/components/<name>.css  one component and what it imports; sizes.json
 //   dist/patterns/*.svg, dist/lotus.svg, dist/lotus-icon.svg
 //   dist/swift/, dist/android/, dist/tokens.js, dist/figma/  native apps and Figma (scripts/native-tokens.mjs)
+//   dist/lib/*.js, *.d.ts  the helpers that need no React (scripts/build-lib.mjs)
 //
 // Themes: <html data-theme="light|dark">; with no attribute, the system
 // setting decides (prefers-color-scheme).
@@ -23,6 +24,7 @@ import StyleDictionary from 'style-dictionary'
 
 import { lotusSvg } from '../src/lotus/lotus.mjs'
 import { nativeOutputs } from './native-tokens.mjs'
+import { buildLib, LIB_ENTRIES } from './build-lib.mjs'
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 const dist = path.join(root, 'dist')
@@ -385,6 +387,8 @@ for (const [file, content] of Object.entries(native)) {
   await writeFile(path.join(dist, file), content)
 }
 
+buildLib(root, path.join(dist, 'lib'))
+
 console.log(
-  `Vietnam UI ${pkg.version}: ${light.allTokens.length} tokens, ${order.filter((n) => !n.startsWith('_')).length} component styles, ${patternFiles.length} motifs → dist/`
+  `Vietnam UI ${pkg.version}: ${light.allTokens.length} tokens, ${order.filter((n) => !n.startsWith('_')).length} component styles, ${patternFiles.length} motifs, ${LIB_ENTRIES.length} lib modules → dist/`
 )

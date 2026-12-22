@@ -105,6 +105,45 @@ In Next.js use `next/font/google`: see [Light and dark](/en/theming/#nextjs-app-
 
 </Steps>
 
+## Utilities without React
+
+The lunar calendar, đồng in words, Vietnamese names, phone numbers, VietQR codes and the addresses of the 34 provinces are plain JavaScript modules (ESM, with TypeScript types). They run in the browser, in Node and under any framework, without React or the vui CSS.
+
+| Import | What it has |
+|---|---|
+| `@homielab/vui/lunar` | Solar to lunar dates and back, can chi, solar terms, holidays, tuổi mụ, death anniversaries |
+| `@homielab/vui/vi` | Remove marks, search without marks, given names, sorting by name, Vietnamese dates and numbers |
+| `@homielab/vui/vnd` | Amounts in words, writing and reading `1.250.000 ₫` |
+| `@homielab/vui/vn-id` | Check and format phone numbers and citizen ID (CCCD) numbers |
+| `@homielab/vui/vietqr` | The VietQR transfer string and the QR code matrix |
+| `@homielab/vui/vn-address` | The 34 provinces and cities, and the wards of each |
+
+```js
+import { toLunar, lunarYearName } from '@homielab/vui/lunar'
+toLunar({ year: 2027, month: 2, day: 6 }) // { year: 2027, month: 1, day: 1, leap: false }
+lunarYearName(2027) // 'Đinh Mùi'
+
+import { boDau, tenGoi } from '@homielab/vui/vi'
+boDau('Nguyễn Thị Ánh') // 'Nguyen Thi Anh'
+tenGoi('Nguyễn Thị Ánh') // 'Ánh'
+
+import { docSoTienVND, formatVND } from '@homielab/vui/vnd'
+docSoTienVND(1250000) // 'Một triệu hai trăm năm mươi nghìn đồng'
+formatVND(1250000) // '1.250.000 ₫'
+
+import { parsePhoneVN } from '@homielab/vui/vn-id'
+parsePhoneVN('0912 345 678') // { national: '0912345678', international: '+84912345678', kind: 'mobile' }
+
+import { vietQRPayload } from '@homielab/vui/vietqr'
+vietQRPayload({ bin: '970415', account: '113366668888', amount: 50000, memo: 'Mừng thọ' }) // '00020101021238…6304B3C5'
+
+import { PROVINCES, loadWards } from '@homielab/vui/vn-address'
+PROVINCES[0] // { code: '01', name: 'Hà Nội', kind: 'thanh-pho' }
+await loadWards('01') // [{ code: '09877', name: 'Xã An Khánh', kind: 'xa' }, …]
+```
+
+`loadWards` fetches only the file of the province you ask for, so importing `@homielab/vui/vn-address` does not pull in all 3,321 wards.
+
 ## Next
 
 - Try it at once with a [starter project](/en/examples/): Vite + React, Next.js or plain HTML.

@@ -64,6 +64,8 @@ npx shadcn add @vui/button @vui/seal @vui/lotus @vui/theme-toggle
 
 With an existing shadcn/ui app, import `@homielab/vui/tokens.css` and `@homielab/vui/shadcn.css` to apply the Men ngọc and Sơn mài palettes without replacing components ([guide](https://vui.homielab.com/en/shadcn/)).
 
+The lunar calendar, đồng in words, Vietnamese names, phone / CCCD numbers, VietQR and addresses work without React: `import { toLunar } from '@homielab/vui/lunar'` (also `/vi`, `/vnd`, `/vn-id`, `/vietqr`, `/vn-address`; [guide](https://vui.homielab.com/en/getting-started/#utilities-without-react)).
+
 Set up the `@vui` registry, fonts and the no-flash theme script in the [installation guide](https://vui.homielab.com/en/getting-started/).
 
 To try it at once: three [starter projects](https://vui.homielab.com/en/examples/) that run as they are, copied with one command or opened in StackBlitz: [Vite + React](examples/vite-react), [Next.js](examples/nextjs), [plain HTML](examples/html).
