@@ -215,31 +215,66 @@ pre,
   font-feature-settings: 'liga' 0, 'calt' 0;
 }
 
-/* Landing: nine hues, three by three, each with its name */
-.vui-hue-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem 0.75rem;
-  margin-top: 1rem;
+/* Landing: headings lead a scene, so they are large, with no rule and room above */
+.vui-home {
+  margin-top: clamp(5rem, 9vw, 8rem) !important;
 }
-.vui-hue-grid figure {
-  margin: 0;
+.vui-home > .sl-heading-wrapper.level-h2 {
+  padding-bottom: 0;
+  border-bottom: 0;
 }
-.vui-hue-grid .hue-art {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: var(--vui-radius-md);
+.vui-home > .sl-heading-wrapper h2 {
+  font-size: clamp(2.125rem, 4.4vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
 }
-@media (min-width: 50rem) {
-  .vui-hue-grid {
-    grid-template-columns: repeat(9, 1fr);
+.vui-home > p {
+  max-width: 40rem;
+  font-size: 1.125rem;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-motion] .vui-home > :is(.sl-heading-wrapper, p) {
+    transition: opacity 0.7s ease-out, translate 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
-}
-.vui-hue-grid figcaption {
-  margin-top: 0.4rem;
-  font-size: var(--sl-text-sm);
-  color: var(--vui-color-text-muted);
+  [data-motion] .vui-home > :is(.sl-heading-wrapper, p):not(.is-seen) {
+    opacity: 0;
+    translate: 0 1.75rem;
+  }
+  /* Going from page to page: the content crossfades and settles, the header and sidebar stay */
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root) {
+    animation-duration: 0.12s;
+  }
+  ::view-transition-new(root) {
+    animation: vui-page-in 0.28s ease-out;
+  }
+  @keyframes vui-page-in {
+    from {
+      opacity: 0;
+    }
+  }
+  .page > .header {
+    view-transition-name: header;
+  }
+  .sidebar-pane {
+    view-transition-name: sidebar;
+  }
+  main {
+    view-transition-name: content;
+  }
+  ::view-transition-new(content) {
+    animation: vui-content-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @keyframes vui-content-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+  }
 }
 
 /* Tables on small screens: scroll sideways as a whole instead of squeezing

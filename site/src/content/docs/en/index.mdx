@@ -3,54 +3,72 @@ title: "The soul of Vietnam, in every pixel"
 description: "The soul of Vietnam, in every pixel. A design system from celadon, lacquer and the lotus."
 template: splash
 hero:
-  title: Vietnam UI
-  tagline: The soul of Vietnam, in every pixel. A design system from celadon, lacquer and the lotus, for the web, apps and editors.
+  title: The soul of Vietnam, in every pixel
+  tagline: Vietnam UI is a design system with the colours of celadon and lacquer and the lines of a village roof. For the web, apps and editors.
   actions:
     - text: Get started
       link: /en/getting-started/
-      icon: right-arrow
     - text: See components
       link: /en/components/button/
       variant: minimal
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components'
-import HueArt from '../../../components/HueArt.astro'
+import HomeEditor from '../../../components/HomeEditor.astro'
+import HomeMotion from '../../../components/HomeMotion.astro'
+import HomeWall from '../../../components/HomeWall.astro'
+import HueBands from '../../../components/HueBands.astro'
 import StoryStrip from '../../../components/StoryStrip.astro'
+
+<section class="vui-home">
+
+## Ready for everyday life in Vietnam
+
+The lunar calendar, VietQR codes and amounts in words come built in, next to the buttons, forms and tables every app needs. Try them right here.
+
+<HomeWall />
+
+</section>
+
+<section class="vui-home">
 
 ## It starts from real things
 
-Every colour, corner and motif in Vietnam UI comes from a real object or place, measured on a photo and turned into a token step by step. [Read the story](/en/origins/).
+Every colour, corner and motif comes from a real object or place, measured on a photo and turned into a token step by step. [Read the story](/en/origins/).
 
 <StoryStrip lang='en' />
 
-<CardGrid>
-  <Card title="Two themes, one set of tokens" icon="seti:css">
-    **Men ngọc** (light) takes the glaze of Lý dynasty celadon; **Sơn mài** (dark) takes black lacquer and gold leaf. Every component follows `data-theme`.
-  </Card>
-  <Card title="A signature of its own" icon="star">
-    The lotus is the bold element, the cinnabar seal the repeated mark, gold inlay rules frame the headings.
-  </Card>
-  <Card title="Use it anywhere" icon="puzzle">
-    Plain CSS, Tailwind v4, React components through shadcn, DTCG tokens for native apps, VS Code, Zed and terminal themes.
-  </Card>
-  <Card title="Readable for everyone" icon="approve-check">
-    Every text and background pair meets WCAG 2.2 AA in both themes, checked automatically. Reduced motion and high contrast are respected.
-  </Card>
-</CardGrid>
+</section>
 
-## Nine colours, nine stories
+<section class="vui-home">
 
-<div class="not-content vui-hue-grid">
-  <figure><HueArt hue="ngoc" /><figcaption>Celadon</figcaption></figure>
-  <figure><HueArt hue="then" /><figcaption>Black lacquer</figcaption></figure>
-  <figure><HueArt hue="son" /><figcaption>Cinnabar</figcaption></figure>
-  <figure><HueArt hue="vang" /><figcaption>Gold leaf</figcaption></figure>
-  <figure><HueArt hue="lua" /><figcaption>Rice green</figcaption></figure>
-  <figure><HueArt hue="cham" /><figcaption>Indigo</figcaption></figure>
-  <figure><HueArt hue="sen" /><figcaption>Lotus pink</figcaption></figure>
-  <figure><HueArt hue="gach" /><figcaption>Fired brick</figcaption></figure>
-  <figure><HueArt hue="bich" /><figcaption>Jade</figcaption></figure>
-</div>
+## Nine hues, nine stories
 
-[The story of each colour](/en/origins/) · [See the full palette](/en/colors/)
+From glaze and rice fields to the brick of Cham towers. Every text and background pair in the components meets WCAG 2.2 AA in both themes. [See the palette](/en/colors/).
+
+<HueBands />
+
+</section>
+
+<section class="vui-home">
+
+## Where you write code, too
+
+The same colours for VS Code, Zed, Neovim and your terminal. [Get the editor themes](/en/editor-themes/).
+
+<HomeEditor />
+
+</section>
+
+<section class="vui-home">
+
+## Start with one command
+
+```sh
+npm install @homielab/vui
+```
+
+Works with [plain CSS](/en/getting-started/), [Tailwind](/en/tailwind/), [React](/en/react/), [an existing shadcn/ui app](/en/shadcn/) or [native apps](/en/native/).
+
+</section>
+
+<HomeMotion />

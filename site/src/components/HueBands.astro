@@ -1,0 +1,138 @@
+---
+// Home page: the nine hues hung side by side like bolts of cloth, each woven
+// with one of the motifs. Links to where the colour comes from.
+const isEn = Astro.currentLocale === 'en'
+const href = isEn ? '/en/origins/' : '/origins/'
+// hue, step of the cloth, step of the name on it, motif, names
+const bands = [
+  ['ngoc', 300, 900, 'hoa-sen', 'Men ngọc', 'Celadon'],
+  ['then', 800, 50, 'may', 'Sơn then', 'Black lacquer'],
+  ['son', 600, 50, 'hoi-van', 'Đỏ son', 'Cinnabar'],
+  ['vang', 300, 900, 'trong-dong', 'Vàng thếp', 'Gold leaf'],
+  ['lua', 700, 50, 'tre', 'Xanh lúa', 'Rice green'],
+  ['cham', 700, 50, 'tho-cam', 'Chàm', 'Indigo'],
+  ['sen', 300, 900, 'hoa-thi', 'Hồng sen', 'Lotus pink'],
+  ['gach', 700, 50, 'mai-ngoi', 'Gạch nung', 'Fired brick'],
+  ['bich', 700, 50, 'song-nuoc', 'Ngọc bích', 'Jade']
+] as const
+const color = (hue: string, step: number) => `var(--vui-color-${hue}-${step})`
+---
+
+<ul class='hue-bands not-content' data-scene>
+  {
+    bands.map(([hue, cloth, ink, motif, vi, en], i) => (
+      <li style={`--i:${i}`}>
+        <a href={href} style={`--cloth:${color(hue, cloth)};--ink:${color(hue, ink)}`}>
+          <span class={`weave vui-motif vui-motif-${motif}`} aria-hidden='true' />
+          <span class='name'>{isEn ? en : vi}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .hue-bands {
+    display: flex;
+    inline-size: 100vw;
+    margin: 2rem calc(50% - 50vw) 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    margin: 0;
+    transition: flex-grow var(--vui-duration-normal) ease-out;
+  }
+  a {
+    display: flex;
+    flex-direction: column;
+    block-size: 24rem;
+    background: var(--cloth);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .weave {
+    flex: 1;
+    block-size: auto;
+    min-block-size: 0;
+    color: var(--ink);
+    opacity: 0.3;
+  }
+  .name {
+    padding: 1rem;
+    font-family: var(--vui-font-family-display);
+    font-size: 1.3125rem;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .weave {
+    transition: opacity var(--vui-duration-normal);
+  }
+  a:is(:hover, :focus-visible) .weave {
+    opacity: 0.65;
+  }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    /* Bolts of cloth let down one after another, the weave settling after them */
+    :global([data-motion]) .hue-bands:not(:global(.is-seen)) a {
+      clip-path: inset(0 0 100% 0);
+    }
+    .hue-bands:global(.is-seen) a {
+      animation: band-drop 1s cubic-bezier(0.3, 0, 0.1, 1) calc(var(--i) * 80ms) both;
+    }
+    .hue-bands:global(.is-seen) .weave {
+      animation: band-weave 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i) * 80ms);
+    }
+    /* Under the pointer the pattern runs, like cloth pulled off the bolt */
+    .hue-bands a:is(:hover, :focus-visible) .weave {
+      animation: band-run 6s linear infinite;
+    }
+    @keyframes band-drop {
+      from {
+        clip-path: inset(0 0 100% 0);
+      }
+      to {
+        clip-path: inset(0);
+      }
+    }
+    @keyframes band-weave {
+      from {
+        mask-position: 0 -14rem;
+      }
+    }
+    @keyframes band-run {
+      to {
+        mask-position: 0 24rem;
+      }
+    }
+  }
+  a:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: -6px;
+  }
+  @media (hover: hover) and (min-width: 50.01rem) {
+    li:hover {
+      flex-grow: 1.6;
+    }
+  }
+  @media (max-width: 72rem) {
+    .hue-bands {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    a {
+      block-size: 11rem;
+    }
+    .name {
+      padding: 0.6rem 0.75rem;
+      font-size: 1.0625rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    li {
+      transition: none;
+    }
+  }
+</style>

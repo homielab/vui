@@ -25,9 +25,41 @@ for (const theme of ['light', 'dark'] as const) {
 
 test('the landing page shows the lotus and the seal', async ({ page }) => {
   await page.goto('/')
-  await expect(page.locator('.vui-hero .vui-lotus')).toBeVisible()
+  await expect(page.locator('.vui-hero .vui-lotus')).toHaveCount(2)
   await expect(page.locator('.vui-hero .vui-seal')).toBeVisible()
 })
+
+test('the seal moves the line between the two themes', async ({ page }) => {
+  await page.goto('/')
+  const cut = () => page.locator('.vui-hero-line').evaluate((el) => getComputedStyle(el).clipPath)
+  const before = await cut()
+  await page.locator('.vui-hero-range').press('End')
+  expect(await cut()).not.toEqual(before)
+})
+
+// Scenes start hidden and play when scrolled to: every one must end up shown,
+// and with reduced motion nothing may be hidden in the first place.
+for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+  test(`every scene of the landing page ends up visible (motion: ${reducedMotion})`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion })
+    await page.goto('/')
+    if (reducedMotion === 'no-preference') {
+      for (const scene of await page.locator('[data-scene], .vui-home > .sl-heading-wrapper, .vui-home > p').all()) {
+        await scene.scrollIntoViewIfNeeded()
+        await expect(scene).toHaveClass(/is-seen/)
+      }
+    }
+    const hidden = () =>
+      page.evaluate(() =>
+        [...document.querySelectorAll('.vui-hero h1 span, .vui-home :is(h2, p, a, img, .photo, .became, .vui-zodiac, .vui-calendar-day, .vui-vietqr path)')]
+          .filter((el) => !el.closest('.torn, .sl-anchor-link') && !el.checkVisibility({ opacityProperty: true, visibilityProperty: true }))
+          .map((el) => el.outerHTML.slice(0, 80))
+      )
+    await expect.poll(hidden).toEqual([])
+    await expect(page.locator('#home-money')).toHaveValue('2.000.000')
+    await expect(page.locator('#home-money-words')).toHaveText('Hai triệu đồng')
+  })
+}
 
 test('previews show both themes side by side', async ({ page }) => {
   await page.goto('/components/button/')
@@ -59,7 +91,7 @@ for (const theme of ['light', 'dark'] as const) {
         const cy = disc.y + disc.height / 2
         const r = disc.width / 2
         const out: string[] = []
-        for (const el of document.querySelectorAll('.vui-hero h1, .vui-hero-tagline, .vui-hero-actions a, .vui-hero .vui-seal')) {
+        for (const el of document.querySelectorAll('.vui-hero h1, .vui-hero-tagline, .vui-hero-actions a')) {
           const range = document.createRange()
           range.selectNodeContents(el)
           for (const rect of range.getClientRects()) {

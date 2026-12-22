@@ -1,27 +1,58 @@
 ---
-// Landing hero: the seal, the name, the slogan, and the lotus, large.
-import { LinkButton } from '@astrojs/starlight/components'
+// Landing hero: one lotus on two materials. The page's own theme lies under the
+// text, the other one starts at the seal, and dragging the seal moves the line.
 import LotusSvg from './LotusSvg.astro'
 
 const { data } = Astro.locals.starlightRoute.entry
 const { title = data.title, tagline, actions = [] } = data.hero ?? {}
+const isEn = Astro.currentLocale === 'en'
+const words = title.split(' ')
 ---
 
 <section class='vui-hero not-content'>
-  <div class='vui-hero-lotus' aria-hidden='true'>
-    <LotusSvg animate />
+  {/* Before anything paints: scenes further down may wait for their turn (see HomeMotion) */}
+  <script is:inline>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.dataset.motion = ''
+  </script>
+  <div class='vui-hero-stage'>
+    {
+      (['light', 'dark'] as const).map((theme) => (
+        <div class='vui-hero-half' data-theme={theme} aria-hidden='true'>
+          <div class='vui-hero-lotus'>
+            <LotusSvg />
+          </div>
+          <span class='vui-hero-name'>{theme === 'light' ? 'Men Ngọc' : 'Sơn Mài'}</span>
+        </div>
+      ))
+    }
+    <div class='vui-hero-line' aria-hidden='true'></div>
+    <div class='vui-hero-petals' aria-hidden='true'>
+      {Array.from({ length: 9 }, (_, i) => <i style={`--i:${i};--x:${(i * 37 + 11) % 100}%;--drift:${((i * 53) % 13) - 6}rem;--spin:${200 + ((i * 97) % 300)}deg`} />)}
+    </div>
+    <input
+      class='vui-hero-range'
+      type='range'
+      min='0'
+      max='100'
+      value='50'
+      aria-label={isEn ? 'Move the line between the Men Ngọc and Sơn Mài themes' : 'Kéo đường chia giữa hai theme Men Ngọc và Sơn Mài'}
+    />
+    <span class='vui-hero-handle' aria-hidden='true'>
+      <span class='vui-seal' data-size='lg'><span><span>Việt</span><span>Nam</span></span></span>
+    </span>
   </div>
   <div class='vui-hero-text'>
-    <span class='vui-seal' data-size='lg' aria-hidden='true'><span><span>Việt</span><span>Nam</span></span></span>
-    <h1 id='_top' set:html={title} />
+    <h1 id='_top'>
+      {words.map((word, i) => <><span class='word' style={`--i:${i}`}>{word}</span>{' '}</>)}
+    </h1>
     {tagline && <p class='vui-hero-tagline' set:html={tagline} />}
     {
       actions.length > 0 && (
         <div class='vui-hero-actions'>
-          {actions.map(({ text, link, variant, icon, attrs }) => (
-            <LinkButton href={link} variant={variant} icon={icon?.name} {...attrs}>
+          {actions.map(({ text, link, variant, attrs }) => (
+            <a class='vui-btn' data-variant={variant === 'minimal' ? 'secondary' : 'primary'} data-size='lg' href={link} {...attrs}>
               {text}
-            </LinkButton>
+            </a>
           ))}
         </div>
       )
@@ -29,81 +60,334 @@ const { title = data.title, tagline, actions = [] } = data.hero ?? {}
   </div>
 </section>
 
+<script>
+  for (const hero of document.querySelectorAll<HTMLElement>('.vui-hero')) {
+    const range = hero.querySelector<HTMLInputElement>('.vui-hero-range')!
+    range.addEventListener('input', () => {
+      hero.style.animation = 'none'
+      hero.style.setProperty('--at', String(range.valueAsNumber / 100))
+    })
+    // The flower turns as the page scrolls
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const turn = () => {
+        if (scrollY < innerHeight * 1.2) hero.style.setProperty('--turn', `${(scrollY * 0.06).toFixed(2)}deg`)
+      }
+      addEventListener('scroll', () => requestAnimationFrame(turn), { passive: true })
+    }
+  }
+</script>
+
+<style is:global>
+  /* Registered, so the opening can animate it */
+  @property --at {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0.5;
+  }
+</style>
+
 <style>
   .vui-hero {
+    /* --zone: where the seal can go, from this x to the right edge */
+    --zone: 47%;
+    --thumb: 4.5rem;
+    --slant: 4.5rem;
+    --lotus: min(43vw, 42rem);
+    --line: calc(var(--zone) + var(--thumb) / 2 + var(--at) * (100% - var(--zone) - var(--thumb)));
     position: relative;
     display: flex;
     align-items: center;
-    min-height: 38rem;
-    padding-block: 3rem 2rem;
+    inline-size: 100vw;
+    min-block-size: clamp(36rem, calc(100svh - 7rem), 50rem);
+    /* Up against the header: Starlight pads its content by 1.5rem */
+    margin: -1.5rem calc(50% - 50vw) 0;
+    /* The one moment of motion: the second material is uncovered once, on load */
+    animation: vui-hero-open 1.5s cubic-bezier(0.3, 0, 0.1, 1);
+  }
+  @keyframes vui-hero-open {
+    from {
+      --at: 1.3;
+    }
+  }
+  .vui-hero-stage,
+  .vui-hero-half {
+    position: absolute;
+    inset: 0;
+    overflow: clip;
+  }
+  .vui-hero-half {
+    background: var(--vui-color-bg-canvas);
+    color: var(--vui-color-text-default);
+  }
+  .vui-hero-half[data-theme='light'] {
+    background: var(--vui-color-ngoc-50);
+  }
+  /* The page's own theme is whole and underneath; the other lies on top, cut at the line */
+  :global(:root[data-theme='light']) .vui-hero-half[data-theme='dark'],
+  :global(:root[data-theme='dark']) .vui-hero-half[data-theme='light'] {
+    z-index: 1;
+    clip-path: polygon(calc(var(--line) + var(--slant)) 0, 100% 0, 100% 100%, calc(var(--line) - var(--slant)) 100%);
+  }
+  .vui-hero-line {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: var(--vui-color-vang-400);
+    clip-path: polygon(
+      calc(var(--line) + var(--slant) - 1.5px) 0,
+      calc(var(--line) + var(--slant) + 1.5px) 0,
+      calc(var(--line) - var(--slant) + 1.5px) 100%,
+      calc(var(--line) - var(--slant) - 1.5px) 100%
+    );
   }
   .vui-hero-lotus {
     position: absolute;
-    top: 50%;
-    right: -10rem;
-    /* As tall as the hero, never taller: the petals stay out of the cards below */
-    width: min(36rem, 100%);
-    translate: 0 -50%;
-    pointer-events: none;
+    top: 47%;
+    /* Centred on the middle of the zone */
+    left: calc(var(--zone) + (100% - var(--zone)) / 2);
+    inline-size: var(--lotus);
+    translate: -50% -50%;
   }
   .vui-hero-lotus :global(.vui-lotus) {
-    width: 100%;
-    opacity: 0.7;
+    inline-size: 100%;
+    /* Dragging the line and scrolling both turn the flower */
+    rotate: calc((var(--at) - 0.5) * 60deg + var(--turn, 0deg));
   }
-  :global([data-theme='dark']) .vui-hero-lotus :global(.vui-lotus) {
-    opacity: 0.85;
+  /* It opens ring by ring, from the pod outwards */
+  .vui-hero-lotus :global(.vui-lotus > *) {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: vui-hero-ring 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s both;
+  }
+  .vui-hero-lotus :global(.vui-lotus > :nth-child(-n + 9)) {
+    animation-delay: 0.25s;
+  }
+  .vui-hero-lotus :global(.vui-lotus > :nth-child(-n + 6)) {
+    animation-delay: 0.4s;
+  }
+  .vui-hero-lotus :global(.vui-lotus > :nth-child(-n + 3)) {
+    animation-delay: 0.55s;
+  }
+  @keyframes vui-hero-ring {
+    from {
+      transform: scale(0.15) rotate(-60deg);
+      opacity: 0;
+    }
+  }
+  .word {
+    display: inline-block;
+    animation: vui-hero-word 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 70ms) both;
+  }
+  .vui-hero-tagline,
+  .vui-hero-actions {
+    animation: vui-hero-word 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.45s both;
+  }
+  .vui-hero-actions {
+    animation-delay: 0.6s;
+  }
+  @keyframes vui-hero-word {
+    from {
+      translate: 0 0.45em;
+      opacity: 0;
+    }
+  }
+  /* The seal comes down like a stamp */
+  .vui-hero-handle > .vui-seal {
+    animation: vui-hero-stamp 0.45s cubic-bezier(0.5, 0, 0.3, 1.4) 1.35s both;
+  }
+  @keyframes vui-hero-stamp {
+    from {
+      scale: 2.4;
+      opacity: 0;
+    }
+  }
+  /* A few petals fall once, then it is still (under five seconds in all) */
+  .vui-hero-petals {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .vui-hero-petals i {
+    position: absolute;
+    top: -2rem;
+    left: calc(var(--zone) + var(--x) * 0.5);
+    inline-size: 1.1rem;
+    block-size: 1.7rem;
+    border-radius: 100% 0 100% 0;
+    background: var(--vui-color-sen-400);
+    opacity: 0;
+    animation: vui-hero-petal 3.2s linear calc(0.6s + var(--i) * 130ms) both;
+  }
+  @keyframes vui-hero-petal {
+    0% {
+      opacity: 0;
+    }
+    12%,
+    75% {
+      opacity: 0.9;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(var(--drift), 46rem) rotate(var(--spin)) rotateX(320deg);
+    }
+  }
+  /* Solid petals: cinnabar cut with pale lines, gold leaf cut with lacquer lines */
+  .vui-hero-half[data-theme='light'] :global(.vui-lotus) {
+    --vui-lotus-ground: var(--vui-color-son-600);
+    color: var(--vui-color-son-100);
+  }
+  .vui-hero-half[data-theme='dark'] :global(.vui-lotus) {
+    --vui-lotus-ground: var(--vui-color-vang-400);
+    color: var(--vui-color-then-900);
+  }
+  .vui-hero-name {
+    position: absolute;
+    inset-block-end: 1.5rem;
+    font-family: var(--vui-font-family-display);
+    font-size: 1.375rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  :global(:root[data-theme='light']) .vui-hero-half[data-theme='light'] .vui-hero-name,
+  :global(:root[data-theme='dark']) .vui-hero-half[data-theme='dark'] .vui-hero-name {
+    right: calc(100% - var(--line) + var(--slant) * 0.86 + 3.25rem);
+  }
+  :global(:root[data-theme='light']) .vui-hero-half[data-theme='dark'] .vui-hero-name,
+  :global(:root[data-theme='dark']) .vui-hero-half[data-theme='light'] .vui-hero-name {
+    left: calc(var(--line) - var(--slant) * 0.86 + 3.25rem);
+  }
+  .vui-hero-range {
+    position: absolute;
+    inset-block: 0;
+    left: var(--zone);
+    z-index: 3;
+    inline-size: calc(100% - var(--zone));
+    block-size: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    touch-action: pan-y;
+    appearance: none;
+  }
+  .vui-hero-range::-webkit-slider-thumb {
+    appearance: none;
+    inline-size: var(--thumb);
+    block-size: 50rem;
+  }
+  .vui-hero-range::-moz-range-thumb {
+    inline-size: var(--thumb);
+    block-size: 50rem;
+    border: 0;
+  }
+  .vui-hero-handle {
+    position: absolute;
+    inset-block-end: 1rem;
+    left: calc(var(--line) - var(--slant) * 0.86);
+    z-index: 4;
+    translate: -50% 0;
+    pointer-events: none;
+  }
+  .vui-hero-range:focus-visible + .vui-hero-handle {
+    outline: 3px solid var(--vui-color-focus);
+    outline-offset: 4px;
   }
   .vui-hero-text {
     position: relative;
-    max-width: 32rem;
+    z-index: 5;
+    box-sizing: border-box;
+    inline-size: 50%;
+    padding-inline-start: max(1.5rem, calc(50vw - 38rem));
+    pointer-events: none;
+  }
+  /* The words carry the page's own background, so nothing in the scene ever sits right behind them */
+  .vui-hero-text > :is(h1, p) {
+    inline-size: fit-content;
+    background: var(--sl-color-bg);
+  }
+  .vui-hero-text a {
+    pointer-events: auto;
   }
   h1 {
-    margin: 1.5rem 0 1rem;
+    margin: 0 0 1.5rem;
     font-family: var(--vui-font-family-display);
-    font-size: clamp(3.5rem, 9vw, 7rem);
+    font-size: clamp(3rem, 6.1vw, 5.75rem);
     font-weight: 700;
-    line-height: 0.95;
-    color: var(--sl-color-white);
+    line-height: 1.04;
+    letter-spacing: -0.015em;
+    color: var(--vui-color-text-default);
+    text-wrap: balance;
   }
   .vui-hero-tagline {
+    max-inline-size: 29rem;
     margin: 0 0 2rem;
-    font-size: 1.125rem;
+    font-size: 1.1875rem;
     line-height: 1.6;
-    color: var(--sl-color-gray-2);
+    color: var(--vui-color-text-muted);
   }
   .vui-hero-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
+    gap: 0.75rem;
   }
-  /* Small screens: the lotus leaves the text alone. It sits above the
-     heading as a cropped disc, never behind words, in both themes. */
+  /* Small screens: the flower on top, the words under it */
   @media (max-width: 50rem) {
     .vui-hero {
+      --zone: 0%;
+      --slant: 2.25rem;
+      --thumb: 4rem;
+      --lotus: min(84vw, 25rem);
       flex-direction: column;
       align-items: stretch;
-      min-height: 0;
-      padding-block: 0 2rem;
-      overflow: clip;
+      min-block-size: 0;
+    }
+    .vui-hero-stage {
+      position: relative;
+      inset: auto;
+      block-size: calc(var(--lotus) + 4.5rem);
     }
     .vui-hero-lotus {
-      position: relative;
-      top: auto;
-      right: auto;
-      translate: none;
-      align-self: flex-end;
-      width: min(20rem, 78vw);
-      margin: 1.5rem -4.5rem 0 0;
+      top: calc(var(--lotus) / 2 + 0.5rem);
     }
-    .vui-hero-lotus :global(.vui-lotus),
-    :global([data-theme='dark']) .vui-hero-lotus :global(.vui-lotus) {
-      opacity: 1;
+    .vui-hero-name {
+      inset-block-end: 0.9rem;
+      font-size: 1.125rem;
+    }
+    .vui-hero-handle {
+      inset-block-end: 0.5rem;
     }
     .vui-hero-text {
-      margin-top: -4rem;
+      inline-size: 100%;
+      padding: 1.5rem var(--sl-content-pad-x, 1rem) 0;
     }
-    .vui-hero-text h1 {
-      margin-top: 1rem;
+    h1 {
+      font-size: clamp(2.6rem, 12.4vw, 4rem);
+      margin-block-end: 1rem;
+    }
+    .vui-hero-tagline {
+      margin-block-end: 1.5rem;
+      font-size: 1.0625rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .vui-hero,
+    .vui-hero-lotus :global(.vui-lotus > *),
+    .word,
+    .vui-hero-tagline,
+    .vui-hero-actions,
+    .vui-hero-handle > .vui-seal {
+      animation: none;
+    }
+    .vui-hero-petals {
+      display: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .vui-hero-stage {
+      display: none;
+    }
+    .vui-hero-text {
+      inline-size: 100%;
     }
   }
 </style>

@@ -1,0 +1,88 @@
+---
+// Home page: the same colours in VS Code. Two shots of one window; the dark one
+// is cut along a line that opens once and then follows the pointer.
+const isEn = Astro.currentLocale === 'en'
+---
+
+<a class='home-editor not-content' data-scene href={isEn ? '/en/editor-themes/' : '/editor-themes/'}>
+  <img
+    src='/vscode/men-ngoc.png'
+    width='2880'
+    height='1800'
+    loading='lazy'
+    decoding='async'
+    alt={isEn ? 'VS Code, half in the light Men Ngọc theme and half in the dark Sơn Mài theme' : 'VS Code, một nửa theme sáng Men Ngọc, một nửa theme tối Sơn Mài'}
+  />
+  <img class='dark' src='/vscode/son-mai.png' width='2880' height='1800' loading='lazy' decoding='async' alt='' />
+  <span class='line'></span>
+</a>
+
+<script>
+  const editor = document.querySelector<HTMLElement>('.home-editor')
+  if (editor && matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+    editor.addEventListener('pointermove', (event) => {
+      const box = editor.getBoundingClientRect()
+      editor.style.setProperty('--cut', `${(((event.clientX - box.left) / box.width) * 100).toFixed(1)}%`)
+    })
+    editor.addEventListener('pointerleave', () => editor.style.removeProperty('--cut'))
+  }
+</script>
+
+<style is:global>
+  @property --cut {
+    syntax: '<percentage>';
+    inherits: true;
+    initial-value: 50%;
+  }
+</style>
+
+<style>
+  .home-editor {
+    --cut: 50%;
+    position: relative;
+    display: block;
+    margin-block: 2rem 0;
+    overflow: clip;
+    border-radius: var(--vui-mai-radius-lg);
+    box-shadow: 0 0 0 1px var(--vui-color-border-default);
+    transition: --cut 0.35s ease-out;
+  }
+  img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+  .dark,
+  .line {
+    position: absolute;
+    inset: 0;
+  }
+  .dark {
+    clip-path: polygon(calc(var(--cut) + 12%) 0, 100% 0, 100% 100%, calc(var(--cut) - 12%) 100%);
+  }
+  .line {
+    background: var(--vui-color-son-600);
+    clip-path: polygon(calc(var(--cut) + 12.2%) 0, calc(var(--cut) + 11.8%) 0, calc(var(--cut) - 12.2%) 100%, calc(var(--cut) - 11.8%) 100%);
+  }
+  .home-editor:focus-visible {
+    outline: 3px solid var(--vui-color-focus);
+    outline-offset: 4px;
+  }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    :global([data-motion]) .home-editor:not(:global(.is-seen)) {
+      --cut: 115%;
+      transition: none;
+    }
+    .home-editor:global(.is-seen) {
+      transition-duration: 0.35s;
+    }
+    .home-editor:global(.is-seen):not(:hover) {
+      transition: --cut 1.3s cubic-bezier(0.5, 0, 0.1, 1);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .home-editor {
+      transition: none;
+    }
+  }
+</style>

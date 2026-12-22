@@ -1,0 +1,302 @@
+---
+// Home page: real components at work, each with a link to its page.
+import { docSoTienVND } from '../../../registry/vui/lib/vnd'
+import { holidays } from '../../../registry/vui/lib/lunar'
+import { qrCode, vietQRPayload } from '../../../registry/vui/lib/vietqr'
+import { calendarMarkup, calendarScript } from '../calendar-example'
+import { lichBlocMarkup } from '../lich-bloc-example'
+
+const isEn = Astro.currentLocale === 'en'
+const locale = isEn ? 'en' : 'vi'
+const base = isEn ? '/en/components' : '/components'
+
+// The next Tết after the day the docs are built
+const now = new Date()
+const tetOf = (year: number) => holidays(year).find((h) => h.name.startsWith('Tết Nguyên đán'))!.date
+const pad = (n: number) => String(n).padStart(2, '0')
+const iso = (d: { year: number; month: number; day: number }) => `${d.year}-${pad(d.month)}-${pad(d.day)}`
+const thisYear = tetOf(now.getFullYear())
+const tet = iso(thisYear) >= iso({ year: now.getFullYear(), month: now.getMonth() + 1, day: now.getDate() }) ? thisYear : tetOf(now.getFullYear() + 1)
+
+// The last three sheets of the old year, torn off one by one
+const before = [1, 2, 3].map((n) => {
+  const d = new Date(Date.UTC(tet.year, tet.month - 1, tet.day - n))
+  return lichBlocMarkup(d.toISOString().slice(0, 10), locale)
+})
+
+const month = calendarMarkup({ id: 'home-tet', year: tet.year, month: tet.month, locale, lunar: true, selected: tet.day }).code
+const qr = qrCode(vietQRPayload({ bin: '970415', account: 'CT1111', amount: 200000, memo: 'Ủng hộ đồng bào' }))!
+const amount = 2_000_000
+const t = isEn
+  ? {
+      bloc: 'Tear-off calendar', calendar: 'Lunar calendar', qr: 'VietQR', money: 'Amounts in words', zodiac: 'The twelve animals',
+      amount: 'Contribution', bank: 'Bank', account: 'Account', sum: 'Amount', qrLabel: 'Transfer QR code: VietinBank, CT1111, 200,000 ₫, Ung ho dong bao'
+    }
+  : {
+      bloc: 'Lịch bloc', calendar: 'Lịch âm dương', qr: 'VietQR', money: 'Số tiền đọc bằng chữ', zodiac: 'Mười hai con giáp',
+      amount: 'Số tiền công đức', bank: 'Ngân hàng', account: 'Số tài khoản', sum: 'Số tiền', qrLabel: 'Mã QR chuyển khoản: VietinBank, CT1111, 200.000 ₫, Ung ho dong bao'
+    }
+const animals = ['chuot', 'trau', 'ho', 'meo', 'rong', 'ran', 'ngua', 'de', 'khi', 'ga', 'cho', 'lon']
+---
+
+<div class='home-wall not-content'>
+  <div class='col'>
+    <section class='piece bloc' data-scene>
+      <div class='block'>
+        <Fragment set:html={lichBlocMarkup(iso(tet), locale)} />
+        {before.map((sheet, i) => <div class='torn' style={`--i:${2 - i};z-index:${i + 1}`} aria-hidden='true' set:html={sheet} />)}
+      </div>
+      <a href={`${base}/lich-bloc/`}>{t.bloc}</a>
+    </section>
+    <section class='piece money' data-scene>
+      <div class='vui-field'>
+        <label class='vui-label' for='home-money'>{t.amount}</label>
+        <div class='vui-currency'>
+          <input class='vui-input vui-currency-input' id='home-money' inputmode='numeric' autocomplete='off' value={new Intl.NumberFormat('vi-VN').format(amount)} aria-describedby='home-money-words' />
+          <span class='vui-currency-unit' aria-hidden='true'>₫</span>
+        </div>
+        <p class='vui-hint vui-currency-words' id='home-money-words' lang='vi'>{docSoTienVND(amount)}</p>
+      </div>
+      <a href={`${base}/currency-input/`}>{t.money}</a>
+    </section>
+  </div>
+  <div class='col wide'>
+    <section class='piece month' data-scene>
+      <Fragment set:html={month} />
+      <a href={`${base}/calendar/`}>{t.calendar}</a>
+    </section>
+    <section class='piece zodiac' data-scene>
+      <div class='animals' aria-hidden='true'>
+        {animals.map((a, i) => <span class='vui-zodiac' data-size='lg' data-animal={a} style={`--i:${i}`} />)}
+      </div>
+      <a href={`${base}/zodiac/`}>{t.zodiac}</a>
+    </section>
+  </div>
+  <div class='col'>
+    <section class='piece qr' data-scene>
+      <figure class='vui-vietqr'>
+        <svg class='vui-vietqr-code' role='img' aria-label={t.qrLabel} viewBox={`-4 -4 ${qr.size + 8} ${qr.size + 8}`}><path d={qr.path} /></svg>
+        <figcaption>
+          <dl class='vui-vietqr-details'>
+            <div class='vui-vietqr-row'><dt>{t.bank}</dt><dd>VietinBank</dd></div>
+            <div class='vui-vietqr-row'><dt>{t.account}</dt><dd>CT1111</dd></div>
+            <div class='vui-vietqr-row'><dt>{t.sum}</dt><dd class='vui-vietqr-amount'>200.000 ₫</dd></div>
+          </dl>
+        </figcaption>
+      </figure>
+      <a href={`${base}/vietqr/`}>{t.qr}</a>
+    </section>
+  </div>
+</div>
+<script is:inline set:html={calendarScript} />
+<script>
+  import { docSoTienVND } from '../../../registry/vui/lib/vnd'
+
+  const input = document.querySelector<HTMLInputElement>('#home-money')
+  const words = document.querySelector('#home-money-words')
+  input?.addEventListener('input', () => {
+    // Keep the caret after the same digit once the dots move
+    let left = input.value.slice(0, input.selectionStart ?? 0).replace(/\D/g, '').length
+    const digits = input.value.replace(/\D/g, '').replace(/^0+(?=\d)/, '').slice(0, 15)
+    input.value = digits ? new Intl.NumberFormat('vi-VN').format(Number(digits)) : ''
+    words!.textContent = digits ? docSoTienVND(Number(digits)) : ''
+    let at = 0
+    while (at < input.value.length && left > 0) if (/\d/.test(input.value[at++])) left--
+    input.setSelectionRange(at, at)
+  })
+  // Types the amount digit by digit, the words following, unless someone is typing already
+  input?.closest('[data-scene]')?.addEventListener('seen', async () => {
+    const digits = input.value.replace(/\D/g, '')
+    for (let n = 1; n <= digits.length; n++) {
+      if (document.activeElement === input) return
+      const part = Number(digits.slice(0, n))
+      input.value = new Intl.NumberFormat('vi-VN').format(part)
+      words!.textContent = docSoTienVND(part)
+      await new Promise((next) => setTimeout(next, 170))
+    }
+  })
+</script>
+
+<style>
+  .home-wall {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr) 18rem;
+    gap: 2.5rem;
+    margin-block: 2rem 0;
+    color: var(--vui-color-text-default);
+  }
+  .col {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+    min-inline-size: 0;
+  }
+  .piece {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .piece > a {
+    justify-self: start;
+    color: var(--vui-color-text-link);
+    font-size: var(--vui-font-size-small);
+    text-underline-offset: 0.2em;
+  }
+  .animals {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    justify-items: center;
+    gap: 0.9rem;
+    font-size: 1.6rem;
+    color: var(--vui-color-primary-default);
+  }
+  .block {
+    position: relative;
+    inline-size: 100%;
+    max-inline-size: 15rem;
+  }
+  /* The old year's sheets only exist to be torn off */
+  .torn {
+    display: none;
+  }
+  .animals .vui-zodiac {
+    transition: scale var(--vui-duration-normal) cubic-bezier(0.3, 0, 0.3, 1.8), rotate var(--vui-duration-normal);
+  }
+  .animals .vui-zodiac:hover {
+    scale: 1.35;
+    rotate: -8deg;
+  }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    :global([data-motion]) .torn {
+      display: block;
+      position: absolute;
+      inset: 0;
+      transform-origin: 20% 0;
+      pointer-events: none;
+    }
+    .bloc:global(.is-seen) .torn {
+      animation: home-tear 0.75s cubic-bezier(0.5, 0, 0.8, 0.5) calc(0.5s + var(--i) * 0.55s) both;
+    }
+    @keyframes home-tear {
+      25% {
+        transform: rotate(3deg) translateY(0.5rem);
+        opacity: 1;
+      }
+      99% {
+        visibility: visible;
+      }
+      100% {
+        transform: rotate(24deg) translate(5rem, 22rem);
+        opacity: 0;
+        visibility: hidden;
+      }
+    }
+    /* The month fills in, day by day */
+    :global([data-motion]) .month:not(:global(.is-seen)) :global(.vui-calendar-day) {
+      opacity: 0;
+    }
+    .month:global(.is-seen) :global(tbody tr) {
+      animation: home-week 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+    .month:global(.is-seen) :global(tbody tr:nth-child(2)) {
+      animation-delay: 0.12s;
+    }
+    .month:global(.is-seen) :global(tbody tr:nth-child(3)) {
+      animation-delay: 0.24s;
+    }
+    .month:global(.is-seen) :global(tbody tr:nth-child(4)) {
+      animation-delay: 0.36s;
+    }
+    .month:global(.is-seen) :global(tbody tr:nth-child(n + 5)) {
+      animation-delay: 0.48s;
+    }
+    @keyframes home-week {
+      from {
+        transform: translateX(-1.5rem);
+        opacity: 0;
+      }
+    }
+    :global([data-motion]) .zodiac:not(:global(.is-seen)) .vui-zodiac {
+      opacity: 0;
+    }
+    .zodiac:global(.is-seen) .vui-zodiac {
+      animation: home-pop 0.5s cubic-bezier(0.3, 0, 0.3, 1.7) calc(var(--i) * 65ms) both;
+    }
+    @keyframes home-pop {
+      from {
+        transform: scale(0) rotate(-40deg);
+        opacity: 0;
+      }
+    }
+    /* The code is scanned: a line runs down and the squares follow it */
+    .qr .vui-vietqr {
+      position: relative;
+    }
+    :global([data-motion]) .qr:not(:global(.is-seen)) .vui-vietqr-code path {
+      opacity: 0;
+    }
+    .qr:global(.is-seen) .vui-vietqr-code path {
+      animation: home-scan 1.3s linear 0.2s both;
+    }
+    @keyframes home-scan {
+      from {
+        clip-path: inset(0 0 100% 0);
+      }
+      to {
+        clip-path: inset(0);
+      }
+    }
+    .qr:global(.is-seen) .vui-vietqr::after {
+      content: '';
+      position: absolute;
+      inset-inline: var(--vui-space-4);
+      top: var(--vui-space-4);
+      block-size: 3px;
+      background: var(--vui-color-son-600);
+      box-shadow: 0 0 12px 2px var(--vui-color-son-400);
+      opacity: 0;
+      animation: home-scan-line 1.3s linear 0.2s;
+    }
+    @keyframes home-scan-line {
+      from {
+        opacity: 1;
+        transform: translateY(1rem);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(15rem);
+      }
+    }
+  }
+  @media (max-width: 64rem) {
+    .home-wall {
+      grid-template-columns: 15rem minmax(0, 1fr);
+    }
+    .wide {
+      grid-column: 1 / -1;
+      grid-row: 1;
+    }
+  }
+  @media (max-width: 40rem) {
+    .home-wall {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.25rem;
+    }
+    .wide {
+      grid-row: auto;
+    }
+    .piece {
+      justify-items: center;
+    }
+    .piece > :global(.vui-field) {
+      inline-size: 100%;
+    }
+    .piece > a {
+      justify-self: center;
+    }
+    .animals {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      inline-size: 100%;
+    }
+  }
+</style>

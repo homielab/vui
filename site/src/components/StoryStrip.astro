@@ -1,5 +1,5 @@
 ---
-// Home page: four real objects and what Vietnam UI took from each, linking to the story.
+// Home page: four real objects, each joined to what Vietnam UI made of it, linking to the story.
 import { responsive } from '../images.mjs'
 
 interface Props {
@@ -16,6 +16,7 @@ const items = [
     href: `${origins}#${vi ? 'men-ngọc-thành-nền-chế-độ-sáng' : 'celadon-becomes-the-light-theme'}`,
     title: vi ? 'Gốm men ngọc thời Lý' : 'Lý dynasty celadon',
     text: vi ? 'Màu men xanh của gốm cung đình thành nền chế độ sáng.' : 'The green glaze of court ware becomes the light theme.',
+    became: 'glaze',
     alt: vi ? 'Đĩa gốm men ngọc thời Lý–Trần' : 'A Lý–Trần celadon dish'
   },
   {
@@ -24,6 +25,7 @@ const items = [
     href: `${origins}#${vi ? 'sơn-son-thếp-vàng-thành-chế-độ-tối' : 'red-and-gold-lacquer-become-the-dark-theme'}`,
     title: vi ? 'Sơn son thếp vàng' : 'Red lacquer and gold leaf',
     text: vi ? 'Đen sơn then, đỏ son, vàng thếp thành chế độ tối.' : 'Black lacquer, cinnabar and gold leaf become the dark theme.',
+    became: 'lacquer',
     alt: vi ? 'Tượng gỗ sơn son thếp vàng thế kỷ 17' : 'A 17th-century statue in red lacquer and gold leaf'
   },
   {
@@ -32,6 +34,7 @@ const items = [
     href: `${origins}#${vi ? 'mái-đình-thành-hình-dáng-component' : 'the-communal-house-roof-becomes-the-component-shape'}`,
     title: vi ? 'Mái đình Đình Bảng' : 'The roof of Đình Bảng',
     text: vi ? 'Đầu đao cong vút thành góc bo của nút và thẻ.' : 'Its upswept eaves become the corners of buttons and cards.',
+    became: 'roof',
     alt: vi ? 'Mái đình Đình Bảng với đầu đao cong' : 'The upswept eaves of Đình Bảng communal house'
   },
   {
@@ -40,6 +43,7 @@ const items = [
     href: `${motifs}#${vi ? 'từ-hiện-vật-tới-họa-tiết' : 'from-the-real-thing-to-the-motif'}`,
     title: vi ? 'Ngói, tre, sen, mây' : 'Tiles, bamboo, lotus, clouds',
     text: vi ? 'Mười một họa tiết vẽ lại từ mái ngói, song cửa, trống đồng, thổ cẩm.' : 'Eleven motifs drawn from roofs, window grilles, bronze drums and brocade.',
+    became: 'tiles',
     alt: vi ? 'Mái ngói vảy cá' : 'A fish-scale tiled roof'
   }
 ]
@@ -49,19 +53,25 @@ const photos = await Promise.all(items.map((it) => responsive(it.src)))
 <ul class='story-strip not-content'>
   {
     items.map((it, i) => (
-      <li>
+      <li data-scene style={`--i:${i}`}>
         <a href={it.href}>
-          <img
+          <span class='photo'><img
             src={it.src}
             srcset={photos[i].srcset}
-            sizes='(min-width: 50rem) 12rem, 45vw'
+            sizes='(min-width: 50rem) 16rem, 45vw'
             width={photos[i].width}
             height={photos[i].height}
             alt={it.alt}
             loading='lazy'
             decoding='async'
             style={`object-position:${it.pos}`}
-          />
+          /></span>
+          <div class='became' data-became={it.became} aria-hidden='true'>
+            {it.became === 'glaze' && [50, 100, 200, 300, 500, 900].map((n) => <i style={`background:var(--vui-color-ngoc-${n})`} />)}
+            {it.became === 'lacquer' && ['then-900', 'son-600', 'vang-300'].map((c) => <i style={`background:var(--vui-color-${c})`} />)}
+            {it.became === 'roof' && <b />}
+            {it.became === 'tiles' && ['mai-ngoi', 'tre', 'hoa-sen'].map((m) => <i class={`vui-motif vui-motif-${m}`} />)}
+          </div>
           <strong>{it.title}</strong>
           <span>{it.text}</span>
         </a>
@@ -73,11 +83,14 @@ const photos = await Promise.all(items.map((it) => responsive(it.src)))
 <style>
   .story-strip {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-    gap: 1rem;
-    margin: 1rem 0 2rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0 0;
     padding: 0;
     list-style: none;
+  }
+  li {
+    margin: 0;
   }
   a {
     display: flex;
@@ -93,22 +106,133 @@ const photos = await Promise.all(items.map((it) => responsive(it.src)))
     block-size: auto;
     aspect-ratio: 4 / 5;
     object-fit: cover;
-    border-radius: var(--vui-mai-radius-md);
-    margin-block-end: 0.35rem;
+    transition: scale 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .photo {
+    display: block;
+    overflow: clip;
+    border-start-start-radius: var(--vui-radius-md);
+    border-start-end-radius: var(--vui-radius-md);
+  }
+  a:hover img {
+    scale: 1.06;
+  }
+  .became b {
+    transition: scale var(--vui-duration-normal);
+  }
+  a:hover .became b {
+    scale: 1.08;
+  }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    :global([data-motion]) li:not(:global(.is-seen)) :is(.photo, .became, strong, a > span:last-child) {
+      opacity: 0;
+    }
+    /* The photo is uncovered, then what it became slides out from under it */
+    li:global(.is-seen) .photo {
+      animation: strip-photo 0.9s cubic-bezier(0.6, 0, 0.1, 1) calc(var(--i) * 0.13s) both;
+    }
+    li:global(.is-seen) .photo img {
+      animation: strip-zoom 1.3s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 0.13s) both;
+    }
+    li:global(.is-seen) .became {
+      animation: strip-became 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.75s + var(--i) * 0.13s) both;
+    }
+    li:global(.is-seen) :is(strong, a > span:last-child) {
+      animation: strip-text 0.6s ease-out calc(0.9s + var(--i) * 0.13s) both;
+    }
+    @keyframes strip-photo {
+      from {
+        clip-path: inset(0 0 100% 0);
+      }
+      to {
+        clip-path: inset(0);
+      }
+    }
+    @keyframes strip-zoom {
+      from {
+        transform: scale(1.35);
+      }
+    }
+    @keyframes strip-became {
+      from {
+        clip-path: inset(0 0 100% 0);
+        transform: translateY(-2rem);
+      }
+      to {
+        clip-path: inset(0);
+      }
+    }
+    @keyframes strip-text {
+      from {
+        opacity: 0;
+      }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    img,
+    .became b {
+      transition: none;
+    }
+  }
+  /* What it became, joined to the photo */
+  .became {
+    display: flex;
+    block-size: 5rem;
+    margin-block: -0.3rem 0.6rem;
+    border: 1px solid var(--vui-color-border-default);
+    border-block-start: 0;
+    background: var(--vui-color-bg-raised);
+  }
+  .became i {
+    flex: 1;
+    block-size: 100%;
+    min-block-size: 0;
+  }
+  .became i.vui-motif {
+    color: var(--vui-color-primary-default);
+  }
+  .became[data-became='roof'] {
+    align-items: center;
+    justify-content: center;
+  }
+  .became b {
+    inline-size: 62%;
+    block-size: 2.75rem;
+    border-radius: var(--vui-mai-radius-lg);
+    background: var(--vui-color-primary-default);
   }
   strong {
-    font-size: var(--vui-font-size-body-lg);
+    font-family: var(--vui-font-family-display);
+    font-size: 1.3125rem;
+    line-height: 1.25;
   }
-  span {
-    font-size: var(--vui-font-size-small);
+  a > span:last-child {
     color: var(--vui-color-text-muted);
+    font-size: 1rem;
+    line-height: 1.55;
   }
   a:hover strong {
     text-decoration: underline;
+    text-underline-offset: 0.15em;
   }
   a:focus-visible {
     outline: 2px solid var(--vui-color-focus);
     outline-offset: 4px;
     border-radius: var(--vui-mai-radius-xs);
+  }
+  @media (max-width: 50rem) {
+    .story-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem 1rem;
+    }
+    .became {
+      block-size: 4rem;
+    }
+    strong {
+      font-size: 1.125rem;
+    }
+    a > span:last-child {
+      font-size: 0.9375rem;
+    }
   }
 </style>

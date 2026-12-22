@@ -15,6 +15,11 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 - The VS Code and Zed themes cover the whole window: diffs, merges, debugging, tests, source control, charts, notebooks, chat, Vim modes.
 - Terminal themes colour tabs, splits, links, search and hints where the terminal has settings for them; Neovim, Helix and tmux themes cover the groups and options of current versions. Neovim's built-in TypeScript, JSX and CSS syntax is coloured correctly without Treesitter.
 - Screenshots of every app on the editor themes page.
+- New docs home page: a lotus split between the two themes that you can drag, components at work, the real objects next to what they became, and motion throughout (off with reduced motion).
+
+### Fixed
+
+- Docs pages no longer show unstyled for a moment before their styles arrive.
 
 ## 0.8.0 - 2026-12-22
 
