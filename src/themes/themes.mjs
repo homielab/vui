@@ -25,7 +25,12 @@ const tok = (theme, name) => {
 // ground, so they stay neutral too. Terminal themes (palette()) keep the UI
 // tokens.
 const editorTok = (theme) => {
-  if (theme === 'light') return (n) => tok(theme, n)
+  // Men Ngọc's editor is nearly white with a breath of celadon: more room for
+  // vivid syntax colours at 7:1, and a clear step up from the sidebar.
+  if (theme === 'light') {
+    const light = { 'bg-raised': mix('#ffffff', 0.8, tok(theme, 'bg-raised')), 'border-region': tok(theme, 'ngoc-400') }
+    return (n) => light[n] ?? tok(theme, n)
+  }
   const ground = mix(tok(theme, 'bg-sunken'), 0.5, '#0c0c0c')
   const ink = tok(theme, 'text-default')
   const over = {
@@ -38,6 +43,13 @@ const editorTok = (theme) => {
     'border-region': mix(ink, 0.27, ground)
   }
   return (n) => over[n] ?? tok(theme, n)
+}
+// Men Ngọc's syntax colours. At 7:1 on a light ground every colour is dark, so
+// kinds of code only tell apart by hue and chroma, and the 700 / 800 steps are
+// too muted for that: these are the same hues near the most vivid sRGB allows.
+const VIVID = {
+  son: '#a3000e', lua: '#1f5a00', vang: '#694800', cham: '#0048a8',
+  bich: '#00565c', tim: '#7a12b0', gach: '#6b2400'
 }
 // Share of đỏ son in the selection fill.
 const SELECTION = { light: 0.26, dark: 0.32 }
@@ -83,32 +95,32 @@ export function palette(theme) {
 export function syntax(theme) {
   const t = (n) => tok(theme, n)
   const light = theme === 'light'
-  const s = (lightStep, darkStep, hue) => t(`${hue}-${light ? lightStep : darkStep}`)
+  const s = (darkStep, hue) => (light ? VIVID[hue] : t(`${hue}-${darkStep}`))
   // Sơn Mài: son-300 is 6.3:1 on the current line and son-200 reads as pink;
   // between them, a red that still reaches 7:1.
-  const keyword = light ? t('son-700') : mix(t('son-200'), 0.45, t('son-300'))
+  const keyword = light ? VIVID.son : mix(t('son-200'), 0.45, t('son-300'))
   return {
     // Sơn Mài: a neutral grey of the ink on the editor's ground, not beige
-    comment: light ? t('ngoc-700') : mix(t('text-default'), 0.65, editorTok(theme)('bg-canvas')),
+    comment: light ? mix(t('ngoc-600'), 0.4, t('ngoc-700')) : mix(t('text-default'), 0.65, editorTok(theme)('bg-canvas')),
     keyword,
     storage: keyword,
-    string: s(800, 300, 'lua'),
-    number: s(800, 300, 'vang'),
-    constant: s(800, 300, 'vang'),
-    function: s(700, 300, 'cham'),
-    type: s(800, 300, 'bich'),
+    string: s(300, 'lua'),
+    number: s(300, 'vang'),
+    constant: s(300, 'vang'),
+    function: s(300, 'cham'),
+    type: s(300, 'bich'),
     tag: keyword,
-    attribute: s(800, 300, 'vang'),
-    property: mix(s(700, 300, 'sen'), 0.5, s(800, 300, 'cham')),
-    regexp: s(800, 200, 'gach'),
-    escape: s(800, 200, 'gach'),
+    attribute: s(300, 'vang'),
+    property: light ? VIVID.tim : mix(t('sen-300'), 0.5, t('cham-300')),
+    regexp: s(200, 'gach'),
+    escape: s(200, 'gach'),
     operator: light ? t('ngoc-800') : t('ngoc-300'),
     punctuation: light ? t('ngoc-800') : t('ngoc-300'),
     variable: t('text-default'),
     heading: keyword,
-    link: s(700, 300, 'cham'),
-    inserted: s(800, 300, 'lua'),
-    changed: s(800, 300, 'vang'),
+    link: s(300, 'cham'),
+    inserted: s(300, 'lua'),
+    changed: s(300, 'vang'),
     deleted: t('danger-default'),
     invalid: t('danger-default')
   }
@@ -126,13 +138,13 @@ export function vscodeTheme(theme) {
   const editorBg = light ? t('bg-raised') : chrome
   const deep = t('bg-sunken')
   // What sits on the dark editor (current line, hovered tab) is lit, not sunk.
-  const lineBg = light ? alpha(deep, 0.6) : t('bg-raised')
+  const lineBg = light ? alpha(deep, 0.45) : t('bg-raised')
 
   // Floating widgets share the dark editor's colour: a strong outline parts them.
   const widgetBorder = light ? t('border-default') : t('border-strong')
   // Borders between editor, sidebar, panel and tab groups: 2:1 in Sơn Mài,
   // where they are all that parts regions of one colour.
-  const regionBorder = light ? t('border-default') : t('border-region')
+  const regionBorder = t('border-region')
   // Line numbers and git-ignored files: quiet, still 4.5:1.
   const dim = light ? t('ngoc-600') : t('then-400')
 
@@ -294,9 +306,9 @@ export function vscodeTheme(theme) {
     // Quick input and the find widget share the editor's colour in Sơn Mài
     ...(light ? {} : { 'widget.border': widgetBorder }),
 
-    'gitDecoration.addedResourceForeground': t('success-default'),
-    'gitDecoration.untrackedResourceForeground': t('success-default'),
-    'gitDecoration.modifiedResourceForeground': t('accent-default'),
+    'gitDecoration.addedResourceForeground': light ? s.inserted : t('success-default'),
+    'gitDecoration.untrackedResourceForeground': light ? s.inserted : t('success-default'),
+    'gitDecoration.modifiedResourceForeground': light ? s.changed : t('accent-default'),
     'gitDecoration.deletedResourceForeground': t('danger-default'),
     'gitDecoration.conflictingResourceForeground': t('highlight-default'),
     'gitDecoration.ignoredResourceForeground': dim,
@@ -386,11 +398,11 @@ function zedStyle(theme) {
   const editorBg = light ? t('bg-raised') : chrome
   const deep = t('bg-sunken')
   // What sits on the dark editor (current line, hovered tab) is lit, not sunk.
-  const lineBg = light ? alpha(deep, 0.6) : t('bg-raised')
+  const lineBg = light ? alpha(deep, 0.45) : t('bg-raised')
   // Guides are decoration; line numbers and ignored files are text: 4.5:1.
   const faint = light ? t('ngoc-500') : t('then-500')
   const dim = light ? t('ngoc-600') : t('then-400')
-  const regionBorder = light ? t('border-default') : t('border-region')
+  const regionBorder = t('border-region')
   const clear = '#00000000'
   const status = (name, color) => ({
     [name]: color,
@@ -729,7 +741,7 @@ export function editorColors(theme) {
   const chrome = t('bg-canvas')
   const bg = light ? t('bg-raised') : chrome
   const deep = t('bg-sunken')
-  const line = light ? mix(deep, 0.6, bg) : t('bg-raised')
+  const line = light ? mix(deep, 0.45, bg) : t('bg-raised')
   return {
     bg,
     fg: t('text-default'),
@@ -745,7 +757,7 @@ export function editorColors(theme) {
     selection: mix(t('primary-default'), SELECTION[theme], bg),
     search: mix(t('gold'), light ? 0.3 : 0.22, bg),
     word: mix(t('info-default'), light ? 0.14 : 0.12, bg),
-    border: light ? t('border-default') : t('border-region'),
+    border: t('border-region'),
     widgetBorder: light ? t('border-default') : t('border-strong'),
     primary: t('primary-default'),
     primaryOn: t('primary-on'),

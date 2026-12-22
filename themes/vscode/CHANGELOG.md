@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0
+
+- Men Ngọc: code is easier to tell apart. Syntax colours are much more vivid (keywords, strings, numbers, functions, types, properties and regular expressions), still 7:1 on the editor and on the current line.
+- Men Ngọc: the editor is nearly white, so it stands out from the sidebar and panels; borders between regions and git colours in the file tree are stronger.
+- Sơn Mài is unchanged.
+
 ## 0.5.2
 
 - The Marketplace page lists GNOME Terminal and Ptyxis among the terminals that have the same palettes.

@@ -22,7 +22,7 @@ useTokens(tokens)
 
 // Men Ngọc lifts the editor above the chrome; Sơn Mài keeps editor and chrome
 // on one ground, black lacquer: darker and nearer neutral than its canvas, still warm.
-test('editor background: raised in the light themes, the sidebar colour in the dark ones', () => {
+test('editor background: nearly white in the light themes, the sidebar colour in the dark ones', () => {
   const zed = zedTheme().themes
   for (const [theme, style] of [['light', zed[0].style], ['dark', zed[1].style]]) {
     const { colors } = vscodeTheme(theme)
@@ -32,7 +32,8 @@ test('editor background: raised in the light themes, the sidebar colour in the d
       assert.ok(contrast(canvas, tokens.themes.dark['vui-color-bg-canvas']) > 1.02, 'darker than the canvas')
       assert.ok(r >= g && g >= b && r - b <= 6, `warm, near neutral: ${canvas}`)
     }
-    const editor = theme === 'light' ? tokens.themes[theme]['vui-color-bg-raised'] : canvas
+    const editor = theme === 'light' ? colors['editor.background'] : canvas
+    if (theme === 'light') assert.ok(contrast(editor, canvas) >= 1.2, `the editor stands out from the sidebar: ${editor} on ${canvas}`)
     assert.equal(colors['sideBar.background'], canvas)
     assert.equal(style['panel.background'], canvas)
     assert.equal(colors['editor.background'], editor)
@@ -108,9 +109,16 @@ for (const theme of ['light', 'dark']) {
     const hues = { keyword: 'son', tag: 'son', string: 'lua', number: 'vang', function: 'cham', type: 'bich', regexp: 'gach' }
     for (const [role, hue] of Object.entries(hues)) assert.equal(family(theme, s[role]), hue, role)
     // Kinds of code tell apart at a glance: each pair this far apart in OKLab.
-    // Men Ngọc less: at 7:1 on a light ground every colour is dark, so only
-    // hue and chroma can differ.
-    const apart = theme === 'light' ? 0.055 : 0.065
+    // At 7:1 on a light ground every colour is dark, so in Men Ngọc hue and
+    // chroma do the work: colours of code are vivid, not just dark.
+    const apart = theme === 'light' ? 0.075 : 0.065
+    if (theme === 'light') {
+      const vivid = { keyword: 0.16, string: 0.11, number: 0.08, function: 0.14, type: 0.06, property: 0.18, regexp: 0.09 }
+      for (const [role, min] of Object.entries(vivid)) {
+        const [, a, b] = oklab(s[role])
+        assert.ok(Math.hypot(a, b) >= min, `${role} ${s[role]} is muted: ${Math.hypot(a, b).toFixed(3)}`)
+      }
+    }
     const kinds = ['keyword', 'string', 'number', 'function', 'type', 'property', 'regexp', 'comment', 'variable']
     for (const [i, x] of kinds.entries()) {
       for (const y of kinds.slice(i + 1)) {

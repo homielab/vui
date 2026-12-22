@@ -4,6 +4,10 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
+### Changed
+
+- Men Ngọc editor themes (VS Code, Zed, Neovim, Helix, tmux): vivid syntax colours on a nearly white editor, so kinds of code tell apart at a glance; stronger borders between regions.
+
 ## 0.8.0 - 2026-12-22
 
 ### Added
