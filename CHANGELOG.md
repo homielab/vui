@@ -4,22 +4,25 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
-### Changed
-
-- Men Ngọc editor themes (VS Code, Zed, Neovim, Helix, tmux): vivid syntax colours on a nearly white editor, so kinds of code tell apart at a glance; stronger borders between regions.
-- Terminal themes have the same background as the editor themes, so Neovim or Helix in a terminal shows no seam; Men Ngọc's ANSI colours are more vivid.
-- Editor themes show errors in red instead of brick, so they no longer look like warnings.
+## 0.9.0 - 2026-12-22
 
 ### Added
 
 - The VS Code and Zed themes cover the whole window: diffs, merges, debugging, tests, source control, charts, notebooks, chat, Vim modes.
-- Terminal themes colour tabs, splits, links, search and hints where the terminal has settings for them; Neovim, Helix and tmux themes cover the groups and options of current versions. Neovim's built-in TypeScript, JSX and CSS syntax is coloured correctly without Treesitter.
+- Terminal themes colour tabs, splits, links, search and hints where the terminal has settings for them; Neovim, Helix and tmux themes cover the groups and options of current versions.
 - Screenshots of every app on the editor themes page.
-- New docs home page: a lotus split between the two themes that you can drag, components at work, the real objects next to what they became, and motion throughout (off with reduced motion).
+- A new docs home page: a lotus split between the two themes that you can drag, components at work, and the real objects next to what they became.
+
+### Changed
+
+- Men Ngọc editor themes: vivid syntax colours on a nearly white editor, so kinds of code tell apart at a glance, and stronger borders between regions.
+- Terminal themes have the same background as the editor themes, so Neovim or Helix in a terminal shows no seam; Men Ngọc's ANSI colours are more vivid.
+- Editor themes show errors in red instead of brick, so they no longer look like warnings.
 
 ### Fixed
 
 - Docs pages no longer show unstyled for a moment before their styles arrive.
+- Neovim's built-in TypeScript, JSX and CSS syntax is coloured correctly without Treesitter.
 
 ## 0.8.0 - 2026-12-22
 
