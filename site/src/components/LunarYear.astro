@@ -1,0 +1,104 @@
+---
+// The written part of a "Lịch âm <year>" page, from src/tools/lunar-year.ts:
+//   part='facts'     the year at a glance (can chi, Tết, leap month, length)
+//   part='holidays'  Tết, the festivals and the public holidays with their weekday
+//   part='years'     links to the other years
+import { LUNAR_YEARS, lunarYearFacts, lunarYearSlug } from '../tools/lunar-year'
+import type { SolarDate } from '../../../registry/vui/lib/lunar'
+import { lunarMonthName, toLunar } from '../../../registry/vui/lib/lunar'
+
+interface Props {
+  year: number
+  lang?: 'vi' | 'en'
+  part: 'facts' | 'holidays' | 'years'
+}
+const { year, lang = 'vi', part } = Astro.props
+const vi = lang === 'vi'
+const f = lunarYearFacts(year)
+
+const utc = ({ year, month, day }: SolarDate) => new Date(Date.UTC(year, month - 1, day))
+const weekday = new Intl.DateTimeFormat(lang, { weekday: 'long', timeZone: 'UTC' })
+const longDate = new Intl.DateTimeFormat(vi ? 'vi' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+const cap = (text: string) => text[0].toUpperCase() + text.slice(1)
+/** "thứ bảy, 6 tháng 2, 2027" / "Saturday, 6 February 2027" */
+const full = (d: SolarDate) => `${vi ? weekday.format(utc(d)).toLowerCase() : weekday.format(utc(d))}, ${longDate.format(utc(d))}`
+const lunarDay = (d: SolarDate) => {
+  const l = toLunar(d)
+  return vi ? `${l.day} tháng ${lunarMonthName(l.month)}${l.leap ? ' nhuận' : ''}` : `${l.day}/${l.month}${l.leap ? ' (leap)' : ''}`
+}
+const lastDay = utc(f.nextTet)
+lastDay.setUTCDate(lastDay.getUTCDate() - 1)
+const end: SolarDate = { year: lastDay.getUTCFullYear(), month: lastDay.getUTCMonth() + 1, day: lastDay.getUTCDate() }
+const href = (y: number) => `${vi ? '' : '/en'}/${lunarYearSlug(y)}/`
+---
+
+{
+  part === 'facts' && (
+    <ul>
+      <li>
+        <strong>{vi ? 'Tên năm' : 'Name of the year'}:</strong>{' '}
+        {vi ? `${f.name}, năm con ${f.zodiac.animal.toLowerCase()}` : `${f.name}, the year of the ${f.zodiac.en}`}
+      </li>
+      <li>
+        <strong>{vi ? `Mùng 1 Tết ${f.name}` : `First day of Tết ${f.name}`}:</strong> {full(f.tet)}
+      </li>
+      <li>
+        <strong>{vi ? `Năm ${f.name} kéo dài` : `The year ${f.name} runs`}:</strong>{' '}
+        {vi
+          ? `${f.days} ngày, tới hết ${full(end)}`
+          : `for ${f.days} days, until ${full(end)}`}
+      </li>
+      <li>
+        <strong>{vi ? 'Tháng nhuận' : 'Leap month'}:</strong>{' '}
+        {f.leap
+          ? vi
+            ? `có, nhuận tháng ${lunarMonthName(f.leap.month)} (năm có 13 tháng); tháng nhuận bắt đầu ${full(f.leap.start)}`
+            : `yes, month ${f.leap.month} comes twice (a year of 13 months); the leap month starts on ${full(f.leap.start)}`
+          : vi
+            ? 'không, năm có 12 tháng'
+            : 'none, a year of 12 months'}
+      </li>
+    </ul>
+  )
+}
+
+{
+  part === 'holidays' && (
+    <table>
+      <thead>
+        <tr>
+          <th>{vi ? 'Ngày' : 'Day'}</th>
+          <th>{vi ? 'Dương lịch' : 'Date'}</th>
+          <th>{vi ? 'Âm lịch' : 'Lunar date'}</th>
+          <th>{vi ? 'Nghỉ lễ' : 'Day off'}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {f.holidays.map((h) => (
+          <tr>
+            <td>{vi ? h.name : h.en}</td>
+            <td>{cap(full(h.date))}</td>
+            <td>{lunarDay(h.date)}</td>
+            <td>{h.dayOff ? (vi ? 'Có' : 'Yes') : ''}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+
+{
+  part === 'years' && (
+    <ul>
+      {LUNAR_YEARS.filter((y) => y !== year).map((y) => {
+        const o = lunarYearFacts(y)
+        return (
+          <li>
+            <a href={href(y)}>{vi ? `Lịch âm ${y}` : `Lunar calendar ${y}`}</a>
+            {vi ? `: năm ${o.name}, Tết ${full(o.tet)}` : `: ${o.name}, Tết on ${full(o.tet)}`}
+          </li>
+        )
+      })}
+    </ul>
+  )
+}

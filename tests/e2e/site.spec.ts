@@ -114,7 +114,7 @@ for (const width of [360, 390]) {
 // Basic finish checks, on every page, at phone and desktop widths.
 const ALL_PAGES = ['/', '/getting-started/', '/examples/', '/en/examples/', '/principles/', '/colors/', '/chart-colors/', '/typography/', '/tokens/', '/theming/', '/customize/', '/motifs/',
   '/components/button/', '/components/card/', '/components/input/', '/tailwind/', '/react/', '/editor-themes/', '/ai-skill/', '/blocks/', '/app-screens/', '/landing/', '/lunar-blocks/', '/native/', '/en/', '/en/colors/', '/en/blocks/', '/en/app-screens/', '/en/landing/', '/en/lunar-blocks/', '/en/native/',
-  '/tools/lunar-converter/', '/tools/money-to-words/', '/tools/vietqr/', '/tools/can-chi/', '/en/tools/lunar-converter/', '/en/tools/money-to-words/', '/en/tools/vietqr/', '/en/tools/can-chi/']
+  '/tools/lunar-converter/', '/tools/money-to-words/', '/tools/vietqr/', '/tools/can-chi/', '/en/tools/lunar-converter/', '/en/tools/money-to-words/', '/en/tools/vietqr/', '/en/tools/can-chi/', '/tools/lich-am-2027/', '/en/tools/lich-am-2027/']
 
 for (const width of [360, 1280]) {
   test(`no page scrolls sideways or cuts header labels at ${width}px`, async ({ page }) => {
@@ -188,7 +188,7 @@ const COMPONENT_PAGES = readdirSync(new URL('../../site/src/content/docs/compone
   .filter((f) => f.endsWith('.mdx'))
   .map((f) => `/components/${f.replace('.mdx', '')}/`)
   .concat('/blocks/', '/en/blocks/', '/app-screens/', '/en/app-screens/', '/landing/', '/en/landing/', '/lunar-blocks/', '/en/lunar-blocks/')
-  .concat(['lunar-converter', 'money-to-words', 'vietqr', 'can-chi'].flatMap((tool) => [`/tools/${tool}/`, `/en/tools/${tool}/`]))
+  .concat(['lunar-converter', 'money-to-words', 'vietqr', 'can-chi', 'lich-am-2027', 'lich-am-2028'].flatMap((tool) => [`/tools/${tool}/`, `/en/tools/${tool}/`]))
 
 for (const theme of ['light', 'dark'] as const) {
   test(`every component page passes axe (${theme})`, async ({ page }) => {

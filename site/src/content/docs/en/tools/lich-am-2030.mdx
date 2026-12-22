@@ -1,0 +1,52 @@
+---
+title: "Vietnamese lunar calendar 2030: Canh Tuất, Tết on 2 February"
+description: "Vietnam's lunar calendar for 2030, month by month: Tết Canh Tuất falls on Saturday 2 February 2030, with the festivals, public holidays and the leap month."
+---
+
+import LunarYear from '../../../../components/LunarYear.astro'
+import Tool from '../../../../components/Tool.astro'
+import LunarYearTool from '../../../../tools/lunar-year-tool.tsx'
+
+A Vietnamese home keeps two calendars on one wall: the solar date for work and school, the lunar date for death anniversaries, the offerings on the 1st and the 15th, and Tết. The lunar calendar follows the Moon: each month starts on the day of the new moon, so the 15th always comes with the full moon. This page sets the two side by side for the whole of 2030.
+
+<LunarYear year={2030} lang="en" part="facts" />
+
+## 2030 month by month
+
+The small number under each day is the lunar day; the first of a lunar month carries the month (`1/2` is the 1st of the 2nd lunar month). Holidays are marked and named under each month.
+
+<Tool note="Worked out in your browser on Vietnam's time (UTC+7); nothing is sent anywhere.">
+  <LunarYearTool client:load year={2030} lang="en" builtAt={Date.now()} />
+</Tool>
+
+## Tết and the holidays of 2030
+
+<LunarYear year={2030} lang="en" part="holidays" />
+
+"Day off" marks the paid public holidays of the Labour Code 2019 (article 112). Tết has five days off; which days, and the days in lieu, are announced by the government each year.
+
+## How it is worked out
+
+The lunar dates are computed astronomically on Vietnam's time (UTC+7) with Hồ Ngọc Đức's published algorithm. China reckons in UTC+8, so in some years the two countries start the year a day apart: in 2030 Tết is on 2 February in Vietnam and on 3 February in China. New moons, leap months and can chi are explained on the [Lunar date converter](/en/tools/lunar-converter/#how-it-is-worked-out).
+
+## Build this calendar with Vietnam UI
+
+Each month above is a [Calendar](/en/components/calendar/) with `lunar` and `holidays`; the clock is a [Countdown](/en/components/countdown/). Both are open source under the MIT licence:
+
+```sh
+npx shadcn add @vui/calendar @vui/countdown
+```
+
+```tsx
+import { Calendar } from '@/components/ui/calendar'
+import { Countdown } from '@/components/ui/countdown'
+
+<Countdown to={new Date('2030-02-02T00:00:00+07:00')} label='Time left until Tết Canh Tuất' />
+<Calendar lunar holidays locale='en' defaultMonth={new Date(2030, 1, 1)} />
+```
+
+For the functions alone: `npx shadcn add @vui/lunar`, then call `toLunar`, `fromLunar` and `holidays`. See also the tear-off [Lịch bloc](/en/components/lich-bloc/), the [Lunar calendar blocks](/en/lunar-blocks/) and the [Can chi and zodiac lookup](/en/tools/can-chi/).
+
+## Other years
+
+<LunarYear year={2030} lang="en" part="years" />

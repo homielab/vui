@@ -44,6 +44,17 @@ const { note } = Astro.props
       gap: var(--vui-space-6);
     }
   }
+  /* A year of months side by side; each month stays put, so its own arrows are left out */
+  .vui-tool-months {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: var(--vui-space-4);
+    justify-items: center;
+    inline-size: 100%;
+  }
+  .vui-tool-months .vui-calendar-header > .vui-btn {
+    display: none;
+  }
   .vui-tool-result {
     display: grid;
     gap: var(--vui-space-1);

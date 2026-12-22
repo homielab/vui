@@ -1,0 +1,52 @@
+---
+title: "Lịch âm 2026: năm Bính Ngọ, Tết rơi vào ngày 17/2/2026"
+description: "Lịch âm dương 2026 đủ 12 tháng: mùng 1 Tết Bính Ngọ là thứ ba 17/2/2026, Giỗ Tổ Hùng Vương 26/4, các ngày lễ, ngày nghỉ và tháng nhuận."
+---
+
+import LunarYear from '../../../components/LunarYear.astro'
+import Tool from '../../../components/Tool.astro'
+import LunarYearTool from '../../../tools/lunar-year-tool.tsx'
+
+Trên tường nhà người Việt thường có hai thứ lịch chồng lên nhau: ngày dương để đi làm, đi học; ngày âm để nhớ giỗ, cúng rằm, mùng một và đón Tết. Âm lịch đi theo Mặt Trăng: mỗi tháng bắt đầu ở ngày không trăng, nên rằm luôn rơi vào lúc trăng tròn. Trang này đặt hai thứ lịch ấy cạnh nhau cho cả năm 2026.
+
+<LunarYear year={2026} lang="vi" part="facts" />
+
+## Lịch 2026 từng tháng
+
+Số nhỏ dưới mỗi ngày là ngày âm; mùng một ghi kèm tháng (`1/2` là mùng một tháng Hai âm lịch). Ngày lễ được đánh dấu và ghi tên dưới mỗi tháng.
+
+<Tool note="Tính theo giờ Việt Nam (UTC+7), ngay trong trình duyệt của bạn; không có gì được gửi đi.">
+  <LunarYearTool client:load year={2026} lang="vi" builtAt={Date.now()} />
+</Tool>
+
+## Tết và ngày lễ năm 2026
+
+<LunarYear year={2026} lang="vi" part="holidays" />
+
+Cột "Nghỉ lễ" là các ngày nghỉ hưởng lương theo Bộ luật Lao động 2019 (điều 112). Tết Nguyên đán được nghỉ 5 ngày; nghỉ từ ngày nào và ngày nghỉ bù do Chính phủ công bố từng năm.
+
+## Cách tính
+
+Ngày âm ở đây tính bằng thiên văn theo giờ Việt Nam (UTC+7), thuật toán công khai của Hồ Ngọc Đức. Trung Quốc tính theo UTC+8, nên có năm hai nước đón Tết lệch nhau một ngày: năm 2030 Việt Nam là 2/2, Trung Quốc là 3/2. Cách tính ngày sóc, tháng nhuận và can chi có ở trang [Đổi ngày âm dương](/tools/lunar-converter/#cách-tính).
+
+## Tự làm lịch này bằng Vietnam UI
+
+Mỗi tháng ở trên là một [Calendar](/components/calendar/) với `lunar` và `holidays`; đồng hồ đếm ngược là [Countdown](/components/countdown/). Cả hai mã nguồn mở, giấy phép MIT:
+
+```sh
+npx shadcn add @vui/calendar @vui/countdown
+```
+
+```tsx
+import { Calendar } from '@/components/ui/calendar'
+import { Countdown } from '@/components/ui/countdown'
+
+<Countdown to={new Date('2026-02-17T00:00:00+07:00')} label='Còn bao lâu nữa tới Tết Bính Ngọ' />
+<Calendar lunar holidays defaultMonth={new Date(2026, 1, 1)} />
+```
+
+Chỉ cần hàm tính: `npx shadcn add @vui/lunar` rồi gọi `toLunar`, `fromLunar`, `holidays`. Xem thêm tờ lịch xé [Lịch bloc](/components/lich-bloc/), [Mẫu âm lịch](/lunar-blocks/) và công cụ [Tra can chi, con giáp](/tools/can-chi/).
+
+## Lịch âm các năm khác
+
+<LunarYear year={2026} lang="vi" part="years" />

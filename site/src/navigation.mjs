@@ -50,6 +50,10 @@ export const NAV = [
     ]
   },
   {
+    label: ['Lịch âm theo năm', 'Lunar calendar by year'],
+    items: [2026, 2027, 2028, 2029, 2030].map((year) => [`tools/lich-am-${year}`, `Lịch âm ${year}`, `Lunar calendar ${year}`])
+  },
+  {
     label: ['Quy ước', 'Conventions'],
     items: [['conventions', 'Quy ước của component', 'Component conventions']]
   },
