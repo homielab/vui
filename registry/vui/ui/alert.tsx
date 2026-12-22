@@ -1,10 +1,10 @@
 import type { ComponentProps, ReactNode } from 'react'
 
+import { LocaleText } from '@/registry/vui/lib/locale'
+import { alertText } from '@/registry/vui/lib/messages'
 import { cx } from '@/registry/vui/lib/vui'
 
 type Tone = 'info' | 'success' | 'accent' | 'danger'
-
-const toneWords: Record<Tone, string> = { info: 'Thông tin', success: 'Thành công', accent: 'Cảnh báo', danger: 'Lỗi' }
 
 export interface AlertProps extends Omit<ComponentProps<'div'>, 'title'> {
   /** info (default), success, accent (a warning) or danger. Each has its own icon. */
@@ -23,7 +23,7 @@ export interface AlertProps extends Omit<ComponentProps<'div'>, 'title'> {
 
 /** A message that stays on the page. */
 export function Alert({ tone = 'info', title, actions, live, toneLabel, className, children, ...props }: AlertProps) {
-  const words = toneLabel === undefined ? toneWords[tone] : toneLabel
+  const words = toneLabel === undefined ? <LocaleText vi={alertText.vi[tone]} en={alertText.en[tone]} /> : toneLabel
   const hidden = words ? <span className='vui-sr-only'>{words}: </span> : null
   const Text = typeof children === 'string' || typeof children === 'number' ? 'p' : 'div'
   return (

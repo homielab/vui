@@ -1,6 +1,6 @@
 import { useId, type ChangeEventHandler, type ComponentProps, type ReactNode } from 'react'
 
-import { LocaleSpan, LocaleText } from '@/registry/vui/lib/locale'
+import { LocaleNamed, LocaleText } from '@/registry/vui/lib/locale'
 import { ratingText } from '@/registry/vui/lib/messages'
 import { cx } from '@/registry/vui/lib/vui'
 
@@ -125,7 +125,8 @@ export function RatingDisplay({ value, max = 5, size = 'md', label, className, .
   // To the nearest half: 4.5 draws four flowers and a half, 4.8 rounds up to five, 4.2 down to four
   const halves = Math.round(value * 2)
   return (
-    <LocaleSpan
+    <LocaleNamed
+      as='span'
       role='img'
       names={{ vi: label ?? ratingText.vi.score(value, max), en: label ?? ratingText.en.score(value, max) }}
       className={cx('vui-rating', className)}
@@ -134,6 +135,6 @@ export function RatingDisplay({ value, max = 5, size = 'md', label, className, .
       {Array.from({ length: max }, (_, index) => (
         <span key={index} className='vui-rating-item' data-on={index * 2 + 2 <= halves ? '' : index * 2 + 1 === halves ? 'half' : undefined} />
       ))}
-    </LocaleSpan>
+    </LocaleNamed>
   )
 }

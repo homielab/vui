@@ -4,6 +4,8 @@ import { Autocomplete } from '@base-ui/react/autocomplete'
 import { Dialog as BaseDialog } from '@base-ui/react/dialog'
 import { useEffect, useMemo, useState, type ComponentProps, type ReactNode } from 'react'
 
+import { useVuiLocale } from '@/registry/vui/lib/locale'
+import { commandText } from '@/registry/vui/lib/messages'
 import { timKhongDau } from '@/registry/vui/lib/vi'
 import { cx, type WithClassName } from '@/registry/vui/lib/vui'
 
@@ -53,8 +55,9 @@ export interface CommandProps {
   loading?: boolean
   /** Custom matching; the default ignores case and Vietnamese marks and reads keywords. */
   filter?: (item: CommandItem, query: string) => boolean
+  /** Default 'Gõ lệnh hoặc tên cần tìm…' ('Type a command or a name…' in English). */
   placeholder?: string
-  /** Words read out or shown; Vietnamese by default. */
+  /** Words read out or shown; Vietnamese unless a VuiProvider says otherwise. */
   labels?: {
     /** Name of the dialog, for screen readers. */
     title?: string
@@ -95,15 +98,17 @@ export function Command({
   onQueryChange,
   loading = false,
   filter = matchCommand,
-  placeholder = 'Gõ lệnh hoặc tên cần tìm…',
+  placeholder: ownPlaceholder,
   labels = {},
   className
 }: CommandProps) {
+  const words = commandText[useVuiLocale() ?? 'vi']
+  const placeholder = ownPlaceholder ?? words.placeholder
   const {
-    title = 'Bảng lệnh',
-    input = 'Tìm lệnh',
-    empty = 'Không thấy lệnh nào',
-    loading: loadingText = 'Đang tải…',
+    title = words.title,
+    input = words.input,
+    empty = words.empty,
+    loading: loadingText = words.loading,
     hints = {}
   } = labels
   const [openState, setOpenState] = useState(defaultOpen)
@@ -156,7 +161,7 @@ export function Command({
     setOpen(false)
   }
 
-  const { move = 'chọn', run = 'chạy', close = 'đóng' } = hints ?? {}
+  const { move = words.move, run = words.run, close = words.close } = hints ?? {}
 
   return (
     <BaseDialog.Root open={open} onOpenChange={setOpen}>

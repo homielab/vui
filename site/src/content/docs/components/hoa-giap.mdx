@@ -57,7 +57,7 @@ import { HoaGiap, HoaGiapPicker } from '@/components/ui/hoa-giap'
 <HoaGiap year={1990} current={1990} icons />    {/* vòng 1984 – 2043, có số năm và con giáp */}
 ```
 
-- `HoaGiapPicker`: `value` + `onValueChange` (hoặc `defaultValue`), `name` để gửi form, `min` / `max`, `today` (năm âm lịch hiện tại: được đánh dấu, và là vòng mở ra khi chưa chọn gì), `required`, `hint`, `error`. Chữ cho trình đọc màn hình đổi bằng `labels`.
+- `HoaGiapPicker`: `value` + `onValueChange` (hoặc `defaultValue`), `name` để gửi form, `min` / `max`, `today` (năm âm lịch hiện tại: được đánh dấu, và là vòng mở ra khi chưa chọn gì), `required`, `hint`, `error`. Chữ cho trình đọc màn hình là tiếng Việt, tiếng Anh trong [`VuiProvider`](/react/#ngôn-ngữ); đổi bằng `labels`.
 - `HoaGiap`: không có `year` thì chỉ hiện sáu mươi tên; có `year` thì hiện vòng chứa năm đó kèm số năm. `icons` thêm glyph con giáp.
 - `hoaGiapStart(1990)` → 1984, năm Giáp Tý mở vòng; `hoaGiapYears(1990)` → sáu mươi năm của vòng ấy.
 

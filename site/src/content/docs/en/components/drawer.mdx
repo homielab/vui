@@ -53,7 +53,7 @@ import { Drawer, DrawerContent, DrawerActions, DrawerTitle, DrawerTrigger } from
 
 - `side`: `end` (default), `start`, `bottom`, `right`, `left`. These are not Popover's `side` values (`top`, `inline-start`…): a drawer has no `top`, and `end` / `start` follow the text direction. `DrawerDescription` is optional.
 - No swipe to close: it closes by Esc, the close button or a click on the backdrop.
-- The default label is Vietnamese: `closeLabel` renames the close button (default "Đóng"); `null` leaves it out. `DrawerActions` takes any `<div>` props.
+- `closeLabel` renames the close button (default "Đóng", or "Close" under an English [`VuiProvider`](/en/react/#language)); `null` leaves it out. `DrawerActions` takes any `<div>` props.
 
 Install: `npx shadcn add @vui/drawer`. See [React](/en/react/).
 

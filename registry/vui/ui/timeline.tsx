@@ -2,15 +2,17 @@
 
 import { createContext, useContext, type ComponentProps, type ReactNode } from 'react'
 
+import { useVuiLocale } from '@/registry/vui/lib/locale'
+import { timelineText } from '@/registry/vui/lib/messages'
 import { cx } from '@/registry/vui/lib/vui'
 
 export interface TimelineLabels {
-  /** Read after the title of a 'done' item. */
+  /** Read after the title of a 'done' item. Default "đã qua" ("passed" in English). */
   done: string
 }
 
-const LABELS: TimelineLabels = { done: 'đã qua' }
-const LabelsContext = createContext<TimelineLabels>(LABELS)
+// Only the words given by hand; the rest come from the nearest VuiProvider
+const LabelsContext = createContext<Partial<TimelineLabels>>({})
 
 export interface TimelineProps extends ComponentProps<'ol'> {
   orientation?: 'vertical' | 'horizontal'
@@ -65,7 +67,8 @@ export function TimelineItem({
   ...props
 }: TimelineItemProps) {
   const Time = dateTime != null ? 'time' : 'span'
-  const labels = useContext(LabelsContext)
+  const provided = useVuiLocale()
+  const labels = { ...timelineText[provided ?? 'vi'], ...useContext(LabelsContext) }
   const spoken = statusText ?? (status === 'done' ? labels.done : undefined)
   return (
     <li

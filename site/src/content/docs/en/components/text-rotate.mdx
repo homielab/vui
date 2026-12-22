@@ -45,7 +45,7 @@ import { TextRotate } from '@/components/ui/text-rotate'
 </p>
 ```
 
-- `words` (2 to 6), `label` (the phrase for screen readers; by default the words joined by commas), `interval` (seconds per word), `loops` (a count or `'infinite'`). The stop button comes by itself when the words move over 5 seconds; `labels.pause` names it (default 'Dừng chữ chạy'). `paused` with `onPausedChange` drives it from outside; `pauseButton={false}` when the page has its own stop button.
+- `words` (2 to 6), `label` (the phrase for screen readers; by default the words joined by commas), `interval` (seconds per word), `loops` (a count or `'infinite'`). The stop button comes by itself when the words move over 5 seconds; `labels.pause` names it (default 'Dừng chữ chạy', 'Stop the moving words' under an English [`VuiProvider`](/en/react/#language)). `paused` with `onPausedChange` drives it from outside; `pauseButton={false}` when the page has its own stop button.
 
 Install: `npx shadcn add @vui/text-rotate`. See [React](/en/react/).
 

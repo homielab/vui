@@ -3,6 +3,8 @@
 import { useEffect, useId, useRef, useState, type ChangeEventHandler, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react'
 
 import { lunarYearName } from '@/registry/vui/lib/lunar'
+import { useVuiLocale } from '@/registry/vui/lib/locale'
+import { hoaGiapText } from '@/registry/vui/lib/messages'
 import { cx } from '@/registry/vui/lib/vui'
 import { ZodiacIcon } from '@/registry/vui/ui/zodiac'
 
@@ -80,7 +82,7 @@ export interface HoaGiapPickerProps extends Omit<ComponentProps<'fieldset'>, 'ch
   /** This lunar year (`lunarYearOf(today)`): it is marked, and its cycle opens when nothing is chosen. */
   today?: number
   required?: boolean
-  /** The words screen readers hear; Vietnamese by default. */
+  /** The words screen readers hear; Vietnamese unless a VuiProvider says otherwise. */
   labels?: { previous?: string; next?: string; today?: string }
   hint?: ReactNode
   /** Replaces the hint, in danger colour with a warning mark, and is read out when it appears. */
@@ -112,6 +114,7 @@ export function HoaGiapPicker({
   'aria-describedby': describedBy,
   ...props
 }: HoaGiapPickerProps) {
+  const words = hoaGiapText[useVuiLocale() ?? 'vi']
   const autoId = useId()
   const legendId = `${autoId}-legend`
   const rangeId = `${autoId}-range`
@@ -200,11 +203,11 @@ export function HoaGiapPicker({
         )}
       </legend>
       <div className='vui-hoa-giap-header'>
-        {jump(labels?.previous ?? '60 năm trước', '‹', -60)}
+        {jump(labels?.previous ?? words.previous, '‹', -60)}
         <div className='vui-hoa-giap-range' id={rangeId} aria-live='polite'>
           {start} – {start + 59}
         </div>
-        {jump(labels?.next ?? '60 năm sau', '›', 60)}
+        {jump(labels?.next ?? words.next, '›', 60)}
       </div>
       <div
         ref={group}
@@ -229,7 +232,7 @@ export function HoaGiapPicker({
               }}
             />
             <Name year={year} numbered />
-            {year === today && <span className='vui-sr-only'>, {labels?.today ?? 'năm nay'}</span>}
+            {year === today && <span className='vui-sr-only'>, {labels?.today ?? words.today}</span>}
           </label>
         ))}
       </div>

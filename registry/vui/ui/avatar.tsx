@@ -2,6 +2,8 @@
 
 import { Children, useCallback, useState, type ComponentProps } from 'react'
 
+import { useVuiLocale } from '@/registry/vui/lib/locale'
+import { avatarText } from '@/registry/vui/lib/messages'
 import { chuDau } from '@/registry/vui/lib/vi'
 import { cx } from '@/registry/vui/lib/vui'
 
@@ -65,11 +67,12 @@ export interface AvatarGroupProps extends ComponentProps<'span'> {
   max?: number
   /** One size for the whole row, the "+N" included; it wins over the size of an avatar inside. */
   size?: keyof typeof PIXELS
-  /** Screen-reader text for the "+N", e.g. (n) => `và ${n} người khác`. */
+  /** Screen-reader text for the "+N", e.g. 'và 3 người khác' ('and 3 others' in English), the default. */
   moreLabel?: (n: number) => string
 }
 
-export function AvatarGroup({ max = 4, size, moreLabel = (n) => `và ${n} người khác`, children, className, ...props }: AvatarGroupProps) {
+export function AvatarGroup({ max = 4, size, moreLabel, children, className, ...props }: AvatarGroupProps) {
+  const words = avatarText[useVuiLocale() ?? 'vi']
   const all = Children.toArray(children)
   const shown = all.slice(0, Math.max(0, max))
   const rest = all.length - shown.length
@@ -77,7 +80,7 @@ export function AvatarGroup({ max = 4, size, moreLabel = (n) => `và ${n} ngư�
     <span className={cx('vui-avatar-group', className)} data-size={size} {...props}>
       {shown}
       {rest > 0 && (
-        <span className='vui-avatar' data-more role='img' aria-label={moreLabel(rest)}>
+        <span className='vui-avatar' data-more role='img' aria-label={(moreLabel ?? words.more)(rest)}>
           +{rest}
         </span>
       )}

@@ -1,5 +1,7 @@
 import type { ComponentProps, ReactNode } from 'react'
 
+import { LocaleNamed } from '@/registry/vui/lib/locale'
+import { mockupText } from '@/registry/vui/lib/messages'
 import { cx } from '@/registry/vui/lib/vui'
 
 export interface MockupBrowserProps extends ComponentProps<'div'> {
@@ -50,12 +52,12 @@ export function MockupPhone({ className, children, ...props }: MockupPhoneProps)
 export interface MockupCodeProps extends Omit<ComponentProps<'div'>, 'title'> {
   /** Shown in the title bar, e.g. a file name. Leave out for no bar. */
   title?: ReactNode
-  /** Screen-reader name of the code, which scrolls sideways when a line is long. */
+  /** Screen-reader name of the code, which scrolls sideways when a line is long. Default 'Mã nguồn' ('Source code' in English). */
   label?: string
 }
 
 /** Lines of code or of a terminal in a frame: <MockupCode><MockupLine prefix='$'>bun install</MockupLine></MockupCode>. */
-export function MockupCode({ title, label = 'Mã nguồn', className, children, ...props }: MockupCodeProps) {
+export function MockupCode({ title, label, className, children, ...props }: MockupCodeProps) {
   return (
     <div className={cx('vui-mockup', className)} data-variant='code' {...props}>
       {title != null && (
@@ -64,9 +66,9 @@ export function MockupCode({ title, label = 'Mã nguồn', className, children, 
         </div>
       )}
       {/* Focusable so the keyboard can scroll a long line into view */}
-      <pre className='vui-mockup-body' tabIndex={0} role='group' aria-label={label}>
+      <LocaleNamed as='pre' className='vui-mockup-body' tabIndex={0} role='group' names={{ vi: label ?? mockupText.vi.code, en: label ?? mockupText.en.code }}>
         <code>{children}</code>
-      </pre>
+      </LocaleNamed>
     </div>
   )
 }

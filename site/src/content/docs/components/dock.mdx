@@ -47,7 +47,7 @@ import { Dock, DockItem } from '@/components/ui/dock'
 </Dock>
 ```
 
-- `Dock`: `label` đặt tên vùng điều hướng (mặc định "Chính"); các props khác vào `<nav>`.
+- `Dock`: `label` đặt tên vùng điều hướng (mặc định "Chính", trong [`VuiProvider`](/react/#ngôn-ngữ) tiếng Anh là "Main"); các props khác vào `<nav>`.
 - `DockItem`: `icon`, `current`, nhãn là children. Có `href` thì là link, không thì là nút. Link của router đặt trong `render`: `<DockItem render={<NextLink href='/' />} icon={<Home />}>Gia phả</DockItem>`.
 
 Cài: `npx shadcn add @vui/dock`. Xem [React](/react/).

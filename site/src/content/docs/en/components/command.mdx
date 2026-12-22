@@ -126,7 +126,7 @@ const lenh = [
 - Built on Base UI Dialog and Autocomplete; ⌘K / Ctrl+K opens and closes it (`hotkey='k'`, `hotkey={null}` turns it off). `open` / `defaultOpen` / `onOpenChange` to control it.
 - `items`: an array of `{ value, label, group?, keywords?, shortcut?, icon?, disabled?, onSelect? }`. Grouped by `group`, in order of first appearance. Choosing a row runs the row's `onSelect`, then the palette's `onSelect`, then closes; opened again, the field is empty.
 - Results loaded as people type: `query` / `onQueryChange` for the text in the field, `loading` while waiting. `filter={(item, query) => …}` for your own matching; the default is `matchCommand` (exported too).
-- `placeholder`; `labels={{ title, input, empty, loading, hints }}` change the words, Vietnamese by default (`hints: null` drops the key hints row); `className` for the box.
+- `placeholder`; `labels={{ title, input, empty, loading, hints }}` change the words, Vietnamese by default, English under [`VuiProvider`](/en/react/#language) (`hints: null` drops the key hints row); `className` for the box.
 
 Install: `npx shadcn add @vui/command`. See [React](/en/react/).
 

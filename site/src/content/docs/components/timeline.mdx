@@ -132,7 +132,7 @@ import { Timeline, TimelineItem } from '@/components/ui/timeline'
 ```
 
 - `Timeline`: `orientation` `'vertical'` (mặc định) hoặc `'horizontal'`, `align` `'start'` (mặc định) hoặc `'alternate'`; các props khác vào `<ol>`.
-- `TimelineItem`: `time` (có `dateTime` thì là `<time>`, không thì `<span>`), `title`, `description` (hoặc children), `status` (`'done'`, `'current'`, `'upcoming'` mặc định). Mốc `'done'` tự thêm chữ ẩn "đã qua"; đổi một lần cho mọi mốc bằng `labels={{ done: '…' }}` trên `Timeline`, hoặc từng mốc bằng `statusText`.
+- `TimelineItem`: `time` (có `dateTime` thì là `<time>`, không thì `<span>`), `title`, `description` (hoặc children), `status` (`'done'`, `'current'`, `'upcoming'` mặc định). Mốc `'done'` tự thêm chữ ẩn "đã qua" (trong [`VuiProvider`](/react/#ngôn-ngữ) tiếng Anh là "passed"); đổi một lần cho mọi mốc bằng `labels={{ done: '…' }}` trên `Timeline`, hoặc từng mốc bằng `statusText`.
 
 Cài: `npx shadcn add @vui/timeline`. Xem [React](/react/).
 

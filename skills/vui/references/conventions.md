@@ -87,7 +87,7 @@ Parts are flat names (`DialogTitle`, `TabsList`), each file exports the props ty
 
 ## Vietnamese by default
 
-Words a component writes or reads out by itself ("Đóng", "Đang tải", "và 3 người khác") are Vietnamese by default. Each has a prop to change it: one `…Label` prop for one phrase, `labels` for several. For every component at once, wrap the app in `<VuiProvider locale='en'>` (`@/lib/locale`): `Calendar`, the form fields, `Pagination` and `Table` have English words of their own.
+Words a component writes or reads out by itself ("Đóng", "Đang tải", "và 3 người khác") are Vietnamese by default. Each has a prop to change it: one `…Label` prop for one phrase, `labels` for several. For every component at once, wrap the app in `<VuiProvider locale='en'>` (`@/lib/locale`): every component, and the lunar blocks, have English words of their own.
 
 ```tsx
 <DialogContent closeLabel='Close'>…</DialogContent>

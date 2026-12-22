@@ -2,6 +2,8 @@
 
 import { Children, useEffect, useRef, useState, useSyncExternalStore, type ComponentProps, type CSSProperties, type ReactNode } from 'react'
 
+import { useVuiLocale } from '@/registry/vui/lib/locale'
+import { carouselText } from '@/registry/vui/lib/messages'
 import { cx } from '@/registry/vui/lib/vui'
 
 export interface CarouselProps extends Omit<ComponentProps<'section'>, 'aria-label'> {
@@ -36,12 +38,13 @@ const subscribeNever = () => () => {}
  * press the arrow keys on the row, or use the previous / next buttons and the dots.
  */
 export function Carousel({ label, children, slideSize, labels = {}, className, style, ...props }: CarouselProps) {
+  const words = carouselText[useVuiLocale() ?? 'vi']
   const {
-    previous = 'Ảnh trước',
-    next = 'Ảnh sau',
-    pick = 'Chọn ảnh',
-    slide: slideLabel = (n, total) => `${n} trên ${total}`,
-    dot: dotLabel = (n) => `Ảnh ${n}`
+    previous = words.previous,
+    next = words.next,
+    pick = words.pick,
+    slide: slideLabel = words.slide,
+    dot: dotLabel = words.dot
   } = labels
   const slides = Children.toArray(children)
   const total = slides.length

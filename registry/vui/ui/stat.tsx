@@ -2,6 +2,8 @@
 
 import { createContext, useContext, type ComponentProps, type ReactNode } from 'react'
 
+import { useVuiLocale } from '@/registry/vui/lib/locale'
+import { statText } from '@/registry/vui/lib/messages'
 import { cx } from '@/registry/vui/lib/vui'
 
 const InGroup = createContext(false)
@@ -25,8 +27,6 @@ export function Stats({ orientation = 'horizontal', className, ...props }: Stats
 
 export type StatTrend = 'up' | 'down' | 'flat'
 
-const TREND_TEXT: Record<StatTrend, string> = { up: 'Tăng', down: 'Giảm', flat: 'Không đổi' }
-
 export interface StatProps extends Omit<ComponentProps<'div'>, 'title'> {
   label: ReactNode
   value: ReactNode
@@ -35,7 +35,7 @@ export interface StatProps extends Omit<ComponentProps<'div'>, 'title'> {
   trend?: StatTrend
   /** How much it changed, read after the trend word: '8%' → "Tăng 8%". */
   change?: ReactNode
-  /** The word for the trend; defaults to "Tăng", "Giảm", "Không đổi". */
+  /** The word for the trend; defaults to "Tăng", "Giảm", "Không đổi" ("Up", "Down", "No change" in English). */
   trendText?: string
   /** Decoration at the top end; hidden from screen readers. */
   icon?: ReactNode
@@ -53,6 +53,7 @@ export function Stat({
   className,
   ...props
 }: StatProps) {
+  const words = statText[useVuiLocale() ?? 'vi']
   const inGroup = useContext(InGroup)
   const body = (
     <>
@@ -69,7 +70,7 @@ export function Stat({
         <dd className='vui-stat-desc'>
           {trend && (
             <span className='vui-stat-trend' data-trend={trend}>
-              {trendText ?? TREND_TEXT[trend]}
+              {trendText ?? words[trend]}
               {change != null && <> {change}</>}
             </span>
           )}

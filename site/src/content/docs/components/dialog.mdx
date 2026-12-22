@@ -79,7 +79,7 @@ import { Dialog, DialogActions, DialogClose, DialogContent, DialogDescription, D
 
 - Luôn có `DialogTitle`; `DialogDescription` không bắt buộc.
 - `DialogTrigger` và `DialogClose` nhận nút của bạn qua `render`.
-- Nhãn mặc định là tiếng Việt: `closeLabel` đổi tên nút đóng (mặc định "Đóng"), `null` để bỏ nút. `DialogActions` nhận mọi props của `<div>`.
+- `closeLabel` đổi tên nút đóng (mặc định "Đóng", trong [`VuiProvider`](/react/#ngôn-ngữ) tiếng Anh là "Close"), `null` để bỏ nút. `DialogActions` nhận mọi props của `<div>`.
 
 Hộp thoại cảnh báo (Base UI AlertDialog) nằm cùng file. Không có nút đóng, bấm ra ngoài không đóng; nút đầu tiên trong `AlertDialogActions` nhận focus nên đặt câu trả lời an toàn ở đó:
 

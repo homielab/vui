@@ -57,7 +57,7 @@ import { HoaGiap, HoaGiapPicker } from '@/components/ui/hoa-giap'
 <HoaGiap year={1990} current={1990} icons />    {/* the cycle 1984 – 2043, with numbers and animals */}
 ```
 
-- `HoaGiapPicker`: `value` + `onValueChange` (or `defaultValue`), `name` for the form, `min` / `max`, `today` (the current lunar year: it is marked, and its cycle opens when nothing is chosen), `required`, `hint`, `error`. The words screen readers hear are Vietnamese by default; change them with `labels`.
+- `HoaGiapPicker`: `value` + `onValueChange` (or `defaultValue`), `name` for the form, `min` / `max`, `today` (the current lunar year: it is marked, and its cycle opens when nothing is chosen), `required`, `hint`, `error`. The words screen readers hear are Vietnamese by default, English under [`VuiProvider`](/en/react/#language); change them with `labels`.
 - `HoaGiap`: without `year`, the sixty names alone; with `year`, the cycle that holds it, numbered. `icons` adds the zodiac glyphs.
 - `hoaGiapStart(1990)` → 1984, the Giáp Tý year that opens the cycle; `hoaGiapYears(1990)` → that cycle's sixty years.
 

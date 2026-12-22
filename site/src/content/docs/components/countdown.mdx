@@ -71,7 +71,7 @@ import { Countdown, useCountdown } from '@/components/ui/countdown'
 const { days, hours, minutes, seconds, done } = useCountdown(deadline)
 ```
 
-- `to` (Date hay mili giây), `label`, `units` (mặc định cả bốn), `labels` (đổi chữ "ngày", "giờ"…), `variant` (`'sheets'`, `'inline'`), `onDone`.
+- `to` (Date hay mili giây), `label`, `units` (mặc định cả bốn), `labels` (đổi chữ "ngày", "giờ"…; trong [`VuiProvider`](/react/#ngôn-ngữ) tiếng Anh là "days", "hours"…), `variant` (`'sheets'`, `'inline'`), `onDone`.
 - `useCountdown(to)` trả về các phần còn lại, cập nhật mỗi giây tròn và dừng ở 0; dùng khi tự vẽ.
 
 Cài: `npx shadcn add @vui/countdown`. Xem [React](/react/).

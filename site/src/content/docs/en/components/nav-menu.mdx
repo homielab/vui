@@ -82,7 +82,7 @@ import { NavMenu, NavMenuGroup, NavMenuItem, NavMenuSub } from '@/components/ui/
 </NavMenu>
 ```
 
-- `NavMenu`: `label` names it (default "Mục lục"), `collapsed` keeps the icons only (an item without one shows its first letter; labels become `title`).
+- `NavMenu`: `label` names it (default "Mục lục", or "Contents" under an English [`VuiProvider`](/en/react/#language)), `collapsed` keeps the icons only (an item without one shows its first letter; labels become `title`).
 - `NavMenuGroup`: one `<ul>`; `title` adds a title that names the list.
 - `NavMenuItem`: `render` takes your router's link, default `<a>`; `current` sets `aria-current="page"`; `icon` is hidden from screen readers.
 - `NavMenuSub`: a `<details>` with `label`, `icon`; `open` starts it open.

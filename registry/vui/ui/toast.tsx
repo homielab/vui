@@ -3,6 +3,8 @@
 import { Toast } from '@base-ui/react/toast'
 import { useSyncExternalStore, type ReactNode } from 'react'
 
+import { useVuiLocale } from '@/registry/vui/lib/locale'
+import { toastText } from '@/registry/vui/lib/messages'
 import { cx } from '@/registry/vui/lib/vui'
 
 export interface ToastOptions {
@@ -35,9 +37,9 @@ export function toast({ title, description, tone, action, duration }: ToastOptio
 }
 
 export interface ToasterProps {
-  /** Screen-reader name of the close button. */
+  /** Screen-reader name of the close button. Default 'Đóng' ('Close' in English). */
   closeLabel?: string
-  /** Screen-reader name of the region; F6 moves focus into it and back. */
+  /** Screen-reader name of the region; F6 moves focus into it and back. Default 'Vùng thông báo (F6)' ('Notifications (F6)' in English). */
   label?: string
   /** Toasts are swiped towards the end of the line. Default: the direction of the page (<html dir>). */
   dir?: 'ltr' | 'rtl'
@@ -56,14 +58,15 @@ const pageDir = () => (getComputedStyle(document.documentElement).direction === 
 const serverDir = () => 'ltr' as const
 
 /** Render once, near the root of the app. */
-export function Toaster({ closeLabel = 'Đóng', label = 'Vùng thông báo (F6)', dir, limit = 3, className }: ToasterProps) {
+export function Toaster({ closeLabel, label, dir, limit = 3, className }: ToasterProps) {
+  const words = toastText[useVuiLocale() ?? 'vi']
   const page = useSyncExternalStore(watchDir, pageDir, serverDir)
   const swipe = (dir ?? page) === 'rtl' ? 'left' : 'right'
   return (
     <Toast.Provider toastManager={manager} limit={limit}>
       <Toast.Portal>
-        <Toast.Viewport className={cx('vui-toaster', className)} aria-label={label}>
-          <Toasts closeLabel={closeLabel} swipe={swipe} />
+        <Toast.Viewport className={cx('vui-toaster', className)} aria-label={label ?? words.label}>
+          <Toasts closeLabel={closeLabel ?? words.close} swipe={swipe} />
         </Toast.Viewport>
       </Toast.Portal>
     </Toast.Provider>

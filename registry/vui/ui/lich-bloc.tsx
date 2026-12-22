@@ -13,6 +13,7 @@ import {
   toLunar,
   type SolarTerm
 } from '@/registry/vui/lib/lunar'
+import { useVuiLocale } from '@/registry/vui/lib/locale'
 import { cx } from '@/registry/vui/lib/vui'
 
 /** A day to print in red with its name: a holiday, a death anniversary (ngày giỗ). The same shape as Calendar's. */
@@ -79,7 +80,7 @@ export interface LichBlocProps extends Omit<ComponentProps<'div'>, 'children'> {
    * an array for your own; `false` for none. Sundays are red either way.
    */
   holidays?: boolean | LichBlocHoliday[]
-  /** A BCP 47 tag for the weekday and the full date; 'vi…' picks the Vietnamese words, anything else the English. */
+  /** A BCP 47 tag for the weekday and the full date; 'vi…' picks the Vietnamese words, anything else the English. Left out: the VuiProvider's, else 'vi'. */
   locale?: string
   /** Words to replace, one by one. */
   labels?: Partial<LichBlocLabels>
@@ -99,16 +100,18 @@ export function LichBloc({
   defaultDate,
   onDateChange,
   holidays = true,
-  locale = 'vi',
+  locale: ownLocale,
   labels,
   navigation = false,
   className,
   ...props
 }: LichBlocProps) {
+  const provided = useVuiLocale()
   const [own, setOwn] = useState(() => startOfDay(defaultDate ?? new Date()))
   // Which way the last turn went; none until a button is pressed, so the first sheet does not move
   const [turn, setTurn] = useState<'next' | 'previous' | null>(null)
   const day = date ? startOfDay(date) : own
+  const locale = ownLocale ?? provided ?? 'vi'
   const vi = locale.toLowerCase().startsWith('vi')
   const words = { ...(vi ? WORDS.vi : WORDS.en), ...labels }
 

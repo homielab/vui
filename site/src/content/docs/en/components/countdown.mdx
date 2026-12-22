@@ -75,7 +75,7 @@ import { Countdown, useCountdown } from '@/components/ui/countdown'
 const { days, hours, minutes, seconds, done } = useCountdown(deadline)
 ```
 
-- `to` (a Date or milliseconds), `label`, `units` (all four by default), `labels` (Vietnamese "ngày", "giờ"… by default), `variant` (`'sheets'`, `'inline'`), `onDone`.
+- `to` (a Date or milliseconds), `label`, `units` (all four by default), `labels` ("ngày", "giờ"… by default, "days", "hours"… under an English [`VuiProvider`](/en/react/#language)), `variant` (`'sheets'`, `'inline'`), `onDone`.
 - `useCountdown(to)` returns what is left, updates on each whole second and stops at 0; use it to draw your own.
 
 Install: `npx shadcn add @vui/countdown`. See [React](/en/react/).

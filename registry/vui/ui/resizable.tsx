@@ -15,14 +15,11 @@ import {
   type ReactElement
 } from 'react'
 
+import { useVuiLocale } from '@/registry/vui/lib/locale'
+import { resizableText } from '@/registry/vui/lib/messages'
 import { cx } from '@/registry/vui/lib/vui'
 
-const WORDS = {
-  vi: { resize: 'Đổi cỡ khung' },
-  en: { resize: 'Resize panel' }
-}
-
-export type ResizableLabels = Partial<(typeof WORDS)['vi']>
+export type ResizableLabels = Partial<(typeof resizableText)['vi']>
 
 interface Limits {
   min: number
@@ -108,7 +105,7 @@ export interface ResizableProps extends ComponentProps<'div'> {
   step?: number
   /** Called with the share of every panel, in percent, each time one changes; save them and pass them back as defaultSize. */
   onSizesChange?: (sizes: number[]) => void
-  /** Language of the handles' names. */
+  /** Language of the handles' names. Left out: the VuiProvider's, else 'vi'. */
   locale?: 'vi' | 'en'
   /** Your own words for the handles. */
   labels?: ResizableLabels
@@ -124,14 +121,15 @@ export function Resizable({
   orientation = 'horizontal',
   step = 5,
   onSizesChange,
-  locale = 'vi',
+  locale,
   labels,
   className,
   children,
   ...props
 }: ResizableProps) {
   const baseId = useId()
-  const words = { ...WORDS[locale], ...labels }
+  const provided = useVuiLocale()
+  const words = { ...resizableText[locale ?? provided ?? 'vi'], ...labels }
   const panels = Children.toArray(children).filter(isValidElement) as ReactElement<ResizablePanelProps>[]
   const limits: Limits[] = panels.map(({ props: panel }) => ({
     min: panel.min ?? 10,

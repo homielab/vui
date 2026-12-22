@@ -68,7 +68,7 @@ import { LichBloc } from '@/components/ui/lich-bloc'
 - `date` (controlled) hoặc `defaultDate`; bỏ cả hai thì là hôm nay. Dựng trên server thì truyền ngày vào, vì "hôm nay" của server và của người xem có thể khác nhau.
 - `holidays`: mặc định `true`, ngày lễ Việt Nam như [Calendar](/components/calendar/); một mảng `{ date, name }` cho ngày của riêng bạn (ngày giỗ, ngày họp họ); `false` để tắt.
 - `navigation` thêm ba nút dưới tờ: ngày trước, hôm nay, ngày sau. Nút dùng được bằng bàn phím; mỗi lần lật, ngày mới được đọc lên (`aria-live`). Bật giảm chuyển động thì tờ đổi tại chỗ.
-- `locale` cho thứ và ngày đầy đủ; khác `vi` thì chữ trên tờ là tiếng Anh, tên can chi và tiết khí vẫn giữ tiếng Việt. `labels` đổi từng chữ.
+- `locale` cho thứ và ngày đầy đủ; khác `vi` thì chữ trên tờ là tiếng Anh, tên can chi và tiết khí vẫn giữ tiếng Việt. Bỏ trống thì theo [`VuiProvider`](/react/#ngôn-ngữ). `labels` đổi từng chữ.
 - Các hàm trong `@/lib/lunar`: `dayName(date)`, `lunarMonthCanChi(lunar)`, `lunarMonthDays(date)`, `solarTermOn(date)`.
 
 Cài: `npx shadcn add @vui/lich-bloc`. Xem [React](/react/).

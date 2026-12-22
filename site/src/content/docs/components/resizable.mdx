@@ -98,7 +98,7 @@ import { Resizable, ResizablePanel } from '@/components/ui/resizable'
 - `collapsible`: kéo quá nửa cỡ nhỏ nhất thì khung gập hẳn; phím mũi tên dừng ở cỡ nhỏ nhất rồi mới gập ở lần bấm sau; Enter gập và mở lại đúng cỡ trước đó.
 - Nhấp đúp tay kéo: mọi khung về cỡ ban đầu.
 - `onSizesChange(sizes)` nhận cỡ của mọi khung sau mỗi lần đổi: lưu lại (localStorage, cookie) rồi truyền vào `defaultSize` ở lần sau.
-- `step` (mặc định 5) là bước của phím mũi tên; `locale='en'` hoặc `labels={{ resize }}` đổi tên tay kéo.
+- `step` (mặc định 5) là bước của phím mũi tên; `locale='en'` hoặc `labels={{ resize }}` đổi tên tay kéo; không có thì theo [`VuiProvider`](/react/#ngôn-ngữ), mặc định tiếng Việt.
 - Lồng nhóm dọc trong một khung của nhóm ngang để chia cả hai chiều; nhóm bên trong tự lấp đầy khung và bỏ đường bao.
 
 Cài: `npx shadcn add @vui/resizable`. Xem [React](/react/).

@@ -98,7 +98,7 @@ import { Resizable, ResizablePanel } from '@/components/ui/resizable'
 - `collapsible`: dragged past half its minimum, the pane folds away; the arrow keys stop at the minimum and fold on the next press; Enter folds it and brings back the size it had.
 - A double click on a handle puts every pane back to its first size.
 - `onSizesChange(sizes)` gets the size of every pane after each change: save them (localStorage, a cookie) and pass them as `defaultSize` next time.
-- `step` (5 by default) is the step of the arrow keys; `locale='en'` or `labels={{ resize }}` change the handles' names.
+- `step` (5 by default) is the step of the arrow keys; `locale='en'` or `labels={{ resize }}` change the handles' names; without them the names follow [`VuiProvider`](/en/react/#language), Vietnamese by default.
 - Nest a vertical group in a pane of a horizontal one to split both ways; the inner group fills the pane and drops its frame.
 
 Install: `npx shadcn add @vui/resizable`. See [React](/en/react/).

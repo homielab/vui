@@ -267,8 +267,7 @@
      "name": "moreLabel",
      "type": "(n: number) => string",
      "required": false,
-     "description": "Screen-reader text for the \"+N\", e.g. (n) => `và ${n} người khác`.",
-     "default": "(n) => `và ${n} người khác`"
+     "description": "Screen-reader text for the \"+N\", e.g. 'và 3 người khác' ('and 3 others' in English), the default."
     }
    ],
    "inherits": [
@@ -437,8 +436,7 @@
      "name": "label",
      "type": "string",
      "required": false,
-     "description": "Screen-reader name of the navigation.",
-     "default": "'Đường dẫn'"
+     "description": "Screen-reader name of the navigation. Default 'Đường dẫn' ('Breadcrumb' in English)."
     },
     {
      "name": "render",
@@ -705,8 +703,7 @@
      "name": "label",
      "type": "string",
      "required": false,
-     "description": "Accessible name of the pair.",
-     "default": "'Câu đối'"
+     "description": "Accessible name of the pair. Default 'Câu đối' ('Parallel lines' in English)."
     }
    ],
    "inherits": [
@@ -1022,14 +1019,13 @@
      "name": "placeholder",
      "type": "string",
      "required": false,
-     "description": "",
-     "default": "'Gõ lệnh hoặc tên cần tìm…'"
+     "description": "Default 'Gõ lệnh hoặc tên cần tìm…' ('Type a command or a name…' in English)."
     },
     {
      "name": "labels",
      "type": "{ /** Name of the dialog, for screen readers. */ title?: string /** Name of the search field. */ input?: string empty?: ReactNode loading?: ReactNode /** The key hints at the bottom; null to leave them out. */ hints?: { move?: string; run?: string; close?: string } | null }",
      "required": false,
-     "description": "Words read out or shown; Vietnamese by default.",
+     "description": "Words read out or shown; Vietnamese unless a VuiProvider says otherwise.",
      "default": "{}"
     },
     {
@@ -1434,8 +1430,7 @@
      "name": "closeLabel",
      "type": "string | null",
      "required": false,
-     "description": "Screen-reader name of the corner close button. Pass null to leave it out.",
-     "default": "'Đóng'"
+     "description": "Screen-reader name of the corner close button. Pass null to leave it out. Default 'Đóng' ('Close' in English)."
     }
    ],
    "inherits": [
@@ -1646,8 +1641,7 @@
      "name": "label",
      "type": "string",
      "required": false,
-     "description": "Screen-reader name of the navigation.",
-     "default": "'Chính'"
+     "description": "Screen-reader name of the navigation. Default 'Chính' ('Main' in English)."
     }
    ],
    "inherits": [
@@ -1832,8 +1826,7 @@
      "name": "closeLabel",
      "type": "string | null",
      "required": false,
-     "description": "Screen-reader name of the corner close button. Pass null to leave it out.",
-     "default": "'Đóng'"
+     "description": "Screen-reader name of the corner close button. Pass null to leave it out. Default 'Đóng' ('Close' in English)."
     }
    ],
    "inherits": [
@@ -2276,7 +2269,7 @@
      "name": "labels",
      "type": "{ previous?: string; next?: string; today?: string }",
      "required": false,
-     "description": "The words screen readers hear; Vietnamese by default."
+     "description": "The words screen readers hear; Vietnamese unless a VuiProvider says otherwise."
     },
     {
      "name": "hint",
@@ -2350,8 +2343,7 @@
      "name": "pickLabel",
      "type": "(n: number, total: number, name?: string) => string",
      "required": false,
-     "description": "Name of a picture's radio: (2, 3, 'mép mái') => 'Ảnh 2 trên 3: mép mái'.",
-     "default": "(n, total, name) => `Ảnh ${n} trên ${total}${name ? `: ${name}` : ''}`"
+     "description": "Name of a picture's radio: (2, 3, 'mép mái') => 'Ảnh 2 trên 3: mép mái', the default ('Picture 2 of 3: …' in English)."
     }
    ],
    "inherits": [
@@ -2620,8 +2612,7 @@
      "name": "greeting",
      "type": "string",
      "required": false,
-     "description": "The wish on the front.",
-     "default": "'Chúc mừng năm mới'"
+     "description": "The wish on the front. Default 'Chúc mừng năm mới' ('Happy New Year' in English)."
     },
     {
      "name": "amount",
@@ -2653,8 +2644,7 @@
      "name": "label",
      "type": "string",
      "required": false,
-     "description": "The word for the envelope at the start of its accessible name.",
-     "default": "'Bao lì xì'"
+     "description": "The word for the envelope at the start of its accessible name. Default 'Bao lì xì' ('Red envelope' in English)."
     }
    ],
    "inherits": [
@@ -2695,8 +2685,7 @@
      "name": "locale",
      "type": "string",
      "required": false,
-     "description": "A BCP 47 tag for the weekday and the full date; 'vi…' picks the Vietnamese words, anything else the English.",
-     "default": "'vi'"
+     "description": "A BCP 47 tag for the weekday and the full date; 'vi…' picks the Vietnamese words, anything else the English. Left out: the VuiProvider's, else 'vi'."
     },
     {
      "name": "labels",
@@ -3189,8 +3178,7 @@
      "name": "title",
      "type": "string",
      "required": false,
-     "description": "The heading of the card.",
-     "default": "'Phiếu Bé Ngoan'"
+     "description": "The heading of the card. Default 'Phiếu Bé Ngoan' ('Merit Card' in English)."
     },
     {
      "name": "flower",
@@ -3261,8 +3249,7 @@
      "name": "label",
      "type": "string",
      "required": false,
-     "description": "Screen-reader name of the code, which scrolls sideways when a line is long.",
-     "default": "'Mã nguồn'"
+     "description": "Screen-reader name of the code, which scrolls sideways when a line is long. Default 'Mã nguồn' ('Source code' in English)."
     }
    ],
    "inherits": [
@@ -3321,8 +3308,7 @@
      "name": "label",
      "type": "string",
      "required": false,
-     "description": "Screen-reader name of the navigation.",
-     "default": "'Mục lục'"
+     "description": "Screen-reader name of the navigation. Default 'Mục lục' ('Contents' in English)."
     },
     {
      "name": "collapsed",
@@ -3420,8 +3406,7 @@
      "name": "label",
      "type": "string",
      "required": false,
-     "description": "Screen-reader name of the navigation.",
-     "default": "'Chính'"
+     "description": "Screen-reader name of the navigation. Default 'Chính' ('Main' in English)."
     }
    ],
    "inherits": [
@@ -3477,8 +3462,7 @@
      "name": "label",
      "type": "string",
      "required": false,
-     "description": "Screen-reader name.",
-     "default": "'Mở menu'"
+     "description": "Screen-reader name. Default 'Mở menu' ('Open menu' in English)."
     }
    ],
    "inherits": [
@@ -4148,8 +4132,7 @@
      "name": "locale",
      "type": "'vi' | 'en'",
      "required": false,
-     "description": "Language of the handles' names.",
-     "default": "'vi'"
+     "description": "Language of the handles' names. Left out: the VuiProvider's, else 'vi'."
     },
     {
      "name": "labels",
@@ -4460,8 +4443,7 @@
      "name": "label",
      "type": "string",
      "required": false,
-     "description": "Read by screen readers.",
-     "default": "'Đang tải'"
+     "description": "Read by screen readers. Default 'Đang tải' ('Loading' in English)."
     },
     {
      "name": "size",
@@ -4559,7 +4541,7 @@
      "name": "trendText",
      "type": "string",
      "required": false,
-     "description": "The word for the trend; defaults to \"Tăng\", \"Giảm\", \"Không đổi\"."
+     "description": "The word for the trend; defaults to \"Tăng\", \"Giảm\", \"Không đổi\" (\"Up\", \"Down\", \"No change\" in English)."
     },
     {
      "name": "icon",
@@ -5076,7 +5058,7 @@
     },
     {
      "name": "labels",
-     "type": "{ /** Name of the stop button; aria-pressed tells its state. Default 'Dừng chữ chạy'. */ pause?: string }",
+     "type": "{ /** Name of the stop button; aria-pressed tells its state. Default 'Dừng chữ chạy' ('Stop the moving words' in English). */ pause?: string }",
      "required": false,
      "description": "",
      "default": "{}"
@@ -5147,15 +5129,13 @@
      "name": "toDarkLabel",
      "type": "string",
      "required": false,
-     "description": "Accessible name while the page is light: what a press does.",
-     "default": "'Chuyển sang giao diện tối'"
+     "description": "Accessible name while the page is light: what a press does. Default 'Chuyển sang giao diện tối' ('Switch to the dark theme' in English)."
     },
     {
      "name": "toLightLabel",
      "type": "string",
      "required": false,
-     "description": "Accessible name while the page is dark.",
-     "default": "'Chuyển sang giao diện sáng'"
+     "description": "Accessible name while the page is dark. Default 'Chuyển sang giao diện sáng' ('Switch to the light theme' in English)."
     },
     {
      "name": "variant",
@@ -5168,8 +5148,7 @@
      "name": "label",
      "type": "string",
      "required": false,
-     "description": "Accessible name of the `trong-dong` toggle: the dark theme it turns on.",
-     "default": "'Giao diện tối'"
+     "description": "Accessible name of the `trong-dong` toggle: the dark theme it turns on. Default 'Giao diện tối' ('Dark theme' in English)."
     }
    ],
    "inherits": [
@@ -5260,15 +5239,13 @@
      "name": "closeLabel",
      "type": "string",
      "required": false,
-     "description": "Screen-reader name of the close button.",
-     "default": "'Đóng'"
+     "description": "Screen-reader name of the close button. Default 'Đóng' ('Close' in English)."
     },
     {
      "name": "label",
      "type": "string",
      "required": false,
-     "description": "Screen-reader name of the region; F6 moves focus into it and back.",
-     "default": "'Vùng thông báo (F6)'"
+     "description": "Screen-reader name of the region; F6 moves focus into it and back. Default 'Vùng thông báo (F6)' ('Notifications (F6)' in English)."
     },
     {
      "name": "dir",
@@ -5527,7 +5504,7 @@
      "name": "labels",
      "type": "Partial<VietQRLabels>",
      "required": false,
-     "description": "The words of the rows and of the text alternative; Vietnamese by default."
+     "description": "The words of the rows and of the text alternative; Vietnamese unless a VuiProvider says otherwise."
     }
    ],
    "inherits": [
@@ -5549,8 +5526,7 @@
      "name": "label",
      "type": "string",
      "required": false,
-     "description": "Read by screen readers. Default 'Cờ Việt Nam'.",
-     "default": "'Cờ Việt Nam'"
+     "description": "Read by screen readers. Default 'Cờ Việt Nam' ('Flag of Vietnam' in English)."
     },
     {
      "name": "decorative",
@@ -5618,7 +5594,7 @@
      "name": "label",
      "type": "string",
      "required": false,
-     "description": "The accessible name; by default the branch and the animal, \"Ngọ (Ngựa)\"."
+     "description": "The accessible name; by default the branch and the animal, \"Ngọ (Ngựa)\" (\"Ngọ (Horse)\" in English)."
     },
     {
      "name": "decorative",

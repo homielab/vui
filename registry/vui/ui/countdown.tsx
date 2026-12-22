@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore, type ComponentProps } from 'react'
 
+import { useVuiLocale } from '@/registry/vui/lib/locale'
+import { countdownText } from '@/registry/vui/lib/messages'
 import { cx } from '@/registry/vui/lib/vui'
 
 export interface CountdownParts {
@@ -50,8 +52,6 @@ export type CountdownUnit = 'days' | 'hours' | 'minutes' | 'seconds'
 
 const subscribe = () => () => {}
 
-const LABELS: Record<CountdownUnit, string> = { days: 'ngày', hours: 'giờ', minutes: 'phút', seconds: 'giây' }
-
 export interface CountdownProps extends Omit<ComponentProps<'div'>, 'children'> {
   to: Date | number
   /** Screen-reader name: what it counts down to, e.g. 'Còn tới Giao thừa'. */
@@ -77,6 +77,7 @@ export function Countdown({
   className,
   ...props
 }: CountdownProps) {
+  const words = countdownText[useVuiLocale() ?? 'vi']
   const parts = useCountdown(to)
   // false while hydrating, then true: React keeps the server's text on hydration (the numbers were
   // computed when the page was built), so the values get new keys once and show the time now
@@ -106,7 +107,7 @@ export function Countdown({
             <span className='vui-countdown-value' key={hydrated ? text : `server-${text}`} suppressHydrationWarning>
               {text}
             </span>
-            <span className='vui-countdown-label'>{labels?.[unit] ?? LABELS[unit]}</span>
+            <span className='vui-countdown-label'>{labels?.[unit] ?? words[unit]}</span>
           </span>
         )
       })}

@@ -4,6 +4,8 @@ import { mergeProps } from '@base-ui/react/merge-props'
 import { useRender } from '@base-ui/react/use-render'
 import type { ComponentProps } from 'react'
 
+import { useVuiLocale } from '@/registry/vui/lib/locale'
+import { navText } from '@/registry/vui/lib/messages'
 import { cx } from '@/registry/vui/lib/vui'
 
 export type NavbarProps = ComponentProps<'header'>
@@ -25,14 +27,15 @@ export function NavbarStart({ className, ...props }: NavbarStartProps) {
 }
 
 export interface NavbarCenterProps extends ComponentProps<'nav'> {
-  /** Screen-reader name of the navigation. */
+  /** Screen-reader name of the navigation. Default 'Chính' ('Main' in English). */
   label?: string
 }
 
 /** The main links, a <nav> holding a list of NavbarLink. Hidden on narrow bars. */
-export function NavbarCenter({ label = 'Chính', className, children, ...props }: NavbarCenterProps) {
+export function NavbarCenter({ label, className, children, ...props }: NavbarCenterProps) {
+  const words = navText[useVuiLocale() ?? 'vi']
   return (
-    <nav aria-label={label} className={cx('vui-navbar-center vui-navbar-collapse', className)} {...props}>
+    <nav aria-label={label ?? words.main} className={cx('vui-navbar-center vui-navbar-collapse', className)} {...props}>
       <ul className='vui-navbar-links'>{children}</ul>
     </nav>
   )
@@ -75,7 +78,7 @@ export function NavbarLink({ render, current = false, className, ...props }: Nav
 }
 
 export interface NavbarToggleProps extends ComponentProps<'button'> {
-  /** Screen-reader name. */
+  /** Screen-reader name. Default 'Mở menu' ('Open menu' in English). */
   label?: string
 }
 
@@ -83,11 +86,12 @@ export interface NavbarToggleProps extends ComponentProps<'button'> {
  * The menu button, shown only on narrow bars. Open a Drawer with it:
  * <Drawer><DrawerTrigger render={<NavbarToggle />} /><DrawerContent side='start'>…</DrawerContent></Drawer>.
  */
-export function NavbarToggle({ label = 'Mở menu', className, children, ...props }: NavbarToggleProps) {
+export function NavbarToggle({ label, className, children, ...props }: NavbarToggleProps) {
+  const words = navText[useVuiLocale() ?? 'vi']
   return (
     <button
       type='button'
-      aria-label={label}
+      aria-label={label ?? words.open}
       className={cx('vui-btn vui-navbar-toggle', className)}
       data-variant='quiet'
       data-icon

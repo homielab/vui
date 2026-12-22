@@ -4,6 +4,8 @@ import { mergeProps } from '@base-ui/react/merge-props'
 import { useRender } from '@base-ui/react/use-render'
 import { createContext, useContext, useId, type ComponentProps, type ReactNode } from 'react'
 
+import { useVuiLocale } from '@/registry/vui/lib/locale'
+import { navText } from '@/registry/vui/lib/messages'
 import { cx } from '@/registry/vui/lib/vui'
 
 /** Whether the menu around an item is collapsed. */
@@ -12,17 +14,18 @@ const Collapsed = createContext(false)
 const tip = (collapsed: boolean, label: ReactNode) => (collapsed && (typeof label === 'string' || typeof label === 'number') ? String(label) : undefined)
 
 export interface NavMenuProps extends ComponentProps<'nav'> {
-  /** Screen-reader name of the navigation. */
+  /** Screen-reader name of the navigation. Default 'Mục lục' ('Contents' in English). */
   label?: string
   /** Icons only, a narrow rail; the labels stay for screen readers and become the items' `title`. An item without an icon shows its first letter. */
   collapsed?: boolean
 }
 
 /** A sidebar of links: NavMenuGroup lists of NavMenuItem and NavMenuSub. Not a dropdown: no role="menu". */
-export function NavMenu({ label = 'Mục lục', collapsed = false, className, ...props }: NavMenuProps) {
+export function NavMenu({ label, collapsed = false, className, ...props }: NavMenuProps) {
+  const words = navText[useVuiLocale() ?? 'vi']
   return (
     <Collapsed.Provider value={collapsed}>
-      <nav aria-label={label} data-collapsed={collapsed || undefined} className={cx('vui-nav-menu', className)} {...props} />
+      <nav aria-label={label ?? words.contents} data-collapsed={collapsed || undefined} className={cx('vui-nav-menu', className)} {...props} />
     </Collapsed.Provider>
   )
 }

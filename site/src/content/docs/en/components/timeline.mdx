@@ -132,7 +132,7 @@ import { Timeline, TimelineItem } from '@/components/ui/timeline'
 ```
 
 - `Timeline`: `orientation` `'vertical'` (default) or `'horizontal'`, `align` `'start'` (default) or `'alternate'`; other props go on the `<ol>`.
-- `TimelineItem`: `time` (a `<time>` with `dateTime`, a `<span>` without), `title`, `description` (or children), `status` (`'done'`, `'current'`, `'upcoming'` by default). A `'done'` item adds the hidden words "đã qua"; set your own language once with `labels={{ done: 'passed' }}` on `Timeline`, or per item with `statusText`.
+- `TimelineItem`: `time` (a `<time>` with `dateTime`, a `<span>` without), `title`, `description` (or children), `status` (`'done'`, `'current'`, `'upcoming'` by default). A `'done'` item adds the hidden words "đã qua" ("passed" under an English [`VuiProvider`](/en/react/#language)); change them once with `labels={{ done }}` on `Timeline`, or per item with `statusText`.
 
 Install: `npx shadcn add @vui/timeline`. See [React](/en/react/).
 

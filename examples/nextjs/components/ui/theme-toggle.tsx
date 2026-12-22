@@ -2,6 +2,8 @@
 
 import { useEffect, useSyncExternalStore, type ComponentProps } from 'react'
 
+import { useVuiLocale } from '@/lib/locale'
+import { themeToggleText } from '@/lib/messages'
 import { buttonProps, cx, followSystemTheme, getTheme, setTheme } from '@/lib/vui'
 
 function subscribe(onChange: () => void) {
@@ -14,9 +16,9 @@ function subscribe(onChange: () => void) {
 }
 
 export interface ThemeToggleProps extends Omit<ComponentProps<'button'>, 'children'> {
-  /** Accessible name while the page is light: what a press does. */
+  /** Accessible name while the page is light: what a press does. Default 'Chuyển sang giao diện tối' ('Switch to the dark theme' in English). */
   toDarkLabel?: string
-  /** Accessible name while the page is dark. */
+  /** Accessible name while the page is dark. Default 'Chuyển sang giao diện sáng' ('Switch to the light theme' in English). */
   toLightLabel?: string
   /**
    * `trong-dong`: the sun of the Ngọc Lũ drum face turns into the full moon. The button is
@@ -24,7 +26,7 @@ export interface ThemeToggleProps extends Omit<ComponentProps<'button'>, 'childr
    * the theme in use.
    */
   variant?: 'default' | 'trong-dong'
-  /** Accessible name of the `trong-dong` toggle: the dark theme it turns on. */
+  /** Accessible name of the `trong-dong` toggle: the dark theme it turns on. Default 'Giao diện tối' ('Dark theme' in English). */
   label?: string
 }
 
@@ -63,14 +65,15 @@ function TrongDongSky() {
  * A hover hint: wrap it in Tooltip with the same words (no title, it would repeat the name).
  */
 export function ThemeToggle({
-  toDarkLabel = 'Chuyển sang giao diện tối',
-  toLightLabel = 'Chuyển sang giao diện sáng',
+  toDarkLabel,
+  toLightLabel,
   variant = 'default',
-  label = 'Giao diện tối',
+  label,
   className,
   onClick,
   ...props
 }: ThemeToggleProps) {
+  const words = themeToggleText[useVuiLocale() ?? 'vi']
   const theme = useSyncExternalStore(subscribe, getTheme, () => 'light')
   // Until the user picks a theme, keep following the OS.
   useEffect(() => followSystemTheme(), [])
@@ -81,7 +84,7 @@ export function ThemeToggle({
       type='button'
       {...buttonProps({ variant: 'secondary', size: 'sm', iconOnly: true })}
       className={cx('vui-btn', className)}
-      aria-label={trongDong ? label : dark ? toLightLabel : toDarkLabel}
+      aria-label={trongDong ? (label ?? words.dark) : dark ? (toLightLabel ?? words.toLight) : (toDarkLabel ?? words.toDark)}
       aria-pressed={trongDong ? dark : undefined}
       {...props}
       onClick={(event) => {

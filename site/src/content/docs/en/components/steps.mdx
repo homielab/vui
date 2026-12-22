@@ -130,7 +130,7 @@ import { Step, Steps } from '@/components/ui/steps'
 </Steps>
 ```
 
-- `Steps`: `orientation` `'horizontal'` (default) or `'vertical'`; `variant='bac-thang'` for [rice terraces](#rice-terraces); `labels={{ done, danger }}` sets the hidden words of every step at once (default "đã xong", "có lỗi"); other props go to the `<ol>`.
+- `Steps`: `orientation` `'horizontal'` (default) or `'vertical'`; `variant='bac-thang'` for [rice terraces](#rice-terraces); `labels={{ done, danger }}` sets the hidden words of every step at once (default "đã xong", "có lỗi"; "done", "has an error" under an English [`VuiProvider`](/en/react/#language)); other props go to the `<ol>`.
 - `Step`: `title`, `hint`, `status` (`'done'`, `'current'`, `'upcoming'` by default, `'danger'`), `current` for the step you are on when its status is something else (`<Step status='danger' current />`). Hidden words for screen readers are added for you; `statusText` changes one step.
 
 Install: `npx shadcn add @vui/steps`. See [React](/en/react/).

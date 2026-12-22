@@ -130,7 +130,7 @@ import { Step, Steps } from '@/components/ui/steps'
 </Steps>
 ```
 
-- `Steps`: `orientation` `'horizontal'` (mặc định) hoặc `'vertical'`; `variant='bac-thang'` cho [ruộng bậc thang](#ruộng-bậc-thang); `labels={{ done, danger }}` đổi chữ ẩn cho mọi bước một lần (mặc định "đã xong", "có lỗi"); các props khác vào `<ol>`.
+- `Steps`: `orientation` `'horizontal'` (mặc định) hoặc `'vertical'`; `variant='bac-thang'` cho [ruộng bậc thang](#ruộng-bậc-thang); `labels={{ done, danger }}` đổi chữ ẩn cho mọi bước một lần (mặc định "đã xong", "có lỗi"; trong [`VuiProvider`](/react/#ngôn-ngữ) tiếng Anh là "done", "has an error"); các props khác vào `<ol>`.
 - `Step`: `title`, `hint`, `status` (`'done'`, `'current'`, `'upcoming'` mặc định, `'danger'`), `current` cho bước đang làm mà trạng thái là thứ khác (`<Step status='danger' current />`). Chữ ẩn cho trình đọc màn hình tự thêm; `statusText` đổi riêng một bước.
 
 Cài: `npx shadcn add @vui/steps`. Xem [React](/react/).

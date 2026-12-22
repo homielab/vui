@@ -4,10 +4,12 @@ import { mergeProps } from '@base-ui/react/merge-props'
 import { useRender } from '@base-ui/react/use-render'
 import type { ComponentProps, ReactNode } from 'react'
 
+import { useVuiLocale } from '@/registry/vui/lib/locale'
+import { navText } from '@/registry/vui/lib/messages'
 import { cx } from '@/registry/vui/lib/vui'
 
 export interface DockProps extends ComponentProps<'nav'> {
-  /** Screen-reader name of the navigation. */
+  /** Screen-reader name of the navigation. Default 'Chính' ('Main' in English). */
   label?: string
 }
 
@@ -15,9 +17,10 @@ export interface DockProps extends ComponentProps<'nav'> {
  * The bar of 3 to 5 main places at the bottom of a phone screen. It is sticky: render it last
  * in the page and it stays at the bottom without covering the end of the content.
  */
-export function Dock({ label = 'Chính', className, children, ...props }: DockProps) {
+export function Dock({ label, className, children, ...props }: DockProps) {
+  const words = navText[useVuiLocale() ?? 'vi']
   return (
-    <nav aria-label={label} className={cx('vui-dock', className)} {...props}>
+    <nav aria-label={label ?? words.main} className={cx('vui-dock', className)} {...props}>
       <ul className='vui-dock-list'>{children}</ul>
     </nav>
   )

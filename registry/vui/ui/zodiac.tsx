@@ -1,6 +1,7 @@
 import type { ComponentProps } from 'react'
 
 import { lunarYearName, lunarYearOf, zodiac, type SolarDate } from '@/registry/vui/lib/lunar'
+import { LocaleNamed } from '@/registry/vui/lib/locale'
 import { cx } from '@/registry/vui/lib/vui'
 
 /** The twelve con giáp in order, from Tý (chuột) to Hợi (lợn): the values of `data-animal`. */
@@ -17,7 +18,7 @@ export interface ZodiacIconProps extends Omit<ComponentProps<'span'>, 'children'
   animal?: ZodiacAnimal
   /** `sm` is 1em, the default 1.25em, `lg` 3rem. */
   size?: 'sm' | 'lg'
-  /** The accessible name; by default the branch and the animal, "Ngọ (Ngựa)". */
+  /** The accessible name; by default the branch and the animal, "Ngọ (Ngựa)" ("Ngọ (Horse)" in English). */
   label?: string
   /** The words beside it already name the animal: hide it from screen readers. */
   decorative?: boolean
@@ -30,16 +31,10 @@ export interface ZodiacIconProps extends Omit<ComponentProps<'span'>, 'children'
 export function ZodiacIcon({ year, animal, size, label, decorative, className, ...props }: ZodiacIconProps) {
   const chi = year === undefined ? undefined : zodiac(year).chi
   const entry = TABLE.find((item) => (chi ? item.chi === chi : item.key === animal)) ?? TABLE[0]
+  const shared = { 'data-animal': entry.key, 'data-size': size, className: cx('vui-zodiac', className), ...props }
+  if (decorative) return <span aria-hidden {...shared} />
   return (
-    <span
-      role={decorative ? undefined : 'img'}
-      aria-label={decorative ? undefined : (label ?? `${entry.chi} (${entry.animal})`)}
-      aria-hidden={decorative ? true : undefined}
-      data-animal={entry.key}
-      data-size={size}
-      className={cx('vui-zodiac', className)}
-      {...props}
-    />
+    <LocaleNamed as='span' role='img' names={{ vi: label ?? `${entry.chi} (${entry.animal})`, en: label ?? `${entry.chi} (${entry.en})` }} {...shared} />
   )
 }
 

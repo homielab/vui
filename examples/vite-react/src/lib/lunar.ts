@@ -269,9 +269,11 @@ export function solarTermOn(date: SolarDate): SolarTerm | null {
 
 const MONTH_NAMES = ['Giêng', 'Hai', 'Ba', 'Tư', 'Năm', 'Sáu', 'Bảy', 'Tám', 'Chín', 'Mười', 'Mười một', 'Chạp']
 
-/** The Vietnamese name of a lunar month: 1 → "Giêng", 12 → "Chạp". */
-export function lunarMonthName(month: number) {
-  return MONTH_NAMES[month - 1]
+const ENGLISH_MONTHS = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th', '10th', '11th', '12th']
+
+/** The Vietnamese name of a lunar month: 1 → "Giêng", 12 → "Chạp"; with 'en' its place in the year, "1st", "12th". */
+export function lunarMonthName(month: number, locale: 'vi' | 'en' = 'vi') {
+  return (locale === 'en' ? ENGLISH_MONTHS : MONTH_NAMES)[month - 1]
 }
 
 /** A holiday or festival on a given day of the Gregorian calendar. */

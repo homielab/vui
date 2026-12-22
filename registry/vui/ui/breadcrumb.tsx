@@ -3,6 +3,8 @@
 import { useRender } from '@base-ui/react/use-render'
 import type { ComponentProps, ReactElement, ReactNode } from 'react'
 
+import { useVuiLocale } from '@/registry/vui/lib/locale'
+import { breadcrumbText } from '@/registry/vui/lib/messages'
 import { cx } from '@/registry/vui/lib/vui'
 
 export interface BreadcrumbItem {
@@ -19,7 +21,7 @@ export interface BreadcrumbLinkProps {
 
 export interface BreadcrumbProps extends ComponentProps<'nav'> {
   items: BreadcrumbItem[]
-  /** Screen-reader name of the navigation. */
+  /** Screen-reader name of the navigation. Default 'Đường dẫn' ('Breadcrumb' in English). */
   label?: string
   /** Your router's link for every item, e.g. Next.js Link: render={(props) => <Link {...props} />}. Default: <a>. */
   render?: ReactElement | ((props: BreadcrumbLinkProps) => ReactElement)
@@ -30,9 +32,10 @@ function Crumb({ render, ...props }: BreadcrumbLinkProps & Pick<BreadcrumbProps,
 }
 
 /** Where this page sits: Trang chủ / Họ Vạn / Đời thứ 5 / Vạn Thị Lan. */
-export function Breadcrumb({ items, label = 'Đường dẫn', className, render, ...props }: BreadcrumbProps) {
+export function Breadcrumb({ items, label, className, render, ...props }: BreadcrumbProps) {
+  const words = breadcrumbText[useVuiLocale() ?? 'vi']
   return (
-    <nav aria-label={label} className={cx('vui-breadcrumb', className)} {...props}>
+    <nav aria-label={label ?? words.label} className={cx('vui-breadcrumb', className)} {...props}>
       <ol>
         {items.map((item, i) => {
           const last = i === items.length - 1

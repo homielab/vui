@@ -84,7 +84,7 @@ import { ThemeToggle } from '@/components/ui/theme-toggle'
 <ThemeToggle variant='trong-dong' label='Dark theme' />
 ```
 
-The default names are Vietnamese: pass `toDarkLabel` / `toLightLabel` for another language. With `variant='trong-dong'` the button has `aria-pressed` and one fixed name, set by `label` ("Giao diện tối" by default). `className` is merged with the button's classes; other `<button>` props and `ref` go to the button.
+The names are Vietnamese by default, English under [`VuiProvider`](/en/react/#language); `toDarkLabel` / `toLightLabel` change them. With `variant='trong-dong'` the button has `aria-pressed` and one fixed name, set by `label` ("Giao diện tối" by default). `className` is merged with the button's classes; other `<button>` props and `ref` go to the button.
 
 Install: `npx shadcn add @vui/theme-toggle`. See [React](/en/react/).
 

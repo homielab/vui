@@ -2,17 +2,19 @@
 
 import { createContext, useContext, type ComponentProps, type ReactNode } from 'react'
 
+import { useVuiLocale } from '@/registry/vui/lib/locale'
+import { stepsText } from '@/registry/vui/lib/messages'
 import { cx } from '@/registry/vui/lib/vui'
 
 export interface StepsLabels {
-  /** Read after the title of a finished step. Default: "đã xong". */
+  /** Read after the title of a finished step. Default "đã xong" ("done" in English). */
   done: string
-  /** Read after the title of a step with an error. Default: "có lỗi". */
+  /** Read after the title of a step with an error. Default "có lỗi" ("has an error" in English). */
   danger: string
 }
 
-const LABELS: StepsLabels = { done: 'đã xong', danger: 'có lỗi' }
-const LabelsContext = createContext<StepsLabels>(LABELS)
+// Only the words given by hand; the rest come from the nearest VuiProvider
+const LabelsContext = createContext<Partial<StepsLabels>>({})
 
 export interface StepsProps extends ComponentProps<'ol'> {
   orientation?: 'horizontal' | 'vertical'
@@ -57,7 +59,8 @@ export interface StepProps extends Omit<ComponentProps<'li'>, 'title'> {
 }
 
 export function Step({ title, hint, status = 'upcoming', current = false, statusText, className, ...props }: StepProps) {
-  const labels = useContext(LabelsContext)
+  const provided = useVuiLocale()
+  const labels = { ...stepsText[provided ?? 'vi'], ...useContext(LabelsContext) }
   const spoken = statusText ?? (status === 'done' ? labels.done : status === 'danger' ? labels.danger : undefined)
   return (
     <li

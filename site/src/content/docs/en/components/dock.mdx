@@ -47,7 +47,7 @@ import { Dock, DockItem } from '@/components/ui/dock'
 </Dock>
 ```
 
-- `Dock`: `label` names the navigation (default "Chính"); other props go to the `<nav>`.
+- `Dock`: `label` names the navigation (default "Chính", or "Main" under an English [`VuiProvider`](/en/react/#language)); other props go to the `<nav>`.
 - `DockItem`: `icon`, `current`, the label is its children. With `href` it is a link, without one a button. Your router's link goes in `render`: `<DockItem render={<NextLink href='/' />} icon={<Home />}>Family tree</DockItem>`.
 
 Install: `npx shadcn add @vui/dock`. See [React](/en/react/).

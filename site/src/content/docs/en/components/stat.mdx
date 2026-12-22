@@ -73,7 +73,7 @@ import { Stat, Stats } from '@/components/ui/stat'
 ```
 
 - `Stats`: `orientation` `'horizontal'` (default) or `'vertical'`; other props go on the `<dl>`.
-- `Stat`: `label`, `value`, `description`, `icon`, `trend` (`'up'`, `'down'`, `'flat'`), `change` (read after the trend word: "Up 8%"), `trendText` for the trend word (Vietnamese by default: "Tăng", "Giảm", "Không đổi"). Outside `Stats` it is a `<dl>` itself.
+- `Stat`: `label`, `value`, `description`, `icon`, `trend` (`'up'`, `'down'`, `'flat'`), `change` (read after the trend word: "Up 8%"), `trendText` for the trend word ("Tăng", "Giảm", "Không đổi" by default; "Up", "Down", "No change" under an English [`VuiProvider`](/en/react/#language)). Outside `Stats` it is a `<dl>` itself.
 
 Install: `npx shadcn add @vui/stat`. See [React](/en/react/).
 

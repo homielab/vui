@@ -147,3 +147,321 @@ export const chartText = {
     line: (first: string, last: string, low: string, high: string) => `from ${first} to ${last}, lowest ${low}, highest ${high}. Data:`
   }
 }
+
+export const alertText = {
+  vi: { info: 'Thông tin', success: 'Thành công', accent: 'Cảnh báo', danger: 'Lỗi' },
+  en: { info: 'Information', success: 'Success', accent: 'Warning', danger: 'Error' }
+}
+
+export const avatarText = {
+  vi: { more: (n: number) => `và ${n} người khác` },
+  en: { more: (n: number) => `and ${n} ${n === 1 ? 'other' : 'others'}` }
+}
+
+export const breadcrumbText = {
+  vi: { label: 'Đường dẫn' },
+  en: { label: 'Breadcrumb' }
+}
+
+export const carouselText = {
+  vi: {
+    previous: 'Ảnh trước',
+    next: 'Ảnh sau',
+    pick: 'Chọn ảnh',
+    slide: (n: number, total: number) => `${n} trên ${total}`,
+    dot: (n: number) => `Ảnh ${n}`
+  },
+  en: {
+    previous: 'Previous slide',
+    next: 'Next slide',
+    pick: 'Choose a slide',
+    slide: (n: number, total: number) => `${n} of ${total}`,
+    dot: (n: number) => `Slide ${n}`
+  }
+}
+
+export const cauDoiText = {
+  vi: { label: 'Câu đối' },
+  en: { label: 'Parallel lines' }
+}
+
+export const commandText = {
+  vi: {
+    placeholder: 'Gõ lệnh hoặc tên cần tìm…',
+    title: 'Bảng lệnh',
+    input: 'Tìm lệnh',
+    empty: 'Không thấy lệnh nào',
+    loading: 'Đang tải…',
+    move: 'chọn',
+    run: 'chạy',
+    close: 'đóng'
+  },
+  en: {
+    placeholder: 'Type a command or a name…',
+    title: 'Command palette',
+    input: 'Search commands',
+    empty: 'No command found',
+    loading: 'Loading…',
+    move: 'move',
+    run: 'run',
+    close: 'close'
+  }
+}
+
+export const countdownText = {
+  vi: { days: 'ngày', hours: 'giờ', minutes: 'phút', seconds: 'giây' },
+  en: { days: 'days', hours: 'hours', minutes: 'minutes', seconds: 'seconds' }
+}
+
+/** Dialog and Drawer. */
+export const dialogText = {
+  vi: { close: 'Đóng' },
+  en: { close: 'Close' }
+}
+
+export const hoaGiapText = {
+  vi: { previous: '60 năm trước', next: '60 năm sau', today: 'năm nay' },
+  en: { previous: '60 years earlier', next: '60 years later', today: 'this year' }
+}
+
+export const hoverGalleryText = {
+  vi: { pick: (n: number, total: number, name?: string) => `Ảnh ${n} trên ${total}${name ? `: ${name}` : ''}` },
+  en: { pick: (n: number, total: number, name?: string) => `Picture ${n} of ${total}${name ? `: ${name}` : ''}` }
+}
+
+export const liXiText = {
+  vi: { label: 'Bao lì xì', greeting: 'Chúc mừng năm mới' },
+  en: { label: 'Red envelope', greeting: 'Happy New Year' }
+}
+
+export const meritCardText = {
+  vi: { title: 'Phiếu Bé Ngoan' },
+  en: { title: 'Merit Card' }
+}
+
+export const mockupText = {
+  vi: { code: 'Mã nguồn' },
+  en: { code: 'Source code' }
+}
+
+/** Navbar, NavMenu and Dock. */
+export const navText = {
+  vi: { main: 'Chính', contents: 'Mục lục', open: 'Mở menu' },
+  en: { main: 'Main', contents: 'Contents', open: 'Open menu' }
+}
+
+export const resizableText = {
+  vi: { resize: 'Đổi cỡ khung' },
+  en: { resize: 'Resize panel' }
+}
+
+export const spinnerText = {
+  vi: { label: 'Đang tải' },
+  en: { label: 'Loading' }
+}
+
+export const statText = {
+  vi: { up: 'Tăng', down: 'Giảm', flat: 'Không đổi' },
+  en: { up: 'Up', down: 'Down', flat: 'No change' }
+}
+
+export const stepsText = {
+  vi: { done: 'đã xong', danger: 'có lỗi' },
+  en: { done: 'done', danger: 'has an error' }
+}
+
+export const textRotateText = {
+  vi: { pause: 'Dừng chữ chạy' },
+  en: { pause: 'Stop the moving words' }
+}
+
+export const themeToggleText = {
+  vi: { toDark: 'Chuyển sang giao diện tối', toLight: 'Chuyển sang giao diện sáng', dark: 'Giao diện tối' },
+  en: { toDark: 'Switch to the dark theme', toLight: 'Switch to the light theme', dark: 'Dark theme' }
+}
+
+export const timelineText = {
+  vi: { done: 'đã qua' },
+  en: { done: 'passed' }
+}
+
+export const toastText = {
+  vi: { close: 'Đóng', label: 'Vùng thông báo (F6)' },
+  en: { close: 'Close', label: 'Notifications (F6)' }
+}
+
+export const vietqrText = {
+  vi: {
+    code: 'Mã QR chuyển khoản',
+    bank: 'Ngân hàng',
+    account: 'Số tài khoản',
+    accountName: 'Chủ tài khoản',
+    amount: 'Số tiền',
+    memo: 'Nội dung',
+    invalid: 'Không tạo được mã QR: thông tin chuyển khoản chưa đúng.'
+  },
+  en: {
+    code: 'Bank transfer QR code',
+    bank: 'Bank',
+    account: 'Account number',
+    accountName: 'Account holder',
+    amount: 'Amount',
+    memo: 'Content',
+    invalid: 'The QR code could not be made: the transfer details are not right.'
+  }
+}
+
+export const vnFlagText = {
+  vi: { label: 'Cờ Việt Nam' },
+  en: { label: 'Flag of Vietnam' }
+}
+
+// The lunar blocks. `month` is what `lunarMonthName(month, locale)` gives ("Ba", "3rd"), a year name is a
+// can chi name, dates come ready from `dateText`.
+
+const sentence = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
+
+/** A solar day in full and its weekday. English spells the month out, so day and month can't be mixed up. */
+export const dateText = {
+  vi: {
+    date: (day: Date) => new Intl.DateTimeFormat('vi', { day: '2-digit', month: '2-digit', year: 'numeric' }).format(day),
+    weekday: (day: Date) => sentence(new Intl.DateTimeFormat('vi', { weekday: 'long' }).format(day))
+  },
+  en: {
+    date: (day: Date) => new Intl.DateTimeFormat('en', { day: 'numeric', month: 'long', year: 'numeric' }).format(day),
+    weekday: (day: Date) => new Intl.DateTimeFormat('en', { weekday: 'long' }).format(day)
+  }
+}
+
+export const ageCardText = {
+  vi: {
+    title: 'Tuổi theo âm lịch',
+    description: 'Nhập ngày sinh dương lịch để xem năm can chi, con giáp và tuổi mụ.',
+    birthday: 'Ngày sinh (dương lịch)',
+    hint: 'Ngày ghi trong giấy khai sinh, gõ dd/mm/yyyy hoặc mở lịch.',
+    lunarBirthday: 'Ngày sinh âm lịch',
+    lunarDay: (day: number, month: string, leap: boolean) => `${day} tháng ${month}${leap ? ' nhuận' : ''}`,
+    lunarYear: (name: string, year: number) => `năm ${name} (${year})`,
+    animal: 'Con giáp',
+    animalYear: (chi: string) => `tuổi ${chi}`,
+    age: 'Tuổi mụ',
+    years: (age: number) => `${age} tuổi`,
+    ageRule: (yearName: string) => `trong năm ${yearName}: một tuổi lúc chào đời, thêm một tuổi mỗi Tết`,
+    whyTitle: (name: string, solarName: string) => `Vì sao là ${name} mà không phải ${solarName}?`,
+    why: (o: { name: string; year: number; chi: string; solarName: string; solarChi: string; tet: string; birth: string }) =>
+      `Năm âm lịch đổi ở Tết chứ không ở ngày 1 tháng 1. Tết ${o.solarName} rơi vào ngày ${o.tet}, sau ngày sinh ${o.birth}, nên người sinh ngày này vẫn thuộc năm ${o.name} (${o.year}), tuổi ${o.chi}, không phải tuổi ${o.solarChi}.`,
+    afterTet: (name: string, tet: string, year: number) => `Sinh sau Tết ${name}${tet && ` (${tet})`} nên năm âm lịch trùng với năm dương lịch ${year}.`,
+    empty: 'Chưa có ngày sinh. Nhập ngày sinh để xem kết quả.'
+  },
+  en: {
+    title: 'Age by the lunar calendar',
+    description: 'Enter a solar birthday to see its can chi year, zodiac animal and traditional age.',
+    birthday: 'Birthday (solar calendar)',
+    hint: 'The date on the birth certificate: type mm/dd/yyyy or open the calendar.',
+    lunarBirthday: 'Lunar birthday',
+    lunarDay: (day: number, month: string, leap: boolean) => `Day ${day} of the ${leap ? 'leap ' : ''}${month} month`,
+    lunarYear: (name: string, year: number) => `year ${name} (${year})`,
+    animal: 'Zodiac animal',
+    animalYear: (chi: string) => `year of ${chi}`,
+    age: 'Traditional age',
+    years: (age: number) => String(age),
+    ageRule: (yearName: string) => `in the year ${yearName}: one at birth, one more at each Tết`,
+    whyTitle: (name: string, solarName: string) => `Why ${name} and not ${solarName}?`,
+    why: (o: { name: string; year: number; chi: string; solarName: string; solarChi: string; tet: string; birth: string }) =>
+      `The lunar year turns at Tết, not on January 1. Tết ${o.solarName} fell on ${o.tet}, after the birthday of ${o.birth}, so someone born that day still belongs to the year ${o.name} (${o.year}), the sign of ${o.chi}, not ${o.solarChi}.`,
+    afterTet: (name: string, tet: string, year: number) => `Born after Tết ${name}${tet && ` (${tet})`}, so the lunar year is the same as the solar year ${year}.`,
+    empty: 'No birthday yet. Enter one to see the result.'
+  }
+}
+
+export const anniversaryCardText = {
+  vi: {
+    title: 'Ngày giỗ',
+    name: 'cụ Vạn Văn Phúc',
+    description: (name: string) => `Giỗ ${name} tính theo âm lịch. Chọn ngày mất để biết năm nay giỗ rơi vào ngày dương nào.`,
+    seal: (month: number) => `T${month}`,
+    death: 'Ngày mất (âm lịch)',
+    deathHint: 'Ngày ghi trong gia phả hoặc trên bia mộ, không phải ngày dương.',
+    day: 'Ngày',
+    month: 'Tháng',
+    leap: 'Mất vào tháng nhuận',
+    next: (name: string) => `Giỗ ${name} sắp tới`,
+    after: 'Lần sau đó',
+    today: 'Hôm nay',
+    lunarDay: (day: number, month: string, yearName: string) => `ngày ${day} tháng ${month} năm ${yearName}`,
+    thisYear: 'trong năm nay',
+    nextYear: 'sang năm dương lịch',
+    leapNote: (month: string) => `Tháng ${month} nhuận nhiều năm mới có một lần, nên giỗ giữ ở tháng ${month} thường hằng năm.`,
+    shortTitle: (month: string, yearName: string) => `Tháng ${month} năm ${yearName} thiếu`,
+    shortNote: 'Tháng này chỉ có 29 ngày, không có ngày 30, nên giỗ làm vào ngày 29, ngày cuối tháng.',
+    twiceTitle: (month: string, yearName: string) => `Năm ${yearName} có hai tháng ${month}`,
+    twiceNote: (month: string) => `Giỗ làm ở tháng ${month} đầu (tháng thường), không làm ở tháng nhuận sau đó.`,
+    isToday: (name: string) => `Hôm nay là ngày giỗ ${name}.`,
+    countdown: (name: string) => `Còn tới ngày giỗ ${name}`
+  },
+  en: {
+    title: 'Death anniversary',
+    name: 'Vạn Văn Phúc',
+    description: (name: string) => `The anniversary of ${name} follows the lunar calendar. Choose the day of death to see which solar date it falls on this year.`,
+    seal: (month: number) => `M${month}`,
+    death: 'Day of death (lunar calendar)',
+    deathHint: 'The date in the family register or on the gravestone, not the solar date.',
+    day: 'Day',
+    month: 'Month',
+    leap: 'Died in a leap month',
+    next: (name: string) => `Next anniversary of ${name}`,
+    after: 'The one after',
+    today: 'Today',
+    lunarDay: (day: number, month: string, yearName: string) => `day ${day} of the ${month} month of ${yearName}`,
+    thisYear: 'this year',
+    nextYear: 'next solar year',
+    leapNote: (month: string) => `A leap ${month} month comes back only after many years, so the anniversary is kept in the ordinary ${month} month every year.`,
+    shortTitle: (month: string, yearName: string) => `The ${month} month of ${yearName} is short`,
+    shortNote: 'It has only 29 days and no 30th, so the anniversary is kept on the 29th, the last day of the month.',
+    twiceTitle: (month: string, yearName: string) => `${yearName} has the ${month} month twice`,
+    twiceNote: (month: string) => `The anniversary is kept in the first ${month} month (the ordinary one), not in the leap month after it.`,
+    isToday: (name: string) => `Today is the anniversary of ${name}.`,
+    countdown: (name: string) => `Time left until the anniversary of ${name}`
+  }
+}
+
+export const lunarConverterText = {
+  vi: {
+    title: 'Đổi ngày dương, ngày âm',
+    description: 'Đổi một bên, bên kia đổi theo. Lịch âm tính theo giờ Việt Nam.',
+    solarDate: 'Ngày dương lịch',
+    lunarDate: 'Ngày âm lịch',
+    day: 'Ngày',
+    month: 'Tháng',
+    year: 'Năm',
+    leap: 'Tháng nhuận',
+    solar: 'Dương lịch',
+    lunar: 'Âm lịch',
+    lunarDay: (day: number, month: string, leap: boolean) => `${day} tháng ${month}${leap ? ' nhuận' : ''}`,
+    lunarYear: (name: string, year: number, animal: string) => `Năm ${name} (${year}), năm con ${animal.toLowerCase()}`,
+    yearRange: (min: number, max: number) => `Nhập năm âm lịch từ ${min} đến ${max}.`,
+    shortMonth: (month: string, leap: boolean, yearName: string, year: number) =>
+      `Tháng ${month}${leap ? ' nhuận' : ''} năm ${yearName} (${year}) thiếu, chỉ có 29 ngày. Chọn ngày 29 hoặc một ngày trước đó.`,
+    noLeap: (month: string, yearName: string, year: number, has?: string) =>
+      `Năm ${yearName} (${year}) không nhuận tháng ${month}: ${has ? `năm ấy nhuận tháng ${has}` : 'năm ấy không có tháng nhuận'}. Bỏ chọn ô Tháng nhuận hoặc đổi tháng, năm.`
+  },
+  en: {
+    title: 'Solar and lunar dates',
+    description: 'Change one side and the other follows. The lunar calendar is reckoned in Vietnam time.',
+    solarDate: 'Solar date',
+    lunarDate: 'Lunar date',
+    day: 'Day',
+    month: 'Month',
+    year: 'Year',
+    leap: 'Leap month',
+    solar: 'Solar calendar',
+    lunar: 'Lunar calendar',
+    lunarDay: (day: number, month: string, leap: boolean) => `Day ${day} of the ${leap ? 'leap ' : ''}${month} month`,
+    lunarYear: (name: string, year: number, animal: string) => `Year ${name} (${year}), year of the ${animal.toLowerCase()}`,
+    yearRange: (min: number, max: number) => `Enter a lunar year from ${min} to ${max}.`,
+    shortMonth: (month: string, leap: boolean, yearName: string, year: number) =>
+      `The ${leap ? 'leap ' : ''}${month} month of ${yearName} (${year}) is short: it has only 29 days. Choose the 29th or an earlier day.`,
+    noLeap: (month: string, yearName: string, year: number, has?: string) =>
+      `${yearName} (${year}) has no leap ${month} month: ${has ? `its leap month is the ${has}` : 'it has no leap month at all'}. Untick Leap month, or change the month or the year.`
+  }
+}

@@ -585,7 +585,7 @@ import { Rating, RatingDisplay } from '@/components/ui/rating'
 <RatingDisplay value={3} size='sm' label='Rated 3 out of 5' />
 ```
 
-- `max`, `value` / `defaultValue` / `onValueChange` (numbers), `onChange` (the native event of the radio that was picked), `required`, `size`, `hint`, `error`. Default spoken words are Vietnamese; pass `itemLabel` / `label` for other languages.
+- `max`, `value` / `defaultValue` / `onValueChange` (numbers), `onChange` (the native event of the radio that was picked), `required`, `size`, `hint`, `error`. Default spoken words are Vietnamese, English under `VuiProvider`; pass `itemLabel` / `label` for other languages.
 
 ## Calendar
 
@@ -702,7 +702,7 @@ import { NumberField } from '@/components/ui/number-field'
 ```
 
 - `locale` defaults to `'vi-VN'` (`1.250,5`); `format` takes `Intl.NumberFormat` options. `min`, `max`, `step`, `largeStep`; holding a button repeats.
-- `size='lg'` (HTML: `data-size="lg"` on `.vui-number`): 48px tall, 17px text, 48px buttons. `label`, `hint`, `error`; `value` / `defaultValue` / `onValueChange(number | null)`; `labels={{ decrement, increment }}` (Vietnamese by default); `className` on the input, `fieldClassName` on the wrapper.
+- `size='lg'` (HTML: `data-size="lg"` on `.vui-number`): 48px tall, 17px text, 48px buttons. `label`, `hint`, `error`; `value` / `defaultValue` / `onValueChange(number | null)`; `labels={{ decrement, increment }}` (Vietnamese by default, English under `VuiProvider`); `className` on the input, `fieldClassName` on the wrapper.
 
 ## Currency input
 
@@ -800,7 +800,7 @@ const provinces = [{ value: 'HN', label: 'Hà Nội' }, { value: 'DN', label: '�
 
 - `items`: `{ value, label, disabled? }[]`; `value` / `defaultValue` / `onValueChange` take an item or `null` (an array with `multiple`, shown as Tags with remove buttons). The form gets the item's `value`.
 - Matching ignores case and Vietnamese marks (`foldVietnamese`, exported; the same as `khongDau` of `vi.ts`); `filter={(item, query) => boolean}` replaces it. `loading` shows "Đang tải…" in the panel.
-- `size='lg'` (HTML: `data-size="lg"` on `.vui-combobox`): 48px tall, 17px text. `label`, `hint`, `error`; `labels={{ empty, loading, clear, open, remove }}` (Vietnamese by default); `className` on the input, `fieldClassName` on the wrapper.
+- `size='lg'` (HTML: `data-size="lg"` on `.vui-combobox`): 48px tall, 17px text. `label`, `hint`, `error`; `labels={{ empty, loading, clear, open, remove }}` (Vietnamese by default, English under `VuiProvider`); `className` on the input, `fieldClassName` on the wrapper.
 
 ## Address select
 
@@ -843,7 +843,7 @@ import { AddressSelect } from '@/components/ui/address-select'
 - `value` / `defaultValue` `{ province: string | null, ward: string | null }` (codes); `onValueChange(value, { province, ward })` also gives the chosen objects. `name='address'` sends `address.province`, `address.ward` (codes), `address.provinceName`, `address.wardName` ("Thành phố Hà Nội", "Phường Ba Đình").
 - Search ignores marks and takes initials and merged provinces' names: "hcm", "hn", "binh duong", "sai gon". Changing the province clears the ward.
 - Wards load when a province is chosen: by default a dynamic import of one small file per province; `loadWards={(provinceCode) => Promise<Ward[]>}` (`{ code, name, kind: 'phuong' | 'xa' | 'dac-khu' }`) fetches from your API. If it throws, the ward field shows an error with a retry button.
-- `provinces` limits the list; `required`, `disabled`, `size='lg'`, `hint`, `error` (whole address), `provinceError`, `wardError`; `labels={{ province, ward, provincePlaceholder, wardPlaceholder, provinceFirst, loading, empty, loadError, retry, clear, open }}` (Vietnamese by default).
+- `provinces` limits the list; `required`, `disabled`, `size='lg'`, `hint`, `error` (whole address), `provinceError`, `wardError`; `labels={{ province, ward, provincePlaceholder, wardPlaceholder, provinceFirst, loading, empty, loadError, retry, clear, open }}` (Vietnamese by default, English under `VuiProvider`).
 - `vn-address.ts` (`npx shadcn add @vui/vn-address`) alone: `PROVINCES` (`{ code, name, kind: 'thanh-pho' | 'tinh', formerly? }`), `provinceFullName(p)`, `loadWards(code)`, `matchesPlace(name, query, also?)`, `sortByName`. Source: National Statistics Office list, file of 23 October 2025.
 
 ## Alert
@@ -1457,7 +1457,7 @@ const commands = [
 
 - Built on Base UI Dialog + Autocomplete (inline). `hotkey` (default `'k'`, `null` off) with ⌘ on Mac, Ctrl elsewhere. `open` / `defaultOpen` / `onOpenChange`.
 - `items`: `{ value, label, group?, keywords?, shortcut?, icon?, disabled?, onSelect? }`; groups keep their first order. Choosing runs the item's `onSelect`, then the palette's, then closes and clears the field.
-- Server results: `query` / `onQueryChange` + `loading`; `filter` replaces `matchCommand`. `labels={{ title, input, empty, loading, hints }}` (Vietnamese by default; `hints: null` hides the key hints).
+- Server results: `query` / `onQueryChange` + `loading`; `filter` replaces `matchCommand`. `labels={{ title, input, empty, loading, hints }}` (Vietnamese by default, English under `VuiProvider`; `hints: null` hides the key hints).
 
 ## Context menu
 
@@ -2292,7 +2292,7 @@ import { Pagination } from '@/components/ui/pagination'
 ```
 
 - `page` is kept between 1 and `total`; with `total` below 1 nothing shows.
-- `render`: your router's link for every page, like `render` elsewhere: a function given `href`, `className`, `rel`, `data-step`, `aria-label`, `aria-current`, `children` (pass them all on to the `<a>`), or an element. `labels` change the words (Vietnamese by default).
+- `render`: your router's link for every page, like `render` elsewhere: a function given `href`, `className`, `rel`, `data-step`, `aria-label`, `aria-current`, `children` (pass them all on to the `<a>`), or an element. `labels` change the words (Vietnamese by default, English under `VuiProvider`).
 
 ## Table
 
@@ -2347,7 +2347,7 @@ import { Table } from '@/components/ui/table'
 - Sorting: `sort` + `onSortChange` (`{ column, direction: 'ascending' | 'descending' }` or `null`) and `<TableSortHeader column='people'>` in the header. The table never sorts: sort your rows by `sort`. HTML: `<th scope="col" aria-sort="ascending|descending|none"><button class="vui-table-sort" type="button">People<span class="vui-sr-only">, ascending</span></button></th>` (hidden text only on the sorted column).
 - Row selection: `selected` + `onSelectedChange` (ids), `rowIds` (ids on screen); `<TableSelectAll />` as the first header cell, `<TableRow rowId>` with `<TableSelectCell label='Select Vạn Văn Minh' />` in each row. HTML: `th`/`td` with `class="vui-table-select"` holding an `input.vui-checkbox` with an `aria-label`; set `indeterminate` on the select-all box while only some are checked; `data-selected` on a selected `tr` (tint + cinnabar bar).
 - Sticky: `sticky='header' | 'column' | 'both'`, `maxHeight` (24rem). HTML: `data-sticky="header column"` on the table, `--vui-table-max` on the frame.
-- Empty: `<TableEmpty colSpan={3}><EmptyState title='No gifts yet' /></TableEmpty>` (HTML `tr.vui-table-empty > td[colspan]` holding `.vui-empty`). Loading: `loading` on Table (`aria-busy` + a status message) and `<TableLoadingRows columns={3} />` (HTML `tr.vui-table-loading[aria-hidden="true"]` with `.vui-skeleton[data-shape="text"]` cells, and `<span class="vui-sr-only" role="status">Loading data</span>` in the frame). `labels` sets the hidden texts (Vietnamese by default).
+- Empty: `<TableEmpty colSpan={3}><EmptyState title='No gifts yet' /></TableEmpty>` (HTML `tr.vui-table-empty > td[colspan]` holding `.vui-empty`). Loading: `loading` on Table (`aria-busy` + a status message) and `<TableLoadingRows columns={3} />` (HTML `tr.vui-table-loading[aria-hidden="true"]` with `.vui-skeleton[data-shape="text"]` cells, and `<span class="vui-sr-only" role="status">Loading data</span>` in the frame). `labels` sets the hidden texts (Vietnamese by default, English under `VuiProvider`).
 
 ## Tree view
 
@@ -2431,7 +2431,7 @@ import { Stat, Stats } from '@/components/ui/stat'
 </Stats>
 ```
 
-- `Stat`: `label`, `value`, `description`, `icon`, `trend`, `change`, `trendText` (default Vietnamese "Tăng" / "Giảm" / "Không đổi"). Outside `Stats` it renders its own `<dl>`. `Stats` takes `orientation`.
+- `Stat`: `label`, `value`, `description`, `icon`, `trend`, `change`, `trendText` (default "Tăng" / "Giảm" / "Không đổi", English under `VuiProvider`). Outside `Stats` it renders its own `<dl>`. `Stats` takes `orientation`.
 
 ## Charts: BarChart, LineChart, DonutChart, Sparkline
 
@@ -2686,7 +2686,7 @@ A row of slides that scrolls sideways and snaps, one at a time. It never moves b
 - Never add a timer. Name every slide "n of total". Don't put what everyone needs in a later slide.
 - `--vui-carousel-size: 80%` lets the next slide peek in; `--vui-carousel-ratio` sets the pictures' ratio (4 / 3).
 
-React (`npx shadcn add @vui/carousel`): each child is a slide; labels are Vietnamese by default.
+React (`npx shadcn add @vui/carousel`): each child is a slide; labels are Vietnamese by default, English under `VuiProvider`.
 
 ```tsx
 import { Carousel, CarouselCaption } from '@/components/ui/carousel'
@@ -2747,7 +2747,7 @@ One frame, two to six pictures: the picture follows the pointer across the frame
 - The picked picture shows when nothing is hovered; the first when none is picked. `--vui-hover-gallery-ratio` sets the frame (4 / 3).
 - For a few pictures of one thing in a small frame; large pictures with captions go in a Carousel.
 
-React (`npx shadcn add @vui/hover-gallery`): labels are Vietnamese by default.
+React (`npx shadcn add @vui/hover-gallery`): labels are Vietnamese by default, English under `VuiProvider`.
 
 ```tsx
 import { HoverGallery } from '@/components/ui/hover-gallery'

@@ -2,6 +2,8 @@
 
 import { useState, type ComponentProps, type CSSProperties } from 'react'
 
+import { useVuiLocale } from '@/registry/vui/lib/locale'
+import { textRotateText } from '@/registry/vui/lib/messages'
 import { cx } from '@/registry/vui/lib/vui'
 
 export interface TextRotateProps extends Omit<ComponentProps<'span'>, 'children'> {
@@ -20,7 +22,7 @@ export interface TextRotateProps extends Omit<ComponentProps<'span'>, 'children'
   /** The stop button after the words, shown when they move for more than 5 seconds (WCAG 2.2.2). false: the page gives its own. Default true. */
   pauseButton?: boolean
   labels?: {
-    /** Name of the stop button; aria-pressed tells its state. Default 'Dừng chữ chạy'. */
+    /** Name of the stop button; aria-pressed tells its state. Default 'Dừng chữ chạy' ('Stop the moving words' in English). */
     pause?: string
   }
 }
@@ -37,6 +39,7 @@ const icon = (paused: boolean) => (
  * move for more than 5 seconds a small stop button follows them.
  */
 export function TextRotate({ words, label, interval, loops, paused, onPausedChange, pauseButton = true, labels = {}, className, style, ...props }: TextRotateProps) {
+  const messages = textRotateText[useVuiLocale() ?? 'vi']
   const shown = words.slice(0, 6)
   const [own, setOwn] = useState(false)
   const stopped = paused ?? own
@@ -69,7 +72,7 @@ export function TextRotate({ words, label, interval, loops, paused, onPausedChan
           data-size='sm'
           data-icon
           aria-pressed={stopped}
-          aria-label={labels.pause ?? 'Dừng chữ chạy'}
+          aria-label={labels.pause ?? messages.pause}
           onClick={toggle}>
           {icon(stopped)}
         </button>

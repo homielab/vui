@@ -67,7 +67,7 @@ import { LichBloc } from '@/components/ui/lich-bloc'
 - `date` (controlled) or `defaultDate`; with neither it is today. When rendering on a server pass a date, because the server's today and the reader's may differ.
 - `holidays`: `true` by default, Vietnam's holidays as in [Calendar](/en/components/calendar/); an array of `{ date, name }` for your own days (a death anniversary, a clan meeting); `false` for none.
 - `navigation` adds three buttons under the sheet: the day before, today, the day after. They work from the keyboard; after each turn the new day is read out (`aria-live`). With reduced motion the sheet changes in place.
-- `locale` names the weekday and the full date; anything but `vi` puts the sheet's words in English, while can chi names and solar terms stay in Vietnamese. `labels` replaces any word.
+- `locale` names the weekday and the full date; anything but `vi` puts the sheet's words in English, while can chi names and solar terms stay in Vietnamese. Left out, it follows [`VuiProvider`](/en/react/#language). `labels` replaces any word.
 - Functions in `@/lib/lunar`: `dayName(date)`, `lunarMonthCanChi(lunar)`, `lunarMonthDays(date)`, `solarTermOn(date)`.
 
 Install: `npx shadcn add @vui/lich-bloc`. See [React](/en/react/).

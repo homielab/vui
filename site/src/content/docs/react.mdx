@@ -54,7 +54,7 @@ import { VuiProvider } from '@/lib/locale'
 </VuiProvider>
 ```
 
-- Áp dụng cho Calendar, DatePicker, Combobox, AddressSelect, NumberField, CurrencyInput, OtpInput, FileInput, Rating, PhoneInput, CccdInput, Textarea, Pagination, Table và câu báo lỗi của các trường trong form. Các component khác hiện vẫn đổi chữ qua prop.
+- Có hiệu lực với mọi component và các mẫu âm lịch (`AgeCard`, `AnniversaryCard`, `LunarConverter`). Các mẫu ghép sẵn khác là mẫu tiếng Việt: chữ nằm trong bản bạn chép về, cứ sửa ở đó.
 - Cách viết ngày và số cũng đổi theo: DatePicker đọc `mm/dd/yyyy`, NumberField viết `1,250.5`. Truyền `locale` cho riêng một component để chọn cách khác, ví dụ `locale='en-GB'` cho `dd/mm/yyyy`.
 - `labels`, `locale` và các prop khác của component luôn thắng provider.
 - Thứ của tiếng Việt vẫn là tiếng Việt: tên năm can chi, địa danh, ngày lễ như Tết, số tiền bằng chữ.

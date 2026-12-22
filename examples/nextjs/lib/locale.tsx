@@ -1,6 +1,6 @@
 'use client'
 
-import { createContext, useContext, type ComponentProps, type ReactNode } from 'react'
+import { createContext, useContext, type ComponentProps, type ElementType, type ReactNode } from 'react'
 
 /** The languages the components have words in. */
 export type VuiLocale = 'vi' | 'en'
@@ -30,12 +30,17 @@ export function LocaleText({ vi, en }: Record<VuiLocale, string>) {
   return useVuiLocale() === 'en' ? en : vi
 }
 
-export interface LocaleSpanProps extends Omit<ComponentProps<'span'>, 'aria-label'> {
+type NamedTag = 'span' | 'div' | 'article' | 'pre' | 'svg'
+
+export type LocaleNamedProps<T extends NamedTag> = Omit<ComponentProps<T>, 'aria-label'> & {
+  /** The element to render. */
+  as: T
   /** The accessible name in both languages. */
   names: Record<VuiLocale, string>
 }
 
-/** A span named in the provider's language, for the same components. */
-export function LocaleSpan({ names, ...props }: LocaleSpanProps) {
-  return <span aria-label={names[useVuiLocale() ?? 'vi']} {...props} />
+/** An element named in the provider's language, for the same components. */
+export function LocaleNamed<T extends NamedTag>({ as, names, ...props }: LocaleNamedProps<T>) {
+  const Tag = as as ElementType
+  return <Tag aria-label={names[useVuiLocale() ?? 'vi']} {...props} />
 }

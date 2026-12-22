@@ -79,7 +79,7 @@ import { Dialog, DialogActions, DialogClose, DialogContent, DialogDescription, D
 
 - Always a `DialogTitle`; `DialogDescription` is optional.
 - `DialogTrigger` and `DialogClose` take your own button through `render`.
-- The default label is Vietnamese: `closeLabel` renames the close button (default "Đóng"); `null` leaves it out. `DialogActions` takes any `<div>` props.
+- `closeLabel` renames the close button (default "Đóng", or "Close" under an English [`VuiProvider`](/en/react/#language)); `null` leaves it out. `DialogActions` takes any `<div>` props.
 
 An alert dialog (Base UI AlertDialog) comes from the same file. It has no close button and a click outside does not close it; the first button in `AlertDialogActions` takes focus, so put the safe answer there:
 
