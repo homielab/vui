@@ -170,8 +170,8 @@ h1#_top {
   padding: var(--vui-space-2) var(--vui-space-5);
   border: 0;
   border-top: 1px solid var(--vui-color-border-default);
-  background: var(--vui-color-bg-subtle);
-  color: var(--vui-color-text-link);
+  background: var(--vui-color-bg-sunken);
+  color: var(--vui-color-primary-default);
   font: inherit;
   font-size: var(--vui-font-size-label);
   cursor: pointer;
@@ -184,7 +184,7 @@ h1#_top {
   text-decoration: underline;
 }
 .vui-preview-fold:focus-visible {
-  outline: 2px solid var(--vui-color-focus-ring);
+  outline: 2px solid var(--vui-color-focus);
   outline-offset: -2px;
 }
 .vui-react-demo figcaption {
