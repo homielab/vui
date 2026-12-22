@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 
 import { expect, test } from '@playwright/test'
 
-const PAGES = ['/', '/colors/', '/chart-colors/', '/components/button/', '/components/input/', '/motifs/', '/editor-themes/', '/customize/', '/en/']
+const PAGES = ['/', '/colors/', '/chart-colors/', '/components/button/', '/components/input/', '/components/vn-icon/', '/en/components/vn-icon/', '/motifs/', '/editor-themes/', '/customize/', '/en/']
 
 for (const theme of ['light', 'dark'] as const) {
   test.describe(`${theme} theme`, () => {

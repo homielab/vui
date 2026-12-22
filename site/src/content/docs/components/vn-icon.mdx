@@ -1,0 +1,66 @@
+---
+title: "Icon đời sống Việt"
+description: "24 icon SVG về Tết, đời sống và nơi chốn Việt Nam: nón lá, đèn lồng, bánh chưng, xe máy, chùa Một Cột. Cùng một độ dày nét, lấy màu chữ."
+---
+
+import OriginPhoto from '../../../components/OriginPhoto.astro'
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+import Tool from '../../../components/Tool.astro'
+import VnIconGrid from '../../../tools/vn-icon-grid.tsx'
+
+App đặt món cần một bát phở, app lịch cần chiếc bánh chưng, app du lịch cần chùa Một Cột. Các bộ icon chung có bánh mì kẹp kiểu Mỹ và nhà thờ, nhưng không có những thứ ấy. Hai mươi tư icon ở đây vẽ đúng thứ của mình.
+
+<Tool>
+  <VnIconGrid client:load lang="vi" />
+</Tool>
+
+## Từ vật thật tới nét vẽ
+
+<OriginPhoto
+  src='/origins/chua-mot-cot.webp'
+  width={960}
+  height={701}
+  maxWidth='28rem'
+  alt='Chùa Một Cột: tòa gỗ vuông mái ngói cong đặt trên một cột tròn mập giữa hồ, các thanh chống xiên đỡ sàn'
+  credit='Ảnh: lumoplank, CC0, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:Hanoi_-_Hanoi1638.jpg'
+/>
+
+Chùa Một Cột là hình ai cũng biết, nên icon giữ đúng những gì làm nên nó: mái cong rộng hơn thân, sàn vuông, một cột mập, hai thanh chống xiên và mặt nước. Phần cách điệu: nhìn thẳng thay vì nhìn góc, bỏ cầu thang, chỉ còn hai trong các thanh chống.
+
+Các icon khác cũng giữ một hai chi tiết riêng: bánh chưng phồng ra giữa các sợi lạt, đèn ông sao nằm trong vòng tròn, xích lô có khách ngồi trước dưới mui. Tất cả được vẽ mới, không chép từ bộ icon nào.
+
+## Trong giao diện
+
+<Preview code={`<div style="display:flex;flex-wrap:wrap;gap:var(--vui-space-4);align-items:center">
+  <button class="vui-btn"><svg class="vui-vn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h20c0 4-2.5 7-6 8v1.5H8V20c-3.5-1-6-4-6-8ZM5.5 12c0-3 3-3.5 4.5-2 1-2 5-2 5.5.3 1.5-.8 3 .2 3 1.7M12 7.5 20.5 2M15 8.2 22 5"/></svg> Đặt món</button>
+  <span class="vui-tag"><svg class="vui-vn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.25 17a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM15.75 17a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM8.25 17h5.25c.5-3 1.5-5 3.5-6L15.5 5.5H13M18.75 14l-1.75-3M3 11.5C5 11 8 11 9.5 13.5h4.7M3.5 9H10"/></svg> Giao trong 30 phút</span>
+</div>`} />
+
+## Hướng dẫn
+
+- Màu lấy từ `color` của chữ, một độ dày nét 1.5 trên lưới 24 × 24. Đừng tô từng phần một màu.
+- Cỡ mặc định 1.25em, đi theo chữ. Các cỡ hợp nhất là 16, 24 và 48px; dưới 16px các nét dính vào nhau.
+- Chữ bên cạnh đã nói cùng ý: icon là trang trí, `aria-hidden="true"` (mặc định trong React). Icon đứng một mình: `role="img"` và `aria-label` (React: `label`).
+- Dùng cho đồ vật và nơi chốn. Mũi tên, menu, thùng rác và các thao tác khác thì vẫn dùng một bộ icon chung, nét 1.5 để hợp nhau.
+- Icon mang nghĩa, không phải họa tiết: muốn phủ nền thì dùng [Motif](/components/motif/).
+
+## Không cần React
+
+Mỗi icon là một file trong gói `@homielab/vui`: `@homielab/vui/icons/non-la.svg`. Chèn nội dung file vào trang và thêm class `vui-vn-icon` để icon đổi màu theo chữ. Đặt trong thẻ `<img>` thì icon luôn màu đen, khó thấy trên nền tối.
+
+## React
+
+```tsx
+import { VnIcon } from '@/components/ui/vn-icon'
+
+<Button><VnIcon name='bat-pho' /> Đặt món</Button>
+<VnIcon name='chua-mot-cot' size={48} label='Chùa Một Cột' />
+```
+
+`VN_ICONS` là danh sách mọi tên, `VnIconName` là kiểu của tên.
+
+Cài: `npx shadcn add @vui/vn-icon`. Xem [React](/react/).
+
+<PropsTable name="vn-icon" />

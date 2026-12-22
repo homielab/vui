@@ -895,6 +895,25 @@
       ]
     },
     {
+      "name": "vn-icon",
+      "type": "registry:ui",
+      "title": "Vietnamese life icons",
+      "description": "24 line icons from Vietnamese life (nón lá, lanterns, bánh chưng, motorbike, One Pillar Pagoda), one stroke width, in the text colour.",
+      "files": [
+        {
+          "path": "registry/vui/ui/vn-icon.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/vui/ui/vn-icon-paths.ts",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
       "name": "vn-flag",
       "type": "registry:ui",
       "title": "Vietnam flag",

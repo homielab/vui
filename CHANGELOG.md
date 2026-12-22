@@ -13,6 +13,7 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 - Three commerce blocks: `bank-transfer` (VietQR with copy buttons and a time limit), `shipping-address` and `invoice`, which prints on A4.
 - Charts without a chart library: `BarChart`, `LineChart`, `DonutChart` and `Sparkline`, each with a data table for screen readers. The `dashboard` block has one.
 - Starter projects for Vue, Svelte and Astro, and a guide to using Vietnam UI without React.
+- 24 icons from Vietnamese life, such as nón lá, lanterns, bánh chưng and the One Pillar Pagoda: `VnIcon` in React, or SVG files in `@homielab/vui/icons/`.
 
 ## 0.9.0 - 2026-12-22
 

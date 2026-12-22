@@ -100,6 +100,59 @@ const { note } = Astro.props
     padding: 0;
     list-style: none;
   }
+  .vui-icon-group {
+    margin: 0 0 var(--vui-space-3);
+    font-weight: 600;
+  }
+  .vui-icon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+    gap: var(--vui-space-5) var(--vui-space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .vui-icon-grid li {
+    display: grid;
+    align-content: start;
+    gap: var(--vui-space-1);
+    margin: 0;
+  }
+  .vui-icon-grid button {
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    gap: var(--vui-space-4);
+    margin-block-end: var(--vui-space-1);
+    padding: var(--vui-space-5) var(--vui-space-3);
+    border: 1px solid var(--vui-color-border-strong);
+    border-radius: var(--vui-radius-md);
+    background: var(--vui-color-bg-raised);
+    color: var(--vui-color-text-default);
+    cursor: copy;
+  }
+  .vui-icon-grid button:hover {
+    background: var(--vui-color-bg-sunken);
+  }
+  .vui-icon-grid button:focus-visible {
+    outline: 2px solid var(--vui-color-focus);
+    outline-offset: 2px;
+  }
+  .vui-icon-copied {
+    font-size: var(--vui-font-size-label);
+    font-weight: 600;
+    line-height: inherit;
+  }
+  .vui-icon-grid code {
+    justify-self: start;
+    font-size: var(--vui-font-size-label);
+    color: var(--vui-color-text-muted);
+  }
+  .vui-icon-grid p {
+    margin: 0;
+    color: var(--vui-color-text-muted);
+    font-size: var(--vui-font-size-small);
+  }
   .vui-tool-actions {
     display: flex;
     flex-wrap: wrap;

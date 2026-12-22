@@ -178,6 +178,17 @@ React: `<Lotus animate className='absolute -right-48 top-1/2 w-[640px] -translat
 
 The flag as the 2013 Constitution (Art. 13) and TCVN 2242:1977 draw it: 2:3, five-pointed yellow star centred, tips 1/5 of the length from the centre, one tip up. Colours `#da251d` / `#ff0` are fixed, not tokens, in both themes and in high contrast; never reshape it (no Mái đình corners, tilt, border or gradient), never put it on cinnabar. Default 1.5em wide; resize with `inline-size`. Beside text that names the language or `+84`: `aria-hidden="true"`. React: `<VnFlag size={48} />` (`label` default 'Cờ Việt Nam'), `<Button variant='secondary'><VnFlag decorative /> Tiếng Việt</Button>`. Use it for a language picker or a country code, never as a decorative red-and-gold theme.
 
+## Vietnamese life icons
+
+```html
+<!-- the content of @homielab/vui/icons/non-la.svg, inline, plus the class -->
+<svg class="vui-vn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="…"/></svg>
+```
+
+`am-tra`, `banh-chung`, `banh-mi`, `bat-pho`, `ca-phe-phin`, `cau-tre`, `chua-mot-cot`, `cong-lang`, `den-long`, `den-ong-sao`, `ganh-hang-rong`, `ghe`, `gieng-lang`, `hoa-dao`, `hoa-mai`, `li-xi`, `mai-dinh`, `mam-ngu-qua`, `non-la`, `phao-giay`, `quat-giay`, `ruong-bac-thang`, `xe-may`, `xich-lo`.
+
+One stroke width, `currentColor`, no colours of their own; 1.25em by default, never under 16px. Inline the SVG so it follows the text colour (in an `<img>` it stays black, also in the dark theme). Beside words that say the same it is decoration (`aria-hidden="true"`); on its own: `role="img"` and `aria-label`. React: `<VnIcon name='bat-pho' />` (`size={24}`, `label='Phở'` → `role="img"`), `VN_ICONS` lists the names, `VnIconName` types them; install `@vui/vn-icon`. For arrows, menus and other interface actions keep using a general icon set.
+
 ## Zodiac
 
 The twelve con giáp as one-colour glyphs, and a lunar year in a line of text. Vietnam's twelve: Sửu is the buffalo, Mão the cat (not the rabbit), Mùi the goat.

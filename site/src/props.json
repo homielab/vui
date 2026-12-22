@@ -5564,6 +5564,34 @@
    ]
   }
  ],
+ "vn-icon": [
+  {
+   "name": "VnIcon",
+   "props": [
+    {
+     "name": "name",
+     "type": "VnIconName",
+     "required": true,
+     "description": "Which icon, by its Vietnamese name without marks: 'non-la', 'den-long', 'bat-pho'."
+    },
+    {
+     "name": "size",
+     "type": "number | string",
+     "required": false,
+     "description": "Width and height: a number is pixels, a string any CSS length. Default 1.25em."
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "The accessible name. Without it the icon is decoration, hidden from screen readers."
+    }
+   ],
+   "inherits": [
+    "`<svg>`"
+   ]
+  }
+ ],
  "zodiac": [
   {
    "name": "ZodiacIcon",

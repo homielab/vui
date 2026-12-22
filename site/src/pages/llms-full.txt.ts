@@ -13,6 +13,7 @@ import * as lunarBlocks from '../lunar-blocks-example.ts'
 import { propsMarkdown } from '../props.mjs'
 import { registryTable } from '../registry.mjs'
 import { paletteTable } from '../palette.mjs'
+import { VN_ICON_STORIES } from '../data/vn-icons.ts'
 import { scriptedMarkdown } from '../scripted.ts'
 import { wallpaperLinks } from '../wallpapers.mjs'
 import { hueTable, llmsFullTxt, originPhoto, originSwatches, semanticTable } from '../llms.mjs'
@@ -37,6 +38,8 @@ const components = {
   PropsTable: (props: string) => propsMarkdown(props.match(/name="([^"]+)"/)?.[1] ?? '', /lang="en"/.test(props) ? 'en' : 'vi'),
   RegistryTable: () => registryTable(),
   ScriptedComponents: (_props: string, site?: URL) => scriptedMarkdown('en', site),
+  VnIconGrid: () =>
+    ['| `name` | Icon | Story |', '| --- | --- | --- |', ...VN_ICON_STORIES.map(({ name, vi, en }) => `| \`${name}\` | ${en[0]} (${vi[0]}) | ${en[1]} |`)].join('\n'),
   Wallpaper: (props: string, site?: URL) => wallpaperLinks(props.match(/design="([^"]+)"/)?.[1] ?? '', site),
   TraditionalPalette: () => paletteTable(tokens.themes),
   SemanticSwatches: (props: string) => semanticTable(light, tokens.themes, /group="chart"/.test(props))

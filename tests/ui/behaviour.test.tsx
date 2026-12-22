@@ -19,6 +19,7 @@ import { Divider } from '../../registry/vui/ui/divider'
 import { Seal } from '../../registry/vui/ui/seal'
 import { Tag } from '../../registry/vui/ui/tag'
 import { VnFlag } from '../../registry/vui/ui/vn-flag'
+import { VN_ICONS, VnIcon } from '../../registry/vui/ui/vn-icon'
 import { LunarYear, ZODIAC_ANIMALS, ZodiacIcon } from '../../registry/vui/ui/zodiac'
 import { HoaGiap, HoaGiapPicker, hoaGiapStart } from '../../registry/vui/ui/hoa-giap'
 import { Calendar } from '../../registry/vui/ui/calendar'
@@ -94,6 +95,21 @@ test('Button: aria-disabled and loading ignore clicks and keep the button focusa
   expect(clicks).toBe(1)
   expect(submits).toBe(0)
   expect(host.querySelector('#busy')!.getAttribute('aria-busy')).toBe('true')
+})
+
+test('VnIcon: decoration by default, an image when it has a label', async () => {
+  const host = await mount(
+    <>
+      <VnIcon id='beside' name={VN_ICONS[0]} />
+      <VnIcon id='alone' name={VN_ICONS[1]} label='Phở' size={32} />
+    </>
+  )
+  const beside = host.querySelector('#beside')!
+  expect([beside.getAttribute('role'), beside.getAttribute('aria-hidden')]).toEqual([null, 'true'])
+  const alone = host.querySelector('#alone') as unknown as SVGElement
+  expect([alone.getAttribute('role'), alone.getAttribute('aria-label'), alone.getAttribute('aria-hidden')]).toEqual(['img', 'Phở', null])
+  expect(alone.style.blockSize).toBe('32px')
+  expect(alone.querySelector('path')!.getAttribute('d')).not.toBe(beside.querySelector('path')!.getAttribute('d'))
 })
 
 test('VnFlag: named on its own, hidden beside text, sized by width', async () => {

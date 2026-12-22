@@ -9,6 +9,7 @@ These photos are not under the MIT licence of the project; each keeps its own li
 | `cau-doi.webp` | Author unknown (1920s) | Public domain | https://commons.wikimedia.org/wiki/File:%C3%94ng_%C4%91%E1%BB%93_vi%E1%BA%BFt_c%C3%A2u_%C4%91%E1%BB%91i_t%E1%BA%BFt.jpg |
 | `cham-chu-dau.webp` | British Museum | Public domain | https://commons.wikimedia.org/wiki/File:Vietnam_ca_1440_1460_-_dish_British_Museum.jpg |
 | `chong-chong.webp` | byezdomny | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | https://commons.wikimedia.org/wiki/File:Pinwheel_bike_-_Flickr_-_byezdomny.jpg |
+| `chua-mot-cot.webp` | lumoplank | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | https://commons.wikimedia.org/wiki/File:Hanoi_-_Hanoi1638.jpg |
 | `dam-cuoi-chuot.webp` | Daderot | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | https://commons.wikimedia.org/wiki/File:Mice%27s_wedding,_Dong_Ho_picture,_paper_-_Vietnam_National_Museum_of_Fine_Arts_-_Hanoi,_Vietnam_-_DSC05290.JPG |
 | `dau-dao.webp` | Bình Giang (cropped from `dinh-bang.webp`) | Public domain | https://commons.wikimedia.org/wiki/File:%C4%90%C3%ACnh_B%E1%BA%A3ng_communal_house.JPG |
 | `den-keo-quan.webp` | Thang Nguyen | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | https://commons.wikimedia.org/wiki/File:%C4%90%C3%A8n_k%C3%A9o_qu%C3%A2n.jpg |

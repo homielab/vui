@@ -44,13 +44,14 @@ bun run site:deploy  # astro build, then cf deploy ./dist
 | How a component looks | `src/css/components/<name>.css`, named like its docs page; `_*.css` are parts several share | `bun run check`, then look at its docs page in both themes |
 | A React component | `registry/vui/**`, `registry/registry.json` | `bun run typecheck && bun run lint && bun run build:registry && bun run test:ui` |
 | A motif | `src/patterns/*.svg` | `bun run build` |
+| A Vietnamese life icon | `src/icons/<name>.svg` (24 × 24, one `<path>`, no `transform`), its names and story in `site/src/data/vn-icons.ts` | `bun run build:all`, then look at it at 16px |
 | The lotus | `src/lotus/lotus.mjs` | `bun run build:all` |
 | Editor and terminal colours | `src/themes/themes.mjs` | `bun run build:themes && bun run test` |
 | Docs | `site/src/content/docs/` (Vietnamese at the root, English in `en/`) | `bun run site:dev` |
 | A live React example in the docs | `site/src/demos/<name>.tsx` and `en/<name>.tsx` (import from `@/components/ui/…` as an app would), then on both pages `<ReactDemo name="<name>"><Demo client:visible /></ReactDemo>`; the source shown under it is the file itself | `bun run typecheck && bun run site:build`, `bun run test:e2e -g "React demo"` after adding it to `DEMOS` in `tests/e2e/site.spec.ts` |
 | The AI skill | `skills/vui/SKILL.md`, `references/components.md` | `bun run package:skill` |
 
-Never edit generated files: `dist/`, `themes/vscode/themes/`, `themes/terminal/*/`, `site/public/r/`, `registry/vui/ui/lotus-paths.ts`, `skills/vui/references/tokens.md`. CI fails when they are out of date, so commit them after `bun run check`.
+Never edit generated files: `dist/`, `themes/vscode/themes/`, `themes/terminal/*/`, `site/public/r/`, `registry/vui/ui/lotus-paths.ts`, `registry/vui/ui/vn-icon-paths.ts`, `skills/vui/references/tokens.md`. CI fails when they are out of date, so commit them after `bun run check`.
 
 ## Rules
 

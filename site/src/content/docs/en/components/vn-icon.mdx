@@ -1,0 +1,66 @@
+---
+title: "Vietnamese life icons"
+description: "24 SVG icons of Tết, daily life and places in Vietnam: conical hat, lantern, bánh chưng, motorbike, One Pillar Pagoda. One stroke width, text colour."
+---
+
+import OriginPhoto from '../../../../components/OriginPhoto.astro'
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+import Tool from '../../../../components/Tool.astro'
+import VnIconGrid from '../../../../tools/vn-icon-grid.tsx'
+
+A food app needs a bowl of phở, a calendar needs a bánh chưng, a travel app needs the One Pillar Pagoda. General icon sets have a hamburger and a church, but none of these. The twenty-four icons here draw the things of Vietnam as they are.
+
+<Tool>
+  <VnIconGrid client:load lang="en" />
+</Tool>
+
+## From the real thing to a line
+
+<OriginPhoto
+  src='/origins/chua-mot-cot.webp'
+  width={960}
+  height={701}
+  maxWidth='28rem'
+  alt='The One Pillar Pagoda: a square wooden hall with a curved tiled roof on one thick round pillar in a pond, slanted braces under its floor'
+  credit='Photo: lumoplank, CC0, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:Hanoi_-_Hanoi1638.jpg'
+/>
+
+Everyone in Vietnam knows the shape of the One Pillar Pagoda, so the icon keeps what makes it: a curved roof wider than the hall, a square floor, one thick pillar, slanted braces and the water. What is stylised: it is seen from the front instead of the corner, the stairs are gone, and only two of the braces are left.
+
+The others keep a detail or two of their own: bánh chưng bulges between its strings, the star lantern sits inside a ring, the cyclo has its passenger in front under a hood. All were drawn for this set, none copied from another.
+
+## In an interface
+
+<Preview code={`<div style="display:flex;flex-wrap:wrap;gap:var(--vui-space-4);align-items:center">
+  <button class="vui-btn"><svg class="vui-vn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h20c0 4-2.5 7-6 8v1.5H8V20c-3.5-1-6-4-6-8ZM5.5 12c0-3 3-3.5 4.5-2 1-2 5-2 5.5.3 1.5-.8 3 .2 3 1.7M12 7.5 20.5 2M15 8.2 22 5"/></svg> Order food</button>
+  <span class="vui-tag"><svg class="vui-vn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.25 17a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM15.75 17a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM8.25 17h5.25c.5-3 1.5-5 3.5-6L15.5 5.5H13M18.75 14l-1.75-3M3 11.5C5 11 8 11 9.5 13.5h4.7M3.5 9H10"/></svg> Delivery in 30 minutes</span>
+</div>`} />
+
+## Guidelines
+
+- The colour is the text's `color`, the stroke 1.5 on a 24 × 24 grid. Don't paint parts of an icon in other colours.
+- 1.25em by default, following the text. It looks best at 16, 24 and 48px; under 16px the lines run together.
+- Words beside it say the same: the icon is decoration, `aria-hidden="true"` (the default in React). On its own: `role="img"` and an `aria-label` (React: `label`).
+- Use them for things and places. For arrows, menus, bins and other actions keep a general icon set, with a 1.5 stroke to match.
+- An icon carries meaning, it is not a pattern: to cover a background use [Motif](/en/components/motif/).
+
+## Without React
+
+Each icon is a file in the `@homielab/vui` package: `@homielab/vui/icons/non-la.svg`. Paste its content into the page and add the class `vui-vn-icon`, so it follows the text colour. In an `<img>` it is always black, hard to see on a dark background.
+
+## React
+
+```tsx
+import { VnIcon } from '@/components/ui/vn-icon'
+
+<Button><VnIcon name='bat-pho' /> Order food</Button>
+<VnIcon name='chua-mot-cot' size={48} label='One Pillar Pagoda' />
+```
+
+`VN_ICONS` lists every name, `VnIconName` is their type.
+
+Install: `npx shadcn add @vui/vn-icon`. See [React](/en/react/).
+
+<PropsTable name="vn-icon" lang="en" />

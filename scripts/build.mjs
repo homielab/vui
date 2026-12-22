@@ -1,4 +1,4 @@
-// Builds dist/ from src/tokens/ (W3C DTCG 2025.10), src/css/, src/patterns/ and src/zodiac/.
+// Builds dist/ from src/tokens/ (W3C DTCG 2025.10), src/css/, src/patterns/, src/zodiac/ and src/icons/.
 //
 //   dist/tokens.css    every token as a --vui-* custom property, light + dark
 //   dist/tokens.json   resolved values per theme, for tools and native apps
@@ -9,7 +9,7 @@
 //   dist/components.css  tokens + components, without base element styles
 //   dist/base.css      base element styles only
 //   dist/components/<name>.css  one component and what it imports; sizes.json
-//   dist/patterns/*.svg, dist/lotus.svg, dist/lotus-icon.svg
+//   dist/patterns/*.svg, dist/icons/*.svg, dist/lotus.svg, dist/lotus-icon.svg
 //   dist/swift/, dist/android/, dist/tokens.js, dist/figma/  native apps and Figma (scripts/native-tokens.mjs)
 //   dist/lib/*.js, *.d.ts  the helpers that need no React (scripts/build-lib.mjs)
 //
@@ -255,6 +255,7 @@ patternsCss += '}\n'
 
 await rm(dist, { recursive: true, force: true })
 await mkdir(path.join(dist, 'patterns'), { recursive: true })
+await mkdir(path.join(dist, 'icons'), { recursive: true })
 await mkdir(path.join(dist, 'components'), { recursive: true })
 await writeFile(path.join(dist, 'tokens.css'), tokensCss)
 await writeFile(path.join(dist, 'tokens.json'), JSON.stringify(tokensJson, null, 2) + '\n')
@@ -403,6 +404,9 @@ await writeFile(path.join(dist, 'lotus.svg'), lotusSvg(lotusColours))
 await writeFile(path.join(dist, 'lotus-icon.svg'), lotusSvg({ ...lotusColours, detail: 'icon' }))
 for (const file of patternFiles) {
   await copyFile(path.join(patternDir, file), path.join(dist, 'patterns', file))
+}
+for (const file of (await readdir(path.join(root, 'src/icons'))).filter((f) => f.endsWith('.svg'))) {
+  await copyFile(path.join(root, 'src/icons', file), path.join(dist, 'icons', file))
 }
 const native = nativeOutputs({
   allTokens: light.allTokens,

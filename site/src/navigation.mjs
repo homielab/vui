@@ -8,7 +8,7 @@ const COMPONENT_GROUPS = [
   [['Phản hồi', 'Feedback'], ['alert', 'toast', 'progress', 'radial-progress', 'spinner', 'skeleton', 'status', 'indicator', 'countdown', 'empty-state']],
   [['Lớp phủ', 'Overlays'], ['dialog', 'drawer', 'popover', 'tooltip', 'dropdown-menu', 'context-menu', 'command', 'preview-card']],
   [['Điều hướng và dữ liệu', 'Navigation and data'], ['navbar', 'megamenu', 'nav-menu', 'menubar', 'dock', 'fab', 'link', 'tabs', 'accordion', 'collapsible', 'steps', 'breadcrumb', 'pagination', 'table', 'tree', 'stat', 'bar-chart', 'line-chart', 'donut-chart', 'sparkline', 'vietqr', 'list', 'timeline', 'chat-bubble', 'carousel', 'diff', 'hover-gallery']],
-  [['Bản sắc', 'Signature'], ['seal', 'merit-card', 'lich-bloc', 'li-xi', 'cau-doi', 'lotus', 'zodiac', 'hoa-giap', 'aura', 'motif', 'mask', 'vn-flag']]
+  [['Bản sắc', 'Signature'], ['seal', 'merit-card', 'lich-bloc', 'li-xi', 'cau-doi', 'lotus', 'zodiac', 'hoa-giap', 'vn-icon', 'aura', 'motif', 'mask', 'vn-flag']]
 ]
 
 export const NAV = [
@@ -183,6 +183,7 @@ export const RELATED = {
   aura: ['lotus', 'hover-3d', 'text-rotate'],
   motif: ['mask', 'card', 'divider'],
   mask: ['motif', 'hover-gallery', 'avatar'],
+  'vn-icon': ['zodiac', 'motif', 'vn-flag'],
   'vn-flag': ['select', 'id-input', 'seal']
 }
 
