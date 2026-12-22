@@ -803,6 +803,39 @@
       ]
     },
     {
+      "name": "li-xi",
+      "type": "registry:ui",
+      "title": "Lì xì",
+      "description": "The red envelope of Tết: a flap closed by a gold lotus or a seal, a wish, an optional amount in đồng and the giver's name.",
+      "files": [
+        {
+          "path": "registry/vui/ui/li-xi.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib",
+        "@vui/vi",
+        "@vui/lotus",
+        "@vui/seal"
+      ]
+    },
+    {
+      "name": "cau-doi",
+      "type": "registry:ui",
+      "title": "Câu đối",
+      "description": "Two parallel lines in Vietnamese on red paper, one word under another, with an optional board (hoành phi) across the top; read aloud as two sentences.",
+      "files": [
+        {
+          "path": "registry/vui/ui/cau-doi.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
       "name": "countdown",
       "type": "registry:ui",
       "title": "Countdown",

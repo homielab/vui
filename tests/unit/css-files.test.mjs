@@ -36,7 +36,7 @@ const counts = (entries) => {
 }
 
 test('vui.css stays small enough to load whole (gzip)', () => {
-  const limit = 70_000
+  const limit = 72_000
   const gzip = gzipSync(read('vui.css')).length
   assert.ok(gzip < limit, `vui.css is ${gzip} bytes gzipped, over ${limit}`)
 })
@@ -66,7 +66,9 @@ const OVERRIDES = [
   // only an inline date-picker popup without popover or Base UI, kept at 20rem
   'popover > date-picker',
   // :not(dialog, [data-open], [data-closed]) and dialog / [data-open] / [data-closed] never meet
-  'dialog > drawer'
+  'dialog > drawer',
+  // the lotus on an envelope is decoration, never role="img"
+  'lotus > li-xi'
 ]
 
 test('rules whose order matters come from one file, or a reviewed file and one it imports', () => {

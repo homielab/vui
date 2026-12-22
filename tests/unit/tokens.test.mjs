@@ -417,3 +417,18 @@ test('merit card: title and name reach 4.5:1 on the paper and on its sunburst ra
     assert.ok(contrast(fg, ray) >= 4.5, `${tones[i]} on ${rays[i]} ray: ${contrast(fg, ray).toFixed(2)}`)
   }
 })
+
+test('lì xì and câu đối: text reaches 4.5:1 on their red paper', async () => {
+  const pairs = {
+    'li-xi': [['ink', 'ground'], ['flap', 'ink'], ['gold', 'flap', 3], ['gold', 'ground', 3]],
+    'cau-doi': [['ink', 'paper'], ['edge', 'paper', 3]]
+  }
+  for (const [name, list] of Object.entries(pairs)) {
+    const css = await readFile(new URL(`../../src/css/components/${name}.css`, import.meta.url), 'utf8')
+    const color = (part) => light[css.match(new RegExp(`--vui-${name}-${part}:\\s*var\\(--(vui-color-[\\w-]+)\\)`))[1]]
+    for (const [fg, bg, min = 4.5] of list) {
+      const ratio = contrast(color(fg), color(bg))
+      assert.ok(ratio >= min, `${name}: ${fg} on ${bg}: ${ratio.toFixed(2)}`)
+    }
+  }
+})

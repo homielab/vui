@@ -1,0 +1,40 @@
+---
+title: "Tết card maker: type a greeting, download the picture"
+description: "Make a Vietnamese Lunar New Year card with your own greeting and name: a red envelope or parallel lines, saved as a PNG. Free, no sign-up."
+---
+
+import tokens from '@homielab/vui/tokens.json'
+import Tool from '../../../../components/Tool.astro'
+import { cardPalette } from '../../../../tools/tet-card.ts'
+import TetCardTool from '../../../../tools/tet-card-tool.tsx'
+
+A greeting with your name on it says more than a forwarded picture. Choose a card, type your greeting, then download it and send it to family and friends.
+
+<Tool note="The card is drawn in your browser; the greeting and the name are not sent anywhere.">
+  <TetCardTool client:load lang="en" palette={cardPalette(tokens.themes)} builtAt={Date.now()} />
+</Tool>
+
+## About the card
+
+- **Two cards.** The red envelope carries the greeting on its front. The parallel lines (câu đối) stand on either side of it; choose a pair or write your own, with the same number of words in each line.
+- **Size:** 1080 × 1350 pixels, an upright 4:5 that suits a phone screen.
+- **The text shrinks to fit.** A greeting can have up to 140 characters; line breaks you type are kept.
+- **The year's name** in can chi comes from the lunar calendar: before Tết it is the coming year, during the first lunar month the one that has just begun. See [Countdown to Tết](/en/tools/tet-countdown/) and [Can chi and zodiac lookup](/en/tools/can-chi/).
+
+## Use it in your project
+
+The envelope and the parallel lines are also components of Vietnam UI, open source under the MIT licence:
+
+```sh
+npx shadcn add @vui/li-xi @vui/cau-doi
+```
+
+```tsx
+import { CauDoi } from '@/components/ui/cau-doi'
+import { LiXi } from '@/components/ui/li-xi'
+
+<LiXi greeting='Happy New Year' from='Bà ngoại' label='Red envelope' />
+<CauDoi lines={['Tuế tuế bình an nhật', 'Niên niên như ý xuân']} label='Parallel lines' />
+```
+
+The story of each is on the pages [Lì xì](/en/components/li-xi/) and [Câu đối](/en/components/cau-doi/).

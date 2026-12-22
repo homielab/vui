@@ -8,7 +8,7 @@ const COMPONENT_GROUPS = [
   [['Phản hồi', 'Feedback'], ['alert', 'toast', 'progress', 'radial-progress', 'spinner', 'skeleton', 'status', 'indicator', 'countdown', 'empty-state']],
   [['Lớp phủ', 'Overlays'], ['dialog', 'drawer', 'popover', 'tooltip', 'dropdown-menu', 'context-menu', 'command', 'preview-card']],
   [['Điều hướng và dữ liệu', 'Navigation and data'], ['navbar', 'megamenu', 'nav-menu', 'menubar', 'dock', 'fab', 'link', 'tabs', 'accordion', 'collapsible', 'steps', 'breadcrumb', 'pagination', 'table', 'tree', 'stat', 'vietqr', 'list', 'timeline', 'chat-bubble', 'carousel', 'diff', 'hover-gallery']],
-  [['Bản sắc', 'Signature'], ['seal', 'merit-card', 'lich-bloc', 'lotus', 'zodiac', 'hoa-giap', 'aura', 'motif', 'mask', 'vn-flag']]
+  [['Bản sắc', 'Signature'], ['seal', 'merit-card', 'lich-bloc', 'li-xi', 'cau-doi', 'lotus', 'zodiac', 'hoa-giap', 'aura', 'motif', 'mask', 'vn-flag']]
 ]
 
 export const NAV = [
@@ -48,6 +48,7 @@ export const NAV = [
       ['tools/vietqr', 'Tạo mã VietQR', 'VietQR code maker'],
       ['tools/can-chi', 'Tra can chi, con giáp', 'Can chi and zodiac lookup'],
       ['tools/tet-countdown', 'Đếm ngược Tết', 'Countdown to Tết'],
+      ['tools/tet-card', 'Thiệp chúc Tết', 'Tết card maker'],
       ['tools/remove-marks', 'Bỏ dấu tiếng Việt', 'Remove Vietnamese marks'],
       ['tools/old-provinces', 'Tỉnh cũ → tỉnh mới', 'Old to new provinces'],
       ['tools/cccd', 'Đọc số căn cước (CCCD)', 'Citizen ID number reader']
@@ -167,6 +168,8 @@ export const RELATED = {
   seal: ['lotus', 'motif', 'avatar'],
   'merit-card': ['card', 'seal', 'lotus'],
   'lich-bloc': ['calendar', 'countdown', 'zodiac'],
+  'li-xi': ['cau-doi', 'seal', 'lotus'],
+  'cau-doi': ['li-xi', 'lich-bloc', 'seal'],
   vietqr: ['currency-input', 'stat', 'id-input'],
   lotus: ['seal', 'aura', 'motif'],
   zodiac: ['hoa-giap', 'calendar', 'seal'],

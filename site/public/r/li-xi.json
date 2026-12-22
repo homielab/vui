@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "li-xi",
+  "title": "Lì xì",
+  "description": "The red envelope of Tết: a flap closed by a gold lotus or a seal, a wish, an optional amount in đồng and the giver's name.",
+  "registryDependencies": [
+    "@vui/vui-lib",
+    "@vui/vi",
+    "@vui/lotus",
+    "@vui/seal"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/li-xi.tsx",
+      "content": "import type { ComponentProps } from 'react'\n\nimport { tien } from '@/registry/vui/lib/vi'\nimport { cx } from '@/registry/vui/lib/vui'\nimport { Lotus } from '@/registry/vui/ui/lotus'\nimport { Seal } from '@/registry/vui/ui/seal'\n\nexport interface LiXiProps extends Omit<ComponentProps<'article'>, 'children'> {\n  /** The wish on the front. */\n  greeting?: string\n  /** An amount of đồng, written as 100.000 ₫. Left out: the envelope keeps it to itself. */\n  amount?: number\n  /** Who gives it, e.g. 'Bà ngoại'. */\n  from?: string\n  /** What closes the flap: a gold lotus or a seal. */\n  mark?: 'lotus' | 'seal'\n  /** One or two short lines on the seal. */\n  seal?: string | string[]\n  /** The word for the envelope at the start of its accessible name. */\n  label?: string\n}\n\n/** Bao lì xì: the red envelope of Tết, with a wish, a seal or a lotus, and an optional amount. */\nexport function LiXi({\n  greeting = 'Chúc mừng năm mới',\n  amount,\n  from,\n  mark = 'lotus',\n  seal = 'Tết',\n  label = 'Bao lì xì',\n  className,\n  ...props\n}: LiXiProps) {\n  return (\n    <article className={cx('vui-li-xi', className)} aria-label={`${label}: ${greeting}`} {...props}>\n      <div className='vui-li-xi-paper'>\n        <div className='vui-li-xi-mark'>\n          {mark === 'seal' ? (\n            <Seal size='lg' decorative>\n              {seal}\n            </Seal>\n          ) : (\n            <Lotus simple />\n          )}\n        </div>\n        <p className='vui-li-xi-greeting'>{greeting}</p>\n        {amount === undefined ? null : <p className='vui-li-xi-amount'>{tien(amount)}</p>}\n        {from ? <p className='vui-li-xi-from'>{from}</p> : null}\n      </div>\n    </article>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

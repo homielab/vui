@@ -592,6 +592,41 @@
    ]
   }
  ],
+ "cau-doi": [
+  {
+   "name": "CauDoi",
+   "props": [
+    {
+     "name": "lines",
+     "type": "[string, string]",
+     "required": true,
+     "description": "The two parallel lines, the opening one first: ['Thịt mỡ, dưa hành, câu đối đỏ', 'Cây nêu, tràng pháo, bánh chưng xanh']."
+    },
+    {
+     "name": "top",
+     "type": "string",
+     "required": false,
+     "description": "Hoành phi: a few words on the board across the top."
+    },
+    {
+     "name": "rightFirst",
+     "type": "boolean",
+     "required": false,
+     "description": "Hang the opening line on the right, as with lines in Hán or Nôm script."
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "Accessible name of the pair.",
+     "default": "'Câu đối'"
+    }
+   ],
+   "inherits": [
+    "`<div>`"
+   ]
+  }
+ ],
  "chat-bubble": [
   {
    "name": "ChatBubble",
@@ -2425,6 +2460,56 @@
    ],
    "inherits": [
     "`<kbd>`"
+   ]
+  }
+ ],
+ "li-xi": [
+  {
+   "name": "LiXi",
+   "props": [
+    {
+     "name": "greeting",
+     "type": "string",
+     "required": false,
+     "description": "The wish on the front.",
+     "default": "'Chúc mừng năm mới'"
+    },
+    {
+     "name": "amount",
+     "type": "number",
+     "required": false,
+     "description": "An amount of đồng, written as 100.000 ₫. Left out: the envelope keeps it to itself."
+    },
+    {
+     "name": "from",
+     "type": "string",
+     "required": false,
+     "description": "Who gives it, e.g. 'Bà ngoại'."
+    },
+    {
+     "name": "mark",
+     "type": "'lotus' | 'seal'",
+     "required": false,
+     "description": "What closes the flap: a gold lotus or a seal.",
+     "default": "'lotus'"
+    },
+    {
+     "name": "seal",
+     "type": "string | string[]",
+     "required": false,
+     "description": "One or two short lines on the seal.",
+     "default": "'Tết'"
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "The word for the envelope at the start of its accessible name.",
+     "default": "'Bao lì xì'"
+    }
+   ],
+   "inherits": [
+    "`<article>`"
    ]
   }
  ],

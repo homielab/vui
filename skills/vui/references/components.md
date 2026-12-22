@@ -99,6 +99,32 @@ Phiếu bé ngoan: the kindergarten merit card (title, flower, the child's name 
 
 Flowers: `be-ngoan` (smiling rainbow flower), `cuc`, `huong-duong`, `sen`. Tone: gold (default) or `data-tone="sen"`; own colours via `--vui-merit-tone` (3:1 on the paper), `--vui-merit-frame`, `--vui-merit-ray`. Fonts are not bundled: load Oswald 700, Great Vibes 400 and Nunito 700 (Fontsource, Vietnamese + Latin subsets) or override `--vui-merit-font-title` / `-name` / `-note`. React: `<MeritCard name='Vũ Minh Ngọc' note='Chúc mừng bé ngoan nhất tuần 6' flower='sen' tone='sen' />`.
 
+## Lì xì and câu đối
+
+The red envelope of Tết and the pair of lines hung at the door. Red paper and gold in both themes; sizes follow the width (cqi).
+
+```html
+<article class="vui-li-xi" aria-label="Bao lì xì: Chúc mừng năm mới">
+  <div class="vui-li-xi-paper">
+    <div class="vui-li-xi-mark"><span class="vui-seal" data-size="lg" aria-hidden="true"><span><span>Tết</span></span></span></div>
+    <p class="vui-li-xi-greeting">Chúc mừng năm mới</p>
+    <p class="vui-li-xi-amount">100.000 ₫</p>
+    <p class="vui-li-xi-from">Bà ngoại</p>
+  </div>
+</article>
+<div class="vui-cau-doi" role="group" aria-label="Câu đối Tết">
+  <p class="vui-cau-doi-top">Cung chúc tân xuân</p>
+  <p class="vui-cau-doi-line">Thịt mỡ, dưa hành, câu đối đỏ</p>
+  <p class="vui-cau-doi-line">Cây nêu, tràng pháo, bánh chưng xanh</p>
+</div>
+```
+
+React: `<LiXi greeting='Hay ăn chóng lớn' amount={100000} from='Bà ngoại' mark='seal' seal={['Đinh', 'Mùi']} />` (`mark='lotus'` by default), `<CauDoi lines={[first, second]} top='Cung chúc tân xuân' rightFirst />`.
+
+- Never split a line of a câu đối into one element per word: it stays one sentence in one `<p>`, and the CSS sets one word per row.
+- The two lines have the same number of words, matching word for word; the first ends on a sharp tone (sắc, hỏi, ngã, nặng), the second on a level one (ngang, huyền).
+- For greetings and occasions. A payment or a price does not belong on an envelope.
+
 ## Lịch bloc
 
 One sheet of the tear-off wall calendar: a day with its lunar date. Sizes follow the sheet's width (cqi, at most 15rem); both themes.

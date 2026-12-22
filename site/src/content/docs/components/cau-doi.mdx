@@ -1,0 +1,61 @@
+---
+title: "Câu đối"
+description: "Hai vế câu đối chữ Quốc ngữ trên giấy đỏ, xếp dọc từng chữ, có hoành phi nếu muốn; trình đọc màn hình đọc thành hai câu liền."
+---
+
+import OriginPhoto from '../../../components/OriginPhoto.astro'
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+import ReactDemo from '../../../components/ReactDemo.astro'
+import CauDoiDemo from '../../../demos/cau-doi.tsx'
+import { cauDoiMarkup } from '../../../tet-example.tsx'
+
+"Thịt mỡ, dưa hành, câu đối đỏ / Cây nêu, tràng pháo, bánh chưng xanh." Hai câu ấy kể sáu thứ của một cái Tết xưa, và tự nó cũng là một đôi câu đối: bảy chữ đối bảy chữ, món ăn đối món ăn, "đỏ" đối "xanh". Giáp Tết, các ông đồ trải chiếu ngoài phố, mài mực viết chữ trên giấy đỏ cho người ta mua về dán cửa, treo hai bên bàn thờ.
+
+<OriginPhoto
+  src='/origins/cau-doi.webp'
+  width={960}
+  height={660}
+  alt='Ông đồ ngồi trên chiếu cầm bút lông viết chữ lớn lên tờ giấy dài, một người phụ mài mực và một cậu bé ngồi xem'
+  credit='Ảnh: không rõ tác giả, thập niên 1920, public domain, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:%C3%94ng_%C4%91%E1%BB%93_vi%E1%BA%BFt_c%C3%A2u_%C4%91%E1%BB%91i_t%E1%BA%BFt.jpg'
+/>
+
+Component giữ lại giấy đỏ, hai dải dọc cân nhau và cách xếp chữ từ trên xuống. Phần cách điệu: ông đồ trong ảnh viết chữ Hán bằng mực đen; ở đây là chữ Quốc ngữ, mỗi chữ một hàng, màu vàng như câu đối in ngày nay, bằng phông Alegreya chứ không giả nét bút lông. Góc giấy là góc đầu đao của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component).
+
+<ReactDemo name="cau-doi">
+  <CauDoiDemo client:visible />
+</ReactDemo>
+
+## HTML thuần
+
+<Preview code={cauDoiMarkup({ label: 'Câu đối Tết', lines: ['Thịt mỡ, dưa hành, câu đối đỏ', 'Cây nêu, tràng pháo, bánh chưng xanh'] })} />
+
+### Hoành phi, vế trên bên phải
+
+Hoành phi là tấm biển ngang treo phía trên. Chữ Hán, chữ Nôm viết từ phải sang trái nên vế trên nằm bên phải; thêm `data-right-first` nếu bạn muốn treo theo lối ấy. Chữ Quốc ngữ đọc từ trái sang phải nên mặc định vế trên ở bên trái.
+
+<Preview code={cauDoiMarkup({ label: 'Câu đối Tết', top: 'Cung chúc tân xuân', lines: ['Tuế tuế bình an nhật', 'Niên niên như ý xuân'], rightFirst: true })} />
+
+## Hướng dẫn
+
+- Mỗi vế là một `<p>` chứa trọn câu; CSS tự đưa mỗi chữ xuống một hàng. Trình đọc màn hình đọc thành hai câu liền, tìm trong trang và sao chép cũng ra nguyên câu. Đừng bọc từng chữ trong một thẻ riêng.
+- Trong mã nguồn, vế trên luôn đứng trước, kể cả khi `data-right-first` treo nó bên phải.
+- Hai vế bằng số chữ, đối nhau từng chữ. Thường thì vế trên kết bằng thanh trắc (sắc, hỏi, ngã, nặng), vế dưới kết bằng thanh bằng (ngang, huyền): "đỏ", "xanh".
+- Cỡ chữ theo bề rộng khung, không dưới 18px; hai vế nằm cạnh nhau cả khi khung chỉ rộng 200px. Vế từ bốn đến chín chữ là vừa mắt.
+- Giấy đỏ, chữ vàng giống nhau ở cả hai theme. Đổi bằng `--vui-cau-doi-paper`, `--vui-cau-doi-ink`, `--vui-cau-doi-edge`.
+
+## React
+
+```tsx
+import { CauDoi } from '@/components/ui/cau-doi'
+
+<CauDoi lines={['Thịt mỡ, dưa hành, câu đối đỏ', 'Cây nêu, tràng pháo, bánh chưng xanh']} />
+<CauDoi top='Cung chúc tân xuân' lines={[veTren, veDuoi]} rightFirst label='Câu đối nhà thờ họ' />
+```
+
+Cài: `npx shadcn add @vui/cau-doi`. Xem [React](/react/).
+
+Muốn in câu đối lên thiệp? Dùng công cụ [Thiệp chúc Tết](/tools/tet-card/).
+
+<PropsTable name="cau-doi" />

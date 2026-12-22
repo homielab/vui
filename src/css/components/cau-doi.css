@@ -1,0 +1,72 @@
+  /* Câu đối: a pair of parallel lines on red paper, one word under another, with an optional
+     hoành phi (the board across the top). Red paper and gold ink in both themes:
+     <div class="vui-cau-doi" role="group" aria-label="Câu đối Tết">
+       <p class="vui-cau-doi-top">Cung chúc tân xuân</p>
+       <p class="vui-cau-doi-line">Thịt mỡ, dưa hành, câu đối đỏ</p>
+       <p class="vui-cau-doi-line">Cây nêu, tràng pháo, bánh chưng xanh</p>
+     </div>
+     Each line stays one run of text, so it is read, copied and found as a sentence: the word
+     spacing alone breaks it after every word. data-right-first hangs the first line on the right,
+     as with lines in Hán or Nôm script. */
+  .vui-cau-doi {
+    --vui-cau-doi-paper: var(--vui-color-son-700);
+    --vui-cau-doi-ink: var(--vui-color-vang-200);
+    --vui-cau-doi-edge: var(--vui-color-vang-400);
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    gap: var(--vui-space-4) var(--vui-space-3);
+    inline-size: 100%;
+    max-inline-size: 20rem;
+  }
+  .vui-cau-doi-top,
+  .vui-cau-doi-line {
+    box-sizing: border-box;
+    margin: 0;
+    outline: 1px solid var(--vui-cau-doi-edge);
+    outline-offset: -5px;
+    background: var(--vui-cau-doi-paper);
+    color: var(--vui-cau-doi-ink);
+    font-family: var(--vui-font-family-display);
+    font-weight: var(--vui-font-weight-bold);
+    text-align: center;
+  }
+  .vui-cau-doi-top {
+    grid-column: 1 / -1;
+    padding: 0.5em 1em;
+    border-radius: var(--vui-mai-radius-md);
+    font-size: clamp(1.125rem, 8.5cqi, 1.75rem);
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+  .vui-cau-doi-line {
+    /* As wide as the longest word; the huge word spacing leaves no room for a second one */
+    inline-size: min-content;
+    min-inline-size: 4.2em;
+    padding: 1em 0.6em;
+    border-radius: var(--vui-mai-radius-md);
+    font-size: clamp(1.125rem, 8cqi, 1.625rem);
+    line-height: 1.45;
+    word-spacing: 100vw;
+  }
+  .vui-cau-doi[data-right-first] {
+    direction: rtl;
+  }
+  .vui-cau-doi[data-right-first] > * {
+    direction: ltr;
+  }
+  @media print {
+    .vui-cau-doi-top,
+    .vui-cau-doi-line {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+  @media (forced-colors: active) {
+    .vui-cau-doi-top,
+    .vui-cau-doi-line {
+      border: 1px solid CanvasText;
+      outline: none;
+    }
+  }

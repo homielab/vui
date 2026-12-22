@@ -85,6 +85,14 @@ const { note } = Astro.props
   .vui-tool-result-value[data-lines] {
     white-space: pre-wrap;
   }
+  /* The card as it will be saved */
+  .vui-tool-card {
+    display: block;
+    inline-size: 100%;
+    max-inline-size: 24rem;
+    block-size: auto;
+    border: 1px solid var(--vui-color-border-default);
+  }
   .vui-tool-list {
     display: grid;
     gap: var(--vui-space-3);

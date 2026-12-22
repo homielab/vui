@@ -1,0 +1,111 @@
+/* @requires seal lotus */
+  /* Lì xì: the red paper envelope given at Tết, with a wish, a seal or a lotus, and an optional amount.
+     Red paper in both themes. Sizes follow the envelope's width (cqi):
+     <article class="vui-li-xi" aria-label="Bao lì xì: Chúc mừng năm mới">
+       <div class="vui-li-xi-paper">
+         <div class="vui-li-xi-mark"><span class="vui-seal" data-size="lg" aria-hidden="true"><span><span>Tết</span></span></span></div>
+         <p class="vui-li-xi-greeting">Chúc mừng năm mới</p>
+         <p class="vui-li-xi-amount">100.000 ₫</p>
+         <p class="vui-li-xi-from">Bà ngoại</p>
+       </div>
+     </article>
+     The mark sits where the flap is closed; the seal and the lotus turn gold on the red paper. */
+  .vui-li-xi {
+    --vui-li-xi-ground: var(--vui-color-son-600);
+    --vui-li-xi-flap: var(--vui-color-son-700);
+    --vui-li-xi-ink: var(--vui-color-son-50);
+    --vui-li-xi-gold: var(--vui-color-vang-300);
+    container-type: inline-size;
+    display: block;
+    inline-size: 100%;
+    max-inline-size: 15rem;
+  }
+  .vui-li-xi-paper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5cqi;
+    box-sizing: border-box;
+    min-block-size: 160cqi;
+    padding: 23cqi 11cqi 12cqi;
+    border-radius: var(--vui-mai-radius-lg);
+    /* The gold rule printed round the front */
+    outline: 1px solid var(--vui-li-xi-gold);
+    outline-offset: -4cqi;
+    /* The flap: folded over the front, its edge printed in gold */
+    background:
+      radial-gradient(
+        ellipse 66cqi 48cqi at 50% 0,
+        var(--vui-li-xi-flap) 97.6%,
+        var(--vui-li-xi-gold) 98.2% 99.6%,
+        transparent
+      )
+      var(--vui-li-xi-ground);
+    box-shadow: var(--vui-shadow-sm);
+    color: var(--vui-li-xi-ink);
+    text-align: center;
+  }
+  .vui-li-xi-mark {
+    /* What the seal and the lotus read: gold leaf instead of red ink */
+    --vui-color-primary-default: var(--vui-li-xi-gold);
+    --vui-color-primary-on: var(--vui-color-son-800);
+    --vui-lotus-ink: var(--vui-li-xi-gold);
+    display: grid;
+    flex: none;
+    place-items: center;
+    block-size: 48cqi;
+  }
+  .vui-li-xi-mark > .vui-lotus {
+    --vui-lotus-ground: var(--vui-li-xi-flap);
+    inline-size: 48cqi;
+  }
+  .vui-li-xi-mark > .vui-seal {
+    inline-size: 34cqi;
+    block-size: 34cqi;
+    padding: 2cqi;
+    font-size: 11cqi;
+  }
+  .vui-li-xi-greeting,
+  .vui-li-xi-amount,
+  .vui-li-xi-from {
+    margin: 0;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+  }
+  .vui-li-xi-greeting {
+    margin-block: auto;
+    font-family: var(--vui-font-family-display);
+    font-size: max(var(--vui-font-size-body), 11cqi);
+    font-weight: var(--vui-font-weight-bold);
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+  .vui-li-xi-amount {
+    padding: 1.5cqi 5cqi;
+    border-radius: var(--vui-mai-radius-sm);
+    background: var(--vui-li-xi-ink);
+    color: var(--vui-li-xi-flap);
+    font-size: max(var(--vui-font-size-small), 7.5cqi);
+    font-weight: var(--vui-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.35;
+  }
+  .vui-li-xi-from {
+    font-size: max(var(--vui-font-size-small), 6.5cqi);
+    line-height: 1.4;
+  }
+  @media print {
+    .vui-li-xi-paper {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+  @media (forced-colors: active) {
+    .vui-li-xi-paper,
+    .vui-li-xi-amount {
+      border: 1px solid CanvasText;
+    }
+    .vui-li-xi-paper {
+      outline: none;
+    }
+  }

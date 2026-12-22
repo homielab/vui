@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cau-doi",
+  "title": "Câu đối",
+  "description": "Two parallel lines in Vietnamese on red paper, one word under another, with an optional board (hoành phi) across the top; read aloud as two sentences.",
+  "registryDependencies": [
+    "@vui/vui-lib"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/cau-doi.tsx",
+      "content": "import type { ComponentProps } from 'react'\n\nimport { cx } from '@/registry/vui/lib/vui'\n\nexport interface CauDoiProps extends Omit<ComponentProps<'div'>, 'children'> {\n  /** The two parallel lines, the opening one first: ['Thịt mỡ, dưa hành, câu đối đỏ', 'Cây nêu, tràng pháo, bánh chưng xanh']. */\n  lines: [string, string]\n  /** Hoành phi: a few words on the board across the top. */\n  top?: string\n  /** Hang the opening line on the right, as with lines in Hán or Nôm script. */\n  rightFirst?: boolean\n  /** Accessible name of the pair. */\n  label?: string\n}\n\n/** Câu đối: two parallel lines on red paper, set one word under another and read as two sentences. */\nexport function CauDoi({ lines, top, rightFirst, label = 'Câu đối', className, ...props }: CauDoiProps) {\n  return (\n    <div role='group' aria-label={label} className={cx('vui-cau-doi', className)} data-right-first={rightFirst ? '' : undefined} {...props}>\n      {top ? <p className='vui-cau-doi-top'>{top}</p> : null}\n      <p className='vui-cau-doi-line'>{lines[0]}</p>\n      <p className='vui-cau-doi-line'>{lines[1]}</p>\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

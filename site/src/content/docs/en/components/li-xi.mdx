@@ -1,0 +1,64 @@
+---
+title: "Lì xì"
+description: "The red envelope of Tết: a folded flap, a lotus or a seal, a wish, and the amount and the giver's name if you want them."
+---
+
+import OriginPhoto from '../../../../components/OriginPhoto.astro'
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+import ReactDemo from '../../../../components/ReactDemo.astro'
+import LiXiDemo from '../../../../demos/en/li-xi.tsx'
+import { liXiMarkup } from '../../../../tet-example.tsx'
+
+On the first morning of Tết, children fold their arms and wish their grandparents a good year, and a red envelope comes out of a pocket. In the North people say mừng tuổi, "to greet a new year of age"; in the South, lì xì, a word usually explained as the Cantonese reading of 利市, "profit" or "good luck". The note inside is often a new one, and children are told not to open the envelope in front of the giver: what counts is the wish and the red paper.
+
+<OriginPhoto
+  src='/origins/li-xi.webp'
+  width={720}
+  height={960}
+  maxWidth='18rem'
+  alt='A red envelope with a gold border and a picture of the God of Wealth, hanging in yellow apricot blossom beside a string of ornaments'
+  credit='Photo: Phan Ba, CC BY-SA 3.0, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:LiXi.jpg'
+/>
+
+The component keeps the upright envelope, the red paper, the printed gold border and the wish on the front. What is stylised: real envelopes are usually covered in pictures (the God of Wealth, the animal of the year, apricot blossom), while here one lotus or one seal sits where the flap folds down. A real envelope also hides the amount inside; the amount line is for interfaces that need to say it, and is left out by default. The corners are the eave corners of the [communal house](/en/origins/#the-communal-house-roof-becomes-the-component-shape).
+
+<ReactDemo name="li-xi">
+  <LiXiDemo client:visible />
+</ReactDemo>
+
+## Plain HTML
+
+With a seal:
+
+<Preview code={liXiMarkup({ greeting: 'Hay ăn chóng lớn', mark: 'seal', from: 'Bà ngoại', label: 'Red envelope' })} />
+
+With a lotus and an amount:
+
+<Preview code={liXiMarkup({ greeting: 'Happy New Year', amount: 100000, label: 'Red envelope' })} />
+
+## Guidelines
+
+- The `aria-label` of the `<article>` is the word for the envelope and the wish. The wish, the amount and the giver's name stay ordinary text that can be read and copied. The lotus and the seal are decoration, hidden from screen readers.
+- The paper is red and the print gold in both themes, as on a real envelope. Change them with `--vui-li-xi-ground`, `--vui-li-xi-flap`, `--vui-li-xi-ink` and `--vui-li-xi-gold`; keep text at 4.5:1 or more on its background.
+- Every size follows the envelope's width (`cqi`), at most 15rem; set `max-inline-size` to change it. A long wish makes the envelope taller, never cut.
+- Use it for wishes at Tết. A voucher or an amount to pay belongs in a [Card](/en/components/card/) or a [Stat](/en/components/stat/).
+
+## React
+
+```tsx
+import { LiXi } from '@/components/ui/li-xi'
+
+<LiXi greeting='Happy New Year' label='Red envelope' />
+<LiXi greeting='Hay ăn chóng lớn' mark='seal' seal={['Đinh', 'Mùi']} from='Bà ngoại' />
+<LiXi greeting='Chúc mừng năm mới' amount={100000} />
+```
+
+The amount is written by `tien()` from [Vietnamese text](/en/vietnamese-text/): `100.000 ₫`. Take the can chi name of a year from `lunarYearName(year)` in `@/lib/lunar` instead of typing it.
+
+Install: `npx shadcn add @vui/li-xi`. See [React](/en/react/).
+
+Want to send someone a greeting right now? Use the [Tết card maker](/en/tools/tet-card/).
+
+<PropsTable name="li-xi" lang="en" />

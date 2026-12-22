@@ -1,0 +1,61 @@
+---
+title: "Câu đối"
+description: "Two parallel lines of Vietnamese on red paper, one word under another, with an optional board across the top; screen readers read two whole sentences."
+---
+
+import OriginPhoto from '../../../../components/OriginPhoto.astro'
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+import ReactDemo from '../../../../components/ReactDemo.astro'
+import CauDoiDemo from '../../../../demos/en/cau-doi.tsx'
+import { cauDoiMarkup } from '../../../../tet-example.tsx'
+
+"Thịt mỡ, dưa hành, câu đối đỏ / Cây nêu, tràng pháo, bánh chưng xanh": fat pork, pickled onions, red parallel lines; the Tết pole, strings of firecrackers, green bánh chưng. The two lines name six things of an old Tết and are a câu đối themselves: seven words against seven, food against food, "red" against "green". In the days before Tết, scholars spread mats on the pavement, ground their ink and wrote on red paper for people to paste by the door or hang on either side of the family altar.
+
+<OriginPhoto
+  src='/origins/cau-doi.webp'
+  width={960}
+  height={660}
+  alt='A scholar on a mat writes large characters with a brush on a long sheet of paper, one man grinding ink beside him and a boy watching'
+  credit='Photo: author unknown, 1920s, public domain, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:%C3%94ng_%C4%91%E1%BB%93_vi%E1%BA%BFt_c%C3%A2u_%C4%91%E1%BB%91i_t%E1%BA%BFt.jpg'
+/>
+
+The component keeps the red paper, the two matching strips and the writing from top to bottom. What is stylised: the scholar in the photo writes Chinese characters in black ink; here the words are in the modern Vietnamese alphabet, one to a row, in gold as on the câu đối printed today, set in Alegreya rather than an imitation of brush strokes. The corners are the eave corners of the [communal house](/en/origins/#the-communal-house-roof-becomes-the-component-shape).
+
+<ReactDemo name="cau-doi">
+  <CauDoiDemo client:visible />
+</ReactDemo>
+
+## Plain HTML
+
+<Preview code={cauDoiMarkup({ label: 'Parallel lines for Tết', lines: ['Thịt mỡ, dưa hành, câu đối đỏ', 'Cây nêu, tràng pháo, bánh chưng xanh'] })} />
+
+### A board on top, the first line on the right
+
+Hoành phi is the board hung across the top. Hán and Nôm script run from right to left, so the first line hangs on the right; add `data-right-first` to hang it that way. The Vietnamese alphabet runs from left to right, so by default the first line is on the left.
+
+<Preview code={cauDoiMarkup({ label: 'Parallel lines for Tết', top: 'Cung chúc tân xuân', lines: ['Tuế tuế bình an nhật', 'Niên niên như ý xuân'], rightFirst: true })} />
+
+## Guidelines
+
+- Each line is one `<p>` with the whole sentence; CSS alone puts every word on its own row. Screen readers read two sentences, and find-in-page and copying give whole sentences too. Do not wrap each word in an element of its own.
+- In the source, the first line always comes first, even when `data-right-first` hangs it on the right.
+- Both lines have the same number of words, matching word for word. The first usually ends on a sharp tone (sắc, hỏi, ngã, nặng), the second on a level one (ngang, huyền): "đỏ", "xanh".
+- Type follows the width of the box and never goes below 18px; the lines stay side by side even in a box 200px wide. Four to nine words a line look best.
+- Red paper and gold ink are the same in both themes. Change them with `--vui-cau-doi-paper`, `--vui-cau-doi-ink` and `--vui-cau-doi-edge`.
+
+## React
+
+```tsx
+import { CauDoi } from '@/components/ui/cau-doi'
+
+<CauDoi lines={['Thịt mỡ, dưa hành, câu đối đỏ', 'Cây nêu, tràng pháo, bánh chưng xanh']} label='Parallel lines' />
+<CauDoi top='Cung chúc tân xuân' lines={[first, second]} rightFirst />
+```
+
+Install: `npx shadcn add @vui/cau-doi`. See [React](/en/react/).
+
+Want the lines on a card? Use the [Tết card maker](/en/tools/tet-card/).
+
+<PropsTable name="cau-doi" lang="en" />
