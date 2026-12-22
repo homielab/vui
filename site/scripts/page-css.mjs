@@ -94,6 +94,19 @@ const walk = (dir) => {
 }
 walk(dist)
 
+// Every stylesheet goes in <head>, so the page first paints with all its styles.
+// Expressive Code links its own next to the first code block, in <body>: what
+// is above it would paint before the styles arrive.
+const STYLESHEET = /<link rel="stylesheet" href="\/_astro\/[^>]*>/g
+const headStyles = (page, html, link) => {
+  const at = html.indexOf('</head>')
+  if (at < 0) throw new Error(`page-css: no </head> in ${page}`)
+  const head = html.slice(0, at)
+  const body = html.slice(at)
+  const moved = [...new Set(body.match(STYLESHEET))].filter((l) => !head.includes(l))
+  return head + moved.join('') + link + body.replace(STYLESHEET, '')
+}
+
 const written = new Map()
 let total = 0
 for (const page of pages) {
@@ -103,7 +116,10 @@ for (const page of pages) {
   const seen = new Set()
   for (const url of urls) for (const n of scriptClasses(url, seen)) names.add(n)
   const used = filesFor(names)
-  if (used.length === 0) continue
+  if (used.length === 0) {
+    writeFileSync(page, headStyles(page, html, ''))
+    continue
+  }
   const key = used.join(' ')
   if (!written.has(key)) {
     // Each file's CSS is already wrapped in @layer vui.components
@@ -113,10 +129,7 @@ for (const page of pages) {
     written.set(key, file)
   }
   const link = `<link rel="stylesheet" href="/_astro/${written.get(key)}">`
-  const at = html.lastIndexOf('<link rel="stylesheet"')
-  const end = html.indexOf('>', at) + 1
-  if (at < 0) throw new Error(`page-css: no stylesheet link in ${page}`)
-  writeFileSync(page, html.slice(0, end) + link + html.slice(end))
+  writeFileSync(page, headStyles(page, html, link))
   total += used.length
 }
 console.log(`page-css: ${pages.length} pages, ${written.size} stylesheets, ${(total / pages.length).toFixed(1)} component files per page on average`)

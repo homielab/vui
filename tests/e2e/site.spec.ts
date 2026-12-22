@@ -358,3 +358,11 @@ test('the theme builder CSS matches its preview', async ({ page }) => {
   }
   expect(preview.light[0]).not.toBe(preview.dark[0])
 })
+
+// A stylesheet in <body> lets the page paint unstyled first, then jump
+test('every stylesheet of a page with code blocks is in the head', async ({ page }) => {
+  await page.goto('/components/button/')
+  await expect(page.locator('head link[rel="stylesheet"][href*="/_astro/vui."]')).toHaveCount(1)
+  await expect(page.locator('head link[rel="stylesheet"][href*="/_astro/ec."]')).toHaveCount(1)
+  await expect(page.locator('body link[rel="stylesheet"]')).toHaveCount(0)
+})
