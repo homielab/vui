@@ -3,6 +3,8 @@
 import { Combobox as BaseCombobox } from '@base-ui/react/combobox'
 import { useId, type ReactNode } from 'react'
 
+import { useVuiLocale } from '@/registry/vui/lib/locale'
+import { comboboxText } from '@/registry/vui/lib/messages'
 import { khongDau, timKhongDau } from '@/registry/vui/lib/vi'
 import { cx } from '@/registry/vui/lib/vui'
 
@@ -38,7 +40,7 @@ export type ComboboxProps<Multiple extends boolean | undefined = false> = Omit<
   loading?: boolean
   /** Custom matching; the default ignores case and Vietnamese marks. */
   filter?: (item: ComboboxItem, query: string) => boolean
-  /** Words read out or shown; Vietnamese by default. */
+  /** Words read out or shown; Vietnamese by default, English under `<VuiProvider locale='en'>`. */
   labels?: {
     empty?: ReactNode
     loading?: ReactNode
@@ -81,12 +83,13 @@ export function Combobox<Multiple extends boolean | undefined = false>({
   'aria-describedby': describedBy,
   ...props
 }: ComboboxProps<Multiple>) {
+  const words = comboboxText[useVuiLocale() ?? 'vi']
   const {
-    empty = 'Không tìm thấy mục nào',
-    loading: loadingText = 'Đang tải…',
-    clear = 'Xoá lựa chọn',
-    open = 'Mở danh sách',
-    remove = (name: string) => `Bỏ ${name}`
+    empty = words.empty,
+    loading: loadingText = words.loading,
+    clear = words.clear,
+    open = words.open,
+    remove = words.remove
   } = labels
   const autoId = useId()
   const inputId = id ?? autoId

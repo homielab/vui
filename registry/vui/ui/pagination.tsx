@@ -3,6 +3,8 @@
 import { useRender } from '@base-ui/react/use-render'
 import type { ComponentProps, ReactElement, ReactNode } from 'react'
 
+import { useVuiLocale } from '@/registry/vui/lib/locale'
+import { paginationText } from '@/registry/vui/lib/messages'
 import { cx } from '@/registry/vui/lib/vui'
 
 /** What a page link is given. */
@@ -47,7 +49,8 @@ export function pageRange(page: number, total: number, siblings = 1): (number | 
 
 /** Moves through long lists one page at a time. Prefer filters and search when people look for one thing. */
 export function Pagination({ page, total, href, siblings = 1, labels = {}, className, render, ...props }: PaginationProps) {
-  const { nav = 'Phân trang', previous = 'Trước', next = 'Sau', page: pageLabel = (n) => `Trang ${n}` } = labels
+  const words = paginationText[useVuiLocale() ?? 'vi']
+  const { nav = words.nav, previous = words.previous, next = words.next, page: pageLabel = words.page } = labels
   const last = Number.isFinite(total) ? Math.floor(total) : 0
   if (last < 1) return null
   const current = Math.min(Math.max(Number.isFinite(page) ? Math.floor(page) : 1, 1), last)

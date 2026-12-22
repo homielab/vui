@@ -55,7 +55,7 @@ import { Textarea } from '@/components/ui/textarea'
 ```
 
 - Bộ đếm chạy cả khi không kiểm soát (`defaultValue` hoặc để trống) lẫn có kiểm soát (`value`). Vì đếm trong lúc gõ nên đây là client component.
-- `remainingLabel={(n) => …}` đổi câu báo cho trình đọc màn hình (`n` âm khi vượt giới hạn).
+- `remainingLabel={(n) => …}` đổi câu báo cho trình đọc màn hình (`n` âm khi vượt giới hạn); mặc định tiếng Việt, tiếng Anh trong [`VuiProvider`](/react/#ngôn-ngữ).
 - Props của `<textarea>` (kể cả `ref`, `className`) tới thẳng ô nhập; `fieldClassName` cho khung ngoài.
 
 `size='lg'` cho ô chữ 17px, đi cùng Input cỡ lớn.

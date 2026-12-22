@@ -1,6 +1,8 @@
 'use client'
 
 import { type ComponentProps, type KeyboardEvent, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+
+import { useVuiLocale } from '@/lib/locale'
 import { holidays as vietnamHolidays, lunarMonthName, lunarYearName, toLunar, type LunarDate } from '@/lib/lunar'
 import { cx } from '@/lib/vui'
 
@@ -45,7 +47,7 @@ type RangeProps = {
 
 export type CalendarProps = Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange' | 'children'> &
   (SingleProps | RangeProps) & {
-    /** Language of month and weekday names and of the spoken dates; 'vi' (default) or 'en'. */
+    /** Language of month and weekday names and of the spoken dates; 'vi' (default) or 'en'. Left out: the VuiProvider's. */
     locale?: string
     /** Show the lunar day under each day, and the lunar months and can chi year under the title. */
     lunar?: boolean
@@ -148,7 +150,7 @@ export function Calendar(props: CalendarProps) {
     value,
     defaultValue,
     onValueChange,
-    locale = 'vi',
+    locale: ownLocale,
     lunar = false,
     min,
     max,
@@ -162,6 +164,8 @@ export function Calendar(props: CalendarProps) {
     className,
     ...rest
   } = props
+  const provided = useVuiLocale()
+  const locale = ownLocale ?? provided ?? 'vi'
   const vi = locale.toLowerCase().startsWith('vi')
   const words = { ...(vi ? WORDS.vi : WORDS.en), ...labels }
   const titleId = `${useId()}-title`

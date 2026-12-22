@@ -101,8 +101,8 @@ import { NumberField } from '@/components/ui/number-field'
 ```
 
 - Built on Base UI's Number Field: holding a button repeats, ↑ ↓ step by `step`, Shift + ↑ ↓ by `largeStep` (10), Home / End go to `min` / `max`; the value never passes `min` / `max`.
-- Numbers are written for `locale`, `'vi-VN'` by default: `1.250,5` (a dot between thousands, a comma for decimals). `format` takes `Intl.NumberFormat` options (currency, percent, unit).
-- `size='lg'` for the 48px field. `label`, `hint`, `error` as on Input; `value` / `defaultValue` / `onValueChange(value)` (a number, or `null` when empty); `labels={{ decrement, increment }}` rename the two buttons (Vietnamese by default); `className` for the input, `fieldClassName` for the wrapper.
+- Numbers are written for `locale`, `'vi-VN'` by default (`'en-US'` under an English [`VuiProvider`](/en/react/#language)): `1.250,5` (a dot between thousands, a comma for decimals). `format` takes `Intl.NumberFormat` options (currency, percent, unit).
+- `size='lg'` for the 48px field. `label`, `hint`, `error` as on Input; `value` / `defaultValue` / `onValueChange(value)` (a number, or `null` when empty); `labels={{ decrement, increment }}` rename the two buttons (Vietnamese by default, English under [`VuiProvider`](/en/react/#language)); `className` for the input, `fieldClassName` for the wrapper.
 
 Install: `npx shadcn add @vui/number-field`. See [React](/en/react/).
 

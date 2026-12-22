@@ -207,7 +207,7 @@ const rows = sortBy(guests, sort) // you sort
 - `selected` + `onSelectedChange` (an array of ids), `rowIds` (ids of the rows on screen, for select all); `TableSelectAll` in the header, `TableRow rowId` + `TableSelectCell label` in each row.
 - `sticky="header" | "column" | "both"`, `maxHeight` (24rem by default).
 - `loading` marks the table busy and tells screen readers; show `TableLoadingRows columns={n}` meanwhile. No rows: `TableEmpty colSpan={n}` holding an `EmptyState`.
-- `labels` changes the hidden text (`loading`, `ascending`, `descending`, `selectAll`); Vietnamese by default.
+- `labels` changes the hidden text (`loading`, `ascending`, `descending`, `selectAll`); Vietnamese by default, English under [`VuiProvider`](/en/react/#language).
 
 Install: `npx shadcn add @vui/table`. See [React](/en/react/).
 

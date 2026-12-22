@@ -2,6 +2,8 @@
 
 import { createContext, useContext, useEffect, useId, useMemo, useRef, useState, type ComponentProps, type ReactNode } from 'react'
 
+import { useVuiLocale } from '@/registry/vui/lib/locale'
+import { tableText } from '@/registry/vui/lib/messages'
 import { cx, mergeRefs } from '@/registry/vui/lib/vui'
 
 export type TableSortDirection = 'ascending' | 'descending'
@@ -17,13 +19,6 @@ export interface TableLabels {
   selectAll?: string
 }
 
-const LABELS: Required<TableLabels> = {
-  loading: 'Đang tải dữ liệu',
-  ascending: 'tăng dần',
-  descending: 'giảm dần',
-  selectAll: 'Chọn tất cả'
-}
-
 interface TableState {
   sort?: TableSort
   onSortChange?: (sort: TableSort) => void
@@ -33,7 +28,7 @@ interface TableState {
   labels: Required<TableLabels>
 }
 
-const TableContext = createContext<TableState>({ selected: [], rowIds: [], labels: LABELS })
+const TableContext = createContext<TableState>({ selected: [], rowIds: [], labels: tableText.vi })
 const RowContext = createContext<string | undefined>(undefined)
 
 export interface TableProps extends ComponentProps<'table'> {
@@ -66,7 +61,7 @@ export interface TableProps extends ComponentProps<'table'> {
 /** Rows of data to compare. Put data-align="end" on number cells (th and td), th scope="row" on the first cell of a row. */
 export function Table({
   caption,
-  label = 'Bảng',
+  label,
   density = 'normal',
   className,
   wrapClassName,
@@ -99,14 +94,15 @@ export function Table({
   }, [])
   const { ref: wrapRef, className: wrapPropsClassName, style: wrapStyle, ...rest } = wrapProps ?? {}
   const refs = useMemo(() => mergeRefs(frame, wrapRef), [wrapRef])
-  const text = { ...LABELS, ...labels }
+  const words = tableText[useVuiLocale() ?? 'vi']
+  const text = { ...words, ...labels }
   const stuck = sticky === 'both' ? 'header column' : sticky
   return (
     <TableContext.Provider value={{ sort, onSortChange, selected, onSelectedChange, rowIds, labels: text }}>
       <div
         role='region'
         aria-labelledby={caption ? captionId : undefined}
-        aria-label={caption ? undefined : label}
+        aria-label={caption ? undefined : (label ?? words.label)}
         tabIndex={scrolls ? 0 : undefined}
         {...rest}
         style={maxHeight ? ({ '--vui-table-max': maxHeight, ...wrapStyle } as ComponentProps<'div'>['style']) : wrapStyle}

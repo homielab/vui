@@ -38,8 +38,9 @@ export default defineConfig({
       alias: [
         ...vuiAlias,
         // The React demos (src/demos) import as an app would after `shadcn add`;
-        // both paths lead to the registry's own files.
+        // all paths lead to the registry's own files.
         { find: /^@\/components\/ui\//, replacement: fileURLToPath(new URL('registry/vui/ui/', root)) },
+        { find: /^@\/lib\//, replacement: fileURLToPath(new URL('registry/vui/lib/', root)) },
         { find: /^@\/components\/(?!ui\/)/, replacement: fileURLToPath(new URL('registry/vui/blocks/', root)) },
         { find: /^@\/registry\//, replacement: fileURLToPath(new URL('registry/', root)) }
       ],

@@ -118,7 +118,7 @@ import { AddressSelect } from '@/components/ui/address-select'
 - Bàn phím và trình đọc màn hình như [Combobox](/components/combobox/): ↓ ↑ đi trong danh sách, Enter chọn, Esc đóng. Trong lúc tải, danh sách ghi "Đang tải…" và được đọc lên.
 - `required` đánh dấu cả hai ô; `error` là lỗi của cả địa chỉ (thay `hint`, được đọc lên khi xuất hiện); `provinceError`, `wardError` là lỗi của từng ô. `disabled`, `size='lg'` áp cho cả hai.
 - `provinces`: giới hạn danh sách tỉnh, ví dụ chỉ những nơi có giao hàng: `provinces={PROVINCES.filter((p) => ['01', '79'].includes(p.code))}`.
-- `labels={{ province, ward, provincePlaceholder, wardPlaceholder, provinceFirst, loading, empty, loadError, retry, clear, open }}` để đổi chữ, ví dụ sang tiếng Anh.
+- `labels={{ province, ward, provincePlaceholder, wardPlaceholder, provinceFirst, loading, empty, loadError, retry, clear, open }}` để đổi chữ; mặc định tiếng Việt, tiếng Anh trong [`VuiProvider`](/react/#ngôn-ngữ).
 
 ### Tự cấp dữ liệu
 

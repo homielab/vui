@@ -3,6 +3,8 @@
 import { NumberField as BaseNumberField } from '@base-ui/react/number-field'
 import { useId, type ComponentProps, type ReactNode } from 'react'
 
+import { useVuiLocale } from '@/registry/vui/lib/locale'
+import { numberFieldText } from '@/registry/vui/lib/messages'
 import { quietChecks, useNativeError } from '@/registry/vui/lib/use-validity'
 import { cx } from '@/registry/vui/lib/vui'
 
@@ -28,7 +30,7 @@ export interface NumberFieldProps extends Omit<RootProps, 'className' | 'style' 
 /**
  * A number with a button to lower it and one to raise it. The arrow keys step by `step`
  * (Shift: `largeStep`), holding a button repeats, and the value never passes `min` / `max`.
- * Numbers are written the Vietnamese way (1.250,5) unless `locale` says otherwise.
+ * Numbers are written the Vietnamese way (1.250,5) unless `locale` or a VuiProvider says otherwise.
  */
 export function NumberField({
   label,
@@ -41,12 +43,14 @@ export function NumberField({
   fieldClassName,
   id,
   required,
-  locale = 'vi-VN',
+  locale,
   onValueChange,
   'aria-describedby': describedBy,
   ...props
 }: NumberFieldProps) {
-  const { decrement = 'Giảm', increment = 'Tăng' } = labels
+  const provided = useVuiLocale() ?? 'vi'
+  const words = numberFieldText[provided]
+  const { decrement = words.decrement, increment = words.increment } = labels
   const autoId = useId()
   const inputId = id ?? autoId
   const native = useNativeError(error)
@@ -70,7 +74,7 @@ export function NumberField({
       <BaseNumberField.Root
         id={inputId}
         required={required}
-        locale={locale}
+        locale={locale ?? (provided === 'en' ? 'en-US' : 'vi-VN')}
         {...props}
         onValueChange={(value, details) => {
           native.clear()

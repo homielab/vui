@@ -39,6 +39,28 @@ They need React 19 or later (`ref` is a plain prop, no `forwardRef`). They follo
 
 The docs site serves the components of the latest release. To pin one, point the URL at its tag: `https://raw.githubusercontent.com/homielab/vui/<tag>/site/public/r/{name}.json`.
 
+## Language
+
+The words components write or read out by themselves (button names, error messages, text for screen readers) are Vietnamese. Put `VuiProvider` once around your app to have them in English:
+
+```tsx
+import { VuiProvider } from '@/lib/locale'
+
+<VuiProvider locale='en'>
+  <App />
+</VuiProvider>
+```
+
+- It covers Calendar, DatePicker, Combobox, AddressSelect, NumberField, CurrencyInput, OtpInput, FileInput, Rating, PhoneInput, CccdInput, Textarea, Pagination, Table and the error messages of form fields. The other components take their words from props for now.
+- Dates and numbers follow it too: DatePicker reads `mm/dd/yyyy` and NumberField writes `1,250.5`. Pass `locale` to one component to choose another order, such as `locale='en-GB'` for `dd/mm/yyyy`.
+- `labels`, `locale` and the other props of a component always win over the provider.
+- Vietnamese things stay Vietnamese: the names of lunar years, place names, holidays such as Tết, amounts in words.
+- With no provider, form error messages still follow the nearest `lang` on the page.
+- `VuiProvider` is a client component, so it can sit in a Next.js root layout. In Astro each island is a React tree of its own: put the provider inside the island.
+- `useVuiLocale()` gives your own components the provider's language, or `null` when there is none.
+
+It is installed with the components that use it; its registry item is `@vui/locale`.
+
 ## Example
 
 ```tsx

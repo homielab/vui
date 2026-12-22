@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ChangeEvent, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react'
 
+import { useVuiLocale } from '@/registry/vui/lib/locale'
 import { docSoTienVND, parseVND } from '@/registry/vui/lib/vnd'
 import { cx, deleteOverSeparator, mergeRefs, onFormReset } from '@/registry/vui/lib/vui'
 
@@ -66,6 +67,7 @@ export function CurrencyInput({
 }: CurrencyInputProps) {
   const autoId = useId()
   const inputId = id ?? autoId
+  const provided = useVuiLocale()
   const wordsId = `${inputId}-words`
   const noteId = error || hint ? `${inputId}-note` : undefined
   const [own, setOwn] = useState<number | null>(() => whole(defaultValue))
@@ -150,7 +152,8 @@ export function CurrencyInput({
       </div>
       {name && <input type='hidden' name={name} value={amount ?? ''} disabled={disabled} />}
       {words !== false && (
-        <div id={wordsId} className='vui-currency-words'>
+        // The default words stay Vietnamese, as a bank reads them: say so on an English page
+        <div id={wordsId} className='vui-currency-words' lang={provided === 'en' && words === docSoTienVND ? 'vi' : undefined}>
           {amount !== null && words(amount)}
         </div>
       )}

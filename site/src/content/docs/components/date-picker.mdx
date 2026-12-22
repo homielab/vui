@@ -88,7 +88,7 @@ import { DatePicker } from '@/components/ui/date-picker'
 - `value` / `defaultValue` / `onValueChange`: `Date` hoặc `null` (xoá); với `mode='range'` là `{ start, end }` như Calendar, gõ ngày sau trước ngày đầu thì hai đầu đổi chỗ.
 - Form: `name` gửi `yyyy-mm-dd`; khoảng ngày dùng `startName` và `endName`.
 - `min`, `max`, `isDateDisabled`, `lunar` như Calendar; `required`, `disabled`, `readOnly`, `placeholder`.
-- `label`, `hint`, `error` như Input; `labels={{ open, clear, calendar, start, end, invalid, tooEarly, tooLate, unavailable, startMissing }}` để đổi chữ (mặc định tiếng Việt, locale khác là tiếng Anh); `calendarLabels` là `labels` của Calendar trong popover; `className` cho ô, `fieldClassName` cho khung ngoài.
+- `label`, `hint`, `error` như Input; `labels={{ open, clear, calendar, start, end, invalid, tooEarly, tooLate, unavailable, startMissing }}` để đổi chữ (mặc định tiếng Việt, locale khác là tiếng Anh; không truyền `locale` thì theo [`VuiProvider`](/react/#ngôn-ngữ)); `calendarLabels` là `labels` của Calendar trong popover; `className` cho ô, `fieldClassName` cho khung ngoài.
 - Dùng riêng được: `parseDate('17/02/2026')`, `formatDate(date)`, `toISODate(date)`, `datePattern()`.
 
 Cài: `npx shadcn add @vui/date-picker` (kèm `@vui/calendar`, `@vui/popover`). Xem [React](/react/).

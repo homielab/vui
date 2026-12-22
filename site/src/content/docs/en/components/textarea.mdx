@@ -55,7 +55,7 @@ import { Textarea } from '@/components/ui/textarea'
 ```
 
 - The count works uncontrolled (`defaultValue` or nothing) and controlled (`value`). It counts while you type, so this is a client component.
-- `remainingLabel={(n) => …}` changes what screen readers hear (`n` is negative past the limit); the default is Vietnamese.
+- `remainingLabel={(n) => …}` changes what screen readers hear (`n` is negative past the limit); the default is Vietnamese, English under [`VuiProvider`](/en/react/#language).
 - `<textarea>` props (`ref` and `className` too) go straight to the textarea; `fieldClassName` styles the wrapper.
 
 `size='lg'` for 17px text, to go with large Inputs.

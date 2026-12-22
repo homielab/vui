@@ -2,6 +2,8 @@
 
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ChangeEvent, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react'
 
+import { useVuiLocale } from '@/registry/vui/lib/locale'
+import { cccdText, phoneText } from '@/registry/vui/lib/messages'
 import { formatCCCD, formatPhoneVN, parseCCCD, parsePhoneVN, type CccdVN, type PhoneVN } from '@/registry/vui/lib/vn-id'
 import { cx, deleteOverSeparator, mergeRefs, onFormReset } from '@/registry/vui/lib/vui'
 
@@ -219,20 +221,19 @@ const cccd: Kind<CccdVN> = {
   input: { type: 'text', inputMode: 'numeric', autoComplete: 'off' }
 }
 
-const phoneReadback = (n: PhoneVN) => `${n.kind === 'mobile' ? 'Di động' : 'Máy bàn'} · ${formatPhoneVN(n.international)}`
-const cccdReadback = (n: CccdVN) => `${n.province} (mã ${n.provinceCode}) · ${n.sex} · sinh năm ${n.birthYear}`
-
 /**
  * A Vietnamese phone number: takes 0912 345 678 or +84 912 345 678 (dots, dashes and brackets
  * too), groups it as it is typed and reads it back under the field ("Di động · +84 912 345 678").
  * Not whole when the field is left: invalidMessage.
  */
-export function PhoneInput({
-  readback = phoneReadback,
-  invalidMessage = 'Số điện thoại gồm 10 số, bắt đầu bằng 03, 05, 07, 08 hoặc 09 (máy bàn: 11 số, bắt đầu bằng 02), hoặc viết +84.',
-  ...props
-}: PhoneInputProps) {
-  return <IdField kind={phone} readback={readback} invalidMessage={invalidMessage} {...props} />
+export function PhoneInput(props: PhoneInputProps) {
+  const words = phoneText[useVuiLocale() ?? 'vi']
+  const {
+    readback = (n: PhoneVN) => `${words[n.kind]} · ${formatPhoneVN(n.international)}`,
+    invalidMessage = words.invalid,
+    ...rest
+  } = props
+  return <IdField kind={phone} readback={readback} invalidMessage={invalidMessage} {...rest} />
 }
 
 /**
@@ -240,10 +241,12 @@ export function PhoneInput({
  * under the field ("Hà Nội (mã 001) · nam · sinh năm 1990") so a slip shows at once. The
  * province code and birth year are checked; nothing is sent anywhere.
  */
-export function CccdInput({
-  readback = cccdReadback,
-  invalidMessage = 'Số căn cước gồm 12 chữ số; ba số đầu là mã tỉnh nơi đăng ký khai sinh.',
-  ...props
-}: CccdInputProps) {
-  return <IdField kind={cccd} readback={readback} invalidMessage={invalidMessage} {...props} />
+export function CccdInput(props: CccdInputProps) {
+  const words = cccdText[useVuiLocale() ?? 'vi']
+  const {
+    readback = (n: CccdVN) => words.readback(n.province, n.provinceCode, n.sex, n.birthYear),
+    invalidMessage = words.invalid,
+    ...rest
+  } = props
+  return <IdField kind={cccd} readback={readback} invalidMessage={invalidMessage} {...rest} />
 }

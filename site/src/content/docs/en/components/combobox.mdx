@@ -103,7 +103,7 @@ const provinces = [
 - `items`: an array of `{ value, label, disabled? }`. `value` / `defaultValue` / `onValueChange` take one item (or `null`), or an array with `multiple`.
 - `multiple`: chosen items show as [Tag](/en/components/tag/)s in the frame, each with a remove button; Backspace at the start of the input removes the last one, ← walks into the tags.
 - `loading`: the list is being fetched, and the panel says "Đang tải…" instead of "Không tìm thấy mục nào"; both are read out. A failed fetch or a field error goes in `error`.
-- `size='lg'` for the 48px field. `label`, `hint`, `error` as on Input; `labels={{ empty, loading, clear, open, remove }}` change the words (Vietnamese by default); `className` for the input, `fieldClassName` for the wrapper.
+- `size='lg'` for the 48px field. `label`, `hint`, `error` as on Input; `labels={{ empty, loading, clear, open, remove }}` change the words (Vietnamese by default, English under [`VuiProvider`](/en/react/#language)); `className` for the input, `fieldClassName` for the wrapper.
 
 Install: `npx shadcn add @vui/combobox`. See [React](/en/react/).
 

@@ -88,7 +88,7 @@ import { DatePicker } from '@/components/ui/date-picker'
 - `value` / `defaultValue` / `onValueChange`: a `Date` or `null` (cleared); with `mode='range'` it is `{ start, end }` as in Calendar, and a second date before the first swaps the two ends.
 - Forms: `name` sends `yyyy-mm-dd`; a range uses `startName` and `endName`.
 - `min`, `max`, `isDateDisabled`, `lunar` as in Calendar; `required`, `disabled`, `readOnly`, `placeholder`.
-- `label`, `hint`, `error` as in Input; `labels={{ open, clear, calendar, start, end, invalid, tooEarly, tooLate, unavailable, startMissing }}` to change the words (Vietnamese by default, English for other locales); `calendarLabels` is the `labels` of the Calendar in the popover; `className` for the input, `fieldClassName` for the wrapper.
+- `label`, `hint`, `error` as in Input; `labels={{ open, clear, calendar, start, end, invalid, tooEarly, tooLate, unavailable, startMissing }}` to change the words (Vietnamese by default, English for other locales; without `locale` the component follows [`VuiProvider`](/en/react/#language)); `calendarLabels` is the `labels` of the Calendar in the popover; `className` for the input, `fieldClassName` for the wrapper.
 - Usable on their own: `parseDate('17/02/2026')`, `formatDate(date)`, `toISODate(date)`, `datePattern()`.
 
 Install: `npx shadcn add @vui/date-picker` (with `@vui/calendar`, `@vui/popover`). See [React](/en/react/).

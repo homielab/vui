@@ -99,8 +99,8 @@ import { NumberField } from '@/components/ui/number-field'
 ```
 
 - Dựng trên Number Field của Base UI: giữ nút để lặp, ↑ ↓ theo `step`, Shift + ↑ ↓ theo `largeStep` (10), Home / End tới `min` / `max`; không vượt được `min` / `max`.
-- Số hiện theo `locale`, mặc định `'vi-VN'`: `1.250,5` (chấm ngăn nghìn, phẩy thập phân). `format` nhận tuỳ chọn của `Intl.NumberFormat` (tiền, phần trăm, đơn vị).
-- `size='lg'` cho ô 48px. `label`, `hint`, `error` như Input; `value` / `defaultValue` / `onValueChange(value)` (số, hoặc `null` khi ô trống); `labels={{ decrement, increment }}` để đổi tên hai nút; `className` cho ô, `fieldClassName` cho khung ngoài.
+- Số hiện theo `locale`, mặc định `'vi-VN'` (`'en-US'` trong [`VuiProvider`](/react/#ngôn-ngữ) tiếng Anh): `1.250,5` (chấm ngăn nghìn, phẩy thập phân). `format` nhận tuỳ chọn của `Intl.NumberFormat` (tiền, phần trăm, đơn vị).
+- `size='lg'` cho ô 48px. `label`, `hint`, `error` như Input; `value` / `defaultValue` / `onValueChange(value)` (số, hoặc `null` khi ô trống); `labels={{ decrement, increment }}` để đổi tên hai nút (mặc định tiếng Việt, tiếng Anh trong [`VuiProvider`](/react/#ngôn-ngữ)); `className` cho ô, `fieldClassName` cho khung ngoài.
 
 Cài: `npx shadcn add @vui/number-field`. Xem [React](/react/).
 

@@ -224,7 +224,8 @@
       ],
       "registryDependencies": [
         "@vui/vui-lib",
-        "@vui/use-validity"
+        "@vui/use-validity",
+        "@vui/locale"
       ]
     },
     {
@@ -335,7 +336,8 @@
         }
       ],
       "registryDependencies": [
-        "@vui/vui-lib"
+        "@vui/vui-lib",
+        "@vui/locale"
       ]
     },
     {
@@ -354,7 +356,8 @@
       ],
       "registryDependencies": [
         "@vui/vui-lib",
-        "@vui/use-validity"
+        "@vui/use-validity",
+        "@vui/locale"
       ]
     },
     {
@@ -370,7 +373,8 @@
       ],
       "registryDependencies": [
         "@vui/vui-lib",
-        "@vui/vnd"
+        "@vui/vnd",
+        "@vui/locale"
       ]
     },
     {
@@ -402,7 +406,8 @@
       ],
       "registryDependencies": [
         "@vui/vui-lib",
-        "@vui/vn-id"
+        "@vui/vn-id",
+        "@vui/locale"
       ]
     },
     {
@@ -419,7 +424,8 @@
       "registryDependencies": [
         "@vui/vui-lib",
         "@vui/combobox",
-        "@vui/vn-address"
+        "@vui/vn-address",
+        "@vui/locale"
       ]
     },
     {
@@ -438,7 +444,8 @@
       ],
       "registryDependencies": [
         "@vui/vui-lib",
-        "@vui/vi"
+        "@vui/vi",
+        "@vui/locale"
       ]
     },
     {
@@ -473,7 +480,8 @@
       ],
       "registryDependencies": [
         "@vui/vui-lib",
-        "@vui/lunar"
+        "@vui/lunar",
+        "@vui/locale"
       ]
     },
     {
@@ -493,7 +501,8 @@
       "registryDependencies": [
         "@vui/vui-lib",
         "@vui/calendar",
-        "@vui/popover"
+        "@vui/popover",
+        "@vui/locale"
       ]
     },
     {
@@ -533,6 +542,22 @@
       ]
     },
     {
+      "name": "locale",
+      "type": "registry:lib",
+      "title": "Language of the components",
+      "description": "VuiProvider sets the language (vi or en) of the words the components write or read out, with the words themselves.",
+      "files": [
+        {
+          "path": "registry/vui/lib/locale.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/vui/lib/messages.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "use-validity",
       "type": "registry:lib",
       "title": "Form validation hook",
@@ -544,7 +569,8 @@
         }
       ],
       "registryDependencies": [
-        "@vui/vi"
+        "@vui/vi",
+        "@vui/locale"
       ]
     },
     {
@@ -1556,7 +1582,8 @@
         }
       ],
       "registryDependencies": [
-        "@vui/vui-lib"
+        "@vui/vui-lib",
+        "@vui/locale"
       ],
       "dependencies": [
         "@base-ui/react"
@@ -1574,7 +1601,8 @@
         }
       ],
       "registryDependencies": [
-        "@vui/vui-lib"
+        "@vui/vui-lib",
+        "@vui/locale"
       ]
     },
     {

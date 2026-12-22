@@ -1,4 +1,5 @@
 import { Combobox } from '@/components/ui/combobox'
+import { VuiProvider } from '@/lib/locale'
 
 const provinces = [
   { value: 'HN', label: 'Hà Nội' },
@@ -10,19 +11,13 @@ const provinces = [
   { value: 'CT', label: 'Cần Thơ' }
 ]
 
-const labels = {
-  empty: 'No matches',
-  loading: 'Loading…',
-  clear: 'Clear',
-  open: 'Show options',
-  remove: (name: string) => `Remove ${name}`
-}
-
 export default function ComboboxDemo() {
   return (
-    <div style={{ display: 'grid', gap: '1rem', maxInlineSize: '24rem' }}>
-      <Combobox label='Home town' name='home-town' items={provinces} placeholder='Type a province or city' hint='Try "da" or "ha noi".' labels={labels} />
-      <Combobox label='Where the family lives' items={provinces} multiple defaultValue={[provinces[0]]} labels={labels} />
-    </div>
+    <VuiProvider locale='en'>
+      <div style={{ display: 'grid', gap: '1rem', maxInlineSize: '24rem' }}>
+        <Combobox label='Home town' name='home-town' items={provinces} placeholder='Type a province or city' hint='Try "da" or "ha noi".' />
+        <Combobox label='Where the family lives' items={provinces} multiple defaultValue={[provinces[0]]} />
+      </div>
+    </VuiProvider>
   )
 }

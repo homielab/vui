@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode, type SyntheticEvent } from 'react'
 
+import { useVuiLocale, type VuiLocale } from '@/registry/vui/lib/locale'
 import { thongBaoLoi } from '@/registry/vui/lib/vi'
 
 type Validatable = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
@@ -14,8 +15,8 @@ function isValidatable(target: EventTarget | null): target is Validatable {
   )
 }
 
-function readMessage(el: Validatable): string {
-  const lang = el.closest('[lang]')?.getAttribute('lang')?.trim().toLowerCase().startsWith('en') ? 'en' : 'vi'
+function readMessage(el: Validatable, locale: VuiLocale | null): string {
+  const lang = locale ?? (el.closest('[lang]')?.getAttribute('lang')?.trim().toLowerCase().startsWith('en') ? 'en' : 'vi')
   const isInput = el instanceof HTMLInputElement
   const isText = isInput || el instanceof HTMLTextAreaElement
   return thongBaoLoi(el.validity, {
@@ -70,13 +71,15 @@ export function quietChecks(node: HTMLElement | null) {
 }
 
 /**
- * Replaces the browser's validation bubble with a Vietnamese (or English under lang="en")
- * message inside the field. The caller's `error` always wins; once shown, the message
- * updates as the user edits the field and clears when it becomes valid or the form resets.
+ * Replaces the browser's validation bubble with a Vietnamese message inside the field, or an
+ * English one: the VuiProvider's language, else that of the nearest `lang`. The caller's `error`
+ * always wins; once shown, the message updates as the user edits the field and clears when it
+ * becomes valid or the form resets.
  * `quietChecks` is the ref of an element around the field's controls (or the group's legend), so that a
  * checkValidity() call stays silent.
  */
 export function useNativeError(error?: ReactNode) {
+  const locale = useVuiLocale()
   const [native, setNative] = useState('')
   const resetCleanup = useRef<(() => void) | null>(null)
   useEffect(() => () => resetCleanup.current?.(), [])
@@ -85,7 +88,7 @@ export function useNativeError(error?: ReactNode) {
     const el = event.target
     if (!isValidatable(el) || asking) return
     event.preventDefault()
-    setNative(readMessage(el))
+    setNative(readMessage(el, locale))
     if (isFirstInvalid(el)) el.focus()
     if (el.form) {
       resetCleanup.current?.()
@@ -100,7 +103,7 @@ export function useNativeError(error?: ReactNode) {
     if (!native) return
     const el = event.target
     if (!isValidatable(el)) return
-    setNative(readMessage(el))
+    setNative(readMessage(el, locale))
   }
 
   const clear = () => {

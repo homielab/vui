@@ -101,7 +101,7 @@ const tinhThanh = [
 - `items`: mảng `{ value, label, disabled? }`. `value` / `defaultValue` / `onValueChange` nhận một mục (hoặc `null`), hay một mảng khi có `multiple`.
 - `multiple`: các mục đã chọn hiện thành [Tag](/components/tag/) trong khung, mỗi tag có nút bỏ; Backspace ở đầu ô xoá mục cuối, ← đi vào các tag.
 - `loading`: danh sách đang được tải, tấm thả xuống ghi "Đang tải…" thay cho "Không tìm thấy mục nào"; cả hai được đọc lên. Lỗi khi tải hay lỗi của ô đưa vào `error`.
-- `size='lg'` cho ô 48px. `label`, `hint`, `error` như Input; `labels={{ empty, loading, clear, open, remove }}` để đổi chữ; `className` cho ô, `fieldClassName` cho khung ngoài.
+- `size='lg'` cho ô 48px. `label`, `hint`, `error` như Input; `labels={{ empty, loading, clear, open, remove }}` để đổi chữ (mặc định tiếng Việt, tiếng Anh trong [`VuiProvider`](/react/#ngôn-ngữ)); `className` cho ô, `fieldClassName` cho khung ngoài.
 
 Cài: `npx shadcn add @vui/combobox`. Xem [React](/react/).
 

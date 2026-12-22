@@ -1,5 +1,7 @@
 import { useId, type ChangeEventHandler, type ComponentProps, type ReactNode } from 'react'
 
+import { LocaleSpan, LocaleText } from '@/registry/vui/lib/locale'
+import { ratingText } from '@/registry/vui/lib/messages'
 import { cx } from '@/registry/vui/lib/vui'
 
 export interface RatingProps extends Omit<ComponentProps<'fieldset'>, 'children' | 'defaultValue' | 'onChange'> {
@@ -16,14 +18,12 @@ export interface RatingProps extends Omit<ComponentProps<'fieldset'>, 'children'
   onChange?: ChangeEventHandler<HTMLInputElement>
   required?: boolean
   size?: 'sm' | 'md'
-  /** What each flower is read as; defaults to "3 trên 5". */
+  /** What each flower is read as; defaults to "3 trên 5" ("3 out of 5" in English). */
   itemLabel?: (value: number, max: number) => string
   hint?: ReactNode
   /** Replaces the hint, in danger colour with a warning mark, and is read out when it appears. */
   error?: ReactNode
 }
-
-const defaultLabel = (value: number, max: number) => `${value} trên ${max}`
 
 /**
  * A score from 1 to max as a radio group of hoa thị flowers: arrow keys pick, the form
@@ -39,7 +39,7 @@ export function Rating({
   onChange,
   required,
   size = 'md',
-  itemLabel = defaultLabel,
+  itemLabel,
   hint,
   error,
   className,
@@ -90,7 +90,9 @@ export function Rating({
                     : undefined
                 }
               />
-              <span className='vui-sr-only'>{itemLabel(score, max)}</span>
+              <span className='vui-sr-only'>
+                {itemLabel ? itemLabel(score, max) : <LocaleText vi={ratingText.vi.item(score, max)} en={ratingText.en.item(score, max)} />}
+              </span>
             </label>
           )
         })}
@@ -114,7 +116,7 @@ export interface RatingDisplayProps extends Omit<ComponentProps<'span'>, 'childr
   value: number
   max?: number
   size?: 'sm' | 'md'
-  /** Read by screen readers; defaults to "4 trên 5 điểm". */
+  /** Read by screen readers; defaults to "4 trên 5 điểm" ("Rated 4 out of 5" in English). */
   label?: string
 }
 
@@ -123,15 +125,15 @@ export function RatingDisplay({ value, max = 5, size = 'md', label, className, .
   // To the nearest half: 4.5 draws four flowers and a half, 4.8 rounds up to five, 4.2 down to four
   const halves = Math.round(value * 2)
   return (
-    <span
+    <LocaleSpan
       role='img'
-      aria-label={label ?? `${value} trên ${max} điểm`}
+      names={{ vi: label ?? ratingText.vi.score(value, max), en: label ?? ratingText.en.score(value, max) }}
       className={cx('vui-rating', className)}
       data-size={size === 'sm' ? 'sm' : undefined}
       {...props}>
       {Array.from({ length: max }, (_, index) => (
         <span key={index} className='vui-rating-item' data-on={index * 2 + 2 <= halves ? '' : index * 2 + 1 === halves ? 'half' : undefined} />
       ))}
-    </span>
+    </LocaleSpan>
   )
 }

@@ -129,7 +129,7 @@
      "name": "labels",
      "type": "{ province?: ReactNode ward?: ReactNode provincePlaceholder?: string wardPlaceholder?: string /** Under the ward field while no province is chosen. */ provinceFirst?: ReactNode loading?: ReactNode empty?: ReactNode loadError?: ReactNode retry?: ReactNode /** Names of the two small buttons in each field, for screen readers. */ clear?: string open?: string }",
      "required": false,
-     "description": "Words shown or read out; Vietnamese by default.",
+     "description": "Words shown or read out; Vietnamese by default, English under `<VuiProvider locale='en'>`.",
      "default": "{}"
     },
     {
@@ -446,7 +446,7 @@
      "name": "locale",
      "type": "string",
      "required": false,
-     "description": "Language of month and weekday names and of the spoken dates; 'vi' (default) or 'en'."
+     "description": "Language of month and weekday names and of the spoken dates; 'vi' (default) or 'en'. Left out: the VuiProvider's."
     },
     {
      "name": "lunar",
@@ -830,7 +830,7 @@
      "name": "labels",
      "type": "{ empty?: ReactNode loading?: ReactNode clear?: string open?: string /** Name of a chosen item's remove button: ('Hà Nội') => 'Bỏ Hà Nội'. */ remove?: (label: string) => string }",
      "required": false,
-     "description": "Words read out or shown; Vietnamese by default.",
+     "description": "Words read out or shown; Vietnamese by default, English under `<VuiProvider locale='en'>`.",
      "default": "{}"
     },
     {
@@ -1208,7 +1208,7 @@
      "name": "locale",
      "type": "string",
      "required": false,
-     "description": "Order of the typed date and language of the calendar: 'vi' (default, dd/mm/yyyy) or another locale ('en': mm/dd/yyyy)."
+     "description": "Order of the typed date and language of the calendar: 'vi' (default, dd/mm/yyyy) or another locale ('en': mm/dd/yyyy). Left out: the VuiProvider's."
     },
     {
      "name": "lunar",
@@ -2256,15 +2256,13 @@
      "name": "readback",
      "type": "((number: T) => ReactNode) | false",
      "required": false,
-     "description": "What the number says, under the field once it is whole and valid (T = PhoneVN or CccdVN); false: nothing.",
-     "default": "phoneReadback"
+     "description": "What the number says, under the field once it is whole and valid (T = PhoneVN or CccdVN); false: nothing."
     },
     {
      "name": "invalidMessage",
      "type": "ReactNode",
      "required": false,
-     "description": "Shown after the field loses focus with a number that is not whole or not valid.",
-     "default": "'Số điện thoại gồm 10 số, bắt đầu bằng 03, 05, 07, 08 hoặc 09 (máy bàn: 11 số, bắt đầu bằng 02), hoặc viết +84.'"
+     "description": "Shown after the field loses focus with a number that is not whole or not valid."
     },
     {
      "name": "size",
@@ -2332,15 +2330,13 @@
      "name": "readback",
      "type": "((number: T) => ReactNode) | false",
      "required": false,
-     "description": "What the number says, under the field once it is whole and valid (T = PhoneVN or CccdVN); false: nothing.",
-     "default": "cccdReadback"
+     "description": "What the number says, under the field once it is whole and valid (T = PhoneVN or CccdVN); false: nothing."
     },
     {
      "name": "invalidMessage",
      "type": "ReactNode",
      "required": false,
-     "description": "Shown after the field loses focus with a number that is not whole or not valid.",
-     "default": "'Số căn cước gồm 12 chữ số; ba số đầu là mã tỉnh nơi đăng ký khai sinh.'"
+     "description": "Shown after the field loses focus with a number that is not whole or not valid."
     },
     {
      "name": "size",
@@ -3792,8 +3788,7 @@
      "name": "itemLabel",
      "type": "(value: number, max: number) => string",
      "required": false,
-     "description": "What each flower is read as; defaults to \"3 trên 5\".",
-     "default": "defaultLabel"
+     "description": "What each flower is read as; defaults to \"3 trên 5\" (\"3 out of 5\" in English)."
     },
     {
      "name": "hint",
@@ -3839,7 +3834,7 @@
      "name": "label",
      "type": "string",
      "required": false,
-     "description": "Read by screen readers; defaults to \"4 trên 5 điểm\"."
+     "description": "Read by screen readers; defaults to \"4 trên 5 điểm\" (\"Rated 4 out of 5\" in English)."
     }
    ],
    "inherits": [
@@ -4488,8 +4483,7 @@
      "name": "label",
      "type": "string",
      "required": false,
-     "description": "Names the scrolling frame when there is no caption.",
-     "default": "'Bảng'"
+     "description": "Names the scrolling frame when there is no caption."
     },
     {
      "name": "density",
@@ -4828,8 +4822,7 @@
      "name": "remainingLabel",
      "type": "(remaining: number) => string",
      "required": false,
-     "description": "What screen readers hear as the limit comes close (the last tenth, 20 characters at most). Default: \"Còn 12 ký tự\", \"Đã hết số ký tự cho phép\", \"Vượt 3 ký tự\".",
-     "default": "remainingVi"
+     "description": "What screen readers hear as the limit comes close (the last tenth, 20 characters at most). Default: \"Còn 12 ký tự\", \"Đã hết số ký tự cho phép\", \"Vượt 3 ký tự\"."
     },
     {
      "name": "size",

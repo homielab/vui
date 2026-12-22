@@ -123,7 +123,7 @@ Install: `npx shadcn add @vui/fieldset`. See [React](/en/react/).
 
 ## Error messages
 
-Vietnam UI's React fields (`Input`, `Textarea`, `Select`, `NumberField`, `Checkbox`, `RadioGroup`) replace the browser's default validation bubble with an in-field message in the nearest page language (`lang="en"` gives English; Vietnamese otherwise).
+Vietnam UI's React fields (`Input`, `Textarea`, `Select`, `NumberField`, `Checkbox`, `RadioGroup`) replace the browser's default validation bubble with an in-field message in the nearest page language (`lang="en"` gives English; Vietnamese otherwise). In React, [`VuiProvider`](/en/react/#language) decides first.
 
 - Works automatically with native HTML constraints: `required`, `type="email"`, `type="url"`, `minLength`, `maxLength`, `min`, `max`, `step`, and `pattern` with `title`. When several fields fail on submit, focus moves only to the first invalid control, and the message clears as the user fixes it.
 - Passing `error` always overrides the automatic message.

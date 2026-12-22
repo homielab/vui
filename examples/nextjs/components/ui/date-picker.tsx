@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 
+import { useVuiLocale } from '@/lib/locale'
 import { cx, onFormReset } from '@/lib/vui'
 import { Calendar, type CalendarLabels, type DateRange } from '@/components/ui/calendar'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
@@ -144,7 +145,7 @@ export type DatePickerProps = (SingleProps | RangeProps) & {
   hint?: ReactNode
   /** Replaces the hint and the component's own message about a wrong date; read out when it appears. */
   error?: ReactNode
-  /** Order of the typed date and language of the calendar: 'vi' (default, dd/mm/yyyy) or another locale ('en': mm/dd/yyyy). */
+  /** Order of the typed date and language of the calendar: 'vi' (default, dd/mm/yyyy) or another locale ('en': mm/dd/yyyy). Left out: the VuiProvider's. */
   locale?: string
   /** Show the lunar calendar in the popover. */
   lunar?: boolean
@@ -190,7 +191,7 @@ export function DatePicker(props: DatePickerProps) {
     label,
     hint,
     error,
-    locale = 'vi',
+    locale: ownLocale,
     lunar = false,
     min,
     max,
@@ -206,6 +207,8 @@ export function DatePicker(props: DatePickerProps) {
     fieldClassName,
     'aria-describedby': describedBy
   } = props
+  const provided = useVuiLocale()
+  const locale = ownLocale ?? provided ?? 'vi'
   const isRange = mode === 'range'
   const words = { ...(locale.toLowerCase().startsWith('vi') ? WORDS.vi : WORDS.en), ...labels }
   const autoId = useId()

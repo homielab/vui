@@ -2,6 +2,8 @@
 
 import { useEffect, useId, useMemo, useRef, useState, type ComponentProps, type ReactNode } from 'react'
 
+import { useVuiLocale } from '@/registry/vui/lib/locale'
+import { textareaText } from '@/registry/vui/lib/messages'
 import { quietChecks, useNativeError } from '@/registry/vui/lib/use-validity'
 import { cx, mergeRefs } from '@/registry/vui/lib/vui'
 
@@ -23,16 +25,13 @@ export interface TextareaProps extends ComponentProps<'textarea'> {
   fieldClassName?: string
 }
 
-const remainingVi = (n: number) =>
-  n > 0 ? `Còn ${n} ký tự` : n === 0 ? 'Đã hết số ký tự cho phép' : `Vượt ${-n} ký tự`
-
 /** Several lines of text: notes, a biography, a message. */
 export function Textarea({
   label,
   hint,
   error,
   showCount,
-  remainingLabel = remainingVi,
+  remainingLabel: ownRemainingLabel,
   size,
   className,
   fieldClassName,
@@ -52,6 +51,8 @@ export function Textarea({
   const autoId = useId()
   const areaId = id ?? autoId
   const native = useNativeError(error)
+  const words = textareaText[useVuiLocale() ?? 'vi']
+  const remainingLabel = ownRemainingLabel ?? words.remaining
   const shownError = error || native.message || undefined
   const note = shownError || hint
   const noteId = note ? `${areaId}-note` : undefined

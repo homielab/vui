@@ -2,6 +2,8 @@
 
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react'
 
+import { useVuiLocale } from '@/registry/vui/lib/locale'
+import { addressSelectText } from '@/registry/vui/lib/messages'
 import {
   ALSO_KNOWN_AS,
   PROVINCES,
@@ -52,7 +54,7 @@ export interface AddressSelectProps {
   /** An error of one field, under that field. */
   provinceError?: ReactNode
   wardError?: ReactNode
-  /** Words shown or read out; Vietnamese by default. */
+  /** Words shown or read out; Vietnamese by default, English under `<VuiProvider locale='en'>`. */
   labels?: {
     province?: ReactNode
     ward?: ReactNode
@@ -96,16 +98,17 @@ export function AddressSelect({
   labels = {},
   className
 }: AddressSelectProps) {
+  const words = addressSelectText[useVuiLocale() ?? 'vi']
   const {
-    province: provinceLabel = 'Tỉnh, thành phố',
-    ward: wardLabel = 'Phường, xã, đặc khu',
-    provincePlaceholder = 'Gõ để tìm, ví dụ "hcm"',
+    province: provinceLabel = words.province,
+    ward: wardLabel = words.ward,
+    provincePlaceholder = words.provincePlaceholder,
     wardPlaceholder,
-    provinceFirst = 'Chọn tỉnh, thành phố trước.',
+    provinceFirst = words.provinceFirst,
     loading: loadingText,
     empty,
-    loadError = 'Không tải được danh sách phường, xã.',
-    retry = 'Thử lại',
+    loadError = words.loadError,
+    retry = words.retry,
     clear,
     open
   } = labels

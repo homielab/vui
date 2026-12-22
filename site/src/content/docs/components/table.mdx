@@ -207,7 +207,7 @@ const rows = sortBy(guests, sort) // bạn tự sắp
 - `selected` + `onSelectedChange` (mảng id), `rowIds` (id các dòng đang hiện, cho ô chọn tất cả); `TableSelectAll` ở đầu bảng, `TableRow rowId` + `TableSelectCell label` ở mỗi dòng.
 - `sticky="header" | "column" | "both"`, `maxHeight` (mặc định 24rem).
 - `loading` đánh dấu bảng bận và báo cho trình đọc màn hình; hiện `TableLoadingRows columns={n}` trong lúc đó. Không có dòng: `TableEmpty colSpan={n}` chứa `EmptyState`.
-- `labels` đổi chữ ẩn (`loading`, `ascending`, `descending`, `selectAll`), mặc định tiếng Việt.
+- `labels` đổi chữ ẩn (`loading`, `ascending`, `descending`, `selectAll`), mặc định tiếng Việt, tiếng Anh trong [`VuiProvider`](/react/#ngôn-ngữ).
 
 Cài: `npx shadcn add @vui/table`. Xem [React](/react/).
 

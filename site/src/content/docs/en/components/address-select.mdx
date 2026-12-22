@@ -118,7 +118,7 @@ import { AddressSelect } from '@/components/ui/address-select'
 - Keyboard and screen readers as in [Combobox](/en/components/combobox/): ↓ ↑ move through the list, Enter chooses, Esc closes. While the wards load, the list says so and it is read out.
 - `required` marks both fields; `error` is an error of the whole address (it replaces `hint` and is read out when it appears); `provinceError` and `wardError` belong to one field. `disabled` and `size='lg'` apply to both.
 - `provinces`: limit the provinces offered, for example to where you deliver: `provinces={PROVINCES.filter((p) => ['01', '79'].includes(p.code))}`.
-- `labels={{ province, ward, provincePlaceholder, wardPlaceholder, provinceFirst, loading, empty, loadError, retry, clear, open }}` changes the words; they are Vietnamese by default (the demo above passes English ones).
+- `labels={{ province, ward, provincePlaceholder, wardPlaceholder, provinceFirst, loading, empty, loadError, retry, clear, open }}` changes the words; they are Vietnamese by default, English under [`VuiProvider`](/en/react/#language) (as in the demo above).
 
 ### Your own data
 

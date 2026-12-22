@@ -205,7 +205,7 @@ import { CccdInput, PhoneInput } from '@/components/ui/id-input'
 
 - `value` / `defaultValue` is the text as typed (the input groups it); `onValueChange(text, number)`, where `number` is the result of `parsePhoneVN` / `parseCCCD`, or `null` while incomplete or wrong.
 - `name`: the form gets the plain number through an `<input type="hidden">`.
-- `readback`: write the readback another way, such as in English, or `false` to drop it. The default text is Vietnamese. `invalidMessage`: the message after leaving the field with a wrong number; `error` replaces the built-in check altogether (an error from the server, say).
+- `readback`: write the readback another way, such as in English, or `false` to drop it. The default text is Vietnamese, English under [`VuiProvider`](/en/react/#language). `invalidMessage`: the message after leaving the field with a wrong number; `error` replaces the built-in check altogether (an error from the server, say).
 - `size='lg'`, `label`, `hint`, `required`, `disabled` as on [Input](/en/components/input/); `className` goes on the input, `fieldClassName` on the wrapper.
 
 Install: `npx shadcn add @vui/id-input`. See [React](/en/react/).

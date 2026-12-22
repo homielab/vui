@@ -201,7 +201,7 @@ import { CccdInput, PhoneInput } from '@/components/ui/id-input'
 
 - `value` / `defaultValue` là chữ như đã gõ (ô tự chia nhóm); `onValueChange(text, number)`, `number` là kết quả của `parsePhoneVN` / `parseCCCD`, `null` khi chưa đủ hay sai.
 - `name`: form nhận số trơn qua một `<input type="hidden">`.
-- `readback`: đổi dòng đọc lại, ví dụ tiếng Anh, hoặc `false` để bỏ. `invalidMessage`: lời nhắn khi rời ô với số chưa đúng; `error` thay hẳn phần kiểm tra có sẵn (ví dụ lỗi từ máy chủ).
+- `readback`: đổi dòng đọc lại, hoặc `false` để bỏ; chữ mặc định là tiếng Việt, tiếng Anh trong [`VuiProvider`](/react/#ngôn-ngữ). `invalidMessage`: lời nhắn khi rời ô với số chưa đúng; `error` thay hẳn phần kiểm tra có sẵn (ví dụ lỗi từ máy chủ).
 - `size='lg'`, `label`, `hint`, `required`, `disabled` như [Input](/components/input/); `className` vào ô, `fieldClassName` vào khung ngoài.
 
 Cài: `npx shadcn add @vui/id-input`. Xem [React](/react/).
