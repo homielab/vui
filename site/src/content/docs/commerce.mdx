@@ -1,0 +1,172 @@
+---
+title: "Màn hình bán hàng"
+description: "Ba màn hình ghép sẵn cho web bán hàng ở Việt Nam: thanh toán chuyển khoản bằng VietQR, địa chỉ giao hàng hai cấp và hoá đơn in được trên A4."
+---
+
+import OriginPhoto from '../../components/OriginPhoto.astro'
+import Preview from '../../components/Preview.astro'
+import ReactDemo from '../../components/ReactDemo.astro'
+import BankTransferDemo from '../../demos/bank-transfer.tsx'
+import InvoiceDemo from '../../demos/invoice.tsx'
+import ShippingAddressDemo from '../../demos/shipping-address.tsx'
+import { addressScript, bankTransfer, bankTransferReceived, bankTransferShort, invoiceHtml, invoiceScript, shippingAddress, shippingAddressShort, transferScript } from '../../commerce-example.ts'
+
+Mua một món ở tiệm quen, bạn được xé cho một tờ trong cuốn hoá đơn bán lẻ: tên hàng, số lượng, đơn giá, thành tiền, dòng cộng, rồi một dòng kẻ để viết số tiền bằng chữ. Bán qua mạng thì việc ấy tách ra ba màn hình: hỏi giao đi đâu, cho biết chuyển tiền vào đâu, đưa lại tờ hoá đơn. Các mẫu ở trang này là ba màn hình đó, theo cách người Việt mua bán: quét mã rồi chuyển khoản, địa chỉ chỉ còn tỉnh và xã, tổng tiền đọc được bằng chữ.
+
+Các ví dụ dùng chung một tiệm tên "Hàng Quê"; tên, địa chỉ, số điện thoại và mã số thuế đều đặt ra. Không mẫu nào gọi cổng thanh toán hay tự gửi dữ liệu đi đâu: chúng hiện thông tin và gửi form, phần còn lại là việc của server.
+
+## Thanh toán chuyển khoản
+
+Mã [VietQR](/components/vietqr/) đi cùng chính những thông tin nó mang, mỗi dòng có một nút chép. Người xem trên máy tính thì quét mã; người đang cầm chính chiếc điện thoại dùng để trả tiền thì không quét được màn hình của mình, nên họ chép từng dòng rồi dán vào app ngân hàng.
+
+<ReactDemo name="bank-transfer">
+  <BankTransferDemo client:visible />
+</ReactDemo>
+
+Tài khoản ví dụ: tài khoản cứu trợ của Mặt trận Tổ quốc Việt Nam, không phải của vui hay HomieLab.
+
+### Hướng dẫn
+
+- Nội dung chuyển khoản là thứ nối số tiền với đơn hàng: mỗi đơn một mã riêng, ngắn, không dấu.
+- Nút chép đưa vào bộ nhớ tạm đúng thứ app ngân hàng nhận: số tiền là `1150200`, không có dấu chấm và chữ ₫; nội dung là bản không dấu như trong mã.
+- Chỉ chuyển sang "Đã nhận" khi server đã thấy tiền (thông báo biến động số dư, dịch vụ đối soát hoặc người kiểm tra). Đừng thêm nút "Tôi đã chuyển" rồi coi như xong.
+- Hết giờ giữ đơn thì mã biến mất và nút chép ngừng hoạt động, để không ai trả tiền cho một đơn đã huỷ. Tiền vẫn có thể tới muộn vài phút: server nên xử lý cả trường hợp đó.
+- Trạng thái nằm trong một vùng `role="status"` nên trình đọc màn hình đọc khi nó đổi; đồng hồ đếm ngược nằm ngoài vùng ấy, nếu không nó sẽ bị đọc mỗi giây.
+
+### HTML thuần
+
+Server in mã QR (dùng `vietQRPayload` và `qrCode` trong [`vietqr.ts`](/components/vietqr/)) và số giây còn lại; đoạn script lo nút chép và đồng hồ. Script đếm số giây còn lại chứ không so với giờ hết hạn, vì đồng hồ máy khách có thể sai.
+
+<Preview wide stack code={bankTransfer} shown={bankTransferShort} script={transferScript} />
+
+Tài khoản ví dụ: tài khoản cứu trợ của Mặt trận Tổ quốc Việt Nam, không phải của vui hay HomieLab.
+
+Khi tiền đã về, server trả lại thẻ không còn mã và đồng hồ:
+
+<Preview wide stack code={bankTransferReceived} />
+
+### React
+
+```tsx
+import { BankTransfer } from '@/components/bank-transfer'
+
+<BankTransfer
+  bin='970415'
+  bankName='VietinBank'
+  account='CT1111'
+  accountName='BAN VAN DONG CUU TRO TRUNG UONG'
+  amount={order.total}
+  memo={order.code}
+  expiresAt={order.heldUntil}
+  status={order.paid ? 'received' : 'waiting'}
+  onExpire={refreshOrder}
+/>
+```
+
+- `status`: `'waiting'` (mặc định) hay `'received'`. Mẫu không tự biết tiền đã về: hỏi server định kỳ hoặc nghe sự kiện, rồi đổi prop này.
+- `expiresAt`: bỏ đi thì không có hạn. `onExpire` chạy khi hết giờ; `expiredActions` là nút hiện ra lúc đó. `countdownUnits` mặc định là phút và giây, đơn giữ nhiều giờ thì thêm `'hours'`.
+- `receivedMessage`, `note`, `title`, `headingLevel` (mặc định `h2`); prop khác đi vào `<article>`.
+
+Cài: `npx shadcn add @vui/bank-transfer` (kèm VietQR, Countdown, Status, Alert). Xem [React](/react/).
+
+## Địa chỉ giao hàng
+
+Trong Bưu điện Sài Gòn vẫn còn dãy buồng điện thoại gỗ. Cách gửi đồ đã đổi, nhưng người giao vẫn cần đúng hai thứ: chỗ để tới và số để gọi. Vì vậy số điện thoại nằm ngay sau tên người nhận và được kiểm tra đủ số; còn địa chỉ theo bản đồ hai cấp từ 1/7/2025, chọn tỉnh rồi tới phường, xã, không còn ô quận, huyện.
+
+<OriginPhoto
+  src='/origins/buu-dien-sai-gon.webp'
+  width={1280}
+  height={960}
+  maxWidth='32rem'
+  alt='Dãy buồng điện thoại gỗ màu nâu đỏ trong Bưu điện Sài Gòn, cửa kính đánh số 8 đến 14 bằng biển đồng, trên mái treo đồng hồ ghi Washington, California, Paris, Canberra, London'
+  credit='Ảnh: WiNG, CC BY 3.0, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:Saigon_Central_Post_Office_Telephone_Booth.jpg'
+/>
+
+<ReactDemo name="shipping-address">
+  <ShippingAddressDemo client:visible />
+</ReactDemo>
+
+### Tên field gửi đi
+
+| Field | Nội dung |
+| --- | --- |
+| `fullName` | Họ và tên người nhận |
+| `phone` | Số viết liền, bắt đầu bằng 0: `0912345678` |
+| `address.province`, `address.provinceName` | Mã và tên tỉnh, thành phố |
+| `address.ward`, `address.wardName` | Mã và tên phường, xã, đặc khu |
+| `address.street` | Số nhà, tên đường |
+| `note` | Ghi chú, có thể trống |
+
+### Hướng dẫn
+
+- Lưu cả mã lẫn tên: mã để tính phí giao, tên để in lên gói hàng dù sau này danh mục có đổi.
+- Ô thiếu hoặc sai báo lỗi tiếng Việt ngay dưới ô, và con trỏ về ô sai đầu tiên. Server vẫn phải kiểm tra lại.
+- Hỏi ghi chú, đừng bắt buộc. Dòng gợi ý dưới ô đường nhắc cách ghi ở xã và ở chung cư, nơi thường không có tên đường.
+
+### HTML thuần
+
+Form chạy bằng `<select>` của trình duyệt và một đoạn script nạp phường, xã; dữ liệu lấy như ở [Address select](/components/address-select/#html-thuần). Bản này gửi mã, không gửi tên: server tra tên theo mã.
+
+<Preview wide stack code={shippingAddress} shown={shippingAddressShort} script={addressScript} />
+
+### React
+
+```tsx
+import { ShippingAddressForm } from '@/components/shipping-address'
+
+<ShippingAddressForm action={saveAddress} defaultValue={saved} errors={state.errors} loading={pending} />
+```
+
+- `defaultValue`: địa chỉ đã lưu, để sửa. `errors`: lỗi server trả về theo từng ô.
+- `submitLabel`, `loading`, `title`, `headingLevel`, `loadWards` (lấy phường, xã từ API của bạn); prop khác (`action`, `onSubmit`…) đi vào `<form>`.
+
+Cài: `npx shadcn add @vui/shipping-address` (kèm Address select, Phone input, Input, Textarea). Xem [React](/react/).
+
+## Hoá đơn
+
+Dòng "Số tiền bằng chữ" có trên tờ hoá đơn giấy vì một lý do thực tế: thêm một số 0 vào chữ số thì dễ, sửa một dòng chữ thì khó. Mẫu này giữ dòng ấy, tính bằng `docSoTienVND`, luôn khớp với tổng. Trả tiền rồi thì tiệm đóng dấu đỏ; ở đây là [con triện](/components/seal/). Phần cách điệu: dấu "Đã thanh toán" ngoài đời thường là khung chữ nhật, con triện vuông mượn từ gia phả.
+
+<ReactDemo name="invoice">
+  <InvoiceDemo client:visible />
+</ReactDemo>
+
+:::caution[Không thay hoá đơn điện tử]
+Mẫu này để khách xem, in hoặc lưu PDF. Hoá đơn điện tử hợp lệ về thuế phải lập bằng phần mềm hoá đơn điện tử và gửi tới cơ quan thuế.
+:::
+
+### Khi in
+
+- Khổ A4, chữ sẫm trên nền trắng dù trang đang ở theme nào; nút không in ra. Một dòng hàng không bị cắt đôi giữa hai trang.
+- Bấm "In hoá đơn" thì chỉ hoá đơn lên giấy, phần còn lại của trang được ẩn. In bằng Ctrl + P thì cả trang được in như thường.
+- Muốn có file PDF thì chọn "Lưu dưới dạng PDF" trong hộp thoại in.
+
+### HTML thuần
+
+CSS khi in nằm trong thẻ `<style>` của hoá đơn; chuyển nó vào file CSS của bạn cũng được.
+
+<Preview wide stack code={invoiceHtml} script={invoiceScript} />
+
+### React
+
+```tsx
+import { Invoice, invoiceTotals } from '@/components/invoice'
+
+<Invoice
+  number='HD-2012'
+  date='2026-12-20'
+  seller={shop}
+  buyer={{ name: 'Vạn Thị Sen', address: '45 Lê Lợi, phường Sài Gòn, Thành phố Hồ Chí Minh' }}
+  items={[{ id: 'non-la', name: 'Nón lá làng Chuông', unit: 'chiếc', quantity: 3, price: 85000 }]}
+  taxRate={8}
+  paid
+/>
+
+const { subtotal, tax, total } = invoiceTotals(items, 8)
+```
+
+- `price` là đơn giá chưa thuế; `taxRate` tính bằng phần trăm, bỏ đi thì không có dòng thuế.
+- `invoiceTotals` là phép tính của mẫu: dùng nó ở server để số tiền trong mã chuyển khoản và trên hoá đơn là một.
+- `seller`, `buyer`: `name` là bắt buộc; `address`, `taxCode`, `phone` có thì hiện. `paid` đóng con triện; `actions` thêm nút cạnh "In hoá đơn"; `note` là dòng cuối.
+
+Cài: `npx shadcn add @vui/invoice` (kèm Table, Seal, `@vui/vnd`). Xem [React](/react/).

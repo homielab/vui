@@ -7,7 +7,7 @@ description: Design and build interfaces with Vietnam UI (vui), the HomieLab des
 
 Vietnam UI is a design system from Vietnamese nature, culture, architecture and symbols. Code name and slug: `vui`. Display name: **Vietnam UI**. Two themes from one set of tokens: **Men ngọc** (light, celadon) and **Sơn mài** (dark, black lacquer).
 
-Read this file before designing or writing UI with it. For exact token values read `references/tokens.md`; for component markup read `references/components.md`; for whole screens (sign in, account settings, a list) start from `references/blocks.md`; for the naming rules every component follows (classes, `data-*` variants, states, tones, focus, React props) read `references/conventions.md`.
+Read this file before designing or writing UI with it. For exact token values read `references/tokens.md`; for component markup read `references/components.md`; for whole screens (sign in, account settings, a list, paying by bank transfer, a delivery address, an invoice) start from `references/blocks.md`; for the naming rules every component follows (classes, `data-*` variants, states, tones, focus, React props) read `references/conventions.md`.
 
 ## 1. Set up
 

@@ -7,6 +7,7 @@ import Preview from '../../../../components/Preview.astro'
 import PropsTable from '../../../../components/PropsTable.astro'
 import ReactDemo from '../../../../components/ReactDemo.astro'
 import AddressSelectDemo from '../../../../demos/en/address-select.tsx'
+import { addressScriptEn } from '../../../../address-example.ts'
 import { PROVINCES, sortByName } from '@/registry/vui/lib/vn-address'
 
 On the morning of 1 July 2025 Vietnam's administrative map changed overnight. Under Resolution 202/2025/QH15 the 63 provinces and cities became 34 (28 provinces, 6 cities). The Constitution, amended by Resolution 203/2025/QH15, did away with the district level: its 696 districts and towns stopped working. Under resolutions of the National Assembly Standing Committee, 10,035 communes, wards and townships were rearranged into 3,321 units: 2,621 communes (*xã*), 687 wards (*phường*) and 13 special zones (*đặc khu*) such as Côn Đảo, Phú Quốc, Hoàng Sa and Trường Sa. An address went from three levels to two: a province, then a commune.
@@ -28,46 +29,6 @@ Two `<select>` elements in a `<fieldset>`, and a short script that fills the war
 export const options = sortByName(PROVINCES)
   .map((province) => `<option value="${province.code}">${province.name}</option>`)
   .join('')
-
-export const wire = `{
-for (const box of document.querySelectorAll('.vui-address:not([data-wired])')) {
-  const [province, ward] = box.querySelectorAll('select')
-  if (!ward) continue
-  box.dataset.wired = ''
-  const field = ward.closest('.vui-field')
-  const note = field.querySelector('.vui-hint')
-  const say = (text, failed) => {
-    note.textContent = text
-    note.hidden = !text
-    field.toggleAttribute('data-invalid', Boolean(failed))
-    if (failed) {
-      ward.setAttribute('aria-invalid', 'true')
-      note.innerHTML = '<span class="vui-address-failed">' + text + ' <button type="button" class="vui-btn" data-variant="secondary" data-size="sm">Try again</button></span>'
-    } else ward.removeAttribute('aria-invalid')
-  }
-  const fill = async () => {
-    const code = province.value
-    // Another province: the ward chosen before goes, only the first (empty) option stays
-    ward.length = 1
-    ward.disabled = true
-    if (!code) return say('Choose a province or city first.')
-    say('Loading…')
-    try {
-      const response = await fetch('/address/' + code + '.json')
-      if (!response.ok) throw new Error(response.status)
-      const wards = await response.json()
-      if (province.value !== code) return
-      for (const [value, name] of wards) ward.add(new Option(name, value))
-      ward.disabled = false
-      say('')
-    } catch {
-      if (province.value === code) say('The list of wards did not load.', true)
-    }
-  }
-  province.addEventListener('change', fill)
-  note.addEventListener('click', (event) => { if (event.target.closest('button')) fill() })
-}
-}`
 
 export const plain = (provinces) => `<fieldset class="vui-fieldset vui-address" style="width:100%">
   <legend class="vui-legend">Delivery address</legend>
@@ -93,7 +54,7 @@ export const plain = (provinces) => `<fieldset class="vui-fieldset vui-address" 
   </div>
 </fieldset>`
 
-<Preview stack script={wire} code={plain(options)} shown={plain(`<option value="92">Cần Thơ</option>
+<Preview stack script={addressScriptEn} code={plain(options)} shown={plain(`<option value="92">Cần Thơ</option>
           <option value="01">Hà Nội</option>
           <option value="79">Hồ Chí Minh</option>
           <!-- … all 34 provinces and cities, the value is the province code -->`)} />
@@ -102,7 +63,7 @@ export const plain = (provinces) => `<fieldset class="vui-fieldset vui-address" 
 
 The error of one field stays with that field: `data-invalid` on `.vui-field`, `aria-invalid="true"` on the control, the message in `.vui-hint`. Wards that fail to load are an error of the ward field, with a retry button (try it: the button loads the list). An error of the whole address (nothing chosen when the form is sent) puts `data-invalid` on the `<fieldset>` with one `.vui-hint` at the end of the group, as [Fieldset](/en/components/fieldset/) does.
 
-<Preview stack script={wire} code={`<fieldset class="vui-fieldset vui-address" style="width:100%">
+<Preview stack script={addressScriptEn} code={`<fieldset class="vui-fieldset vui-address" style="width:100%">
   <legend class="vui-legend">Home address</legend>
   <div class="vui-address-fields">
     <div class="vui-field">
@@ -195,5 +156,7 @@ matchesPlace('Thành phố Hồ Chí Minh', 'hcm')   // true
 Install: `npx shadcn add @vui/address-select`. See [React](/en/react/).
 
 Try it as a tool: [Old to new provinces](/en/tools/old-provinces/).
+
+A ready-made form with the name, phone number and note: [Shipping address](/en/commerce/#shipping-address).
 
 <PropsTable name="address-select" lang="en" />

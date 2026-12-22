@@ -1991,6 +1991,69 @@
         "@vui/stat",
         "@vui/zodiac"
       ]
+    },
+    {
+      "name": "bank-transfer",
+      "type": "registry:block",
+      "title": "Bank transfer",
+      "description": "Paying by bank transfer: a VietQR code beside the bank, account, holder, amount and memo, each with a copy button, a countdown while the order is held, and waiting, received and expired states.",
+      "files": [
+        {
+          "path": "registry/vui/blocks/bank-transfer.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vietqr-lib",
+        "@vui/vnd",
+        "@vui/alert",
+        "@vui/button",
+        "@vui/card",
+        "@vui/countdown",
+        "@vui/status",
+        "@vui/vietqr"
+      ]
+    },
+    {
+      "name": "shipping-address",
+      "type": "registry:block",
+      "title": "Shipping address",
+      "description": "A delivery form for Vietnam: name, phone, province then ward, street and a note, with errors in Vietnamese and plain field names for the server.",
+      "files": [
+        {
+          "path": "registry/vui/blocks/shipping-address.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/use-validity",
+        "@vui/vn-address",
+        "@vui/address-select",
+        "@vui/button",
+        "@vui/card",
+        "@vui/id-input",
+        "@vui/input",
+        "@vui/textarea"
+      ]
+    },
+    {
+      "name": "invoice",
+      "type": "registry:block",
+      "title": "Invoice",
+      "description": "An invoice that prints on A4: seller and buyer, a table of goods, VAT, the total in figures and in Vietnamese words, and a red seal once it is paid.",
+      "files": [
+        {
+          "path": "registry/vui/blocks/invoice.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vnd",
+        "@vui/button",
+        "@vui/card",
+        "@vui/seal",
+        "@vui/table"
+      ]
     }
   ]
 }

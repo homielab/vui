@@ -1,0 +1,172 @@
+---
+title: "Commerce screens"
+description: "Three ready-made screens for selling in Vietnam: paying by bank transfer with VietQR, a two-level delivery address, and an invoice that prints on A4."
+---
+
+import OriginPhoto from '../../../components/OriginPhoto.astro'
+import Preview from '../../../components/Preview.astro'
+import ReactDemo from '../../../components/ReactDemo.astro'
+import BankTransferDemo from '../../../demos/en/bank-transfer.tsx'
+import InvoiceDemo from '../../../demos/en/invoice.tsx'
+import ShippingAddressDemo from '../../../demos/en/shipping-address.tsx'
+import { addressScript, bankTransfer, bankTransferReceived, bankTransferShort, invoiceHtml, invoiceScript, shippingAddress, shippingAddressShort, transferScript } from '../../../commerce-example.ts'
+
+Buy something at a neighbourhood shop in Vietnam and you are handed a slip torn from a booklet: the goods, how many, the price of one, the line total, the sum, and then a ruled line for the amount written out in words. Selling online splits that into three screens: where to deliver, where to send the money, and the invoice at the end. The blocks on this page are those three, the way people here buy and sell: scan a code and transfer, an address of just a province and a ward, a total that can be read in words.
+
+The examples share one shop called "Hàng Quê"; its name, address, phone and tax code are made up, and the text on the screens is Vietnamese. None of the blocks calls a payment gateway or sends data anywhere by itself: they show details and submit a form; the rest is your server's work.
+
+## Bank transfer
+
+A [VietQR](/en/components/vietqr/) code comes with the very details it carries, each with a copy button. Someone at a computer scans the code; someone holding the phone they pay with cannot scan their own screen, so they copy each row into their banking app.
+
+<ReactDemo name="bank-transfer">
+  <BankTransferDemo client:visible />
+</ReactDemo>
+
+The sample account is the relief account of the Vietnam Fatherland Front; it does not belong to vui or HomieLab.
+
+### Guidelines
+
+- The memo is what ties the money to the order: give each order its own short code, without Vietnamese marks.
+- The copy buttons put on the clipboard what a banking app accepts: the amount is `1150200`, with no dots and no ₫; the memo is the unmarked text the code carries.
+- Switch to "received" only when your server has seen the money (a balance notification, a reconciliation service, or a person checking). Don't add an "I have paid" button and take its word.
+- When the hold runs out the code goes and the copy buttons stop, so nobody pays for a cancelled order. Money can still arrive a few minutes late: your server should handle that too.
+- The state is in a `role="status"` region, so a screen reader says it when it changes; the countdown stays outside, or it would be read every second.
+
+### Plain HTML
+
+The server prints the QR code (`vietQRPayload` and `qrCode` from [`vietqr.ts`](/en/components/vietqr/)) and the seconds left; the script does the copy buttons and the clock. It counts the seconds left instead of comparing with a time of day, because the visitor's clock may be wrong.
+
+<Preview wide stack code={bankTransfer} shown={bankTransferShort} script={transferScript} />
+
+The sample account is the relief account of the Vietnam Fatherland Front; it does not belong to vui or HomieLab.
+
+Once the money is in, the server sends the card back without the code and the clock:
+
+<Preview wide stack code={bankTransferReceived} />
+
+### React
+
+```tsx
+import { BankTransfer } from '@/components/bank-transfer'
+
+<BankTransfer
+  bin='970415'
+  bankName='VietinBank'
+  account='CT1111'
+  accountName='BAN VAN DONG CUU TRO TRUNG UONG'
+  amount={order.total}
+  memo={order.code}
+  expiresAt={order.heldUntil}
+  status={order.paid ? 'received' : 'waiting'}
+  onExpire={refreshOrder}
+/>
+```
+
+- `status`: `'waiting'` (the default) or `'received'`. The block cannot know that the money came: poll your server or listen for an event, then change this prop.
+- `expiresAt`: leave it out for no limit. `onExpire` runs when time is up; `expiredActions` are the buttons shown then. `countdownUnits` is minutes and seconds by default; add `'hours'` for a long hold.
+- `receivedMessage`, `note`, `title`, `headingLevel` (`h2` by default); other props go to the `<article>`.
+
+Install: `npx shadcn add @vui/bank-transfer` (with VietQR, Countdown, Status, Alert). See [React](/en/react/).
+
+## Shipping address
+
+The Saigon Post Office still has its row of wooden telephone booths. How parcels travel has changed, but whoever delivers one needs the same two things: a place to go and a number to call. So the phone number comes right after the name and is checked for missing digits, and the address follows the two-level map in force since 1 July 2025: a province, then a ward or commune, with no district field.
+
+<OriginPhoto
+  src='/origins/buu-dien-sai-gon.webp'
+  width={1280}
+  height={960}
+  maxWidth='32rem'
+  alt='A row of reddish-brown wooden telephone booths in the Saigon Post Office, glass doors numbered 8 to 14 on brass plates, clocks above them labelled Washington, California, Paris, Canberra, London'
+  credit='Photo: WiNG, CC BY 3.0, Wikimedia Commons'
+  href='https://commons.wikimedia.org/wiki/File:Saigon_Central_Post_Office_Telephone_Booth.jpg'
+/>
+
+<ReactDemo name="shipping-address">
+  <ShippingAddressDemo client:visible />
+</ReactDemo>
+
+### Fields it sends
+
+| Field | Content |
+| --- | --- |
+| `fullName` | The recipient's full name |
+| `phone` | The number without spaces, from 0: `0912345678` |
+| `address.province`, `address.provinceName` | Code and name of the province or city |
+| `address.ward`, `address.wardName` | Code and name of the ward, commune or special zone |
+| `address.street` | House number and street |
+| `note` | A note, may be empty |
+
+### Guidelines
+
+- Store both the code and the name: the code to work out the fee, the name to print on the parcel even if the official list changes later.
+- A missing or wrong field gets its message in Vietnamese right under it, and focus goes to the first one. Your server still has to check.
+- Offer the note, don't require it. The hint under the street field says what to write in a commune or an apartment block, where there is often no street name.
+
+### Plain HTML
+
+The form runs on the browser's own `<select>` and a script that loads the wards; get the data as on [Address select](/en/components/address-select/#plain-html). This version sends codes and no names: the server looks the names up.
+
+<Preview wide stack code={shippingAddress} shown={shippingAddressShort} script={addressScript} />
+
+### React
+
+```tsx
+import { ShippingAddressForm } from '@/components/shipping-address'
+
+<ShippingAddressForm action={saveAddress} defaultValue={saved} errors={state.errors} loading={pending} />
+```
+
+- `defaultValue`: a saved address, to edit. `errors`: what the server refused, by field.
+- `submitLabel`, `loading`, `title`, `headingLevel`, `loadWards` (wards from your own API); other props (`action`, `onSubmit`…) go to the `<form>`.
+
+Install: `npx shadcn add @vui/shipping-address` (with Address select, Phone input, Input, Textarea). See [React](/en/react/).
+
+## Invoice
+
+Paper invoices carry the amount in words for a practical reason: adding a zero to a figure is easy, altering a written line is not. This block keeps that line, worked out by `docSoTienVND`, so it always matches the total. Once you have paid, a shop stamps the slip in red; here that is the [seal](/en/components/seal/). What is stylised: a real "Đã thanh toán" (paid) stamp is usually a rectangle; the square seal is borrowed from the family book.
+
+<ReactDemo name="invoice">
+  <InvoiceDemo client:visible />
+</ReactDemo>
+
+:::caution[Not a legal e-invoice]
+This block is for the customer to read, print or save as PDF. A valid Vietnamese tax invoice (hoá đơn điện tử) has to be made with e-invoice software and sent to the tax authority.
+:::
+
+### On paper
+
+- A4, dark ink on white whatever the theme; buttons are not printed. A row of goods is never split between two pages.
+- "In hoá đơn" (print) puts only the invoice on the paper and hides the rest of the page. Ctrl + P prints the whole page as usual.
+- For a PDF file, choose "Save as PDF" in the print dialog.
+
+### Plain HTML
+
+The print CSS is in the invoice's own `<style>`; you can move it into your stylesheet.
+
+<Preview wide stack code={invoiceHtml} script={invoiceScript} />
+
+### React
+
+```tsx
+import { Invoice, invoiceTotals } from '@/components/invoice'
+
+<Invoice
+  number='HD-2012'
+  date='2026-12-20'
+  seller={shop}
+  buyer={{ name: 'Vạn Thị Sen', address: '45 Lê Lợi, phường Sài Gòn, Thành phố Hồ Chí Minh' }}
+  items={[{ id: 'non-la', name: 'Nón lá làng Chuông', unit: 'chiếc', quantity: 3, price: 85000 }]}
+  taxRate={8}
+  paid
+/>
+
+const { subtotal, tax, total } = invoiceTotals(items, 8)
+```
+
+- `price` is for one, before tax; `taxRate` is in per cent, and without it there is no tax row.
+- `invoiceTotals` is the block's own sum: use it on the server too, so the transfer code and the invoice ask for the same amount.
+- `seller`, `buyer`: `name` is required; `address`, `taxCode`, `phone` show when given. `paid` adds the seal; `actions` adds buttons beside the print button; `note` is the last line.
+
+Install: `npx shadcn add @vui/invoice` (with Table, Seal, `@vui/vnd`). See [React](/en/react/).

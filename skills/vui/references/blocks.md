@@ -1,6 +1,6 @@
 # Vietnam UI screens (blocks)
 
-Three ready-made screens and two parts of a page (Hero, Footer) built from the components, as plain HTML; the React versions install with `npx shadcn add @vui/<name>` into `components/`. Docs page: `/blocks/`; the landing page parts (Features, Pricing, Testimonials, Cta, Landing) are on `/landing/`, the app screens (Dashboard, App shell, Data table) on `/app-screens/`, the lunar calendar blocks (Age card, Death anniversary card, Lunar date converter) on `/lunar-blocks/`.
+Three ready-made screens and two parts of a page (Hero, Footer) built from the components, as plain HTML; the React versions install with `npx shadcn add @vui/<name>` into `components/`. Docs page: `/blocks/`; the landing page parts (Features, Pricing, Testimonials, Cta, Landing) are on `/landing/`, the app screens (Dashboard, App shell, Data table) on `/app-screens/`, the lunar calendar blocks (Age card, Death anniversary card, Lunar date converter) on `/lunar-blocks/`, the commerce screens (Bank transfer, Shipping address, Invoice) on `/commerce/`.
 
 - No CSS or tokens of their own: the layout is a few `style` lines on tokens (`--vui-space-*`, `--vui-font-*`), so it moves to Tailwind or your own CSS as is.
 - One primary button per screen and at most one large accent (the lotus).
@@ -359,6 +359,46 @@ React: `<AppShell brand='…' links={[{ href, label, icon, current }]}><Dashboar
 ### Data table (`@vui/data-table`)
 
 A `role="search"` area with a search Input and a ToggleGroup filter, a `role="status"` line (row count, or "Đã chọn N hội viên" with an action button), Table with select-all, sortable headers and Tag cells, an empty row holding an EmptyState with "Xoá bộ lọc" (secondary), and Pagination. Search folds Vietnamese marks (`normalize('NFD')`, strip marks, `đ` → `d`), so "binh" finds "Bình". Vietnamese names sort by the given name (the last word) with `localeCompare(…, 'vi')`, not by the family name. It works on the data it is given; for server data, lift `query`, `filter`, `sort`, `page` up and fetch by them.
+
+## Commerce screens
+
+Three screens for selling in Vietnam; the full plain HTML and its scripts are on the docs page `/commerce/`. They show details and submit a form: no payment gateway, no request of their own.
+
+### Bank transfer (`@vui/bank-transfer`)
+
+A Card with the state on top, then the VietQR code (`.vui-vietqr`) beside `<dl class="vui-vietqr-details">` with bank, account, holder, amount and memo, each row ending in a small secondary Button "Chép" whose hidden text names the row. People paying on the phone they are holding cannot scan their own screen, so the rows matter as much as the code.
+
+- Copy raw values: the amount as `1150200` (no dots, no ₫), the memo without marks, exactly as in the code (`vietQRMemo`). Say "Đã chép số tiền." in a `role="status"` line.
+- `status='waiting'`: a Status "Đang chờ chuyển khoản" and, outside the status region, an inline Countdown for the hold. `status='received'`: a success Alert; code and clock are gone.
+- Only the server decides that the money came. No "I have paid" button that is taken at its word.
+- Time is up: hide the code, set the copy buttons `aria-disabled="true"`, show a warning Alert that says not to pay with these details.
+- Plain HTML counts `data-seconds-left`, not a time of day: the visitor's clock may be wrong.
+
+```tsx
+<BankTransfer bin='970415' bankName='VietinBank' account='CT1111' accountName='BAN VAN DONG CUU TRO TRUNG UONG' amount={order.total} memo={order.code} expiresAt={order.heldUntil} status={order.paid ? 'received' : 'waiting'} onExpire={refreshOrder} />
+```
+
+Also `receivedMessage`, `expiredActions`, `note`, `countdownUnits` (add `'hours'` for a long hold), `title`, `headingLevel`. That account is a sample (the relief account of the Vietnam Fatherland Front): always replace it with the shop's own.
+
+### Shipping address (`@vui/shipping-address`)
+
+A Card with one form: full name, phone, province then ward (AddressSelect; no district since 1 July 2025), house number and street, an optional note, one primary button. It submits `fullName`, `phone` (`0912345678`), `address.province`, `address.provinceName`, `address.ward`, `address.wardName`, `address.street`, `note`. Store codes and names. Errors are in Vietnamese under each field; the server checks again and passes its own through `errors`.
+
+```tsx
+<ShippingAddressForm action={saveAddress} defaultValue={saved} errors={state.errors} loading={pending} />
+```
+
+`defaultValue` is `{ fullName, phone, address: { province, ward }, street, note }` with the address as codes; also `submitLabel`, `loadWards`, `title`, `headingLevel`. Plain HTML uses two `<select>` and the ward script of [Address select](components.md#address-select), and sends codes only.
+
+### Invoice (`@vui/invoice`)
+
+A Card with number and date, seller and buyer, a compact Table with the caption "Hàng hoá", the sums in a `<dl>`, "Số tiền bằng chữ" from `docSoTienVND`, an optional large Seal "Đã thanh toán", and a secondary button "In hoá đơn". Its print CSS (`INVOICE_PRINT_CSS`, scoped to `[data-invoice]`) gives A4, dark ink on white in either theme and no buttons; the print button sets `data-invoice-printing` so only the invoice goes on the paper.
+
+```tsx
+<Invoice number='HD-2012' date='2026-12-20' seller={shop} buyer={customer} items={[{ id: 'non-la', name: 'Nón lá làng Chuông', unit: 'chiếc', quantity: 3, price: 85000 }]} taxRate={8} paid />
+```
+
+`price` is before tax, `taxRate` in per cent. `invoiceTotals(items, taxRate)` returns `{ subtotal, tax, total }`: use it on the server too, so the transfer asks for the same amount. It is not a legal e-invoice (hoá đơn điện tử); don't present it as one.
 
 ## Lunar calendar blocks
 

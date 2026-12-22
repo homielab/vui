@@ -7,6 +7,7 @@ import Preview from '../../../components/Preview.astro'
 import PropsTable from '../../../components/PropsTable.astro'
 import ReactDemo from '../../../components/ReactDemo.astro'
 import AddressSelectDemo from '../../../demos/address-select.tsx'
+import { addressScript } from '../../../address-example.ts'
 import { PROVINCES, sortByName } from '@/registry/vui/lib/vn-address'
 
 Sáng 1/7/2025, bản đồ hành chính Việt Nam đổi trong một đêm. Theo Nghị quyết 202/2025/QH15, 63 tỉnh thành còn 34 (28 tỉnh, 6 thành phố). Hiến pháp, sửa theo Nghị quyết 203/2025/QH15, bỏ cấp huyện: 696 quận, huyện, thị xã, thành phố thuộc tỉnh thôi hoạt động. Theo các nghị quyết của Ủy ban Thường vụ Quốc hội, 10.035 xã, phường, thị trấn được sắp xếp lại thành 3.321 đơn vị: 2.621 xã, 687 phường và 13 đặc khu như Côn Đảo, Phú Quốc, Hoàng Sa, Trường Sa. Địa chỉ từ ba cấp còn hai cấp: tỉnh, rồi xã.
@@ -28,46 +29,6 @@ Hai `<select>` trong một `<fieldset>`, và một đoạn script ngắn nạp x
 export const options = sortByName(PROVINCES)
   .map((province) => `<option value="${province.code}">${province.name}</option>`)
   .join('')
-
-export const wire = `{
-for (const box of document.querySelectorAll('.vui-address:not([data-wired])')) {
-  const [province, ward] = box.querySelectorAll('select')
-  if (!ward) continue
-  box.dataset.wired = ''
-  const field = ward.closest('.vui-field')
-  const note = field.querySelector('.vui-hint')
-  const say = (text, failed) => {
-    note.textContent = text
-    note.hidden = !text
-    field.toggleAttribute('data-invalid', Boolean(failed))
-    if (failed) {
-      ward.setAttribute('aria-invalid', 'true')
-      note.innerHTML = '<span class="vui-address-failed">' + text + ' <button type="button" class="vui-btn" data-variant="secondary" data-size="sm">Thử lại</button></span>'
-    } else ward.removeAttribute('aria-invalid')
-  }
-  const fill = async () => {
-    const code = province.value
-    // Another province: the ward chosen before goes, only the first (empty) option stays
-    ward.length = 1
-    ward.disabled = true
-    if (!code) return say('Chọn tỉnh, thành phố trước.')
-    say('Đang tải…')
-    try {
-      const response = await fetch('/address/' + code + '.json')
-      if (!response.ok) throw new Error(response.status)
-      const wards = await response.json()
-      if (province.value !== code) return
-      for (const [value, name] of wards) ward.add(new Option(name, value))
-      ward.disabled = false
-      say('')
-    } catch {
-      if (province.value === code) say('Không tải được danh sách phường, xã.', true)
-    }
-  }
-  province.addEventListener('change', fill)
-  note.addEventListener('click', (event) => { if (event.target.closest('button')) fill() })
-}
-}`
 
 export const plain = (provinces) => `<fieldset class="vui-fieldset vui-address" style="width:100%">
   <legend class="vui-legend">Địa chỉ nhận hàng</legend>
@@ -93,7 +54,7 @@ export const plain = (provinces) => `<fieldset class="vui-fieldset vui-address" 
   </div>
 </fieldset>`
 
-<Preview stack script={wire} code={plain(options)} shown={plain(`<option value="92">Cần Thơ</option>
+<Preview stack script={addressScript} code={plain(options)} shown={plain(`<option value="92">Cần Thơ</option>
           <option value="01">Hà Nội</option>
           <option value="79">Hồ Chí Minh</option>
           <!-- … đủ 34 tỉnh, thành phố, value là mã tỉnh -->`)} />
@@ -102,7 +63,7 @@ export const plain = (provinces) => `<fieldset class="vui-fieldset vui-address" 
 
 Lỗi của một ô nằm ở ô đó: `data-invalid` trên `.vui-field`, `aria-invalid="true"` trên ô, lời nhắn trong `.vui-hint`. Tải danh sách xã không được là lỗi của ô xã, kèm nút thử lại (bấm thử: nút tải lại danh sách). Lỗi của cả địa chỉ (chưa chọn gì khi gửi form) thì đặt `data-invalid` lên `<fieldset>` với một `.vui-hint` ở cuối nhóm, theo quy ước của [Fieldset](/components/fieldset/).
 
-<Preview stack script={wire} code={`<fieldset class="vui-fieldset vui-address" style="width:100%">
+<Preview stack script={addressScript} code={`<fieldset class="vui-fieldset vui-address" style="width:100%">
   <legend class="vui-legend">Địa chỉ thường trú</legend>
   <div class="vui-address-fields">
     <div class="vui-field">
@@ -195,5 +156,7 @@ matchesPlace('Thành phố Hồ Chí Minh', 'hcm')   // true
 Cài: `npx shadcn add @vui/address-select`. Xem [React](/react/).
 
 Dùng thử ngay: công cụ [Tỉnh cũ → tỉnh mới](/tools/old-provinces/).
+
+Mẫu ghép sẵn có tên, số điện thoại và ghi chú: [Địa chỉ giao hàng](/commerce/#địa-chỉ-giao-hàng).
 
 <PropsTable name="address-select" />

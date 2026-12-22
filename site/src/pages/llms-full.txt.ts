@@ -4,6 +4,8 @@ import { getCollection } from 'astro:content'
 
 import light from '../../../src/tokens/semantic.light.json'
 import * as appScreens from '../app-screens-example.mjs'
+import * as address from '../address-example.ts'
+import * as commerce from '../commerce-example.ts'
 import * as hoaGiap from '../hoa-giap-example.ts'
 import * as landing from '../landing-example.mjs'
 import * as lunarBlocks from '../lunar-blocks-example.ts'
@@ -13,7 +15,7 @@ import { paletteTable } from '../palette.mjs'
 import { wallpaperLinks } from '../wallpapers.mjs'
 import { hueTable, llmsFullTxt, originPhoto, originSwatches, semanticTable } from '../llms.mjs'
 
-const previewVars = { ...appScreens, ...hoaGiap, ...landing, ...lunarBlocks }
+const previewVars = { ...address, ...appScreens, ...commerce, ...hoaGiap, ...landing, ...lunarBlocks }
 
 // English demo sources, by name (what <ReactDemo name="…"> prints under the live example)
 const demos = import.meta.glob<string>('../demos/en/*.tsx', { query: '?raw', import: 'default', eager: true })
