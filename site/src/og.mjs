@@ -129,7 +129,8 @@ export async function ogPng(page) {
   const { data, info } = await shared
   return sharp(data, { raw: info })
     .composite([{ input: Buffer.from(wordsSvg(page)) }])
-    // Flat colours and text: with a palette the file is a third of the size and looks the same
-    .png({ palette: true, quality: 80, dither: 0, effort: 4 })
+    // Flat colours and text: five inks and their edges fit in 16 colours, a fraction of the
+    // size of full colour, and look the same
+    .png({ palette: true, colours: 16, dither: 0, effort: 10, compressionLevel: 9 })
     .toBuffer()
 }
