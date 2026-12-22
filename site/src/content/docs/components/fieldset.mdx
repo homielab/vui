@@ -23,10 +23,10 @@ export const validate = `const loi = (el) => {
 for (const form of document.querySelectorAll('form[data-vui-validate]:not([data-wired])')) {
   form.dataset.wired = ''
   for (const h of form.querySelectorAll('.vui-hint')) h.dataset.hint = h.textContent
-  const show = (el) => {
+  const show = (el, reset) => {
     const field = el.closest('.vui-field, .vui-check-item, .vui-fieldset')
     if (!field) return
-    const msg = loi(el)
+    const msg = reset ? '' : loi(el)
     let hint = field.querySelector('.vui-hint')
     if (!hint && msg) {
       hint = Object.assign(document.createElement('div'), { className: 'vui-hint', id: (el.id || el.name) + '-error' })
@@ -48,7 +48,19 @@ for (const form of document.querySelectorAll('form[data-vui-validate]:not([data-
       }
     }
   }
+  // checkValidity() only asks: no message, no focus
+  let asking = false
+  const check = form.checkValidity
+  form.checkValidity = () => {
+    asking = true
+    try {
+      return check.call(form)
+    } finally {
+      asking = false
+    }
+  }
   form.addEventListener('invalid', (e) => {
+    if (asking) return
     e.preventDefault()
     show(e.target)
     const first = [...form.elements].find((x) => 'validity' in x && !x.validity.valid)
@@ -56,6 +68,12 @@ for (const form of document.querySelectorAll('form[data-vui-validate]:not([data-
   }, true)
   form.addEventListener('input', (e) => {
     if (e.target.closest('[data-invalid]')) show(e.target)
+  })
+  // The fields get their first values back after this event: then every message goes
+  form.addEventListener('reset', () => {
+    setTimeout(() => {
+      for (const el of form.elements) if (el.hasAttribute('aria-invalid')) show(el, true)
+    })
   })
 }`
 
@@ -113,7 +131,7 @@ Các trường React của Vietnam UI (`Input`, `Textarea`, `Select`, `NumberFie
 
 ### HTML thuần (chỉ dùng CSS)
 
-Không dùng React thì thêm đoạn script tự đủ dưới đây cho `<form data-vui-validate>`: bắt sự kiện `invalid` ở pha capture, chặn bong bóng trình duyệt, điền câu tiếng Việt vào `.vui-hint` (tự tạo và nối `aria-describedby` nếu chưa có), đánh dấu `data-invalid` / `aria-invalid`, đưa con trỏ vào trường sai đầu tiên và xoá lỗi khi gõ.
+Không dùng React thì thêm đoạn script tự đủ dưới đây cho `<form data-vui-validate>`: bắt sự kiện `invalid` ở pha capture, chặn bong bóng trình duyệt, điền câu tiếng Việt vào `.vui-hint` (tự tạo và nối `aria-describedby` nếu chưa có), đánh dấu `data-invalid` / `aria-invalid`, đưa con trỏ vào trường sai đầu tiên, xoá lỗi khi gõ và khi `form.reset()`. `form.checkValidity()` chỉ trả kết quả, không hiện lỗi, không chuyển focus.
 
 <Preview stack script={validate} code={`<form data-vui-validate onsubmit="return false" style="display:grid;gap:var(--vui-space-3);width:100%;max-width:320px">
   <div class="vui-field">

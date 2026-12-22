@@ -14,7 +14,15 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 - Fixed: lunar dates before 1968 follow the calendar of the time, computed on UTC+8: 27 months between 1900 and 1967 now begin a day later (Tết 1965 is 2 February, not 1 February), which also moves three leap months (1917, 1922, 1938). Dates from 1968 on are unchanged.
 - Fixed: solar terms use the sun's apparent longitude, so a term that begins minutes after midnight falls on the right day (Sương giáng 2019 is 24 October); before 1968 they are reckoned on UTC+8 like the months.
 - Fixed: the lunar calendar no longer shows day 0 for the last day of some months (7 May 2054 is the 30th of the 3rd month), and a death anniversary on the 30th stays in its month when a leap month follows (30/3 in 2031 falls on 20 April).
-- Fixed: `error={false}` on DatePicker, PhoneInput, CccdInput and AddressSelect no longer hides their own message or hint; HoaGiapPicker still sends the chosen year after you page to another 60-year cycle; a server-rendered Countdown shows the time left once the page loads, not the time when it was built; the focus ring shows on a calendar day or a can chi year that is both selected and current.
+- Fixed: a disabled HoaGiapPicker no longer sends its year with the form, and its buttons and years cannot be used.
+- Fixed: calling `form.checkValidity()` yourself returns the result without moving focus or showing messages; submitting and `reportValidity()` still focus the first invalid field and show its message.
+- Fixed: Calendar with no `value` or `defaultMonth` hydrates on the month the server drew, then moves to the browser's month, instead of a hydration mismatch on the first of a month.
+- Fixed: DatePicker, PhoneInput and CccdInput attach their form-reset listener once instead of on every render when `defaultValue` is a new object each time.
+- Fixed: the plain-HTML validation script in the Fieldset docs clears its messages on `form.reset()` and stays quiet on `form.checkValidity()`.
+- Fixed: `error={false}` on DatePicker, PhoneInput, CccdInput and AddressSelect no longer hides their own message or hint.
+- Fixed: HoaGiapPicker still sends the chosen year after you page to another 60-year cycle.
+- Fixed: a server-rendered Countdown shows the time left once the page loads, not the time when it was built.
+- Fixed: the focus ring shows on a calendar day or a can chi year that is both selected and current.
 - Fixed: CurrencyInput, PhoneInput and CccdInput keep the caret in place when you pass your own `ref`, and Backspace or Delete beside a dot or a space removes the digit next to it; CurrencyInput rounds a fractional amount to whole đồng; `form.reset()` empties or restores CurrencyInput, PhoneInput, CccdInput and DatePicker; Calendar marks today by the visitor's clock, without a hydration error, and leaves Alt, Cmd and Ctrl arrows to the browser; OtpInput calls `onComplete` once per code; a controlled HoaGiapPicker can be cleared with `value={null}`.
 - Fixed: VietQR with an empty account or a zero amount shows a note in place of the code instead of breaking the page; Carousel's Previous button works when several narrow slides are in view; RatingDisplay draws half a flower for 4.5; Tree view keeps keys typed in a field inside an item, stays on the item while you type its name, gives look-alike item ids their own element ids and leaves Alt, Cmd and Ctrl arrows to the browser; dragging a Resizable handle past what the other panel allows stops at the nearest size instead of snapping back; Command no longer crashes on a key event without a key and starts with an empty search when its parent closes it; ThemeToggle shows the right state on a dark OS without `THEME_INIT_SCRIPT`; Avatar shows the initials when a server-rendered photo fails before the page loads; Countdown calls `onDone` on time; focus stays put after AddressSelect's retry and HoaGiapPicker's cycle buttons at the first or last cycle; `shadcn add` installs `@base-ui/react` with Hover 3D and Mask, and no longer installs Combobox with Command.
 - Fixed: a region with its own `data-theme` paints its own background, text and focus-ring gap, and Tailwind `dark:` no longer applies inside a light region nested in a dark one; pages print in the light theme; links and quiet buttons in an Alert reach 4.5:1 on every tint in the dark theme; the tab list no longer scrolls by 1px; reduced motion stops Tooltip and Tree toggle animations; long Phả đồ names wrap instead of spilling out; small ToggleGroup buttons keep their corners; the per-component CSS files of Calendar, Carousel, Button, Command and Table bring the styles they use.
@@ -25,7 +33,14 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 - Changed: `fromLunar` returns `null` for a lunar day that does not exist (the 30th of a 29-day month, month 13, a 31st) instead of a nearby date.
 - Fixed: the docs name tokens that exist, list every component in the AI skill, give each photo's licence, document `render` in props tables, and `/llms-full.txt` shows screen examples as HTML instead of source code.
 - Changed: the README screenshot shows the components as they look now, in both themes.
-- Fixed: CSS font-size tokens now emit `rem` so text follows the browser's default font size; OTP focus rings are no longer clipped; Button labels wrap on narrow screens; ScrollArea bars show while focused and on touch screens; MeritCard names reach 4.5:1 contrast at every width; Lịch bloc text stays at least 13px and menu Kbd keys at least 12px; Command's search beam thickens on focus; Table sticky/selected shadows and Hover 3D tilt mirror cleanly under right-to-left layouts.
+- Fixed: CSS font-size tokens now emit `rem` so text follows the browser's default font size.
+- Fixed: OTP focus rings are no longer clipped.
+- Fixed: Button labels wrap on narrow screens.
+- Fixed: ScrollArea bars show while focused and on touch screens.
+- Fixed: MeritCard names reach 4.5:1 contrast at every width.
+- Fixed: Lịch bloc text stays at least 13px and menu Kbd keys at least 12px.
+- Fixed: Command's search beam thickens on focus.
+- Fixed: Table sticky/selected shadows and Hover 3D tilt mirror cleanly under right-to-left layouts.
 
 ## 0.7.0 - 2026-12-21
 

@@ -3,7 +3,7 @@
 import { NumberField as BaseNumberField } from '@base-ui/react/number-field'
 import { useId, type ComponentProps, type ReactNode } from 'react'
 
-import { useNativeError } from '@/registry/vui/lib/use-validity'
+import { quietChecks, useNativeError } from '@/registry/vui/lib/use-validity'
 import { cx } from '@/registry/vui/lib/vui'
 
 type RootProps = ComponentProps<typeof BaseNumberField.Root>
@@ -55,6 +55,7 @@ export function NumberField({
 
   return (
     <div
+      ref={quietChecks}
       className={cx('vui-field', fieldClassName)}
       data-invalid={shownError ? '' : undefined}
       onInvalidCapture={native.onInvalid}>

@@ -2,7 +2,7 @@
 
 import { useId, type ComponentProps, type ReactNode } from 'react'
 
-import { useNativeError } from '@/lib/use-validity'
+import { quietChecks, useNativeError } from '@/lib/use-validity'
 import { cx } from '@/lib/vui'
 
 export interface InputProps extends Omit<ComponentProps<'input'>, 'size'> {
@@ -45,7 +45,7 @@ export function Input({
   const isInvalid = Boolean(shownError) || (invalid !== undefined && invalid !== false && invalid !== 'false')
 
   return (
-    <div className={cx('vui-field', fieldClassName)} data-invalid={isInvalid ? '' : undefined}>
+    <div ref={quietChecks} className={cx('vui-field', fieldClassName)} data-invalid={isInvalid ? '' : undefined}>
       <label className='vui-label' htmlFor={inputId}>
         {label}
         {required && (

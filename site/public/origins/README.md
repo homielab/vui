@@ -36,4 +36,6 @@ These photos are not under the MIT licence of the project; each keeps its own li
 | `sen.webp` | Vũ Hùng | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | https://commons.wikimedia.org/wiki/File:M%C3%99A_SEN_-_panoramio.jpg |
 | `son-son-thep-vang.webp` | Hoangkid | Public domain | https://commons.wikimedia.org/wiki/File:Queen_Trinh_Thi_Ngoc_Truc,_Mat_pagoda,_Thanh_Hoa_province,_early_17th_century_AD,_lacquered_wood_-_Vietnam_National_Museum_of_Fine_Arts_-_Hanoi,_Vietnam_-_DSC04915.JPG |
 
-Photos marked CC BY-SA were resized and converted to WebP; that is the only change.
+Changes to the photos marked CC BY-SA: all were resized and converted to WebP. Five were also cropped: `hoa-tiet-gach-bong.webp`, `hoa-tiet-hoi-van.webp` and `hoa-tiet-tho-cam.webp` to a square, `dong-bac-dong-duong.webp` and `sen.webp` at the edges. The copies stay under the licence of their original.
+
+`480/` and `800/` hold copies of the photos wider than that, scaled down to 480 and 800 pixels wide so phones download a smaller file. `site/scripts/images.mjs` writes them before dev and build; they are not in git, and each keeps the author and licence of the photo it was made from.

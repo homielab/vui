@@ -2,7 +2,7 @@
 
 import { useId, useMemo, type ComponentProps, type ReactNode } from 'react'
 
-import { useNativeError } from '@/registry/vui/lib/use-validity'
+import { quietChecks, useNativeError } from '@/registry/vui/lib/use-validity'
 import { cx, mergeRefs } from '@/registry/vui/lib/vui'
 
 export interface CheckboxProps extends Omit<ComponentProps<'input'>, 'type' | 'size'> {
@@ -56,7 +56,7 @@ export function Checkbox({
   )
 
   const control = (
-    <label className={cx('vui-check', !wrapped && fieldClassName)}>
+    <label ref={quietChecks} className={cx('vui-check', !wrapped && fieldClassName)}>
       <input
         ref={refs}
         id={inputId}

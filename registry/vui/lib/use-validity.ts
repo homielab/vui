@@ -43,10 +43,38 @@ function isFirstInvalid(el: Validatable): boolean {
   return true
 }
 
+// checkValidity() only asks: the browser shows nothing and leaves focus alone. But it fires the
+// same `invalid` event as a submit or reportValidity(), and nothing on the event tells them
+// apart, so a field wraps its own and its form's checkValidity to know when it is only a question.
+let asking = 0
+const wrapped = new WeakSet<object>()
+function quiet(target: { checkValidity(): boolean }) {
+  if (wrapped.has(target)) return
+  wrapped.add(target)
+  const check = target.checkValidity
+  target.checkValidity = function (this: unknown) {
+    asking++
+    try {
+      return check.call(this)
+    } finally {
+      asking--
+    }
+  }
+}
+export function quietChecks(node: HTMLElement | null) {
+  const scope = node?.tagName === 'LEGEND' ? node.parentElement : node
+  for (const el of scope?.querySelectorAll<Validatable>('input, select, textarea') ?? []) {
+    quiet(el)
+    if (el.form) quiet(el.form)
+  }
+}
+
 /**
  * Replaces the browser's validation bubble with a Vietnamese (or English under lang="en")
  * message inside the field. The caller's `error` always wins; once shown, the message
  * updates as the user edits the field and clears when it becomes valid or the form resets.
+ * `quietChecks` is the ref of an element around the field's controls (or the group's legend), so that a
+ * checkValidity() call stays silent.
  */
 export function useNativeError(error?: ReactNode) {
   const [native, setNative] = useState('')
@@ -55,7 +83,7 @@ export function useNativeError(error?: ReactNode) {
 
   const onInvalid = (event: SyntheticEvent<HTMLElement>) => {
     const el = event.target
-    if (!isValidatable(el)) return
+    if (!isValidatable(el) || asking) return
     event.preventDefault()
     setNative(readMessage(el))
     if (isFirstInvalid(el)) el.focus()

@@ -2,7 +2,7 @@
 
 import { useId, type ChangeEventHandler, type ComponentProps, type ReactNode } from 'react'
 
-import { useNativeError } from '@/registry/vui/lib/use-validity'
+import { quietChecks, useNativeError } from '@/registry/vui/lib/use-validity'
 import { cx } from '@/registry/vui/lib/vui'
 
 export interface RadioOption {
@@ -81,7 +81,7 @@ export function RadioGroup({
         native.onInvalid(event)
         onInvalidCapture?.(event)
       }}>
-      <legend id={legendId} className='vui-legend'>
+      <legend ref={quietChecks} id={legendId} className='vui-legend'>
         {legend}
         {required && (
           <span className='vui-required' aria-hidden='true'>

@@ -92,6 +92,15 @@ function subscribeToday(onChange: () => void) {
   return () => clearTimeout(timer)
 }
 
+// The day the server drew as the one that takes Tab, read back from its markup while hydrating:
+// the server's clock and time zone may differ from the browser's (the 1st of a month, a page
+// built last month), and the first client render must match what is on the page
+function serverDay(titleId: string) {
+  if (typeof document === 'undefined') return null
+  const [y, m, d] = (document.getElementById(titleId)?.dataset.day ?? '').split('-').map(Number)
+  return y && m && d ? new Date(y, m - 1, d) : null
+}
+
 const lunarOf = (d: Date) => toLunar({ year: d.getFullYear(), month: d.getMonth() + 1, day: d.getDate() })
 
 const cap = (text: string) => text[0].toUpperCase() + text.slice(1)
@@ -173,7 +182,14 @@ export function Calendar(props: CalendarProps) {
   const anchor = range?.start ?? single ?? null
 
   const clamp = (d: Date) => (minDay && d < minDay ? minDay : maxDay && d > maxDay ? maxDay : d)
-  const [focusedDay, setFocused] = useState(() => clamp(startOfDay(shownMonth ?? defaultMonth ?? anchor ?? today ?? new Date())))
+  const [drawn] = useState(() => serverDay(titleId))
+  const [focusedDay, setFocused] = useState(() => clamp(startOfDay(shownMonth ?? defaultMonth ?? anchor ?? today ?? drawn ?? new Date())))
+  // With no month or day given, the server's month was only a guess: once hydrated, go to the browser's today
+  const [catchUp, setCatchUp] = useState(drawn !== null && !shownMonth && !defaultMonth && !anchor)
+  if (catchUp && today) {
+    setCatchUp(false)
+    setFocused(clamp(today))
+  }
   // A controlled value changed from outside (a reset, a "Today" button, a typed date): show its month
   const anchorTime = value !== undefined && anchor ? anchor.getTime() : null
   const [followed, setFollowed] = useState(anchorTime)
@@ -296,7 +312,11 @@ export function Calendar(props: CalendarProps) {
       <div className='vui-calendar-header'>
         {nav('prevYear', '«', -12)}
         {nav('prevMonth', '‹', -1)}
-        <div className='vui-calendar-title' id={titleId} aria-live='polite'>
+        <div
+          className='vui-calendar-title'
+          id={titleId}
+          aria-live='polite'
+          data-day={`${focused.getFullYear()}-${month + 1}-${focused.getDate()}`}>
           {cap(monthTitle)}
           {subtitle && <span className='vui-calendar-subtitle'>{subtitle}</span>}
         </div>

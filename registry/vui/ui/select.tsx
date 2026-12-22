@@ -2,7 +2,7 @@
 
 import { useId, type ComponentProps, type ReactNode } from 'react'
 
-import { useNativeError } from '@/registry/vui/lib/use-validity'
+import { quietChecks, useNativeError } from '@/registry/vui/lib/use-validity'
 import { cx } from '@/registry/vui/lib/vui'
 
 export interface SelectProps extends Omit<ComponentProps<'select'>, 'size'> {
@@ -48,7 +48,7 @@ export function Select({
   const initial = value === undefined && defaultValue === undefined && placeholder ? '' : defaultValue
 
   return (
-    <div className={cx('vui-field', fieldClassName)} data-invalid={shownError ? '' : undefined}>
+    <div ref={quietChecks} className={cx('vui-field', fieldClassName)} data-invalid={shownError ? '' : undefined}>
       <label className='vui-label' htmlFor={selectId}>
         {label}
         {required && (

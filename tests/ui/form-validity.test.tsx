@@ -151,3 +151,39 @@ test('Textarea, Select, Checkbox, RadioGroup and NumberField show and clear Viet
   await click(inc)
   expect(qty.getAttribute('aria-invalid')).toBeNull()
 })
+
+test('form.checkValidity() by hand moves no focus and shows no message; submit still does both', async () => {
+  const host = await mount(
+    <form>
+      <Input id='ho-ten' label='Họ và tên' name='name' required />
+      <Textarea id='ghi-chu' label='Ghi chú' name='note' required />
+      <Checkbox id='dong-y' label='Đồng ý' name='agree' required />
+      <button type='submit'>Gửi</button>
+    </form>
+  )
+  const form = host.querySelector('form')!
+  const name = host.querySelector<HTMLInputElement>('#ho-ten')!
+  const button = host.querySelector('button')!
+  button.focus()
+
+  let valid = true
+  await act(async () => {
+    valid = form.checkValidity()
+  })
+  expect(valid).toBe(false)
+  expect(document.activeElement).toBe(button)
+  expect(host.querySelectorAll('[role=alert]').length).toBe(0)
+  expect(host.querySelectorAll('[aria-invalid=true]').length).toBe(0)
+
+  await act(async () => {
+    valid = name.checkValidity()
+  })
+  expect(valid).toBe(false)
+  expect(document.activeElement).toBe(button)
+  expect(host.querySelectorAll('[role=alert]').length).toBe(0)
+
+  await submit(form)
+  expect(document.activeElement).toBe(name)
+  expect(host.querySelectorAll('[role=alert]').length).toBe(3)
+  expect(referenced(name, 'aria-describedby').length).toBe(1)
+})

@@ -158,3 +158,86 @@ test('HoaGiapPicker: a controlled value can be cleared with null', async () => {
   await click(host.querySelector('input[value="1991"]')!)
   expect(new FormData(form).get('nam')).toBe('1991')
 })
+
+test('HoaGiapPicker: disabled sends nothing with the form, enabled sends its year', async () => {
+  function Demo() {
+    const [off, setOff] = useState(true)
+    return (
+      <form>
+        <HoaGiapPicker legend='Năm sinh' name='nam' defaultValue={1990} disabled={off} />
+        <button type='button' id='bat' onClick={() => setOff(false)} />
+      </form>
+    )
+  }
+  const host = await mount(<Demo />)
+  const form = host.querySelector('form')!
+  expect(new FormData(form).has('nam')).toBe(false)
+  expect(host.querySelectorAll('input[type=radio]:not(:disabled)').length).toBe(0)
+  await click(host.querySelector('#bat')!)
+  expect(new FormData(form).get('nam')).toBe('1990')
+})
+
+test('Calendar: with no value or defaultMonth, hydration keeps the server month, then follows the browser clock', async () => {
+  const calendar = <Calendar />
+  const shown = (host: Element) => host.querySelector('[data-day]')!.getAttribute('data-day')!.split('-').slice(0, 2).join('-')
+  setSystemTime(new Date(2027, 0, 31, 12))
+  const host = document.body.appendChild(document.createElement('div'))
+  host.innerHTML = renderToString(calendar)
+  expect(shown(host)).toBe('2027-1')
+  const days = host.querySelectorAll('.vui-calendar-day').length
+  setSystemTime(new Date(2027, 1, 1, 12))
+  const errors: unknown[] = []
+  const logged = console.error
+  console.error = (...args: unknown[]) => errors.push(args)
+  const root = await act(async () => hydrateRoot(host, calendar, { onRecoverableError: (error) => errors.push(error) }))
+  console.error = logged
+  expect(errors).toEqual([])
+  expect(days).toBeGreaterThan(0)
+  expect(shown(host)).toBe('2027-2')
+  expect(host.querySelector('[aria-current=date]')!.textContent).toBe('1')
+  await act(async () => root.unmount())
+  host.remove()
+  setSystemTime()
+})
+
+test('DatePicker and PhoneInput: the reset listener is attached once across re-renders and reset restores the default', async () => {
+  const added: string[] = []
+  const add = HTMLFormElement.prototype.addEventListener
+  HTMLFormElement.prototype.addEventListener = function (this: HTMLFormElement, ...args: Parameters<typeof add>) {
+    added.push(args[0])
+    return add.apply(this, args)
+  } as typeof add
+  try {
+    function Demo() {
+      const [, setCount] = useState(0)
+      return (
+        <form>
+          <DatePicker id='d' label='Ngày' name='ngay' defaultValue={new Date(2026, 1, 17)} />
+          <PhoneInput label='Số điện thoại' name='dt' defaultValue='0912345678' />
+          <button type='button' id='ve' onClick={() => setCount((n) => n + 1)} />
+        </form>
+      )
+    }
+    const host = await mount(<Demo />)
+    const form = host.querySelector('form')!
+    const resets = () => added.filter((type) => type === 'reset').length
+    const before = resets()
+    expect(before).toBeGreaterThan(0)
+    const before_sent = [...new FormData(form).entries()]
+    for (let i = 0; i < 3; i++) await click(host.querySelector('#ve')!)
+    expect(resets()).toBe(before)
+
+    const date = host.querySelector<HTMLInputElement>('#d')!
+    const phone = host.querySelector<HTMLInputElement>('.vui-id-input')!
+    await type(date, '01/03/2026')
+    await blur(date)
+    await type(phone, '0987654321')
+    await blur(phone)
+    expect([...new FormData(form).entries()]).not.toEqual(before_sent)
+    await act(async () => form.reset())
+    expect([...new FormData(form).entries()]).toEqual(before_sent)
+    expect(resets()).toBe(before)
+  } finally {
+    HTMLFormElement.prototype.addEventListener = add
+  }
+})

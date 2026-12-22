@@ -238,16 +238,17 @@ export function DatePicker(props: DatePickerProps) {
   // The browser's own validation then stops the form, as it does for a native date field;
   // also under an `error` of your own, which only replaces the message shown
   // form.reset() brings back defaultValue and drops what was typed
-  const initial = defaultValue ?? null
-  useEffect(
-    () =>
-      onFormReset(startInput.current, () => {
-        if (value === undefined) setOwn(initial)
-        setDrafts([null, null])
-        setProblem(null)
-      }),
-    [initial, value]
-  )
+  // (the latest props through a ref: an inline defaultValue is a new object on every render,
+  // and the listener is attached once)
+  const reset = useRef(() => {})
+  useEffect(() => {
+    reset.current = () => {
+      if (value === undefined) setOwn(defaultValue ?? null)
+      setDrafts([null, null])
+      setProblem(null)
+    }
+  })
+  useEffect(() => onFormReset(startInput.current, () => reset.current()), [])
 
   const fault = problem ? problem.at : null
   useEffect(() => {

@@ -104,6 +104,7 @@ export function HoaGiapPicker({
   max = Infinity,
   today,
   required,
+  disabled,
   labels,
   hint,
   error,
@@ -187,6 +188,7 @@ export function HoaGiapPicker({
     <fieldset
       className={cx('vui-fieldset', className)}
       data-invalid={error ? '' : undefined}
+      disabled={disabled}
       {...props}
       aria-describedby={cx(describedBy, noteId) || undefined}>
       <legend id={legendId} className='vui-legend'>
@@ -219,7 +221,7 @@ export function HoaGiapPicker({
               name={name ?? autoId}
               value={year}
               checked={chosen === year}
-              disabled={year < min || year > max}
+              disabled={disabled || year < min || year > max}
               required={required && !offScreen}
               onChange={(event) => {
                 onChange?.(event)
@@ -231,7 +233,8 @@ export function HoaGiapPicker({
           </label>
         ))}
       </div>
-      {offScreen && <input type='hidden' name={name ?? autoId} value={chosen} />}
+      {/* Disabled like the radios: a disabled group sends nothing with the form */}
+      {offScreen && <input type='hidden' name={name ?? autoId} value={chosen} disabled={disabled} />}
       {error ? (
         <div key='error' id={noteId} className='vui-hint' role='alert'>
           {error}

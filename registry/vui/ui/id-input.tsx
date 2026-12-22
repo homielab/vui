@@ -79,15 +79,15 @@ function IdField<T>({
   const noteId = shownError || hint ? `${inputId}-note` : undefined
   const input = useRef<HTMLInputElement>(null)
   const refs = useMemo(() => mergeRefs(input, ref), [ref])
-  // form.reset() brings back defaultValue
-  useEffect(
-    () =>
-      onFormReset(input.current, () => {
-        if (value === undefined) setOwn(kind.format(defaultValue))
-        setLeft(false)
-      }),
-    [kind, defaultValue, value]
-  )
+  // form.reset() brings back defaultValue (the latest props through a ref: the listener is attached once)
+  const reset = useRef(() => {})
+  useEffect(() => {
+    reset.current = () => {
+      if (value === undefined) setOwn(kind.format(defaultValue))
+      setLeft(false)
+    }
+  })
+  useEffect(() => onFormReset(input.current, () => reset.current()), [])
   // Where the caret goes after the spaces move: after this many digits (and +)
   const caret = useRef<number | null>(null)
 

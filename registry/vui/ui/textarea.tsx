@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState, type ComponentProps, type ReactNode } from 'react'
 
-import { useNativeError } from '@/registry/vui/lib/use-validity'
+import { quietChecks, useNativeError } from '@/registry/vui/lib/use-validity'
 import { cx, mergeRefs } from '@/registry/vui/lib/vui'
 
 export interface TextareaProps extends ComponentProps<'textarea'> {
@@ -76,7 +76,7 @@ export function Textarea({
   const countId = counted ? `${areaId}-count` : undefined
 
   return (
-    <div className={cx('vui-field', fieldClassName)} data-invalid={shownError ? '' : undefined}>
+    <div ref={quietChecks} className={cx('vui-field', fieldClassName)} data-invalid={shownError ? '' : undefined}>
       <label className='vui-label' htmlFor={areaId}>
         {label}
         {required && (
