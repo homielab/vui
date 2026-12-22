@@ -77,6 +77,38 @@ test('line breaks are kept, a word too long is cut into lines without losing a l
   expect(parts.join('')).toBe(long)
 })
 
+test('a greeting with too many line breaks is set as running text, no taller than one that fits', () => {
+  const words = Array.from({ length: 70 }, (_, i) => [...'aăâeêioôơuưy'][i % 12])
+  for (const template of ['li-xi', 'cau-doi'] as const) {
+    const card = (greeting: string) => tetCard(input({ template, greeting }), palette).texts
+    const others = new Set(card('').map((line) => JSON.stringify(line)))
+    const linesOf = (greeting: string) => card(greeting).filter((line) => !others.has(JSON.stringify(line)))
+    const top = (lines: ReturnType<typeof linesOf>) => Math.min(...lines.map(({ y, size }) => y - size * 0.7))
+    const bottom = (lines: ReturnType<typeof linesOf>) => Math.max(...lines.map(({ y }) => y))
+
+    // One word a line: the breaks stay for as long as the lines fit
+    let most = 1
+    while (most < words.length && linesOf(words.slice(0, most + 1).join('\n')).length === most + 1) most++
+    const full = linesOf(words.slice(0, most).join('\n'))
+    expect(most).toBeGreaterThan(5)
+    expect(most).toBeLessThan(words.length)
+    expect(full.map(({ text }) => text)).toEqual(words.slice(0, most))
+
+    for (const greeting of [
+      words.slice(0, most + 1).join('\n'),
+      words.join('\n'),
+      `An${'\n'.repeat(130)}khang`,
+      `${'ế'.repeat(70)}${'\nơ'.repeat(35)}`
+    ]) {
+      const lines = linesOf(greeting)
+      expect(lines).toEqual(linesOf(greeting.replace(/\s+/g, ' ')))
+      expect(lines.map(({ text }) => text).join('').replace(/\s/g, '')).toBe(greeting.replace(/\s/g, ''))
+      expect(top(lines)).toBeGreaterThanOrEqual(top(full))
+      expect(bottom(lines)).toBeLessThanOrEqual(bottom(full))
+    }
+  }
+})
+
 test("the card's year is the coming one before Tết and the new one through the first month", () => {
   const { tet } = lunarYearFacts(2027)
   const midnight = vietnamMidnight(tet)

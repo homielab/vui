@@ -126,7 +126,7 @@ interface Box {
 // Room for a hook over a circumflex above the line and a dot below it
 const LEADING = 1.36
 
-/** Text centred in a box, at the largest size that fits it. */
+/** Text centred in a box, at the largest size that fits it. With more lines than fit at the smallest size, line breaks become spaces. */
 function fit(text: string, box: Box, measure: Measure): CardText[] {
   const value = clean(text)
   if (!value) return []
@@ -140,6 +140,8 @@ function fit(text: string, box: Box, measure: Measure): CardText[] {
     size -= 2
   }
   const step = size * LEADING
+  // From the top of the first line's capitals to the last baseline: the space around them may stick out
+  if (value.includes('\n') && (lines.length - 1) * step + size * 0.7 > box.height) return fit(value.replace(/\s+/g, ' '), box, measure)
   const first = box.top + (box.height - lines.length * step) / 2 + step * 0.5 + size * 0.32
   return lines.map((line, i) => ({ text: line, x: box.x, y: Math.round(first + i * step), size, font: box.font, fill: box.fill }))
 }
