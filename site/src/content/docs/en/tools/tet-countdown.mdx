@@ -1,0 +1,45 @@
+---
+title: "Countdown to Tết, the Vietnamese New Year"
+description: "Days, hours and minutes left until Tết, the Vietnamese Lunar New Year: its date, weekday and zodiac animal, with the dates of the next five."
+---
+
+import Tool from '../../../../components/Tool.astro'
+import TetTool from '../../../../tools/tet-tool.tsx'
+
+In the last weeks of the lunar year, everyone in Vietnam asks the same thing: how many days until Tết? The clock below counts to midnight in Vietnam at the start of the first day of the lunar year. Once that midnight passes, it moves on to the next Tết by itself.
+
+<Tool note="Worked out in your browser on Vietnam's time (UTC+7); nothing is sent anywhere.">
+  <TetTool client:load lang="en" builtAt={Date.now()} />
+</Tool>
+
+## How it is worked out
+
+- **Tết is the first day of the first lunar month,** so its date changes every year, usually between 21 January and 20 February. Lunar dates are worked out from astronomy on Vietnam's time, with Hồ Ngọc Đức's published algorithm; see [Lunar date converter](/en/tools/lunar-converter/).
+- **Some years have no "30 Tết".** A lunar month has 29 or 30 days. When the twelfth month, tháng Chạp, has only 29, New Year's Eve falls on day 29, as in every year from Tết 2025 to Tết 2032. The last column of the table says which.
+- **Giao thừa** is the midnight between the last day of the old year and the first of the new one. In another time zone, the clock still counts to midnight in Vietnam.
+- **The year's name** follows can chi, a cycle of sixty years; see [Can chi and zodiac lookup](/en/tools/can-chi/).
+
+## Use it in your project
+
+The clock is Vietnam UI's [Countdown](/en/components/countdown/) and the date comes from the function `fromLunar`; both are open source under the MIT licence:
+
+```sh
+npx shadcn add @vui/countdown @vui/lunar
+```
+
+```tsx
+import { Countdown } from '@/components/ui/countdown'
+import { fromLunar, lunarYearName } from '@/lib/lunar'
+
+const { year, month, day } = fromLunar({ year: 2027, month: 1, day: 1, leap: false })!
+// Midnight in Vietnam is 17:00 UTC the day before
+const midnight = Date.UTC(year, month - 1, day) - 7 * 3600 * 1000
+
+<Countdown
+  to={midnight}
+  label={`Time left until Tết ${lunarYearName(2027)}`}
+  labels={{ days: 'days', hours: 'hours', minutes: 'minutes', seconds: 'seconds' }}
+/>
+```
+
+See also the tear-off calendar [Lịch bloc](/en/components/lich-bloc/) and the [Lunar calendar blocks](/en/lunar-blocks/).

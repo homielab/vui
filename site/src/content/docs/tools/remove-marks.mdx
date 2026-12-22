@@ -1,0 +1,42 @@
+---
+title: "Bỏ dấu tiếng Việt: chuyển chữ có dấu thành không dấu"
+description: "Dán chữ tiếng Việt có dấu, nhận ngay bản không dấu và slug cho đường dẫn, tên file. Giữ nguyên xuống dòng, đổi đúng chữ đ, có nút chép."
+---
+
+import Tool from '../../../components/Tool.astro'
+import RemoveMarksTool from '../../../tools/remove-marks-tool.tsx'
+
+Nội dung chuyển khoản, tên file, đường dẫn bài viết, tên đăng nhập: nhiều nơi vẫn chỉ nhận chữ không dấu. Dán chữ vào ô dưới đây, bản không dấu và slug hiện ra ngay.
+
+<Tool note="Đổi trong trình duyệt của bạn; chữ bạn dán không được gửi đi đâu.">
+  <RemoveMarksTool client:load lang="vi" />
+</Tool>
+
+## Cách đổi
+
+- **Bản không dấu** bỏ dấu thanh, dấu mũ, dấu trăng, dấu móc và đổi đ thành d, Đ thành D. Chữ hoa, chữ thường, dấu câu, khoảng trắng và xuống dòng giữ nguyên: "Đường Nguyễn Huệ" thành "Duong Nguyen Hue".
+- **Slug** viết thường, mỗi cụm khoảng trắng hay dấu câu thành một gạch nối: "Phở bò, Hà Nội!" thành "pho-bo-ha-noi". Mỗi dòng ra một slug, tiện khi đổi cả danh sách.
+- **Chữ đ phải đổi riêng.** Unicode coi đ là một chữ cái, không phải d thêm dấu, nên cách bỏ dấu thường gặp để sót nó: "Đà Nẵng" thành "Đa Nang".
+- **Chữ dựng sẵn và chữ tổ hợp** ra cùng kết quả. Cùng chữ "ế" có thể lưu thành một ký tự (NFC) hoặc ba ký tự (NFD, hay gặp ở tên file chép từ máy Mac).
+
+Bỏ dấu là việc một chiều: "ma" có thể là ma, má, mà, mả, mã hay mạ, nên không công cụ nào trả lại dấu chắc chắn đúng. Hãy giữ bản gốc.
+
+## Dùng trong dự án của bạn
+
+Công cụ dùng hàm `boDau` và `khongDau` của Vietnam UI, mã nguồn mở, giấy phép MIT, không phụ thuộc gì:
+
+```sh
+npx shadcn add @vui/vi
+```
+
+```ts
+import { boDau, khongDau } from '@/lib/vi'
+
+boDau('Đường Nguyễn Huệ') // "Duong Nguyen Hue"
+khongDau('Hà Nội')        // "ha noi"
+
+const slug = (text: string) => khongDau(text).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+slug('Phở bò, Hà Nội!')   // "pho-bo-ha-noi"
+```
+
+Tìm kiếm không dấu, sắp xếp tên, ngày và số kiểu Việt: xem [Giao diện cho tiếng Việt](/vietnamese-text/#tìm-kiếm-sắp-xếp-ngày-và-số).

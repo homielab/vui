@@ -1,0 +1,46 @@
+---
+title: "Vietnam's old provinces and their new names since July 2025"
+description: "Type an old Vietnamese province to see which of the 34 provinces and cities it belongs to since 1 July 2025, with the full table of mergers."
+---
+
+import ProvincesTable from '../../../../components/ProvincesTable.astro'
+import Tool from '../../../../components/Tool.astro'
+import OldProvincesTool from '../../../../tools/old-provinces-tool.tsx'
+
+On 1 July 2025 Vietnam's 63 provinces and cities became 34. The old names live on in papers, on signs and in the way people say where they come from. Type an old name below to see where it belongs now.
+
+<Tool note="Looked up in your browser; the name you type is not sent anywhere.">
+  <OldProvincesTool client:load lang="en" />
+</Tool>
+
+## All 34 provinces and cities
+
+<ProvincesTable lang="en" />
+
+## Source and scope
+
+- **Source:** Resolution 202/2025/QH15 of the National Assembly on the arrangement of provinces, passed on 12 June 2025; the new provincial governments started work on 1 July 2025.
+- **23 provinces and cities were formed by the mergers, 11 stayed as they were.** Each new unit took its name from one of the old ones, so one name may mean a smaller or a larger area: today's Lâm Đồng includes Đắk Nông and Bình Thuận.
+- **Huế** was not merged: the province Thừa Thiên Huế became the centrally governed city of Huế on 1 January 2025, before these mergers. Either name finds it.
+- **Provinces only.** Wards and communes were rearranged too, and districts no longer exist; this tool does not convert an address down to the commune.
+
+## Use it in your project
+
+The data is in Vietnam UI's `vn-address`, open source under the MIT licence:
+
+```sh
+npx shadcn add @vui/vn-address
+```
+
+```ts
+import { PROVINCES, matchesPlace, provinceFullName } from '@/lib/vn-address'
+
+const now = PROVINCES.find((p) => [p.name, ...(p.formerly ?? [])].includes('Bình Dương'))!
+provinceFullName(now)  // "Thành phố Hồ Chí Minh"
+now.formerly           // the provinces it took in: Bình Dương, Bà Rịa - Vũng Tàu
+
+// Typing without marks, initials and old names all match
+matchesPlace(now.name, 'binh duong', now.formerly)  // true
+```
+
+For a whole field that goes from province to ward and still understands old names, see [Address select](/en/components/address-select/).

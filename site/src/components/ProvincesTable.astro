@@ -1,0 +1,33 @@
+---
+// The 34 provinces and cities since 1 July 2025 and the old ones each was formed from: plain HTML for the page and crawlers.
+import { PROVINCES } from '../../../registry/vui/lib/vn-address'
+
+interface Props {
+  lang?: 'vi' | 'en'
+}
+const vi = (Astro.props.lang ?? 'vi') === 'vi'
+const kind = (city: boolean) => (city ? (vi ? 'Thành phố' : 'City') : vi ? 'Tỉnh' : 'Province')
+---
+
+<table>
+  <thead>
+    <tr>
+      <th>{vi ? 'Mã' : 'Code'}</th>
+      <th>{vi ? 'Tỉnh, thành từ 1/7/2025' : 'Since 1 July 2025'}</th>
+      <th>{vi ? 'Loại' : 'Kind'}</th>
+      <th>{vi ? 'Hợp nhất từ các tỉnh, thành cũ' : 'Formed from'}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {
+      PROVINCES.map((p) => (
+        <tr>
+          <td>{p.code}</td>
+          <td>{p.name}</td>
+          <td>{kind(p.kind === 'thanh-pho')}</td>
+          <td>{p.formerly ? [p.name, ...p.formerly].join(', ') : vi ? 'Giữ nguyên' : 'Unchanged'}</td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>

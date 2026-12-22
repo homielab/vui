@@ -1,0 +1,41 @@
+---
+title: "Đếm ngược Tết: còn bao nhiêu ngày nữa tới Tết"
+description: "Còn bao nhiêu ngày, giờ, phút nữa tới mùng 1 Tết Nguyên đán, Tết rơi vào thứ mấy, năm con gì, có 30 Tết không; kèm ngày Tết của năm năm tới."
+---
+
+import Tool from '../../../components/Tool.astro'
+import TetTool from '../../../tools/tet-tool.tsx'
+
+Qua rằm tháng Chạp, câu hỏi "còn mấy ngày nữa thì Tết?" có ở khắp nơi: nhà canh nồi bánh chưng, người xa quê canh vé tàu. Đồng hồ dưới đây đếm tới đúng 0 giờ mùng 1 Tết theo giờ Việt Nam. Qua giao thừa, nó tự chuyển sang đếm tới Tết năm sau.
+
+<Tool note="Tính theo giờ Việt Nam (UTC+7), ngay trong trình duyệt của bạn; không có gì được gửi đi.">
+  <TetTool client:load lang="vi" builtAt={Date.now()} />
+</Tool>
+
+## Cách tính
+
+- **Tết là mùng 1 tháng Giêng âm lịch,** nên ngày dương mỗi năm một khác, thường trong khoảng 21/1 đến 20/2. Ngày âm được tính bằng thiên văn theo giờ Việt Nam, thuật toán công khai của Hồ Ngọc Đức; chi tiết ở trang [Đổi ngày âm dương](/tools/lunar-converter/).
+- **Có năm không có 30 Tết.** Tháng âm dài 29 hoặc 30 ngày. Năm nào tháng Chạp chỉ có 29 ngày thì giao thừa là đêm 29: từ Tết 2025 đến Tết 2032, năm nào cũng vậy. Cột "Đêm giao thừa" trong bảng cho biết điều đó.
+- **Giao thừa** là lúc nửa đêm giữa ngày cuối tháng Chạp và mùng 1. Bạn ở múi giờ khác thì đồng hồ vẫn đếm tới nửa đêm ở Việt Nam.
+- **Tên năm** theo can chi, sáu mươi năm mới lặp lại; xem [Tra can chi, con giáp](/tools/can-chi/).
+
+## Dùng trong dự án của bạn
+
+Đồng hồ là [Countdown](/components/countdown/) của Vietnam UI, ngày Tết do hàm `fromLunar` tính; cả hai mã nguồn mở, giấy phép MIT:
+
+```sh
+npx shadcn add @vui/countdown @vui/lunar
+```
+
+```tsx
+import { Countdown } from '@/components/ui/countdown'
+import { fromLunar, lunarYearName } from '@/lib/lunar'
+
+const { year, month, day } = fromLunar({ year: 2027, month: 1, day: 1, leap: false })!
+// 0 giờ ở Việt Nam là 17 giờ hôm trước theo UTC
+const giaoThua = Date.UTC(year, month - 1, day) - 7 * 3600 * 1000
+
+<Countdown to={giaoThua} label={`Còn tới Tết ${lunarYearName(2027)}`} />
+```
+
+Xem thêm tờ lịch xé [Lịch bloc](/components/lich-bloc/) và [Mẫu âm lịch](/lunar-blocks/).

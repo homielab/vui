@@ -46,7 +46,11 @@ export const NAV = [
       ['tools/lunar-converter', 'Đổi ngày âm dương', 'Lunar date converter'],
       ['tools/money-to-words', 'Đọc số tiền bằng chữ', 'Đồng in words'],
       ['tools/vietqr', 'Tạo mã VietQR', 'VietQR code maker'],
-      ['tools/can-chi', 'Tra can chi, con giáp', 'Can chi and zodiac lookup']
+      ['tools/can-chi', 'Tra can chi, con giáp', 'Can chi and zodiac lookup'],
+      ['tools/tet-countdown', 'Đếm ngược Tết', 'Countdown to Tết'],
+      ['tools/remove-marks', 'Bỏ dấu tiếng Việt', 'Remove Vietnamese marks'],
+      ['tools/old-provinces', 'Tỉnh cũ → tỉnh mới', 'Old to new provinces'],
+      ['tools/cccd', 'Đọc số căn cước (CCCD)', 'Citizen ID number reader']
     ]
   },
   {

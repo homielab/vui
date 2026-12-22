@@ -4,6 +4,10 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
+### Added
+
+- Four free tools on the docs site: a countdown to Tết, Vietnamese text without marks, old to new provinces, and what a citizen ID number says.
+
 ## 0.9.0 - 2026-12-22
 
 ### Added

@@ -24,6 +24,9 @@ const { note } = Astro.props
     color: var(--vui-color-text-muted);
     font-size: var(--vui-font-size-label);
   }
+  .vui-tool a:not([class]) {
+    color: var(--sl-color-text-accent);
+  }
   .vui-tool-body,
   .vui-tool-form,
   .vui-tool-output {
@@ -77,6 +80,17 @@ const { note } = Astro.props
     font-size: var(--vui-font-size-body-lg);
     line-height: var(--vui-font-line-height-normal);
     overflow-wrap: anywhere;
+  }
+  /* Line breaks of a pasted text are kept */
+  .vui-tool-result-value[data-lines] {
+    white-space: pre-wrap;
+  }
+  .vui-tool-list {
+    display: grid;
+    gap: var(--vui-space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
   .vui-tool-actions {
     display: flex;

@@ -1,0 +1,46 @@
+---
+title: "Tra tỉnh cũ sang tỉnh mới sau sáp nhập 1/7/2025"
+description: "Gõ tên tỉnh cũ, có dấu hay không dấu, để biết nay thuộc tỉnh, thành nào; kèm bảng đủ 34 tỉnh, thành từ 1/7/2025 và các tỉnh đã nhập vào."
+---
+
+import ProvincesTable from '../../../components/ProvincesTable.astro'
+import Tool from '../../../components/Tool.astro'
+import OldProvincesTool from '../../../tools/old-provinces-tool.tsx'
+
+Từ 1/7/2025, 63 tỉnh, thành phố còn 34. Tên tỉnh cũ vẫn nằm trên giấy tờ, biển hiệu và trong cách người ta giới thiệu quê mình. Gõ tên cũ vào ô dưới đây để biết nay thuộc tỉnh, thành nào.
+
+<Tool note="Tra trong trình duyệt của bạn; tên bạn gõ không được gửi đi đâu.">
+  <OldProvincesTool client:load lang="vi" />
+</Tool>
+
+## Đủ 34 tỉnh, thành phố
+
+<ProvincesTable lang="vi" />
+
+## Nguồn và phạm vi
+
+- **Nguồn:** Nghị quyết 202/2025/QH15 của Quốc hội về sắp xếp đơn vị hành chính cấp tỉnh, thông qua ngày 12/6/2025; chính quyền các tỉnh, thành mới hoạt động từ 1/7/2025.
+- **23 tỉnh, thành hình thành sau sắp xếp, 11 giữ nguyên.** Tên mới luôn lấy từ một trong các tỉnh, thành cũ, nên cùng một tên có thể chỉ hai vùng rộng hẹp khác nhau: Lâm Đồng ngày nay gồm cả Đắk Nông và Bình Thuận.
+- **Huế** không sáp nhập: tỉnh Thừa Thiên Huế thành thành phố Huế trực thuộc trung ương từ 1/1/2025, trước đợt sắp xếp này. Gõ tên nào cũng tra ra.
+- **Chỉ tra cấp tỉnh.** Phường, xã cũng được sắp xếp lại và cấp huyện không còn; công cụ này không đổi địa chỉ tới cấp xã.
+
+## Dùng trong dự án của bạn
+
+Dữ liệu nằm trong `vn-address` của Vietnam UI, mã nguồn mở, giấy phép MIT:
+
+```sh
+npx shadcn add @vui/vn-address
+```
+
+```ts
+import { PROVINCES, matchesPlace, provinceFullName } from '@/lib/vn-address'
+
+const now = PROVINCES.find((p) => [p.name, ...(p.formerly ?? [])].includes('Bình Dương'))!
+provinceFullName(now)  // "Thành phố Hồ Chí Minh"
+now.formerly           // các tỉnh đã nhập vào: Bình Dương, Bà Rịa - Vũng Tàu
+
+// Gõ không dấu, viết tắt, tên cũ đều khớp
+matchesPlace(now.name, 'binh duong', now.formerly)  // true
+```
+
+Muốn cả ô chọn tỉnh rồi tới phường, xã, gõ tên cũ vẫn ra: xem [Address select](/components/address-select/).

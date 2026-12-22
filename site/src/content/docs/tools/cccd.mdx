@@ -1,0 +1,48 @@
+---
+title: "Đọc số căn cước công dân (CCCD): 12 số nói gì"
+description: "Nhập 12 số căn cước công dân để đọc nơi đăng ký khai sinh, giới tính, thế kỷ và năm sinh. Chạy trong trình duyệt, không lưu, không gửi đi."
+---
+
+import Tool from '../../../components/Tool.astro'
+import CccdTool from '../../../tools/cccd-tool.tsx'
+
+Sáu số đầu của số căn cước không ngẫu nhiên: chúng ghi nơi đăng ký khai sinh, giới tính và năm sinh. Nhập số để đọc, hoặc bấm nút điền số ví dụ (số bịa đúng cấu trúc, không phải của ai).
+
+<Tool note="Đọc ngay trong trình duyệt của bạn: số không được lưu, không được gửi đi đâu.">
+  <CccdTool client:load lang="vi" />
+</Tool>
+
+## 12 số gồm những gì
+
+| Vị trí | Ý nghĩa | Ví dụ `001 190 000 000` |
+| --- | --- | --- |
+| Số 1–3 | Mã tỉnh, thành phố nơi đăng ký khai sinh | `001`: Hà Nội |
+| Số 4 | Giới tính và thế kỷ sinh: 0 nam, 1 nữ (1900–1999); 2 nam, 3 nữ (2000–2099) | `1`: nữ, thế kỷ 20 |
+| Số 5–6 | Hai số cuối của năm sinh | `90`: 1990 |
+| Số 7–12 | Sáu số ngẫu nhiên | `000000` |
+
+- **Mã tỉnh ở đây là mã của 63 tỉnh, thành cũ,** nên tên đọc ra là tên trước đợt sáp nhập năm 2025. Muốn biết nay thuộc tỉnh nào, xem [Tỉnh cũ → tỉnh mới](/tools/old-provinces/).
+- **Nơi đăng ký khai sinh** có thể khác quê quán và khác nơi đang ở. Người khai sinh ở nước ngoài có mã quốc gia ở ba số đầu; công cụ chưa đọc được mã này.
+- **Công cụ chỉ đọc cấu trúc.** Số đúng cấu trúc chưa chắc là số có thật, và công cụ không tra được số ấy của ai. Đừng dùng kết quả để xác minh danh tính.
+- **Số căn cước là dữ liệu cá nhân.** Trang này không lưu và không gửi số đi, nhưng đừng nhập số của người khác vào những trang bạn không rõ.
+
+## Dùng trong dự án của bạn
+
+Ô nhập là `CccdInput` trong [ID input](/components/id-input/) của Vietnam UI, phần đọc số do hàm `parseCCCD`; mã nguồn mở, giấy phép MIT:
+
+```sh
+npx shadcn add @vui/id-input
+```
+
+```tsx
+import { CccdInput } from '@/components/ui/id-input'
+import { parseCCCD } from '@/lib/vn-id'
+
+parseCCCD('001 190 000 000')
+// { digits: '001190000000', provinceCode: '001', province: 'Hà Nội', sex: 'nữ', birthYear: 1990 }
+parseCCCD('003 190 000 000')  // null: 003 không phải mã tỉnh
+
+<CccdInput label='Số căn cước công dân' name='cccd' />
+```
+
+Chỉ cần hàm: `npx shadcn add @vui/vn-id`.

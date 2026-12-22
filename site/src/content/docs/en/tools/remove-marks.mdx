@@ -1,0 +1,42 @@
+---
+title: "Remove Vietnamese marks (accents) from text"
+description: "Paste Vietnamese text and get it without tone and vowel marks, plus a slug for links and file names. Line breaks stay, đ becomes d, one button copies."
+---
+
+import Tool from '../../../../components/Tool.astro'
+import RemoveMarksTool from '../../../../tools/remove-marks-tool.tsx'
+
+Bank transfer notes, file names, links and usernames often take plain letters only. Paste Vietnamese text below; the text without marks and a slug appear at once.
+
+<Tool note="Converted in your browser; the text you paste is not sent anywhere.">
+  <RemoveMarksTool client:load lang="en" />
+</Tool>
+
+## How it is converted
+
+- **The plain text** loses its tone marks, circumflexes, breves and horns, and đ becomes d, Đ becomes D. Case, punctuation, spaces and line breaks stay: "Đường Nguyễn Huệ" becomes "Duong Nguyen Hue".
+- **The slug** is lower case, with one hyphen for each run of spaces or punctuation: "Phở bò, Hà Nội!" becomes "pho-bo-ha-noi". Each line gives its own slug, handy for a whole list.
+- **The letter đ needs its own rule.** To Unicode it is a letter, not a d with a mark, so the usual way of stripping accents leaves it behind: "Đà Nẵng" becomes "Đa Nang".
+- **Precomposed and combining text** give the same result. The letter "ế" may be stored as one character (NFC) or three (NFD, common in file names copied from a Mac).
+
+There is no way back: "ma" may be ma, má, mà, mả, mã or mạ, all different words, so no tool can restore the marks with certainty. Keep the original.
+
+## Use it in your project
+
+The tool uses Vietnam UI's functions `boDau` (remove marks) and `khongDau` (remove marks, lower case), open source under the MIT licence, with no dependencies:
+
+```sh
+npx shadcn add @vui/vi
+```
+
+```ts
+import { boDau, khongDau } from '@/lib/vi'
+
+boDau('Đường Nguyễn Huệ') // "Duong Nguyen Hue"
+khongDau('Hà Nội')        // "ha noi"
+
+const slug = (text: string) => khongDau(text).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+slug('Phở bò, Hà Nội!')   // "pho-bo-ha-noi"
+```
+
+For search without marks, sorting names, and dates and numbers the Vietnamese way, see [UI for Vietnamese text](/en/vietnamese-text/#search-sorting-dates-and-numbers).
