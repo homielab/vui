@@ -2,6 +2,7 @@
 
 import { useState, useSyncExternalStore, type ComponentProps } from 'react'
 
+import { useVuiLocale } from '@/registry/vui/lib/locale'
 import {
   fromJulianDay,
   fromLunar,
@@ -13,6 +14,7 @@ import {
   toLunar,
   type SolarDate
 } from '@/registry/vui/lib/lunar'
+import { anniversaryCardText, dateText } from '@/registry/vui/lib/messages'
 import { cx } from '@/registry/vui/lib/vui'
 import { Alert } from '@/registry/vui/ui/alert'
 import { Checkbox } from '@/registry/vui/ui/checkbox'
@@ -60,15 +62,10 @@ export function anniversaryFacts(death: DeathDay, from: SolarDate): AnniversaryF
 
 const solar = (date: Date): SolarDate => ({ year: date.getFullYear(), month: date.getMonth() + 1, day: date.getDate() })
 const local = ({ year, month, day }: SolarDate) => new Date(year, month - 1, day)
-const two = (n: number) => String(n).padStart(2, '0')
-const numeric = ({ year, month, day }: SolarDate) => `${two(day)}/${two(month)}/${year}`
-const weekday = (date: SolarDate) => {
-  const name = new Intl.DateTimeFormat('vi', { weekday: 'long' }).format(local(date))
-  return name.charAt(0).toUpperCase() + name.slice(1)
-}
 const subscribe = () => () => {}
 
 export interface AnniversaryCardProps extends Omit<ComponentProps<'article'>, 'title' | 'defaultValue'> {
+  /** Default 'Ngày giỗ' ('Death anniversary' in English). */
   title?: string
   /** Whose anniversary, as the family says it: "cụ Vạn Văn Phúc". */
   name?: string
@@ -86,8 +83,8 @@ export interface AnniversaryCardProps extends Omit<ComponentProps<'article'>, 't
  * leap month, when the month is short that year, or when the year has the month twice.
  */
 export function AnniversaryCard({
-  title = 'Ngày giỗ',
-  name = 'cụ Vạn Văn Phúc',
+  title,
+  name: ownName,
   defaultValue = { month: 3, day: 10 },
   today,
   onValueChange,
@@ -97,6 +94,10 @@ export function AnniversaryCard({
   ...props
 }: AnniversaryCardProps) {
   const Heading = `h${headingLevel}` as const
+  const locale = useVuiLocale() ?? 'vi'
+  const words = anniversaryCardText[locale]
+  const { date, weekday } = dateText[locale]
+  const name = ownName ?? words.name
   const [death, setDeath] = useState<DeathDay>(defaultValue)
   // The visitor's day is known in the browser only: a server would count from its own
   const inBrowser = useSyncExternalStore(subscribe, () => true, () => false)
@@ -110,8 +111,8 @@ export function AnniversaryCard({
   const next = from && anniversaryFacts(death, from)
   const after = next && anniversaryFacts(death, fromJulianDay(julianDay(next.date) + 1))
   const isToday = from && next && julianDay(next.date) === julianDay(from)
-  const monthName = lunarMonthName(death.month)
-  const lunarText = (facts: AnniversaryFacts) => `${facts.lunarDay} tháng ${monthName} năm ${lunarYearName(facts.lunarYear)}`
+  const monthName = lunarMonthName(death.month, locale)
+  const lunarText = (facts: AnniversaryFacts) => words.lunarDay(facts.lunarDay, monthName, lunarYearName(facts.lunarYear))
 
   return (
     <article className={cx('vui-card', className)} style={{ inlineSize: '100%', maxInlineSize: '30rem', marginInline: 'auto', ...style }} {...props}>
@@ -119,34 +120,32 @@ export function AnniversaryCard({
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--vui-space-3)' }}>
           {/* The card's one accent: the lunar day and month of the death */}
           <Seal size='lg' decorative>
-            {[death.day, `T${death.month}`]}
+            {[death.day, words.seal(death.month)]}
           </Seal>
           <div style={{ display: 'grid', gap: 'var(--vui-space-1)', minInlineSize: 0 }}>
-            <Heading className='vui-card-title'>{title}</Heading>
-            <p className='vui-card-text'>
-              Giỗ {name} tính theo âm lịch. Chọn ngày mất để biết năm nay giỗ rơi vào ngày dương nào.
-            </p>
+            <Heading className='vui-card-title'>{title ?? words.title}</Heading>
+            <p className='vui-card-text'>{words.description(name)}</p>
           </div>
         </div>
-        <Fieldset legend='Ngày mất (âm lịch)' hint='Ngày ghi trong gia phả hoặc trên bia mộ, không phải ngày dương.'>
+        <Fieldset legend={words.death} hint={words.deathHint}>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 'var(--vui-space-3)' }}>
-            <Select label='Ngày' name='ngay' value={death.day} onChange={(event) => change({ ...death, day: Number(event.target.value) })}>
+            <Select label={words.day} name='ngay' value={death.day} onChange={(event) => change({ ...death, day: Number(event.target.value) })}>
               {Array.from({ length: 30 }, (_, i) => (
                 <option key={i + 1} value={i + 1}>
                   {i + 1}
                 </option>
               ))}
             </Select>
-            <Select label='Tháng' name='thang' value={death.month} onChange={(event) => change({ ...death, month: Number(event.target.value) })}>
+            <Select label={words.month} name='thang' value={death.month} onChange={(event) => change({ ...death, month: Number(event.target.value) })}>
               {Array.from({ length: 12 }, (_, i) => (
                 <option key={i + 1} value={i + 1}>
-                  {lunarMonthName(i + 1)}
+                  {locale === 'en' ? i + 1 : lunarMonthName(i + 1)}
                 </option>
               ))}
             </Select>
           </div>
           <Checkbox
-            label='Mất vào tháng nhuận'
+            label={words.leap}
             name='nhuan'
             checked={death.leap ?? false}
             onChange={(event) => change({ ...death, leap: event.target.checked })}
@@ -158,27 +157,29 @@ export function AnniversaryCard({
             <>
               <Stats orientation='vertical'>
                 <Stat
-                  label={`Giỗ ${name} sắp tới`}
-                  value={numeric(next.date)}
-                  description={`${isToday ? 'Hôm nay' : weekday(next.date)}, ngày ${lunarText(next)}${
-                    isToday ? '' : next.date.year === from.year ? ', trong năm nay' : ', sang năm dương lịch'
-                  }`}
+                  label={words.next(name)}
+                  value={date(local(next.date))}
+                  description={
+                    isToday
+                      ? `${words.today}, ${lunarText(next)}`
+                      : `${weekday(local(next.date))}, ${lunarText(next)}, ${next.date.year === from.year ? words.thisYear : words.nextYear}`
+                  }
                 />
-                <Stat label='Lần sau đó' value={numeric(after.date)} description={`${weekday(after.date)}, ngày ${lunarText(after)}`} />
+                <Stat label={words.after} value={date(local(after.date))} description={`${weekday(local(after.date))}, ${lunarText(after)}`} />
               </Stats>
               {death.leap && (
-                <Alert title='Mất vào tháng nhuận' toneLabel={null}>
-                  Tháng {monthName} nhuận nhiều năm mới có một lần, nên giỗ giữ ở tháng {monthName} thường hằng năm.
+                <Alert title={words.leap} toneLabel={null}>
+                  {words.leapNote(monthName)}
                 </Alert>
               )}
               {next.shortMonth && (
-                <Alert title={`Tháng ${monthName} năm ${lunarYearName(next.lunarYear)} thiếu`} toneLabel={null}>
-                  Tháng này chỉ có 29 ngày, không có ngày 30, nên giỗ làm vào ngày 29, ngày cuối tháng.
+                <Alert title={words.shortTitle(monthName, lunarYearName(next.lunarYear))} toneLabel={null}>
+                  {words.shortNote}
                 </Alert>
               )}
               {next.leapYear && (
-                <Alert title={`Năm ${lunarYearName(next.lunarYear)} có hai tháng ${monthName}`} toneLabel={null}>
-                  Giỗ làm ở tháng {monthName} đầu (tháng thường), không làm ở tháng nhuận sau đó.
+                <Alert title={words.twiceTitle(monthName, lunarYearName(next.lunarYear))} toneLabel={null}>
+                  {words.twiceNote(monthName)}
                 </Alert>
               )}
             </>
@@ -186,9 +187,9 @@ export function AnniversaryCard({
         </div>
         {next &&
           (isToday ? (
-            <p className='vui-card-text'>Hôm nay là ngày giỗ {name}.</p>
+            <p className='vui-card-text'>{words.isToday(name)}</p>
           ) : (
-            <Countdown to={local(next.date)} label={`Còn tới ngày giỗ ${name}`} units={['days', 'hours', 'minutes']} />
+            <Countdown to={local(next.date)} label={words.countdown(name)} units={['days', 'hours', 'minutes']} />
           ))}
       </div>
     </article>

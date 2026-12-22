@@ -2,6 +2,7 @@
 import { useState, useSyncExternalStore } from 'react'
 
 import { AgeCard } from '../../../registry/vui/blocks/age-card'
+import { VuiProvider } from '../../../registry/vui/lib/locale'
 import { lunarYearName, lunarYearOf, zodiac } from '../../../registry/vui/lib/lunar'
 import { HoaGiapPicker } from '../../../registry/vui/ui/hoa-giap'
 import { ZodiacIcon } from '../../../registry/vui/ui/zodiac'
@@ -9,7 +10,6 @@ import { ZodiacIcon } from '../../../registry/vui/ui/zodiac'
 const TEXT = {
   vi: {
     legend: 'Năm âm lịch',
-    labels: undefined,
     year: 'Năm can chi',
     animal: 'Con giáp',
     age: 'Tuổi mụ năm nay',
@@ -21,10 +21,9 @@ const TEXT = {
   },
   en: {
     legend: 'Lunar year',
-    labels: { previous: '60 years earlier', next: '60 years later', today: 'this year' },
     year: 'Can chi name',
     animal: 'Zodiac animal',
-    age: 'Tuổi mụ this year',
+    age: 'Traditional age this year',
     notBorn: 'This year has not come yet',
     ageOf: (n: number) => `${n}`,
     animalOf: (chi: string, _vi: string, en: string) => `${chi} (${en})`,
@@ -44,27 +43,29 @@ export default function CanChiTool({ lang = 'vi' }: { lang?: 'vi' | 'en' }) {
   const thisYear = inBrowser ? lunarYearOf({ year: now.getFullYear(), month: now.getMonth() + 1, day: now.getDate() }) : undefined
   const { chi, animal, en } = zodiac(year)
   return (
-    <div className='vui-tool-body'>
-      <HoaGiapPicker legend={t.legend} name='nam' value={year} onValueChange={setYear} min={1900} max={2100} today={thisYear} labels={t.labels} />
-      <dl className='vui-tool-facts' aria-live='polite'>
-        <div>
-          <dt>{t.year}</dt>
-          <dd lang='vi'>
-            <ZodiacIcon year={year} decorative /> {lunarYearName(year)} ({year})
-          </dd>
-        </div>
-        <div>
-          <dt>{t.animal}</dt>
-          <dd>{t.animalOf(chi, animal, en)}</dd>
-        </div>
-        {thisYear !== undefined && (
+    <VuiProvider locale={lang}>
+      <div className='vui-tool-body'>
+        <HoaGiapPicker legend={t.legend} name='nam' value={year} onValueChange={setYear} min={1900} max={2100} today={thisYear} />
+        <dl className='vui-tool-facts' aria-live='polite'>
           <div>
-            <dt>{t.age}</dt>
-            <dd>{year > thisYear ? t.notBorn : t.ageOf(thisYear - year + 1)}</dd>
+            <dt>{t.year}</dt>
+            <dd lang='vi'>
+              <ZodiacIcon year={year} decorative /> {lunarYearName(year)} ({year})
+            </dd>
           </div>
-        )}
-      </dl>
-      <AgeCard title={t.cardTitle} description={t.cardDescription} defaultValue={null} headingLevel={3} />
-    </div>
+          <div>
+            <dt>{t.animal}</dt>
+            <dd>{t.animalOf(chi, animal, en)}</dd>
+          </div>
+          {thisYear !== undefined && (
+            <div>
+              <dt>{t.age}</dt>
+              <dd>{year > thisYear ? t.notBorn : t.ageOf(thisYear - year + 1)}</dd>
+            </div>
+          )}
+        </dl>
+        <AgeCard title={t.cardTitle} description={t.cardDescription} defaultValue={null} headingLevel={3} />
+      </div>
+    </VuiProvider>
   )
 }

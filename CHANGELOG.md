@@ -9,7 +9,7 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 - Four free tools on the docs site: a countdown to Tết, Vietnamese text without marks, old to new provinces, and what a citizen ID number says.
 - `LiXi`, the red envelope of Tết, and `CauDoi`, a pair of parallel lines set one word under another.
 - A Tết card maker on the docs site: type a greeting and your name, choose a card, download the picture.
-- React components speak English: wrap your app in `<VuiProvider locale='en'>` and the calendar, form fields, error messages, pagination and tables use English words.
+- React components speak English: wrap your app in `<VuiProvider locale='en'>` and every component, its error messages and the lunar blocks (age, death anniversary, date converter) use English words. The English tool pages do too.
 - Three commerce blocks: `bank-transfer` (VietQR with copy buttons and a time limit), `shipping-address` and `invoice`, which prints on A4.
 - Charts without a chart library: `BarChart`, `LineChart`, `DonutChart` and `Sparkline`, each with a data table for screen readers. The `dashboard` block has one.
 - Starter projects for Vue, Svelte and Astro, and a guide to using Vietnam UI without React.

@@ -9,9 +9,9 @@ import ReactDemo from '../../../components/ReactDemo.astro'
 import AgeCardDemo from '../../../demos/en/age-card.tsx'
 import AnniversaryCardDemo from '../../../demos/en/anniversary-card.tsx'
 import LunarConverterDemo from '../../../demos/en/lunar-converter.tsx'
-import { ageCard, anniversaryCard, anniversaryLeap, anniversaryShort, countdownScript, lunarConverter, lunarConverterLeap, lunarConverterShort } from '../../../lunar-blocks-example.ts'
+import { ageCardEn, anniversaryCardEn, anniversaryLeapEn, anniversaryShortEn, countdownScript, lunarConverterEn, lunarConverterLeapEn, lunarConverterShortEn } from '../../../lunar-blocks-example.ts'
 
-The tear-off calendar block (lịch bloc) on a Vietnamese wall writes each day twice: the solar date in large print in the middle, and under it the lunar day and month and the can chi name of the year. People read paperwork by the top line, and count ages, name their zodiac animal and keep death anniversaries by the bottom one. The blocks on this page do the bottom line's work: they take a solar date and answer in the lunar calendar, reckoned in Vietnam's time (UTC+7) with the [lunar functions](/en/components/calendar/) already there. The sample text is Vietnamese, as in the React blocks.
+The tear-off calendar block (lịch bloc) on a Vietnamese wall writes each day twice: the solar date in large print in the middle, and under it the lunar day and month and the can chi name of the year. People read paperwork by the top line, and count ages, name their zodiac animal and keep death anniversaries by the bottom one. The blocks on this page do the bottom line's work: they take a solar date and answer in the lunar calendar, reckoned in Vietnam's time (UTC+7) with the [lunar functions](/en/components/calendar/) already there. The blocks speak Vietnamese by default; the examples here are in English, which takes one [`VuiProvider`](/en/react/#language) around the app. The names of years (Kỷ Tỵ, Đinh Mùi) stay Vietnamese in both.
 
 <OriginPhoto
   src='/origins/lich-bloc.webp'
@@ -45,14 +45,17 @@ The card is laid out like a calendar sheet: the solar date on top, the lunar rea
 
 No JavaScript: a form sends the birthday (`<input type="date">`, `max` is today), a server or a template works it out with `lunar.ts` and sends the card back with the result. The result region is still `role="status"`, so a page that updates in place has it read out.
 
-<Preview wide stack code={ageCard} />
+<Preview wide stack code={ageCardEn} />
 
 ### React
 
 ```tsx
 import { AgeCard } from '@/components/age-card'
+import { VuiProvider } from '@/lib/locale'
 
-<AgeCard defaultValue={new Date(1990, 0, 20)} onValueChange={(birth) => save(birth)} />
+<VuiProvider locale='en'>
+  <AgeCard defaultValue={new Date(1990, 0, 20)} onValueChange={(birth) => save(birth)} />
+</VuiProvider>
 ```
 
 - `defaultValue`: the birthday shown first (`null` for none); `onValueChange(birth)` when it changes.
@@ -90,32 +93,32 @@ Three cases move the anniversary off the day of death, and the card says which o
 
 - **Died on the 30th, and the month is short this year** (29 days): the anniversary is on the 29th, the last day. The third month of Đinh Mùi (2027) is short, so a death on the 30th of the third month is remembered on 05/05/2027.
 
-<Preview wide stack code={anniversaryShort} />
+<Preview wide stack code={anniversaryShortEn} />
 
 - **Died in a leap month**: a leap month comes back only after many years, so the anniversary is kept in the ordinary month of that number.
 - **A year with the month twice**: Mậu Thân (2028) has a leap fifth month; the anniversary is in the first fifth month, not the leap one.
 
-<Preview wide stack code={anniversaryLeap} />
+<Preview wide stack code={anniversaryLeapEn} />
 
 ### Guidelines
 
 - The label says the date is lunar; the result always gives the solar date, the weekday and the lunar date to check against.
 - The result is in `role="status"`, so it is read again when the day changes. The countdown (`role="timer"`) stays outside it: it changes all the time, and inside a live region a screen reader would never stop reading.
-- On the day itself the card replaces the countdown with "Hôm nay là ngày giỗ…".
+- On the day itself the card replaces the countdown with "Today is the anniversary of…".
 - Many families make an offering the day before (tiên thường); the card gives the day itself only.
 
 ### Plain HTML
 
 A form sends the day, the month and the "leap month" box; a server or a template works it out with `nextAnniversary` from `lunar.ts` and sends the card back. The countdown is [Countdown](/en/components/countdown/) with `data-to` and its short script.
 
-<Preview wide stack code={anniversaryCard} script={countdownScript} />
+<Preview wide stack code={anniversaryCardEn} script={countdownScript} />
 
 ### React
 
 ```tsx
 import { AnniversaryCard } from '@/components/anniversary-card'
 
-<AnniversaryCard name='cụ Vạn Văn Phúc' defaultValue={{ month: 3, day: 10 }} onValueChange={(death) => save(death)} />
+<AnniversaryCard name='Vạn Văn Phúc' defaultValue={{ month: 3, day: 10 }} onValueChange={(death) => save(death)} />
 ```
 
 - `name`: whose anniversary, as the family says it; `defaultValue`: the lunar day of death `{ month, day, leap? }`; `onValueChange(death)` when it changes.
@@ -151,18 +154,18 @@ The lunar date is chosen with three fields and a checkbox, so they can be combin
 
 - **The 30th of a short month**: the third month of Đinh Mùi (2027) has 29 days.
 
-<Preview wide stack code={lunarConverterShort} />
+<Preview wide stack code={lunarConverterShortEn} />
 
 - **A leap month the year doesn't have**: Bính Ngọ (2026) has no leap month. The error also says which month that year does repeat, if any.
 
-<Preview wide stack code={lunarConverterLeap} />
+<Preview wide stack code={lunarConverterLeapEn} />
 
 (The death anniversary card above differs: by custom, an anniversary on the 30th is kept on the 29th in a short month, and the card says so. Here the visitor asks about one particular date, so the right answer is that it doesn't exist.)
 
 ### Guidelines
 
 - The solar field is a [Date picker](/en/components/date-picker/) with the lunar calendar: each cell already carries its lunar day, so picking from the calendar is a lookup too.
-- The three lunar fields sit in a [Fieldset](/en/components/fieldset/) with the legend "Ngày âm lịch"; the error belongs to the group (`role="alert"`, `aria-describedby`), not to one field.
+- The three lunar fields sit in a [Fieldset](/en/components/fieldset/) with the legend "Lunar date"; the error belongs to the group (`role="alert"`, `aria-describedby`), not to one field.
 - The result is in `role="status"`: the solar date (with its weekday) and the lunar date (with the can chi year and the zodiac animal), to compare.
 - Emptying the solar field hides the result and leaves the lunar fields as they are.
 
@@ -170,7 +173,7 @@ The lunar date is chosen with three fields and a checkbox, so they can be combin
 
 Without a script the two sides don't follow each other: the form has two submit buttons, one per direction (`name="chieu"`), and the server answers with `toLunar` / `fromLunar` and both sides filled in. For a lunar date that doesn't exist it returns the fieldset with `data-invalid` and the error, and an empty solar field.
 
-<Preview wide stack code={lunarConverter} />
+<Preview wide stack code={lunarConverterEn} />
 
 ### React
 
@@ -181,7 +184,7 @@ import { LunarConverter } from '@/components/lunar-converter'
 ```
 
 - `defaultValue`: the solar date shown first; `onValueChange(date)` gets the solar date, or `null` when the lunar date doesn't exist or the solar field is empty.
-- `solarOfLunar(lunar)` from the same file returns `{ date }` or `{ error }` (a sentence in Vietnamese) for use on its own; `leapMonthOf(year)` returns the year's leap month, `0` when it has none. `fromLunar` in `lunar.ts` returns `null` for a day that does not exist (the 30th of a short month, a leap month the year lacks, a month outside 1–12, a day outside 1–30) without saying why; for the reason in words, use `solarOfLunar`.
+- `solarOfLunar(lunar)` from the same file returns `{ date }` or `{ error }` for use on its own (the error is in Vietnamese; `solarOfLunar(lunar, 'en')` gives it in English); `leapMonthOf(year)` returns the year's leap month, `0` when it has none. `fromLunar` in `lunar.ts` returns `null` for a day that does not exist (the 30th of a short month, a leap month the year lacks, a month outside 1–12, a day outside 1–30) without saying why; for the reason in words, use `solarOfLunar`.
 - `title`, `headingLevel` (`h2` by default); other props go to the `<article>`.
 
 Install: `npx shadcn add @vui/lunar-converter` (with `@vui/lunar`, Date picker, Select, Input, Checkbox, Fieldset, Stat, Zodiac). See [React](/en/react/).

@@ -2,6 +2,7 @@
 // worked out in the browser; nothing typed here is sent anywhere.
 import { useState } from 'react'
 
+import { VuiProvider } from '../../../registry/vui/lib/locale'
 import { qrCode, VIETQR_MEMO_MAX, vietQRMemo, vietQRPayload } from '../../../registry/vui/lib/vietqr'
 import { Button } from '../../../registry/vui/ui/button'
 import { CurrencyInput } from '../../../registry/vui/ui/currency-input'
@@ -32,8 +33,7 @@ const TEXT = {
     memoError: (n: number) => `Nội dung không dấu dài ${n} ký tự, tối đa ${VIETQR_MEMO_MAX}.`,
     empty: 'Chọn ngân hàng và nhập số tài khoản để tạo mã.',
     download: 'Tải ảnh PNG',
-    check: 'Trước khi gửi mã cho ai, hãy quét thử bằng ứng dụng ngân hàng của bạn và xem tên chủ tài khoản hiện ra có đúng không.',
-    labels: undefined
+    check: 'Trước khi gửi mã cho ai, hãy quét thử bằng ứng dụng ngân hàng của bạn và xem tên chủ tài khoản hiện ra có đúng không.'
   },
   en: {
     bank: 'Bank',
@@ -54,8 +54,7 @@ const TEXT = {
     memoError: (n: number) => `Without marks the content is ${n} characters; the most is ${VIETQR_MEMO_MAX}.`,
     empty: 'Choose a bank and type the account number to make the code.',
     download: 'Download PNG',
-    check: "Before you send the code to anyone, scan it with your own banking app and check the account holder's name it shows.",
-    labels: { code: 'Bank transfer QR code', bank: 'Bank', account: 'Account number', accountName: 'Account holder', amount: 'Amount', memo: 'Content' }
+    check: "Before you send the code to anyone, scan it with your own banking app and check the account holder's name it shows."
   }
 }
 
@@ -101,69 +100,70 @@ export default function VietQRTool({ lang = 'vi' }: { lang?: 'vi' | 'en' }) {
   const transfer = { bin, account: number, amount: amount || undefined, memo: content || undefined }
 
   return (
-    <div className='vui-tool-body vui-tool-split'>
-      <form className='vui-tool-form' onSubmit={(event) => event.preventDefault()}>
-        <Select label={t.bank} name='bank' autoComplete='off' placeholder={t.choose} value={bank} onChange={(event) => setBank(event.target.value)}>
-          {BANKS.map(([code, short, full]) => (
-            <option key={code} value={code}>
-              {short} · {full}
-            </option>
-          ))}
-          <option value={OTHER}>{t.other}</option>
-        </Select>
-        {bank === OTHER && (
-          <Input
-            label={t.bin}
-            name='bin'
-            inputMode='numeric'
-            autoComplete='off'
-            maxLength={6}
-            hint={t.binHint}
-            error={binBad ? t.binError : undefined}
-            value={otherBin}
-            onChange={(event) => setOtherBin(event.target.value)}
-          />
-        )}
-        <Input
-          label={t.account}
-          name='account'
-          autoComplete='off'
-          spellCheck={false}
-          hint={t.accountHint}
-          error={accountBad ? t.accountError : undefined}
-          value={account}
-          onChange={(event) => setAccount(event.target.value)}
-        />
-        <Input label={t.name} name='account-name' autoComplete='off' hint={t.nameHint} value={name} onChange={(event) => setName(event.target.value)} />
-        <CurrencyInput label={t.amount} hint={t.amountHint} max={9_999_999_999_999} value={amount} onValueChange={setAmount} />
-        <Input
-          label={t.memo}
-          name='memo'
-          autoComplete='off'
-          hint={content && content !== memo ? `${t.memoHint} → "${content}"` : t.memoHint}
-          error={memoBad ? t.memoError(content.length) : undefined}
-          value={memo}
-          onChange={(event) => setMemo(event.target.value)}
-        />
-      </form>
-      <div className='vui-tool-output' role='status'>
-        {ready ? (
-          <>
-            <VietQR
-              {...transfer}
-              bankName={bank === OTHER ? undefined : BANKS.find(([code]) => code === bank)?.[1]}
-              accountName={name.trim() || undefined}
-              labels={t.labels}
+    <VuiProvider locale={lang}>
+      <div className='vui-tool-body vui-tool-split'>
+        <form className='vui-tool-form' onSubmit={(event) => event.preventDefault()}>
+          <Select label={t.bank} name='bank' autoComplete='off' placeholder={t.choose} value={bank} onChange={(event) => setBank(event.target.value)}>
+            {BANKS.map(([code, short, full]) => (
+              <option key={code} value={code}>
+                {short} · {full}
+              </option>
+            ))}
+            <option value={OTHER}>{t.other}</option>
+          </Select>
+          {bank === OTHER && (
+            <Input
+              label={t.bin}
+              name='bin'
+              inputMode='numeric'
+              autoComplete='off'
+              maxLength={6}
+              hint={t.binHint}
+              error={binBad ? t.binError : undefined}
+              value={otherBin}
+              onChange={(event) => setOtherBin(event.target.value)}
             />
-            <Button variant='secondary' onClick={() => downloadPng(vietQRPayload(transfer), `vietqr-${number}.png`)}>
-              {t.download}
-            </Button>
-            <p className='vui-tool-note'>{t.check}</p>
-          </>
-        ) : (
-          <p className='vui-tool-empty'>{t.empty}</p>
-        )}
+          )}
+          <Input
+            label={t.account}
+            name='account'
+            autoComplete='off'
+            spellCheck={false}
+            hint={t.accountHint}
+            error={accountBad ? t.accountError : undefined}
+            value={account}
+            onChange={(event) => setAccount(event.target.value)}
+          />
+          <Input label={t.name} name='account-name' autoComplete='off' hint={t.nameHint} value={name} onChange={(event) => setName(event.target.value)} />
+          <CurrencyInput label={t.amount} hint={t.amountHint} max={9_999_999_999_999} value={amount} onValueChange={setAmount} />
+          <Input
+            label={t.memo}
+            name='memo'
+            autoComplete='off'
+            hint={content && content !== memo ? `${t.memoHint} → "${content}"` : t.memoHint}
+            error={memoBad ? t.memoError(content.length) : undefined}
+            value={memo}
+            onChange={(event) => setMemo(event.target.value)}
+          />
+        </form>
+        <div className='vui-tool-output' role='status'>
+          {ready ? (
+            <>
+              <VietQR
+                {...transfer}
+                bankName={bank === OTHER ? undefined : BANKS.find(([code]) => code === bank)?.[1]}
+                accountName={name.trim() || undefined}
+              />
+              <Button variant='secondary' onClick={() => downloadPng(vietQRPayload(transfer), `vietqr-${number}.png`)}>
+                {t.download}
+              </Button>
+              <p className='vui-tool-note'>{t.check}</p>
+            </>
+          ) : (
+            <p className='vui-tool-empty'>{t.empty}</p>
+          )}
+        </div>
       </div>
-    </div>
+    </VuiProvider>
   )
 }

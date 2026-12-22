@@ -3,6 +3,7 @@
 // to the following Tết by itself.
 import { useState, useSyncExternalStore } from 'react'
 
+import { VuiProvider } from '../../../registry/vui/lib/locale'
 import { fromJulianDay, julianDay, lunarYearName, toLunar, zodiac, type SolarDate } from '../../../registry/vui/lib/lunar'
 import { Countdown } from '../../../registry/vui/ui/countdown'
 import { Table } from '../../../registry/vui/ui/table'
@@ -18,7 +19,6 @@ const weekday = (d: SolarDate, lang: 'vi' | 'en') => DAYS[lang][new Date(Date.UT
 const TEXT = {
   vi: {
     until: (name: string, year: number) => `Còn bao lâu nữa tới Tết ${name} ${year}`,
-    units: undefined,
     year: 'Năm âm lịch',
     yearOf: (year: number) => `${lunarYearName(year)}, năm con ${zodiac(year).animal.toLowerCase()}`,
     first: 'Mùng 1 Tết',
@@ -31,7 +31,6 @@ const TEXT = {
   },
   en: {
     until: (name: string, year: number) => `Time left until Tết ${name} ${year}`,
-    units: { days: 'days', hours: 'hours', minutes: 'minutes', seconds: 'seconds' },
     year: 'Lunar year',
     yearOf: (year: number) => `${lunarYearName(year)}, year of the ${zodiac(year).en}`,
     first: 'First day of Tết',
@@ -58,51 +57,53 @@ export default function TetTool({ lang = 'vi', builtAt }: { lang?: 'vi' | 'en'; 
   const href = (year: number) => `${lang === 'vi' ? '' : '/en'}/${lunarYearSlug(year)}/`
   const hasPage = (year: number) => LUNAR_YEARS.includes(year)
   return (
-    <div className='vui-tool-body'>
-      <div className='vui-tool-result'>
-        <p className='vui-tool-result-label'>{label}</p>
-        <Countdown key={`${inBrowser}-${next.year}`} to={midnight} label={label} labels={t.units} onDone={() => setReached(midnight)} />
+    <VuiProvider locale={lang}>
+      <div className='vui-tool-body'>
+        <div className='vui-tool-result'>
+          <p className='vui-tool-result-label'>{label}</p>
+          <Countdown key={`${inBrowser}-${next.year}`} to={midnight} label={label} onDone={() => setReached(midnight)} />
+        </div>
+        <dl className='vui-tool-facts'>
+          <div>
+            <dt>{t.year}</dt>
+            <dd>{t.yearOf(next.year)}</dd>
+          </div>
+          <div>
+            <dt>{t.first}</dt>
+            <dd>
+              {weekday(next.date, lang)}, {t.date(next.date)}
+            </dd>
+          </div>
+        </dl>
+        {hasPage(next.year) && (
+          <p className='vui-tool-note'>
+            <a href={href(next.year)}>{t.calendar(next.year)}</a>
+          </p>
+        )}
+        <Table caption={t.table}>
+          <thead>
+            <tr>
+              <th scope='col'>{t.year}</th>
+              <th scope='col'>{t.first}</th>
+              <th scope='col'>{t.weekday}</th>
+              <th scope='col'>{t.eve}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {Array.from({ length: 5 }, (_, i) => next.year + i).map((year) => {
+              const { tet, name } = lunarYearFacts(year)
+              return (
+                <tr key={year}>
+                  <th scope='row'>{hasPage(year) ? <a href={href(year)}>{`${name} ${year}`}</a> : `${name} ${year}`}</th>
+                  <td>{t.date(tet)}</td>
+                  <td>{weekday(tet, lang)}</td>
+                  <td>{t.eveOf(toLunar(fromJulianDay(julianDay(tet) - 1)).day)}</td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </Table>
       </div>
-      <dl className='vui-tool-facts'>
-        <div>
-          <dt>{t.year}</dt>
-          <dd>{t.yearOf(next.year)}</dd>
-        </div>
-        <div>
-          <dt>{t.first}</dt>
-          <dd>
-            {weekday(next.date, lang)}, {t.date(next.date)}
-          </dd>
-        </div>
-      </dl>
-      {hasPage(next.year) && (
-        <p className='vui-tool-note'>
-          <a href={href(next.year)}>{t.calendar(next.year)}</a>
-        </p>
-      )}
-      <Table caption={t.table}>
-        <thead>
-          <tr>
-            <th scope='col'>{t.year}</th>
-            <th scope='col'>{t.first}</th>
-            <th scope='col'>{t.weekday}</th>
-            <th scope='col'>{t.eve}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {Array.from({ length: 5 }, (_, i) => next.year + i).map((year) => {
-            const { tet, name } = lunarYearFacts(year)
-            return (
-              <tr key={year}>
-                <th scope='row'>{hasPage(year) ? <a href={href(year)}>{`${name} ${year}`}</a> : `${name} ${year}`}</th>
-                <td>{t.date(tet)}</td>
-                <td>{weekday(tet, lang)}</td>
-                <td>{t.eveOf(toLunar(fromJulianDay(julianDay(tet) - 1)).day)}</td>
-              </tr>
-            )
-          })}
-        </tbody>
-      </Table>
-    </div>
+    </VuiProvider>
   )
 }

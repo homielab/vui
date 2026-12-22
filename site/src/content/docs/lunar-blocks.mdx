@@ -11,7 +11,7 @@ import AnniversaryCardDemo from '../../demos/anniversary-card.tsx'
 import LunarConverterDemo from '../../demos/lunar-converter.tsx'
 import { ageCard, anniversaryCard, anniversaryLeap, anniversaryShort, countdownScript, lunarConverter, lunarConverterLeap, lunarConverterShort } from '../../lunar-blocks-example.ts'
 
-Cuốn lịch bloc treo tường ghi một ngày theo hai cách: số dương lịch in to ở giữa, bên dưới là ngày, tháng âm lịch và tên năm can chi. Người Việt đọc giấy tờ theo dòng trên, còn tính tuổi, xem con giáp, làm giỗ theo dòng dưới. Các mẫu ở trang này làm việc của dòng dưới: nhận một ngày dương và trả lời bằng âm lịch, tính theo giờ Việt Nam (UTC+7) bằng [các hàm âm lịch](/components/calendar/) có sẵn.
+Cuốn lịch bloc treo tường ghi một ngày theo hai cách: số dương lịch in to ở giữa, bên dưới là ngày, tháng âm lịch và tên năm can chi. Người Việt đọc giấy tờ theo dòng trên, còn tính tuổi, xem con giáp, làm giỗ theo dòng dưới. Các mẫu ở trang này làm việc của dòng dưới: nhận một ngày dương và trả lời bằng âm lịch, tính theo giờ Việt Nam (UTC+7) bằng [các hàm âm lịch](/components/calendar/) có sẵn. Mẫu nói tiếng Việt; bọc app trong [`VuiProvider`](/react/#ngôn-ngữ) với `locale='en'` thì nói tiếng Anh, tên năm can chi giữ nguyên.
 
 <OriginPhoto
   src='/origins/lich-bloc.webp'
@@ -181,7 +181,7 @@ import { LunarConverter } from '@/components/lunar-converter'
 ```
 
 - `defaultValue`: ngày dương hiện lúc đầu; `onValueChange(date)` nhận ngày dương, hoặc `null` khi ngày âm không tồn tại hay ô ngày dương trống.
-- `solarOfLunar(lunar)` trong cùng file trả về `{ date }` hoặc `{ error }` (câu lỗi tiếng Việt) để dùng riêng; `leapMonthOf(year)` trả về tháng nhuận của năm, `0` nếu không có. `fromLunar` trong `lunar.ts` trả về `null` cho ngày không có (ngày 30 của tháng thiếu, tháng nhuận năm ấy không có, tháng ngoài 1–12, ngày ngoài 1–30) mà không nói vì sao; cần câu lỗi thì dùng `solarOfLunar`.
+- `solarOfLunar(lunar)` trong cùng file trả về `{ date }` hoặc `{ error }` để dùng riêng (câu lỗi tiếng Việt; `solarOfLunar(lunar, 'en')` cho câu tiếng Anh); `leapMonthOf(year)` trả về tháng nhuận của năm, `0` nếu không có. `fromLunar` trong `lunar.ts` trả về `null` cho ngày không có (ngày 30 của tháng thiếu, tháng nhuận năm ấy không có, tháng ngoài 1–12, ngày ngoài 1–30) mà không nói vì sao; cần câu lỗi thì dùng `solarOfLunar`.
 - `title`, `headingLevel` (mặc định `h2`); prop khác đi vào `<article>`.
 
 Cài: `npx shadcn add @vui/lunar-converter` (kèm `@vui/lunar`, Date picker, Select, Input, Checkbox, Fieldset, Stat, Zodiac). Xem [React](/react/).

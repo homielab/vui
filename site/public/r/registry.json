@@ -2100,6 +2100,7 @@
       ],
       "registryDependencies": [
         "@vui/vui-lib",
+        "@vui/locale",
         "@vui/lunar",
         "@vui/alert",
         "@vui/date-picker",
@@ -2120,6 +2121,7 @@
       ],
       "registryDependencies": [
         "@vui/vui-lib",
+        "@vui/locale",
         "@vui/lunar",
         "@vui/alert",
         "@vui/checkbox",
@@ -2143,6 +2145,7 @@
       ],
       "registryDependencies": [
         "@vui/vui-lib",
+        "@vui/locale",
         "@vui/lunar",
         "@vui/checkbox",
         "@vui/date-picker",

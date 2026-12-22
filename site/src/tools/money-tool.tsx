@@ -1,6 +1,7 @@
 // Tool page "an amount of đồng in words": CurrencyInput + docSoTienVND, with a copy button.
 import { useState } from 'react'
 
+import { VuiProvider } from '../../../registry/vui/lib/locale'
 import { docSoTienVND } from '../../../registry/vui/lib/vnd'
 import { Button } from '../../../registry/vui/ui/button'
 import { Checkbox } from '../../../registry/vui/ui/checkbox'
@@ -46,44 +47,46 @@ export default function MoneyTool({ lang = 'vi' }: { lang?: 'vi' | 'en' }) {
   }
 
   return (
-    <div className='vui-tool-body'>
-      <CurrencyInput
-        label={t.label}
-        hint={t.hint}
-        size='lg'
-        words={false}
-        value={amount}
-        onValueChange={(value) => {
-          setAmount(value)
-          setCopied('no')
-        }}
-      />
-      <Checkbox
-        label={t.south}
-        checked={south}
-        onChange={(event) => {
-          setSouth(event.target.checked)
-          setCopied('no')
-        }}
-      />
-      <div className='vui-tool-result'>
-        <p className='vui-tool-result-label' id='money-tool-result'>
-          {t.result}
-        </p>
-        <output className='vui-tool-result-value' aria-labelledby='money-tool-result' lang='vi' data-empty={words ? undefined : ''}>
-          {words || t.empty}
-        </output>
-      </div>
-      {words && (
-        <div className='vui-tool-actions'>
-          <Button variant='secondary' onClick={copy}>
-            {t.copy}
-          </Button>
-          <span role='status' className='vui-tool-status'>
-            {copied === 'yes' ? t.copied : copied === 'failed' ? t.failed : ''}
-          </span>
+    <VuiProvider locale={lang}>
+      <div className='vui-tool-body'>
+        <CurrencyInput
+          label={t.label}
+          hint={t.hint}
+          size='lg'
+          words={false}
+          value={amount}
+          onValueChange={(value) => {
+            setAmount(value)
+            setCopied('no')
+          }}
+        />
+        <Checkbox
+          label={t.south}
+          checked={south}
+          onChange={(event) => {
+            setSouth(event.target.checked)
+            setCopied('no')
+          }}
+        />
+        <div className='vui-tool-result'>
+          <p className='vui-tool-result-label' id='money-tool-result'>
+            {t.result}
+          </p>
+          <output className='vui-tool-result-value' aria-labelledby='money-tool-result' lang={words ? 'vi' : undefined} data-empty={words ? undefined : ''}>
+            {words || t.empty}
+          </output>
         </div>
-      )}
-    </div>
+        {words && (
+          <div className='vui-tool-actions'>
+            <Button variant='secondary' onClick={copy}>
+              {t.copy}
+            </Button>
+            <span role='status' className='vui-tool-status'>
+              {copied === 'yes' ? t.copied : copied === 'failed' ? t.failed : ''}
+            </span>
+          </div>
+        )}
+      </div>
+    </VuiProvider>
   )
 }

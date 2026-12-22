@@ -40,9 +40,12 @@ npx shadcn add @vui/calendar @vui/countdown
 ```tsx
 import { Calendar } from '@/components/ui/calendar'
 import { Countdown } from '@/components/ui/countdown'
+import { VuiProvider } from '@/lib/locale'
 
-<Countdown to={new Date('2026-02-17T00:00:00+07:00')} label='Time left until Tết Bính Ngọ' />
-<Calendar lunar holidays locale='en' defaultMonth={new Date(2026, 1, 1)} />
+<VuiProvider locale='en'>
+  <Countdown to={new Date('2026-02-17T00:00:00+07:00')} label='Time left until Tết Bính Ngọ' />
+  <Calendar lunar holidays defaultMonth={new Date(2026, 1, 1)} />
+</VuiProvider>
 ```
 
 For the functions alone: `npx shadcn add @vui/lunar`, then call `toLunar`, `fromLunar` and `holidays`. See also the tear-off [Lịch bloc](/en/components/lich-bloc/), the [Lunar calendar blocks](/en/lunar-blocks/) and the [Can chi and zodiac lookup](/en/tools/can-chi/).

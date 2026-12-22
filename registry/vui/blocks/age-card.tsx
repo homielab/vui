@@ -2,10 +2,12 @@
 
 import { useState, useSyncExternalStore, type ComponentProps } from 'react'
 
+import { useVuiLocale } from '@/registry/vui/lib/locale'
 import { fromLunar, lunarMonthName, lunarYearName, lunarYearOf, toLunar, tuoiMu, zodiac, type SolarDate } from '@/registry/vui/lib/lunar'
+import { ageCardText, dateText } from '@/registry/vui/lib/messages'
 import { cx } from '@/registry/vui/lib/vui'
 import { Alert } from '@/registry/vui/ui/alert'
-import { DatePicker, formatDate } from '@/registry/vui/ui/date-picker'
+import { DatePicker } from '@/registry/vui/ui/date-picker'
 import { Seal } from '@/registry/vui/ui/seal'
 import { Stat, Stats } from '@/registry/vui/ui/stat'
 
@@ -14,6 +16,7 @@ const solar = (date: Date): SolarDate => ({ year: date.getFullYear(), month: dat
 const subscribe = () => () => {}
 
 export interface AgeCardProps extends Omit<ComponentProps<'article'>, 'title' | 'defaultValue'> {
+  /** Default 'Tuổi theo âm lịch' ('Age by the lunar calendar' in English). */
   title?: string
   /** A line under the title. */
   description?: string
@@ -31,8 +34,8 @@ export interface AgeCardProps extends Omit<ComponentProps<'article'>, 'title' | 
  * and tuổi mụ. A birthday before Tết belongs to the lunar year before, and the card says why.
  */
 export function AgeCard({
-  title = 'Tuổi theo âm lịch',
-  description = 'Nhập ngày sinh dương lịch để xem năm can chi, con giáp và tuổi mụ.',
+  title,
+  description,
   defaultValue = new Date(1990, 0, 20),
   today,
   onValueChange,
@@ -42,6 +45,9 @@ export function AgeCard({
   ...props
 }: AgeCardProps) {
   const Heading = `h${headingLevel}` as const
+  const locale = useVuiLocale() ?? 'vi'
+  const words = ageCardText[locale]
+  const { date } = dateText[locale]
   const [birth, setBirth] = useState<Date | null>(defaultValue)
   // The visitor's day is known in the browser only: a server would print its own
   const inBrowser = useSyncExternalStore(subscribe, () => true, () => false)
@@ -52,6 +58,7 @@ export function AgeCard({
   const animal = lunar && zodiac(lunar.year)
   // Tết of the solar year of birth: born before it, the lunar year is still the one before
   const tet = birth && fromLunar({ year: birth.getFullYear(), month: 1, day: 1, leap: false })
+  const tetText = tet ? date(new Date(tet.year, tet.month - 1, tet.day)) : ''
   const beforeTet = birth && lunar && lunar.year < birth.getFullYear()
 
   return (
@@ -63,14 +70,14 @@ export function AgeCard({
             {yearName ? yearName.split(' ') : ['Can', 'Chi']}
           </Seal>
           <div style={{ display: 'grid', gap: 'var(--vui-space-1)', minInlineSize: 0 }}>
-            <Heading className='vui-card-title'>{title}</Heading>
-            <p className='vui-card-text'>{description}</p>
+            <Heading className='vui-card-title'>{title ?? words.title}</Heading>
+            <p className='vui-card-text'>{description ?? words.description}</p>
           </div>
         </div>
         <DatePicker
-          label='Ngày sinh (dương lịch)'
+          label={words.birthday}
           name='ngay-sinh'
-          hint='Ngày ghi trong giấy khai sinh, gõ dd/mm/yyyy hoặc mở lịch.'
+          hint={words.hint}
           lunar
           defaultValue={defaultValue}
           max={now ?? undefined}
@@ -85,34 +92,37 @@ export function AgeCard({
             <>
               <Stats orientation='vertical'>
                 <Stat
-                  label='Ngày sinh âm lịch'
-                  value={`${lunar.day} tháng ${lunarMonthName(lunar.month)}${lunar.leap ? ' nhuận' : ''}`}
-                  description={`năm ${yearName} (${lunar.year})`}
+                  label={words.lunarBirthday}
+                  value={words.lunarDay(lunar.day, lunarMonthName(lunar.month, locale), lunar.leap)}
+                  description={words.lunarYear(yearName, lunar.year)}
                 />
-                <Stat label='Con giáp' value={animal.animal} description={`tuổi ${animal.chi}`} />
+                <Stat label={words.animal} value={locale === 'en' ? animal.en : animal.animal} description={words.animalYear(animal.chi)} />
                 {now && (
                   <Stat
-                    label='Tuổi mụ'
-                    value={`${tuoiMu(solar(birth), solar(now))} tuổi`}
-                    description={`trong năm ${lunarYearName(lunarYearOf(solar(now)))}: một tuổi lúc chào đời, thêm một tuổi mỗi Tết`}
+                    label={words.age}
+                    value={words.years(tuoiMu(solar(birth), solar(now)))}
+                    description={words.ageRule(lunarYearName(lunarYearOf(solar(now))))}
                   />
                 )}
               </Stats>
               {beforeTet && tet ? (
-                <Alert title={`Vì sao là ${yearName} mà không phải ${lunarYearName(birth.getFullYear())}?`} toneLabel={null}>
-                  Năm âm lịch đổi ở Tết chứ không ở ngày 1 tháng 1. Tết {lunarYearName(birth.getFullYear())} rơi vào ngày{' '}
-                  {formatDate(new Date(tet.year, tet.month - 1, tet.day))}, sau ngày sinh {formatDate(birth)}, nên người sinh ngày này vẫn thuộc năm{' '}
-                  {yearName} ({lunar.year}), tuổi {animal.chi}, không phải tuổi {zodiac(birth.getFullYear()).chi}.
+                <Alert title={words.whyTitle(yearName, lunarYearName(birth.getFullYear()))} toneLabel={null}>
+                  {words.why({
+                    name: yearName,
+                    year: lunar.year,
+                    chi: animal.chi,
+                    solarName: lunarYearName(birth.getFullYear()),
+                    solarChi: zodiac(birth.getFullYear()).chi,
+                    tet: tetText,
+                    birth: date(birth)
+                  })}
                 </Alert>
               ) : (
-                <p className='vui-card-text'>
-                  Sinh sau Tết {yearName}
-                  {tet ? ` (${formatDate(new Date(tet.year, tet.month - 1, tet.day))})` : ''} nên năm âm lịch trùng với năm dương lịch {lunar.year}.
-                </p>
+                <p className='vui-card-text'>{words.afterTet(yearName, tetText, lunar.year)}</p>
               )}
             </>
           ) : (
-            <p className='vui-card-text'>Chưa có ngày sinh. Nhập ngày sinh để xem kết quả.</p>
+            <p className='vui-card-text'>{words.empty}</p>
           )}
         </div>
       </div>

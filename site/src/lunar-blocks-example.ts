@@ -1,17 +1,42 @@
 // Plain-HTML versions of the lunar calendar blocks, shared by the vi and en docs pages.
 // A server or a template fills in the result with the functions of lunar.ts; here the
-// build does. Sample content is Vietnamese, as in the React blocks.
+// build does. Each comes in Vietnamese and in English (the `…En` exports), in the words of the React blocks.
 import { anniversaryFacts, type AnniversaryFacts, type DeathDay } from '../../registry/vui/blocks/anniversary-card.tsx'
 import { solarOfLunar } from '../../registry/vui/blocks/lunar-converter.tsx'
+import type { VuiLocale } from '../../registry/vui/lib/locale.tsx'
+import { ageCardText, anniversaryCardText, countdownText, dateText, lunarConverterText } from '../../registry/vui/lib/messages.ts'
 import { ZODIAC_ANIMALS as ZODIAC_KEYS } from '../../registry/vui/ui/zodiac.tsx'
 import { fromJulianDay, fromLunar, julianDay, lunarMonthName, lunarYearName, lunarYearOf, toLunar, tuoiMu, zodiac, type LunarDate, type SolarDate } from '../../registry/vui/lib/lunar.ts'
 
 const two = (n: number) => String(n).padStart(2, '0')
 const iso = ({ year, month, day }: SolarDate) => `${year}-${two(month)}-${two(day)}`
-const vi = ({ year, month, day }: SolarDate) => `${two(day)}/${two(month)}/${year}`
+const local = ({ year, month, day }: SolarDate) => new Date(year, month - 1, day)
+const options = (count: number, chosen: number, text: (n: number) => string | number) =>
+  Array.from({ length: count }, (_, i) => `<option value="${i + 1}"${i + 1 === chosen ? ' selected' : ''}>${text(i + 1)}</option>`).join('')
+const monthOption = (locale: VuiLocale) => (month: number) => (locale === 'en' ? month : lunarMonthName(month))
+
+/** What only the plain-HTML versions say: their forms have buttons, where the React blocks answer at once. */
+const FORM = {
+  vi: {
+    age: 'Xem tuổi',
+    anniversary: 'Xem ngày giỗ',
+    converter: 'Nhập một bên rồi bấm nút của bên ấy. Lịch âm tính theo giờ Việt Nam.',
+    toLunar: 'Đổi sang âm',
+    toSolar: 'Đổi sang dương'
+  },
+  en: {
+    age: 'Show the age',
+    anniversary: 'Show the anniversary',
+    converter: 'Fill in one side and press its button. The lunar calendar is reckoned in Vietnam time.',
+    toLunar: 'Convert to lunar',
+    toSolar: 'Convert to solar'
+  }
+}
 
 /** The age card for one birthday, as a server would send it on `today`. */
-export function ageCardMarkup(birth: SolarDate, today: SolarDate, id = 'ngay-sinh') {
+export function ageCardMarkup(birth: SolarDate, today: SolarDate, locale: VuiLocale = 'vi', id = 'ngay-sinh') {
+  const words = ageCardText[locale]
+  const date = (day: SolarDate) => dateText[locale].date(local(day))
   const lunar = toLunar(birth)
   const yearName = lunarYearName(lunar.year)
   const animal = zodiac(lunar.year)
@@ -20,42 +45,42 @@ export function ageCardMarkup(birth: SolarDate, today: SolarDate, id = 'ngay-sin
   const why =
     lunar.year < birth.year
       ? `<div class="vui-alert" data-tone="info">
-        <p class="vui-alert-title">Vì sao là ${yearName} mà không phải ${solarName}?</p>
-        <p class="vui-alert-text">Năm âm lịch đổi ở Tết chứ không ở ngày 1 tháng 1. Tết ${solarName} rơi vào ngày ${vi(tet)}, sau ngày sinh ${vi(birth)}, nên người sinh ngày này vẫn thuộc năm ${yearName} (${lunar.year}), tuổi ${animal.chi}, không phải tuổi ${zodiac(birth.year).chi}.</p>
+        <p class="vui-alert-title">${words.whyTitle(yearName, solarName)}</p>
+        <p class="vui-alert-text">${words.why({ name: yearName, year: lunar.year, chi: animal.chi, solarName, solarChi: zodiac(birth.year).chi, tet: date(tet), birth: date(birth) })}</p>
       </div>`
-      : `<p class="vui-card-text">Sinh sau Tết ${yearName} (${vi(tet)}) nên năm âm lịch trùng với năm dương lịch ${lunar.year}.</p>`
+      : `<p class="vui-card-text">${words.afterTet(yearName, date(tet), lunar.year)}</p>`
   return `<article class="vui-card" style="width:100%;max-width:30rem;margin-inline:auto">
   <div class="vui-card-body" style="display:grid;gap:var(--vui-space-4)">
     <div style="display:flex;align-items:center;gap:var(--vui-space-3)">
       <span class="vui-seal" data-size="lg" aria-hidden="true"><span><span>${yearName.split(' ').join('</span><span>')}</span></span></span>
       <div style="display:grid;gap:var(--vui-space-1);min-width:0">
-        <h2 class="vui-card-title">Tuổi theo âm lịch</h2>
-        <p class="vui-card-text">Nhập ngày sinh dương lịch để xem năm can chi, con giáp và tuổi mụ.</p>
+        <h2 class="vui-card-title">${words.title}</h2>
+        <p class="vui-card-text">${words.description}</p>
       </div>
     </div>
     <form method="get" style="display:flex;flex-wrap:wrap;align-items:end;gap:var(--vui-space-3)">
       <div class="vui-field" style="flex:1 1 12rem">
-        <label class="vui-label" for="${id}">Ngày sinh (dương lịch)</label>
+        <label class="vui-label" for="${id}">${words.birthday}</label>
         <input class="vui-input" type="date" id="${id}" name="ngay-sinh" value="${iso(birth)}" max="${iso(today)}" required>
       </div>
-      <button class="vui-btn" data-variant="primary" type="submit">Xem tuổi</button>
+      <button class="vui-btn" data-variant="primary" type="submit">${FORM[locale].age}</button>
     </form>
     <div role="status" style="display:grid;gap:var(--vui-space-4)">
       <dl class="vui-stats" data-orientation="vertical">
         <div class="vui-stat">
-          <dt class="vui-stat-label">Ngày sinh âm lịch</dt>
-          <dd class="vui-stat-value">${lunar.day} tháng ${lunarMonthName(lunar.month)}${lunar.leap ? ' nhuận' : ''}</dd>
-          <dd class="vui-stat-desc">năm ${yearName} (${lunar.year})</dd>
+          <dt class="vui-stat-label">${words.lunarBirthday}</dt>
+          <dd class="vui-stat-value">${words.lunarDay(lunar.day, lunarMonthName(lunar.month, locale), lunar.leap)}</dd>
+          <dd class="vui-stat-desc">${words.lunarYear(yearName, lunar.year)}</dd>
         </div>
         <div class="vui-stat">
-          <dt class="vui-stat-label">Con giáp</dt>
-          <dd class="vui-stat-value">${animal.animal}</dd>
-          <dd class="vui-stat-desc">tuổi ${animal.chi}</dd>
+          <dt class="vui-stat-label">${words.animal}</dt>
+          <dd class="vui-stat-value">${locale === 'en' ? animal.en : animal.animal}</dd>
+          <dd class="vui-stat-desc">${words.animalYear(animal.chi)}</dd>
         </div>
         <div class="vui-stat">
-          <dt class="vui-stat-label">Tuổi mụ</dt>
-          <dd class="vui-stat-value">${tuoiMu(birth, today)} tuổi</dd>
-          <dd class="vui-stat-desc">trong năm ${lunarYearName(lunarYearOf(today))}: một tuổi lúc chào đời, thêm một tuổi mỗi Tết</dd>
+          <dt class="vui-stat-label">${words.age}</dt>
+          <dd class="vui-stat-value">${words.years(tuoiMu(birth, today))}</dd>
+          <dd class="vui-stat-desc">${words.ageRule(lunarYearName(lunarYearOf(today)))}</dd>
         </div>
       </dl>
       ${why}
@@ -68,18 +93,18 @@ const now = new Date()
 const today: SolarDate = { year: now.getFullYear(), month: now.getMonth() + 1, day: now.getDate() }
 /** 20 January 1990: a week before Tết Canh Ngọ, so still the year Kỷ Tỵ. */
 export const ageCard = ageCardMarkup({ year: 1990, month: 1, day: 20 }, today)
-
-const weekday = ({ year, month, day }: SolarDate) => {
-  const name = new Intl.DateTimeFormat('vi', { weekday: 'long' }).format(new Date(year, month - 1, day))
-  return name.charAt(0).toUpperCase() + name.slice(1)
-}
+export const ageCardEn = ageCardMarkup({ year: 1990, month: 1, day: 20 }, today, 'en')
 
 /** The anniversary card for one lunar day of death, as a server would send it on `from`. */
-export function anniversaryCardMarkup(death: DeathDay, from: SolarDate, { id = 'gio', name = 'cụ Vạn Văn Phúc', countdown = true } = {}) {
+export function anniversaryCardMarkup(death: DeathDay, from: SolarDate, { locale = 'vi' as VuiLocale, id = 'gio', countdown = true } = {}) {
+  const words = anniversaryCardText[locale]
+  const units = countdownText[locale]
+  const { name } = words
+  const { date, weekday } = dateText[locale]
   const next = anniversaryFacts(death, from)
   const after = anniversaryFacts(death, fromJulianDay(julianDay(next.date) + 1))
-  const month = lunarMonthName(death.month)
-  const lunarText = (facts: AnniversaryFacts) => `${facts.lunarDay} tháng ${month} năm ${lunarYearName(facts.lunarYear)}`
+  const month = lunarMonthName(death.month, locale)
+  const lunarText = (facts: AnniversaryFacts) => words.lunarDay(facts.lunarDay, month, lunarYearName(facts.lunarYear))
   const isToday = julianDay(next.date) === julianDay(from)
   const alert = (title: string, text: string) => `
       <div class="vui-alert" data-tone="info">
@@ -87,57 +112,55 @@ export function anniversaryCardMarkup(death: DeathDay, from: SolarDate, { id = '
         <p class="vui-alert-text">${text}</p>
       </div>`
   const notes = [
-    death.leap && alert('Mất vào tháng nhuận', `Tháng ${month} nhuận nhiều năm mới có một lần, nên giỗ giữ ở tháng ${month} thường hằng năm.`),
-    next.shortMonth && alert(`Tháng ${month} năm ${lunarYearName(next.lunarYear)} thiếu`, 'Tháng này chỉ có 29 ngày, không có ngày 30, nên giỗ làm vào ngày 29, ngày cuối tháng.'),
-    next.leapYear && alert(`Năm ${lunarYearName(next.lunarYear)} có hai tháng ${month}`, `Giỗ làm ở tháng ${month} đầu (tháng thường), không làm ở tháng nhuận sau đó.`)
+    death.leap && alert(words.leap, words.leapNote(month)),
+    next.shortMonth && alert(words.shortTitle(month, lunarYearName(next.lunarYear)), words.shortNote),
+    next.leapYear && alert(words.twiceTitle(month, lunarYearName(next.lunarYear)), words.twiceNote(month))
   ].filter(Boolean).join('')
-  const options = (count: number, chosen: number, text: (n: number) => string | number) =>
-    Array.from({ length: count }, (_, i) => `<option value="${i + 1}"${i + 1 === chosen ? ' selected' : ''}>${text(i + 1)}</option>`).join('')
   const timer = isToday
-    ? `<p class="vui-card-text">Hôm nay là ngày giỗ ${name}.</p>`
-    : `<div class="vui-countdown" role="timer" aria-label="Còn tới ngày giỗ ${name}" data-to="${iso(next.date)}T00:00:00+07:00">
-      <span class="vui-countdown-unit"><span class="vui-countdown-value">0</span><span class="vui-countdown-label">ngày</span></span>
-      <span class="vui-countdown-unit"><span class="vui-countdown-value">00</span><span class="vui-countdown-label">giờ</span></span>
-      <span class="vui-countdown-unit"><span class="vui-countdown-value">00</span><span class="vui-countdown-label">phút</span></span>
+    ? `<p class="vui-card-text">${words.isToday(name)}</p>`
+    : `<div class="vui-countdown" role="timer" aria-label="${words.countdown(name)}" data-to="${iso(next.date)}T00:00:00+07:00">
+      <span class="vui-countdown-unit"><span class="vui-countdown-value">0</span><span class="vui-countdown-label">${units.days}</span></span>
+      <span class="vui-countdown-unit"><span class="vui-countdown-value">00</span><span class="vui-countdown-label">${units.hours}</span></span>
+      <span class="vui-countdown-unit"><span class="vui-countdown-value">00</span><span class="vui-countdown-label">${units.minutes}</span></span>
     </div>`
   return `<article class="vui-card" style="width:100%;max-width:30rem;margin-inline:auto">
   <div class="vui-card-body" style="display:grid;gap:var(--vui-space-4)">
     <div style="display:flex;align-items:center;gap:var(--vui-space-3)">
-      <span class="vui-seal" data-size="lg" aria-hidden="true"><span><span>${death.day}</span><span>T${death.month}</span></span></span>
+      <span class="vui-seal" data-size="lg" aria-hidden="true"><span><span>${death.day}</span><span>${words.seal(death.month)}</span></span></span>
       <div style="display:grid;gap:var(--vui-space-1);min-width:0">
-        <h2 class="vui-card-title">Ngày giỗ</h2>
-        <p class="vui-card-text">Giỗ ${name} tính theo âm lịch. Chọn ngày mất để biết năm nay giỗ rơi vào ngày dương nào.</p>
+        <h2 class="vui-card-title">${words.title}</h2>
+        <p class="vui-card-text">${words.description(name)}</p>
       </div>
     </div>
     <form method="get" style="display:grid;gap:var(--vui-space-3)">
       <fieldset class="vui-fieldset" aria-describedby="${id}-hint">
-        <legend class="vui-legend">Ngày mất (âm lịch)</legend>
+        <legend class="vui-legend">${words.death}</legend>
         <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--vui-space-3)">
           <div class="vui-field">
-            <label class="vui-label" for="${id}-ngay">Ngày</label>
+            <label class="vui-label" for="${id}-ngay">${words.day}</label>
             <div class="vui-select-wrap"><select class="vui-select" id="${id}-ngay" name="ngay">${options(30, death.day, (n) => n)}</select></div>
           </div>
           <div class="vui-field">
-            <label class="vui-label" for="${id}-thang">Tháng</label>
-            <div class="vui-select-wrap"><select class="vui-select" id="${id}-thang" name="thang">${options(12, death.month, lunarMonthName)}</select></div>
+            <label class="vui-label" for="${id}-thang">${words.month}</label>
+            <div class="vui-select-wrap"><select class="vui-select" id="${id}-thang" name="thang">${options(12, death.month, monthOption(locale))}</select></div>
           </div>
         </div>
-        <label class="vui-check"><input class="vui-checkbox" type="checkbox" name="nhuan"${death.leap ? ' checked' : ''}> <span>Mất vào tháng nhuận</span></label>
-        <div class="vui-hint" id="${id}-hint">Ngày ghi trong gia phả hoặc trên bia mộ, không phải ngày dương.</div>
+        <label class="vui-check"><input class="vui-checkbox" type="checkbox" name="nhuan"${death.leap ? ' checked' : ''}> <span>${words.leap}</span></label>
+        <div class="vui-hint" id="${id}-hint">${words.deathHint}</div>
       </fieldset>
-      <div><button class="vui-btn" data-variant="primary" type="submit">Xem ngày giỗ</button></div>
+      <div><button class="vui-btn" data-variant="primary" type="submit">${FORM[locale].anniversary}</button></div>
     </form>
     <div role="status" style="display:grid;gap:var(--vui-space-4)">
       <dl class="vui-stats" data-orientation="vertical">
         <div class="vui-stat">
-          <dt class="vui-stat-label">Giỗ ${name} sắp tới</dt>
-          <dd class="vui-stat-value">${vi(next.date)}</dd>
-          <dd class="vui-stat-desc">${isToday ? 'Hôm nay' : weekday(next.date)}, ngày ${lunarText(next)}${isToday ? '' : next.date.year === from.year ? ', trong năm nay' : ', sang năm dương lịch'}</dd>
+          <dt class="vui-stat-label">${words.next(name)}</dt>
+          <dd class="vui-stat-value">${date(local(next.date))}</dd>
+          <dd class="vui-stat-desc">${isToday ? words.today : weekday(local(next.date))}, ${lunarText(next)}${isToday ? '' : `, ${next.date.year === from.year ? words.thisYear : words.nextYear}`}</dd>
         </div>
         <div class="vui-stat">
-          <dt class="vui-stat-label">Lần sau đó</dt>
-          <dd class="vui-stat-value">${vi(after.date)}</dd>
-          <dd class="vui-stat-desc">${weekday(after.date)}, ngày ${lunarText(after)}</dd>
+          <dt class="vui-stat-label">${words.after}</dt>
+          <dd class="vui-stat-value">${date(local(after.date))}</dd>
+          <dd class="vui-stat-desc">${weekday(local(after.date))}, ${lunarText(after)}</dd>
         </div>
       </dl>${notes}
     </div>${countdown ? `\n    ${timer}` : ''}
@@ -146,11 +169,19 @@ export function anniversaryCardMarkup(death: DeathDay, from: SolarDate, { id = '
 }
 
 /** Mùng 10 tháng Ba, counted from the day of the build. */
-export const anniversaryCard = anniversaryCardMarkup({ month: 3, day: 10 }, today)
+const tenthOfThird = (locale: VuiLocale) => anniversaryCardMarkup({ month: 3, day: 10 }, today, { locale })
+export const anniversaryCard = tenthOfThird('vi')
+export const anniversaryCardEn = tenthOfThird('en')
 /** Died on the 30th: the third month of Đinh Mùi (2027) has 29 days. */
-export const anniversaryShort = anniversaryCardMarkup({ month: 3, day: 30 }, { year: 2027, month: 1, day: 1 }, { id: 'gio-thieu', countdown: false })
+const shortMonth = (locale: VuiLocale) =>
+  anniversaryCardMarkup({ month: 3, day: 30 }, { year: 2027, month: 1, day: 1 }, { locale, id: 'gio-thieu', countdown: false })
+export const anniversaryShort = shortMonth('vi')
+export const anniversaryShortEn = shortMonth('en')
 /** Died in a leap fifth month; Mậu Thân (2028) has the fifth month twice. */
-export const anniversaryLeap = anniversaryCardMarkup({ month: 5, day: 12, leap: true }, { year: 2028, month: 2, day: 1 }, { id: 'gio-nhuan', countdown: false })
+const leapMonth = (locale: VuiLocale) =>
+  anniversaryCardMarkup({ month: 5, day: 12, leap: true }, { year: 2028, month: 2, day: 1 }, { locale, id: 'gio-nhuan', countdown: false })
+export const anniversaryLeap = leapMonth('vi')
+export const anniversaryLeapEn = leapMonth('en')
 
 /** Fills every countdown on the page from its data-to, once a second. */
 export const countdownScript = `for (const timer of document.querySelectorAll('.vui-countdown[data-to]:not([data-ticking])')) {
@@ -172,22 +203,21 @@ export const countdownScript = `for (const timer of document.querySelectorAll('.
  * The converter as a server would send it back: `lunar` is what the visitor asked for, and when it
  * doesn't exist the fieldset carries the error and no result is shown.
  */
-export function lunarConverterMarkup(lunar: LunarDate, id = 'doi-ngay') {
-  const check = solarOfLunar(lunar)
-  const options = (count: number, chosen: number, text: (n: number) => string | number) =>
-    Array.from({ length: count }, (_, i) => `<option value="${i + 1}"${i + 1 === chosen ? ' selected' : ''}>${text(i + 1)}</option>`).join('')
+export function lunarConverterMarkup(lunar: LunarDate, locale: VuiLocale = 'vi', id = 'doi-ngay') {
+  const words = lunarConverterText[locale]
+  const check = solarOfLunar(lunar, locale)
   const result = check.date
     ? `
       <dl class="vui-stats" data-orientation="vertical">
         <div class="vui-stat">
-          <dt class="vui-stat-label">Dương lịch</dt>
-          <dd class="vui-stat-value">${vi(check.date)}</dd>
-          <dd class="vui-stat-desc">${weekday(check.date)}</dd>
+          <dt class="vui-stat-label">${words.solar}</dt>
+          <dd class="vui-stat-value">${dateText[locale].date(local(check.date))}</dd>
+          <dd class="vui-stat-desc">${dateText[locale].weekday(local(check.date))}</dd>
         </div>
         <div class="vui-stat">
-          <dt class="vui-stat-label">Âm lịch</dt>
-          <dd class="vui-stat-value">${lunar.day} tháng ${lunarMonthName(lunar.month)}${lunar.leap ? ' nhuận' : ''}</dd>
-          <dd class="vui-stat-desc">Năm ${lunarYearName(lunar.year)} (${lunar.year}), năm con ${zodiac(lunar.year).animal.toLowerCase()}</dd>
+          <dt class="vui-stat-label">${words.lunar}</dt>
+          <dd class="vui-stat-value">${words.lunarDay(lunar.day, lunarMonthName(lunar.month, locale), lunar.leap)}</dd>
+          <dd class="vui-stat-desc">${words.lunarYear(lunarYearName(lunar.year), lunar.year, zodiac(lunar.year)[locale === 'en' ? 'en' : 'animal'])}</dd>
         </div>
       </dl>
     `
@@ -197,39 +227,39 @@ export function lunarConverterMarkup(lunar: LunarDate, id = 'doi-ngay') {
     <div style="display:flex;align-items:center;gap:var(--vui-space-3)">
       <span class="vui-zodiac" data-animal="${ZODIAC_KEYS[(((lunar.year + 8) % 12) + 12) % 12]}" data-size="lg" aria-hidden="true"></span>
       <div style="display:grid;gap:var(--vui-space-1);min-width:0">
-        <h2 class="vui-card-title">Đổi ngày dương, ngày âm</h2>
-        <p class="vui-card-text">Nhập một bên rồi bấm nút của bên ấy. Lịch âm tính theo giờ Việt Nam.</p>
+        <h2 class="vui-card-title">${words.title}</h2>
+        <p class="vui-card-text">${FORM[locale].converter}</p>
       </div>
     </div>
     <form method="get" style="display:grid;gap:var(--vui-space-4)">
       <div style="display:flex;flex-wrap:wrap;align-items:end;gap:var(--vui-space-3)">
         <div class="vui-field" style="flex:1 1 12rem">
-          <label class="vui-label" for="${id}-duong">Ngày dương lịch</label>
+          <label class="vui-label" for="${id}-duong">${words.solarDate}</label>
           <input class="vui-input" type="date" id="${id}-duong" name="duong" value="${check.date ? iso(check.date) : ''}" min="1900-01-31" max="2101-01-28">
         </div>
-        <button class="vui-btn" type="submit" name="chieu" value="am">Đổi sang âm</button>
+        <button class="vui-btn" type="submit" name="chieu" value="am">${FORM[locale].toLunar}</button>
       </div>
       <fieldset class="vui-fieldset"${check.error ? ` data-invalid aria-describedby="${id}-loi"` : ''}>
-        <legend class="vui-legend">Ngày âm lịch</legend>
+        <legend class="vui-legend">${words.lunarDate}</legend>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(6rem,1fr));gap:var(--vui-space-3)">
           <div class="vui-field">
-            <label class="vui-label" for="${id}-ngay">Ngày</label>
+            <label class="vui-label" for="${id}-ngay">${words.day}</label>
             <div class="vui-select-wrap"><select class="vui-select" id="${id}-ngay" name="ngay">${options(30, lunar.day, (n) => n)}</select></div>
           </div>
           <div class="vui-field">
-            <label class="vui-label" for="${id}-thang">Tháng</label>
-            <div class="vui-select-wrap"><select class="vui-select" id="${id}-thang" name="thang">${options(12, lunar.month, lunarMonthName)}</select></div>
+            <label class="vui-label" for="${id}-thang">${words.month}</label>
+            <div class="vui-select-wrap"><select class="vui-select" id="${id}-thang" name="thang">${options(12, lunar.month, monthOption(locale))}</select></div>
           </div>
           <div class="vui-field">
-            <label class="vui-label" for="${id}-nam">Năm</label>
+            <label class="vui-label" for="${id}-nam">${words.year}</label>
             <input class="vui-input" type="number" inputmode="numeric" id="${id}-nam" name="nam" value="${lunar.year}" min="1900" max="2100">
           </div>
         </div>
-        <label class="vui-check"><input class="vui-checkbox" type="checkbox" name="nhuan"${lunar.leap ? ' checked' : ''}> <span>Tháng nhuận</span></label>${
+        <label class="vui-check"><input class="vui-checkbox" type="checkbox" name="nhuan"${lunar.leap ? ' checked' : ''}> <span>${words.leap}</span></label>${
           check.error ? `\n        <div class="vui-hint" id="${id}-loi" role="alert">${check.error}</div>` : ''
         }
       </fieldset>
-      <div><button class="vui-btn" type="submit" name="chieu" value="duong">Đổi sang dương</button></div>
+      <div><button class="vui-btn" type="submit" name="chieu" value="duong">${FORM[locale].toSolar}</button></div>
     </form>
     <div role="status">${result}</div>
   </div>
@@ -237,8 +267,14 @@ export function lunarConverterMarkup(lunar: LunarDate, id = 'doi-ngay') {
 }
 
 /** Tết Đinh Mùi: mùng 1 tháng Giêng is 06/02/2027. */
-export const lunarConverter = lunarConverterMarkup({ year: 2027, month: 1, day: 1, leap: false })
+const TET: LunarDate = { year: 2027, month: 1, day: 1, leap: false }
+export const lunarConverter = lunarConverterMarkup(TET)
+export const lunarConverterEn = lunarConverterMarkup(TET, 'en')
 /** The third month of Đinh Mùi (2027) has 29 days: there is no 30th to convert. */
-export const lunarConverterShort = lunarConverterMarkup({ year: 2027, month: 3, day: 30, leap: false }, 'doi-thieu')
+const NO_30TH: LunarDate = { year: 2027, month: 3, day: 30, leap: false }
+export const lunarConverterShort = lunarConverterMarkup(NO_30TH, 'vi', 'doi-thieu')
+export const lunarConverterShortEn = lunarConverterMarkup(NO_30TH, 'en', 'doi-thieu')
 /** Bính Ngọ (2026) has no leap month at all. */
-export const lunarConverterLeap = lunarConverterMarkup({ year: 2026, month: 5, day: 1, leap: true }, 'doi-nhuan')
+const NO_LEAP: LunarDate = { year: 2026, month: 5, day: 1, leap: true }
+export const lunarConverterLeap = lunarConverterMarkup(NO_LEAP, 'vi', 'doi-nhuan')
+export const lunarConverterLeapEn = lunarConverterMarkup(NO_LEAP, 'en', 'doi-nhuan')

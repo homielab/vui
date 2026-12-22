@@ -3,22 +3,54 @@
 import { afterEach, expect, test } from 'bun:test'
 import { act, type ReactNode } from 'react'
 
+import { AgeCard } from '../../registry/vui/blocks/age-card'
+import { AnniversaryCard } from '../../registry/vui/blocks/anniversary-card'
+import { LunarConverter, solarOfLunar } from '../../registry/vui/blocks/lunar-converter'
 import { VuiProvider } from '../../registry/vui/lib/locale'
 import { AddressSelect } from '../../registry/vui/ui/address-select'
+import { Alert } from '../../registry/vui/ui/alert'
+import { Avatar, AvatarGroup } from '../../registry/vui/ui/avatar'
+import { Breadcrumb } from '../../registry/vui/ui/breadcrumb'
 import { Calendar } from '../../registry/vui/ui/calendar'
+import { Carousel } from '../../registry/vui/ui/carousel'
+import { CauDoi } from '../../registry/vui/ui/cau-doi'
 import { Checkbox } from '../../registry/vui/ui/checkbox'
 import { Combobox } from '../../registry/vui/ui/combobox'
+import { Command } from '../../registry/vui/ui/command'
+import { Countdown } from '../../registry/vui/ui/countdown'
 import { CurrencyInput } from '../../registry/vui/ui/currency-input'
 import { DatePicker } from '../../registry/vui/ui/date-picker'
+import { Dialog, DialogContent, DialogTitle } from '../../registry/vui/ui/dialog'
+import { Dock } from '../../registry/vui/ui/dock'
+import { Drawer, DrawerContent, DrawerTitle } from '../../registry/vui/ui/drawer'
 import { FileInput } from '../../registry/vui/ui/file-input'
+import { HoaGiapPicker } from '../../registry/vui/ui/hoa-giap'
+import { HoverGallery } from '../../registry/vui/ui/hover-gallery'
 import { CccdInput, PhoneInput } from '../../registry/vui/ui/id-input'
 import { Input } from '../../registry/vui/ui/input'
+import { LiXi } from '../../registry/vui/ui/li-xi'
+import { LichBloc } from '../../registry/vui/ui/lich-bloc'
+import { MeritCard } from '../../registry/vui/ui/merit-card'
+import { MockupCode } from '../../registry/vui/ui/mockup'
+import { NavMenu } from '../../registry/vui/ui/nav-menu'
+import { NavbarCenter, NavbarToggle } from '../../registry/vui/ui/navbar'
 import { NumberField } from '../../registry/vui/ui/number-field'
 import { OtpInput } from '../../registry/vui/ui/otp'
 import { Pagination } from '../../registry/vui/ui/pagination'
 import { Rating, RatingDisplay } from '../../registry/vui/ui/rating'
+import { Resizable, ResizablePanel } from '../../registry/vui/ui/resizable'
+import { Spinner } from '../../registry/vui/ui/spinner'
+import { Stat } from '../../registry/vui/ui/stat'
+import { Step, Steps } from '../../registry/vui/ui/steps'
 import { Table, TableSelectAll, TableSortHeader } from '../../registry/vui/ui/table'
+import { TextRotate } from '../../registry/vui/ui/text-rotate'
 import { Textarea } from '../../registry/vui/ui/textarea'
+import { ThemeToggle } from '../../registry/vui/ui/theme-toggle'
+import { Timeline, TimelineItem } from '../../registry/vui/ui/timeline'
+import { toast, Toaster } from '../../registry/vui/ui/toast'
+import { VietQR } from '../../registry/vui/ui/vietqr'
+import { VnFlag } from '../../registry/vui/ui/vn-flag'
+import { ZodiacIcon } from '../../registry/vui/ui/zodiac'
 import { blur, cleanup, click, mount, type, until } from './dom'
 
 const pageLanguage = document.documentElement.lang
@@ -44,8 +76,13 @@ function words() {
   return out
 }
 
+/**
+ * What stays Vietnamese in English: the can chi names of years, months and days, the holiday Tết, and
+ * the name AnniversaryCard shows when it is given none. (A province and an amount in words have tests below.)
+ */
+const NAMES = /(?<!\p{L})(Giáp|Ất|Bính|Đinh|Mậu|Kỷ|Canh|Tân|Nhâm|Quý|Tý|Sửu|Dần|Mão|Thìn|Tỵ|Ngọ|Mùi|Thân|Dậu|Tuất|Hợi|Tết|Vạn Văn Phúc)(?!\p{L})/gu
 /** Letters only Vietnamese has here: with a mark, or đ. */
-const vietnamese = (text: string) => /\p{Mn}|đ/iu.test(text.normalize('NFD'))
+const vietnamese = (text: string) => /\p{Mn}|đ/iu.test(text.replace(NAMES, '').normalize('NFD'))
 const fields = () => [...document.querySelectorAll<HTMLInputElement>('input:not([type=hidden])')]
 const noWards = () => Promise.reject(new Error('offline'))
 const submit = () => act(async () => document.querySelector('form')!.requestSubmit())
@@ -71,11 +108,10 @@ const table = (
 const month = new Date(2026, 1, 1)
 const href = (page: number) => `?page=${page}`
 
+type Case = [name: string, node: ReactNode, act?: () => Promise<unknown>]
 /** Each component with its own words on the page; `act` brings out those that need a step. */
-const CASES: [name: string, node: ReactNode, act?: () => Promise<unknown>][] = [
-  // Names of years (can chi), and of holidays such as Tết, stay Vietnamese: `lunarYear` is replaced,
-  // and the month is one whose holidays have plain English names
-  ['Calendar', <Calendar key='x' defaultMonth={new Date(2026, 8, 1)} lunar holidays labels={{ lunarYear: String }} />],
+const CASES: Case[] = [
+  ['Calendar', <Calendar key='x' defaultMonth={new Date(2026, 8, 1)} lunar holidays />],
   ['DatePicker', <DatePicker key='x' label='Day' defaultValue={month} />, () => opened('.vui-date-picker-trigger')],
   ['DatePicker, a range', <DatePicker key='x' mode='range' label='Days' />],
   ['DatePicker, not a date', <DatePicker key='x' label='Day' />, () => leave('99')],
@@ -102,6 +138,50 @@ const CASES: [name: string, node: ReactNode, act?: () => Promise<unknown>][] = [
   ['Pagination', <Pagination key='x' page={2} total={9} href={href} />],
   ['Table', table],
   ['Textarea', <Textarea key='x' label='Note' maxLength={10} showCount defaultValue='123456789' />],
+  ['Alert', <Alert key='x' tone='danger' title='Not saved' />],
+  ['AvatarGroup', <AvatarGroup key='x' max={1}><Avatar name='An' /><Avatar name='Binh' /><Avatar name='Chi' /></AvatarGroup>],
+  ['Breadcrumb', <Breadcrumb key='x' items={[{ label: 'Home', href: '/' }, { label: 'Here' }]} />],
+  ['Carousel', <Carousel key='x' label='Photos'><p>1</p><p>2</p></Carousel>],
+  ['CauDoi', <CauDoi key='x' lines={['a', 'b']} />],
+  ['Command', <Command key='x' open items={[{ value: 'a', label: 'A' }]} />],
+  ['Command, nothing found', <Command key='x' open items={[]} />],
+  ['Command, loading', <Command key='x' open items={[]} loading />],
+  ['Countdown', <Countdown key='x' to={0} label='Time left' />],
+  ['Dialog', <Dialog key='x' open><DialogContent><DialogTitle>Title</DialogTitle></DialogContent></Dialog>],
+  ['Drawer', <Drawer key='x' open><DrawerContent><DrawerTitle>Title</DrawerTitle></DrawerContent></Drawer>],
+  ['Dock', <Dock key='x' />],
+  ['HoaGiapPicker', <HoaGiapPicker key='x' legend='Year' today={2026} />],
+  ['HoverGallery', <HoverGallery key='x' label='Photos' images={[{ src: 'a.jpg', alt: 'A' }, { src: 'b.jpg', alt: 'B', name: 'b' }]} />],
+  ['LichBloc', <LichBloc key='x' defaultDate={new Date(2026, 5, 10)} navigation />],
+  ['LiXi', <LiXi key='x' />],
+  ['MeritCard', <MeritCard key='x' name='An' />],
+  ['MockupCode', <MockupCode key='x'>x</MockupCode>],
+  ['NavMenu', <NavMenu key='x' />],
+  ['Navbar', <div key='x'><NavbarCenter /><NavbarToggle /></div>],
+  ['Resizable', <Resizable key='x'><ResizablePanel>a</ResizablePanel><ResizablePanel>b</ResizablePanel></Resizable>],
+  ['Spinner', <Spinner key='x' />],
+  ...(['up', 'down', 'flat'] as const).map((trend): Case => [`Stat, ${trend}`, <Stat key='x' label='Total' value={1} trend={trend} />]),
+  ['Steps', <Steps key='x'><Step title='One' status='done' /><Step title='Two' status='danger' /></Steps>],
+  ['TextRotate', <TextRotate key='x' words={['one', 'two', 'three']} />],
+  ['ThemeToggle', <ThemeToggle key='x' />],
+  ['ThemeToggle, bronze drum', <ThemeToggle key='x' variant='trong-dong' />],
+  ['Timeline', <Timeline key='x'><TimelineItem title='One' status='done' /></Timeline>],
+  ['Toaster', <Toaster key='x' />, async () => {
+    await act(async () => void toast({ title: 'Saved' }))
+    await until(() => document.querySelector('.vui-toast'), 'the toast')
+  }],
+  ['VietQR', <VietQR key='x' bin='970415' bankName='VietinBank' account='1111' accountName='AN' amount={1000} memo='hi' />],
+  ['VnFlag', <VnFlag key='x' />],
+  ['ZodiacIcon', <ZodiacIcon key='x' year={2028} />],
+  // A birthday before Tết and one after it, and none
+  ['AgeCard', <AgeCard key='x' defaultValue={new Date(1990, 0, 20)} />],
+  ['AgeCard, after Tết', <AgeCard key='x' defaultValue={new Date(1990, 5, 20)} />],
+  ['AgeCard, no birthday', <AgeCard key='x' defaultValue={null} />],
+  // The 30th of a short month; a leap month; a year with the month twice; the day itself
+  ['AnniversaryCard', <AnniversaryCard key='x' defaultValue={{ month: 3, day: 30 }} today={new Date(2027, 0, 1)} />],
+  ['AnniversaryCard, leap', <AnniversaryCard key='x' defaultValue={{ month: 5, day: 12, leap: true }} today={new Date(2028, 1, 1)} />],
+  ['AnniversaryCard, today', <AnniversaryCard key='x' defaultValue={{ month: 3, day: 10 }} today={new Date(2027, 3, 16)} />],
+  ['LunarConverter', <LunarConverter key='x' defaultValue={new Date(2027, 1, 6)} />],
   ['a missing Input', <form key='x'><Input label='Name' required /></form>, submit],
   ['a missing Checkbox', <form key='x'><Checkbox label='Agree' required /></form>, submit],
   ['a missing NumberField', <form key='x'><NumberField label='Guests' required /></form>, submit]
@@ -179,6 +259,71 @@ test('words passed by hand win over the provider, one by one', async () => {
   const seen = words()
   for (const own of ['1', '2', '3', '4', '5-1', '6', '7', '8', '9', '10', '11']) expect(seen).toContain(`own-${own}`)
   expect(seen.filter(vietnamese)).toEqual([])
+})
+
+test('words passed by hand win over the provider, in the other components too', async () => {
+  await mount(
+    <VuiProvider locale='en'>
+      <Alert title='A' toneLabel='own-1' />
+      <Breadcrumb items={[]} label='own-2' />
+      <CauDoi lines={['a', 'b']} label='own-3' />
+      <Countdown to={0} label='own-4' labels={{ days: 'own-5' }} />
+      <Dock label='own-6' />
+      <NavMenu label='own-7' />
+      <Resizable labels={{ resize: 'own-8' }}>
+        <ResizablePanel>a</ResizablePanel>
+        <ResizablePanel>b</ResizablePanel>
+      </Resizable>
+      <Spinner label='own-9' />
+      <Stat label='A' value={1} trend='up' trendText='own-10' />
+      <Steps labels={{ done: 'own-11' }}>
+        <Step title='A' status='done' />
+        <Step title='B' status='done' statusText='own-12' />
+      </Steps>
+      <Timeline labels={{ done: 'own-13' }}>
+        <TimelineItem title='A' status='done' />
+      </Timeline>
+      <VietQR bin='970415' account='1' labels={{ account: 'own-14' }} />
+      <VnFlag label='own-15' />
+      <AgeCard title='own-16' defaultValue={null} />
+      <LunarConverter title='own-17' />
+    </VuiProvider>
+  )
+  const seen = words().join(' ')
+  for (let n = 1; n <= 17; n++) expect(seen).toMatch(new RegExp(`own-${n}(?!\\d)`))
+  expect(words().filter(vietnamese)).toEqual([])
+})
+
+test('`locale` of LichBloc and Resizable wins over the provider', async () => {
+  await mount(
+    <VuiProvider locale='en'>
+      <LichBloc defaultDate={new Date(2026, 5, 10)} locale='vi' />
+    </VuiProvider>
+  )
+  expect(words().some(vietnamese)).toBe(true)
+  await cleanup()
+  await mount(
+    <VuiProvider locale='en'>
+      <Resizable locale='vi'>
+        <ResizablePanel>a</ResizablePanel>
+        <ResizablePanel>b</ResizablePanel>
+      </Resizable>
+    </VuiProvider>
+  )
+  expect(words().some(vietnamese)).toBe(true)
+})
+
+test('the lunar date converter says in both languages why a lunar date does not exist', () => {
+  const missing = [
+    { year: 2027, month: 3, day: 30, leap: false },
+    { year: 2026, month: 5, day: 1, leap: true },
+    { year: 2025, month: 5, day: 1, leap: true },
+    { year: 1800, month: 1, day: 1, leap: false }
+  ]
+  for (const lunar of missing) {
+    expect(vietnamese(solarOfLunar(lunar).error!)).toBe(true)
+    expect(vietnamese(solarOfLunar(lunar, 'en').error!)).toBe(false)
+  }
 })
 
 test('the nearest provider decides', async () => {

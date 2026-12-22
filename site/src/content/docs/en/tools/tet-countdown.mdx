@@ -29,17 +29,16 @@ npx shadcn add @vui/countdown @vui/lunar
 
 ```tsx
 import { Countdown } from '@/components/ui/countdown'
+import { VuiProvider } from '@/lib/locale'
 import { fromLunar, lunarYearName } from '@/lib/lunar'
 
 const { year, month, day } = fromLunar({ year: 2027, month: 1, day: 1, leap: false })!
 // Midnight in Vietnam is 17:00 UTC the day before
 const midnight = Date.UTC(year, month - 1, day) - 7 * 3600 * 1000
 
-<Countdown
-  to={midnight}
-  label={`Time left until Tết ${lunarYearName(2027)}`}
-  labels={{ days: 'days', hours: 'hours', minutes: 'minutes', seconds: 'seconds' }}
-/>
+<VuiProvider locale='en'>
+  <Countdown to={midnight} label={`Time left until Tết ${lunarYearName(2027)}`} />
+</VuiProvider>
 ```
 
 See also the tear-off calendar [Lịch bloc](/en/components/lich-bloc/) and the [Lunar calendar blocks](/en/lunar-blocks/).

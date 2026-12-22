@@ -6,7 +6,7 @@ description: "Convert a solar date to the Vietnamese lunar calendar and back, 19
 import Tool from '../../../../components/Tool.astro'
 import LunarTool from '../../../../tools/lunar-tool.tsx'
 
-Pick a solar (Gregorian) date to see its lunar date, or pick a lunar day, month and year to see the solar date. The two sides stay in step: change either and the other follows. The tool opens on today. Its labels are in Vietnamese: "Ngày dương lịch" is the solar date, "Ngày âm lịch" the lunar date, "Tháng nhuận" a leap month.
+Pick a solar (Gregorian) date to see its lunar date, or pick a lunar day, month and year to see the solar date. The two sides stay in step: change either and the other follows. The tool opens on today.
 
 <Tool note="Worked out in your browser on Vietnam's time (UTC+7); nothing is sent anywhere.">
   <LunarTool client:load lang="en" />
@@ -15,7 +15,7 @@ Pick a solar (Gregorian) date to see its lunar date, or pick a lunar day, month 
 ## How it is worked out
 
 - **A lunar month starts on the day of the new moon.** The moment of the new moon is computed astronomically and then read on Vietnam's clock (UTC+7, the 105° East meridian): the day it falls on is the first of the month. So a lunar month has 29 or 30 days, never a fixed length.
-- **A leap month** is the month without a major solar term (one of the 12 points that divide the Sun's yearly path evenly) in a lunar year that has 13 months. It takes the number of the month before it: after month 6 comes leap month 6. Tick "Tháng nhuận" for a year without one and the tool says the date does not exist, and which month that year repeats.
+- **A leap month** is the month without a major solar term (one of the 12 points that divide the Sun's yearly path evenly) in a lunar year that has 13 months. It takes the number of the month before it: after month 6 comes leap month 6. Tick "Leap month" for a year without one and the tool says the date does not exist, and which month that year repeats.
 - **The Vietnamese calendar differs from the Chinese one by its time zone.** China computes on UTC+8, so when a new moon falls close to midnight the two calendars are a day apart, sometimes a month. In 1985 Vietnam kept Tết on 21 January and China on 20 February. This tool follows the Vietnamese calendar.
 - **Before 1968 the Vietnamese calendar was computed on UTC+8.** UTC+7 has been used for the calendar since 1 January 1968; before that it followed the reckoning at the 120° East meridian, so some months began a day later than UTC+7 gives (Tết 1965 was 2 February). This tool computes 1900–1967 on UTC+8, which matches the year tables Hồ Ngọc Đức publishes except for 5 months (in 1906, 1914, 1916, 1920 and 1925). The South kept UTC+8 until 1975; this follows the North's calendar, as today's official calendar does.
 - **Range:** 1900 to 2100. The algorithm is Hồ Ngọc Đức's (after Jean Meeus's astronomical formulas), [described in full here](https://www.xemamlich.uhm.vn/calrules.html).

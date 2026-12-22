@@ -2,6 +2,7 @@
 import { useSyncExternalStore } from 'react'
 
 import { LunarConverter } from '../../../registry/vui/blocks/lunar-converter'
+import { VuiProvider } from '../../../registry/vui/lib/locale'
 
 const subscribe = () => () => {}
 
@@ -9,10 +10,11 @@ export default function LunarTool({ lang = 'vi' }: { lang?: 'vi' | 'en' }) {
   // The visitor's day is known in the browser only: the built page opens on the block's default
   const inBrowser = useSyncExternalStore(subscribe, () => true, () => false)
   return (
-    <LunarConverter
-      key={inBrowser ? 'today' : 'built'}
-      title={lang === 'en' ? 'Solar date, lunar date' : undefined}
-      defaultValue={inBrowser ? new Date() : undefined}
-    />
+    <VuiProvider locale={lang}>
+      <LunarConverter
+        key={inBrowser ? 'today' : 'built'}
+        defaultValue={inBrowser ? new Date() : undefined}
+      />
+    </VuiProvider>
   )
 }
