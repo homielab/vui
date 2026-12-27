@@ -3,6 +3,11 @@ import { readdirSync, readFileSync } from 'node:fs'
 
 import { expect, test } from '@playwright/test'
 
+// Folded code is cut off under its "show all" button, which axe takes for the
+// background of the hidden lines: check the code unfolded.
+const unfoldCode = (page: import('@playwright/test').Page) =>
+  page.evaluate(() => document.querySelectorAll('.vui-preview-code[data-folded]').forEach((el) => el.removeAttribute('data-folded')))
+
 const PAGES = ['/', '/colors/', '/chart-colors/', '/components/button/', '/components/input/', '/components/vn-icon/', '/en/components/vn-icon/', '/motifs/', '/editor-themes/', '/customize/', '/en/']
 
 for (const theme of ['light', 'dark'] as const) {
@@ -13,6 +18,7 @@ for (const theme of ['light', 'dark'] as const) {
       test(`${path} passes axe (WCAG 2.2 AA)`, async ({ page }, info) => {
         await page.goto(path)
         await expect(page.locator('html')).toHaveAttribute('data-theme', theme)
+        await unfoldCode(page)
         const results = await new AxeBuilder({ page })
           .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
           .analyze()
@@ -230,6 +236,7 @@ for (const theme of ['light', 'dark'] as const) {
     for (const path of COMPONENT_PAGES) {
       await page.goto(path)
       // A disabled Previous / Next is an inactive control (exempt from WCAG 1.4.3), but a span, so axe can't tell
+      await unfoldCode(page)
       const results = await new AxeBuilder({ page }).include('.sl-markdown-content').exclude('.vui-page[data-disabled]').withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()
       for (const v of results.violations) failures.push(`${path} ${v.id}: ${v.nodes.map((n) => n.target.join(' ')).slice(0, 2).join(', ')}`)
     }
@@ -320,6 +327,7 @@ for (const theme of ['light', 'dark'] as const) {
       await open(page)
       // An open combobox hides the rest of the page from screen readers on purpose
       // (Base UI); Tab closes it first, so the hidden links are never reached.
+      await unfoldCode(page)
       const results = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
         .disableRules(path.includes('combobox') ? ['aria-hidden-focus'] : [])
