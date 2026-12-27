@@ -4,6 +4,8 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
+## 0.10.0 - 2026-12-27
+
 ### Added
 
 - Four free tools on the docs site: a countdown to Tết, Vietnamese text without marks, old to new provinces, and what a citizen ID number says.
@@ -15,6 +17,10 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 - Starter projects for Vue, Svelte and Astro, and a guide to using Vietnam UI without React.
 - 24 icons from Vietnamese life, such as nón lá, lanterns, bánh chưng and the One Pillar Pagoda: `VnIcon` in React, or SVG files in `@homielab/vui/icons/`.
 - A [What's new](https://vui.homielab.com/en/changelog/) page on the docs site, with an RSS feed at `https://vui.homielab.com/changelog.xml`.
+
+### Fixed
+
+- Docs site: folded code, home page links and tool results show their intended colours.
 
 ## 0.9.0 - 2026-12-22
 
