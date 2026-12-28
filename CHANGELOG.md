@@ -4,6 +4,8 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
+## 0.11.0 - 2026-12-28
+
 ### Added
 
 - Docs site: a [component showcase](https://vui.homielab.com/en/showcase/), the last day of the lunar year from dawn to midnight, with live components in each scene.
