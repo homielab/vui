@@ -83,7 +83,6 @@ test('the focus ring shows on a day and a year that are both selected and curren
   const day = document.querySelector('button')!
   day.focus()
   expect(winningShadow('calendar.css', day)).toContain('--vui-color-focus')
-  expect(winningShadow('calendar.css', day)).toContain('inset')
   document.querySelector('input')!.focus()
   const year = document.querySelector('label')!
   expect(winningShadow('hoa-giap.css', year)).toContain('--vui-color-focus')

@@ -169,10 +169,23 @@
   .vui-calendar-day:hover {
     background: var(--vui-color-bg-fill);
   }
-  /* Today: bold, with a beam under the number (shape, not only colour) */
+  /* Today: bold, in the frame of a seal (shape, not only colour). Drawn inside the cell, so it
+     stays apart from a chosen day next to it and leaves box-shadow to the focus ring */
   .vui-calendar-day[aria-current='date'] {
     font-weight: var(--vui-font-weight-bold);
-    box-shadow: inset 0 -2px 0 var(--vui-color-primary-default);
+  }
+  .vui-calendar-day[aria-current='date']::before {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    border: 2px solid var(--vui-color-primary-default);
+    border-radius: var(--vui-radius-seal);
+    pointer-events: none;
+  }
+  /* A holiday's flag moves inside the frame */
+  .vui-calendar-day[aria-current='date'][data-holiday]::after {
+    inset-block-start: 6px;
+    inset-inline-end: 6px;
   }
   .vui-calendar-day[aria-disabled='true'] {
     color: var(--vui-color-text-muted);
@@ -203,20 +216,14 @@
   .vui-calendar-grid td[aria-selected='true']:not([data-range='middle']) .vui-calendar-lunar {
     color: inherit;
   }
-  .vui-calendar-grid td[aria-selected='true'] > .vui-calendar-day[aria-current='date'] {
-    box-shadow: inset 0 -2px 0 var(--vui-color-primary-on);
+  /* Chosen and today: a whole seal, the thin line inside the solid red */
+  .vui-calendar-grid td[aria-selected='true']:not([data-range='middle']) > .vui-calendar-day[aria-current='date']::before {
+    border: 1px solid var(--vui-color-primary-on);
   }
   .vui-calendar-day:focus-visible {
     z-index: var(--vui-layer-raised);
     outline: 2px solid transparent;
     box-shadow:
-      0 0 0 2px var(--vui-focus-gap),
-      0 0 0 4px var(--vui-color-focus);
-  }
-  /* Selected and today: the today bar and the focus ring together */
-  .vui-calendar-grid td[aria-selected='true'] > .vui-calendar-day[aria-current='date']:focus-visible {
-    box-shadow:
-      inset 0 -2px 0 var(--vui-color-primary-on),
       0 0 0 2px var(--vui-focus-gap),
       0 0 0 4px var(--vui-color-focus);
   }
@@ -229,9 +236,8 @@
     .vui-calendar {
       border-color: CanvasText;
     }
-    .vui-calendar-day[aria-current='date'] {
-      outline: 1px solid CanvasText;
-      outline-offset: -1px;
+    .vui-calendar-day[aria-current='date']::before {
+      border-color: CanvasText;
     }
     .vui-calendar-grid td[aria-selected='true']:not([data-range='middle']) > .vui-calendar-day,
     .vui-calendar-grid td[aria-selected='true'][data-range='middle'] > .vui-calendar-day {
@@ -241,6 +247,10 @@
     }
     .vui-calendar-grid td[aria-selected='true'] .vui-calendar-lunar {
       color: HighlightText;
+    }
+    .vui-calendar-grid td[aria-selected='true']:not([data-range='middle']) > .vui-calendar-day[aria-current='date']::before,
+    .vui-calendar-grid td[aria-selected='true'][data-range='middle'] > .vui-calendar-day[aria-current='date']::before {
+      border-color: HighlightText;
     }
     .vui-calendar-day[aria-disabled='true'] {
       color: GrayText;

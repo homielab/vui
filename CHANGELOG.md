@@ -4,8 +4,13 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
+### Changed
+
+- Calendar and DatePicker: today sits in the frame of a seal instead of a line under the number, so it stays apart from the chosen day without colour. A chosen today reads as a whole seal.
+
 ### Fixed
 
+- Calendar: today is visible again in the middle of a chosen range.
 - Docs site: a page opened in the first minutes after a deploy no longer keeps a missing script in the browser cache for a year; it recovers within 10 minutes.
 
 ## 0.11.0 - 2026-12-28
