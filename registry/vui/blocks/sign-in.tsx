@@ -4,6 +4,7 @@ import { cx } from '@/registry/vui/lib/vui'
 import { Button } from '@/registry/vui/ui/button'
 import { Checkbox } from '@/registry/vui/ui/checkbox'
 import { Input } from '@/registry/vui/ui/input'
+import { Link } from '@/registry/vui/ui/link'
 import { Lotus } from '@/registry/vui/ui/lotus'
 
 export interface SignInFormProps extends ComponentProps<'form'> {
@@ -29,7 +30,7 @@ export function SignInForm({ forgotHref = '#', className, style, ...props }: Sig
             Đăng nhập
           </Button>
           <p className='vui-card-text' style={{ textAlign: 'center' }}>
-            <a href={forgotHref}>Quên mật khẩu?</a>
+            <Link href={forgotHref}>Quên mật khẩu?</Link>
           </p>
         </form>
       </div>

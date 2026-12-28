@@ -8,6 +8,10 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 - Docs site: links to two live apps built with Vietnam UI, Gia Phả OS and Mate, on the home page and the starter projects page.
 
+### Fixed
+
+- Sign-in block: the "Quên mật khẩu?" link now uses the link style instead of the browser's default blue; the React block installs `@vui/link`.
+
 ## 0.10.0 - 2026-12-27
 
 ### Added

@@ -30,7 +30,7 @@ Card, Input, Checkbox, Button and one lotus. Both fields carry `autocomplete` so
       </div>
       <label class="vui-check"><input class="vui-checkbox" type="checkbox" name="remember" checked> <span>Ghi nhớ đăng nhập trên máy này</span></label>
       <button class="vui-btn" data-variant="primary" type="submit" style="width:100%">Đăng nhập</button>
-      <p class="vui-card-text" style="text-align:center"><a href="#">Quên mật khẩu?</a></p>
+      <p class="vui-card-text" style="text-align:center"><a class="vui-link" href="#">Quên mật khẩu?</a></p>
     </form>
   </div>
 </article>

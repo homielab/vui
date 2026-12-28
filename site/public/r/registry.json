@@ -1863,6 +1863,7 @@
         "@vui/input",
         "@vui/checkbox",
         "@vui/button",
+        "@vui/link",
         "@vui/lotus"
       ]
     },
