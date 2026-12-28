@@ -11,6 +11,7 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 ### Fixed
 
 - Calendar: today is visible again in the middle of a chosen range.
+- Calendar: in forced colors, the lunar number of a day that can't be picked is greyed like the day itself.
 - Docs site: a page opened in the first minutes after a deploy no longer keeps a missing script in the browser cache for a year; it recovers within 10 minutes.
 
 ## 0.11.0 - 2026-12-28

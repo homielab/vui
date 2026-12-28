@@ -66,15 +66,29 @@ test('Countdown: numbers rendered on the server show the time left once the page
   setSystemTime()
 })
 
-// The box-shadow that wins on an element, as the cascade picks it (top level, not in @media)
-const winningShadow = (file: string, el: Element) => {
+// The declaration that wins on an element, or on its pseudo-element, as the cascade picks it
+// (top level, not in @media)
+const winning = (file: string, el: Element, prop: string, pseudo = '') => {
   const { entries } = parseCss(readFileSync(new URL(`../../src/css/components/${file}`, import.meta.url), 'utf8'))
   const matching = entries
     .map((entry, order) => ({ ...entry, order, spec: specificity(entry.sel) as number[] }))
-    .filter((e) => !e.ctx.includes('@media') && e.decls.some((d: string) => d.startsWith('box-shadow:')) && el.matches(e.sel))
+    .filter((e) => !e.ctx.includes('@media') && e.sel.endsWith(pseudo) && e.decls.some((d: string) => d.startsWith(`${prop}:`)) && el.matches(e.sel.slice(0, e.sel.length - pseudo.length)))
   matching.sort((a, b) => a.spec[0] - b.spec[0] || a.spec[1] - b.spec[1] || a.spec[2] - b.spec[2] || a.order - b.order)
-  return matching.at(-1)!.decls.findLast((d: string) => d.startsWith('box-shadow:'))!
+  return matching.at(-1)!.decls.findLast((d: string) => d.startsWith(`${prop}:`))!
 }
+const winningShadow = (file: string, el: Element) => winning(file, el, 'box-shadow')
+
+test("today's frame stands out from its cell: on its own, chosen, and inside a range", () => {
+  const frame = (cell: string) => {
+    document.body.innerHTML = `<table class="vui-calendar-grid"><tbody><tr><td ${cell}><button class="vui-calendar-day" aria-current="date">1</button></td></tr></tbody></table>`
+    return winning('calendar.css', document.querySelector('button')!, 'border', '::before')
+  }
+  expect(frame('aria-selected="false"')).toContain('--vui-color-primary-default')
+  expect(frame('aria-selected="true" data-range="middle"')).toContain('--vui-color-primary-default')
+  // On the solid cinnabar of a chosen day the frame takes the colour of its text
+  expect(frame('aria-selected="true"')).toContain('--vui-color-primary-on')
+  expect(frame('aria-selected="true" data-range="start"')).toContain('--vui-color-primary-on')
+})
 
 test('the focus ring shows on a day and a year that are both selected and current', () => {
   document.body.innerHTML = `

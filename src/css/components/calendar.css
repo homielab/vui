@@ -182,10 +182,16 @@
     border-radius: var(--vui-radius-seal);
     pointer-events: none;
   }
-  /* A holiday's flag moves inside the frame */
+  /* A holiday's flag moves into the frame's corner, smaller to clear the number */
   .vui-calendar-day[aria-current='date'][data-holiday]::after {
-    inset-block-start: 6px;
-    inset-inline-end: 6px;
+    inset-block-start: 4px;
+    inset-inline-end: 4px;
+    inline-size: 5px;
+    block-size: 5px;
+  }
+  /* The 1st names its month (1/11, 1/6N): tightened to fit the frame in a 32px column */
+  .vui-calendar-day[aria-current='date'][data-lunar-day='1'] > .vui-calendar-lunar {
+    letter-spacing: -0.05em;
   }
   .vui-calendar-day[aria-disabled='true'] {
     color: var(--vui-color-text-muted);
@@ -252,7 +258,8 @@
     .vui-calendar-grid td[aria-selected='true'][data-range='middle'] > .vui-calendar-day[aria-current='date']::before {
       border-color: HighlightText;
     }
-    .vui-calendar-day[aria-disabled='true'] {
+    .vui-calendar-day[aria-disabled='true'],
+    .vui-calendar-day[aria-disabled='true'] > .vui-calendar-lunar {
       color: GrayText;
     }
     .vui-calendar-day[data-holiday]::after {
