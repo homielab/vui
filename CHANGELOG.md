@@ -4,6 +4,8 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
+## 0.12.0 - 2026-12-29
+
 ### Changed
 
 - **The default surface colours changed in both themes**, so the page, cards, nested fills and borders stand apart. Men ngọc: near-white cards on a paler page, with darker card borders. Sơn mài: a near-black page with less red, lighter cards and clearer borders, and a slightly brighter cinnabar. Token names are the same; look over your screens after upgrading, above all where you set your own colour next to ours. To keep the old colours, paste this after `vui.css`:
