@@ -13,16 +13,16 @@ In CSS every token is `--<name>`, for example `var(--vui-color-bg-canvas)`.
 
 | Token | Men ngọc (light) | Sơn mài (dark) | Use |
 | --- | --- | --- | --- |
-| `vui-color-bg-canvas` | `#e4e9df` | `#160d0a` | Page background: men ngọc (light), sơn mài (dark). |
-| `vui-color-bg-raised` | `#f4f6f0` | `#2a1813` | Cards, inputs, menus. |
-| `vui-color-bg-sunken` | `#d8dfd2` | `#0e0806` | Page-level areas: sidebars, code blocks. Not inside cards: use fill there. |
-| `vui-color-bg-fill` | `#d8dfd2` | `#2f1c17` | Nested fills inside cards: neutral tags, disabled and read-only fields, table headers, hover rows. |
-| `vui-color-border-default` | `#c5cebd` | `#4a3329` | Hairlines, card borders. Decorative, not for controls. |
-| `vui-color-border-strong` | `#737e6b` | `#7e665a` | Input borders, switch track: 3:1 on canvas, raised and sunken. |
+| `vui-color-bg-canvas` | `#ecefe8` | `#0b0908` | Page background: men ngọc (light), sơn mài (dark). |
+| `vui-color-bg-raised` | `#fdfdfc` | `#201b18` | Cards, inputs, menus. |
+| `vui-color-bg-sunken` | `#e4e9df` | `#060505` | Page-level areas: sidebars, code blocks. Not inside cards: use fill there. |
+| `vui-color-bg-fill` | `#e4e9df` | `#322a26` | Nested fills inside cards: neutral tags, disabled and read-only fields, table headers, hover rows. |
+| `vui-color-border-default` | `#aab5a1` | `#5d4d46` | Hairlines, card borders. Decorative, not for controls. |
+| `vui-color-border-strong` | `#737e6b` | `#90776c` | Input borders, switch track: 3:1 on canvas, raised and sunken. |
 | `vui-color-text-default` | `#1e211b` | `#f5ece1` | Body and heading text on every bg. |
 | `vui-color-text-muted` | `#4b5346` | `#bba697` | Secondary text, placeholders, on every bg. |
-| `vui-color-primary-default` | `#a8231a` | `#e35d4b` | Đỏ son. Primary call to action, links, seals. Readable as text on every bg. |
-| `vui-color-primary-hover` | `#861a13` | `#f07766` | Hover and pressed state of primary. |
+| `vui-color-primary-default` | `#a8231a` | `#eb6d5b` | Đỏ son. Primary call to action, links, seals. Readable as text on every bg. |
+| `vui-color-primary-hover` | `#861a13` | `#f38574` | Hover and pressed state of primary. |
 | `vui-color-primary-on` | `#fbf3ea` | `#1a0b08` | Text and icons on primary and primary.hover. |
 | `vui-color-primary-soft` | `#f1d6cf` | `#331310` | Tinted background; text on it uses primary. |
 | `vui-color-accent-default` | `#7a5716` | `#d9b25e` | Vàng son. Precious things and warnings; readable as text. |

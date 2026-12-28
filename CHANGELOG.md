@@ -6,6 +6,43 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ### Changed
 
+- **The default surface colours changed in both themes**, so the page, cards, nested fills and borders stand apart. Men ngọc: near-white cards on a paler page, with darker card borders. Sơn mài: a near-black page with less red, lighter cards and clearer borders, and a slightly brighter cinnabar. Token names are the same; look over your screens after upgrading, above all where you set your own colour next to ours. To keep the old colours, paste this after `vui.css`:
+
+  ```css
+  :root,
+  [data-theme='light'] {
+    --vui-color-bg-canvas: #e4e9df;
+    --vui-color-bg-raised: #f4f6f0;
+    --vui-color-bg-sunken: #d8dfd2;
+    --vui-color-bg-fill: #d8dfd2;
+    --vui-color-border-default: #c5cebd;
+  }
+  @media screen {
+    [data-theme='dark'] {
+      --vui-color-bg-canvas: #160d0a;
+      --vui-color-bg-raised: #2a1813;
+      --vui-color-bg-sunken: #0e0806;
+      --vui-color-bg-fill: #2f1c17;
+      --vui-color-border-default: #4a3329;
+      --vui-color-border-strong: #7e665a;
+      --vui-color-primary-default: #e35d4b;
+      --vui-color-primary-hover: #f07766;
+    }
+  }
+  @media screen and (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+      --vui-color-bg-canvas: #160d0a;
+      --vui-color-bg-raised: #2a1813;
+      --vui-color-bg-sunken: #0e0806;
+      --vui-color-bg-fill: #2f1c17;
+      --vui-color-border-default: #4a3329;
+      --vui-color-border-strong: #7e665a;
+      --vui-color-primary-default: #e35d4b;
+      --vui-color-primary-hover: #f07766;
+    }
+  }
+  ```
+
 - Calendar and DatePicker: today sits in the frame of a seal instead of a line under the number, so it stays apart from the chosen day without colour. A chosen today reads as a whole seal.
 
 ### Fixed

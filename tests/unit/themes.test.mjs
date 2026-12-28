@@ -26,10 +26,10 @@ test('editor background: nearly white in the light themes, the sidebar colour in
   const zed = zedTheme().themes
   for (const [theme, style] of [['light', zed[0].style], ['dark', zed[1].style]]) {
     const { colors } = vscodeTheme(theme)
-    const canvas = theme === 'light' ? tokens.themes[theme]['vui-color-bg-canvas'] : colors['editor.background']
+    const canvas = theme === 'light' ? tokens.themes[theme]['vui-color-ngoc-100'] : colors['editor.background']
     if (theme === 'dark') {
       const [r, g, b] = [1, 3, 5].map((i) => parseInt(canvas.slice(i, i + 2), 16))
-      assert.ok(contrast(canvas, tokens.themes.dark['vui-color-bg-canvas']) > 1.02, 'darker than the canvas')
+      assert.ok(contrast(canvas, tokens.themes.dark['vui-color-then-900']) > 1.02, 'darker than black lacquer')
       assert.ok(r >= g && g >= b && r - b <= 6, `warm, near neutral: ${canvas}`)
     }
     const editor = theme === 'light' ? colors['editor.background'] : canvas

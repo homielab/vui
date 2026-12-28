@@ -144,13 +144,20 @@ for (const [name, theme] of [
       const ratio = contrast(c(theme, `${tone}-soft`), c(theme, 'bg-raised'))
       assert.ok(ratio >= min, `${tone}-soft on bg-raised: ${ratio.toFixed(2)}`)
     }
-    // dark: only a step lighter, so cinnabar text and control borders keep their ratios on it
     const fill = contrast(c(theme, 'bg-fill'), c(theme, 'bg-raised'))
-    assert.ok(fill >= (name === 'dark' ? 1.04 : 1.15), `bg-fill on bg-raised: ${fill.toFixed(2)}`)
+    assert.ok(fill >= 1.2, `bg-fill on bg-raised: ${fill.toFixed(2)}`)
     if (name === 'dark') {
       // the nested fill is lighter than the card, never a dark hole in it
       assert.ok(luminance(c(theme, 'bg-fill')) > luminance(c(theme, 'bg-raised')), 'bg-fill lighter than bg-raised')
     }
+  })
+
+  test(`${name}: a card stands apart from the page by its border`, () => {
+    const border = contrast(c(theme, 'border-default'), c(theme, 'bg-raised'))
+    assert.ok(border >= 2, `border-default on bg-raised: ${border.toFixed(2)}`)
+    // the card is the lighter surface in both themes, the border weaker than a control's
+    assert.ok(luminance(c(theme, 'bg-raised')) > luminance(c(theme, 'bg-canvas')), 'bg-raised lighter than bg-canvas')
+    assert.ok(border < contrast(c(theme, 'border-strong'), c(theme, 'bg-raised')), 'border-default weaker than border-strong')
   })
 
   test(`${name}: control borders and focus reach 3:1`, () => {

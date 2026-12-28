@@ -235,7 +235,7 @@ const radios = (name: string, items: [string, string][], checked: string, chips 
         const [D, Hv, On, Soft] = [d, d + p.hover, p.on, p.soft].map((s) => H[s])
         if (!D || !Hv) return false
         return (
-          ['bg-canvas', 'bg-raised', 'bg-sunken'].every((bg) => contrast(D, B[bg]) >= 4.5) &&
+          ['bg-canvas', 'bg-raised', 'bg-sunken', 'bg-fill'].every((bg) => contrast(D, B[bg]) >= 4.5) &&
           contrast(On, D) >= 4.5 && contrast(On, Hv) >= 4.5 && contrast(D, Soft) >= 4.5 &&
           contrast(B['text-default'], Soft) >= 4.5 && contrast(B['text-muted'], Soft) >= 4.5
         )
@@ -287,7 +287,7 @@ const radios = (name: string, items: [string, string][], checked: string, chips 
         const c = effective(s, theme)
         for (const r of ['primary', 'accent'] as Role[]) {
           const pairs: [string, string][] = [
-            [`${r}-default`, 'bg-canvas'], [`${r}-default`, 'bg-raised'], [`${r}-default`, 'bg-sunken'],
+            [`${r}-default`, 'bg-canvas'], [`${r}-default`, 'bg-raised'], [`${r}-default`, 'bg-sunken'], [`${r}-default`, 'bg-fill'],
             [`${r}-on`, `${r}-default`], [`${r}-on`, `${r}-hover`], [`${r}-default`, `${r}-soft`],
             ['text-default', `${r}-soft`], ['text-muted', `${r}-soft`]
           ]

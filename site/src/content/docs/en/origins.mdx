@@ -56,14 +56,15 @@ Under the Lý and Trần dynasties, kilns in the Red River delta covered their w
      ]}
    />
 
-5. **Scale and roles.** Holding the hue near 130, the `ngoc` scale has 11 steps from L 0.97 down to 0.19, with chroma no higher than 0.031. Each role in the interface takes one step:
+5. **Scale and roles.** Holding the hue near 130, the `ngoc` scale has 11 steps from L 0.97 down to 0.19, with chroma no higher than 0.031. The roles in the interface come from this scale; the page and the cards are mixed further towards white, so a card reads as paper on celadon, and its border is dark enough to part the two:
 
    <OriginSwatches
      plain
      items={[
-       { hex: '#f4f6f0', name: 'ngoc-50', note: 'bg-raised' },
-       { hex: '#e4e9df', name: 'ngoc-100', note: 'bg-canvas' },
-       { hex: '#c5cebd', name: 'ngoc-300', note: 'border-default' },
+       { hex: '#fdfdfc', name: 'Card', note: 'bg-raised' },
+       { hex: '#ecefe8', name: 'Page', note: 'bg-canvas' },
+       { hex: '#e4e9df', name: 'ngoc-100', note: 'bg-fill, bg-sunken' },
+       { hex: '#aab5a1', name: 'ngoc-400', note: 'border-default' },
        { hex: '#737e6b', name: 'ngoc-500', note: 'border-strong' },
        { hex: '#1e211b', name: 'ngoc-900', note: 'text-default' }
      ]}
@@ -104,13 +105,14 @@ Vietnamese lacquer (sơn ta) is the sap of the lacquer tree, grown mostly in Ph�
      ]}
    />
 
-3. **Black lacquer becomes the dark background.** The lacquer on the base is a deep red-brown. Lower the lightness to background level (L 0.17), then the chroma to 0.017: a strongly coloured background muddies text and the status colours (rice green, indigo). The hue stays.
+3. **Black lacquer becomes the dark background.** The lacquer on the base is a deep red-brown. Lower the lightness to background level (L 0.17), then the chroma to 0.017: a strongly coloured background muddies text and the status colours (rice green, indigo). The hue stays. Last, the page loses most of its red and goes near black, so the lighter cards rise from it.
 
    <OriginSwatches
      items={[
        { hex: '#532b1d', name: 'Sample (box 4)' },
        { hex: '#210601', name: 'Darker' },
-       { hex: '#160d0a', name: 'Less chroma', note: 'then-900, bg-canvas' }
+       { hex: '#160d0a', name: 'Less chroma', note: 'then-900' },
+       { hex: '#0b0908', name: 'Less red', note: 'bg-canvas' }
      ]}
    />
 
@@ -124,13 +126,14 @@ Vietnamese lacquer (sơn ta) is the sap of the lacquer tree, grown mostly in Ph�
      ]}
    />
 
-5. **Red lacquer becomes the brand colour.** The red on the statue is 400 years old, so it has darkened and turned brown (H 42). The token takes the fresh cinnabar of a family seal: redder (H 29) and twice the chroma (C 0.17). The light theme uses `son-600`; the dark theme uses the lighter `son-400` for enough contrast on black lacquer.
+5. **Red lacquer becomes the brand colour.** The red on the statue is 400 years old, so it has darkened and turned brown (H 42). The token takes the fresh cinnabar of a family seal: redder (H 29) and twice the chroma (C 0.17). The light theme uses `son-600`; the dark theme uses a lighter red between `son-400` and `son-300` for enough contrast on black lacquer.
 
    <OriginSwatches
      items={[
        { hex: '#6b3926', name: 'Sample (box 3)' },
        { hex: '#a8231a', name: 'son-600', note: 'primary, light theme' },
-       { hex: '#e35d4b', name: 'son-400', note: 'primary, dark theme' }
+       { hex: '#e35d4b', name: 'son-400' },
+       { hex: '#eb6d5b', name: 'Lighter', note: 'primary, dark theme' }
      ]}
    />
 

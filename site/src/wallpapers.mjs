@@ -146,7 +146,8 @@ export function wallpaperSvg(tokens, design, theme, size) {
   const t = (name) => tokens.themes[theme][`vui-color-${name}`]
   const { width, height, layout } = SIZES[size]
   const [w, h] = BOX[layout]
-  const inks = { ground: t('bg-canvas'), ink: t('text-default'), accent: theme === 'light' ? t('primary-default') : t('gold') }
+  // The ground is the material itself, celadon or lacquer, deeper than the UI's page
+  const inks = { ground: t(theme === 'light' ? 'ngoc-100' : 'then-900'), ink: t('text-default'), accent: theme === 'light' ? t('primary-default') : t('gold') }
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${w} ${h}">` +
     `<rect width="${w}" height="${h}" fill="${inks.ground}"/>${DRAW[design](inks, layout)}</svg>`

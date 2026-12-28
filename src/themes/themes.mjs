@@ -23,12 +23,17 @@ const tok = (theme, name) => {
 // lacquer with a faint warmth, not red-brown (the sunken surface with half of
 // its red taken out). Its surfaces and borders are the ink mixed into that
 // ground, so they stay neutral too.
+// Surfaces, borders and cinnabar start from the primitive scales, not the UI's
+// semantic tokens, so retuning the UI leaves the editor themes as they are.
 const editorTok = (theme) => {
   // Men Ngọc's editor is nearly white with a breath of celadon: more room for
   // vivid syntax colours at 7:1, and a clear step up from the sidebar.
   if (theme === 'light') {
     const light = {
-      'bg-raised': mix('#ffffff', 0.8, tok(theme, 'bg-raised')),
+      'bg-canvas': tok(theme, 'ngoc-100'),
+      'bg-raised': mix('#ffffff', 0.8, tok(theme, 'ngoc-50')),
+      'bg-sunken': tok(theme, 'ngoc-200'),
+      'border-default': tok(theme, 'ngoc-300'),
       'border-region': tok(theme, 'ngoc-400'),
       // Status colours as vivid as the code; errors in red, not brick, so
       // they never pass for a warning.
@@ -40,7 +45,7 @@ const editorTok = (theme) => {
     }
     return (n) => light[n] ?? tok(theme, n)
   }
-  const ground = mix(tok(theme, 'bg-sunken'), 0.5, '#0c0c0c')
+  const ground = mix(tok(theme, 'then-950'), 0.5, '#0c0c0c')
   const ink = tok(theme, 'text-default')
   const over = {
     'bg-canvas': ground,
@@ -50,6 +55,8 @@ const editorTok = (theme) => {
     'border-strong': mix(ink, 0.42, ground),
     // Borders between editor, sidebar, panel and tab groups: 2:1
     'border-region': mix(ink, 0.27, ground),
+    'primary-default': tok(theme, 'son-400'),
+    'primary-hover': tok(theme, 'son-300'),
     // Errors in red: brick reads as a warning next to gold
     'danger-default': SON_DARK(theme),
     // The selected row: son-900 sinks into the black ground

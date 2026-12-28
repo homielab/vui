@@ -3,29 +3,29 @@
     "bg": {
       "canvas": {
         "$type": "color",
-        "$value": "{color.ngoc.100}",
+        "$value": "#ecefe8",
         "$description": "Page background: men ngọc (light), sơn mài (dark)."
       },
       "raised": {
         "$type": "color",
-        "$value": "{color.ngoc.50}",
+        "$value": "#fdfdfc",
         "$description": "Cards, inputs, menus."
       },
       "sunken": {
         "$type": "color",
-        "$value": "{color.ngoc.200}",
+        "$value": "{color.ngoc.100}",
         "$description": "Page-level areas: sidebars, code blocks. Not inside cards: use fill there."
       },
       "fill": {
         "$type": "color",
-        "$value": "{color.ngoc.200}",
+        "$value": "{color.ngoc.100}",
         "$description": "Nested fills inside cards: neutral tags, disabled and read-only fields, table headers, hover rows."
       }
     },
     "border": {
       "default": {
         "$type": "color",
-        "$value": "{color.ngoc.300}",
+        "$value": "{color.ngoc.400}",
         "$description": "Hairlines, card borders. Decorative, not for controls."
       },
       "strong": {

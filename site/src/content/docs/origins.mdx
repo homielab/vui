@@ -56,14 +56,15 @@ Thời Lý–Trần, các lò gốm ở châu thổ sông Hồng phủ lên đ�
      ]}
    />
 
-5. **Thang và vai.** Giữ hue quanh 130, thang `ngoc` có 11 bậc từ L 0,97 xuống 0,19, độ đậm không quá 0,031. Mỗi vai trong giao diện lấy một bậc:
+5. **Thang và vai.** Giữ hue quanh 130, thang `ngoc` có 11 bậc từ L 0,97 xuống 0,19, độ đậm không quá 0,031. Các vai trong giao diện lấy từ thang này; riêng nền trang và thẻ pha thêm trắng cho tờ giấy sáng lên trên nền men, và viền đậm hơn để thẻ tách khỏi nền:
 
    <OriginSwatches
      plain
      items={[
-       { hex: '#f4f6f0', name: 'ngoc-50', note: 'bg-raised' },
-       { hex: '#e4e9df', name: 'ngoc-100', note: 'bg-canvas' },
-       { hex: '#c5cebd', name: 'ngoc-300', note: 'border-default' },
+       { hex: '#fdfdfc', name: 'Thẻ', note: 'bg-raised' },
+       { hex: '#ecefe8', name: 'Nền trang', note: 'bg-canvas' },
+       { hex: '#e4e9df', name: 'ngoc-100', note: 'bg-fill, bg-sunken' },
+       { hex: '#aab5a1', name: 'ngoc-400', note: 'border-default' },
        { hex: '#737e6b', name: 'ngoc-500', note: 'border-strong' },
        { hex: '#1e211b', name: 'ngoc-900', note: 'text-default' }
      ]}
@@ -104,13 +105,14 @@ Sơn ta là nhựa của cây sơn, trồng nhiều ở Phú Thọ. Nhựa sơn 
      ]}
    />
 
-3. **Sơn then thành nền tối.** Sơn ở bệ là nâu đỏ sẫm. Hạ độ sáng xuống mức nền (L 0,17), rồi hạ độ đậm xuống 0,017: nền đậm màu làm chữ và các màu trạng thái (lúa, chàm) đục đi. Hue giữ nguyên.
+3. **Sơn then thành nền tối.** Sơn ở bệ là nâu đỏ sẫm. Hạ độ sáng xuống mức nền (L 0,17), rồi hạ độ đậm xuống 0,017: nền đậm màu làm chữ và các màu trạng thái (lúa, chàm) đục đi. Hue giữ nguyên. Cuối cùng nền trang lấy bớt sắc đỏ, gần đen, để thẻ sáng hơn nổi lên trên.
 
    <OriginSwatches
      items={[
        { hex: '#532b1d', name: 'Mẫu (ô 4)' },
        { hex: '#210601', name: 'Hạ độ sáng' },
-       { hex: '#160d0a', name: 'Hạ độ đậm', note: 'then-900, bg-canvas' }
+       { hex: '#160d0a', name: 'Hạ độ đậm', note: 'then-900' },
+       { hex: '#0b0908', name: 'Bớt đỏ', note: 'bg-canvas' }
      ]}
    />
 
@@ -124,13 +126,14 @@ Sơn ta là nhựa của cây sơn, trồng nhiều ở Phú Thọ. Nhựa sơn 
      ]}
    />
 
-5. **Sơn son thành màu thương hiệu.** Lớp son trên tượng đã 400 năm nên sẫm và ngả nâu (H 42). Token lấy màu son tươi của con triện: đỏ hơn (H 29) và đậm gấp đôi (C 0,17). Chế độ sáng dùng `son-600`; chế độ tối dùng `son-400`, sáng hơn để đủ tương phản trên nền then.
+5. **Sơn son thành màu thương hiệu.** Lớp son trên tượng đã 400 năm nên sẫm và ngả nâu (H 42). Token lấy màu son tươi của con triện: đỏ hơn (H 29) và đậm gấp đôi (C 0,17). Chế độ sáng dùng `son-600`; chế độ tối dùng một màu giữa `son-400` và `son-300`, sáng hơn để đủ tương phản trên nền then.
 
    <OriginSwatches
      items={[
        { hex: '#6b3926', name: 'Mẫu (ô 3)' },
        { hex: '#a8231a', name: 'son-600', note: 'primary, chế độ sáng' },
-       { hex: '#e35d4b', name: 'son-400', note: 'primary, chế độ tối' }
+       { hex: '#e35d4b', name: 'son-400' },
+       { hex: '#eb6d5b', name: 'Sáng thêm', note: 'primary, chế độ tối' }
      ]}
    />
 

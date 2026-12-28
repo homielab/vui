@@ -3,34 +3,34 @@
     "bg": {
       "canvas": {
         "$type": "color",
-        "$value": "{color.then.900}",
+        "$value": "#0b0908",
         "$description": "Page background: men ngọc (light), sơn mài (dark)."
       },
       "raised": {
         "$type": "color",
-        "$value": "{color.then.800}",
+        "$value": "#201b18",
         "$description": "Cards, inputs, menus."
       },
       "sunken": {
         "$type": "color",
-        "$value": "{color.then.950}",
+        "$value": "#060505",
         "$description": "Page-level areas: sidebars, code blocks. Not inside cards: use fill there."
       },
       "fill": {
         "$type": "color",
-        "$value": "#2f1c17",
+        "$value": "#322a26",
         "$description": "Nested fills inside cards: neutral tags, disabled and read-only fields, table headers, hover rows."
       }
     },
     "border": {
       "default": {
         "$type": "color",
-        "$value": "{color.then.700}",
+        "$value": "#5d4d46",
         "$description": "Hairlines, card borders. Decorative, not for controls."
       },
       "strong": {
         "$type": "color",
-        "$value": "{color.then.500}",
+        "$value": "#90776c",
         "$description": "Input borders, switch track: 3:1 on canvas, raised and sunken."
       }
     },
@@ -49,12 +49,12 @@
     "primary": {
       "default": {
         "$type": "color",
-        "$value": "{color.son.400}",
+        "$value": "#eb6d5b",
         "$description": "Đỏ son. Primary call to action, links, seals. Readable as text on every bg."
       },
       "hover": {
         "$type": "color",
-        "$value": "{color.son.300}",
+        "$value": "#f38574",
         "$description": "Hover and pressed state of primary."
       },
       "on": {
