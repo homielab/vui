@@ -1,9 +1,10 @@
-# Hashed build output and fonts never change: cache them for a year so pages
-# after the first render with fonts already in hand.
+# Hashed build output and fonts never change, but these rules also apply to 404s, and
+# a new file can be a 404 for minutes after a deploy: keep max-age short so browsers
+# recover. No stale-while-revalidate: Chrome keeps showing the stale 404 for several views.
 /_astro/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=600
 /fonts/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=600
 # Photos keep their names when replaced, share pictures and the registry
 # change with each release: cache for a day, then refresh in the background.
 /origins/*

@@ -4,6 +4,10 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
+### Fixed
+
+- Docs site: a page opened in the first minutes after a deploy no longer keeps a missing script in the browser cache for a year; it recovers within 10 minutes.
+
 ## 0.11.0 - 2026-12-28
 
 ### Added
