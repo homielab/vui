@@ -11,5 +11,5 @@
     "types": [],
     "paths": { "@/components/ui/*": ["./vui/ui/*"], "@/components/*": ["./vui/blocks/*"], "@/lib/*": ["./vui/lib/*"], "@/*": ["../*"] }
   },
-  "include": ["vui/**/*.ts", "vui/**/*.tsx", "../site/src/demos/**/*.tsx", "../site/src/tools/**/*.tsx", "../site/src/tools/**/*.ts"]
+  "include": ["vui/**/*.ts", "vui/**/*.tsx", "../site/src/demos/**/*.tsx", "../site/src/showcase/**/*.tsx", "../site/src/tools/**/*.tsx", "../site/src/tools/**/*.ts"]
 }

@@ -6,6 +6,7 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ### Added
 
+- Docs site: a [component showcase](https://vui.homielab.com/en/showcase/), the last day of the lunar year from dawn to midnight, with live components in each scene.
 - Docs site: a short prompt to copy for your AI agent on the home page, the setup pages and every component and block page.
 - Docs for AI agents: the skill at `https://vui.homielab.com/skill.md`, and every English page as Markdown at its address plus `.md` (`/en/components/button.md`), linked from `/llms.txt`.
 - AI skill: steps for applying Vietnam UI to an existing project, and the `@vui` registry setup.

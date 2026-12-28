@@ -51,7 +51,8 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
     await page.goto('/')
     if (reducedMotion === 'no-preference') {
       for (const scene of await page.locator('[data-scene], .vui-home > .sl-heading-wrapper, .vui-home > p').all()) {
-        await scene.scrollIntoViewIfNeeded()
+        // To the middle: a scene waits while it only shows at the very bottom of the window
+        await scene.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
         await expect(scene).toHaveClass(/is-seen/)
       }
     }
@@ -150,7 +151,7 @@ for (const width of [360, 390]) {
 }
 
 // Basic finish checks, on every page, at phone and desktop widths.
-const ALL_PAGES = ['/', '/getting-started/', '/changelog/', '/en/changelog/', '/examples/', '/en/examples/', '/frameworks/', '/en/frameworks/', '/principles/', '/colors/', '/chart-colors/', '/typography/', '/tokens/', '/theming/', '/customize/', '/motifs/',
+const ALL_PAGES = ['/', '/getting-started/', '/showcase/', '/en/showcase/', '/changelog/', '/en/changelog/', '/examples/', '/en/examples/', '/frameworks/', '/en/frameworks/', '/principles/', '/colors/', '/chart-colors/', '/typography/', '/tokens/', '/theming/', '/customize/', '/motifs/',
   '/components/button/', '/components/card/', '/components/input/', '/tailwind/', '/react/', '/editor-themes/', '/wallpapers/', '/en/wallpapers/', '/ai-skill/', '/blocks/', '/app-screens/', '/landing/', '/commerce/', '/lunar-blocks/', '/native/', '/en/', '/en/colors/', '/en/blocks/', '/en/app-screens/', '/en/landing/', '/en/commerce/', '/en/lunar-blocks/', '/en/native/',
   '/tools/lunar-converter/', '/tools/money-to-words/', '/tools/vietqr/', '/tools/can-chi/', '/en/tools/lunar-converter/', '/en/tools/money-to-words/', '/en/tools/vietqr/', '/en/tools/can-chi/', '/tools/tet-countdown/', '/tools/tet-card/', '/tools/remove-marks/', '/tools/old-provinces/', '/tools/cccd/', '/en/tools/tet-countdown/', '/en/tools/tet-card/', '/en/tools/remove-marks/', '/en/tools/old-provinces/', '/en/tools/cccd/', '/tools/lich-am-2027/', '/en/tools/lich-am-2027/']
 
@@ -368,6 +369,60 @@ test('llms.txt lists every English page and llms-full.txt carries each one', asy
     expect(full, `${path} in llms-full.txt`).toContain(`/${path.slice(1)}\n`)
   }
   for (const path of links) expect((await request.get(path)).status(), path).toBe(200)
+})
+
+// The sky behind a chapter is right only while it is on screen: a tall window, one part of a chapter after another
+for (const theme of ['light', 'dark'] as const) {
+  test(`every part of the showcase passes axe on screen (${theme})`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
+    await page.setViewportSize({ width: 1280, height: 2200 })
+    await page.goto('/showcase/')
+    const parts = await page.evaluate(() => {
+      const all = [...document.querySelectorAll('.show .chapter > *, .show .all')]
+      all.forEach((el, i) => (el.id ||= `part-${i}`))
+      return all.map((el) => el.id)
+    })
+    expect(parts.length).toBeGreaterThan(20)
+    for (const id of parts) {
+      await page.evaluate((id) => document.getElementById(id)!.scrollIntoView({ block: 'center', behavior: 'instant' }), id)
+      // Two frames: the scroll handler sets the hour in the first
+      await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))))
+      const results = await new AxeBuilder({ page }).include(`#${id}`).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()
+      expect(results.violations.map((v) => `${id} ${v.id}: ${v.nodes.map((n) => n.target.join(' ')).slice(0, 4).join(', ')}`)).toEqual([])
+    }
+  })
+}
+
+test('the showcase goes from day to night, its scenes answering', async ({ page }) => {
+  await page.goto('/en/showcase/')
+  const world = page.locator('.show .world')
+  const sky = () => world.evaluate((el) => getComputedStyle(el).backgroundColor)
+  const dawn = await sky()
+
+  // A scene answers once its island has started
+  const start = async (scene: string) => {
+    await page.locator(scene).scrollIntoViewIfNeeded()
+    await expect(page.locator('astro-island[ssr]').filter({ has: page.locator(scene) })).toHaveCount(0)
+  }
+  await start('.tear')
+  await page.getByRole('button', { name: 'Tear off today' }).click()
+  await expect(page.getByRole('button', { name: 'Put the sheet back' })).toBeVisible()
+
+  const market = page.locator('.market')
+  await start('.market')
+  const code = () => market.locator('.vui-vietqr path').first().getAttribute('d')
+  const [total, before] = [await market.locator('.total strong').innerText(), await code()]
+  await market.getByRole('button', { name: /increase/i }).first().click()
+  await expect(market.locator('.total strong')).not.toHaveText(total)
+  expect(await code()).not.toEqual(before)
+
+  await start('.dinner')
+  await page.getByRole('switch', { name: /lanterns/ }).click()
+  await expect(world).toHaveAttribute('data-lamps-off', '')
+  await start('.midnight')
+  await page.getByRole('button', { name: 'Open the first envelope' }).click()
+  await expect(page.locator('.envelope').first()).toContainText('Grandpa')
+  await expect.poll(sky).not.toEqual(dawn)
 })
 
 // The prompt sends an agent to these addresses: each link in it, and in the skill it opens, must work.

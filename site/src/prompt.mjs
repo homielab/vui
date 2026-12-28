@@ -1,7 +1,7 @@
 // The prompt a reader copies for their coding agent, by docs page: the whole look on the
 // pages people start from, one component or set of screens on its own page. No punctuation
 // right after a link: some agents take it as part of the address.
-const START = ['index', 'getting-started', 'ai-skill', 'react', 'tailwind', 'shadcn', 'frameworks']
+const START = ['index', 'getting-started', 'ai-skill', 'react', 'tailwind', 'shadcn', 'frameworks', 'showcase']
 const SCREENS = ['blocks', 'landing', 'app-screens', 'commerce', 'lunar-blocks']
 
 /** The prompt for a docs entry id ('components/button', 'en/react', '' for the home page), or null when the page has none. */

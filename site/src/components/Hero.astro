@@ -8,13 +8,15 @@ const { data } = Astro.locals.starlightRoute.entry
 const { title = data.title, tagline, actions = [] } = data.hero ?? {}
 const isEn = Astro.currentLocale === 'en'
 const words = title.split(' ')
+// The showcase opens with its own scene (Showcase.astro)
+const isHome = !/(^|\/)showcase$/.test(Astro.locals.starlightRoute.entry.id)
 ---
 
-<section class='vui-hero not-content'>
-  {/* Before anything paints: scenes further down may wait for their turn (see HomeMotion) */}
-  <script is:inline>
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.dataset.motion = ''
-  </script>
+{/* Before anything paints: scenes further down may wait for their turn (see HomeMotion) */}
+<script is:inline>
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.dataset.motion = ''
+</script>
+{isHome && <section class='vui-hero not-content'>
   <div class='vui-hero-stage'>
     {
       (['light', 'dark'] as const).map((theme) => (
@@ -62,7 +64,7 @@ const words = title.split(' ')
       <AgentPrompt />
     </div>
   </div>
-</section>
+</section>}
 
 <script>
   for (const hero of document.querySelectorAll<HTMLElement>('.vui-hero')) {
