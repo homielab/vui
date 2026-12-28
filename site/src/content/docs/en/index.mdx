@@ -13,6 +13,7 @@ hero:
       variant: minimal
 ---
 
+import { CardGrid, LinkCard } from '@astrojs/starlight/components'
 import HomeEditor from '../../../components/HomeEditor.astro'
 import HomeMotion from '../../../components/HomeMotion.astro'
 import HomeWall from '../../../components/HomeWall.astro'
@@ -56,6 +57,19 @@ From glaze and rice fields to the brick of Cham towers. Every text and backgroun
 The same colours for VS Code, Zed, Neovim and your terminal. [Get the editor themes](/en/editor-themes/).
 
 <HomeEditor />
+
+</section>
+
+<section class="vui-home">
+
+## See it in real apps
+
+Two live apps with interfaces built on Vietnam UI.
+
+<CardGrid>
+  <LinkCard title="Gia Phả OS" href="https://giapha-os.homielab.com" description="Keeps a family's genealogy and shows it as a tree. Open source." />
+  <LinkCard title="Mate" href="https://mate.homielab.com" description="The lunar calendar, lucky hours, gold prices and exchange rates." />
+</CardGrid>
 
 </section>
 

@@ -4,6 +4,10 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
+### Added
+
+- Docs site: links to two live apps built with Vietnam UI, Gia Phả OS and Mate, on the home page and the starter projects page.
+
 ## 0.10.0 - 2026-12-27
 
 ### Added

@@ -70,6 +70,8 @@ Set up the `@vui` registry, fonts and the no-flash theme script in the [installa
 
 To try it at once: six [starter projects](https://vui.homielab.com/en/examples/) that run as they are, copied with one command or opened in StackBlitz: [Vite + React](examples/vite-react), [Next.js](examples/nextjs), [Vue](examples/vue), [Svelte](examples/svelte), [Astro](examples/astro), [plain HTML](examples/html).
 
+See it in real apps: [Gia Phả OS](https://giapha-os.homielab.com) (family genealogy, [open source](https://github.com/homielab/giapha-os)) and [Mate](https://mate.homielab.com) (lunar calendar, gold prices, exchange rates).
+
 ## What's inside
 
 | | |

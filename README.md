@@ -70,6 +70,8 @@ Cấu hình registry `@vui`, font và script chống nháy theme: xem [hướng 
 
 Muốn thử ngay: sáu [dự án mẫu](https://vui.homielab.com/examples/) chạy được, chép về bằng một lệnh hoặc mở trong StackBlitz: [Vite + React](examples/vite-react), [Next.js](examples/nextjs), [Vue](examples/vue), [Svelte](examples/svelte), [Astro](examples/astro), [HTML thuần](examples/html).
 
+Xem trong ứng dụng thật: [Gia Phả OS](https://giapha-os.homielab.com) (gia phả dòng họ, [mã nguồn mở](https://github.com/homielab/giapha-os)) và [Mate](https://mate.homielab.com) (lịch âm, giá vàng, tỷ giá).
+
 ## Gồm những gì
 
 | | |

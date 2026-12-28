@@ -13,6 +13,7 @@ hero:
       variant: minimal
 ---
 
+import { CardGrid, LinkCard } from '@astrojs/starlight/components'
 import HomeEditor from '../../components/HomeEditor.astro'
 import HomeMotion from '../../components/HomeMotion.astro'
 import HomeWall from '../../components/HomeWall.astro'
@@ -56,6 +57,19 @@ Từ men gốm, ruộng lúa tới gạch tháp Chăm. Mọi cặp chữ và n�
 Cùng bảng màu ấy cho VS Code, Zed, Neovim và terminal. [Cài theme cho editor](/editor-themes/).
 
 <HomeEditor />
+
+</section>
+
+<section class="vui-home">
+
+## Xem trong ứng dụng thật
+
+Hai ứng dụng đang chạy, giao diện dựng bằng Vietnam UI.
+
+<CardGrid>
+  <LinkCard title="Gia Phả OS" href="https://giapha-os.homielab.com" description="Lưu gia phả dòng họ và xem cây gia phả. Mã nguồn mở." />
+  <LinkCard title="Mate" href="https://mate.homielab.com" description="Lịch âm, giờ hoàng đạo, giá vàng và tỷ giá." />
+</CardGrid>
 
 </section>
 
