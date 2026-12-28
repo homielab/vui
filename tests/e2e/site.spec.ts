@@ -364,10 +364,30 @@ test('llms.txt lists every English page and llms-full.txt carries each one', asy
   const full = await (await request.get('/llms-full.txt')).text()
   const links = [...index.matchAll(/\]\((https?:\/\/[^)]+)\)/g)].map((m) => new URL(m[1]).pathname)
   for (const path of pages) {
-    expect(links, `${path} in llms.txt`).toContain(path)
+    expect(links, `${path} in llms.txt`).toContain(path.replace(/\/$/, '.md'))
     expect(full, `${path} in llms-full.txt`).toContain(`/${path.slice(1)}\n`)
   }
   for (const path of links) expect((await request.get(path)).status(), path).toBe(200)
+})
+
+// The prompt sends an agent to these addresses: each link in it, and in the skill it opens, must work.
+test('the prompt for AI agents copies, and its links open', async ({ page, request, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  const opens = async (text: string) => {
+    const paths = [...text.matchAll(/https:\/\/vui\.homielab\.com(\/[\w./-]*\.(?:md|txt))/g)].map((m) => m[1])
+    expect(paths.length).toBeGreaterThan(0)
+    for (const path of new Set(paths)) expect((await request.get(path)).status(), path).toBe(200)
+  }
+  for (const path of ['/', '/en/', '/getting-started/', '/en/components/button/', '/blocks/']) {
+    await page.goto(path)
+    const box = page.locator('.agent-prompt')
+    await box.getByRole('button').click()
+    await expect(box.getByRole('status')).not.toBeEmpty()
+    const copied = await page.evaluate(() => navigator.clipboard.readText())
+    expect(copied).toBe((await box.locator('p').innerText()).trim())
+    await opens(copied)
+  }
+  await opens(await (await request.get('/skill.md')).text())
 })
 
 // The CSS the theme builder prints must give a page with vui.css the colours,

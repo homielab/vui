@@ -1,0 +1,72 @@
+---
+// A short prompt to copy into a coding agent (src/prompt.mjs). Shows nothing on pages without one.
+import { agentPrompt } from '../prompt.mjs'
+
+const { entry, lang } = Astro.locals.starlightRoute
+const prompt = agentPrompt(entry.id, entry.data.title, lang, Astro.site)
+const t =
+  lang === 'en'
+    ? { label: 'Prompt for your AI agent', copy: 'Copy prompt', copied: 'Copied', failed: 'Could not copy; select the text' }
+    : { label: 'Prompt cho AI agent', copy: 'Chép prompt', copied: 'Đã chép', failed: 'Không chép được, hãy bôi đen' }
+---
+
+{
+  prompt && (
+    <aside class='agent-prompt not-content' aria-label={t.label} data-pagefind-ignore>
+      <div class='bar'>
+        <strong>{t.label}</strong>
+        <span role='status' />
+        <button class='vui-btn' data-variant='secondary' data-size='sm' type='button' data-copied={t.copied} data-failed={t.failed} hidden>
+          {t.copy}
+        </button>
+      </div>
+      <p>{prompt}</p>
+    </aside>
+  )
+}
+
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>('.agent-prompt')) {
+    const button = box.querySelector('button')!
+    const status = box.querySelector('[role="status"]')!
+    button.hidden = false
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(box.querySelector('p')!.textContent!.trim())
+        status.textContent = button.dataset.copied!
+      } catch {
+        status.textContent = button.dataset.failed!
+      }
+      setTimeout(() => (status.textContent = ''), 3000)
+    })
+  }
+</script>
+
+<style>
+  .agent-prompt {
+    padding: var(--vui-space-3) var(--vui-space-4);
+    border: 1px solid var(--vui-color-border-default);
+    border-radius: var(--vui-mai-radius-md);
+    background: var(--vui-color-bg-raised);
+    color: var(--vui-color-text-default);
+  }
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--vui-space-2);
+    margin-block-end: var(--vui-space-2);
+    font-size: 0.875rem;
+  }
+  [role='status'] {
+    margin-inline-start: auto;
+    color: var(--vui-color-text-muted);
+  }
+  p {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    user-select: all;
+  }
+</style>

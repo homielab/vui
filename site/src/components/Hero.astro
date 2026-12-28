@@ -1,6 +1,7 @@
 ---
 // Landing hero: one lotus on two materials. The page's own theme lies under the
 // text, the other one starts at the seal, and dragging the seal moves the line.
+import AgentPrompt from './AgentPrompt.astro'
 import LotusSvg from './LotusSvg.astro'
 
 const { data } = Astro.locals.starlightRoute.entry
@@ -57,6 +58,9 @@ const words = title.split(' ')
         </div>
       )
     }
+    <div class='vui-hero-prompt'>
+      <AgentPrompt />
+    </div>
   </div>
 </section>
 
@@ -179,10 +183,12 @@ const words = title.split(' ')
     animation: vui-hero-word 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 70ms) both;
   }
   .vui-hero-tagline,
-  .vui-hero-actions {
+  .vui-hero-actions,
+  .vui-hero-prompt {
     animation: vui-hero-word 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.45s both;
   }
-  .vui-hero-actions {
+  .vui-hero-actions,
+  .vui-hero-prompt {
     animation-delay: 0.6s;
   }
   @keyframes vui-hero-word {
@@ -330,6 +336,11 @@ const words = title.split(' ')
     flex-wrap: wrap;
     gap: 0.75rem;
   }
+  .vui-hero-prompt {
+    max-inline-size: 31rem;
+    margin-block-start: 1.75rem;
+    pointer-events: auto;
+  }
   /* Small screens: the flower on top, the words under it */
   @media (max-width: 50rem) {
     .vui-hero {
@@ -375,6 +386,7 @@ const words = title.split(' ')
     .word,
     .vui-hero-tagline,
     .vui-hero-actions,
+    .vui-hero-prompt,
     .vui-hero-handle > .vui-seal {
       animation: none;
     }

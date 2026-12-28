@@ -5,7 +5,11 @@ description: "Skill giúp trợ lý AI thiết kế và viết giao diện đún
 
 Repo có sẵn một skill để trợ lý AI (Claude Code, Claude, và các agent đọc được skill) thiết kế và viết giao diện đúng Vietnam UI: dùng token thay vì mã màu, một điểm nhấn mỗi màn hình, kiểm tra độ tương phản, chữ tiếng Việt.
 
-## Cài
+## Cách nhanh nhất
+
+Chép prompt ở đầu trang, dán cho agent đang mở dự án của bạn. Agent đọc [`/skill.md`](/skill.md): cách chọn hướng cài, thứ tự làm việc trên dự án có sẵn, luật màu, chữ và danh sách kiểm tra. Mỗi trang component có prompt riêng cho component đó.
+
+## Cài skill
 
 - **Claude Code**: chép thư mục `skills/vui/` vào `.claude/skills/vui/` của dự án (hoặc `~/.claude/skills/vui/` cho mọi dự án).
 - **Claude (ứng dụng)**: tải tệp `vui.skill` trong Releases rồi thêm vào Skills.
@@ -15,7 +19,8 @@ Repo có sẵn một skill để trợ lý AI (Claude Code, Claude, và các age
 
 Không dùng skill thì đưa AI tài liệu dạng Markdown thuần, bằng tiếng Anh, theo chuẩn [llmstxt.org](https://llmstxt.org):
 
-- [`/llms.txt`](/llms.txt): mọi trang kèm một dòng tóm tắt và đường dẫn.
+- [`/llms.txt`](/llms.txt): mọi trang kèm một dòng tóm tắt và đường dẫn tới bản Markdown.
+- Từng trang: thêm `.md` vào địa chỉ bản tiếng Anh, ví dụ [`/en/components/button.md`](/en/components/button.md).
 - [`/llms-full.txt`](/llms-full.txt): toàn bộ các trang trong một file, giữ nguyên ví dụ code. Dán đường dẫn vào cuộc trò chuyện hoặc thêm vào phần docs của editor.
 
 ## Skill dạy gì

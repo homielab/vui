@@ -6,6 +6,9 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ### Added
 
+- Docs site: a short prompt to copy for your AI agent on the home page, the setup pages and every component and block page.
+- Docs for AI agents: the skill at `https://vui.homielab.com/skill.md`, and every English page as Markdown at its address plus `.md` (`/en/components/button.md`), linked from `/llms.txt`.
+- AI skill: steps for applying Vietnam UI to an existing project, and the `@vui` registry setup.
 - Docs site: links to two live apps built with Vietnam UI, Gia Phả OS and Mate, on the home page and the starter projects page.
 
 ### Fixed

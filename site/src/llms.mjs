@@ -22,14 +22,37 @@ export function sections(entries) {
 
 export const pageUrl = (entry, site) => new URL(`/${entry.id}/`, site).href
 
+/** The page's Markdown copy (src/pages/[...slug].md.ts). */
+export const pageMdUrl = (entry, site) => new URL(`/${entry.id}.md`, site).href
+
+/** Where an agent starts: skills/vui/SKILL.md, served by src/pages/skill.md.ts. */
+export const skillUrl = (site) => new URL('/skill.md', site).href
+
 export function llmsTxt(entries, site) {
-  const lines = [`# ${TITLE}`, '', `> ${SUMMARY}`, '', `The whole documentation in one file: ${new URL('/llms-full.txt', site).href}`]
+  const lines = [`# ${TITLE}`, '', `> ${SUMMARY}`, '', `Building or restyling an interface with Vietnam UI? Read this first and follow it: ${skillUrl(site)}`, '', `Every link below is a page in Markdown. The whole documentation in one file (large): ${new URL('/llms-full.txt', site).href}`]
   for (const s of sections(entries)) {
     lines.push('', `## ${s.title}`, '')
-    for (const p of s.pages) lines.push(`- [${p.data.title}](${pageUrl(p, site)})${p.data.description ? `: ${p.data.description}` : ''}`)
+    for (const p of s.pages) lines.push(`- [${p.data.title}](${pageMdUrl(p, site)})${p.data.description ? `: ${p.data.description}` : ''}`)
   }
   return `${lines.join('\n')}\n`
 }
+
+/** One docs page as Markdown; its links to other English pages lead to their Markdown copies. */
+export function pageMarkdown(entry, site, components = {}, vars = {}) {
+  const head = [`# ${entry.data.title}`, '']
+  if (entry.data.description) head.push(`> ${entry.data.description}`, '')
+  head.push(`Source: ${pageUrl(entry, site)}`, `How to apply Vietnam UI to a project: ${skillUrl(site)}`)
+  const body = toMarkdown(entry.body ?? '', components, site, vars).replace(/\]\((https?:\/\/[^/)]+\/en\/[^)#]+)\/(#[^)]*)?\)/g, (link, url, hash = '') =>
+    url.startsWith(new URL(`/${LOCALE}/`, site).href) ? `](${url}.md${hash})` : link
+  )
+  return `${head.join('\n')}\n\n${body}\n`
+}
+
+/** A skill file for the web: the files it names by relative path become full links. */
+export const skillMarkdown = (text, site) =>
+  text
+    .replace(/`references\/([\w-]+\.md)`/g, (_, file) => new URL(`/skill/references/${file}`, site).href)
+    .replace(/\]\(([\w-]+\.md)(#[^)]*)?\)/g, (_, file, hash = '') => `](${new URL(`/skill/references/${file}`, site).href}${hash})`)
 
 export function llmsFullTxt(entries, site, components = {}, vars = {}) {
   const parts = [`# ${TITLE}\n\n> ${SUMMARY}`]

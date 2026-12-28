@@ -38,6 +38,9 @@ export const onRequest = defineRouteMiddleware(async (context) => {
     }
     return
   }
+  // The page as Markdown, for AI agents (src/pages/[...slug].md.ts, English only)
+  const slug = id.replace(/^en\//, '')
+  head.push({ tag: 'link', attrs: { rel: 'alternate', type: 'text/markdown', title: 'Markdown', href: slug === 'index' || slug === 'en' ? '/en.md' : `/en/${slug}.md` } })
   // Component pages share their title in both languages; their <title> tells them apart
   const title = head.find((h) => h.tag === 'title')
   if (title && /^(en\/)?components\//.test(id)) title.content = pageTitle(id, entry.data.title, lang)

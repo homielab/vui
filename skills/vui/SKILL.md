@@ -9,6 +9,21 @@ Vietnam UI is a design system from Vietnamese nature, culture, architecture and 
 
 Read this file before designing or writing UI with it. For exact token values read `references/tokens.md`; for component markup read `references/components.md`; for whole screens (sign in, account settings, a list, paying by bank transfer, a delivery address, an invoice) start from `references/blocks.md`; for the naming rules every component follows (classes, `data-*` variants, states, tones, focus, React props) read `references/conventions.md`.
 
+Need one component only? Its page has the markup, the React version and the props: `https://vui.homielab.com/en/components/<name>.md` (`button`, `date-picker`…). All pages: https://vui.homielab.com/llms.txt.
+
+## Apply it to an existing project
+
+1. Look first: `package.json`, the main CSS file, Tailwind and its version, `components.json`, the UI components and themes already there.
+2. Pick one way in, then set it up as in section 1:
+   - React 19 with Tailwind v4, or a new React app: components from the `@vui` registry.
+   - An app already on shadcn/ui: `shadcn.css` recolours it at once; then swap in `@vui` components where their shape matters.
+   - Vue, Svelte, Astro, plain HTML, older React: the CSS and the `vui-*` classes (https://vui.homielab.com/en/frameworks.md).
+   - Native apps: the tokens (https://vui.homielab.com/en/native.md).
+3. Add the fonts and the theme script, so both themes work before any screen changes.
+4. Go screen by screen, shared parts first (layout, navigation, buttons, inputs): raw colours become semantic tokens (section 2), hand-made controls become Vietnam UI components.
+5. Change the look only: keep features, routes, data, text and its language, unless asked.
+6. Add the signature last (section 4), run the project's own build, lint and tests, then go through section 8.
+
 ## 1. Set up
 
 Check what the project already has before adding anything.
@@ -25,7 +40,13 @@ Check what the project already has before adding anything.
   @import '@homielab/vui/tailwind.css';
   ```
 
-- React: components come from the shadcn registry `@vui` (`npx shadcn add @vui/button`); they render the same `vui-*` markup. See `references/components.md`.
+- React: components come from the shadcn registry `@vui` (`npx shadcn add @vui/button`); they render the same `vui-*` markup and need React 19. See `references/components.md`. The project needs a `components.json` (`npx shadcn init` makes one) with the registry in it before the first `add`:
+
+  ```json
+  { "registries": { "@vui": { "url": "https://vui.homielab.com/r/{name}.json" } } }
+  ```
+
+  Their built-in words are Vietnamese; for an English app wrap it in `<VuiProvider locale='en'>` from `@/lib/locale`.
 - Existing shadcn/ui app: import `@homielab/vui/tokens.css` and `@homielab/vui/shadcn.css` in `app/globals.css` in place of shadcn's `:root` / `.dark` colour blocks (keep `@theme inline`); `.dark` switches to Sơn mài and OS dark alone is ignored.
 - Components (88), by job; pick the plainest that fits:
   - Basics: Button, Swap (one button, two faces, `aria-pressed`; the name never changes), Tag (words), Badge (counts/dots), Card, Hover3D (a card that tilts toward the pointer with a gold glint; flat on touch and reduced motion), Stack (things laid one over the next, first on top), ScrollArea (thin token scrollbars, focusable only when overflowing), Resizable (panes with a draggable and keyboard-movable handle), Divider, Avatar (initial of the *given* name, the last word), Kbd, TextRotate (cycles words, pauses on focus/hover or with a stop button), Mockup (a browser, window, phone or code frame around real content; the bar is `aria-hidden`), ThemeToggle (switches light and dark; bronze-drum variant included).

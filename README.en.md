@@ -34,6 +34,14 @@ Most design systems could belong to any country. Vietnam UI starts from Vietname
 
 ## Quick start
 
+With an AI agent (Claude Code, Codex, Cursor…), paste this:
+
+```text
+Read https://vui.homielab.com/skill.md and follow it to apply Vietnam UI (style and components) to this project. Keep its features and content.
+```
+
+By hand:
+
 ```sh
 npm install @homielab/vui
 ```

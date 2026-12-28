@@ -5,7 +5,11 @@ description: "A skill that teaches AI assistants to build with Vietnam UI."
 
 The repository ships a skill so AI assistants (Claude Code, Claude, and agents that read skills) design and write interfaces the Vietnam UI way: tokens instead of hex values, one bold element per screen, contrast checks, Vietnamese text.
 
-## Install
+## The quickest way
+
+Copy the prompt at the top of this page into the agent that has your project open. It reads [`/skill.md`](/skill.md): which setup to pick, the order of work on an existing project, the rules for colour and text, and a final checklist. Each component page has a prompt for that component.
+
+## Install the skill
 
 - **Claude Code**: copy `skills/vui/` to your project's `.claude/skills/vui/` (or `~/.claude/skills/vui/` for every project).
 - **Claude (app)**: download `vui.skill` from Releases and add it under Skills.
@@ -15,7 +19,8 @@ The repository ships a skill so AI assistants (Claude Code, Claude, and agents t
 
 Without the skill, give an assistant the docs as plain Markdown, in English, following [llmstxt.org](https://llmstxt.org):
 
-- [`/llms.txt`](/llms.txt): every page with a one-line summary and its link.
+- [`/llms.txt`](/llms.txt): every page with a one-line summary and a link to its Markdown copy.
+- One page: add `.md` to its address, such as [`/en/components/button.md`](/en/components/button.md).
 - [`/llms-full.txt`](/llms-full.txt): every page in one file, code examples included. Paste the link into a chat or add it to your editor's docs.
 
 ## What it teaches

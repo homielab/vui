@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
-import { toMarkdown } from '../../site/src/llms.mjs'
+import { pageMarkdown, skillMarkdown, toMarkdown } from '../../site/src/llms.mjs'
 
 test('drops MDX export blocks and keeps fenced export examples', () => {
   const mdx = [
@@ -74,4 +74,17 @@ test('one-line <ReactDemo> invokes the component handler like the multi-line for
   })
   assert.deepEqual(calls, ['name="resizable"'])
   assert.equal(out, '```tsx\nexport default function Demo() {}\n```')
+})
+
+test('a page as Markdown links to the Markdown copies of other pages', () => {
+  const entry = { id: 'en/x', data: { title: 'X' }, body: '[a](/en/react/#install) [b](/r/button.json) [c](https://other.dev/en/x/)' }
+  const out = pageMarkdown(entry, new URL('https://vui.test'))
+  assert.match(out, /\[a\]\(https:\/\/vui\.test\/en\/react\.md#install\)/)
+  assert.match(out, /\[b\]\(https:\/\/vui\.test\/r\/button\.json\)/)
+  assert.match(out, /\[c\]\(https:\/\/other\.dev\/en\/x\/\)/)
+})
+
+test('the skill on the web names its reference files by full address', () => {
+  const out = skillMarkdown('read `references/tokens.md`, [Lotus](components.md#lotus)', new URL('https://vui.test'))
+  assert.equal(out, 'read https://vui.test/skill/references/tokens.md, [Lotus](https://vui.test/skill/references/components.md#lotus)')
 })

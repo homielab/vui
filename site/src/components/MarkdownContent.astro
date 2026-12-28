@@ -1,10 +1,12 @@
 ---
-// Starlight's page content, plus a "Related" section at the end of each
-// component page, from the RELATED table in src/navigation.mjs.
+// Starlight's page content, with the prompt for AI agents on top (the home page has it in its
+// hero) and a "Related" section at the end of each component page, from the RELATED table in
+// src/navigation.mjs.
 import { LinkCard } from '@astrojs/starlight/components'
 import Default from '@astrojs/starlight/components/MarkdownContent.astro'
 import { getEntry } from 'astro:content'
 
+import AgentPrompt from './AgentPrompt.astro'
 import { relatedSlugs, relatedTitle } from '../navigation.mjs'
 
 const { entry, lang } = Astro.locals.starlightRoute
@@ -18,6 +20,7 @@ const related = await Promise.all(
 )
 ---
 
+{!entry.data.hero && <div class='prompt'><AgentPrompt /></div>}
 <Default>
   <slot />
   {
@@ -35,6 +38,9 @@ const related = await Promise.all(
 </Default>
 
 <style>
+  .prompt:has(aside) {
+    margin-block-end: 1.5rem;
+  }
   .related {
     display: grid;
     gap: 0.75rem;

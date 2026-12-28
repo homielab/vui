@@ -34,6 +34,14 @@ Phần lớn các bộ thiết kế có thể là của bất kỳ nước nào.
 
 ## Bắt đầu nhanh
 
+Dùng AI agent (Claude Code, Codex, Cursor…) thì dán prompt này:
+
+```text
+Đọc https://vui.homielab.com/skill.md và làm theo để áp dụng Vietnam UI (phong cách và component) cho dự án này. Giữ nguyên tính năng và nội dung.
+```
+
+Tự cài:
+
 ```sh
 npm install @homielab/vui
 ```
