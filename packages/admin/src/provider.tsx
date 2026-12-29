@@ -3,8 +3,10 @@
 import { createContext, useContext, useEffect, useLayoutEffect, useState, useSyncExternalStore, type ReactNode } from 'react'
 
 import { VuiProvider, type VuiLocale } from '@homielab/vui-react/locale'
+import { Toaster } from '@homielab/vui-react/toast'
 import { followSystemTheme } from '@homielab/vui-react/vui'
 
+import { ConfirmHost } from './confirm.js'
 import type { AdminMenuGroup } from './menu.js'
 import { isExternal, type AdminLinkProps, type AdminRouter } from './router.js'
 import type { AdminAuth } from './session.js'
@@ -79,14 +81,17 @@ export interface AdminProviderProps {
   children?: ReactNode
 }
 
-/** Holds the config of the admin app. Put it once around the app, inside your router. */
+/** Holds the config of the admin app, its toasts and useConfirm(). Put it once around the app, inside your router. */
 export function AdminProvider({ config, children }: AdminProviderProps) {
   const [trail] = useState(createTrail)
   // Before the first paint, for a page without the theme script in its <head>
   useLayoutEffect(() => followSystemTheme(), [])
   return (
     <AdminContext.Provider value={{ config, trail }}>
-      <VuiProvider locale={config.locale ?? 'vi'}>{children}</VuiProvider>
+      <VuiProvider locale={config.locale ?? 'vi'}>
+        <ConfirmHost>{children}</ConfirmHost>
+        <Toaster />
+      </VuiProvider>
     </AdminContext.Provider>
   )
 }

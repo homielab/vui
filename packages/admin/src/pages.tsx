@@ -60,6 +60,9 @@ export function OfflinePage({ onRetry = reload }: OfflinePageProps) {
   )
 }
 
+/** What an error says, or nothing when it is not one. */
+export const messageOf = (error: unknown) => (error instanceof Error ? error.message : typeof error === 'string' ? error : '')
+
 export interface ErrorPageProps {
   /** Its message shows under "Error details", closed at first. */
   error?: unknown
@@ -76,7 +79,7 @@ export function ErrorPage({ error, reset = reload }: ErrorPageProps) {
     return () => window.removeEventListener('online', reset)
   }, [reset])
   if (!online) return <OfflinePage onRetry={reset} />
-  const message = error instanceof Error ? error.message : typeof error === 'string' ? error : ''
+  const message = messageOf(error)
   return (
     <>
       <EmptyState

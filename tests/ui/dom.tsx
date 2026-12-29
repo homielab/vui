@@ -59,10 +59,11 @@ export async function press(key: string) {
 }
 
 /** Text typed into a field: focus, the new value, and the input event React listens for. */
-export async function type(el: HTMLInputElement, text: string) {
+export async function type(el: HTMLInputElement | HTMLTextAreaElement, text: string) {
+  const { prototype } = el instanceof HTMLTextAreaElement ? HTMLTextAreaElement : HTMLInputElement
   await act(async () => {
     el.focus()
-    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(el, text)
+    Object.getOwnPropertyDescriptor(prototype, 'value')!.set!.call(el, text)
     el.dispatchEvent(new Event('input', { bubbles: true }))
   })
 }

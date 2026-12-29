@@ -1,5 +1,5 @@
 {
-  // @homielab/vui-react is read from its build (bun run build:react-package), as an app gets it.
+  // @homielab/vui-react and the libs of @homielab/vui are read from their builds, as an app gets them.
   // bun reads the same paths when the UI tests import src/.
   "compilerOptions": {
     "target": "ES2022",
@@ -15,6 +15,7 @@
     "rootDir": "src",
     "outDir": "dist",
     "paths": {
+      "@homielab/vui/*": ["../../dist/lib/*"],
       "@homielab/vui-react/locale": ["../react/dist/lib/locale"],
       "@homielab/vui-react/vui": ["../react/dist/lib/vui"],
       "@homielab/vui-react/*": ["../react/dist/ui/*"]

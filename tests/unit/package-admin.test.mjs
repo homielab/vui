@@ -49,7 +49,7 @@ test('an app of two pages on TanStack Router type-checks and bundles', async () 
   await writeFile(
     path.join(dir, 'app.tsx'),
     `import { createRootRoute, createRoute, createRouter, Outlet, RouterProvider } from '@tanstack/react-router'
-import { accessAuth, AdminProvider, AdminShell, createApi, NotFoundPage, passwordAuth, useBreadcrumb, type AdminAuth, type AdminConfig } from '@homielab/vui-admin'
+import { accessAuth, AdminProvider, AdminShell, createApi, cursorPages, DataTable, NotFoundPage, Page, passwordAuth, useBreadcrumb, useDataTable, type AdminAuth, type AdminConfig } from '@homielab/vui-admin'
 import { RouteErrorPage, tanstackRouter } from '@homielab/vui-admin/tanstack-router'
 import { HouseIcon } from '@homielab/vui-react/icons'
 
@@ -76,7 +76,12 @@ const root = createRootRoute({
 const overview = createRoute({ getParentRoute: () => root, path: '/', component: () => <h1>Overview</h1> })
 const orders = createRoute({ getParentRoute: () => root, path: '/orders', component: function Orders() {
   useBreadcrumb([{ label: 'New' }])
-  return <h1>Orders</h1>
+  const table = useDataTable({
+    pages: cursorPages(({ cursor, limit, signal }) => api.get<{ items: { id: string; total: number }[]; next_cursor: string | null }>('/orders', { query: { cursor, limit }, signal })),
+    columns: [{ id: 'id', header: 'Order', value: (row) => row.id }],
+    rowId: (row) => row.id
+  })
+  return <Page title='Orders'><DataTable table={table} label='Orders' /></Page>
 } })
 const router = createRouter({
   routeTree: root.addChildren([overview, orders]),

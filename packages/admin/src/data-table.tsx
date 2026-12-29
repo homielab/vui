@@ -1,0 +1,205 @@
+'use client'
+
+import type { ReactNode } from 'react'
+
+import { Button } from '@homielab/vui-react/button'
+import { EmptyState } from '@homielab/vui-react/empty-state'
+import { ChevronLeftIcon, ChevronRightIcon, TriangleAlertIcon } from '@homielab/vui-react/icons'
+import { Input } from '@homielab/vui-react/input'
+import { Select } from '@homielab/vui-react/select'
+import { Table, TableEmpty, TableLoadingRows, TableRow, TableSelectAll, TableSelectCell, TableSortHeader } from '@homielab/vui-react/table'
+
+import { useFormat } from './format.js'
+import { useWords } from './messages.js'
+import { messageOf } from './pages.js'
+import type { DataColumn, DataTableModel } from './use-data-table.js'
+
+const muted = { margin: 0, color: 'var(--vui-color-text-muted)' }
+const row = { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--vui-space-3)' } as const
+
+export interface PagerProps {
+  /** From useDataTable(). */
+  table: Pick<DataTableModel<never>, 'page' | 'pages' | 'hasPrevious' | 'hasNext' | 'previous' | 'next' | 'loading'>
+  /** The name of what it turns the pages of. */
+  label: string
+}
+
+/** Previous, next and where you are, the same for every paging adapter. Nothing shows when there is one page. */
+export function Pager({ table, label }: PagerProps) {
+  const words = useWords()
+  const format = useFormat()
+  const { page, pages, hasPrevious, hasNext, previous, next, loading } = table
+  if (!hasPrevious && !hasNext) return null
+  // aria-disabled, not disabled: the button just pressed keeps the focus
+  return (
+    <nav aria-label={words.pagerOf(label)} style={{ ...row, justifyContent: 'end' }}>
+      <Button variant='secondary' size='sm' icon={<ChevronLeftIcon size={16} />} aria-disabled={!hasPrevious || loading || undefined} onClick={previous}>
+        {words.previous}
+      </Button>
+      <span role='status'>{words.page(format.number(page), pages === undefined ? undefined : format.number(pages))}</span>
+      <Button variant='secondary' size='sm' aria-disabled={!hasNext || loading || undefined} onClick={next}>
+        {words.next}
+        <ChevronRightIcon size={16} />
+      </Button>
+    </nav>
+  )
+}
+
+const plain = (value: string | number | boolean | Date | null | undefined) => (value == null ? '–' : value instanceof Date ? value.toLocaleDateString() : String(value))
+
+export interface DataTableProps<T> {
+  /** From useDataTable(). */
+  table: DataTableModel<T>
+  /** Names the table for screen readers. */
+  label: string
+  /** What the search looks in, shown over its box: "Name or phone". false: no search. */
+  search?: string | false
+  /** Makes the first cell of a row a button, e.g. to open a RecordSheet. */
+  onOpen?: (row: T) => void
+  /** Shown while rows are chosen; giving it adds the checkboxes. */
+  bulkActions?: (ids: string[]) => ReactNode
+  /** What to say when there are no rows at all. */
+  empty?: { title?: ReactNode; description?: ReactNode; actions?: ReactNode }
+  density?: 'normal' | 'compact'
+}
+
+/** A table with search, filters, sorting, pages, rows to choose, and words for loading, empty and failed. */
+export function DataTable<T>({ table, label, search, onOpen, bulkActions, empty, density }: DataTableProps<T>) {
+  const words = useWords()
+  const format = useFormat()
+  const { columns, filterList, rows, rowId, loading, error, total, selected } = table
+  const span = columns.length + (bulkActions ? 1 : 0)
+  const narrowed = table.search.trim() !== '' || Object.keys(table.filters).length > 0
+
+  const nameOf = (item: T) => {
+    const name = columns[0]?.value?.(item)
+    return name == null ? rowId(item) : plain(name)
+  }
+  const content = ({ cell, value }: DataColumn<T>, item: T) => (cell ? cell(item) : value ? plainCell(value(item)) : null)
+  const plainCell = (value: Parameters<typeof plain>[0]) =>
+    typeof value === 'number' ? format.number(value) : value instanceof Date ? format.date(value) : plain(value)
+  const failed = error !== undefined && error !== null
+  const count = failed || (loading && rows.length === 0) ? '' : total === undefined ? words.onPage(format.number(rows.length)) : words.results(format.number(total))
+
+  return (
+    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 'var(--vui-space-4)' }}>
+      {(search !== false || filterList.length > 0) && (
+        <div role='search' aria-label={label} style={{ ...row, alignItems: 'end' }}>
+          {search !== false && (
+            <div style={{ flex: '1 1 16rem' }}>
+              <Input label={search ?? words.search} type='search' value={table.search} onChange={(event) => table.setSearch(event.target.value)} />
+            </div>
+          )}
+          {filterList.map(({ id, label: name, options }) => (
+            <div key={id} style={{ flex: '0 1 12rem' }}>
+              <Select label={name} value={table.filters[id] ?? ''} onChange={(event) => table.setFilter(id, event.target.value)}>
+                <option value=''>{words.all}</option>
+                {options.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </Select>
+            </div>
+          ))}
+        </div>
+      )}
+      <div style={{ ...row, minBlockSize: 32 }}>
+        <p role='status' style={muted}>
+          {selected.length > 0 ? words.selected(format.number(selected.length)) : count}
+        </p>
+        {selected.length > 0 && bulkActions?.(selected)}
+      </div>
+      <Table
+        label={label}
+        density={density}
+        loading={loading}
+        sort={table.sort}
+        onSortChange={table.setSort}
+        selected={selected}
+        onSelectedChange={table.setSelected}
+        rowIds={rows.map(rowId)}>
+        <thead>
+          <tr>
+            {bulkActions && <TableSelectAll />}
+            {columns.map(({ id, header, sortable, align }) =>
+              sortable ? (
+                <TableSortHeader key={id} column={id} data-align={align}>
+                  {header}
+                </TableSortHeader>
+              ) : (
+                <th key={id} scope='col' data-align={align}>
+                  {header}
+                </th>
+              )
+            )}
+          </tr>
+        </thead>
+        <tbody>
+          {failed ? (
+            <TableEmpty colSpan={span}>
+              <EmptyState
+                role='alert'
+                headingLevel={2}
+                art={<TriangleAlertIcon size={48} />}
+                title={words.loadFailed}
+                description={messageOf(error)}
+                actions={
+                  <Button variant='secondary' onClick={table.reload}>
+                    {words.retry}
+                  </Button>
+                }
+              />
+            </TableEmpty>
+          ) : rows.length > 0 ? (
+            rows.map((item) => {
+              const id = rowId(item)
+              return (
+                <TableRow key={id} rowId={id}>
+                  {bulkActions && <TableSelectCell label={words.select(nameOf(item))} />}
+                  {columns.map((column, i) => {
+                    const Cell = i === 0 ? 'th' : 'td'
+                    return (
+                      <Cell key={column.id} scope={i === 0 ? 'row' : undefined} data-align={column.align} data-wrap={column.wrap ? '' : undefined}>
+                        {i === 0 && onOpen ? (
+                          <button type='button' className='vui-link' style={OPEN} onClick={() => onOpen(item)}>
+                            {content(column, item)}
+                          </button>
+                        ) : (
+                          content(column, item)
+                        )}
+                      </Cell>
+                    )
+                  })}
+                </TableRow>
+              )
+            })
+          ) : loading ? (
+            <TableLoadingRows rows={5} columns={span} />
+          ) : (
+            <TableEmpty colSpan={span}>
+              {narrowed ? (
+                <EmptyState
+                  headingLevel={2}
+                  title={words.noMatchTitle}
+                  description={words.noMatchText}
+                  actions={
+                    <Button variant='secondary' onClick={table.clear}>
+                      {words.clearFilters}
+                    </Button>
+                  }
+                />
+              ) : (
+                <EmptyState headingLevel={2} title={empty?.title ?? words.emptyTitle} description={empty?.description} actions={empty?.actions} />
+              )}
+            </TableEmpty>
+          )}
+        </tbody>
+      </Table>
+      <Pager table={table} label={label} />
+    </div>
+  )
+}
+
+/** A button that reads as a link in its row. */
+const OPEN = { padding: 0, border: 0, background: 'none', font: 'inherit', textAlign: 'start', cursor: 'pointer' } as const

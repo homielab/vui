@@ -60,6 +60,10 @@ export const api = createApi({ baseUrl: '/api', auth })
 
 Pass `auth` in the config: the frame shows only to someone signed in, with a user menu in the top bar. `accessAuth()` does the same behind Cloudflare Access; for anything else, write an adapter. `accessProxy()` from `@homielab/vui-admin/worker` passes API requests on from a Cloudflare Worker.
 
+## Pages
+
+`Page`, `Section`, `DataTable`, `RecordSheet`, `StatusBadge`, `Stat`, `useConfirm()`, `toast()`, `useLive()` and `useFormat()` are the parts of a list or an overview. `useDataTable()` takes rows you hold (`clientPages`), an API with a total (`offsetPages`), an API with a cursor (`cursorPages`) or an adapter of your own. No data-fetching library is needed, and any works.
+
 Keep `@homielab/vui-admin`, `@homielab/vui-react` and `@homielab/vui` at the same version. While they are 0.x, a minor version may change the API.
 
 MIT

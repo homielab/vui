@@ -1,11 +1,11 @@
 ---
 title: "Admin"
-description: "A ready-made frame for React admin apps: sign-in, sidebar, top bar, breadcrumb, light and dark themes, error pages. You write the menu and the pages."
+description: "A ready-made frame for React admin apps: sign-in, sidebar, top bar, breadcrumb, light and dark themes, error pages, tables. You write the menu and the pages."
 ---
 
 import { Steps } from '@astrojs/starlight/components'
 
-The package `@homielab/vui-admin` is the part every admin app needs: signing in, the sidebar, the top bar, the breadcrumb, the theme switch, the error pages. You describe the menu and write the pages inside. The frame is built from the Vietnam UI [React components](/en/react/) and needs React 19 or later.
+The package `@homielab/vui-admin` is the part every admin app needs: signing in, the sidebar, the top bar, the breadcrumb, the theme switch, the error pages, and the parts pages are built from: tables, confirmations, live figures. You describe the menu and write the pages inside. The frame is built from the Vietnam UI [React components](/en/react/) and needs React 19 or later.
 
 The package is new, so its API may change between 0.x versions; [What's new](/en/changelog/) lists each change. To own and edit the source of a frame, copy the `app-shell` block from [App screens](/en/app-screens/).
 
@@ -236,6 +236,173 @@ try {
 ```
 
 `api.raw(method, path)` gives the `Response` itself, for a file or a stream.
+
+## Building pages
+
+These parts all work alone; take the ones you need. They need `AdminProvider` above, which also holds the toasts: don't add another `<Toaster />`.
+
+### A list with a table
+
+```tsx title="src/routes/orders.tsx"
+import { useState } from 'react'
+import { DataTable, offsetPages, Page, RecordSheet, StatusBadge, useDataTable, useFormat, type StatusMap } from '@homielab/vui-admin'
+import { Button } from '@homielab/vui-react/button'
+
+import { api } from '../api'
+
+interface Order {
+  id: string
+  buyer: string
+  status: 'new' | 'sent'
+  total: number
+  created_at: string
+}
+
+const STATUS: StatusMap<Order['status']> = {
+  new: { label: 'To confirm', tone: 'accent' },
+  sent: { label: 'Sent', tone: 'success' }
+}
+
+const pages = offsetPages<Order>(({ offset, limit, search, filters, sort, signal }) =>
+  api.get('/orders', { query: { offset, limit, q: search, status: filters.status, sort: sort?.column, dir: sort?.direction }, signal })
+)
+
+export function OrdersPage() {
+  const format = useFormat()
+  const [open, setOpen] = useState<Order | null>(null)
+  const table = useDataTable({
+    pages,
+    rowId: (order) => order.id,
+    columns: [
+      { id: 'buyer', header: 'Buyer', value: (order) => order.buyer, sortable: true },
+      { id: 'status', header: 'Status', cell: (order) => <StatusBadge status={order.status} map={STATUS} /> },
+      { id: 'total', header: 'Total', cell: (order) => format.vnd(order.total), align: 'end', sortable: true },
+      { id: 'created_at', header: 'Ordered', cell: (order) => format.dateTime(order.created_at) }
+    ],
+    filters: [{ id: 'status', label: 'Status', options: Object.entries(STATUS).map(([value, { label }]) => ({ value, label })) }]
+  })
+  return (
+    <Page title='Orders' description='From every channel' actions={<Button>New order</Button>}>
+      <DataTable table={table} label='Orders' search='Buyer or order number' onOpen={setOpen} />
+      <RecordSheet
+        record={open}
+        onClose={() => setOpen(null)}
+        title={(order) => `Order ${order.id}`}
+        fields={(order) => [
+          { label: 'Buyer', value: order.buyer },
+          { label: 'Total', value: format.vnd(order.total) }
+        ]}
+      />
+    </Page>
+  )
+}
+```
+
+- **Columns**: `value` is what the column holds, `cell` what it shows; one of the two is enough. The first column names the row.
+- **States**: loading, empty, nothing found, and failed with "Try again" are built in and read by screen readers. `empty` changes the words of an empty list.
+- **Choosing rows**: `bulkActions={(ids) => <Button>…</Button>}` adds the checkboxes. Chosen rows stay from page to page, and are let go when the search or a filter changes.
+- **After a change**, call `table.reload()` to load the same page again. If the chosen rows are gone, after deleting them for example, also call `table.setSelected([])`.
+- `size` is the number of rows per page, 20 by default.
+- `resetKey` starts again from the first page, for example when the user picks another shop.
+
+### Where the rows come from
+
+| Adapter | For | Gets | Answers |
+| --- | --- | --- | --- |
+| `clientPages(rows)` | Rows the app holds, all of them | | |
+| `offsetPages(load)` | An API that counts | `offset`, `limit` | `{ items, total }` |
+| `cursorPages(load)` | An API with a cursor | `cursor`, `limit` | `{ items, next_cursor }` |
+
+The last two also pass `search`, `filters`, `sort` and `signal`; the server does the searching. `clientPages` does it in the browser: search ignores Vietnamese marks (`duc` finds `Đức`), sorting follows the Vietnamese alphabet, and `compare: 'name'` on a column sorts people by their given name. Each of its filters needs a `match`.
+
+No data-fetching library is needed. With TanStack Query, for example:
+
+```tsx
+const query = useQuery({ queryKey: ['customers'], queryFn: () => api.get<Customer[]>('/customers') })
+const table = useDataTable({
+  pages: clientPages(query.data, { error: query.error, retry: query.refetch }),
+  columns: [{ id: 'name', header: 'Name', value: (row) => row.name, sortable: true, compare: 'name' }],
+  filters: [{ id: 'town', label: 'Town', options: [{ value: 'hue', label: 'Huế' }], match: (row, value) => row.town === value }],
+  rowId: (row) => row.id
+})
+```
+
+An API of another shape needs an adapter: an object whose `load` answers `rows`, with `total` or `next`. What you give as `next` comes back as `cursor` for the next page:
+
+```ts
+import type { PagesAdapter } from '@homielab/vui-admin'
+
+const pages: PagesAdapter<Order> = {
+  load: async ({ index, size, search }, signal) => {
+    const answer = await api.get<{ data: Order[]; count: number }>('/orders', { query: { page: index + 1, per_page: size, q: search }, signal })
+    return { rows: answer.data, total: answer.count }
+  }
+}
+```
+
+`Pager` is the previous and next buttons alone, for a list of your own: `<Pager table={table} label='Orders' />`.
+
+### Asking before a step that matters
+
+```tsx
+import { toast, useConfirm } from '@homielab/vui-admin'
+
+const confirm = useConfirm()
+
+async function cancelOrder(order: Order) {
+  const answer = await confirm({
+    title: `Cancel order ${order.id}?`,
+    description: 'The buyer gets a message. This cannot be undone.',
+    confirmLabel: 'Cancel the order',
+    cancelLabel: 'Keep it',
+    tone: 'danger',
+    reason: 'required'
+  })
+  if (!answer) return
+  await api.post(`/orders/${order.id}/cancel`, { reason: answer.reason })
+  toast({ title: 'Order cancelled', tone: 'success' })
+}
+```
+
+The answer is `null` for no, `{ reason }` for yes. `reason` may be `'optional'`, or left out. `ConfirmDialog` is the dialog itself, when you want to hold `open` yourself.
+
+### Live figures
+
+```tsx
+import { Page, Section, Stat, Stats, useFormat, useLive } from '@homielab/vui-admin'
+
+function ServerPage() {
+  const format = useFormat()
+  const { data, error, updatedAt } = useLive((signal) => api.get<Health>('/health', { signal }), { interval: 5000 })
+  return (
+    <Page title='Server'>
+      <Section title='Now' description={error ? 'No answer; these are the last figures.' : `Updated ${format.time(updatedAt)}`}>
+        <Stats>
+          <Stat label='Memory' value={format.bytes(data?.memory)} />
+          <Stat label='Running for' value={format.duration(data?.uptime_ms)} />
+        </Stats>
+      </Section>
+    </Page>
+  )
+}
+```
+
+`useLive` waits `interval` after each answer before it asks again. It rests while the tab is hidden, asks at once when the tab is back, and stops when the session ends. `refresh()` asks now.
+
+### Numbers, dates and money
+
+`useFormat()` writes in the language of the app and the time zone of the device. A missing value gives `–`.
+
+| | English | Vietnamese |
+| --- | --- | --- |
+| `number(1234.5)` | 1,234.5 | 1.234,5 |
+| `bytes(1536)` | 1.5 KB | 1,5 KB |
+| `vnd(1250000)` | 1.250.000 ₫ | 1.250.000 ₫ |
+| `dateTime(…)` | Dec 29, 2026 09:05 | 29/12/2026 09:05 |
+| `duration(3900000)` | 1 hr 5 min | 1 giờ 5 phút |
+| `relative(…)` | 5 minutes ago | 5 phút trước |
+
+`date` and `time` give the two halves of `dateTime`. For another time zone, or outside React: `createFormat('en', { timeZone: 'Asia/Ho_Chi_Minh' })`.
 
 ## A Cloudflare Worker in front of the API
 

@@ -1,6 +1,6 @@
 ---
 title: "Admin"
-description: "Khung trang quản trị dựng sẵn cho React: đăng nhập, sidebar, thanh trên, breadcrumb, giao diện sáng tối, trang lỗi. Bạn chỉ viết menu và các trang."
+description: "Khung trang quản trị dựng sẵn cho React: đăng nhập, sidebar, thanh trên, breadcrumb, giao diện sáng tối, trang lỗi, bảng. Bạn chỉ viết menu và các trang."
 head:
   - tag: title
     content: "Admin: khung trang quản trị cho React | Vietnam UI"
@@ -8,7 +8,7 @@ head:
 
 import { Steps } from '@astrojs/starlight/components'
 
-Gói `@homielab/vui-admin` là phần khung mà trang quản trị nào cũng phải có: đăng nhập, sidebar, thanh trên, breadcrumb, đổi giao diện, trang lỗi. Bạn khai báo menu và viết các trang bên trong. Khung dựng từ [component React](/react/) của Vietnam UI, cần React 19 trở lên.
+Gói `@homielab/vui-admin` là phần khung mà trang quản trị nào cũng phải có: đăng nhập, sidebar, thanh trên, breadcrumb, đổi giao diện, trang lỗi, cùng các phần để dựng trang: bảng, hộp xác nhận, số liệu trực tiếp. Bạn khai báo menu và viết các trang bên trong. Khung dựng từ [component React](/react/) của Vietnam UI, cần React 19 trở lên.
 
 Gói còn mới, nên API có thể đổi giữa các bản 0.x; [Có gì mới](/changelog/) ghi lại mỗi lần đổi. Muốn giữ mã nguồn của khung để tự sửa, hãy chép block `app-shell` trong [Màn hình ứng dụng](/app-screens/).
 
@@ -239,6 +239,173 @@ try {
 ```
 
 `api.raw(method, path)` trả về nguyên `Response`, để tải file hay đọc stream.
+
+## Dựng trang
+
+Các phần dưới đây dùng riêng được, cần phần nào lấy phần đó. Chúng cần `AdminProvider` ở ngoài; toast cũng nằm sẵn trong đó, nên đừng thêm `<Toaster />` nữa.
+
+### Danh sách dạng bảng
+
+```tsx title="src/routes/orders.tsx"
+import { useState } from 'react'
+import { DataTable, offsetPages, Page, RecordSheet, StatusBadge, useDataTable, useFormat, type StatusMap } from '@homielab/vui-admin'
+import { Button } from '@homielab/vui-react/button'
+
+import { api } from '../api'
+
+interface Order {
+  id: string
+  buyer: string
+  status: 'new' | 'sent'
+  total: number
+  created_at: string
+}
+
+const STATUS: StatusMap<Order['status']> = {
+  new: { label: 'Chờ xác nhận', tone: 'accent' },
+  sent: { label: 'Đã gửi', tone: 'success' }
+}
+
+const pages = offsetPages<Order>(({ offset, limit, search, filters, sort, signal }) =>
+  api.get('/orders', { query: { offset, limit, q: search, status: filters.status, sort: sort?.column, dir: sort?.direction }, signal })
+)
+
+export function OrdersPage() {
+  const format = useFormat()
+  const [open, setOpen] = useState<Order | null>(null)
+  const table = useDataTable({
+    pages,
+    rowId: (order) => order.id,
+    columns: [
+      { id: 'buyer', header: 'Người mua', value: (order) => order.buyer, sortable: true },
+      { id: 'status', header: 'Trạng thái', cell: (order) => <StatusBadge status={order.status} map={STATUS} /> },
+      { id: 'total', header: 'Tổng tiền', cell: (order) => format.vnd(order.total), align: 'end', sortable: true },
+      { id: 'created_at', header: 'Đặt lúc', cell: (order) => format.dateTime(order.created_at) }
+    ],
+    filters: [{ id: 'status', label: 'Trạng thái', options: Object.entries(STATUS).map(([value, { label }]) => ({ value, label })) }]
+  })
+  return (
+    <Page title='Đơn hàng' description='Từ mọi kênh bán' actions={<Button>Tạo đơn</Button>}>
+      <DataTable table={table} label='Đơn hàng' search='Người mua hoặc mã đơn' onOpen={setOpen} />
+      <RecordSheet
+        record={open}
+        onClose={() => setOpen(null)}
+        title={(order) => `Đơn ${order.id}`}
+        fields={(order) => [
+          { label: 'Người mua', value: order.buyer },
+          { label: 'Tổng tiền', value: format.vnd(order.total) }
+        ]}
+      />
+    </Page>
+  )
+}
+```
+
+- **Cột**: `value` là giá trị của cột, `cell` là phần hiện ra; có một trong hai là đủ. Cột đầu tiên là tên của dòng.
+- **Trạng thái**: đang tải, chưa có gì, không tìm thấy, và lỗi kèm nút "Thử lại" đều có sẵn và được trình đọc màn hình đọc lên. `empty` đổi câu chữ khi danh sách trống.
+- **Chọn dòng**: `bulkActions={(ids) => <Button>…</Button>}` thêm các ô chọn. Dòng đã chọn vẫn giữ khi sang trang khác, và bỏ chọn khi đổi từ khoá hay bộ lọc.
+- **Sau khi sửa dữ liệu**, gọi `table.reload()` để tải lại trang đang xem. Nếu các dòng đã chọn không còn nữa, ví dụ vừa bị xoá, gọi thêm `table.setSelected([])`.
+- `size` là số dòng mỗi trang, mặc định 20.
+- `resetKey` đổi thì bảng về lại trang đầu, ví dụ khi người dùng chọn cửa hàng khác.
+
+### Dữ liệu của bảng
+
+| Adapter | Dùng khi | Nhận | Trả về |
+| --- | --- | --- | --- |
+| `clientPages(rows)` | App đã có đủ mọi dòng | | |
+| `offsetPages(load)` | API biết tổng số | `offset`, `limit` | `{ items, total }` |
+| `cursorPages(load)` | API dùng cursor | `cursor`, `limit` | `{ items, next_cursor }` |
+
+Hai adapter sau còn nhận `search`, `filters`, `sort` và `signal`; server lo việc tìm. `clientPages` tìm ngay trong trình duyệt: gõ không dấu vẫn ra (`duc` tìm thấy `Đức`), sắp xếp theo bảng chữ cái tiếng Việt, và cột có `compare: 'name'` thì xếp tên người theo tên gọi, không theo họ. Mỗi bộ lọc của nó cần có `match`.
+
+Không cần thư viện tải dữ liệu nào. Nếu đang dùng TanStack Query:
+
+```tsx
+const query = useQuery({ queryKey: ['customers'], queryFn: () => api.get<Customer[]>('/customers') })
+const table = useDataTable({
+  pages: clientPages(query.data, { error: query.error, retry: query.refetch }),
+  columns: [{ id: 'name', header: 'Họ tên', value: (row) => row.name, sortable: true, compare: 'name' }],
+  filters: [{ id: 'town', label: 'Tỉnh, thành', options: [{ value: 'hue', label: 'Huế' }], match: (row, value) => row.town === value }],
+  rowId: (row) => row.id
+})
+```
+
+API có dạng khác thì viết một adapter: object có hàm `load` trả về `rows`, kèm `total` hoặc `next`. Giá trị bạn đưa ở `next` sẽ quay lại thành `cursor` khi tải trang sau:
+
+```ts
+import type { PagesAdapter } from '@homielab/vui-admin'
+
+const pages: PagesAdapter<Order> = {
+  load: async ({ index, size, search }, signal) => {
+    const answer = await api.get<{ data: Order[]; count: number }>('/orders', { query: { page: index + 1, per_page: size, q: search }, signal })
+    return { rows: answer.data, total: answer.count }
+  }
+}
+```
+
+`Pager` là riêng hai nút trước, sau, để dùng với danh sách bạn tự dựng: `<Pager table={table} label='Đơn hàng' />`.
+
+### Hỏi lại trước việc quan trọng
+
+```tsx
+import { toast, useConfirm } from '@homielab/vui-admin'
+
+const confirm = useConfirm()
+
+async function cancelOrder(order: Order) {
+  const answer = await confirm({
+    title: `Huỷ đơn ${order.id}?`,
+    description: 'Người mua sẽ nhận được thông báo. Không hoàn tác được.',
+    confirmLabel: 'Huỷ đơn',
+    cancelLabel: 'Giữ lại',
+    tone: 'danger',
+    reason: 'required'
+  })
+  if (!answer) return
+  await api.post(`/orders/${order.id}/cancel`, { reason: answer.reason })
+  toast({ title: 'Đã huỷ đơn', tone: 'success' })
+}
+```
+
+Kết quả là `null` khi người dùng từ chối, `{ reason }` khi đồng ý. `reason` có thể là `'optional'`, hoặc bỏ hẳn. `ConfirmDialog` là riêng hộp thoại, khi bạn muốn tự giữ `open`.
+
+### Số liệu trực tiếp
+
+```tsx
+import { Page, Section, Stat, Stats, useFormat, useLive } from '@homielab/vui-admin'
+
+function ServerPage() {
+  const format = useFormat()
+  const { data, error, updatedAt } = useLive((signal) => api.get<Health>('/health', { signal }), { interval: 5000 })
+  return (
+    <Page title='Máy chủ'>
+      <Section title='Hiện tại' description={error ? 'Máy chủ không trả lời, đây là số liệu gần nhất.' : `Cập nhật lúc ${format.time(updatedAt)}`}>
+        <Stats>
+          <Stat label='Bộ nhớ' value={format.bytes(data?.memory)} />
+          <Stat label='Đã chạy' value={format.duration(data?.uptime_ms)} />
+        </Stats>
+      </Section>
+    </Page>
+  )
+}
+```
+
+`useLive` chờ hết `interval` sau mỗi câu trả lời rồi mới hỏi tiếp. Nó nghỉ khi tab bị ẩn, hỏi ngay khi người dùng quay lại tab, và dừng khi phiên đăng nhập kết thúc. `refresh()` để hỏi ngay.
+
+### Số, ngày giờ và tiền
+
+`useFormat()` viết theo ngôn ngữ của app và múi giờ của máy. Giá trị trống thì hiện `–`.
+
+| | Tiếng Anh | Tiếng Việt |
+| --- | --- | --- |
+| `number(1234.5)` | 1,234.5 | 1.234,5 |
+| `bytes(1536)` | 1.5 KB | 1,5 KB |
+| `vnd(1250000)` | 1.250.000 ₫ | 1.250.000 ₫ |
+| `dateTime(…)` | Dec 29, 2026 09:05 | 29/12/2026 09:05 |
+| `duration(3900000)` | 1 hr 5 min | 1 giờ 5 phút |
+| `relative(…)` | 5 minutes ago | 5 phút trước |
+
+`date` và `time` là hai nửa của `dateTime`. Cần múi giờ khác, hoặc dùng ngoài React: `createFormat('vi', { timeZone: 'Asia/Ho_Chi_Minh' })`.
 
 ## Cloudflare Worker trước API
 
