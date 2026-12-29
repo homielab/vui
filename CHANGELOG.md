@@ -4,6 +4,10 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
+### Added
+
+- 179 more interface icons, 398 in all: files and folders, sorting, shopping and money, health, weather, transport, developer tools. The Icon page lists the Lucide names that differ here.
+
 ## 0.14.0 - 2026-12-29
 
 ### Changed

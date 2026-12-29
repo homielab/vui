@@ -1,6 +1,6 @@
 ---
 title: "Icon giao diện"
-description: "219 icon SVG cho nút, menu và điều hướng: tên theo Lucide, một độ dày nét, màu theo chữ, tìm bằng tiếng Việt có dấu hay không dấu."
+description: "398 icon SVG cho nút, menu và điều hướng: tên theo Lucide, một độ dày nét, màu theo chữ, tìm bằng tiếng Việt có dấu hay không dấu."
 ---
 
 import Preview from '../../../components/Preview.astro'
@@ -57,7 +57,34 @@ Mỗi icon là một component riêng, nên trang chỉ tải những icon nó i
 import { SearchIcon as Search, Trash2Icon as Trash2 } from '@/components/ui/icons'
 ```
 
-Vài tên cũ của Lucide đi về tên hiện nay: `Loader2` là `LoaderCircleIcon`, `AlertCircle` là `CircleAlertIcon`, `AlertTriangle` là `TriangleAlertIcon`, `CheckCircle2` là `CircleCheckIcon`, `MoreHorizontal` là `EllipsisIcon`, `MoreVertical` là `EllipsisVerticalIcon`. Các bản gần giống nhau chỉ có một hình: `UserRound` dùng `UserIcon`, `UsersRound` dùng `UsersIcon`, `LockKeyhole` dùng `LockIcon`, `CircleCheckBig` dùng `CircleCheckIcon`.
+Vài tên cũ của Lucide đi về tên hiện nay: `Loader2` là `LoaderCircleIcon`, `AlertCircle` là `CircleAlertIcon`, `AlertTriangle` là `TriangleAlertIcon`, `CheckCircle2` là `CircleCheckIcon`, `MoreHorizontal` là `EllipsisIcon`, `MoreVertical` là `EllipsisVerticalIcon`. Các bản gần giống nhau chỉ có một hình; danh sách dưới đây ghi tên cần dùng.
+
+- `UserRound` → `UserIcon`
+- `UsersRound` → `UsersIcon`
+- `UserRoundX` → `UserXIcon`
+- `LockKeyhole` → `LockIcon`
+- `CircleCheckBig` → `CircleCheckIcon`
+- `SquareCheckBig` → `SquareCheckIcon`
+- `Clock3` → `ClockIcon`
+- `CircleGauge` → `GaugeIcon`
+- `CalendarFold` → `CalendarIcon`
+- `BriefcaseBusiness` → `BriefcaseIcon`
+- `ContactRound` → `ContactIcon`
+- `ReceiptText` → `ReceiptIcon`
+- `UtensilsCrossed` → `UtensilsIcon`
+- `Flower2` → `FlowerIcon`
+- `Earth` → `GlobeIcon`
+- `Edit2`, `Pen` → `PencilIcon`
+- `PencilLine` → `PenLineIcon`
+- `Maximize`, `Expand` → `Maximize2Icon`
+- `SquareArrowOutUpRight` → `ExternalLinkIcon`
+- `ArrowRightLeft` → `ArrowLeftRightIcon`
+- `FilePlus2` → `FilePlusIcon`
+- `FileLock2` → `FileLockIcon`
+- `SplitSquareHorizontal` → `SquareSplitHorizontalIcon`
+- `SortAsc` → `ArrowUpNarrowWideIcon`
+- `ArrowUpCircle` → `CircleArrowUpIcon`
+- `UserCircle` → `CircleUserIcon`
 
 Cần thêm một icon của riêng mình thì vẽ một path trên lưới 24 × 24 rồi gọi `createIcon`:
 
