@@ -11,7 +11,7 @@ import { cx, type WithClassName } from '@/registry/vui/lib/vui'
 // so Drawer is built on Base UI Dialog.
 export const Drawer = BaseDialog.Root
 export type DrawerProps = ComponentProps<typeof Drawer>
-/** Renders a <button>; to use your own, pass it as render: <DrawerTrigger render={<Button />}>. */
+/** Renders a <button>; to use your own, pass it as render: <DrawerTrigger render={<Button>Open</Button>} />. */
 export const DrawerTrigger = BaseDialog.Trigger
 export type DrawerTriggerProps = ComponentProps<typeof DrawerTrigger>
 export const DrawerClose = BaseDialog.Close

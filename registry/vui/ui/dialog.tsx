@@ -10,7 +10,7 @@ import { cx, type WithClassName } from '@/registry/vui/lib/vui'
 
 export const Dialog = BaseDialog.Root
 export type DialogProps = ComponentProps<typeof Dialog>
-/** Renders a <button>; to use your own, pass it as render: <DialogTrigger render={<Button />}>. */
+/** Renders a <button>; to use your own, pass it as render: <DialogTrigger render={<Button>Open</Button>} />. */
 export const DialogTrigger = BaseDialog.Trigger
 export type DialogTriggerProps = ComponentProps<typeof DialogTrigger>
 export const DialogClose = BaseDialog.Close
@@ -69,7 +69,7 @@ export function DialogActions({ className, ...props }: DialogActionsProps) {
  */
 export const AlertDialog = BaseAlertDialog.Root
 export type AlertDialogProps = ComponentProps<typeof AlertDialog>
-/** Renders a <button>; to use your own, pass it as render: <AlertDialogTrigger render={<Button />}>. */
+/** Renders a <button>; to use your own, pass it as render: <AlertDialogTrigger render={<Button>Open</Button>} />. */
 export const AlertDialogTrigger = BaseAlertDialog.Trigger
 export type AlertDialogTriggerProps = ComponentProps<typeof AlertDialogTrigger>
 /** Closes the dialog: the safe answer ("Giữ lại") and, with onClick, the action itself. */

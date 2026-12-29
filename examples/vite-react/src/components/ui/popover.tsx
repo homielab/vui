@@ -5,7 +5,7 @@ import { cx, type WithClassName } from '@/lib/vui'
 
 export const Popover = BasePopover.Root
 export type PopoverProps = ComponentProps<typeof Popover>
-/** Renders a <button>; to use your own, pass it as render: <PopoverTrigger render={<Button />}>. */
+/** Renders a <button>; to use your own, pass it as render: <PopoverTrigger render={<Button>Open</Button>} />. */
 export const PopoverTrigger = BasePopover.Trigger
 export type PopoverTriggerProps = ComponentProps<typeof PopoverTrigger>
 export const PopoverClose = BasePopover.Close

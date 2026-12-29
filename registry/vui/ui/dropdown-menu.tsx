@@ -7,7 +7,7 @@ import { cx, type WithClassName } from '@/registry/vui/lib/vui'
 
 export const DropdownMenu = Menu.Root
 export type DropdownMenuProps = ComponentProps<typeof DropdownMenu>
-/** Renders a <button>; to use your own, pass it as render: <DropdownMenuTrigger render={<Button />}>. */
+/** Renders a <button>; to use your own, pass it as render: <DropdownMenuTrigger render={<Button>Open</Button>} />. */
 export const DropdownMenuTrigger = Menu.Trigger
 export type DropdownMenuTriggerProps = ComponentProps<typeof DropdownMenuTrigger>
 

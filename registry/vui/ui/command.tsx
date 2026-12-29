@@ -248,6 +248,6 @@ export function Command({
   )
 }
 
-/** Opens the palette; renders a <button>. Your own: <CommandTrigger render={<Button />}>. */
+/** Opens the palette; renders a <button>. Your own: <CommandTrigger render={<Button>Open</Button>} />. */
 export const CommandTrigger = BaseDialog.Trigger
 export type CommandTriggerProps = WithClassName<ComponentProps<typeof BaseDialog.Trigger>>
