@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, type SubmitEvent } from 'react'
+import { useState, type ReactNode, type SubmitEvent } from 'react'
 
 import { Alert } from '@homielab/vui-react/alert'
 import { Button } from '@homielab/vui-react/button'
@@ -21,6 +21,8 @@ export interface PasswordAuthOptions extends UserOptions {
   logout: string
   /** Asks "Keep me signed in on this device" and sends `remember`, true or false. */
   remember?: boolean
+  /** Under the title of the page. Default: the app's name. */
+  description?: ReactNode
   /** Where "Forgot your password?" leads. Without it, the link is not there. */
   forgotHref?: string
 }
@@ -86,7 +88,7 @@ function PasswordForm({ signIn, remember, forgotHref }: { signIn: (credentials: 
 }
 
 /** A name and a password, checked by your server, which keeps the session in an HttpOnly cookie. */
-export function passwordAuth({ user, toUser, login, logout, remember, forgotHref, ...options }: PasswordAuthOptions): AdminAuth {
+export function passwordAuth({ user, toUser, login, logout, remember, description, forgotHref, ...options }: PasswordAuthOptions): AdminAuth {
   const api = createApi(options)
   // Loading the page again drops what it kept of whoever was here before
   const signIn = async (credentials: Credentials) => {
@@ -97,7 +99,7 @@ export function passwordAuth({ user, toUser, login, logout, remember, forgotHref
     getUser: userFrom(api, { user, toUser }),
     login: function PasswordSignIn() {
       return (
-        <SignInPage>
+        <SignInPage description={description}>
           <PasswordForm signIn={signIn} remember={remember} forgotHref={forgotHref} />
         </SignInPage>
       )

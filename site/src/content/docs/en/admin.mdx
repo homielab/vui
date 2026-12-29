@@ -9,6 +9,8 @@ The package `@homielab/vui-admin` is the part every admin app needs: signing in,
 
 The package is new, so its API may change between 0.x versions; [What's new](/en/changelog/) lists each change. To own and edit the source of a frame, copy the `app-shell` block from [App screens](/en/app-screens/).
 
+To start from an app that already runs, take the [Admin](/en/examples/#admin) starter project.
+
 ## Install
 
 <Steps>
@@ -62,6 +64,7 @@ export const config: AdminConfig = {
 | `logo` | A picture before the name; decoration, so screen readers skip it |
 | `homeHref` | Where the name leads, `/` by default |
 | `menu` | Groups of items. A group may have a `label`; an item has `href`, `label`, `icon`, `badge` |
+| `commands` | Commands of your own in the [quick search](#quick-search) |
 | `locale` | `vi` (default) or `en`, for the frame and every component inside. Set the `lang` of `<html>` to match |
 | `router` | How the frame talks to your router |
 | `auth` | Who may come in, see [Signing in](#signing-in). Without it, the frame shows to everyone |
@@ -97,7 +100,20 @@ export const Route = createRootRoute({
 - **Keyboard**: the first Tab shows the link "Skip to main content" ([Skip link](/en/components/skip-link/)), past the top bar and the menu. It is built in, so don't add a second one.
 - **Offline**: the frame says so above the content and leaves the open page as it is.
 
-`AdminShell` has two places for your own parts in the top bar: `actions` (search, a help link) and `userMenu`, in place of the built-in user menu. Each page has its own `<h1>`.
+`AdminShell` has two places for your own parts in the top bar: `actions` (a help link, for example) and `userMenu`, in place of the built-in user menu. Each page has its own `<h1>`.
+
+### Quick search
+
+Ctrl+K (⌘K on a Mac) or the magnifier in the top bar opens the quick search: type a few letters, press Enter, and you are at that item of the menu. The name of a group finds everything in it. Add commands of your own with `commands` in the config:
+
+```tsx
+commands: [
+  { label: 'Orders to confirm', href: '/orders?status=new' },
+  { label: 'Print shipping labels', keywords: ['paper', 'printer'], icon: <PrinterIcon size={16} />, onSelect: () => window.print() }
+]
+```
+
+A command has either `href` (a path of the app or a full address) or `onSelect`. `keywords` are other words that find it, `group` is its heading, "Commands" by default. The quick search stays closed while a confirmation is waiting for an answer.
 
 ### Breadcrumb
 
@@ -172,7 +188,7 @@ export const auth = passwordAuth({
 | `POST /api/login` | Gets `{ username, password }` and sets the session cookie, `HttpOnly; Secure; SameSite=Lax`. Answers 401 when they are wrong, 429 after too many tries |
 | `POST /api/logout` | Clears the session and the cookie |
 
-Add `remember: true` for a "Keep me signed in on this device" checkbox (the server also gets `remember`), and `forgotHref` for a "Forgot your password?" link. After signing in or out the page loads again, so nothing of the previous user is left.
+Add `remember: true` for a "Keep me signed in on this device" checkbox (the server also gets `remember`), `forgotHref` for a "Forgot your password?" link, and `description` for the line under the title (the app's name by default). After signing in or out the page loads again, so nothing of the previous user is left.
 
 ### An adapter of your own
 

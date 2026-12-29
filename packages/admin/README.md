@@ -49,6 +49,8 @@ export const Route = createRootRoute({
 
 Another router needs an object of three members: see the guide.
 
+Ctrl+K (⌘K) searches the menu; `commands` in the config adds your own places and actions. A whole app to start from: [`examples/admin`](https://github.com/homielab/vui/tree/main/examples/admin).
+
 ## Sign-in and API
 
 ```ts

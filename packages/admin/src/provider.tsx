@@ -8,6 +8,7 @@ import { followSystemTheme } from '@homielab/vui-react/vui'
 
 import { ConfirmHost } from './confirm.js'
 import type { AdminMenuGroup } from './menu.js'
+import type { AdminCommand } from './quick-search.js'
 import { isExternal, type AdminLinkProps, type AdminRouter } from './router.js'
 import type { AdminAuth } from './session.js'
 
@@ -19,6 +20,8 @@ export interface AdminConfig {
   /** Where the name leads. Default '/'. */
   homeHref?: string
   menu: AdminMenuGroup[]
+  /** What the quick search (Ctrl+K, ⌘K) offers after the menu: places to go and things to do. */
+  commands?: AdminCommand[]
   /** The language of the frame and of every Vietnam UI component inside. Default 'vi'. */
   locale?: VuiLocale
   /** Your router: `tanstackRouter` from '@homielab/vui-admin/tanstack-router', or your own. */

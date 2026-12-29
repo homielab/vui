@@ -18,6 +18,7 @@ import { matchMenu, type AdminMenuItem, type MenuMatch } from './menu.js'
 import { useWords } from './messages.js'
 import { AdminErrorBoundary } from './pages.js'
 import { AppLink, useAdmin, useCrumbs } from './provider.js'
+import { QuickSearch } from './quick-search.js'
 import { ThemeMenu } from './theme-menu.js'
 
 /** The height of a Navbar: the sidebar sticks under it. */
@@ -88,7 +89,7 @@ function Trail({ match }: { match: MenuMatch | null }) {
 export interface AdminShellProps {
   /** The end of the top bar. Default: UserMenu, when the config has auth. */
   userMenu?: ReactNode
-  /** Before the theme and user menus: search, a link to the help. */
+  /** Before the quick search and the theme and user menus: a link to the help. */
   actions?: ReactNode
   /** The page: your router's outlet. Each page has its own <h1>. */
   children?: ReactNode
@@ -147,6 +148,7 @@ function Frame({ userMenu = <UserMenu />, actions, children }: AdminShellProps) 
         {/* No centre here: a long name gets the room the end leaves */}
         <NavbarEnd style={{ flex: 'none' }}>
           {actions}
+          <QuickSearch />
           <ThemeMenu />
           {userMenu}
         </NavbarEnd>

@@ -1,9 +1,9 @@
 ---
 title: "Dự án mẫu"
-description: "Sáu dự án mẫu chạy ngay của Vietnam UI: Vite + React, Next.js, Vue, Svelte, Astro và HTML thuần. Chép về bằng một lệnh hoặc mở trong StackBlitz."
+description: "Bảy dự án mẫu chạy ngay: Vite + React, Next.js, Vue, Svelte, Astro, HTML thuần, trang quản trị. Chép về bằng một lệnh hoặc mở trong StackBlitz."
 ---
 
-Sáu dự án nhỏ nhất chạy được, để bạn thử Vietnam UI trong một phút. Cả sáu hiện cùng một màn hình: form đăng ký lớp học có ô họ tên, ngày sinh kèm lịch âm, học phí đọc thành chữ, một nút chính, nút đổi theme và một bông sen.
+Bảy dự án nhỏ chạy được ngay, để bạn thử Vietnam UI trong một phút. Sáu dự án đầu hiện cùng một màn hình: form đăng ký lớp học có ô họ tên, ngày sinh kèm lịch âm, học phí đọc thành chữ, một nút chính, nút đổi theme và một bông sen. Dự án thứ bảy là một [trang quản trị](#admin).
 
 Chép về máy bằng lệnh bên dưới (cần [Bun](https://bun.sh)), hoặc mở thẳng trong trình duyệt bằng StackBlitz. Mã nguồn nằm ở [`examples/`](https://github.com/homielab/vui/tree/main/examples) trong repo.
 
@@ -84,6 +84,19 @@ bun run dev
 ```
 
 <p><a class="vui-btn" data-variant="secondary" href="https://stackblitz.com/github/homielab/vui/tree/main/examples/html">Mở trong StackBlitz<span class="vui-sr-only">: HTML thuần</span></a></p>
+
+## Admin
+
+Một trang quản trị cửa hàng dựng trên [`@homielab/vui-admin`](/admin/), Vite và TanStack Router: đăng nhập, tổng quan có số liệu và biểu đồ, danh sách đơn hàng có phân trang, form sửa hỏi lại trước khi lưu, trang cài đặt, tìm nhanh bằng Ctrl+K. Có tiếng Việt và tiếng Anh. Server là giả, chạy ngay trong trình duyệt, nên nhập tên và mật khẩu nào cũng vào được.
+
+```sh
+bunx degit homielab/vui/examples/admin my-app
+cd my-app
+bun install
+bun run dev
+```
+
+<p><a class="vui-btn" data-variant="secondary" href="https://stackblitz.com/github/homielab/vui/tree/main/examples/admin">Mở trong StackBlitz<span class="vui-sr-only">: Admin</span></a></p>
 
 ## Ứng dụng thật
 

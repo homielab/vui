@@ -1,9 +1,9 @@
 ---
 title: "Starter projects"
-description: "Six Vietnam UI starter projects that run at once: Vite + React, Next.js, Vue, Svelte, Astro and plain HTML. Copy one or open it in StackBlitz."
+description: "Seven starter projects that run at once: Vite + React, Next.js, Vue, Svelte, Astro, plain HTML, an admin app. Copy one or open it in StackBlitz."
 ---
 
-Six smallest working projects, so you can try Vietnam UI in a minute. All six show the same screen: a class sign-up form with a name field, a birthday with the lunar calendar, a fee written out in words, a primary button, a theme toggle and one lotus.
+Seven small projects that run at once, so you can try Vietnam UI in a minute. The first six show the same screen: a class sign-up form with a name field, a birthday with the lunar calendar, a fee written out in words, a primary button, a theme toggle and one lotus. The seventh is an [admin app](#admin).
 
 Copy one with the command below (you need [Bun](https://bun.sh)), or open it in the browser with StackBlitz. The source is in [`examples/`](https://github.com/homielab/vui/tree/main/examples) in the repository.
 
@@ -84,6 +84,19 @@ bun run dev
 ```
 
 <p><a class="vui-btn" data-variant="secondary" href="https://stackblitz.com/github/homielab/vui/tree/main/examples/html">Open in StackBlitz<span class="vui-sr-only">: Plain HTML</span></a></p>
+
+## Admin
+
+The admin app of a shop on [`@homielab/vui-admin`](/en/admin/), Vite and TanStack Router: sign-in, an overview with figures and a chart, a list of orders with pages, a form that asks before it saves, settings, and a quick search on Ctrl+K. In Vietnamese and English. The server is a pretend one inside the browser, so any name and password sign you in.
+
+```sh
+bunx degit homielab/vui/examples/admin my-app
+cd my-app
+bun install
+bun run dev
+```
+
+<p><a class="vui-btn" data-variant="secondary" href="https://stackblitz.com/github/homielab/vui/tree/main/examples/admin">Open in StackBlitz<span class="vui-sr-only">: Admin</span></a></p>
 
 ## Real apps
 

@@ -3,7 +3,7 @@
 // packages/react/dist/ and packages/admin/dist/ built (bun run build:all).
 import assert from 'node:assert/strict'
 import { execFile, execFileSync } from 'node:child_process'
-import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises'
+import { cp, mkdir, mkdtemp, readdir, readFile, rm, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { after, before, test } from 'node:test'
@@ -35,8 +35,8 @@ before(async () => {
 
 after(() => rm(dir, { recursive: true, force: true }))
 
-const bundle = async (file) =>
-  (await run('bun', ['build', path.join(dir, file), '--external', 'react', '--external', 'react-dom', '--external', '@base-ui/react', '--external', '@tanstack/react-router'], { maxBuffer: 1e8 })).stdout
+const bundle = async (file, ...options) =>
+  (await run('bun', ['build', path.join(dir, file), '--external', 'react', '--external', 'react-dom', '--external', '@base-ui/react', '--external', '@tanstack/react-router', ...options], { maxBuffer: 1e8 })).stdout
 
 test('it is released with @homielab/vui and vui-react, at their version', async () => {
   const [{ version }, own] = await Promise.all([json('package.json'), json('packages/admin/package.json')])
@@ -96,6 +96,20 @@ export const App = () => <RouterProvider router={router} />
   const [, code] = await Promise.all([
     run(path.join(root, 'node_modules/.bin/tsc'), ['-p', dir]).catch((error) => assert.fail(error.stdout || error.message)),
     bundle('app.tsx')
+  ])
+  assert.match(code, /vui-nav-menu/)
+})
+
+test('the starter project in examples/admin type-checks and bundles, with nothing copied from the registry', async () => {
+  const src = path.join(dir, 'example')
+  await cp(path.join(root, 'examples/admin/src'), src, { recursive: true })
+  assert.deepEqual((await readdir(src)).filter((name) => ['components', 'lib'].includes(name)), [])
+  // As its own tsconfig.json, but for the types of Vite, which this repo does not install
+  const { compilerOptions } = await json('examples/admin/tsconfig.json')
+  await writeFile(path.join(src, 'tsconfig.json'), JSON.stringify({ compilerOptions: { ...compilerOptions, types: [], noUncheckedSideEffectImports: false } }))
+  const [, code] = await Promise.all([
+    run(path.join(root, 'node_modules/.bin/tsc'), ['-p', src]).catch((error) => assert.fail(error.stdout || error.message)),
+    bundle('example/main.tsx', '--external', '*.css')
   ])
   assert.match(code, /vui-nav-menu/)
 })

@@ -82,7 +82,7 @@ Lịch âm, đọc số tiền, tên người Việt, số điện thoại / CCC
 
 Cấu hình registry `@vui`, font và script chống nháy theme: xem [hướng dẫn cài đặt](https://vui.homielab.com/getting-started/).
 
-Muốn thử ngay: sáu [dự án mẫu](https://vui.homielab.com/examples/) chạy được, chép về bằng một lệnh hoặc mở trong StackBlitz: [Vite + React](examples/vite-react), [Next.js](examples/nextjs), [Vue](examples/vue), [Svelte](examples/svelte), [Astro](examples/astro), [HTML thuần](examples/html).
+Muốn thử ngay: bảy [dự án mẫu](https://vui.homielab.com/examples/) chạy được, chép về bằng một lệnh hoặc mở trong StackBlitz: [Vite + React](examples/vite-react), [Next.js](examples/nextjs), [Vue](examples/vue), [Svelte](examples/svelte), [Astro](examples/astro), [HTML thuần](examples/html), [trang quản trị](examples/admin).
 
 Xem trong ứng dụng thật: [Gia Phả OS](https://giapha-os.homielab.com) (gia phả dòng họ, [mã nguồn mở](https://github.com/homielab/giapha-os)) và [Mate](https://mate.homielab.com) (lịch âm, giá vàng, tỷ giá).
 
@@ -116,7 +116,7 @@ vui/
 │   └── themes/        ánh xạ màu cho editor và terminal
 ├── registry/          component React (nguồn của registry shadcn và gói npm)
 ├── packages/          gói npm vui-react (component React), vui-admin (khung trang quản trị) và vui-icons (icon)
-├── examples/          dự án mẫu chạy ngay: Vite + React, Next.js, Vue, Svelte, Astro, HTML thuần
+├── examples/          dự án mẫu chạy ngay: Vite + React, Next.js, Vue, Svelte, Astro, HTML thuần, trang quản trị
 ├── site/              trang tài liệu (Astro Starlight, vi + en)
 ├── themes/            extension VS Code, theme Zed và terminal (sinh tự động)
 ├── skills/vui/        skill cho AI

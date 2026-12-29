@@ -82,7 +82,7 @@ The lunar calendar, đồng in words, Vietnamese names, phone / CCCD numbers, Vi
 
 Set up the `@vui` registry, fonts and the no-flash theme script in the [installation guide](https://vui.homielab.com/en/getting-started/).
 
-To try it at once: six [starter projects](https://vui.homielab.com/en/examples/) that run as they are, copied with one command or opened in StackBlitz: [Vite + React](examples/vite-react), [Next.js](examples/nextjs), [Vue](examples/vue), [Svelte](examples/svelte), [Astro](examples/astro), [plain HTML](examples/html).
+To try it at once: seven [starter projects](https://vui.homielab.com/en/examples/) that run as they are, copied with one command or opened in StackBlitz: [Vite + React](examples/vite-react), [Next.js](examples/nextjs), [Vue](examples/vue), [Svelte](examples/svelte), [Astro](examples/astro), [plain HTML](examples/html), [an admin app](examples/admin).
 
 See it in real apps: [Gia Phả OS](https://giapha-os.homielab.com) (family genealogy, [open source](https://github.com/homielab/giapha-os)) and [Mate](https://mate.homielab.com) (lunar calendar, gold prices, exchange rates).
 
@@ -116,7 +116,7 @@ vui/
 │   └── themes/        editor and terminal colour mapping
 ├── registry/          React components (source of the shadcn registry and the npm package)
 ├── packages/          npm packages vui-react (React components), vui-admin (admin app frame) and vui-icons (icons)
-├── examples/          starter projects that run at once: Vite + React, Next.js, Vue, Svelte, Astro, plain HTML
+├── examples/          starter projects that run at once: Vite + React, Next.js, Vue, Svelte, Astro, plain HTML, an admin app
 ├── site/              documentation (Astro Starlight, vi + en)
 ├── themes/            generated VS Code extension, Zed and terminal themes
 ├── skills/vui/        AI skill

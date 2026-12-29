@@ -5,10 +5,10 @@ import { afterEach, beforeEach, expect, test } from 'bun:test'
 import { createMemoryHistory, createRootRoute, createRoute, createRouter, Outlet, RouterProvider } from '@tanstack/react-router'
 import { act, useSyncExternalStore, type ReactNode } from 'react'
 
-import { AdminProvider, AdminShell, NotFoundPage, useBreadcrumb, type AdminConfig, type AdminRouter } from '../../packages/admin/src/index'
+import { AdminProvider, AdminShell, NotFoundPage, useBreadcrumb, useConfirm, type AdminConfig, type AdminRouter } from '../../packages/admin/src/index'
 import { matchMenu } from '../../packages/admin/src/menu'
 import { RouteErrorPage, tanstackRouter } from '../../packages/admin/src/tanstack-router'
-import { cleanup, click, focus, mount, press, until } from './dom'
+import { cleanup, click, focus, mount, press, type, until } from './dom'
 
 // A router of a few lines: the frame needs no more than this
 let path = '/'
@@ -252,6 +252,75 @@ test('offline: a notice over the page, which stays; an error says offline and tr
   loads = true
   await connection(true)
   expect(main.textContent).toBe('Loaded')
+})
+
+const palette = () => document.querySelector('.vui-command')
+/** Ctrl+K, or ⌘K on a Mac: the palette asks the browser which one it is on. */
+const hotkey = () =>
+  act(async () => {
+    const mac = /Mac/.test(navigator.platform || navigator.userAgent)
+    document.activeElement!.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: !mac, metaKey: mac, bubbles: true, cancelable: true }))
+  })
+const options = () => [...document.querySelectorAll('.vui-command [role="option"]')].map((el) => el.textContent)
+async function openPalette() {
+  await hotkey()
+  return until(() => document.querySelector<HTMLInputElement>('.vui-command-input'), 'the search field')
+}
+
+test('Ctrl+K: typing narrows the menu, Enter goes there, Esc closes and gives the focus back', async () => {
+  const host = await app()
+  const before = sidebar(host).querySelector<HTMLElement>('a[href="/orders"]')!
+  await focus(before)
+  let input = await openPalette()
+  await until(() => document.activeElement === input, 'focus in the search field')
+  expect(options()).toEqual(['Overview', 'Orders', 'Returns', 'Help'])
+  await press('Escape')
+  await until(() => !palette(), 'the palette to close')
+  await until(() => document.activeElement === before, 'focus back where it was')
+  expect(path).toBe('/')
+
+  input = await openPalette()
+  await type(input, 'retur')
+  await until(() => options().length === 1, 'one result')
+  await press('Enter')
+  await until(() => !palette(), 'the palette to close')
+  expect(path).toBe('/orders/returns')
+  // The name of a group finds what is in it
+  await type(await openPalette(), 'sales')
+  await until(() => options().length === 3, 'the items of the group')
+})
+
+test('the quick search runs the commands of the app, and has a button', async () => {
+  const done: string[] = []
+  const host = await app(undefined, {
+    commands: [
+      { label: 'Print labels', keywords: ['paper'], onSelect: () => done.push('print') },
+      { label: 'New orders', href: '/orders?status=new' }
+    ]
+  })
+  const find = async (text: string) => {
+    await click(named(/^Quick search/, host))
+    await type(await until(() => document.querySelector<HTMLInputElement>('.vui-command-input'), 'the search field'), text)
+    await until(() => options().length === 1, 'one result')
+    await press('Enter')
+    await until(() => !palette(), 'the palette to close')
+  }
+  await find('paper')
+  expect([done, path]).toEqual([['print'], '/'])
+  await find('new ord')
+  expect(path).toBe('/orders?status=new')
+})
+
+test('a question that waits for an answer keeps the quick search closed', async () => {
+  const Ask = () => {
+    const confirm = useConfirm()
+    return <button onClick={() => void confirm({ title: 'Delete?', description: 'For good.' })}>Delete</button>
+  }
+  const host = await app(<Ask />)
+  await click(named(/^Delete/, host))
+  await until(() => document.querySelector('[role="alertdialog"]'), 'the question')
+  await hotkey()
+  expect(palette()).toBeNull()
 })
 
 test('the frame speaks the language of the config', async () => {

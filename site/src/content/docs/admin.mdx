@@ -12,6 +12,8 @@ Gói `@homielab/vui-admin` là phần khung mà trang quản trị nào cũng ph
 
 Gói còn mới, nên API có thể đổi giữa các bản 0.x; [Có gì mới](/changelog/) ghi lại mỗi lần đổi. Muốn giữ mã nguồn của khung để tự sửa, hãy chép block `app-shell` trong [Màn hình ứng dụng](/app-screens/).
 
+Muốn có sẵn một app chạy được để sửa dần, lấy dự án mẫu [Admin](/examples/#admin).
+
 ## Cài đặt
 
 <Steps>
@@ -65,6 +67,7 @@ export const config: AdminConfig = {
 | `logo` | Hình trước tên, chỉ để trang trí nên trình đọc màn hình bỏ qua |
 | `homeHref` | Nơi tên ứng dụng dẫn tới, mặc định `/` |
 | `menu` | Các nhóm mục. Nhóm có thể có `label`; mục có `href`, `label`, `icon`, `badge` |
+| `commands` | Lệnh của riêng bạn trong ô [tìm nhanh](#tìm-nhanh) |
 | `locale` | `vi` (mặc định) hoặc `en`, cho khung và mọi component bên trong. Đặt `lang` của thẻ `<html>` cho khớp |
 | `router` | Cách khung nói chuyện với router của bạn |
 | `auth` | Ai được vào, xem [Đăng nhập](#đăng-nhập). Không có thì ai cũng thấy khung |
@@ -100,7 +103,20 @@ export const Route = createRootRoute({
 - **Bàn phím**: lần Tab đầu tiên hiện link "Tới nội dung chính" ([Skip link](/components/skip-link/)), bỏ qua thanh trên và menu. Khung có sẵn link này, bạn không thêm cái thứ hai.
 - **Mất mạng**: khung báo ở trên nội dung và giữ nguyên trang đang mở.
 
-`AdminShell` có hai chỗ để đặt phần của bạn trên thanh trên: `actions` (tìm kiếm, link trợ giúp) và `userMenu`, thay cho menu người dùng có sẵn. Mỗi trang tự có một thẻ `<h1>`.
+`AdminShell` có hai chỗ để đặt phần của bạn trên thanh trên: `actions` (ví dụ link trợ giúp) và `userMenu`, thay cho menu người dùng có sẵn. Mỗi trang tự có một thẻ `<h1>`.
+
+### Tìm nhanh
+
+Ctrl+K (⌘K trên máy Mac) hoặc nút kính lúp ở thanh trên mở ô tìm nhanh: gõ vài chữ, không cần dấu, rồi nhấn Enter để tới một mục trong menu. Gõ tên nhóm thì ra mọi mục trong nhóm đó. Thêm lệnh của bạn bằng `commands` trong config:
+
+```tsx
+commands: [
+  { label: 'Đơn chờ xác nhận', href: '/orders?status=new' },
+  { label: 'In nhãn gửi hàng', keywords: ['giấy', 'máy in'], icon: <PrinterIcon size={16} />, onSelect: () => window.print() }
+]
+```
+
+Mỗi lệnh có `href` (đường dẫn trong app hoặc địa chỉ đầy đủ) hoặc `onSelect`. `keywords` là những từ khác cũng tìm ra lệnh, `group` là tên nhóm, mặc định "Lệnh". Ô tìm nhanh không mở khi đang có câu hỏi xác nhận trên màn hình.
 
 ### Breadcrumb
 
@@ -175,7 +191,7 @@ export const auth = passwordAuth({
 | `POST /api/login` | Nhận `{ username, password }`, đặt cookie phiên `HttpOnly; Secure; SameSite=Lax`. Sai thì trả 401, thử quá nhiều lần thì trả 429 |
 | `POST /api/logout` | Xoá phiên và cookie |
 
-Thêm `remember: true` để có ô "Ghi nhớ đăng nhập trên máy này" (server nhận thêm `remember`), `forgotHref` để có link "Quên mật khẩu?". Đăng nhập hay đăng xuất xong, trang tải lại để không còn dữ liệu của người trước.
+Thêm `remember: true` để có ô "Ghi nhớ đăng nhập trên máy này" (server nhận thêm `remember`), `forgotHref` để có link "Quên mật khẩu?", `description` để đổi dòng chữ dưới tiêu đề (mặc định là tên ứng dụng). Đăng nhập hay đăng xuất xong, trang tải lại để không còn dữ liệu của người trước.
 
 ### Adapter của riêng bạn
 
