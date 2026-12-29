@@ -6,6 +6,7 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ### Fixed
 
+- Drawer: the buttons in `.vui-drawer-actions` (`DrawerActions`) stay in view at the bottom while long content scrolls behind them, with a hairline above. A field reached with Tab is never hidden behind them. In very short windows they scroll with the content.
 - The examples in the editor hints of `DialogTrigger`, `AlertDialogTrigger`, `DrawerTrigger`, `PopoverTrigger`, `DropdownMenuTrigger` and `CommandTrigger`, and the `CommandTrigger` example in the docs and the AI skill, now pass type-checking when copied.
 
 ## 0.16.0 - 2026-12-29

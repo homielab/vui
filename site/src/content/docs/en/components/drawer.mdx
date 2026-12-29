@@ -37,7 +37,7 @@ Live (a sheet from the bottom):
 | `right`, `left` | A fixed edge, whatever the text direction |
 
 - **Content**: at most 26rem wide; long content scrolls inside.
-- **Confirming button** (Apply, Save): put it in the footer, `.vui-drawer-actions`. With long content it scrolls along.
+- **Confirming button** (Apply, Save): put it in the footer, `.vui-drawer-actions`. Long content scrolls behind it and the button stays in view; in a very short window (a phone on its side) it scrolls along.
 - **Title and close button**: use Dialog's classes, `.vui-dialog-title` and `.vui-dialog-close`.
 - **Works like Dialog**: focus stays inside, Esc closes, the page behind does not scroll. Add `closedby="any"` to close it on a click on the backdrop too.
 

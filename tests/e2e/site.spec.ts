@@ -355,6 +355,40 @@ for (const theme of ['light', 'dark'] as const) {
   }
 }
 
+// Long content: the buttons at the bottom stay in view, and never cover the field in use
+for (const [side, height] of [['end', 700], ['bottom', 700], ['end', 340]] as const) {
+  test(`drawer buttons stay in view over long content (${side}, ${height}px tall)`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height })
+    await page.goto('/components/drawer/')
+    await page.evaluate((side) => {
+      const drawer = document.querySelector<HTMLDialogElement>('dialog.vui-drawer')!
+      drawer.dataset.side = side
+      const field = drawer.querySelector('.vui-check')!
+      for (let i = 0; i < 30; i++) field.after(field.cloneNode(true))
+      drawer.showModal()
+    }, side)
+    const drawer = page.locator('dialog.vui-drawer[open]')
+    const button = drawer.locator('.vui-drawer-actions .vui-btn')
+    if (height < 384) {
+      // No room to spare: the buttons scroll with the content
+      await expect(button).not.toBeInViewport()
+      await drawer.evaluate((el) => el.scrollTo(0, el.scrollHeight))
+      await expect(button).toBeInViewport({ ratio: 1 })
+      return
+    }
+    await expect(button).toBeInViewport({ ratio: 1 })
+    const fields = drawer.locator('input')
+    await fields.first().focus()
+    for (let i = 1; i < (await fields.count()); i++) {
+      await page.keyboard.press('Tab')
+      const gap = await drawer.evaluate((el) => el.querySelector('.vui-drawer-actions')!.getBoundingClientRect().top - document.activeElement!.getBoundingClientRect().bottom)
+      expect(gap, `field ${i + 1}`).toBeGreaterThan(0)
+    }
+    await drawer.evaluate((el) => el.scrollTo(0, el.scrollHeight))
+    await expect(button).toBeInViewport({ ratio: 1 })
+  })
+}
+
 test('closed dialogs, drawers and popovers stay hidden until opened', async ({ page }) => {
   for (const path of ['/components/dialog/', '/components/drawer/', '/components/popover/']) {
     await page.goto(path)

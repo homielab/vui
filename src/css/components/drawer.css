@@ -111,8 +111,29 @@
     flex-wrap: wrap;
     justify-content: flex-end;
     gap: var(--vui-space-2);
-    margin-block-start: auto;
-    padding-block-start: var(--vui-space-4);
+    /* Stays at the bottom edge while the content scrolls under it. Browsers measure a sticky
+       inset from inside the drawer's padding, so it reaches back over that padding. */
+    position: sticky;
+    inset-block-end: calc(var(--vui-space-5) * -1);
+    margin-block: auto calc(var(--vui-space-5) * -1);
+    margin-inline: calc(var(--vui-space-5) * -1);
+    padding-block: var(--vui-space-4) var(--vui-space-5);
+    padding-inline: var(--vui-space-5);
+    border-block-start: 1px solid var(--vui-color-border-default);
+    background: var(--vui-color-bg-raised);
+  }
+  /* A field reached with Tab scrolls clear of the buttons, also when they wrap to two rows */
+  .vui-drawer:has(.vui-drawer-actions) {
+    scroll-padding-block-end: 9rem;
+  }
+  /* Very short windows (a phone on its side, high zoom) need the room for the content */
+  @media (max-height: 24rem) {
+    .vui-drawer-actions {
+      position: static;
+    }
+    .vui-drawer:has(.vui-drawer-actions) {
+      scroll-padding-block-end: 0;
+    }
   }
 
   /* Opening and closing: slides in from its edge and back out. Native <dialog>:
