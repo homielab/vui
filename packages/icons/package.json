@@ -1,7 +1,7 @@
 {
   "name": "@homielab/vui-icons",
   "version": "0.14.0",
-  "description": "398 line icons for React and as SVG files, from Vietnam UI. Same names as lucide-react, one stroke, no CSS needed.",
+  "description": "422 line icons for React and as SVG files, from Vietnam UI: 398 for interfaces, named as in lucide-react, and 24 of Vietnamese life. One stroke, no CSS needed.",
   "license": "MIT",
   "author": "HomieLab (https://homielab.com)",
   "homepage": "https://vui.homielab.com/en/components/icon/",

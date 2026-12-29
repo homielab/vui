@@ -6,7 +6,7 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ### Added
 
-- `@homielab/vui-icons`, the interface icons as a package of their own: React components and SVG files, with no other part of Vietnam UI to install and no CSS. Code written for `lucide-react` keeps its icon names; change the import.
+- `@homielab/vui-icons`, the 398 interface icons and the 24 Vietnamese life icons as a package of their own: React components and SVG files, with no other part of Vietnam UI to install and no CSS. Code written for `lucide-react` keeps its icon names; change the import.
 - 179 more interface icons, 398 in all: files and folders, sorting, shopping and money, health, weather, transport, developer tools. The Icon page lists the Lucide names that differ here.
 
 ## 0.14.0 - 2026-12-29

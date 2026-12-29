@@ -50,6 +50,19 @@ The others keep a detail or two of their own: bánh chưng bulges between its st
 
 Each icon is a file in the `@homielab/vui` package: `@homielab/vui/icons/non-la.svg`. Paste its content into the page and add the class `vui-vn-icon`, so it follows the text colour. In an `<img>` it is always black, hard to see on a dark background.
 
+## A package of their own, for apps without vui
+
+Install `@homielab/vui-icons`: each icon is a component named in Vietnamese without marks, with no CSS to load:
+
+```tsx
+import { BatPho, ChuaMotCot } from '@homielab/vui-icons'
+
+<BatPho />
+<ChuaMotCot size={48} label='One Pillar Pagoda' />
+```
+
+The [interface icons](/en/components/icon/) are in it too.
+
 ## React
 
 ```tsx

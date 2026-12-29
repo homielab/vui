@@ -10,7 +10,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const root = fileURLToPath(new URL('../..', import.meta.url))
 const json = async (file) => JSON.parse(await readFile(path.join(root, file), 'utf8'))
-const names = (await readdir(path.join(root, 'src/icons/ui'))).map((f) => f.replace('.svg', ''))
+const svgNames = async (folder) => (await readdir(path.join(root, folder))).filter((f) => f.endsWith('.svg')).map((f) => f.replace('.svg', ''))
+// Interface icons and Vietnamese life icons share one set of names
+const names = [...(await svgNames('src/icons/ui')), ...(await svgNames('src/icons'))]
 let dir
 let installed
 let icons
@@ -37,6 +39,7 @@ test('it is released at the version of @homielab/vui', async () => {
 test('every icon has a component, a type and an SVG file; every other name leads to its icon', async () => {
   const types = await readFile(path.join(installed, 'dist/index.d.ts'), 'utf8')
   const svgs = await readdir(path.join(installed, 'dist/svg'))
+  assert.equal(new Set(names).size, names.length, 'an interface icon and a life icon share a name')
   assert.deepEqual(svgs.map((f) => f.replace('.svg', '')).sort(), [...names].sort())
   for (const name of names) {
     assert.equal(typeof icons[`${pascal(name)}Icon`], 'function', name)

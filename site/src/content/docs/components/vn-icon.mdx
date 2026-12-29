@@ -50,6 +50,19 @@ Các icon khác cũng giữ một hai chi tiết riêng: bánh chưng phồng ra
 
 Mỗi icon là một file trong gói `@homielab/vui`: `@homielab/vui/icons/non-la.svg`. Chèn nội dung file vào trang và thêm class `vui-vn-icon` để icon đổi màu theo chữ. Đặt trong thẻ `<img>` thì icon luôn màu đen, khó thấy trên nền tối.
 
+## Gói riêng cho app không dùng vui
+
+Cài `@homielab/vui-icons`, mỗi icon là một component tên Việt không dấu, không cần CSS:
+
+```tsx
+import { BatPho, ChuaMotCot } from '@homielab/vui-icons'
+
+<BatPho />
+<ChuaMotCot size={48} label='Chùa Một Cột' />
+```
+
+Gói có cả [icon giao diện](/components/icon/).
+
 ## React
 
 ```tsx

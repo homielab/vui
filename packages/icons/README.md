@@ -1,18 +1,19 @@
 # @homielab/vui-icons
 
-398 line icons from [Vietnam UI](https://vui.homielab.com/en/), for React and as SVG files. One stroke, the colour of the text, no CSS to load. The rest of Vietnam UI is not needed.
+422 line icons from [Vietnam UI](https://vui.homielab.com/en/), for React and as SVG files: 398 for interfaces, and 24 of Vietnamese life that other sets do not have, such as the conical hat, a bowl of phở and the One Pillar Pagoda. One stroke, the colour of the text, no CSS to load. The rest of Vietnam UI is not needed.
 
-[Browse and search the icons](https://vui.homielab.com/en/components/icon/)
+Browse and search: [interface icons](https://vui.homielab.com/en/components/icon/), [Vietnamese life icons](https://vui.homielab.com/en/components/vn-icon/)
 
 ```sh
 bun add @homielab/vui-icons
 ```
 
 ```tsx
-import { Search, Trash2 } from '@homielab/vui-icons'
+import { BatPho, Search, Trash2 } from '@homielab/vui-icons'
 
 <Search />
 <Trash2 size={16} />
+<BatPho size={32} label='Phở' />
 <Search className='size-5 text-red-700' label='Search' />
 ```
 
@@ -29,11 +30,17 @@ Any `<svg>` attribute, and:
 | `strokeWidth` | by size | 1.5 to 2: small icons get a heavier line. |
 | `label` | | The name for screen readers. Without it the icon is hidden from them. |
 
+## Vietnamese life icons
+
+Named in Vietnamese without marks; your editor shows the English name.
+
+`HoaMai` (mai blossom), `HoaDao` (peach blossom), `BanhChung` (bánh chưng), `DenLong` (silk lantern), `DenOngSao` (star lantern), `LiXi` (lì xì envelope), `MamNguQua` (five-fruit tray), `PhaoGiay` (confetti popper), `NonLa` (conical hat), `XeMay` (motorbike), `XichLo` (cyclo), `GanhHangRong` (street vendor’s load), `Ghe` (Mekong boat), `QuatGiay` (paper fan), `AmTra` (teapot), `BatPho` (bowl of phở), `BanhMi` (bánh mì), `CaPhePhin` (phin coffee), `MaiDinh` (communal house roof), `CongLang` (village gate), `ChuaMotCot` (One Pillar Pagoda), `CauTre` (bamboo bridge), `RuongBacThang` (rice terraces), `GiengLang` (village well).
+
 ## Coming from lucide-react
 
 Change `'lucide-react'` to `'@homielab/vui-icons'`. Every icon has its Lucide names, with and without `Icon`, old names too (`Home`, `Trash`, `HelpCircle`), and the types `LucideIcon` and `LucideProps` are here. What differs:
 
-- This set has 398 icons, chosen for apps. An icon that is missing is a type error.
+- There are 398 interface icons, chosen for apps. An icon that is missing is a type error.
 - Near twins share one drawing: `UserRound` is `User`, `CircleCheckBig` is `CircleCheck`.
 - The line is lighter by default (Lucide: 2). Set `strokeWidth={2}` to keep it.
 - There is no `absoluteStrokeWidth` and no `lucide` class.
