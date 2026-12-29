@@ -4,6 +4,8 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
+## 0.16.0 - 2026-12-29
+
 ### Added
 
 - `@homielab/vui-admin`: the frame of an admin app, ready to import. Give it your menu and your router; it brings the sidebar, top bar, breadcrumb, light and dark themes, and error pages. Sign-in works with Cloudflare Access, a password or your own provider, and an API client and a Worker proxy come with it. So do the parts pages are made of: a data table with search, filters and pages from any API, a side sheet for one record, a question that can ask for a reason, status badges, live figures, and numbers and dates written in Vietnamese or English. Ctrl+K searches the menu and runs commands of your own.
