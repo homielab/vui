@@ -45,7 +45,7 @@ bun run site:deploy  # astro build, then cf deploy ./dist
 | A React component | `registry/vui/**`, `registry/registry.json` | `bun run typecheck && bun run lint && bun run build:registry && bun run test:ui` |
 | A motif | `src/patterns/*.svg` | `bun run build` |
 | A Vietnamese life icon | `src/icons/<name>.svg` (24 × 24, one `<path>`, no `transform`), its names and story in `site/src/data/vn-icons.ts` | `bun run build:all`, then look at it at 16px |
-| An interface icon | `src/icons/ui/<name>.svg` (named as in Lucide, 24 × 24, one `<path>`, no `transform`, your own drawing; curve only what is curved in real life), its words in `site/src/data/ui-icons.ts` | `bun run build:all`, then look at it at 16px |
+| An interface icon | `src/icons/ui/<name>.svg` (named as in Lucide, 24 × 24, one `<path>`, no `transform`, your own drawing; curve only what is curved in real life), its words in `site/src/data/ui-icons.ts`, other names people import it by in `src/icons/ui-aliases.json` | `bun run build:all`, then look at it at 16px |
 | The lotus | `src/lotus/lotus.mjs` | `bun run build:all` |
 | Editor and terminal colours | `src/themes/themes.mjs` | `bun run build:themes && bun run test` |
 | Docs | `site/src/content/docs/` (Vietnamese at the root, English in `en/`) | `bun run site:dev` |

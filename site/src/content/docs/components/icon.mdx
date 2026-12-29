@@ -20,6 +20,23 @@ Một giao diện cần nhiều icon cho những việc rất thường: tìm, s
 
 Kính lúp, thùng rác, lịch hay bút chì thì vẽ như ngoài đời: cán thẳng, nắp phẳng. Bẻ cong chúng cho "có nét Việt" chỉ làm người dùng khó nhận ra.
 
+## Gói riêng cho app không dùng vui
+
+Chỉ cần icon thì cài `@homielab/vui-icons`: component React và file SVG, không cần CSS, không cần phần còn lại của Vietnam UI.
+
+```sh
+bun add @homielab/vui-icons
+```
+
+```tsx
+import { Search, Trash2 } from '@homielab/vui-icons'
+
+<Search />
+<Trash2 size={16} />
+```
+
+Đang dùng `lucide-react` thì đổi `'lucide-react'` thành `'@homielab/vui-icons'`: gói có đủ tên của Lucide cho từng icon, có hay không có đuôi `Icon`, cả tên cũ như `Home` hay `Trash`, và kiểu `LucideIcon`, `LucideProps`. Cỡ mặc định 24px; nét mảnh hơn Lucide, muốn giữ như cũ thì đặt `strokeWidth={2}`.
+
 ## Trong giao diện
 
 <Preview code={`<div style="display:flex;flex-wrap:wrap;gap:var(--vui-space-4);align-items:center">
@@ -51,7 +68,7 @@ import { DownloadIcon, SearchIcon } from '@/components/ui/icons'
 
 Mỗi icon là một component riêng, nên trang chỉ tải những icon nó import.
 
-Đang dùng `lucide-react`? Tên giống nhau, chỉ cần đổi nơi import. Nếu code dùng tên không có đuôi `Icon` thì thêm `as`:
+Đang dùng `lucide-react` và muốn giữ icon trong code của dự án? Tên giống nhau, chỉ cần đổi nơi import. Nếu code dùng tên không có đuôi `Icon` thì thêm `as`:
 
 ```tsx
 import { SearchIcon as Search, Trash2Icon as Trash2 } from '@/components/ui/icons'

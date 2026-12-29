@@ -20,6 +20,23 @@ Where the shape curves anyway. The roof of the house sags and turns up at both e
 
 A magnifying glass, a bin, a calendar and a pencil are drawn as they are: a straight handle, a flat lid. Bending them to look Vietnamese would only make them harder to recognise.
 
+## A package of their own, for apps without vui
+
+For the icons alone, install `@homielab/vui-icons`: React components and SVG files, with no CSS and no other part of Vietnam UI.
+
+```sh
+bun add @homielab/vui-icons
+```
+
+```tsx
+import { Search, Trash2 } from '@homielab/vui-icons'
+
+<Search />
+<Trash2 size={16} />
+```
+
+Coming from `lucide-react`, change `'lucide-react'` to `'@homielab/vui-icons'`: each icon has its Lucide names, with and without `Icon`, old ones such as `Home` and `Trash` too, and the types `LucideIcon` and `LucideProps` are there. The default size is 24px; the line is lighter than Lucide's, so set `strokeWidth={2}` to keep it.
+
 ## In an interface
 
 <Preview code={`<div style="display:flex;flex-wrap:wrap;gap:var(--vui-space-4);align-items:center">
@@ -51,7 +68,7 @@ import { DownloadIcon, SearchIcon } from '@/components/ui/icons'
 
 Each icon is a component of its own, so a page loads only the icons it imports.
 
-Coming from `lucide-react`? The names are the same, so only the import changes. If your code uses the names without `Icon`, add `as`:
+Coming from `lucide-react`, with the icons kept in your own code? The names are the same, so only the import changes. If your code uses the names without `Icon`, add `as`:
 
 ```tsx
 import { SearchIcon as Search, Trash2Icon as Trash2 } from '@/components/ui/icons'
