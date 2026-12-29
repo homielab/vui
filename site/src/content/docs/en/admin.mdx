@@ -1,0 +1,151 @@
+---
+title: "Admin"
+description: "A ready-made frame for React admin apps: sidebar, top bar, breadcrumb, light and dark themes, error pages. You write the menu and the pages."
+---
+
+import { Steps } from '@astrojs/starlight/components'
+
+The package `@homielab/vui-admin` is the part every admin app needs: the sidebar, the top bar, the breadcrumb, the theme switch, the error pages. You describe the menu and write the pages inside. The frame is built from the Vietnam UI [React components](/en/react/) and needs React 19 or later.
+
+The package is new, so its API may change between 0.x versions; [What's new](/en/changelog/) lists each change. To own and edit the source of a frame, copy the `app-shell` block from [App screens](/en/app-screens/).
+
+## Install
+
+<Steps>
+
+1. Install the three packages, at the same version:
+
+   ```sh
+   npm install @homielab/vui-admin @homielab/vui-react @homielab/vui
+   ```
+
+2. Load the CSS once. The file holds the tokens, the components, the motifs and the two fonts, Vietnam UI Sans and Alegreya:
+
+   ```ts title="src/main.tsx"
+   import '@homielab/vui-admin/styles.css'
+   ```
+
+   With Tailwind CSS, load the parts yourself in the layer order shown in [Installation](/en/getting-started/), not this file.
+
+3. Put the script from [Light and dark](/en/theming/) in the `<head>` of `index.html`, so the wrong theme never flashes on load.
+
+</Steps>
+
+## Config
+
+```tsx title="src/admin.config.tsx"
+import type { AdminConfig } from '@homielab/vui-admin'
+import { tanstackRouter } from '@homielab/vui-admin/tanstack-router'
+import { FileTextIcon, HouseIcon, UsersIcon } from '@homielab/vui-react/icons'
+
+export const config: AdminConfig = {
+  name: 'Village shop',
+  logo: <img src='/logo.svg' alt='' width={28} height={28} />,
+  locale: 'en',
+  router: tanstackRouter,
+  menu: [
+    { items: [{ href: '/', label: 'Overview', icon: <HouseIcon size={16} /> }] },
+    {
+      label: 'Sales',
+      items: [
+        { href: '/orders', label: 'Orders', icon: <FileTextIcon size={16} />, badge: { count: 3, label: '3 orders to confirm' } },
+        { href: '/customers', label: 'Customers', icon: <UsersIcon size={16} /> }
+      ]
+    }
+  ]
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `name` | The app's name, in the top bar and at the top of the drawer |
+| `logo` | A picture before the name; decoration, so screen readers skip it |
+| `homeHref` | Where the name leads, `/` by default |
+| `menu` | Groups of items. A group may have a `label`; an item has `href`, `label`, `icon`, `badge` |
+| `locale` | `vi` (default) or `en`, for the frame and every component inside. Set the `lang` of `<html>` to match |
+| `router` | How the frame talks to your router |
+
+- `badge` needs a `label`: screen readers read it in place of the number. Nothing shows at 0.
+- An item whose `href` is a full address (`https://…`) is a plain link, outside the router.
+- The config may change while the app runs, for example to update a count in the menu: build the new object in a component and pass it to `AdminProvider`.
+
+## The frame
+
+Put it in the root route, inside the router:
+
+```tsx title="src/routes/__root.tsx"
+import { AdminProvider, AdminShell } from '@homielab/vui-admin'
+import { createRootRoute, Outlet } from '@tanstack/react-router'
+
+import { config } from '../admin.config'
+
+export const Route = createRootRoute({
+  component: () => (
+    <AdminProvider config={config}>
+      <AdminShell>
+        <Outlet />
+      </AdminShell>
+    </AdminProvider>
+  )
+})
+```
+
+- **Where you are**: the menu marks the item that matches the path. On `/orders/1042` it marks `/orders`; when several match, the longest wins. The item `/` matches only itself.
+- **The sidebar** folds to a column of icons and remembers it. When the frame is narrower than 36rem, the menu button opens a drawer instead.
+- **Theme**: light, dark or as the system, remembered.
+- **Offline**: the frame says so above the content and leaves the open page as it is.
+
+`AdminShell` has two places for your own parts in the top bar: `userMenu` (who is signed in, signing out) and `actions` (search, a help link). Each page has its own `<h1>`.
+
+### Breadcrumb
+
+The breadcrumb is the group, the menu item, then what the page adds:
+
+```tsx
+import { useBreadcrumb } from '@homielab/vui-admin'
+
+function OrderPage() {
+  useBreadcrumb([{ label: 'Order 1042' }])
+  return <h1>Order 1042</h1>
+}
+```
+
+With only one entry it stays hidden, since it would repeat the page's title.
+
+## Error, not-found and offline pages
+
+```tsx title="src/main.tsx"
+import { NotFoundPage } from '@homielab/vui-admin'
+import { RouteErrorPage } from '@homielab/vui-admin/tanstack-router'
+
+const router = createRouter({
+  routeTree,
+  defaultErrorComponent: RouteErrorPage,
+  defaultNotFoundComponent: () => <NotFoundPage />
+})
+```
+
+- `RouteErrorPage` shows the error of a route; "Try again" also runs its loader again. If the error came while offline, the page says you are offline and tries again by itself once the connection is back.
+- `NotFoundPage` takes `title`, `description` and `actions`, so it also serves for a record that was deleted.
+- An error while rendering a page replaces only the content; the menu keeps working.
+- `ErrorPage`, `OfflinePage` and `AdminErrorBoundary` are the separate parts, for use with another router.
+
+## Another router
+
+The package comes with an adapter for TanStack Router. For another router, write an object with three members, once, outside any component. With React Router, for example:
+
+```tsx
+import type { AdminRouter } from '@homielab/vui-admin'
+import { Link, useLocation, useNavigate } from 'react-router'
+
+export const reactRouter: AdminRouter = {
+  Link: ({ href, ...props }) => <Link to={href} {...props} />,
+  usePathname: () => useLocation().pathname,
+  useNavigate: () => {
+    const navigate = useNavigate()
+    return (href) => void navigate(href)
+  }
+}
+```
+
+`Link` must pass its other props (`ref` included) to the `<a>`. `usePathname` returns the path without the query, the hash or the base path.

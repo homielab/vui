@@ -115,7 +115,7 @@ vui/
 │   ├── lotus/         hình học hoa sen
 │   └── themes/        ánh xạ màu cho editor và terminal
 ├── registry/          component React (nguồn của registry shadcn và gói npm)
-├── packages/          gói npm vui-react (component React) và vui-icons (icon)
+├── packages/          gói npm vui-react (component React), vui-admin (khung trang quản trị) và vui-icons (icon)
 ├── examples/          dự án mẫu chạy ngay: Vite + React, Next.js, Vue, Svelte, Astro, HTML thuần
 ├── site/              trang tài liệu (Astro Starlight, vi + en)
 ├── themes/            extension VS Code, theme Zed và terminal (sinh tự động)

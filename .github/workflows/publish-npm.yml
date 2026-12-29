@@ -1,7 +1,7 @@
 name: Publish npm package
 
-# Every release tag (v*) publishes @homielab/vui, @homielab/vui-icons (packages/icons) and
-# @homielab/vui-react (packages/react) at the version in package.json, so npm and the
+# Every release tag (v*) publishes @homielab/vui, @homielab/vui-icons (packages/icons),
+# @homielab/vui-react (packages/react) and @homielab/vui-admin (packages/admin) at the version in package.json, so npm and the
 # registry on the docs move together. Trusted publishing (OIDC,
 # no token, no 2FA prompt): npm trusts this file name (publish-npm.yml) in
 # homielab/vui and the `npm` environment, which only release tags (v*) may use.
@@ -44,7 +44,7 @@ jobs:
             echo "::error::tag ${GITHUB_REF_NAME} does not match package.json ${version}"
             exit 1
           fi
-          for name in vui vui-icons vui-react; do
+          for name in vui vui-icons vui-react vui-admin; do
             if [ "$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "https://registry.npmjs.org/@homielab/${name}/${version}")" = 200 ]; then
               echo "::notice::npm already has @homielab/${name} ${version}"
               echo "${name}=false" >> "$GITHUB_OUTPUT"
@@ -52,8 +52,8 @@ jobs:
               echo "${name}=true" >> "$GITHUB_OUTPUT"
             fi
           done
-      # vui and vui-react are built from the devDependencies; vui-icons needs none
-      - if: steps.check.outputs.vui == 'true' || steps.check.outputs.vui-react == 'true'
+      # vui, vui-react and vui-admin are built from the devDependencies; vui-icons needs none
+      - if: steps.check.outputs.vui == 'true' || steps.check.outputs.vui-react == 'true' || steps.check.outputs.vui-admin == 'true'
         run: bun install --frozen-lockfile
       - if: steps.check.outputs.vui == 'true'
         name: Publish @homielab/vui
@@ -65,4 +65,8 @@ jobs:
       - if: steps.check.outputs.vui-react == 'true'
         name: Publish @homielab/vui-react
         working-directory: packages/react
+        run: npm publish --access public
+      - if: steps.check.outputs.vui-admin == 'true'
+        name: Publish @homielab/vui-admin
+        working-directory: packages/admin
         run: npm publish --access public

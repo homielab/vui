@@ -2024,9 +2024,9 @@
     },
     {
      "name": "headingLevel",
-     "type": "2 | 3 | 4",
+     "type": "1 | 2 | 3 | 4",
      "required": false,
-     "description": "Heading level of the title.",
+     "description": "Heading level of the title. 1 when it is the whole page.",
      "default": "3"
     }
    ],

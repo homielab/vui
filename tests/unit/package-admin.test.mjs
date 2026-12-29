@@ -1,0 +1,98 @@
+// @homielab/vui-admin as people install it: packed as for npm, unpacked beside its peers in a
+// node_modules folder, then type-checked and bundled in an app of two pages. Needs dist/,
+// packages/react/dist/ and packages/admin/dist/ built (bun run build:all).
+import assert from 'node:assert/strict'
+import { execFile, execFileSync } from 'node:child_process'
+import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
+import { after, before, test } from 'node:test'
+import { fileURLToPath } from 'node:url'
+import { promisify } from 'node:util'
+
+const run = promisify(execFile)
+const root = fileURLToPath(new URL('../..', import.meta.url))
+const json = async (file) => JSON.parse(await readFile(path.join(root, file), 'utf8'))
+let dir
+
+before(async () => {
+  dir = await mkdtemp(path.join(tmpdir(), 'vui-admin-pack-'))
+  const modules = path.join(dir, 'node_modules')
+  for (const name of ['react', 'admin']) {
+    const installed = path.join(modules, `@homielab/vui-${name}`)
+    const tarball = path.join(dir, `${name}.tgz`)
+    await mkdir(installed, { recursive: true })
+    execFileSync('bun', ['pm', 'pack', '--ignore-scripts', '--quiet', '--filename', tarball], { cwd: path.join(root, 'packages', name) })
+    execFileSync('tar', ['-xzf', tarball, '-C', installed, '--strip-components=1'])
+  }
+  await symlink(root, path.join(modules, '@homielab/vui'))
+  for (const name of ['react', 'react-dom', '@base-ui/react', '@tanstack/react-router', '@types/react', '@types/react-dom']) {
+    await mkdir(path.dirname(path.join(modules, name)), { recursive: true })
+    await symlink(path.join(root, 'node_modules', name), path.join(modules, name))
+  }
+  await writeFile(path.join(dir, 'package.json'), '{ "type": "module" }')
+})
+
+after(() => rm(dir, { recursive: true, force: true }))
+
+const bundle = async (file) =>
+  (await run('bun', ['build', path.join(dir, file), '--external', 'react', '--external', 'react-dom', '--external', '@base-ui/react', '--external', '@tanstack/react-router'], { maxBuffer: 1e8 })).stdout
+
+test('it is released with @homielab/vui and vui-react, at their version', async () => {
+  const [{ version }, own] = await Promise.all([json('package.json'), json('packages/admin/package.json')])
+  assert.equal(own.version, version)
+  assert.equal(own.peerDependencies['@homielab/vui'], `^${version}`)
+  assert.equal(own.peerDependencies['@homielab/vui-react'], `^${version}`)
+})
+
+test('an app of two pages on TanStack Router type-checks and bundles', async () => {
+  await writeFile(
+    path.join(dir, 'app.tsx'),
+    `import { createRootRoute, createRoute, createRouter, Outlet, RouterProvider } from '@tanstack/react-router'
+import { AdminProvider, AdminShell, NotFoundPage, useBreadcrumb, type AdminConfig } from '@homielab/vui-admin'
+import { RouteErrorPage, tanstackRouter } from '@homielab/vui-admin/tanstack-router'
+import { HouseIcon } from '@homielab/vui-react/icons'
+
+const config: AdminConfig = {
+  name: 'Shop',
+  locale: 'en',
+  router: tanstackRouter,
+  menu: [{ items: [
+    { href: '/', label: 'Overview', icon: <HouseIcon size={16} /> },
+    { href: '/orders', label: 'Orders', badge: { count: 3, label: '3 to confirm' } }
+  ] }]
+}
+// @ts-expect-error the types are real: a badge needs words for screen readers
+config.menu[0].items[1].badge = { count: 3 }
+
+const root = createRootRoute({
+  component: () => <AdminProvider config={config}><AdminShell><Outlet /></AdminShell></AdminProvider>
+})
+const overview = createRoute({ getParentRoute: () => root, path: '/', component: () => <h1>Overview</h1> })
+const orders = createRoute({ getParentRoute: () => root, path: '/orders', component: function Orders() {
+  useBreadcrumb([{ label: 'New' }])
+  return <h1>Orders</h1>
+} })
+const router = createRouter({
+  routeTree: root.addChildren([overview, orders]),
+  defaultErrorComponent: RouteErrorPage,
+  defaultNotFoundComponent: () => <NotFoundPage />
+})
+export const App = () => <RouterProvider router={router} />
+`
+  )
+  const compiler = { target: 'ES2022', lib: ['ES2022', 'DOM', 'DOM.Iterable'], module: 'ESNext', moduleResolution: 'Bundler', jsx: 'react-jsx', strict: true, noEmit: true, skipLibCheck: true, types: [] }
+  await writeFile(path.join(dir, 'tsconfig.json'), JSON.stringify({ compilerOptions: compiler, files: ['app.tsx'] }))
+  const [, code] = await Promise.all([
+    run(path.join(root, 'node_modules/.bin/tsc'), ['-p', dir]).catch((error) => assert.fail(error.stdout || error.message)),
+    bundle('app.tsx')
+  ])
+  assert.match(code, /vui-nav-menu/)
+})
+
+test('the frame itself brings in no router', async () => {
+  await writeFile(path.join(dir, 'core.ts'), `export * from '@homielab/vui-admin'\n`)
+  const code = await bundle('core.ts')
+  assert.match(code, /vui-nav-menu/)
+  assert.doesNotMatch(code, /tanstack/)
+})

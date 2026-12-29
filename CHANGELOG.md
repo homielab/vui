@@ -4,6 +4,10 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
+### Added
+
+- `@homielab/vui-admin`: the frame of an admin app, ready to import. Give it your menu and your router; it brings the sidebar, top bar, breadcrumb, light and dark themes, and error pages.
+
 ## 0.15.0 - 2026-12-29
 
 ### Added

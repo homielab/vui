@@ -1,0 +1,54 @@
+# @homielab/vui-admin
+
+The frame of an admin app in [Vietnam UI](https://vui.homielab.com/en/): a sidebar that folds to icons, a drawer on phones, the top bar, a breadcrumb, light and dark themes, error, not-found and offline pages. You write the menu and the pages.
+
+Guide: [vui.homielab.com/en/admin](https://vui.homielab.com/en/admin/)
+
+## Install
+
+Needs React 19 or later.
+
+```sh
+bun add @homielab/vui-admin @homielab/vui-react @homielab/vui
+```
+
+```ts
+import '@homielab/vui-admin/styles.css'
+```
+
+## Use
+
+With TanStack Router, in the root route:
+
+```tsx
+import { AdminProvider, AdminShell, type AdminConfig } from '@homielab/vui-admin'
+import { tanstackRouter } from '@homielab/vui-admin/tanstack-router'
+import { FileTextIcon, HouseIcon } from '@homielab/vui-react/icons'
+import { createRootRoute, Outlet } from '@tanstack/react-router'
+
+const config: AdminConfig = {
+  name: 'Village shop',
+  locale: 'en',
+  router: tanstackRouter,
+  menu: [
+    { items: [{ href: '/', label: 'Overview', icon: <HouseIcon size={16} /> }] },
+    { label: 'Sales', items: [{ href: '/orders', label: 'Orders', icon: <FileTextIcon size={16} /> }] }
+  ]
+}
+
+export const Route = createRootRoute({
+  component: () => (
+    <AdminProvider config={config}>
+      <AdminShell>
+        <Outlet />
+      </AdminShell>
+    </AdminProvider>
+  )
+})
+```
+
+Another router needs an object of three members: see the guide.
+
+Keep `@homielab/vui-admin`, `@homielab/vui-react` and `@homielab/vui` at the same version. While they are 0.x, a minor version may change the API.
+
+MIT

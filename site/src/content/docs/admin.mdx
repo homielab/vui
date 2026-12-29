@@ -1,0 +1,154 @@
+---
+title: "Admin"
+description: "Khung trang quản trị dựng sẵn cho React: sidebar, thanh trên, breadcrumb, giao diện sáng tối, trang lỗi. Bạn chỉ viết menu và các trang."
+head:
+  - tag: title
+    content: "Admin: khung trang quản trị cho React | Vietnam UI"
+---
+
+import { Steps } from '@astrojs/starlight/components'
+
+Gói `@homielab/vui-admin` là phần khung mà trang quản trị nào cũng phải có: sidebar, thanh trên, breadcrumb, đổi giao diện, trang lỗi. Bạn khai báo menu và viết các trang bên trong. Khung dựng từ [component React](/react/) của Vietnam UI, cần React 19 trở lên.
+
+Gói còn mới, nên API có thể đổi giữa các bản 0.x; [Có gì mới](/changelog/) ghi lại mỗi lần đổi. Muốn giữ mã nguồn của khung để tự sửa, hãy chép block `app-shell` trong [Màn hình ứng dụng](/app-screens/).
+
+## Cài đặt
+
+<Steps>
+
+1. Cài ba gói, cùng một phiên bản:
+
+   ```sh
+   npm install @homielab/vui-admin @homielab/vui-react @homielab/vui
+   ```
+
+2. Nạp CSS một lần. File này gồm token, component, họa tiết và hai font Vietnam UI Sans, Alegreya:
+
+   ```ts title="src/main.tsx"
+   import '@homielab/vui-admin/styles.css'
+   ```
+
+   Dùng Tailwind CSS thì nạp từng phần theo đúng thứ tự layer như ở [Cài đặt](/getting-started/), không dùng file này.
+
+3. Đặt đoạn script ở [Sáng và tối](/theming/) vào `<head>` của `index.html`, để trang không nháy sai màu khi tải.
+
+</Steps>
+
+## Khai báo
+
+```tsx title="src/admin.config.tsx"
+import type { AdminConfig } from '@homielab/vui-admin'
+import { tanstackRouter } from '@homielab/vui-admin/tanstack-router'
+import { FileTextIcon, HouseIcon, UsersIcon } from '@homielab/vui-react/icons'
+
+export const config: AdminConfig = {
+  name: 'Hàng Quê',
+  logo: <img src='/logo.svg' alt='' width={28} height={28} />,
+  locale: 'vi',
+  router: tanstackRouter,
+  menu: [
+    { items: [{ href: '/', label: 'Tổng quan', icon: <HouseIcon size={16} /> }] },
+    {
+      label: 'Bán hàng',
+      items: [
+        { href: '/orders', label: 'Đơn hàng', icon: <FileTextIcon size={16} />, badge: { count: 3, label: '3 đơn chờ xác nhận' } },
+        { href: '/customers', label: 'Khách hàng', icon: <UsersIcon size={16} /> }
+      ]
+    }
+  ]
+}
+```
+
+| Trường | Ý nghĩa |
+| --- | --- |
+| `name` | Tên ứng dụng, ở thanh trên và đầu drawer |
+| `logo` | Hình trước tên, chỉ để trang trí nên trình đọc màn hình bỏ qua |
+| `homeHref` | Nơi tên ứng dụng dẫn tới, mặc định `/` |
+| `menu` | Các nhóm mục. Nhóm có thể có `label`; mục có `href`, `label`, `icon`, `badge` |
+| `locale` | `vi` (mặc định) hoặc `en`, cho khung và mọi component bên trong. Đặt `lang` của thẻ `<html>` cho khớp |
+| `router` | Cách khung nói chuyện với router của bạn |
+
+- `badge` cần `label`: trình đọc màn hình đọc câu này thay cho con số. Số 0 thì không hiện.
+- `href` là địa chỉ đầy đủ (`https://…`) thì mục đó là link thường, không qua router.
+- Config thay đổi được lúc chạy, ví dụ để cập nhật số trên menu: tạo object mới trong component rồi truyền vào `AdminProvider`.
+
+## Khung
+
+Đặt khung ở route gốc, bên trong router:
+
+```tsx title="src/routes/__root.tsx"
+import { AdminProvider, AdminShell } from '@homielab/vui-admin'
+import { createRootRoute, Outlet } from '@tanstack/react-router'
+
+import { config } from '../admin.config'
+
+export const Route = createRootRoute({
+  component: () => (
+    <AdminProvider config={config}>
+      <AdminShell>
+        <Outlet />
+      </AdminShell>
+    </AdminProvider>
+  )
+})
+```
+
+- **Mục đang mở**: menu đánh dấu mục khớp với đường dẫn. Ở `/orders/1042`, mục `/orders` được đánh dấu; nếu nhiều mục cùng khớp thì lấy mục dài nhất. Mục `/` chỉ khớp với chính nó.
+- **Sidebar** thu gọn thành cột icon và nhớ lựa chọn. Khi khung hẹp hơn 36rem, nút menu mở drawer thay cho sidebar.
+- **Giao diện**: sáng, tối hoặc theo hệ thống, có lưu lại.
+- **Mất mạng**: khung báo ở trên nội dung và giữ nguyên trang đang mở.
+
+`AdminShell` có hai chỗ để đặt phần của bạn trên thanh trên: `userMenu` (người đang đăng nhập, đăng xuất) và `actions` (tìm kiếm, link trợ giúp). Mỗi trang tự có một thẻ `<h1>`.
+
+### Breadcrumb
+
+Breadcrumb gồm nhóm, mục menu, rồi tới phần trang thêm vào:
+
+```tsx
+import { useBreadcrumb } from '@homielab/vui-admin'
+
+function OrderPage() {
+  useBreadcrumb([{ label: 'Đơn 1042' }])
+  return <h1>Đơn 1042</h1>
+}
+```
+
+Chỉ có một mục thì breadcrumb không hiện, vì sẽ lặp lại tiêu đề trang.
+
+## Trang lỗi, không tìm thấy, mất mạng
+
+```tsx title="src/main.tsx"
+import { NotFoundPage } from '@homielab/vui-admin'
+import { RouteErrorPage } from '@homielab/vui-admin/tanstack-router'
+
+const router = createRouter({
+  routeTree,
+  defaultErrorComponent: RouteErrorPage,
+  defaultNotFoundComponent: () => <NotFoundPage />
+})
+```
+
+- `RouteErrorPage` hiện lỗi của route; "Thử lại" chạy lại cả loader. Nếu lỗi xảy ra lúc mất mạng, trang báo mất mạng và tự thử lại khi có mạng.
+- `NotFoundPage` nhận `title`, `description`, `actions`, nên dùng được cả cho một bản ghi đã bị xoá.
+- Lỗi khi render một trang chỉ thay phần nội dung; menu vẫn dùng được.
+- `ErrorPage`, `OfflinePage`, `AdminErrorBoundary` là các phần rời, để dùng với router khác.
+
+## Router khác
+
+Gói có sẵn adapter cho TanStack Router. Với router khác, viết một object ba thành phần, khai báo một lần ở ngoài component. Ví dụ với React Router:
+
+```tsx
+import type { AdminRouter } from '@homielab/vui-admin'
+import { Link, useLocation, useNavigate } from 'react-router'
+
+export const reactRouter: AdminRouter = {
+  Link: ({ href, ...props }) => <Link to={href} {...props} />,
+  usePathname: () => useLocation().pathname,
+  useNavigate: () => {
+    const navigate = useNavigate()
+    return (href) => void navigate(href)
+  }
+}
+```
+
+`Link` phải truyền các prop còn lại (cả `ref`) xuống thẻ `<a>`. `usePathname` trả đường dẫn không kèm query, hash hay base path.

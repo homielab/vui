@@ -1,0 +1,68 @@
+{
+  "name": "@homielab/vui-admin",
+  "version": "0.15.0",
+  "description": "The frame of an admin app in Vietnam UI (vui): sidebar, top bar, breadcrumb, light and dark themes, error and offline pages. You write the menu and the pages.",
+  "license": "MIT",
+  "author": "HomieLab (https://homielab.com)",
+  "homepage": "https://vui.homielab.com/en/admin/",
+  "bugs": "https://github.com/homielab/vui/issues",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/homielab/vui.git",
+    "directory": "packages/admin"
+  },
+  "keywords": [
+    "react",
+    "admin",
+    "dashboard",
+    "design-system",
+    "ui",
+    "vietnam"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist",
+    "styles.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./tanstack-router": {
+      "types": "./dist/tanstack-router.d.ts",
+      "default": "./dist/tanstack-router.js"
+    },
+    "./styles.css": "./styles.css",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "prepack": "node ../../scripts/build-react-package.mjs && node ../../scripts/build-admin-package.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/alegreya": "^5.3.1",
+    "@homielab/vietnam-ui-sans": "^1.1.0"
+  },
+  "peerDependencies": {
+    "@homielab/vui": "^0.15.0",
+    "@homielab/vui-react": "^0.15.0",
+    "@tanstack/react-router": "^1.172.0",
+    "@types/react": ">=19",
+    "react": ">=19",
+    "react-dom": ">=19"
+  },
+  "peerDependenciesMeta": {
+    "@tanstack/react-router": {
+      "optional": true
+    },
+    "@types/react": {
+      "optional": true
+    }
+  }
+}

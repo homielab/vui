@@ -10,8 +10,8 @@ export interface EmptyStateProps extends Omit<ComponentProps<'div'>, 'title'> {
   actions?: ReactNode
   /** Replaces the small lotus. Decoration only: hidden from screen readers. Pass null for none. */
   art?: ReactNode
-  /** Heading level of the title. */
-  headingLevel?: 2 | 3 | 4
+  /** Heading level of the title. 1 when it is the whole page. */
+  headingLevel?: 1 | 2 | 3 | 4
 }
 
 /** Nothing here yet, and what to do about it. */

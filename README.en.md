@@ -115,7 +115,7 @@ vui/
 │   ├── lotus/         geometry of the lotus
 │   └── themes/        editor and terminal colour mapping
 ├── registry/          React components (source of the shadcn registry and the npm package)
-├── packages/          npm packages vui-react (React components) and vui-icons (icons)
+├── packages/          npm packages vui-react (React components), vui-admin (admin app frame) and vui-icons (icons)
 ├── examples/          starter projects that run at once: Vite + React, Next.js, Vue, Svelte, Astro, plain HTML
 ├── site/              documentation (Astro Starlight, vi + en)
 ├── themes/            generated VS Code extension, Zed and terminal themes
