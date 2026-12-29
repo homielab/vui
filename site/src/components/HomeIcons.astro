@@ -1,0 +1,165 @@
+---
+// Home page: the icons of everyday life in Vietnam, drawn line by line when they come into view,
+// next to a sheet of the interface icons that share their stroke.
+import { VN_ICON_PATHS } from '../../../registry/vui/ui/vn-icon-paths'
+import { VN_ICON_STORIES } from '../data/vn-icons'
+
+const isEn = Astro.currentLocale === 'en'
+const base = isEn ? '/en/components' : '/components'
+const files = import.meta.glob<string>('../../../src/icons/ui/*.svg', { query: '?raw', import: 'default', eager: true })
+// Everyday ones first: a phone shows only the first rows
+const NAMES = [
+  'house', 'search', 'bell', 'settings', 'user', 'users', 'heart', 'star',
+  'mail', 'phone', 'calendar', 'clock', 'map-pin', 'camera', 'image', 'music',
+  'shopping-cart', 'shopping-bag', 'wallet', 'credit-card', 'receipt', 'gift', 'truck', 'package',
+  'pencil', 'trash-2', 'copy', 'save', 'download', 'upload', 'share-2', 'printer',
+  'lock', 'key', 'eye', 'shield-check', 'check', 'x', 'plus', 'minus',
+  'file-text', 'folder', 'book-open', 'bookmark', 'link', 'paperclip', 'send', 'message-circle',
+  'sun', 'moon', 'cloud', 'cloud-rain', 'wind', 'leaf', 'flame', 'droplet',
+  'play', 'pause', 'volume-2', 'mic', 'video', 'headphones', 'wifi', 'battery',
+  'code', 'terminal', 'database', 'server', 'git-branch', 'cpu', 'bug', 'rocket',
+  'chart-column', 'chart-pie', 'trending-up', 'table-2', 'layers', 'layout-grid', 'menu', 'ellipsis'
+]
+const interfaceIcons = NAMES.map((name) => {
+  const svg = files[`../../../src/icons/ui/${name}.svg`]
+  if (!svg) throw new Error(`HomeIcons: no icon named ${name}`)
+  return svg.match(/ d="([^"]+)"/)![1]
+})
+const t = isEn ? { life: 'Everyday life in Vietnam', ui: 'Over 500 interface icons' } : { life: 'Icon đời sống Việt', ui: 'Hơn 500 icon giao diện' }
+---
+
+<div class='home-icons not-content'>
+  <section class='life' data-scene>
+    <ul role='list'>
+      {
+        VN_ICON_STORIES.map(({ name, vi, en }, i) => (
+          <li style={`--i:${i}`}>
+            <svg viewBox='0 0 24 24' aria-hidden='true'><path d={VN_ICON_PATHS[name as keyof typeof VN_ICON_PATHS]} pathLength='1' /></svg>
+            <span>{(isEn ? en : vi)[0]}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <a href={`${base}/vn-icon/`}>{t.life}</a>
+  </section>
+  <section class='interface' data-scene>
+    <div class='sheet' aria-hidden='true'>
+      {interfaceIcons.map((d, i) => <svg viewBox='0 0 24 24' style={`--row:${Math.floor(i / 8)}`}><path d={d} /></svg>)}
+    </div>
+    <a href={`${base}/icon/`}>{t.ui}</a>
+  </section>
+</div>
+
+<style>
+  .home-icons {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 3.5rem;
+    margin-block-start: 2rem;
+    color: var(--vui-color-text-default);
+  }
+  section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  a {
+    align-self: start;
+    color: var(--vui-color-primary-default);
+    font-size: var(--vui-font-size-body);
+    text-underline-offset: 0.2em;
+  }
+  svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  ul {
+    display: grid;
+    flex: 1;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.75rem 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: grid;
+    align-content: start;
+    justify-items: center;
+    gap: 0.6rem;
+    margin: 0;
+    font-size: var(--vui-font-size-small);
+    line-height: 1.4;
+    text-align: center;
+    color: var(--vui-color-text-muted);
+  }
+  li svg {
+    inline-size: 3.25rem;
+    block-size: 3.25rem;
+    color: var(--vui-color-primary-default);
+  }
+  .sheet {
+    display: grid;
+    flex: 1;
+    grid-template-columns: repeat(8, 1fr);
+    place-items: center;
+    row-gap: 1rem;
+    padding: 1.5rem 1rem;
+    border-radius: var(--vui-mai-radius-lg);
+    background: var(--vui-color-bg-sunken);
+  }
+  .sheet svg {
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+  }
+  @media (max-width: 60rem) {
+    .home-icons {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 40rem) {
+    ul {
+      gap: 1.5rem 0.25rem;
+    }
+    li svg {
+      inline-size: 2.5rem;
+      block-size: 2.5rem;
+    }
+    /* Five rows are enough to get the idea */
+    .sheet svg:nth-child(n + 41) {
+      display: none;
+    }
+  }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    :global([data-motion]) .life:not(:global(.is-seen)) li {
+      opacity: 0;
+    }
+    /* Drawn with one pen, object after object */
+    .life:global(.is-seen) li {
+      animation: home-icon-in 0.3s ease-out calc(var(--i) * 70ms) both;
+    }
+    .life:global(.is-seen) path {
+      stroke-dasharray: 1;
+      animation: home-icon-draw 1.3s cubic-bezier(0.4, 0, 0.2, 1) calc(var(--i) * 70ms) both;
+    }
+    @keyframes home-icon-in {
+      from {
+        opacity: 0;
+      }
+    }
+    @keyframes home-icon-draw {
+      from {
+        stroke-dashoffset: 1;
+      }
+    }
+    :global([data-motion]) .interface:not(:global(.is-seen)) .sheet svg {
+      opacity: 0;
+    }
+    .interface:global(.is-seen) .sheet svg {
+      animation: home-icon-in 0.5s ease-out calc(0.2s + var(--row) * 90ms) both;
+    }
+  }
+</style>

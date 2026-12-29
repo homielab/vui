@@ -77,15 +77,40 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
     }
     const hidden = () =>
       page.evaluate(() =>
-        [...document.querySelectorAll('.vui-hero h1 span, .vui-home :is(h2, p, a, img, .photo, .became, .vui-zodiac, .vui-calendar-day, .vui-vietqr path)')]
-          .filter((el) => !el.closest('.torn, .sl-anchor-link') && !el.checkVisibility({ opacityProperty: true, visibilityProperty: true }))
+        [...document.querySelectorAll('.vui-hero h1 span, .vui-home :is(h2, p, a, img, li, .sheet svg, .photo, .became, .vui-zodiac, .vui-calendar-day, .vui-vietqr path)')]
+          .filter((el) => !el.closest('.sl-anchor-link') && getComputedStyle(el).display !== 'none' && !el.checkVisibility({ opacityProperty: true, visibilityProperty: true }))
           .map((el) => el.outerHTML.slice(0, 80))
       )
     await expect.poll(hidden).toEqual([])
+    // The marks of Nguyễn end as one real letter, which the slider then sets in another weight
+    await expect(page.locator('.home-font .letter b')).toHaveCSS('opacity', '1')
+    await expect(page.locator('.home-font .tilde')).toBeHidden()
+    await page.locator('#home-weight').press('Home')
+    await expect(page.locator('.home-font .word')).toHaveCSS('font-weight', '100')
     await expect(page.locator('#home-money')).toHaveValue('2.000.000')
     await expect(page.locator('#home-money-words')).toHaveText('Hai triệu đồng')
   })
 }
+
+test('the marks of Nguyễn land one after the other', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/')
+  const scene = page.locator('.home-font')
+  await scene.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+  await expect(scene).toHaveClass(/is-seen/)
+  const shown = (time: number) =>
+    scene.evaluate((el, time) => {
+      for (const animation of el.getAnimations({ subtree: true })) {
+        animation.pause()
+        animation.currentTime = time
+      }
+      return ['b', '.hat', '.tilde'].filter((part) => el.querySelector(`.letter ${part}`)!.checkVisibility({ opacityProperty: true, visibilityProperty: true }))
+    }, time)
+  expect(await shown(100)).toEqual([])
+  expect(await shown(1000)).toEqual(['.hat'])
+  expect(await shown(1700)).toEqual(['.hat', '.tilde'])
+  expect(await shown(3000)).toEqual(['b'])
+})
 
 test('previews show both themes side by side', async ({ page }) => {
   await page.goto('/components/button/')

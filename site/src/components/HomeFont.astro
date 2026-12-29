@@ -1,0 +1,170 @@
+---
+// Home page: Vietnam UI Sans at work. The surname Nguyễn gets its two marks one after the other,
+// a slider sets its weight, and two small cards show the figures and the letters apart.
+const isEn = Astro.currentLocale === 'en'
+const t = isEn
+  ? { weight: 'Weight', prices: 'Figures line up', ids: 'No look-alikes in an ID', rows: ['Phở bò', 'Cà phê sữa đá', 'Vé tàu Tết'] }
+  : { weight: 'Độ đậm', prices: 'Số thẳng cột', ids: 'Mã số không đọc nhầm', rows: ['Phở bò', 'Cà phê sữa đá', 'Vé tàu Tết'] }
+const prices = [65_000, 29_000, 1_111_000].map((n) => new Intl.NumberFormat('vi-VN').format(n))
+---
+
+<div class='home-font not-content' data-scene>
+  <p class='word' lang='vi'>
+    Nguy<span class='letter'><b>ễ</b><i class='base' aria-hidden='true'>ễ</i><i class='hat' aria-hidden='true'>ễ</i><i class='tilde' aria-hidden='true'>ễ</i></span>n
+  </p>
+  <div class='row'>
+    <div class='vui-field'>
+      <div class='vui-slider-head'>
+        <label class='vui-label' for='home-weight'>{t.weight}</label>
+        <output class='vui-slider-value' for='home-weight'>800</output>
+      </div>
+      <input class='vui-slider' id='home-weight' type='range' min='100' max='900' step='10' value='800' style='--vui-slider-fill: 87.5%' />
+    </div>
+    <div class='fact'>
+      <p>{t.prices}</p>
+      <dl lang='vi'>
+        {t.rows.map((name, i) => <div><dt>{name}</dt><dd>{prices[i]} ₫</dd></div>)}
+      </dl>
+    </div>
+    <div class='fact'>
+      <p>{t.ids}</p>
+      <strong translate='no'>VIL-6098lI0O</strong>
+    </div>
+  </div>
+</div>
+
+<script>
+  const slider = document.querySelector<HTMLInputElement>('#home-weight')
+  const scene = slider?.closest<HTMLElement>('.home-font')
+  slider?.addEventListener('input', () => {
+    scene!.style.setProperty('--weight', slider.value)
+    slider.style.setProperty('--vui-slider-fill', `${(slider.valueAsNumber - 100) / 8}%`)
+    scene!.querySelector('output')!.textContent = slider.value
+  })
+</script>
+
+<style>
+  .home-font {
+    --weight: 800;
+    container-type: inline-size;
+    margin-block-start: 1.5rem;
+    color: var(--vui-color-text-default);
+  }
+  .home-font p {
+    margin: 0;
+  }
+  .word {
+    /* The word is 3.7 times its size at the heaviest weight, so it never outgrows its line */
+    font-size: 26cqi;
+    font-weight: var(--weight);
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+  .letter {
+    position: relative;
+    display: inline-block;
+    color: var(--vui-color-primary-default);
+  }
+  .letter b {
+    font-weight: inherit;
+  }
+  .letter i {
+    display: none;
+    position: absolute;
+    inset: 0;
+    font-style: normal;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem;
+    align-items: start;
+    margin-block-start: 1.5rem;
+  }
+  .fact > p {
+    color: var(--vui-color-text-muted);
+    font-size: var(--vui-font-size-body);
+    font-weight: 600;
+  }
+  dl {
+    margin: 0.75rem 0 0;
+    font-size: 1.125rem;
+    font-variant-numeric: tabular-nums;
+  }
+  dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.3rem;
+  }
+  dd {
+    margin: 0;
+    font-weight: 600;
+  }
+  strong {
+    display: block;
+    margin-block-start: 0.75rem;
+    font-size: clamp(1.75rem, 4cqi, 2.5rem);
+    font-weight: 600;
+    line-height: 1.4;
+    font-feature-settings: 'ss02';
+  }
+  @media (max-width: 50rem) {
+    .row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.75rem;
+    }
+  }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    /* Three bands of the same letter: e, the circumflex, the tilde. The cuts fall in the gaps
+       between them (565 and 767 units above the baseline); the whole letter then takes over. */
+    :global([data-motion]) .home-font .letter i {
+      display: block;
+    }
+    .base {
+      clip-path: inset(0.4275em -1em -1em);
+    }
+    .hat {
+      clip-path: inset(0.2255em -1em 0.8225em);
+    }
+    .tilde {
+      clip-path: inset(-1em -1em 1.0245em);
+    }
+    :global([data-motion]) .home-font:not(:global(.is-seen)) :is(.letter b, .hat, .tilde) {
+      opacity: 0;
+    }
+    .home-font:global(.is-seen) .letter b {
+      animation: home-font-whole 0s 1.9s both;
+    }
+    .home-font:global(.is-seen) .letter i {
+      animation: home-font-gone 0s 1.9s both;
+    }
+    .home-font:global(.is-seen) .letter .hat {
+      animation:
+        home-font-mark 0.55s cubic-bezier(0.3, 0, 0.3, 1.5) 0.4s both,
+        home-font-gone 0s 1.9s forwards;
+    }
+    .home-font:global(.is-seen) .letter .tilde {
+      animation:
+        home-font-mark 0.55s cubic-bezier(0.3, 0, 0.3, 1.5) 1.1s both,
+        home-font-gone 0s 1.9s forwards;
+    }
+    @keyframes home-font-whole {
+      from {
+        opacity: 0;
+      }
+    }
+    @keyframes home-font-gone {
+      to {
+        visibility: hidden;
+      }
+    }
+    @keyframes home-font-mark {
+      from {
+        translate: 0 -0.45em;
+        opacity: 0;
+      }
+    }
+  }
+</style>
