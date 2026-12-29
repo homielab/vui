@@ -1,0 +1,8 @@
+---
+// The nine weights, each on the same words.
+const weights = [100, 200, 300, 400, 500, 600, 700, 800, 900]
+---
+
+<ul class='vui-font-weights not-content' lang='vi'>
+  {weights.map((weight) => <li style={`font-weight: ${weight}`}><small>{weight}</small>Đường Nguyễn Huệ</li>)}
+</ul>

@@ -1,0 +1,223 @@
+---
+// Opens the page of Vietnam UI Sans: the surname Nguyễn set large, how its ễ is built, and the
+// download. Also carries the styles of the font islands (src/tools/font-*.tsx).
+import { version } from '@homielab/vietnam-ui-sans/package.json'
+
+interface Props {
+  lang?: 'vi' | 'en'
+}
+const { lang = 'vi' } = Astro.props
+const repo = 'https://github.com/homielab/vietnam-ui-fonts'
+const t = {
+  vi: { steps: 'Chữ ễ gồm e, dấu mũ và dấu ngã', download: 'Tải font', github: 'Mã nguồn', facts: `Bản ${version} · 9 độ đậm, đứng và nghiêng · miễn phí, kể cả dùng thương mại (SIL OFL)` },
+  en: { steps: 'The letter ễ is e, a circumflex and a tilde', download: 'Download the font', github: 'Source code', facts: `Version ${version} · 9 weights, upright and italic · free, also for commercial use (SIL OFL)` }
+}[lang]
+---
+
+<div class='vui-font-hero not-content'>
+  <p class='vui-font-word' lang='vi'>Nguy<b>ễ</b>n</p>
+  <p class='vui-font-steps' role='img' aria-label={t.steps}><span>e</span><i>+</i><span>ˆ</span><i>+</i><span>˜</span><i>=</i><span><b>ễ</b></span></p>
+  <div class='vui-font-actions'>
+    <a class='vui-btn' data-variant='primary' href={`${repo}/releases/download/v${version}/VietnamUISans-${version}.zip`}>{t.download}</a>
+    <a class='vui-btn' data-variant='secondary' href={repo}>{t.github}</a>
+  </div>
+  <p class='vui-font-facts'>{t.facts}</p>
+</div>
+
+<style is:global>
+  .vui-font-hero {
+    display: grid;
+    gap: var(--vui-space-4);
+    container-type: inline-size;
+    padding: var(--vui-space-6) var(--vui-space-5);
+    border: 1px solid var(--vui-color-border-default);
+    border-radius: var(--vui-mai-radius-lg);
+    background: var(--vui-color-bg-raised);
+    color: var(--vui-color-text-default);
+  }
+  .vui-font-hero p {
+    margin: 0;
+  }
+  .vui-font-word {
+    /* As wide as the card: the word is about 3.7 times its size */
+    font-size: min(26cqi, 13rem);
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+  }
+  .vui-font-word b,
+  .vui-font-steps b {
+    color: var(--vui-color-primary-default);
+    font-weight: inherit;
+  }
+  .vui-font-steps {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--vui-space-3);
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .vui-font-steps i {
+    color: var(--vui-color-text-muted);
+    font-size: 1.25rem;
+    font-style: normal;
+    font-weight: 400;
+  }
+  .vui-font-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--vui-space-3);
+  }
+  .vui-font-facts {
+    color: var(--vui-color-text-muted);
+    font-size: var(--vui-font-size-small);
+  }
+  /* The tester and the character grid */
+  .vui-font-samples {
+    flex-wrap: wrap;
+    gap: var(--vui-space-2);
+    justify-self: start;
+    max-inline-size: 100%;
+  }
+  /* They wrap on a phone, so each is a button of its own rather than one joined block */
+  .vui-font-samples > .vui-toggle.vui-toggle {
+    margin: 0;
+    border-radius: var(--vui-radius-md);
+  }
+  .vui-font-apart {
+    font-feature-settings: 'ss02';
+  }
+  .vui-font-box {
+    min-block-size: 9rem;
+    line-height: 1.5;
+    resize: vertical;
+    field-sizing: content;
+  }
+  .vui-font-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--vui-space-3) var(--vui-space-6);
+  }
+  .vui-font-css {
+    margin: 0;
+    font-family: var(--vui-font-family-mono);
+    font-size: var(--vui-font-size-small);
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .vui-font-glyphs {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--vui-space-4);
+  }
+  .vui-font-glyph {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: var(--vui-space-2);
+    padding: var(--vui-space-4);
+    border: 1px solid var(--vui-color-border-default);
+    border-radius: var(--vui-radius-md);
+  }
+  .vui-font-glyph span {
+    font-size: 6.5rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  .vui-font-glyph code {
+    color: var(--vui-color-text-muted);
+    font-size: var(--vui-font-size-small);
+  }
+  .vui-font-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr));
+    gap: var(--vui-space-1);
+  }
+  .vui-font-grid button {
+    min-block-size: 2.75rem;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: var(--vui-radius-sm);
+    background: none;
+    color: var(--vui-color-text-default);
+    font: inherit;
+    font-size: 1.375rem;
+    line-height: 1.5;
+    cursor: copy;
+  }
+  .vui-font-grid button[data-current] {
+    border-color: var(--vui-color-border-strong);
+    background: var(--vui-color-bg-sunken);
+  }
+  .vui-font-grid button:focus-visible {
+    outline: 2px solid var(--vui-color-focus);
+    outline-offset: 1px;
+  }
+  .vui-font-status {
+    color: var(--vui-color-text-default);
+    font-weight: 600;
+  }
+  @media (min-width: 60rem) {
+    .vui-font-glyphs {
+      grid-template-columns: 13rem minmax(0, 1fr);
+      align-items: start;
+    }
+    .vui-font-glyph {
+      position: sticky;
+      inset-block-start: calc(var(--sl-nav-height) + var(--vui-space-4));
+    }
+  }
+  /* Before and after, side by side */
+  .vui-font-pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: var(--vui-space-4);
+    margin: var(--vui-space-5) 0 0;
+  }
+  .vui-font-pair > div {
+    padding: var(--vui-space-4) var(--vui-space-5);
+    border: 1px solid var(--vui-color-border-default);
+    border-radius: var(--vui-radius-lg);
+    background: var(--vui-color-bg-raised);
+  }
+  .vui-font-pair dt {
+    color: var(--vui-color-text-muted);
+    font-size: var(--vui-font-size-small);
+  }
+  .vui-font-pair dd {
+    margin: var(--vui-space-2) 0 0;
+    font-size: 1.75rem;
+    font-weight: 500;
+    line-height: 1.5;
+    white-space: pre-line;
+    font-variant-numeric: normal;
+  }
+  .vui-font-pair dd[data-end] {
+    text-align: end;
+  }
+  .vui-font-weights {
+    display: grid;
+    gap: var(--vui-space-1);
+    margin: var(--vui-space-5) 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: clamp(1.25rem, 5vw, 2rem);
+    line-height: 1.5;
+  }
+  .vui-font-weights li {
+    display: flex;
+    align-items: baseline;
+    gap: var(--vui-space-4);
+    margin: 0;
+  }
+  .vui-font-weights small {
+    inline-size: 2.5rem;
+    color: var(--vui-color-text-muted);
+    font-size: var(--vui-font-size-small);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+</style>

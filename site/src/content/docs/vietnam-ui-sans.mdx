@@ -1,0 +1,73 @@
+---
+title: "Vietnam UI Sans: font chữ tiếng Việt cho giao diện"
+description: "Font miễn phí cho web, app và thiết kế: dấu tiếng Việt rõ, số thẳng cột, chữ dễ phân biệt. Gõ thử ngay trên trang, chép ký tự và tải về."
+---
+
+import FontHero from '../../components/FontHero.astro'
+import FontPair from '../../components/FontPair.astro'
+import FontWeights from '../../components/FontWeights.astro'
+import Tool from '../../components/Tool.astro'
+import { FontGlyphs } from '../../tools/font-glyphs.tsx'
+import { FontTester } from '../../tools/font-tester.tsx'
+
+<FontHero />
+
+Họ đông người nhất Việt Nam có một chữ mang hai dấu chồng lên nhau. Font nào đặt sai chữ **ễ** thì sai tên của hàng chục triệu người. Vietnam UI Sans là font của dự án Vietnam UI, phát triển từ [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro), và được kiểm từng chữ có dấu, từng cặp chữ ở mọi độ đậm để dấu không chạm nhau.
+
+## Gõ thử
+
+<Tool note="Chữ bạn gõ ở lại trong trình duyệt, không gửi đi đâu.">
+  <FontTester client:load lang="vi" />
+</Tool>
+
+## Số đứng thẳng cột
+
+Bật `tabular-nums`, mọi chữ số và dấu toán rộng bằng nhau: bảng giá, sao kê, đồng hồ đếm không bị xô lệch.
+
+<FontPair text={"+11.111.110 ₫\n−28.888.400 ₫\n+1.171.110 ₫"} feature="tnum" before="Mặc định" after="Bật tnum" end />
+
+## Mã số không đọc nhầm
+
+Bộ `ss02` vẽ lại `I`, `l`, `0`, `6`, `9` cho khác hẳn nhau. Hợp với mã đơn, số tài khoản, mã OTP, biển số xe.
+
+<FontPair text="VIL-60981-lI0O" feature="ss02" before="Mặc định" after="Bật ss02" />
+
+## Chín độ đậm
+
+Một file cho mọi độ đậm, một file nữa cho chữ nghiêng.
+
+<FontWeights />
+
+## Bảng ký tự
+
+<Tool>
+  <FontGlyphs client:visible lang="vi" />
+</Tool>
+
+## Cài đặt
+
+**Web**
+
+```sh
+npm install @homielab/vietnam-ui-sans
+```
+
+```css
+@import '@homielab/vietnam-ui-sans';
+
+body {
+  font-family: 'Vietnam UI Sans', 'Vietnam UI Sans Fallback', system-ui, sans-serif;
+}
+```
+
+Trong JavaScript, dùng `import '@homielab/vietnam-ui-sans/index.css'`. Dự án dùng Vietnam UI chỉ cần cài gói, không phải khai `font-family`.
+
+**Figma, Word, Excel và ứng dụng khác**: [tải font](https://github.com/homielab/vietnam-ui-fonts/releases/latest), giải nén, rồi cài các file trong thư mục `static`. Phần mềm hỗ trợ font biến thiên thì dùng thư mục `variable`.
+
+Chữ tiếng Việt nên có chiều cao dòng từ 1.5 trở lên. Thêm quy tắc ở [Giao diện cho tiếng Việt](/vietnamese-text/).
+
+## Nguồn gốc và giấy phép
+
+Nét chữ gốc là của Be Vietnam Pro, do Lâm Bảo, Tony Le và ViệtAnh Nguyễn ở [Yellow Type Foundry](https://yellowtype.com/) thiết kế. Vietnam UI Sans thêm số thẳng cột, bộ chữ dễ phân biệt, ký hiệu và chữ của nhiều ngôn ngữ, đồng thời sửa những chỗ dấu chạm chữ. Các tác giả gốc không tham gia dự án này.
+
+Giấy phép [SIL Open Font License 1.1](https://github.com/homielab/vietnam-ui-fonts/blob/main/OFL.txt): dùng miễn phí cho mọi mục đích, kể cả thương mại; không bán riêng font. Báo lỗi ở [GitHub](https://github.com/homielab/vietnam-ui-fonts/issues).

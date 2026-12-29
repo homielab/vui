@@ -1,0 +1,16 @@
+---
+// The same text twice, without and with a feature of the font.
+interface Props {
+  text: string
+  feature: string
+  before: string
+  after: string
+  end?: boolean
+}
+const { text, feature, before, after, end } = Astro.props
+---
+
+<dl class='vui-font-pair not-content'>
+  <div><dt>{before}</dt><dd data-end={end}>{text}</dd></div>
+  <div><dt>{after}</dt><dd data-end={end} style={`font-feature-settings: '${feature}'`}>{text}</dd></div>
+</dl>

@@ -151,7 +151,7 @@ for (const width of [360, 390]) {
 }
 
 // Basic finish checks, on every page, at phone and desktop widths.
-const ALL_PAGES = ['/', '/getting-started/', '/showcase/', '/en/showcase/', '/changelog/', '/en/changelog/', '/examples/', '/en/examples/', '/frameworks/', '/en/frameworks/', '/principles/', '/colors/', '/chart-colors/', '/typography/', '/tokens/', '/theming/', '/customize/', '/motifs/',
+const ALL_PAGES = ['/', '/getting-started/', '/showcase/', '/en/showcase/', '/changelog/', '/en/changelog/', '/examples/', '/en/examples/', '/frameworks/', '/en/frameworks/', '/principles/', '/colors/', '/chart-colors/', '/typography/', '/vietnam-ui-sans/', '/en/vietnam-ui-sans/', '/tokens/', '/theming/', '/customize/', '/motifs/',
   '/components/button/', '/components/card/', '/components/input/', '/tailwind/', '/react/', '/admin/', '/en/admin/', '/editor-themes/', '/wallpapers/', '/en/wallpapers/', '/ai-skill/', '/blocks/', '/app-screens/', '/landing/', '/commerce/', '/lunar-blocks/', '/native/', '/en/', '/en/colors/', '/en/blocks/', '/en/app-screens/', '/en/landing/', '/en/commerce/', '/en/lunar-blocks/', '/en/native/',
   '/tools/lunar-converter/', '/tools/money-to-words/', '/tools/vietqr/', '/tools/can-chi/', '/en/tools/lunar-converter/', '/en/tools/money-to-words/', '/en/tools/vietqr/', '/en/tools/can-chi/', '/tools/tet-countdown/', '/tools/tet-card/', '/tools/remove-marks/', '/tools/old-provinces/', '/tools/cccd/', '/en/tools/tet-countdown/', '/en/tools/tet-card/', '/en/tools/remove-marks/', '/en/tools/old-provinces/', '/en/tools/cccd/', '/tools/lich-am-2027/', '/en/tools/lich-am-2027/']
 
@@ -226,7 +226,7 @@ test('the lotus takes the colour of its own theme panel, not the page', async ({
 const COMPONENT_PAGES = readdirSync(new URL('../../site/src/content/docs/components/', import.meta.url))
   .filter((f) => f.endsWith('.mdx'))
   .map((f) => `/components/${f.replace('.mdx', '')}/`)
-  .concat('/blocks/', '/en/blocks/', '/app-screens/', '/en/app-screens/', '/landing/', '/en/landing/', '/commerce/', '/en/commerce/', '/lunar-blocks/', '/en/lunar-blocks/')
+  .concat('/vietnam-ui-sans/', '/en/vietnam-ui-sans/', '/blocks/', '/en/blocks/', '/app-screens/', '/en/app-screens/', '/landing/', '/en/landing/', '/commerce/', '/en/commerce/', '/lunar-blocks/', '/en/lunar-blocks/')
   .concat(['lunar-converter', 'money-to-words', 'vietqr', 'can-chi', 'tet-countdown', 'tet-card', 'remove-marks', 'old-provinces', 'cccd', 'lich-am-2027', 'lich-am-2028'].flatMap((tool) => [`/tools/${tool}/`, `/en/tools/${tool}/`]))
 
 for (const theme of ['light', 'dark'] as const) {
