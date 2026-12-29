@@ -82,7 +82,7 @@
   }
   .vui-li-xi-amount {
     padding: 1.5cqi 5cqi;
-    border-radius: var(--vui-mai-radius-sm);
+    border-radius: var(--vui-radius-sm);
     background: var(--vui-li-xi-ink);
     color: var(--vui-li-xi-flap);
     font-size: max(var(--vui-font-size-small), 7.5cqi);

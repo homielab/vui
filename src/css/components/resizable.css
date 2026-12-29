@@ -12,7 +12,7 @@
     inline-size: 100%;
     overflow: hidden;
     border: 1px solid var(--vui-color-border-default);
-    border-radius: var(--vui-mai-radius-md);
+    border-radius: var(--vui-radius-md);
     background: var(--vui-color-bg-raised);
     color: var(--vui-color-text-default);
     --vui-focus-gap: var(--vui-color-bg-raised);
@@ -72,7 +72,7 @@
     inset-block: -12px;
     inset-inline: 0;
   }
-  /* The grip: a small plaque with eave corners */
+  /* The grip: a small plaque */
   .vui-resizable-handle::after {
     content: '';
     position: absolute;
@@ -83,7 +83,7 @@
     block-size: 32px;
     translate: -50% -50%;
     border: 1px solid var(--vui-color-border-strong);
-    border-radius: var(--vui-mai-radius-xs);
+    border-radius: var(--vui-radius-xs);
     background: var(--vui-color-bg-raised);
     transition:
       background-color var(--vui-duration-fast),

@@ -12,7 +12,7 @@
     overflow: auto;
     overscroll-behavior: contain;
     border: 1px solid var(--vui-color-border-default);
-    border-radius: var(--vui-mai-radius-md);
+    border-radius: var(--vui-radius-md);
     background: var(--vui-color-bg-raised);
     scrollbar-width: thin;
     scrollbar-color: var(--vui-color-border-strong) transparent;

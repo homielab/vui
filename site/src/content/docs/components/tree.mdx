@@ -19,7 +19,7 @@ Tree view (cây) lấy dáng từ gia phả. Trong ảnh là hai trang gia phả
   href='https://commons.wikimedia.org/wiki/File:GiaPhaNom.jpg'
 />
 
-Trong cả hai dáng, mục đang chọn mang nền đỏ son nhạt và một bông hoa thị như trang hiện tại của [Menu điều hướng](/components/nav-menu/), góc đầu đao lấy từ [Mái đình](/origins/#mái-đình-thành-hình-dáng-component). Cây dùng cho dữ liệu phân cấp mà người dùng cần mở từng nhánh: gia phả, thư mục, danh mục nhiều tầng.
+Trong cả hai dáng, mục đang chọn mang nền đỏ son nhạt và một bông hoa thị như trang hiện tại của [Menu điều hướng](/components/nav-menu/). Cây dùng cho dữ liệu phân cấp mà người dùng cần mở từng nhánh: gia phả, thư mục, danh mục nhiều tầng.
 
 Bản không cần script là các thẻ `<details>` lồng nhau: bấm vào một người để xem con cháu.
 
@@ -149,7 +149,7 @@ for (const tree of document.querySelectorAll('.vui-tree[role="tree"]:not([data-v
 
 Đặt `data-variant="pha-do"` (React `variant='pha-do'`) để vẽ cây như trang phả đồ: cụ tổ ở trên, mỗi đời xuống một hàng, một nét kẻ từ cha mẹ xuống, một thanh ngang nối anh chị em, rồi một nét ngắn xuống từng người. Markup, bàn phím và ARIA y như dạng danh sách: ↓ ↑ đi theo thứ tự đọc (cha rồi tới con, hết chi này sang chi khác), → mở hoặc xuống con đầu, ← đóng hoặc lên cha.
 
-Phần cách điệu: trang gia phả trong ảnh viết dọc, đọc từ phải sang trái; phả đồ của vui viết ngang, con lớn đứng trước, theo chiều chữ của trang (`dir="rtl"` thì đảo lại). Mỗi tên nằm trên một thẻ có góc đầu đao của Mái đình, nét son nhỏ trước tên lấy từ dấu son chấm bên tên người trên trang giấy. Đường nối là nét kẻ vuông góc, màu `--vui-color-border-strong`; đổi bằng `--vui-tree-line`, khoảng giữa các đời bằng `--vui-tree-gap`.
+Phần cách điệu: trang gia phả trong ảnh viết dọc, đọc từ phải sang trái; phả đồ của vui viết ngang, con lớn đứng trước, theo chiều chữ của trang (`dir="rtl"` thì đảo lại). Mỗi tên nằm trên một thẻ nhỏ, nét son nhỏ trước tên lấy từ dấu son chấm bên tên người trên trang giấy. Đường nối là nét kẻ vuông góc, màu `--vui-color-border-strong`; đổi bằng `--vui-tree-line`, khoảng giữa các đời bằng `--vui-tree-gap`.
 
 <Preview stack code={`<div style="overflow-x:auto">
   <ul class="vui-tree" role="tree" data-variant="pha-do" aria-label="Phả đồ họ Vạn">

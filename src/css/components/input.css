@@ -8,7 +8,7 @@
     border: 1px solid var(--vui-color-border-strong);
     /* The beam (xà): a heavier bottom edge */
     border-block-end-width: 2px;
-    border-radius: var(--vui-mai-radius-md);
+    border-radius: var(--vui-radius-md);
     background: var(--vui-color-bg-raised);
     color: var(--vui-color-text-default);
     font: inherit;

@@ -1,5 +1,5 @@
   /* Dock: the bar of 3 to 5 main places at the bottom of a phone screen. The place you are in
-     has its icon on a pale cinnabar ground with small eave corners.
+     has its icon on a pale cinnabar ground with small round corners.
      <nav class="vui-dock" aria-label="Chính">
        <ul class="vui-dock-list">
          <li><a class="vui-dock-item" href="/" aria-current="page">
@@ -50,7 +50,7 @@
     margin: 0;
     padding: var(--vui-space-1) var(--vui-space-1);
     border: 0;
-    border-radius: var(--vui-mai-radius-sm);
+    border-radius: var(--vui-radius-sm);
     background: none;
     color: var(--vui-color-text-muted);
     font: inherit;
@@ -73,7 +73,7 @@
   .vui-dock-icon {
     box-sizing: content-box;
     padding: 3px 14px;
-    border-radius: var(--vui-mai-radius-sm);
+    border-radius: var(--vui-radius-sm);
   }
   .vui-dock-label {
     max-inline-size: 100%;

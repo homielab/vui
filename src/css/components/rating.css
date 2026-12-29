@@ -21,11 +21,11 @@
     place-items: center;
     inline-size: calc(var(--vui-rating-size) + var(--vui-space-2));
     block-size: calc(var(--vui-rating-size) + var(--vui-space-2));
-    border-radius: var(--vui-mai-radius-sm);
+    border-radius: var(--vui-radius-sm);
   }
   .vui-rating[data-size='sm'] > .vui-rating-item {
     --vui-rating-size: 16px;
-    border-radius: var(--vui-mai-radius-xs);
+    border-radius: var(--vui-radius-xs);
   }
   /* The radio covers its flower, see-through */
   .vui-rating-item > input {

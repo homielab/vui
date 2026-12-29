@@ -35,21 +35,19 @@
   .vui-tab[aria-selected='true'] {
     color: var(--vui-color-text-default);
   }
-  /* The chosen tab wears a cinnabar roof line (đường mái), tips curled up */
+  /* The chosen tab has a cinnabar rule under its name */
   .vui-tab[aria-selected='true']::after {
     content: '';
     position: absolute;
     inset-inline: 2px;
     inset-block-end: 0;
-    block-size: 10px;
+    block-size: 2px;
     background: var(--vui-color-primary-default);
-    -webkit-mask: var(--vui-mai-roof);
-    mask: var(--vui-mai-roof);
   }
   .vui-tab:focus-visible {
     outline: 2px solid var(--vui-color-focus);
     outline-offset: -2px;
-    border-radius: var(--vui-mai-radius-sm);
+    border-radius: var(--vui-radius-sm);
   }
   /* Base UI marks a disabled tab with aria-disabled + data-disabled, not the disabled attribute */
   .vui-tab:is(:disabled, [aria-disabled='true'], [data-disabled]) {
@@ -68,11 +66,11 @@
   .vui-tabpanel:focus-visible {
     outline: 2px solid var(--vui-color-focus);
     outline-offset: 4px;
-    border-radius: var(--vui-mai-radius-md);
+    border-radius: var(--vui-radius-md);
   }
 
   /* Vertical: data-orientation="vertical" on .vui-tabs (and aria-orientation="vertical" on the
-     tablist). The list stands at the start, the roof line turns to the edge next to the panel. */
+     tablist). The list stands at the start, the rule turns to the edge next to the panel. */
   .vui-tabs[data-orientation='vertical'] {
     display: flex;
     align-items: flex-start;
@@ -86,19 +84,14 @@
     border-inline-end: 1px solid var(--vui-color-border-default);
   }
   .vui-tabs[data-orientation='vertical'] .vui-tab {
-    --vui-tab-roof: calc(var(--vui-size-control-md) - 4px);
     padding-inline: var(--vui-space-3) var(--vui-space-4);
     text-align: start;
   }
-  /* the same roof line, turned a quarter so its tips curl towards the tab's name */
   .vui-tabs[data-orientation='vertical'] .vui-tab[aria-selected='true']::after {
-    inset-block: calc(50% - 5px) auto;
-    inset-inline: auto calc(5px - var(--vui-tab-roof) / 2);
-    inline-size: var(--vui-tab-roof);
-    rotate: -90deg;
-  }
-  .vui-tabs[data-orientation='vertical'] .vui-tab[aria-selected='true']:dir(rtl)::after {
-    rotate: 90deg;
+    inset-block: 2px;
+    inset-inline: auto 0;
+    inline-size: 2px;
+    block-size: auto;
   }
   .vui-tabs[data-orientation='vertical'] > .vui-tabpanel {
     flex: 1 1 0;
@@ -115,19 +108,7 @@
       color: GrayText;
       opacity: 1;
     }
-    .vui-tabs[data-orientation='vertical'] .vui-tab[aria-selected='true']::after,
-    .vui-tabs[data-orientation='vertical'] .vui-tab[aria-selected='true']:dir(rtl)::after {
-      inset-block: 2px;
-      inset-inline: auto 0;
-      inline-size: 2px;
-      block-size: auto;
-      rotate: none;
-    }
-    /* a plain rule: the mask's curls are decoration */
     .vui-tab[aria-selected='true']::after {
-      block-size: 2px;
       background: Highlight;
-      -webkit-mask: none;
-      mask: none;
     }
   }

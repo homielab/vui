@@ -5,11 +5,14 @@
     /* The gap between a control and its focus ring: set it to the surface the control sits on. */
     --vui-focus-gap: var(--vui-color-bg-canvas);
   }
-  /* Mái đình, the shape of every component (tokens --vui-mai-*):
-     - eave corners (đầu đao): --vui-mai-radius-xs up to 16px, -sm up to 36px tall, -md at 40px, -lg for cards and dialogs;
+  /* Mái đình, the shape of Vietnam UI (tokens --vui-mai-*), kept as an accent:
+     - eave corners (đầu đao) on large blocks (--vui-mai-radius-lg: cards, dialogs, drawers, sheets) and on the
+       primary button and FAB (-md, small buttons -sm); everything else has even corners: --vui-radius-xs up to
+       16px, -sm up to 36px tall, -md at 40px;
+     - fish-scale tiles (ngói vảy cá) on the band of a card and the top edge of a dialog;
      - a beam (xà) under raised controls: an inset shadow, so forced colours drop it;
      - hoa thị of the lattice window marks a chosen radio and a switch that is on; checkboxes keep the tick.
-     The corners are drawn, not read: they stay the same in right-to-left pages. */
+     The eave corners are drawn, not read: they stay the same in right-to-left pages. */
   /* Words for screen readers only (a spinner's "Đang tải", an icon button's name) */
   .vui-sr-only {
     position: absolute;

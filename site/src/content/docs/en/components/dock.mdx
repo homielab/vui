@@ -6,7 +6,7 @@ description: "The bar at the bottom of a phone screen: 3 to 5 main places."
 import Preview from '../../../../components/Preview.astro'
 import PropsTable from '../../../../components/PropsTable.astro'
 
-The Dock has no artefact of its own: it reuses the story of the đình (communal house) roof. Where you are, the icon is cinnabar on a pale cinnabar ground with small eave corners, like the buttons. Where the shapes come from: [The communal house roof becomes the component shape](/en/origins/#the-communal-house-roof-becomes-the-component-shape).
+The Dock has no artefact of its own: it reuses the story of the đình (communal house) roof. Where you are, the icon is cinnabar on a pale cinnabar ground with small round corners. Where the shapes come from: [The communal house roof becomes the component shape](/en/origins/#the-communal-house-roof-becomes-the-component-shape).
 
 <Preview code={`<div style="max-inline-size:360px;margin-inline:auto;overflow:auto;border:1px solid var(--vui-color-border-default);background:var(--vui-color-bg-canvas);block-size:240px" role="group" aria-label="A phone screen" tabindex="0">
   <div style="display:grid;gap:12px;padding:16px">
@@ -33,7 +33,7 @@ The Dock has no artefact of its own: it reuses the story of the đình (communal
 - The Dock is `position: sticky`, not `fixed`: put it last in the page (or in the scrolling area) and make the page at least as tall as the screen (`min-block-size: 100dvh`, the main content `flex: 1`). It stays at the bottom while the page scrolls and sits after the last line at the end, so it never covers content.
 - The device's safe area: the Dock keeps `env(safe-area-inset-bottom)` clear; the page needs `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">` for that value to apply.
 - Each item is 56px tall and at least 44px wide. Keyboard: Tab through the items like any link.
-- Shape: the focus ring and the ground behind the icon have small eave corners (`--vui-mai-radius-sm`); forced colours replace the ground with a frame round the icon.
+- Shape: the focus ring and the ground behind the icon have small corners (`--vui-radius-sm`); forced colours replace the ground with a frame round the icon.
 
 ## React
 

@@ -6,7 +6,7 @@ description: "Compare two pictures or two blocks laid one over the other, with a
 import Preview from '../../../../components/Preview.astro'
 import PropsTable from '../../../../components/PropsTable.astro'
 
-Diff has no object of its own: the frame and the grip have the eave corners of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape) shape, and the grip is a sibling of the thumb in [Slider](/en/components/slider/). Under it is a real `<input type="range">`, so the arrow keys move the bar.
+Diff has no object of its own: the frame has the eave corners of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape) shape, and the grip is a sibling of the thumb in [Slider](/en/components/slider/). Under it is a real `<input type="range">`, so the arrow keys move the bar.
 
 export const wire = `for (const range of document.querySelectorAll('.vui-diff-range:not([data-wired])')) {
   range.dataset.wired = ''

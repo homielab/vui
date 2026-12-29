@@ -1,14 +1,18 @@
 /* @requires button */
   /* Dialog: a native <dialog> (showModal) or Base UI Dialog.Popup.
      .vui-dialog is the look; the element type decides how it is placed. */
+  /* The depth of the roof tiles over the title; set again on every box, so one opened inside
+     another does not inherit it */
+  :is(.vui-dialog, .vui-drawer) {
+    --vui-dialog-tiles: 0px;
+  }
   .vui-dialog {
     box-sizing: border-box;
     inline-size: min(32rem, 100% - 2 * var(--vui-space-4));
     max-block-size: calc(100dvh - 2 * var(--vui-space-5));
     margin: 0;
     padding: var(--vui-space-5);
-    /* room for the roof line over the title */
-    padding-block-start: calc(var(--vui-space-5) + 14px);
+    padding-block-start: calc(var(--vui-space-5) + var(--vui-dialog-tiles));
     overflow: auto;
     border: 1px solid var(--vui-color-border-default);
     border-radius: var(--vui-mai-radius-lg);
@@ -28,15 +32,27 @@
     position: fixed;
     z-index: var(--vui-layer-overlay);
   }
-  /* A roof line (đường mái) crowns the box, centred, clear of the close button */
-  .vui-dialog::before {
+  /* Two courses of fish-scale tiles (ngói vảy cá) along the top edge, drawn like the band of a
+     card. They scroll away with the title. An alert dialog stays plain, because decoration would
+     soften its warning; so does the command palette, a tool opened many times a day. */
+  .vui-dialog:where(:not([role='alertdialog'], .vui-command)) {
+    --vui-dialog-tiles: 24px;
+  }
+  .vui-dialog:where(:not([role='alertdialog'], .vui-command))::before {
     content: '';
     position: absolute;
-    inset: 12px 30% auto;
-    block-size: 10px;
-    background: var(--vui-color-primary-default);
-    -webkit-mask: var(--vui-mai-roof);
-    mask: var(--vui-mai-roof);
+    inset: 0 0 auto;
+    block-size: var(--vui-dialog-tiles);
+    --vui-dialog-tile: radial-gradient(
+      circle at 12px 0,
+      var(--vui-color-primary-soft) 10.6px,
+      var(--vui-color-primary-default) 11px 12px,
+      transparent 12.4px
+    );
+    background:
+      var(--vui-dialog-tile) 0 0 / 24px 12px repeat-x,
+      var(--vui-dialog-tile) -12px 12px / 24px 12px repeat-x,
+      linear-gradient(var(--vui-color-primary-soft) 0 0) 0 0 / 100% 12px no-repeat;
     pointer-events: none;
   }
   .vui-dialog-title {
@@ -64,7 +80,7 @@
   }
   .vui-dialog-close {
     position: absolute;
-    inset-block-start: var(--vui-space-3);
+    inset-block-start: calc(var(--vui-space-3) + var(--vui-dialog-tiles));
     inset-inline-end: var(--vui-space-3);
     color: var(--vui-color-text-muted);
   }
@@ -156,7 +172,11 @@
     .vui-dialog {
       border-color: CanvasText;
     }
-    .vui-dialog::before {
+    /* No tiles in forced colours, so the box gives back their room */
+    .vui-dialog:where(:not([role='alertdialog'], .vui-command)) {
+      --vui-dialog-tiles: 0px;
+    }
+    .vui-dialog:where(:not([role='alertdialog'], .vui-command))::before {
       display: none;
     }
   }

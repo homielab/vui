@@ -22,7 +22,7 @@
     margin: 0;
     padding: 0;
     border: 0;
-    border-radius: var(--vui-mai-radius-sm);
+    border-radius: var(--vui-radius-sm);
     background: var(--vui-color-border-strong);
     cursor: pointer;
     transition: background-color var(--vui-duration-normal) ease;

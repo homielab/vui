@@ -85,14 +85,14 @@
     background: var(--vui-color-bg-raised);
     pointer-events: none;
   }
-  /* The knob: an eave-cornered grip with two ridges */
+  /* The knob: a grip with two ridges */
   .vui-diff-handle::after {
     content: '';
     box-sizing: border-box;
     inline-size: var(--vui-diff-knob);
     block-size: var(--vui-diff-knob);
     border: 2px solid var(--vui-color-primary-default);
-    border-radius: var(--vui-mai-radius-sm);
+    border-radius: var(--vui-radius-sm);
     background:
       linear-gradient(var(--vui-color-primary-default), var(--vui-color-primary-default)) calc(50% - 3px) 50% / 2px 12px no-repeat,
       linear-gradient(var(--vui-color-primary-default), var(--vui-color-primary-default)) calc(50% + 3px) 50% / 2px 12px no-repeat,
@@ -110,7 +110,7 @@
     inset-block-start: var(--vui-space-2);
     inset-inline-start: var(--vui-space-2);
     padding: var(--vui-space-1) var(--vui-space-2);
-    border-radius: var(--vui-mai-radius-sm);
+    border-radius: var(--vui-radius-sm);
     background: var(--vui-color-bg-raised);
     color: var(--vui-color-text-default);
     font-size: var(--vui-font-size-small);

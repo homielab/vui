@@ -48,7 +48,7 @@
     font-weight: var(--vui-font-weight-semibold);
     text-decoration: none;
     white-space: nowrap;
-    border-radius: var(--vui-mai-radius-sm);
+    border-radius: var(--vui-radius-sm);
     /* a long name ends in "…" on one line; the inset focus ring stays whole */
     min-inline-size: 0;
     max-inline-size: 100%;
@@ -84,7 +84,7 @@
     align-items: center;
     min-block-size: 40px;
     padding-inline: var(--vui-space-3);
-    border-radius: var(--vui-mai-radius-sm);
+    border-radius: var(--vui-radius-sm);
     color: var(--vui-color-text-muted);
     font-weight: var(--vui-font-weight-semibold);
     text-decoration: none;
@@ -96,17 +96,14 @@
   .vui-navbar-link[aria-current]:not([aria-current='false']) {
     color: var(--vui-color-text-default);
   }
-  /* The page you are on wears the cinnabar roof line, tips curled up, like a
-     chosen tab */
+  /* The page you are on has a cinnabar rule under its link, like a chosen tab */
   .vui-navbar-link[aria-current]:not([aria-current='false'])::after {
     content: '';
     position: absolute;
     inset-inline: 4px;
     inset-block-end: 0;
-    block-size: 10px;
+    block-size: 2px;
     background: var(--vui-color-primary-default);
-    -webkit-mask: var(--vui-mai-roof);
-    mask: var(--vui-mai-roof);
   }
   :is(.vui-navbar-brand, .vui-navbar-link):focus-visible {
     outline: 2px solid var(--vui-color-focus);
@@ -127,11 +124,7 @@
     .vui-navbar {
       border-color: CanvasText;
     }
-    /* a plain rule: the mask's curls are decoration */
     .vui-navbar-link[aria-current]:not([aria-current='false'])::after {
-      block-size: 2px;
       background: Highlight;
-      -webkit-mask: none;
-      mask: none;
     }
   }

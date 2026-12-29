@@ -1206,19 +1206,26 @@
   },
   "radius": {
     "$type": "dimension",
+    "xs": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "Marks up to 16px tall: a badge dot, a slider track, a key."
+    },
     "sm": {
       "$value": {
         "value": 4,
         "unit": "px"
       },
-      "$description": "Tags, small controls."
+      "$description": "Tags, checkboxes, avatars, small controls."
     },
     "md": {
       "$value": {
         "value": 8,
         "unit": "px"
       },
-      "$description": "Buttons, inputs."
+      "$description": "Buttons, inputs, tables, menus, alerts."
     },
     "lg": {
       "$value": {
@@ -1436,19 +1443,19 @@
       "$description": "Eave corners (đầu đao): top-left and bottom-right large, the other two small. Read as border-radius: top-left, top-right, bottom-right, bottom-left.",
       "xs": {
         "$value": "4px 1px 4px 1px",
-        "$description": "Marks up to 16px tall: a badge dot, a slider track."
+        "$description": "The smallest eave corners, for marks up to 16px tall. No component uses them."
       },
       "sm": {
         "$value": "8px 2px 8px 2px",
-        "$description": "Controls up to 36px tall: small buttons, tags, checkboxes, switches, page links."
+        "$description": "The small primary button."
       },
       "md": {
         "$value": "16px 3px 16px 3px / 13px 3px 13px 3px",
-        "$description": "40px controls: buttons, inputs, selects."
+        "$description": "The primary button and the FAB."
       },
       "lg": {
         "$value": "32px 6px 32px 6px / 26px 6px 26px 6px",
-        "$description": "Cards and dialogs."
+        "$description": "Large blocks: cards, dialogs, drawers, calendar sheets."
       }
     },
     "hoathi": {
@@ -1465,11 +1472,11 @@
     },
     "roof": {
       "$value": "{mai.tip-l} left bottom / 14px 10px no-repeat, {mai.tip-r} right bottom / 14px 10px no-repeat, url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10' preserveAspectRatio='none'%3E%3Cpath d='M0 8.6H10' stroke='black' stroke-width='2.4'/%3E%3C/svg%3E\") center bottom / calc(100% - 26px) 10px no-repeat",
-      "$description": "A roof line with curled tips, as a mask list: crowns alerts and dialogs, marks the chosen tab. Give the element a height of 10px."
+      "$description": "A roof line with curled tips, as a mask list: for your own accents, no component uses it. Give the element a height of 10px."
     },
     "scale": {
       "$value": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M0 12A12 12 0 0 0 24 12M-12 0A12 12 0 0 0 12 0M12 0A12 12 0 0 0 36 0M-12 24A12 12 0 0 0 12 24M12 24A12 12 0 0 0 36 24' fill='none' stroke='black' stroke-width='1.4'/%3E%3C/svg%3E\")",
-      "$description": "Fish-scale roof tiles (ngói vảy cá), a 24×24 mask tile: the edge of card bands."
+      "$description": "Fish-scale roof tiles (ngói vảy cá), a 24×24 mask tile: for your own accents."
     }
   }
 }

@@ -1,5 +1,5 @@
   /* Progress: a native <progress>. Without a value it shows activity.
-     The filled part is a row of roof tiles (hàng ngói) under eave corners. */
+     The filled part is a row of roof tiles (hàng ngói). */
   .vui-progress {
     --vui-progress-fill: var(--vui-color-primary-default);
     --vui-progress-tiles: radial-gradient(
@@ -15,7 +15,7 @@
     block-size: 14px;
     border: 0;
     /* The track clips the fill to its corners */
-    border-radius: var(--vui-mai-radius-sm);
+    border-radius: var(--vui-radius-sm);
     background: var(--vui-color-bg-fill);
     box-shadow: inset 0 0 0 1px var(--vui-color-border-default);
     color: var(--vui-progress-fill);

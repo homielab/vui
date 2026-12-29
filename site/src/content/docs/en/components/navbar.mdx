@@ -6,7 +6,7 @@ description: "The bar across the top of the page: name, main links, account; fol
 import Preview from '../../../../components/Preview.astro'
 import PropsTable from '../../../../components/PropsTable.astro'
 
-The roof is the first thing you see of a communal house (đình), and it covers every bay beneath it. The navbar is the roof of the page: on top, the same on every page under it. The bar doesn't draw a roof: it is a flat strip, and only the link of the open page wears the cinnabar **roof line** with curled tips, the same mark as a chosen tab. That line is traced from a photo of Đình Bảng communal house: see [The communal house roof becomes the component shape](/en/origins/#the-communal-house-roof-becomes-the-component-shape).
+The roof is the first thing you see of a communal house (đình), and it covers every bay beneath it. The navbar is the roof of the page: on top, the same on every page under it. The bar doesn't draw a roof: it is a flat strip, and only the link of the open page has a cinnabar rule under it, the same mark as a chosen tab. The story of the roof: [The communal house roof becomes the component shape](/en/origins/#the-communal-house-roof-becomes-the-component-shape).
 
 When the bar is narrower than 36rem, the main links hide and a menu button shows; it opens a [Drawer](/en/components/drawer/) holding the same links. Try it below:
 
@@ -128,11 +128,11 @@ In a narrow bar a long name shrinks and ends in "…" on one line; the buttons i
 
 - Three areas: `.vui-navbar-start` (menu button, name), `.vui-navbar-center` (a `<nav aria-label>` with the list of main links), `.vui-navbar-end` (search, account, theme toggle).
 - The bar is a `<header class="vui-navbar">`, or a `<nav>` inside the page's `<header>`.
-- The open page's link has `aria-current="page"`: full-strength text (the other links are muted) and the roof line under it, not colour alone.
+- The open page's link has `aria-current="page"`: full-strength text (the other links are muted) and a cinnabar rule under it, not colour alone.
 - It folds by its own width (a container query), not the screen's: below 36rem, everything with `.vui-navbar-collapse` hides and `.vui-navbar-toggle` shows. The button opens a Drawer (`data-side="start"`) with the same links, usually a [Nav menu](/en/components/nav-menu/). Don't build a sliding menu of your own.
 - Five main links is plenty; the rest go in a sidebar or the account menu.
 - To keep it on top while scrolling: `position: sticky; top: 0` on the element around it.
-- Shape: links and the name have a focus ring with `--vui-mai-radius-sm` eave corners; high-contrast mode swaps the roof line for a straight rule.
+- Shape: links and the name have a focus ring with even corners (`--vui-radius-sm`); high-contrast mode keeps the rule under the open link.
 
 ## React
 

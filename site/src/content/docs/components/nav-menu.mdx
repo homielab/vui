@@ -6,7 +6,7 @@ description: "Danh sách link dọc làm sidebar: nhóm có tiêu đề, mục c
 import Preview from '../../../components/Preview.astro'
 import PropsTable from '../../../components/PropsTable.astro'
 
-Song cửa đình làng hay chạm **hoa thị**: bông hoa bốn cánh lặp lại trong khung gỗ. Vietnam UI đã dùng nó để đánh dấu radio được chọn; ở menu, hoa thị nhỏ cuối dòng đánh dấu trang đang mở, cùng nền đỏ son nhạt và chữ đậm. Phần còn lại của menu yên lặng: không viền, không bóng, chỉ góc đầu đao khi rê chuột hay focus. Nguồn gốc hình dáng: [Mái đình thành hình dáng component](/origins/#mái-đình-thành-hình-dáng-component).
+Song cửa đình làng hay chạm **hoa thị**: bông hoa bốn cánh lặp lại trong khung gỗ. Vietnam UI đã dùng nó để đánh dấu radio được chọn; ở menu, hoa thị nhỏ cuối dòng đánh dấu trang đang mở, cùng nền đỏ son nhạt và chữ đậm. Phần còn lại của menu yên lặng: không viền, không bóng, chỉ nền nhạt khi rê chuột. Nguồn gốc hình dáng: [Mái đình thành hình dáng component](/origins/#mái-đình-thành-hình-dáng-component).
 
 <Preview code={`<nav class="vui-nav-menu" aria-label="Gia phả họ Vạn" style="max-width:260px">
   <ul>
@@ -61,7 +61,7 @@ Bản chỉ có icon, cho sidebar thu hẹp (`data-collapsed`):
 - Icon (`svg` hay `.vui-nav-menu-icon`) đứng trước nhãn `.vui-nav-menu-label`, có `aria-hidden="true"`.
 - `data-collapsed`: chỉ còn icon, nhãn và tiêu đề vẫn được đọc lên. Mục không có icon (thường là mục con) hiện chữ cái đầu của nhãn; trang đang mở có thêm khung đỏ son. Người dùng chuột không thấy nhãn: đặt `title` bằng nhãn trên từng mục (React tự đặt), hoặc kèm [Tooltip](/components/tooltip/).
 - Trên điện thoại, đặt menu vào [Drawer](/components/drawer/) mà [Navbar](/components/navbar/) mở.
-- Hình dáng: mục có góc đầu đao `--vui-mai-radius-sm`; chế độ tương phản cao tô trang đang mở bằng màu Highlight của hệ thống.
+- Hình dáng: mục có góc bo `--vui-radius-sm`; chế độ tương phản cao tô trang đang mở bằng màu Highlight của hệ thống.
 
 ## React
 

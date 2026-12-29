@@ -38,15 +38,13 @@
   .vui-text-rotate-words > :not(:first-child) {
     opacity: 0;
   }
-  /* A roof line with curled tips under the spot */
+  /* A gold rule under the spot */
   .vui-text-rotate-words::after {
     content: '';
     position: absolute;
-    inset: auto 0 -8px;
-    block-size: 10px;
+    inset: auto 0 -2px;
+    block-size: 2px;
     background: var(--vui-color-gold);
-    -webkit-mask: var(--vui-mai-roof);
-    mask: var(--vui-mai-roof);
   }
   .vui-text-rotate-words > :nth-child(2) { --vui-text-rotate-i: 1; }
   .vui-text-rotate-words > :nth-child(3) { --vui-text-rotate-i: 2; }

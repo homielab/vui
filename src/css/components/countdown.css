@@ -22,7 +22,7 @@
     padding: var(--vui-space-2) var(--vui-space-3) var(--vui-space-2);
     overflow: hidden;
     border: 1px solid var(--vui-color-border-default);
-    border-radius: var(--vui-mai-radius-md);
+    border-radius: var(--vui-radius-md);
     /* The binding at the top of a calendar sheet */
     border-block-start: 4px solid var(--vui-color-primary-default);
     background: var(--vui-color-bg-raised);

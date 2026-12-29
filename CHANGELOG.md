@@ -7,9 +7,13 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 ### Added
 
 - 96 interface icons for buttons, menus and navigation, so you need no other icon set: `SearchIcon`, `Trash2Icon` and the rest in React (named as in Lucide), or SVG files in `@homielab/vui/icons/ui/`. The docs page finds them by English or Vietnamese words.
+- `--vui-radius-xs` (2px), `rounded-xs` in Tailwind: corners of the smallest marks.
 
 ### Changed
 
+- **The slanted Mái đình corners are now an accent.** Cards, dialogs, drawers, calendar sheets, the primary button and the FAB keep them; every other component (secondary buttons, inputs, tags, avatars, tables, menus, alerts, toasts…) has even corners. Class names and the values of `--vui-mai-*` stay the same.
+- Dialogs have two rows of roof tiles along the top edge in place of the curled red line. Alert dialogs and the command palette stay plain.
+- The chosen tab, navbar link and open menubar menu have a straight red rule. Empty states no longer have a line over the title, and Text rotate has a straight gold one.
 - The pictures in ThemeToggle, the phone and ID card inputs and the ready-made screens use the new icons.
 
 ## 0.12.0 - 2026-12-29

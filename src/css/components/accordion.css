@@ -46,7 +46,7 @@
   .vui-accordion-item > summary:focus-visible {
     outline: 2px solid var(--vui-color-focus);
     outline-offset: 2px;
-    border-radius: var(--vui-mai-radius-sm);
+    border-radius: var(--vui-radius-sm);
   }
   .vui-accordion-body {
     padding-block: 0 var(--vui-space-4);

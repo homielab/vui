@@ -60,7 +60,7 @@ export function NavbarBrand({ render, className, ...props }: NavbarBrandProps) {
 }
 
 export interface NavbarLinkProps extends useRender.ComponentProps<'a'> {
-  /** The page you are on: sets aria-current="page" and draws the roof line. */
+  /** The page you are on: sets aria-current="page" and draws the rule under it. */
   current?: boolean
 }
 

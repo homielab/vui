@@ -11,7 +11,7 @@ export type JoinProps = WithClassName<useRender.ComponentProps<'div'>> & {
 }
 
 /**
- * Buttons, inputs and selects side by side as one block: only the two ends keep the eave
+ * Buttons, inputs and selects side by side as one block: only the two ends keep their
  * corners, neighbours share one border, the focused one sits on top. Put the VUI controls
  * straight inside (Button, Input, Select). The label of an Input or Select is kept for
  * screen readers and not shown. Controls that belong together get a name:

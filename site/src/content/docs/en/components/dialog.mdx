@@ -52,7 +52,8 @@ A delete or another step that cannot be undone asks with `role="alertdialog"`: s
 - Built from `role="dialog"` instead of `<dialog>`: add `aria-modal="true"`, keep focus inside and lock the page's scroll with a script. The static example above has no `aria-modal` because it sits in the middle of a docs page.
 - The close button comes last in the DOM: first focus lands on the content and the answer buttons; the corner button is a shortcut.
 - The React version (Base UI Dialog) uses the same classes. Popovers, menus and tooltips opened inside always sit above it (the `--vui-layer-*` tokens).
-- Shape: large eave corners (`--vui-mai-radius-lg`) and a cinnabar roof line centred on the top edge; 14px more padding on top keeps it clear of the title and the close button.
+- Shape: large eave corners (`--vui-mai-radius-lg`) and two rows of fish-scale tiles along the top edge, drawn like the band of a [Card](/en/components/card/); the top padding and the close button move down 24px (`--vui-dialog-tiles`) to keep the tiles clear of the text. In a long dialog the tiles scroll away with the title.
+- `role="alertdialog"` (React `AlertDialog`) stays plain, without tiles: decoration would soften the warning.
 
 ## React
 

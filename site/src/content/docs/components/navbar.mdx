@@ -6,7 +6,7 @@ description: "Thanh trên cùng của trang: tên, các link chính, nút tài k
 import Preview from '../../../components/Preview.astro'
 import PropsTable from '../../../components/PropsTable.astro'
 
-Mái là thứ nhìn thấy đầu tiên của ngôi đình và che cho mọi gian bên dưới. Navbar là mái của trang: ở trên cùng, giống nhau ở mọi trang con. Thanh không vẽ lại mái: nó là một dải phẳng, chỉ link của trang đang mở mang **đường mái** đỏ son cong vểnh hai đầu, cùng dấu với tab đang chọn. Đường mái ấy đồ từ ảnh đình Đình Bảng: xem [Mái đình thành hình dáng component](/origins/#mái-đình-thành-hình-dáng-component).
+Mái là thứ nhìn thấy đầu tiên của ngôi đình và che cho mọi gian bên dưới. Navbar là mái của trang: ở trên cùng, giống nhau ở mọi trang con. Thanh không vẽ lại mái: nó là một dải phẳng, chỉ link của trang đang mở có một vạch đỏ son bên dưới, cùng dấu với tab đang chọn. Chuyện mái đình: [Mái đình thành hình dáng component](/origins/#mái-đình-thành-hình-dáng-component).
 
 Thanh hẹp hơn 36rem thì các link chính ẩn đi và hiện nút menu; nút mở một [Drawer](/components/drawer/) chứa đúng các link đó. Bấm thử ở ví dụ dưới:
 
@@ -128,11 +128,11 @@ Thanh hẹp mà tên dài thì tên co lại, cắt bằng "…" trên một dò
 
 - Ba vùng: `.vui-navbar-start` (nút menu, tên), `.vui-navbar-center` (`<nav aria-label>` với danh sách link chính), `.vui-navbar-end` (tìm kiếm, tài khoản, đổi theme).
 - Thanh là `<header class="vui-navbar">`, hoặc một `<nav>` nằm trong `<header>` của trang.
-- Link của trang đang mở có `aria-current="page"`: chữ màu thường (link khác màu nhạt hơn) và đường mái bên dưới, không chỉ khác màu.
+- Link của trang đang mở có `aria-current="page"`: chữ màu thường (link khác màu nhạt hơn) và vạch đỏ son bên dưới, không chỉ khác màu.
 - Co gọn theo bề rộng của chính thanh (container query), không theo màn hình: dưới 36rem, mọi thứ có `.vui-navbar-collapse` ẩn đi và `.vui-navbar-toggle` hiện ra. Nút mở Drawer (`data-side="start"`) chứa cùng các link, thường là một [Menu điều hướng](/components/nav-menu/). Không tự làm menu trượt riêng.
 - Năm link chính là nhiều; còn lại cho vào sidebar hay menu tài khoản.
 - Muốn thanh dính trên cùng khi cuộn: `position: sticky; top: 0` trên phần tử bọc ngoài.
-- Hình dáng: link và tên có vòng focus góc đầu đao `--vui-mai-radius-sm`; chế độ tương phản cao thay đường mái bằng vạch thẳng.
+- Hình dáng: link và tên có vòng focus bo đều (`--vui-radius-sm`); chế độ tương phản cao giữ vạch dưới link đang mở.
 
 ## React
 

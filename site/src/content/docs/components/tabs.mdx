@@ -51,12 +51,12 @@ for (const list of document.querySelectorAll('.vui-tablist[role=tablist]')) {
 
 - Các tab là ngang hàng, cùng một đối tượng. Các bước nối tiếp nhau thì không dùng tab.
 - Nhãn ngắn, danh từ. Có thể kèm Badge đếm.
-- Tab đang chọn: chữ đậm màu thường và đường mái đỏ son bên dưới (hai đầu cong vểnh như mái đình), không chỉ dựa vào màu.
+- Tab đang chọn: chữ đậm màu thường và vạch đỏ son bên dưới, không chỉ dựa vào màu.
 - Bàn phím theo mẫu tabs của WAI-ARIA: mũi tên trái/phải chuyển tab (nội dung đổi theo), Home/End về tab đầu/cuối, Tab đi vào nội dung. Chỉ tab đang chọn nằm trong thứ tự Tab (`tabindex="-1"` cho các tab khác). HTML thuần cần đoạn script ở trên; bản React (Base UI) có sẵn.
 - Mỗi tab trỏ tới panel của nó (`aria-controls`), panel ẩn bằng `hidden`; đặt tên cho `tablist` bằng `aria-label`.
 - Nhiều tab trên điện thoại: thanh tab cuộn ngang, có thanh cuộn mảnh để biết còn tab.
 - Tab chưa dùng được: `disabled` (React: Base UI đặt `aria-disabled`), chữ mờ, con trỏ `not-allowed`; nó vẫn nhận focus bằng mũi tên để người dùng biết là có.
-- Tab dọc: `data-orientation="vertical"` trên `.vui-tabs` và `aria-orientation="vertical"` trên `tablist`. Cột tab đứng ở đầu dòng, đường mái xoay sang cạnh giáp nội dung; mũi tên lên / xuống chuyển tab (script ở trên đọc `aria-orientation` nên tự đổi phím). Dùng cho trang cài đặt rộng, không dùng trên điện thoại.
+- Tab dọc: `data-orientation="vertical"` trên `.vui-tabs` và `aria-orientation="vertical"` trên `tablist`. Cột tab đứng ở đầu dòng, vạch đỏ son chuyển sang cạnh giáp nội dung; mũi tên lên / xuống chuyển tab (script ở trên đọc `aria-orientation` nên tự đổi phím). Dùng cho trang cài đặt rộng, không dùng trên điện thoại.
 
 ## React
 

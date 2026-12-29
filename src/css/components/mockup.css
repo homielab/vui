@@ -46,7 +46,7 @@
     overflow: hidden;
     padding: var(--vui-space-1) var(--vui-space-3);
     border: 1px solid var(--vui-color-border-default);
-    border-radius: var(--vui-mai-radius-sm);
+    border-radius: var(--vui-radius-sm);
     background: var(--vui-color-bg-raised);
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -77,7 +77,7 @@
     inline-size: 56px;
     block-size: 6px;
     margin-block: var(--vui-space-2);
-    border-radius: var(--vui-mai-radius-xs);
+    border-radius: var(--vui-radius-xs);
     background: var(--vui-color-text-default);
   }
   /* Code: the body is a <pre>; each line is a .vui-mockup-line, its prefix ($, >, a line number)

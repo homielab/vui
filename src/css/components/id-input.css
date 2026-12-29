@@ -21,7 +21,7 @@
     border: 1px solid var(--vui-color-border-strong);
     /* The beam (xà), as on Input */
     border-block-end-width: 2px;
-    border-radius: var(--vui-mai-radius-md);
+    border-radius: var(--vui-radius-md);
     background: var(--vui-color-bg-raised);
     color: var(--vui-color-text-default);
   }
@@ -46,7 +46,7 @@
     block-size: 1em;
     padding: 3px;
     border: 1px solid var(--vui-color-gold);
-    border-radius: var(--vui-mai-radius-xs);
+    border-radius: var(--vui-radius-xs);
   }
   /* Digits line up in their groups */
   .vui-id-input {

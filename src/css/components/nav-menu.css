@@ -41,7 +41,7 @@
     min-block-size: var(--vui-size-control-md);
     padding-block: var(--vui-space-1);
     padding-inline: var(--vui-space-3);
-    border-radius: var(--vui-mai-radius-sm);
+    border-radius: var(--vui-radius-sm);
     color: var(--vui-color-text-default);
     text-decoration: none;
     cursor: pointer;

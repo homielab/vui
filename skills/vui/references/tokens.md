@@ -94,6 +94,7 @@ In CSS every token is `--<name>`, for example `var(--vui-color-bg-canvas)`.
 | `vui-space-6` | `32px` |
 | `vui-space-7` | `48px` |
 | `vui-space-8` | `64px` |
+| `vui-radius-xs` | `2px` |
 | `vui-radius-sm` | `4px` |
 | `vui-radius-md` | `8px` |
 | `vui-radius-lg` | `16px` |
@@ -137,15 +138,15 @@ Theme-independent, in `src/tokens/primitive.json` under `mai`. Mái đình: the 
 
 | Token | Use |
 | --- | --- |
-| `vui-mai-radius-xs` | `4px 1px 4px 1px`. Marks up to 16px tall: a badge dot, a slider track. |
-| `vui-mai-radius-sm` | `8px 2px 8px 2px`. Controls up to 36px tall: small buttons, tags, checkboxes, switches, page links. |
-| `vui-mai-radius-md` | `16px 3px 16px 3px / 13px 3px 13px 3px`. 40px controls: buttons, inputs, selects. |
-| `vui-mai-radius-lg` | `32px 6px 32px 6px / 26px 6px 26px 6px`. Cards and dialogs. |
+| `vui-mai-radius-xs` | `4px 1px 4px 1px`. The smallest eave corners, for marks up to 16px tall. No component uses them. |
+| `vui-mai-radius-sm` | `8px 2px 8px 2px`. The small primary button. |
+| `vui-mai-radius-md` | `16px 3px 16px 3px / 13px 3px 13px 3px`. The primary button and the FAB. |
+| `vui-mai-radius-lg` | `32px 6px 32px 6px / 26px 6px 26px 6px`. Large blocks: cards, dialogs, drawers, calendar sheets. |
 | `vui-mai-hoathi` | mask. Hoa thị of the lattice window, as a mask: the chosen radio, a switch that is on. |
 | `vui-mai-tip-l` | mask. Left curled tip of a roof line (mask, 14×10). |
 | `vui-mai-tip-r` | mask. Right curled tip of a roof line (mask, 14×10). |
-| `vui-mai-roof` | mask. A roof line with curled tips, as a mask list: crowns alerts and dialogs, marks the chosen tab. Give the element a height of 10px. |
-| `vui-mai-scale` | mask. Fish-scale roof tiles (ngói vảy cá), a 24×24 mask tile: the edge of card bands. |
+| `vui-mai-roof` | mask. A roof line with curled tips, as a mask list: for your own accents, no component uses it. Give the element a height of 10px. |
+| `vui-mai-scale` | mask. Fish-scale roof tiles (ngói vảy cá), a 24×24 mask tile: for your own accents. |
 
 ## Contrast
 

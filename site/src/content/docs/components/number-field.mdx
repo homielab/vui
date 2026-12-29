@@ -6,7 +6,7 @@ description: "Ô nhập số có nút giảm và nút tăng trong cùng một kh
 import Preview from '../../../components/Preview.astro'
 import PropsTable from '../../../components/PropsTable.astro'
 
-Number field không có hiện vật riêng: khung của nó là khung của [Input](/components/input/), góc đầu đao và thanh xà dày ở mép dưới lấy từ [Mái đình](/origins/#mái-đình-thành-hình-dáng-component); hai nút giảm / tăng nằm trong khung, ngăn với con số bằng một nét mảnh. Bên trong là `<input type="number">` thật, nên phím ↑ ↓ luôn đổi được số.
+Number field không có hiện vật riêng: khung của nó là khung của [Input](/components/input/), thanh xà dày ở mép dưới lấy từ [Mái đình](/origins/#mái-đình-thành-hình-dáng-component); hai nút giảm / tăng nằm trong khung, ngăn với con số bằng một nét mảnh. Bên trong là `<input type="number">` thật, nên phím ↑ ↓ luôn đổi được số.
 
 export const wire = `for (const field of document.querySelectorAll('.vui-number:not([data-wired])')) {
   field.dataset.wired = ''

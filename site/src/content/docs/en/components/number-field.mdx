@@ -6,7 +6,7 @@ description: "A number input with a button to lower it and one to raise it, in o
 import Preview from '../../../../components/Preview.astro'
 import PropsTable from '../../../../components/PropsTable.astro'
 
-Number field has no object of its own: its frame is the frame of [Input](/en/components/input/), with the eave corners and the heavier beam along the bottom edge of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape) shape; the two buttons sit inside the frame, parted from the number by a thin line. Inside is a real `<input type="number">`, so the ↑ ↓ keys always change the number.
+Number field has no object of its own: its frame is the frame of [Input](/en/components/input/), with the heavier beam along the bottom edge of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape) shape; the two buttons sit inside the frame, parted from the number by a thin line. Inside is a real `<input type="number">`, so the ↑ ↓ keys always change the number.
 
 export const wire = `for (const field of document.querySelectorAll('.vui-number:not([data-wired])')) {
   field.dataset.wired = ''

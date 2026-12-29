@@ -50,7 +50,7 @@
     inline-size: var(--vui-timeline-dot);
     block-size: var(--vui-timeline-dot);
     border: 2px solid var(--vui-color-border-strong);
-    border-radius: var(--vui-mai-radius-xs);
+    border-radius: var(--vui-radius-xs);
   }
   /* The beam to the next dot, stopping 4px short of both */
   .vui-timeline-item:not(:last-child) > .vui-timeline-marker::after {

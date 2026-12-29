@@ -31,7 +31,7 @@
     inline-size: 100%;
     block-size: auto;
     aspect-ratio: 1;
-    border-radius: var(--vui-mai-radius-sm);
+    border-radius: var(--vui-radius-sm);
     background: var(--vui-color-snow);
     fill: var(--vui-color-then-950);
     /* Square modules stay sharp at any size */

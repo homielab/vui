@@ -1,6 +1,6 @@
   /* Join: buttons, inputs and selects side by side as one block, like timbers joined
      by mortise and tenon (mộng). Their own classes stay; the join only takes away the
-     inner corners and the doubled border. Only the two ends keep the eave corners.
+     inner corners and the doubled border. Only the two ends keep their round corners.
      <div class="vui-join" role="group" aria-label="Tìm trong gia phả">
        <input class="vui-input" …><button class="vui-btn" data-variant="primary">Tìm</button></div>
      data-orientation="vertical" stacks them. */
@@ -47,6 +47,13 @@
   .vui-join > .vui-btn {
     flex: none;
   }
+  /* In a block the main button takes the even corners of its neighbours */
+  .vui-join > .vui-btn:where([data-variant='primary']) {
+    border-radius: var(--vui-radius-md);
+  }
+  .vui-join > .vui-btn:where([data-variant='primary'][data-size='sm']) {
+    border-radius: var(--vui-radius-sm);
+  }
   /* One border between two neighbours, not two */
   .vui-join > * + * {
     margin-inline-start: -1px;
@@ -61,7 +68,7 @@
     border-radius: 0;
   }
   /* Logical corners, so the block keeps the same drawn shape right to left:
-     large eave top-left and bottom-right, small at the other two. */
+     only the outer corners of the two ends are round. */
   .vui-join:not([data-orientation='vertical']) > :first-child:not(:last-child),
   .vui-join:not([data-orientation='vertical']) > :is(.vui-select-wrap, .vui-field):first-child:not(:last-child) :is(.vui-input, .vui-select) {
     border-start-end-radius: 0;

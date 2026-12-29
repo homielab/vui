@@ -16,7 +16,7 @@
     position: relative;
     min-inline-size: 24px;
     min-block-size: 24px;
-    border-radius: var(--vui-mai-radius-sm);
+    border-radius: var(--vui-radius-sm);
     cursor: pointer;
   }
   label.vui-swap:has(> input:focus-visible) {

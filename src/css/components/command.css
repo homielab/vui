@@ -22,7 +22,6 @@
   .vui-dialog.vui-command {
     inline-size: min(36rem, 100% - 2 * var(--vui-space-4));
     padding: 0;
-    padding-block-start: 22px;
     overflow: hidden;
   }
   /* High, not centred */

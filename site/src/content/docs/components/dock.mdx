@@ -6,7 +6,7 @@ description: "Thanh điều hướng dưới cùng của màn hình điện tho�
 import Preview from '../../../components/Preview.astro'
 import PropsTable from '../../../components/PropsTable.astro'
 
-Dock không có hiện vật riêng: nó dùng lại câu chuyện của mái đình. Chỗ bạn đang đứng có icon đỏ son trên nền son nhạt, bo góc đầu đao nhỏ như các nút. Nguồn gốc hình dáng: [Mái đình thành hình dáng component](/origins/#mái-đình-thành-hình-dáng-component).
+Dock không có hiện vật riêng: nó dùng lại câu chuyện của mái đình. Chỗ bạn đang đứng có icon đỏ son trên nền son nhạt, góc bo nhỏ. Nguồn gốc hình dáng: [Mái đình thành hình dáng component](/origins/#mái-đình-thành-hình-dáng-component).
 
 <Preview code={`<div style="max-inline-size:360px;margin-inline:auto;overflow:auto;border:1px solid var(--vui-color-border-default);background:var(--vui-color-bg-canvas);block-size:240px" role="group" aria-label="Màn hình điện thoại" tabindex="0">
   <div style="display:grid;gap:12px;padding:16px">
@@ -33,7 +33,7 @@ Dock không có hiện vật riêng: nó dùng lại câu chuyện của mái đ
 - Dock là `position: sticky`, không phải `fixed`: đặt nó cuối trang (hoặc cuối vùng cuộn), trang cao ít nhất bằng màn hình (`min-block-size: 100dvh` và nội dung chính `flex: 1`). Nó ở lại đáy khi cuộn và nằm sau dòng cuối khi hết trang, nên không che nội dung.
 - Vùng an toàn của máy: Dock tự chừa `env(safe-area-inset-bottom)`; trang cần `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">` để giá trị ấy có hiệu lực.
 - Mỗi mục cao 56px, rộng ít nhất 44px. Bàn phím: Tab qua từng mục như mọi link.
-- Hình dáng: vòng focus và nền sau icon có góc đầu đao nhỏ (`--vui-mai-radius-sm`); chế độ tương phản cao thay nền bằng khung quanh icon.
+- Hình dáng: vòng focus và nền sau icon có góc bo nhỏ (`--vui-radius-sm`); chế độ tương phản cao thay nền bằng khung quanh icon.
 
 ## React
 

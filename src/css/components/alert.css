@@ -9,7 +9,7 @@
     gap: var(--vui-space-1) var(--vui-space-3);
     padding: var(--vui-space-3) var(--vui-space-4);
     border: 1px solid color-mix(in srgb, var(--vui-tone, var(--vui-color-info-default)) 35%, transparent);
-    border-radius: var(--vui-mai-radius-md);
+    border-radius: var(--vui-radius-md);
     background: var(--vui-tone-soft, var(--vui-color-info-soft));
     color: var(--vui-color-text-default);
   }

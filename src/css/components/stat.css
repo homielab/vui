@@ -65,7 +65,7 @@
     inline-size: 32px;
     block-size: 32px;
     padding: 6px;
-    border-radius: var(--vui-mai-radius-sm);
+    border-radius: var(--vui-radius-sm);
     background: var(--vui-color-primary-soft);
     color: var(--vui-color-primary-default);
   }

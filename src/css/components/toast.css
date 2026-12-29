@@ -18,7 +18,7 @@
   .vui-toaster:focus-visible {
     outline: 2px solid var(--vui-color-focus);
     outline-offset: 4px;
-    border-radius: var(--vui-mai-radius-md);
+    border-radius: var(--vui-radius-md);
   }
   @media (max-width: 40rem) {
     .vui-toaster {
@@ -35,7 +35,7 @@
     padding: var(--vui-space-3) var(--vui-space-4);
     border: 1px solid var(--vui-color-border-default);
     border-inline-start: 3px solid var(--vui-tone, var(--vui-color-info-default));
-    border-radius: var(--vui-mai-radius-md);
+    border-radius: var(--vui-radius-md);
     background: var(--vui-color-bg-raised);
     color: var(--vui-color-text-default);
     box-shadow: var(--vui-shadow-md);

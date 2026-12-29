@@ -24,12 +24,13 @@ description: "One bold element per screen, colours with meaning, room for Vietna
 
 ## Shape: Mái đình
 
-Components take their outline from the roof of the village communal house (đình), with `border-radius` and masks only: no images, no motion. Step by step from a photo of a real communal house to the shape: [From material to UI](/en/origins/#the-communal-house-roof-becomes-the-component-shape).
+Vietnam UI takes its signature from the roof of the village communal house (đình), with `border-radius` and masks only: no images, no motion. Step by step from a photo of a real communal house to the shape: [From material to UI](/en/origins/#the-communal-house-roof-becomes-the-component-shape).
 
-- **Eave corners (đầu đao):** the top-left and bottom-right corners are large, the other two small (`--vui-mai-radius-xs` for marks up to 16px, `-sm` for controls up to 36px tall, `-md` at 40px, `-lg` for cards and dialogs). The corners are drawn, so they do not flip on right-to-left pages.
+- **Eave corners (đầu đao):** the top-left and bottom-right corners are large, the other two small (`--vui-mai-radius-lg`). They are an accent, so only large blocks (cards, dialogs, drawers, calendar sheets, lì xì), the primary button and the FAB (`--vui-mai-radius-md`) wear them; every other component has even corners from `--vui-radius-xs` / `-sm` / `-md`, because a mark repeated everywhere stops being an accent. The corners are drawn, so they do not flip on right-to-left pages.
 - **The beam (xà):** buttons carry a heavier line along the bottom edge; inputs and selects a thicker bottom border. Pressed, the beam disappears, as if the eave settled.
 - **Hoa thị** from lattice windows marks the chosen radio and a switch that is on. Checkboxes keep the tick, which reads better at 20px.
-- **Roof lines** with curled tips and **fish-scale tiles** belong to cards, alerts, dialogs, tabs and empty states.
+- **Fish-scale tiles** line the band of a card, the top edge of a dialog and the filled part of a progress bar. Alert dialogs, the command palette, menus and popovers stay plain.
+- The chosen tab, navbar link or open menu has a straight cinnabar rule.
 - High-contrast modes drop the ornament and keep borders and text.
 
 ## Avoid

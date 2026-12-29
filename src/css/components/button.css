@@ -15,7 +15,7 @@
     padding-inline: var(--vui-space-4);
     /* The transparent border becomes the button's outline in forced colours */
     border: 1px solid transparent;
-    border-radius: var(--vui-mai-radius-md);
+    border-radius: var(--vui-radius-md);
     /* The beam (xà) under the button; each kind sets --vui-btn-beam */
     box-shadow: var(--vui-btn-beam, 0 0 transparent);
     font: inherit;
@@ -35,19 +35,24 @@
     min-block-size: var(--vui-size-control-sm);
     padding-block: var(--vui-space-1);
     padding-inline: var(--vui-space-3);
-    border-radius: var(--vui-mai-radius-sm);
+    border-radius: var(--vui-radius-sm);
     font-size: var(--vui-font-size-small);
   }
-  /* Large: touch screens, sign-in pages, a hero. 48px keeps the 40px eave */
+  /* Large: touch screens, sign-in pages, a hero. 48px keeps the 40px corners */
   .vui-btn:where([data-size='lg']) {
     min-block-size: var(--vui-size-control-lg);
     padding-inline: var(--vui-space-5);
     font-size: var(--vui-font-size-body-lg);
   }
+  /* The main action alone wears the eave corners (đầu đao) */
   .vui-btn:where([data-variant='primary']) {
+    border-radius: var(--vui-mai-radius-md);
     --vui-btn-beam: inset 0 -3px 0 var(--vui-color-primary-hover);
     background: var(--vui-color-primary-default);
     color: var(--vui-color-primary-on);
+  }
+  .vui-btn:where([data-variant='primary'][data-size='sm']) {
+    border-radius: var(--vui-mai-radius-sm);
   }
   .vui-btn:where([data-variant='primary']):hover,
   .vui-btn:where([data-variant='primary']):active {

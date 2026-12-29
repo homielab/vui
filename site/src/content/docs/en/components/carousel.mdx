@@ -6,7 +6,7 @@ description: "A row of pictures or cards that scrolls sideways, one at a time; i
 import Preview from '../../../../components/Preview.astro'
 import PropsTable from '../../../../components/PropsTable.astro'
 
-Carousel has no object of its own: each slide has the eave corners of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape) shape, like Card, and the dots are small tiles with the same corners. The dot of the slide in view is filled and longer, so it differs by more than colour. The row never moves by itself: people swipe, scroll or press.
+Carousel has no object of its own: each slide has the eave corners of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape) shape, like Card, and the dots are small tiles. The dot of the slide in view is filled and longer, so it differs by more than colour. The row never moves by itself: people swipe, scroll or press.
 
 export const wire = `for (const carousel of document.querySelectorAll('.vui-carousel:not([data-wired])')) {
   carousel.dataset.wired = ''

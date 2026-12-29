@@ -32,7 +32,7 @@
     min-block-size: var(--vui-size-control-lg);
     padding: var(--vui-space-1) 0;
     border: 1px solid var(--vui-color-border-default);
-    border-radius: var(--vui-mai-radius-sm);
+    border-radius: var(--vui-radius-sm);
     background: var(--vui-color-bg-raised);
     color: var(--vui-color-text-default);
     font-size: var(--vui-font-size-small);

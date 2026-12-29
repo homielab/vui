@@ -73,9 +73,9 @@
     padding: var(--vui-space-2) var(--vui-space-3);
     border: 1px solid var(--vui-chat-border);
     border-block-end: 2px solid var(--vui-chat-line);
-    /* Roof corners on top only: the bottom is the eave, one straight line
+    /* Round corners on top only: the bottom is the eave, one straight line
        (a rounded bottom corner thinned the 2px line into the 1px side and looked broken) */
-    border-radius: var(--vui-mai-radius-md);
+    border-radius: var(--vui-radius-md);
     border-end-start-radius: 0;
     border-end-end-radius: 0;
     background: var(--vui-chat-bg);

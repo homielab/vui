@@ -6,7 +6,7 @@ description: "Ô nhập mã một lần (4–8 ký tự) hiện thành từng ô
 import Preview from '../../../components/Preview.astro'
 import PropsTable from '../../../components/PropsTable.astro'
 
-Đình làng được đo bằng **gian**: đình ba gian, năm gian, bảy gian, mỗi gian là khoảng giữa hai hàng cột, đứng nối nhau dưới một mái. Ô mã OTP mượn cách đếm đó: mã sáu số là sáu gian liền nhau, mỗi ô một ký tự. Phần cách điệu: mỗi ô mang góc đầu đao của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component); gian đình thật không có ô riêng, chỉ có hàng cột.
+Đình làng được đo bằng **gian**: đình ba gian, năm gian, bảy gian, mỗi gian là khoảng giữa hai hàng cột, đứng nối nhau dưới một mái. Ô mã OTP mượn cách đếm đó: mã sáu số là sáu gian liền nhau, mỗi ô một ký tự. Phần cách điệu: mỗi ô có mép dưới dày như thanh xà; gian đình thật không có ô riêng, chỉ có hàng cột.
 
 export const clean = `for (const input of document.querySelectorAll('.vui-otp-input:not([data-wired])')) {
   input.dataset.wired = ''

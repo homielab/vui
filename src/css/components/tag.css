@@ -11,7 +11,7 @@
        surface (soft tints sit close to raised on sơn mài), and in forced
        colours it is the whole shape */
     border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
-    border-radius: var(--vui-mai-radius-sm);
+    border-radius: var(--vui-radius-sm);
     background: var(--vui-color-bg-fill);
     color: var(--vui-color-text-muted);
     font-size: var(--vui-font-size-small);

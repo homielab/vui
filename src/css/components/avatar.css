@@ -9,8 +9,7 @@
     inline-size: var(--vui-avatar-size);
     block-size: var(--vui-avatar-size);
     overflow: hidden;
-    /* Eave corners; -lg would read as a leaf at 64px, so large avatars keep -md */
-    border-radius: var(--vui-mai-radius-md);
+    border-radius: var(--vui-radius-md);
     background: var(--vui-color-son-700);
     color: var(--vui-color-snow);
     font-family: var(--vui-font-family-display);
@@ -24,16 +23,16 @@
   .vui-avatar[data-size='sm'],
   .vui-avatar-group[data-size='sm'] > .vui-avatar {
     --vui-avatar-size: 28px;
-    border-radius: var(--vui-mai-radius-sm);
+    border-radius: var(--vui-radius-sm);
   }
   .vui-avatar-group[data-size='md'] > .vui-avatar {
     --vui-avatar-size: 40px;
-    border-radius: var(--vui-mai-radius-md);
+    border-radius: var(--vui-radius-md);
   }
   .vui-avatar[data-size='lg'],
   .vui-avatar-group[data-size='lg'] > .vui-avatar {
     --vui-avatar-size: 64px;
-    border-radius: var(--vui-mai-radius-md);
+    border-radius: var(--vui-radius-md);
   }
   .vui-avatar img {
     inline-size: 100%;

@@ -40,7 +40,7 @@
     min-inline-size: 24px;
     block-size: 100%;
     margin: 0;
-    border-radius: var(--vui-mai-radius-xs);
+    border-radius: var(--vui-radius-xs);
     background: linear-gradient(var(--vui-hover-gallery-mark), var(--vui-hover-gallery-mark)) center bottom 5px / calc(100% - 8px) 2px no-repeat;
     cursor: pointer;
   }

@@ -19,7 +19,7 @@ Tree view takes its shape from the Vietnamese family register (gia phả). The p
   href='https://commons.wikimedia.org/wiki/File:GiaPhaNom.jpg'
 />
 
-In both shapes, the selected item has a pale cinnabar wash and a hoa thị, like the current page in the [Nav menu](/en/components/nav-menu/), with the eave corners of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape) shape. Use a tree for hierarchical data people open branch by branch: a family register, folders, deep categories.
+In both shapes, the selected item has a pale cinnabar wash and a hoa thị, like the current page in the [Nav menu](/en/components/nav-menu/). Use a tree for hierarchical data people open branch by branch: a family register, folders, deep categories.
 
 The version without script is nested `<details>` elements: press a person to see their descendants.
 
@@ -149,7 +149,7 @@ for (const tree of document.querySelectorAll('.vui-tree[role="tree"]:not([data-v
 
 Set `data-variant="pha-do"` (React `variant='pha-do'`) to draw the tree as a phả đồ page: the founding ancestor at the top, each generation one row lower, a line down from the parents, a bar joining the siblings, then a short line down to each person. The markup, keyboard and ARIA are the same as the list: ↓ ↑ move in reading order (a parent, then its children, one branch after another), → opens or goes to the first child, ← closes or goes to the parent.
 
-The stylised part: the register in the photo is written in columns, read right to left; vui's chart runs across, the eldest first, in the page's direction (reversed with `dir="rtl"`). Each name sits on a card with the eave corners of the Mái đình, and the small vermilion tick before it comes from the son mark beside each name on the paper. The joins are square ruled lines in `--vui-color-border-strong`; change them with `--vui-tree-line`, and the space between generations with `--vui-tree-gap`.
+The stylised part: the register in the photo is written in columns, read right to left; vui's chart runs across, the eldest first, in the page's direction (reversed with `dir="rtl"`). Each name sits on a small card, and the small vermilion tick before it comes from the son mark beside each name on the paper. The joins are square ruled lines in `--vui-color-border-strong`; change them with `--vui-tree-line`, and the space between generations with `--vui-tree-gap`.
 
 <Preview stack code={`<div style="overflow-x:auto">
   <ul class="vui-tree" role="tree" data-variant="pha-do" aria-label="Vạn family chart">

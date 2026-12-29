@@ -51,12 +51,12 @@ for (const list of document.querySelectorAll('.vui-tablist[role=tablist]')) {
 
 - Tabs are equals, views of one thing. Steps in a sequence are not tabs.
 - Short noun labels, optionally with a count Badge.
-- The chosen tab is in full-strength text on a cinnabar roof line (tips curled up like a communal-house roof): not colour alone.
+- The chosen tab is in full-strength text with a cinnabar rule under it: not colour alone.
 - Keyboard follows the WAI-ARIA tabs pattern: left/right arrows switch tabs (the panel follows), Home/End jump to the first/last, Tab moves into the panel. Only the chosen tab is in the Tab order (`tabindex="-1"` on the others). Plain HTML needs the script above; the React version (Base UI) has it built in.
 - Each tab points at its panel (`aria-controls`); hidden panels get `hidden`. Name the `tablist` with `aria-label`.
 - Many tabs on a phone: the tab bar scrolls sideways, with a thin scrollbar to show there are more.
 - A tab that can't be used yet: `disabled` (React: Base UI sets `aria-disabled`), faded text and a `not-allowed` cursor; arrow keys still reach it, so people know it is there.
-- Vertical tabs: `data-orientation="vertical"` on `.vui-tabs` and `aria-orientation="vertical"` on the `tablist`. The tabs stand in a column at the start, the roof line turns to the edge next to the panel; up / down arrows switch tabs (the script above reads `aria-orientation` and changes the keys itself). For wide settings pages, not for phones.
+- Vertical tabs: `data-orientation="vertical"` on `.vui-tabs` and `aria-orientation="vertical"` on the `tablist`. The tabs stand in a column at the start, the rule moves to the edge next to the panel; up / down arrows switch tabs (the script above reads `aria-orientation` and changes the keys itself). For wide settings pages, not for phones.
 
 ## React
 

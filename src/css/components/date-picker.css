@@ -31,7 +31,7 @@
     border: 1px solid var(--vui-color-border-strong);
     /* The beam (xà), as on Input */
     border-block-end-width: 2px;
-    border-radius: var(--vui-mai-radius-md);
+    border-radius: var(--vui-radius-md);
     background: var(--vui-color-bg-raised);
     color: var(--vui-color-text-default);
     cursor: text;
@@ -73,7 +73,7 @@
     margin: 0;
     padding: 0;
     border: 0;
-    border-radius: var(--vui-mai-radius-sm);
+    border-radius: var(--vui-radius-sm);
     background: none;
     color: var(--vui-color-text-muted);
     cursor: pointer;

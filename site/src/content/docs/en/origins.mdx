@@ -327,7 +327,7 @@ The đình is where a village worships its guardian spirit, meets on village mat
 
    <RoofDiagram step='flatten' label='Ends A and B of the roof line become large rounded corners at the top left and bottom right of a rectangle' />
 
-4. **Make it a token.** The arc is wider than it is tall, like a roof that reaches out more than up. A 40px button uses `--vui-mai-radius-md`: 16 × 13px on the large corners, 3px on the small ones. There are four sizes, from `xs` (4px and 1px) for small marks to `lg` (32 × 26px and 6px) for cards and dialogs. The corners are a drawing, so they don't flip in right-to-left pages.
+4. **Make it a token.** The arc is wider than it is tall, like a roof that reaches out more than up. A 40px primary button uses `--vui-mai-radius-md`: 16 × 13px on the large corners, 3px on the small ones. Large blocks such as cards and dialogs use `lg`: 32 × 26px and 6px. Only those wear eave corners, so they stay an accent; inputs, tags, tables and other small components have even corners. The corners are a drawing, so they don't flip in right-to-left pages.
 
 5. **Beam.** Right under the edge of the tiles runs a dark wooden beam the whole length of the roof. A button has a 3px darker line along its bottom edge; when pressed the line goes, as if the roof had settled.
 
@@ -341,7 +341,7 @@ The đình is where a village worships its guardian spirit, meets on village mat
      href='https://commons.wikimedia.org/wiki/File:%C4%90%C3%ACnh_B%E1%BA%A3ng_communal_house.JPG'
    />
 
-6. **Fish-scale tiles.** Each tile ends in a round edge, laid in staggered rows. The band on top of a card ends in a row of such scales, and the filled part of a progress bar is a row of tiles.
+6. **Fish-scale tiles.** Each tile ends in a round edge, laid in staggered rows. The band on top of a card ends in a row of such scales, the top edge of a dialog is two rows, and the filled part of a progress bar is a row of tiles.
 
    <OriginPhoto
      src='/origins/dinh-bang-ngoi.webp'
@@ -353,7 +353,7 @@ The đình is where a village worships its guardian spirit, meets on village mat
      href='https://commons.wikimedia.org/wiki/File:%C4%90%C3%ACnh_B%E1%BA%A3ng_communal_house.JPG'
    />
 
-7. **Result.** Buttons with eave corners and a beam (press one to see the beam go), and a card whose band ends in a row of tiles.
+7. **Result.** A primary button with eave corners and a beam (press one to see the beam go), and a card whose band ends in a row of tiles.
 
    <Preview
      code={`<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
@@ -453,7 +453,7 @@ Beyond the colours, the roof and the Seal, some components have an object of the
 - [Calendar](/en/components/calendar/), also the calendar the Date picker opens: the tear-off calendar sheet, the solar date large, the lunar date and the can chi year small beneath.
 - [Countdown](/en/components/countdown/): the tear-off calendar block, one sheet a day, counted down to Tết.
 - [Rating](/en/components/rating/): the four-petal hoa thị of carved wooden window grilles instead of a star.
-- [Chat bubble](/en/components/chat-bubble/): the đầu đao as its two uneven top corners, the eave as its bottom line.
+- [Chat bubble](/en/components/chat-bubble/): the eave as its bottom line.
 - [Progress](/en/components/progress/): fish-scale roof tiles, the tiled part shows how far the work has come.
 - [Stat](/en/components/stat/): the merit board of a communal house or pagoda, a small label and a big figure.
 - [Timeline](/en/components/timeline/): a family register, one generation after another.

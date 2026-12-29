@@ -29,7 +29,7 @@
     padding-inline: var(--vui-space-3);
     border: 1px solid var(--vui-color-border-strong);
     border-block-end-width: 2px;
-    border-radius: var(--vui-mai-radius-md);
+    border-radius: var(--vui-radius-md);
     background: var(--vui-color-bg-raised);
     color: var(--vui-color-text-default);
     font: inherit;

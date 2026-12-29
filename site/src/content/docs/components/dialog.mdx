@@ -52,7 +52,8 @@ Xoá hay một bước không hoàn tác được thì hỏi bằng `role="alert
 - Tự dựng bằng `role="dialog"` thay cho `<dialog>`: thêm `aria-modal="true"`, giữ focus bên trong và khoá cuộn trang bằng script. Ví dụ tĩnh ở trên không có `aria-modal` vì nó nằm giữa trang tài liệu.
 - Nút đóng đặt cuối trong DOM: focus đầu tiên rơi vào nội dung và nút trả lời, nút đóng ở góc chỉ là lối tắt.
 - Bản React (Base UI Dialog) dùng cùng class. Popover, menu, tooltip mở bên trong luôn nằm trên hộp thoại (token `--vui-layer-*`).
-- Hình dáng: góc đầu đao lớn (`--vui-mai-radius-lg`) và đường mái đỏ son giữa mép trên; đệm trên thêm 14px để đường mái không đè lên tiêu đề hay nút đóng.
+- Hình dáng: góc đầu đao lớn (`--vui-mai-radius-lg`) và hai hàng ngói vảy cá dọc mép trên, cùng cách vẽ với băng của [Card](/components/card/); đệm trên và nút đóng lùi xuống 24px (`--vui-dialog-tiles`) để ngói không đè lên chữ. Nội dung dài thì ngói cuộn đi cùng tiêu đề.
+- `role="alertdialog"` (React `AlertDialog`) để trơn, không có ngói: trang trí làm nhẹ lời cảnh báo.
 
 ## React
 

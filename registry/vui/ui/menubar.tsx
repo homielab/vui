@@ -34,7 +34,7 @@ export type MenubarMenuProps = ComponentProps<typeof MenubarMenu>
 
 export type MenubarTriggerProps = WithClassName<ComponentProps<typeof Menu.Trigger>>
 
-/** The name of a menu on the bar; wears the roof line while its menu is open. */
+/** The name of a menu on the bar; has a rule under it while its menu is open. */
 export function MenubarTrigger({ className, ...props }: MenubarTriggerProps) {
   return <Menu.Trigger className={cx('vui-menubar-trigger', className)} {...props} />
 }

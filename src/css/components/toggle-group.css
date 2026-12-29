@@ -20,7 +20,7 @@
     padding-block: 0;
     padding-inline: var(--vui-space-4);
     border: 1px solid var(--vui-color-border-strong);
-    border-radius: var(--vui-mai-radius-md);
+    border-radius: var(--vui-radius-md);
     background: var(--vui-color-bg-raised);
     color: var(--vui-color-text-default);
     font: inherit;
@@ -42,7 +42,7 @@
   }
   /* Lighter than the join's rules, so the joined corners stay square */
   :where(.vui-toggle-group[data-size='sm']) > .vui-toggle {
-    border-radius: var(--vui-mai-radius-sm);
+    border-radius: var(--vui-radius-sm);
   }
   /* The radio covers its label: clicks and touch land on it, and it stays in the page for
      screen readers and arrow keys, only unseen */

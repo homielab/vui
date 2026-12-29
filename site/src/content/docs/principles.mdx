@@ -24,12 +24,13 @@ description: "Một điểm nhấn mỗi màn hình, màu có nghĩa, chữ Vi�
 
 ## Hình dáng: Mái đình
 
-Component lấy dáng từ mái đình làng, chỉ bằng `border-radius` và mask, không ảnh, không chuyển động. Từng bước từ ảnh đình thật tới hình dáng: [Từ chất liệu tới giao diện](/origins/#mái-đình-thành-hình-dáng-component).
+Vietnam UI lấy nét riêng từ mái đình làng, chỉ bằng `border-radius` và mask, không ảnh, không chuyển động. Từng bước từ ảnh đình thật tới hình dáng: [Từ chất liệu tới giao diện](/origins/#mái-đình-thành-hình-dáng-component).
 
-- **Góc đầu đao:** góc trên trái và dưới phải bo lớn, hai góc kia nhỏ (`--vui-mai-radius-xs` cho dấu nhỏ tới 16px, `-sm` cho control cao tới 36px, `-md` cho 40px, `-lg` cho thẻ và hộp thoại). Góc là hình vẽ, không đảo chiều ở trang phải sang trái.
+- **Góc đầu đao:** góc trên trái và dưới phải bo lớn, hai góc kia nhỏ (`--vui-mai-radius-lg`). Đây là điểm nhấn nên chỉ khối lớn (thẻ, hộp thoại, drawer, tờ lịch, lì xì), nút chính và FAB (`--vui-mai-radius-md`) mang nó; mọi component khác bo đều bằng `--vui-radius-xs` / `-sm` / `-md`, vì một nét lặp ở khắp nơi thì không còn là điểm nhấn. Góc là hình vẽ, không đảo chiều ở trang phải sang trái.
 - **Đường xà:** nút có một đường đậm ở mép dưới; ô nhập và ô chọn có mép dưới dày hơn. Khi nhấn, xà biến mất như mái vừa hạ xuống.
 - **Hoa thị** của song cửa đánh dấu radio được chọn và công tắc đang bật. Checkbox giữ dấu tích vì ở cỡ 20px dấu tích dễ đọc hơn.
-- **Đường mái** cong vểnh hai đầu và **ngói vảy cá** dành cho thẻ, thông báo, hộp thoại, tab và màn trống.
+- **Ngói vảy cá** ở băng của thẻ, mép trên hộp thoại và phần đã chạy của thanh tiến trình. Hộp thoại cảnh báo (`alertdialog`), bảng lệnh, menu và popover để trơn.
+- Mục đang chọn của tab, navbar, menubar có một vạch đỏ son thẳng.
 - Chế độ tương phản cao bỏ phần trang trí, giữ viền và chữ.
 
 ## Tránh

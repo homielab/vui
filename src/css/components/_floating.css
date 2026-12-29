@@ -5,7 +5,7 @@
     box-sizing: border-box;
     margin: 0;
     border: 1px solid var(--vui-color-border-default);
-    border-radius: var(--vui-mai-radius-md);
+    border-radius: var(--vui-radius-md);
     background: var(--vui-color-bg-raised);
     color: var(--vui-color-text-default);
     box-shadow: var(--vui-shadow-md);

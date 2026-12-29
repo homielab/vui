@@ -41,7 +41,7 @@
     gap: var(--vui-space-2);
     min-block-size: var(--vui-size-control-sm);
     padding-inline: var(--vui-space-2);
-    border-radius: var(--vui-mai-radius-sm);
+    border-radius: var(--vui-radius-sm);
     color: var(--vui-color-text-default);
     list-style: none;
     cursor: pointer;
@@ -145,7 +145,7 @@
     block-size: 18px;
     box-sizing: border-box;
     border: 1.5px solid var(--vui-color-border-strong);
-    border-radius: var(--vui-mai-radius-xs);
+    border-radius: var(--vui-radius-xs);
     background: var(--vui-color-bg-raised);
   }
   .vui-tree-check::before {
@@ -239,7 +239,7 @@
     margin-inline: auto;
     padding-block: var(--vui-space-1);
     border: 1px solid var(--vui-color-border-default);
-    border-radius: var(--vui-mai-radius-sm);
+    border-radius: var(--vui-radius-sm);
     background: var(--vui-color-bg-raised);
     white-space: nowrap;
   }
@@ -255,7 +255,7 @@
     inline-size: 4px;
     block-size: 0.8em;
     margin-inline-end: var(--vui-space-2);
-    border-radius: var(--vui-mai-radius-xs);
+    border-radius: var(--vui-radius-xs);
     background: var(--vui-color-primary-default);
     rotate: 12deg;
   }

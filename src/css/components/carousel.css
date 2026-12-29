@@ -88,7 +88,7 @@
     block-size: 24px;
     padding: 0;
     border: 0;
-    border-radius: var(--vui-mai-radius-xs);
+    border-radius: var(--vui-radius-xs);
     background: none;
     cursor: pointer;
   }
@@ -98,7 +98,7 @@
     inline-size: 10px;
     block-size: 10px;
     border: 2px solid var(--vui-color-border-strong);
-    border-radius: var(--vui-mai-radius-xs);
+    border-radius: var(--vui-radius-xs);
   }
   .vui-carousel-dot:hover::before {
     border-color: var(--vui-color-primary-default);

@@ -20,7 +20,7 @@ Nút cho một hành động. Một nút chính đỏ son mỗi màn hình.
 
 ### Cỡ lớn
 
-`data-size="lg"` cao 48px, chữ 17px, cho màn hình cảm ứng, trang đăng nhập và hero; góc đầu đao giữ như cỡ `md`. Icon trong nút lớn vẽ 20px.
+`data-size="lg"` cao 48px, chữ 17px, cho màn hình cảm ứng, trang đăng nhập và hero; góc bo giữ như cỡ `md`. Icon trong nút lớn vẽ 20px.
 
 <Preview code={`<button class="vui-btn" data-variant="primary" data-size="lg" type="button">Đăng nhập</button>
 <button class="vui-btn" data-variant="secondary" data-size="lg" type="button">Tạo gia phả mới</button>
@@ -37,7 +37,7 @@ Nút cho một hành động. Một nút chính đỏ son mỗi màn hình.
 - Đang xử lý: `aria-busy="true"` và `aria-disabled="true"` (không dùng `disabled`, để nút giữ focus), kèm một `.vui-spinner` trong nút. Trình duyệt vẫn phát sự kiện click trên nút `aria-disabled`: mã của bạn phải bỏ qua nó. `Button` của React tự làm việc này khi có `loading` hoặc `aria-disabled`.
 - Tắt hẳn: `disabled`. Với liên kết trông như nút: bỏ `href`, thêm `role="link"` và `aria-disabled="true"`.
 - Chế độ tương phản cao (forced colors): nút có viền, vòng focus và trạng thái tắt bằng màu hệ thống.
-- Hình dáng: góc đầu đao (`--vui-mai-radius-md`, cỡ `sm` dùng `-sm` cho đỡ lệch) và đường xà ở mép dưới của nút `primary`, `secondary`, `accent`, `danger`. Khi nhấn hoặc tắt thì xà biến mất.
+- Hình dáng: chỉ nút `primary` mang góc bo đều (`--vui-radius-md`, cỡ `sm` dùng `-sm`) để việc chính nổi lên; nút khác bo đều. Nút `primary`, `secondary`, `accent`, `danger` có đường xà ở mép dưới. Khi nhấn hoặc tắt thì xà biến mất.
 
 ## React
 

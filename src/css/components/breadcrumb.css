@@ -32,7 +32,7 @@
     text-decoration: underline;
     text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
     text-underline-offset: 3px;
-    border-radius: var(--vui-mai-radius-xs);
+    border-radius: var(--vui-radius-xs);
   }
   .vui-breadcrumb a:hover {
     color: var(--vui-color-primary-default);

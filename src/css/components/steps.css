@@ -41,7 +41,7 @@
   .vui-steps[data-orientation='vertical'] > .vui-step:last-child {
     padding-block-end: 0;
   }
-  /* The marker: a plot with eave corners, numbered until it is done */
+  /* The marker: a plot, numbered until it is done */
   .vui-step-marker {
     flex: none;
     box-sizing: border-box;
@@ -50,7 +50,7 @@
     inline-size: var(--vui-step-marker);
     block-size: var(--vui-step-marker);
     border: 1.5px solid var(--vui-color-border-strong);
-    border-radius: var(--vui-mai-radius-sm);
+    border-radius: var(--vui-radius-sm);
     background: var(--vui-color-bg-raised);
     color: var(--vui-color-text-muted);
     font-size: var(--vui-font-size-small);

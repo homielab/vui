@@ -8,7 +8,7 @@
     text-decoration-thickness: 1px;
     text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
     text-underline-offset: 0.2em;
-    border-radius: var(--vui-mai-radius-xs);
+    border-radius: var(--vui-radius-xs);
     cursor: pointer;
   }
   .vui-link:visited {

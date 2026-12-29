@@ -102,13 +102,13 @@ for (const [name, theme] of [
     }
   })
 
-  test(`${name}: Mái đình roof lines and card tiles reach 3:1`, () => {
+  test(`${name}: chosen tab rules, dialog tiles and card tiles reach 3:1`, () => {
     const pairs = [
-      // dialog, tab, empty state: cinnabar roof on the surface
+      // the rule under a chosen tab, navbar link or open menu
       ['primary-default', 'bg-canvas'],
       ['primary-default', 'bg-raised']
     ]
-    // card tiles: tone over the band and the card
+    // card and dialog tiles: tone over the band and the surface
     for (const tone of ['primary', 'accent', 'success', 'info', 'highlight']) {
       pairs.push([`${tone}-default`, 'bg-raised'], [`${tone}-default`, `${tone}-soft`])
     }

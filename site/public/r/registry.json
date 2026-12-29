@@ -263,7 +263,7 @@
       "name": "join",
       "type": "registry:ui",
       "title": "Join",
-      "description": "Buttons, inputs and selects side by side as one block; only the ends keep the eave corners.",
+      "description": "Buttons, inputs and selects side by side as one block; only the two ends keep their round corners.",
       "dependencies": [
         "@base-ui/react"
       ],

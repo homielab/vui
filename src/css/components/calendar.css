@@ -96,7 +96,7 @@
     margin: 0;
     padding: 0;
     border: 0;
-    border-radius: var(--vui-mai-radius-sm);
+    border-radius: var(--vui-radius-sm);
     background: transparent;
     color: inherit;
     font: inherit;

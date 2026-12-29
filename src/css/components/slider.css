@@ -13,7 +13,7 @@
   }
   .vui-slider::-webkit-slider-runnable-track {
     block-size: 6px;
-    border-radius: var(--vui-mai-radius-xs);
+    border-radius: var(--vui-radius-xs);
     background: linear-gradient(
       to right,
       var(--vui-color-primary-default) var(--vui-slider-fill),
@@ -30,12 +30,12 @@
   }
   .vui-slider::-moz-range-track {
     block-size: 6px;
-    border-radius: var(--vui-mai-radius-xs);
+    border-radius: var(--vui-radius-xs);
     background: var(--vui-color-border-strong);
   }
   .vui-slider::-moz-range-progress {
     block-size: 6px;
-    border-radius: var(--vui-mai-radius-xs);
+    border-radius: var(--vui-radius-xs);
     background: var(--vui-color-primary-default);
   }
   /* The thumb is 20px in every browser: border-box, since the engines' defaults differ */
@@ -46,8 +46,7 @@
     block-size: 20px;
     margin-block-start: -7px;
     border: 2px solid var(--vui-color-primary-default);
-    /* An eave-cornered thumb, like the buttons */
-    border-radius: var(--vui-mai-radius-sm);
+    border-radius: var(--vui-radius-sm);
     background: var(--vui-color-bg-raised);
     box-shadow: var(--vui-shadow-sm);
   }
@@ -56,8 +55,7 @@
     inline-size: 20px;
     block-size: 20px;
     border: 2px solid var(--vui-color-primary-default);
-    /* An eave-cornered thumb, like the buttons */
-    border-radius: var(--vui-mai-radius-sm);
+    border-radius: var(--vui-radius-sm);
     background: var(--vui-color-bg-raised);
     box-shadow: var(--vui-shadow-sm);
   }

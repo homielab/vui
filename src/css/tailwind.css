@@ -11,8 +11,8 @@
  * Every key below uses a Tailwind namespace with the VUI token's own name
  * (text-body = --vui-font-size-body, h-control-md = --vui-size-control-md),
  * so colour, type, shadow and control-height scales match components;
- * rounded-sm/md/lg map the even --vui-radius-* scale while VUI components use
- * the uneven eave corners --vui-mai-radius-*. `inline` writes the --vui-*
+ * rounded-xs/sm/md/lg map the even --vui-radius-* scale; cards, dialogs and the
+ * primary button use the uneven eave corners --vui-mai-radius-*. `inline` writes the --vui-*
  * variable into each utility, so it follows the theme. `dark:` follows
  * <html data-theme="dark">, and stops inside a data-theme="light" region.
  *
@@ -104,6 +104,7 @@
   --leading-normal: var(--vui-font-line-height-normal);
   --leading-relaxed: var(--vui-font-line-height-relaxed);
 
+  --radius-xs: var(--vui-radius-xs);
   --radius-sm: var(--vui-radius-sm);
   --radius-md: var(--vui-radius-md);
   --radius-lg: var(--vui-radius-lg);

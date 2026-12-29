@@ -20,7 +20,7 @@ A button for one action. One cinnabar primary per screen.
 
 ### Large
 
-`data-size="lg"` is 48px tall with 17px text, for touch screens, sign-in pages and a hero; the eave corners stay those of `md`. Draw icons at 20px in a large button.
+`data-size="lg"` is 48px tall with 17px text, for touch screens, sign-in pages and a hero; the corners stay those of `md`. Draw icons at 20px in a large button.
 
 <Preview code={`<button class="vui-btn" data-variant="primary" data-size="lg" type="button">Đăng nhập</button>
 <button class="vui-btn" data-variant="secondary" data-size="lg" type="button">Tạo gia phả mới</button>
@@ -37,7 +37,7 @@ A button for one action. One cinnabar primary per screen.
 - Busy: `aria-busy="true"` and `aria-disabled="true"` (not `disabled`, so the button keeps focus), with a `.vui-spinner` inside. Browsers still fire click on an `aria-disabled` button: your code must ignore it. The React `Button` does that itself when `loading` or `aria-disabled` is set.
 - Off for good: `disabled`. For a link that looks like a button: drop the `href`, add `role="link"` and `aria-disabled="true"`.
 - Forced colours (Windows high contrast): the button keeps an outline, a focus ring and a greyed-out off state, in system colours.
-- Shape: eave corners (`--vui-mai-radius-md`; `sm` uses `-sm`, a gentler slant) and a beam along the bottom of `primary`, `secondary`, `accent` and `danger` buttons. The beam goes when the button is pressed or off.
+- Shape: only the `primary` button wears even corners (`--vui-radius-md`; `sm` uses `-sm`), so the main action stands out; the others have even corners. `primary`, `secondary`, `accent` and `danger` buttons have a beam along the bottom. The beam goes when the button is pressed or off.
 
 ## React
 

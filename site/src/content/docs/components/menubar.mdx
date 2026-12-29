@@ -8,7 +8,7 @@ import PropsTable from '../../../components/PropsTable.astro'
 import ReactDemo from '../../../components/ReactDemo.astro'
 import MenubarDemo from '../../../demos/menubar.tsx'
 
-Dưới mép ngói của ngôi đình là một cây xà gỗ chạy suốt chiều dài mái, các gian mở ra bên dưới nó. Menubar là cây xà ấy của một ứng dụng: một thanh ngang nằm yên, mỗi tên trên thanh mở ra một menu bên dưới. Menu đang mở mang **đường mái** đỏ son cong vểnh hai đầu, cùng dấu với tab đang chọn và link trang đang mở của [Navbar](/components/navbar/); đường ấy đồ từ ảnh đình Đình Bảng, xem [Mái đình thành hình dáng component](/origins/#mái-đình-thành-hình-dáng-component). Phần cách điệu: xà thật không treo gì bên dưới; ở đây chỉ mượn vị trí của nó (ngay dưới mái, chạy suốt) và đường cong của mép mái. Tấm menu là tấm của [Dropdown menu](/components/dropdown-menu/).
+Dưới mép ngói của ngôi đình là một cây xà gỗ chạy suốt chiều dài mái, các gian mở ra bên dưới nó. Menubar là cây xà ấy của một ứng dụng: một thanh ngang nằm yên, mỗi tên trên thanh mở ra một menu bên dưới. Menu đang mở có một vạch đỏ son dưới tên, cùng dấu với tab đang chọn và link trang đang mở của [Navbar](/components/navbar/). Chuyện mái đình: [Mái đình thành hình dáng component](/origins/#mái-đình-thành-hình-dáng-component). Phần cách điệu: xà thật không treo gì bên dưới; ở đây chỉ mượn vị trí của nó (ngay dưới mái, chạy suốt). Tấm menu là tấm của [Dropdown menu](/components/dropdown-menu/).
 
 <ReactDemo name="menubar"><MenubarDemo client:visible /></ReactDemo>
 
@@ -44,7 +44,7 @@ Bản HTML thuần là nhóm nút, không phải `role="menubar"`, nên ít hơn
 - Trong menu: Tab đi qua từng mục, Enter chọn, Esc hoặc bấm ra ngoài đóng và focus về nút mở; không có mũi tên lên / xuống hay gõ chữ để nhảy.
 - Không có menu con, mục tích chọn hay mục chọn một.
 - Trình duyệt chưa có CSS anchor positioning thì menu hiện giữa màn hình thay vì dưới tên của nó.
-- Đường mái trên tên menu đang mở cần `:has()` và `:popover-open`; menu phải đứng ngay sau nút của nó.
+- Vạch dưới tên menu đang mở cần `:has()` và `:popover-open`; menu phải đứng ngay sau nút của nó.
 
 Cần đủ các thứ trên thì dùng bản React.
 
@@ -56,7 +56,7 @@ Cần đủ các thứ trên thì dùng bản React.
 - Phím tắt hiện bằng [Kbd](/components/kbd/) ở cuối mục (`aria-hidden`) và báo cho trình đọc màn hình bằng `aria-keyshortcuts` trên mục. Menu chỉ hiển thị phím tắt: việc bắt phím là của ứng dụng.
 - Lệnh chưa dùng được thì khoá (`disabled`), đừng ẩn: người dùng nhớ vị trí của lệnh.
 - Hành động nguy hiểm ở cuối menu, sau đường kẻ, màu gạch nung.
-- Menu đang mở không chỉ khác màu: tên đậm màu hơn và có đường mái bên dưới; chế độ tương phản cao thay đường mái bằng vạch thẳng.
+- Menu đang mở không chỉ khác màu: tên đậm màu hơn và có vạch đỏ son bên dưới, giữ cả ở chế độ tương phản cao.
 - Thanh hẹp thì các tên xuống dòng; trên điện thoại nên gom lệnh vào một Dropdown menu.
 
 ## React

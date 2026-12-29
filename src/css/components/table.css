@@ -9,7 +9,7 @@
     max-inline-size: 100%;
     overflow-x: auto;
     border: 1px solid var(--vui-color-border-default);
-    border-radius: var(--vui-mai-radius-md);
+    border-radius: var(--vui-radius-md);
     background: var(--vui-color-bg-raised);
     /* Sticky header cells stack inside the frame, never over the page */
     isolation: isolate;
@@ -84,7 +84,7 @@
     padding-block: 0;
     padding-inline: var(--vui-space-2);
     border: 0;
-    border-radius: var(--vui-mai-radius-sm);
+    border-radius: var(--vui-radius-sm);
     background: none;
     color: inherit;
     font: inherit;

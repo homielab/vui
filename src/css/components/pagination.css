@@ -17,7 +17,7 @@
     padding-block: 0;
     padding-inline: var(--vui-space-2);
     border: 1px solid transparent;
-    border-radius: var(--vui-mai-radius-sm);
+    border-radius: var(--vui-radius-sm);
     color: var(--vui-color-text-default);
     font-variant-numeric: tabular-nums;
     text-decoration: none;

@@ -13,7 +13,7 @@
     padding-block: 0;
     padding-inline: var(--vui-space-1);
     border: 0;
-    border-radius: var(--vui-mai-radius-sm);
+    border-radius: var(--vui-radius-sm);
     background: none;
     color: var(--vui-color-primary-default);
     font: inherit;

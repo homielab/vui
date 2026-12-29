@@ -2,7 +2,7 @@
 
 Each component is CSS classes in `@homielab/vui/vui.css`; the React versions (`npx shadcn add @vui/<name>`) render the same markup. Use React when the project already uses the registry; otherwise use the markup.
 
-Shapes follow Mái đình (the communal-house roof), built into the classes: eave corners (`--vui-mai-radius-xs|sm|md|lg`: large top-left and bottom-right, on avatars too), a beam under buttons and a thicker bottom edge on inputs and selects, a hoa thị for the chosen radio and a switch that is on (checkboxes keep the tick); roof lines (đường mái) crown alerts and dialogs and mark the chosen tab, card bands end in fish-scale tiles, and progress bars fill with a row of roof tiles. Don't override `border-radius` on components with a plain value: it removes the signature. For your own elements, use the same tokens (`border-radius: var(--vui-mai-radius-md)`).
+Shapes follow Mái đình (the communal-house roof), built into the classes: eave corners (large top-left and bottom-right) on large blocks (`--vui-mai-radius-lg`: cards, dialogs, drawers, calendar sheets), the primary button and the FAB (`--vui-mai-radius-md`), even corners (`--vui-radius-xs|sm|md`) on everything else, a beam under buttons and a thicker bottom edge on inputs and selects, a hoa thị for the chosen radio and a switch that is on (checkboxes keep the tick); the chosen tab has a straight cinnabar rule, card bands end in fish-scale tiles, dialogs have two rows of them along the top (alert dialogs and the command palette stay plain), and progress bars fill with a row of roof tiles. Don't override `border-radius` on components with a plain value: it removes the signature. For your own elements: `var(--vui-mai-radius-lg)` on the one large block of an area, `var(--vui-radius-md)` or `-sm` on the rest; eave corners everywhere stop being an accent.
 
 ## Button
 
@@ -450,7 +450,7 @@ import { Fieldset } from '@/components/ui/fieldset'
 
 ## Join
 
-Buttons, inputs and selects side by side as one block: only the two ends keep the eave corners, neighbours share one border.
+Buttons, inputs and selects side by side as one block: only the two ends keep their round corners, neighbours share one border.
 
 ```html
 <div class="vui-join" role="group" aria-label="Search the family tree">
@@ -872,7 +872,7 @@ A message that stays on the page: information, success, warning, error.
 - Only an alert that appears while the page is open (after saving, on an error) takes a role: `danger` uses `role="alert"` so screen readers announce it at once, the others `role="status"` (React: `live`). An alert that is there when the page loads gets no role: it would not be read, only add noise.
 - The title says what happened; the next line says what to do. Errors don't apologise and are never vague.
 - For a message that comes and goes, use Toast.
-- Shape: eave corners (`--vui-mai-radius-md`) and a roof line with curled tips in its tone, rising above the top edge; the alert keeps `margin-top: 6px` to make room for it.
+- Shape: even corners (`--vui-radius-md`).
 
 React (`npx shadcn add @vui/alert`):
 
@@ -898,7 +898,7 @@ A short message after an action, that shows and then hides itself.
 - At most one action. There is always a close button.
 - Bottom end corner on wide screens (bottom-right, bottom-left in right-to-left pages), bottom-centre on phones. Swipe towards the end to dismiss (React follows `<html dir>` by itself; `dir` on `Toaster` overrides it).
 - Without React: the `<div class="vui-toaster" role="status">` region must be on the page from the start; insert each `.vui-toast` into it. A toast inserted together with its region is not read.
-- Shape: eave corners (`--vui-mai-radius-md`); the tone is on the starting edge.
+- Shape: even corners (`--vui-radius-md`); the tone is on the starting edge.
 
 React (`npx shadcn add @vui/toast`):
 
@@ -931,7 +931,7 @@ How far along a task is: an upload, an import, the steps of a form.
 - With reduced motion, a bar without a value does not sweep; the whole track fills faintly.
 - `data-tone` (React `tone`): `success`, `info`, `accent` (warning), `danger`; default cinnabar.
 - Under about 2 seconds, no progress bar is needed.
-- Shape: a row of roof tiles: fish-scale tile lines on the filled part, small eave corners (`--vui-mai-radius-sm`); 14px tall.
+- Shape: a row of roof tiles: fish-scale tile lines on the filled part, small corners (`--vui-radius-sm`); 14px tall.
 
 React (`npx shadcn add @vui/progress`):
 
@@ -1013,7 +1013,7 @@ The shape of content on its way.
 - Draw roughly the real content's shape so the page doesn't jump when data arrives.
 - Hidden from screen readers (`aria-hidden`); the loading region gets `aria-busy="true"` and a `vui-sr-only` line saying what is loading.
 - A slow sheen; off with reduced motion.
-- Shape: eave corners (`--vui-mai-radius-sm`, text lines `-xs`), so placeholders look like the components that replace them; `data-shape="circle"` stays round.
+- Shape: even corners (`--vui-radius-sm`, text lines `-xs`), so placeholders look like the components that replace them; `data-shape="circle"` stays round.
 
 React (`npx shadcn add @vui/skeleton`):
 
@@ -1099,7 +1099,7 @@ Days, hours, minutes and seconds left until a moment: Lunar New Year's Eve, a sa
 - A script updates the numbers on each whole second; replace the value element with a new copy to replay the sheet turn (no motion with reduced motion). Digits are `tabular-nums`.
 - The first unit holds everything larger (no days → hours can pass 24); later units have two digits.
 - `data-variant="inline"` for running text, without sheets.
-- Shape: lịch bloc sheets (the tear-off calendar counted down to Tết): eave corners, a cinnabar binding on top.
+- Shape: lịch bloc sheets (the tear-off calendar counted down to Tết): a cinnabar binding on top.
 
 React (`npx shadcn add @vui/countdown`):
 
@@ -1126,7 +1126,6 @@ Nothing here yet, and how to start.
 - Say why it is empty and the first thing to do. One primary button, at most one more.
 - A small lotus (the simple version) is the default art; swap in a motif that suits the content. It is decoration only: `.vui-empty-art` has `aria-hidden="true"`.
 - Proverbs belong here (empty and welcome screens), not in error messages.
-- Shape: a short cinnabar roof line above the title (decoration; forced colours drop it).
 
 React (`npx shadcn add @vui/empty-state`):
 
@@ -1204,7 +1203,7 @@ A box in the middle of the screen that blocks the rest until the person answers.
 - What cannot be undone (deleting for good): `<dialog class="vui-dialog" role="alertdialog" aria-labelledby aria-describedby>` without `closedby` and without the corner button; the safe button comes first with `autofocus`. React: `AlertDialog`, `AlertDialogTrigger`, `AlertDialogContent`, `AlertDialogTitle`, `AlertDialogDescription`, `AlertDialogActions`, `AlertDialogClose` from the same file.
 - The close button comes last in the DOM: first focus lands on the content and the answer buttons; the corner button is a shortcut.
 - The React version (Base UI Dialog) uses the same classes. Popovers, menus and tooltips opened inside always sit above it (the `--vui-layer-*` tokens).
-- Shape: large eave corners (`--vui-mai-radius-lg`) and a cinnabar roof line centred on the top edge; 14px more padding on top keeps it clear of the title and the close button.
+- Shape: large eave corners (`--vui-mai-radius-lg`) and two rows of fish-scale tiles along the top edge (24px, `--vui-dialog-tiles`; the top padding and close button make room); `role="alertdialog"` stays plain.
 
 React (`npx shadcn add @vui/dialog`):
 
@@ -1301,7 +1300,7 @@ A small layer next to what opened it: more information or a short form.
 - Give it a name for screen readers: `role="dialog"` + `aria-labelledby` pointing at its title (or `aria-label`).
 - Native `popover`: the button has `popovertarget`; the browser reports open/closed and returns focus. With CSS anchor positioning it sits just below that button (the button is its anchor) and flips at the edges; without it, it shows in the centre. It fades in and out.
 - The React version (Base UI) places it next to its trigger and flips at the edges; opened inside a Dialog it still sits on top.
-- Shape: eave corners (`--vui-mai-radius-md`).
+- Shape: even corners (`--vui-radius-md`).
 
 React (`npx shadcn add @vui/popover`):
 
@@ -1353,7 +1352,7 @@ for (const anchor of document.querySelectorAll('.vui-tooltip-anchor')) {
 - A tooltip that adds information (a shortcut): link it with `aria-describedby`.
 - Plain HTML: wrap the button and its tooltip in `.vui-tooltip-anchor`; the tooltip shows above on hover and keyboard focus, and stays while the pointer is on it. The short script above hides it on Esc.
 - Reverse colours (text on ink) set it apart, with the contrast of body text.
-- Shape: small eave corners (`--vui-mai-radius-sm`).
+- Shape: small corners (`--vui-radius-sm`).
 
 React (`npx shadcn add @vui/tooltip`):
 
@@ -1403,7 +1402,7 @@ A list of actions behind a button.
 - Plain HTML is a group of buttons in a `popover`, not `role="menu"`: Tab moves through the items, Enter picks, Esc or a click outside closes; the trigger (`popovertarget`) reports open/closed by itself. After the action, close it with `menu.hidePopover()`.
 - For a menu that follows the WAI-ARIA pattern (arrow keys, typing to jump), use the React version (Base UI).
 - Icons are `aria-hidden="true"`; a shortcut shows in `.vui-menu-shortcut` (`aria-hidden`) and reaches screen readers through `aria-keyshortcuts` on the item.
-- Shape: eave corners (`--vui-mai-radius-md`); the highlighted item uses `-sm`.
+- Shape: even corners (`--vui-radius-md`); the highlighted item uses `-sm`.
 
 React (`npx shadcn add @vui/dropdown-menu`):
 
@@ -1449,7 +1448,7 @@ A command palette: ⌘K / Ctrl+K opens a dialog with a search field over grouped
 - Plain HTML needs a script (the docs page has a short one): `showModal()` from a button and from ⌘K / Ctrl+K; on input, hide options (and empty groups) whose text + `data-keywords` don't match after folding marks (NFD, strip U+0300–U+036F, đ → d, lower case), show `.vui-command-empty` when none are left; ↓ ↑ move `aria-selected="true"` + `data-highlighted` and set `aria-activedescendant` on the input; Enter or a click runs the row and `close()`s. Esc and focus return are the native dialog's.
 - Focus stays in the field (APG combobox + listbox); the first row is highlighted after each keystroke.
 - A shortcut, not the only way: every command also needs a button or menu item, and a visible button opens the palette.
-- Shape: Dialog's roof-line crown and eave corners, placed high (12vh) instead of centred; the field has the beam (xà) at its bottom edge, rows are menu items.
+- Shape: the eave corners of Dialog without its tiles, placed high (12vh) instead of centred; the field has the beam (xà) at its bottom edge, rows are menu items.
 
 React (`npx shadcn add @vui/command`):
 
@@ -1508,7 +1507,7 @@ import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator,
 
 ## Menubar
 
-The bar of an application's menus (Tệp, Sửa, Xem…); each name opens a `.vui-menu`. The open menu's name wears the roof line.
+The bar of an application's menus (Tệp, Sửa, Xem…); each name opens a `.vui-menu`. The open menu's name has a cinnabar rule under it.
 
 ```html
 <div class="vui-menubar" role="group" aria-label="Menu của sổ gia phả">
@@ -1523,7 +1522,7 @@ The bar of an application's menus (Tệp, Sửa, Xem…); each name opens a `.vu
 </div>
 ```
 
-- Plain HTML is a group of buttons with `popover` menus, no script; each menu right after its button (the roof line uses `:has(+ .vui-menu:popover-open)`). It is not `role="menubar"`: every name is a Tab stop, no arrow keys between menus or items, no submenus, checkbox or radio items. For those use React.
+- Plain HTML is a group of buttons with `popover` menus, no script; each menu right after its button (the rule uses `:has(+ .vui-menu:popover-open)`). It is not `role="menubar"`: every name is a Tab stop, no arrow keys between menus or items, no submenus, checkbox or radio items. For those use React.
 - For applications with many grouped commands; a website uses Navbar, a few actions use Dropdown menu. Name the bar with `aria-label`; menu names of one word.
 - Shortcuts: Kbd keys in `.vui-menu-shortcut` (`aria-hidden`) plus `aria-keyshortcuts` on the item; the menu only shows them. Disable unavailable commands, do not hide them.
 
@@ -1692,12 +1691,12 @@ The bar across the top of the page: name, main links, account; folds into a Draw
 
 - Three areas: `.vui-navbar-start` (menu button, name), `.vui-navbar-center` (a `<nav aria-label>` with the list of main links), `.vui-navbar-end` (search, account, theme toggle).
 - The bar is a `<header class="vui-navbar">`, or a `<nav>` inside the page's `<header>`.
-- The open page's link has `aria-current="page"`: full-strength text (the other links are muted) and the roof line under it, not colour alone.
+- The open page's link has `aria-current="page"`: full-strength text (the other links are muted) and a cinnabar rule under it, not colour alone.
 - It folds by its own width (a container query), not the screen's: below 36rem, everything with `.vui-navbar-collapse` hides and `.vui-navbar-toggle` shows. The button opens a Drawer (`data-side="start"`) with the same links, usually a Nav menu. Don't build a sliding menu of your own.
 - Five main links is plenty; the rest go in a sidebar or the account menu.
 - A long name shrinks and ends in "…" on one line; the end keeps its buttons whole. Put the full name in `title`. With a logo, wrap the name in a `<span>` after it: the logo keeps its size, only the name is cut.
 - To keep it on top while scrolling: `position: sticky; top: 0` on the element around it.
-- Shape: links and the name have a focus ring with `--vui-mai-radius-sm` eave corners; high-contrast mode swaps the roof line for a straight rule.
+- Shape: links and the name have a focus ring with `--vui-radius-sm` corners; high-contrast mode keeps the rule under the open link.
 
 React (`npx shadcn add @vui/navbar`):
 
@@ -1787,7 +1786,7 @@ A vertical list of links for a sidebar: titled groups, sub-lists that open and c
 - An icon (`svg` or `.vui-nav-menu-icon`) goes before the label `.vui-nav-menu-label`, with `aria-hidden="true"`.
 - `data-collapsed`: icons only; labels and titles are still read out. An item without an icon (often a sub-item) shows the first letter of its label; the current page also gets a cinnabar frame. Mouse users can't see the labels: set `title` to the label on each item (React does it), or add a Tooltip.
 - On phones, put the menu in the Drawer that the Navbar opens.
-- Shape: items have `--vui-mai-radius-sm` eave corners; high-contrast mode fills the current page with the system Highlight colour.
+- Shape: items have `--vui-radius-sm` corners; high-contrast mode fills the current page with the system Highlight colour.
 
 React (`npx shadcn add @vui/nav-menu`):
 
@@ -1864,7 +1863,7 @@ A wide panel of links in columns, opened from an item of the Navbar.
 - The page you are on: `aria-current="page"` on its link (a pale cinnabar fill, a cinnabar name, a hoa thị at the end).
 - Narrow screens: the panel is never wider than the window, its columns stack into one and it scrolls. When the Navbar folds its links into a Drawer (narrower than 36rem), put the same links in a Nav menu with sub-lists that open and close.
 - Place: with CSS anchor positioning the panel sits right under the button, centred on it and kept inside the window; without, it shows in the middle of the screen (opening, closing and focus work the same).
-- Shape: large eave corners (`--vui-mai-radius-lg`), `-sm` on the links.
+- Shape: large eave corners (`--vui-mai-radius-lg`), even `--vui-radius-sm` on the links.
 
 React (`npx shadcn add @vui/megamenu`):
 
@@ -1909,7 +1908,7 @@ The bar at the bottom of a phone screen: 3 to 5 main places.
 - The Dock is `position: sticky`, not `fixed`: put it last in the page (or in the scrolling area) and make the page at least as tall as the screen (`min-block-size: 100dvh`, the main content `flex: 1`). It stays at the bottom while the page scrolls and sits after the last line at the end, so it never covers content.
 - The device's safe area: the Dock keeps `env(safe-area-inset-bottom)` clear; the page needs `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">` for that value to apply.
 - Each item is 56px tall and at least 44px wide. Keyboard: Tab through the items like any link.
-- Shape: the focus ring has small eave corners (`--vui-mai-radius-sm`); forced colours replace the ground with a frame round the icon.
+- Shape: the focus ring has small corners (`--vui-radius-sm`); forced colours replace the ground with a frame round the icon.
 
 React (`npx shadcn add @vui/dock`):
 
@@ -1948,7 +1947,7 @@ A floating button in the corner of the screen for the main action, alone or open
 - Place: `.vui-fab` is `position: sticky` in the end corner. Put it last in the page, right before the Dock when there is one (it stands above the Dock by itself). It floats over the page while it scrolls and, at the end, rests in its own row after the last line, so it covers no content; it also keeps out of the device's safe area (`env(safe-area-inset-*)`).
 - Browsers without CSS anchor positioning: the actions show in the bottom corner of the window, above where the button is.
 - Target size: the button is 56px, each action 44px tall.
-- Shape: eave corners (`--vui-mai-radius-md`, `-sm` on the labels); the button keeps Button's beam.
+- Shape: the button wears eave corners (`--vui-mai-radius-md`) and keeps Button's beam.
 
 React (`npx shadcn add @vui/fab`):
 
@@ -2041,12 +2040,12 @@ for (const list of document.querySelectorAll('.vui-tablist[role=tablist]')) {
 
 - Tabs are equals, views of one thing. Steps in a sequence are not tabs.
 - Short noun labels, optionally with a count Badge.
-- The chosen tab is in full-strength text on a cinnabar roof line (tips curled up like a communal-house roof): not colour alone.
+- The chosen tab is in full-strength text with a cinnabar rule under it: not colour alone.
 - Keyboard follows the WAI-ARIA tabs pattern: left/right arrows switch tabs (the panel follows), Home/End jump to the first/last, Tab moves into the panel. Only the chosen tab is in the Tab order (`tabindex="-1"` on the others). Plain HTML needs the script above; the React version (Base UI) has it built in.
 - Each tab points at its panel (`aria-controls`); hidden panels get `hidden`. Name the `tablist` with `aria-label`.
 - Many tabs on a phone: the tab bar scrolls sideways, with a thin scrollbar to show there are more.
 - A tab that can't be used yet: `disabled` (React: Base UI sets `aria-disabled`), faded text and a `not-allowed` cursor; arrow keys still reach it, so people know it is there.
-- Vertical tabs: `data-orientation="vertical"` on `.vui-tabs` and `aria-orientation="vertical"` on the `tablist`. The tabs stand in a column at the start, the roof line turns to the edge next to the panel; up / down arrows switch tabs (plain HTML: the script reads `aria-orientation` and uses ArrowUp / ArrowDown). For wide settings pages, not for phones.
+- Vertical tabs: `data-orientation="vertical"` on `.vui-tabs` and `aria-orientation="vertical"` on the `tablist`. The tabs stand in a column at the start, the rule moves to the edge next to the panel; up / down arrows switch tabs (plain HTML: the script reads `aria-orientation` and uses ArrowUp / ArrowDown). For wide settings pages, not for phones.
 
 React (`npx shadcn add @vui/tabs`):
 
@@ -2083,7 +2082,7 @@ Sections that open and close: frequently asked questions, long settings.
 - Each title is a heading inside `<summary>` (`<summary><h3>…</h3></summary>`, at the level the page needs): screen reader users jump between questions with the heading key. Only text in the heading; no links or buttons inside `<summary>`.
 - Each title is a question or section name, clear enough that people know what is inside before opening it.
 - Don't hide what everyone needs in an accordion.
-- Shape: the focus ring of an item's title has small eave corners (`--vui-mai-radius-sm`).
+- Shape: the focus ring of an item's title has small corners (`--vui-radius-sm`).
 
 React (`npx shadcn add @vui/accordion`):
 
@@ -2240,7 +2239,7 @@ Where this page sits in the site.
 - The last item is the current page: not a link, with `aria-current="page"`.
 - Links are underlined, so they differ from the current page by more than weight. The `/` is drawn by CSS and not read out: the `<ol>` already tells how many items there are.
 - On phones, keeping only the parent ("← Generation 5") is often enough.
-- Shape: the focus ring of a link has the smallest eave corners (`--vui-mai-radius-xs`).
+- Shape: the focus ring of a link has very small corners (`--vui-radius-xs`).
 
 React (`npx shadcn add @vui/breadcrumb`):
 
@@ -2286,7 +2285,7 @@ Moves through a long list one page at a time.
 - Arrows stay out of the name that is read (`aria-hidden`); the links carry `rel="prev"` / `rel="next"`. On the first (or last) page, Previous (or Next) is not a link: `<span class="vui-page" data-step data-disabled aria-hidden="true">` keeps its place for the eye and is skipped by screen readers.
 - Page numbers carry `aria-label="Page 5"`; the current page has `aria-current="page"`.
 - When people look for one thing, prefer search and filters; for timelines and feeds, use "Show more".
-- Shape: small eave corners on each page link (`--vui-mai-radius-sm`).
+- Shape: small corners on each page link (`--vui-radius-sm`).
 
 React (`npx shadcn add @vui/pagination`):
 
@@ -2339,7 +2338,7 @@ for (const frame of document.querySelectorAll('.vui-table-wrap')) {
 - Give it a `caption` or a nearby heading; column headers are `th scope="col"`, the first cell of each row is `th scope="row"`.
 - Cells don't wrap, so columns stay straight and wide tables scroll. Long text cells (notes, addresses) take `data-wrap`.
 - Say what an empty cell means ("Unknown") rather than leaving it blank or a dash.
-- Shape: eave corners on the frame (`--vui-mai-radius-md`).
+- Shape: even corners on the frame (`--vui-radius-md`).
 
 React (`npx shadcn add @vui/table`):
 
@@ -2390,7 +2389,7 @@ Nested items that open and close: a family tree, folders. The line under each op
 
 - Every row keeps `.vui-tree-toggle` (empty on leaves) so labels line up. `aria-expanded="false"` hides the item's group.
 - Name the tree (`aria-label` / `aria-labelledby`). One Tab stop (roving `tabindex`); ↓ ↑, → opens / first child, ← closes / parent, Home / End, `*` opens siblings, typing jumps (marks folded). Enter selects and toggles, Space selects.
-- Family chart: `data-variant="pha-do"` on `.vui-tree` (same markup, roles and keys, with or without script) draws a phả đồ top to bottom: name cards with roof corners and a vermilion tick, square lines parent → bar → each child; leaves hide their arrow. Wrap it in `overflow-x: auto` (it is as wide as its largest generation). Lines `--vui-tree-line`, space between generations `--vui-tree-gap`.
+- Family chart: `data-variant="pha-do"` on `.vui-tree` (same markup, roles and keys, with or without script) draws a phả đồ top to bottom: small name cards with a vermilion tick, square lines parent → bar → each child; leaves hide their arrow. Wrap it in `overflow-x: auto` (it is as wide as its largest generation). Lines `--vui-tree-line`, space between generations `--vui-tree-gap`.
 - Selected (single): pale cinnabar, bold, a hoa thị; multiple: `aria-multiselectable="true"` on the tree and a `.vui-tree-check` box per row. `aria-disabled` items stay focusable but are not selected.
 
 React (`npx shadcn add @vui/tree`):
@@ -2795,7 +2794,7 @@ import { Hover3D } from '@/components/ui/hover-3d'
 
 ## Text rotate
 
-One spot in a sentence shows its words in turn, like the paper figures of a trotting-horse lantern (đèn kéo quân). A gold roof line with curled tips runs under it.
+One spot in a sentence shows its words in turn, like the paper figures of a trotting-horse lantern (đèn kéo quân). A gold rule runs under it.
 
 ```html
 <p>The calendar reminds the family of every
@@ -2865,7 +2864,7 @@ A photo, or the initial of a name on one of the nine hues.
 - When the name is written right beside it, mark it `decorative` so screen readers don't read it twice.
 - Photos: `<img src="…" alt="" width="40" height="40" loading="lazy">` inside `.vui-avatar` (the name is already the frame's `aria-label`). The size is set so the page does not jump when the photo arrives.
 - Groups: a few people, then "+N".
-- Shape: eave corners (`--vui-mai-radius-md`; size `sm` uses `-sm`).
+- Shape: even corners (`--vui-radius-md`; size `sm` uses `-sm`).
 
 React (`npx shadcn add @vui/avatar`):
 
@@ -2896,7 +2895,7 @@ A key on the keyboard.
 - Use a real `<kbd>` so assistive technology knows it is a key.
 - Name keys for the person's system: Ctrl on Windows and Linux, ⌘ on macOS.
 - Symbols such as ⌘ are read out oddly: hide the symbol and add the key's name for screen readers (`<span aria-hidden="true">⌘</span><span class="vui-sr-only">Command</span>`).
-- Shape: the smallest eave corners (`--vui-mai-radius-xs`); the thicker bottom border is the key's edge.
+- Shape: very small corners (`--vui-radius-xs`); the thicker bottom border is the key's edge.
 - `data-variant="moc-ban"` (React `variant='moc-ban'`): the key as one character of a Nguyễn dynasty printing woodblock, a pale raised glyph on inked wood, the same in both themes. Heavier than the plain style: for guides, shortcut tables and welcome screens, not menus or text dense with keys. One style per page.
 
 React (`npx shadcn add @vui/kbd`):

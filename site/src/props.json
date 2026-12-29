@@ -3475,7 +3475,7 @@
      "name": "current",
      "type": "boolean",
      "required": false,
-     "description": "The page you are on: sets aria-current=\"page\" and draws the roof line.",
+     "description": "The page you are on: sets aria-current=\"page\" and draws the rule under it.",
      "default": "false"
     }
    ],
