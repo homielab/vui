@@ -348,7 +348,7 @@ const SHADCN = {
   'sidebar-foreground': 'vui-color-text-default',
   'sidebar-primary': 'vui-color-primary-default',
   'sidebar-primary-foreground': 'vui-color-primary-on',
-  'sidebar-accent': 'vui-color-bg-fill',
+  'sidebar-accent': 'vui-color-bg-raised',
   'sidebar-accent-foreground': 'vui-color-text-default',
   'sidebar-border': 'vui-color-border-default',
   'sidebar-ring': 'vui-color-focus'

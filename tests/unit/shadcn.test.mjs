@@ -117,6 +117,11 @@ for (const [themeName, theme] of [
     }
   })
 
+  test(`${themeName}: the chosen and hovered sidebar item stands out from the sidebar`, () => {
+    const ratio = contrast(colour(theme, 'sidebar-accent'), colour(theme, 'sidebar'))
+    assert.ok(ratio >= 1.15, `sidebar-accent on sidebar: ${ratio.toFixed(2)}`)
+  })
+
   test(`${themeName}: ring and input reach 3:1 on background`, () => {
     for (const fg of ['ring', 'input']) {
       const ratio = contrast(colour(theme, fg), colour(theme, 'background'))
