@@ -22,7 +22,7 @@ const HUES: [string, string, string][] = [
 ]
 const STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]
 const hex = Object.fromEntries(HUES.map(([h]) => [h, Object.fromEntries(STEPS.map((s) => [s, T.light[`vui-color-${h}-${s}`]]))]))
-const SEMANTIC = ['bg-canvas', 'bg-raised', 'bg-sunken', 'text-default', 'text-muted', 'primary-default', 'primary-hover', 'primary-on', 'primary-soft', 'accent-default', 'accent-hover', 'accent-on', 'accent-soft']
+const SEMANTIC = ['bg-canvas', 'bg-raised', 'bg-sunken', 'bg-fill', 'text-default', 'text-muted', 'primary-default', 'primary-hover', 'primary-on', 'primary-soft', 'accent-default', 'accent-hover', 'accent-on', 'accent-soft']
 const base = Object.fromEntries((['light', 'dark'] as const).map((th) => [th, Object.fromEntries(SEMANTIC.map((n) => [n, T[th][`vui-color-${n}`]]))]))
 const sizes = Object.fromEntries(Object.entries(T.light).filter(([k]) => k.startsWith('vui-font-size-')))
 const mai = Object.fromEntries(Object.entries(T.light).filter(([k]) => /^vui-mai-radius-/.test(k)))
@@ -237,7 +237,7 @@ const radios = (name: string, items: [string, string][], checked: string, chips 
         return (
           ['bg-canvas', 'bg-raised', 'bg-sunken', 'bg-fill'].every((bg) => contrast(D, B[bg]) >= 4.5) &&
           contrast(On, D) >= 4.5 && contrast(On, Hv) >= 4.5 && contrast(D, Soft) >= 4.5 &&
-          contrast(B['text-default'], Soft) >= 4.5 && contrast(B['text-muted'], Soft) >= 4.5
+          contrast(B['text-default'], Soft) >= 4.5 && (r !== 'primary' || contrast(B['text-muted'], Soft) >= 4.5)
         )
       }
       const d = p.tries.find(ok) ?? p.tries[p.tries.length - 1]
@@ -289,8 +289,10 @@ const radios = (name: string, items: [string, string][], checked: string, chips 
           const pairs: [string, string][] = [
             [`${r}-default`, 'bg-canvas'], [`${r}-default`, 'bg-raised'], [`${r}-default`, 'bg-sunken'], [`${r}-default`, 'bg-fill'],
             [`${r}-on`, `${r}-default`], [`${r}-on`, `${r}-hover`], [`${r}-default`, `${r}-soft`],
-            ['text-default', `${r}-soft`], ['text-muted', `${r}-soft`]
+            ['text-default', `${r}-soft`]
           ]
+          // Muted text sits on the primary tint only (chosen table rows), never on the accent one
+          if (r === 'primary') pairs.push(['text-muted', 'primary-soft'])
           for (const [fg, bg] of pairs) {
             const ratio = contrast(c[fg], c[bg])
             if (ratio < 4.5) out.push(fill(S.fail, { fg, bg, theme: S.theme[theme], ratio: ratio.toFixed(2) }))

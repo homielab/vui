@@ -16,6 +16,10 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 - The chosen tab, navbar link and open menubar menu have a straight red rule. Empty states no longer have a line over the title, and Text rotate has a straight gold one.
 - The pictures in ThemeToggle, the phone and ID card inputs and the ready-made screens use the new icons.
 
+### Fixed
+
+- The theme builder on the Customise page works again: since 0.12.0 it stopped before showing any theme or CSS.
+
 ## 0.12.0 - 2026-12-29
 
 ### Changed

@@ -139,7 +139,12 @@ for (const tree of document.querySelectorAll('.vui-tree[role="tree"]:not([data-v
       // Type to jump: letters within half a second add up
       typed = (Date.now() - typedAt < 500 ? typed : '') + fold(event.key)
       typedAt = Date.now()
-      go([...list.slice(at + 1), ...list.slice(0, at + 1)].find((other) => fold(label(other)).startsWith(typed)))
+      const repeat = typed.length > 1 && [...typed].every((letter) => letter === typed[0])
+      // A word being typed may still match the item it is on; a first or repeated letter moves on
+      const from = typed.length > 1 && !repeat ? at : at + 1
+      const ring = [...list.slice(from), ...list.slice(0, from)]
+      const find = (text) => ring.find((other) => fold(label(other)).startsWith(text))
+      go(find(typed) ?? (repeat ? find(typed[0]) : undefined))
     } else return
     event.preventDefault()
   })
@@ -227,7 +232,12 @@ for (const tree of document.querySelectorAll('.vui-tree[role="tree"][data-varian
       // Type to jump: letters within half a second add up
       typed = (Date.now() - typedAt < 500 ? typed : '') + fold(event.key)
       typedAt = Date.now()
-      go([...list.slice(at + 1), ...list.slice(0, at + 1)].find((other) => fold(label(other)).startsWith(typed)))
+      const repeat = typed.length > 1 && [...typed].every((letter) => letter === typed[0])
+      // A word being typed may still match the item it is on; a first or repeated letter moves on
+      const from = typed.length > 1 && !repeat ? at : at + 1
+      const ring = [...list.slice(from), ...list.slice(0, from)]
+      const find = (text) => ring.find((other) => fold(label(other)).startsWith(text))
+      go(find(typed) ?? (repeat ? find(typed[0]) : undefined))
     } else return
     event.preventDefault()
   })

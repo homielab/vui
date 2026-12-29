@@ -449,6 +449,9 @@ test('the prompt for AI agents copies, and its links open', async ({ page, reque
 // corners and text size its preview shows.
 test('the theme builder CSS matches its preview', async ({ page }) => {
   await page.goto('/customize/')
+  // The shipped colours give no contrast warning
+  await expect(page.locator('.tb-check > p')).toBeVisible()
+  await expect(page.locator('.tb-check .vui-alert')).toHaveCount(0)
   await page.locator('input[name="tb-primary"][value="son"]').focus()
   for (let i = 0; i < 2; i++) await page.keyboard.press('ArrowRight')
   await expect(page.locator('input[name="tb-primary"]:checked')).not.toHaveValue('son')
@@ -472,6 +475,26 @@ test('the theme builder CSS matches its preview', async ({ page }) => {
     expect(await page.evaluate(probe('body'))).toEqual(preview[theme])
   }
   expect(preview.light[0]).not.toBe(preview.dark[0])
+})
+
+// Letters typed quickly add up to a word; one letter again and again walks the items it starts
+test('typing in the tree demos jumps like the React component', async ({ page }) => {
+  // Focuses the first item, types without a pause, returns the label it lands on
+  const type = (selector: string, word: string) =>
+    page.locator(selector).first().evaluate((tree, letters) => {
+      tree.querySelector<HTMLElement>('[role="treeitem"]')!.focus()
+      for (const key of letters) document.activeElement!.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }))
+      return document.activeElement!.querySelector('.vui-tree-label')!.textContent
+    }, word)
+  const files = '.vui-tree[role="tree"]:not([data-variant])'
+  const family = '.vui-tree[role="tree"][data-variant="pha-do"]'
+  await page.goto('/components/tree/')
+  const names = await page.locator(family).first().locator('.vui-tree-label').allTextContents()
+  // Every name starts with "Vạn": the first letter moves on, the rest still fit that item
+  expect(await type(family, 'van')).toBe(names[1])
+  await page.reload()
+  expect(await type(family, 'vv')).toBe(names[2])
+  expect(await type(files, 'to')).toBe('tokens')
 })
 
 // A stylesheet in <body> lets the page paint unstyled first, then jump
