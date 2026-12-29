@@ -1461,7 +1461,7 @@ const commands = [
 ]
 
 <Command items={commands} onSelect={(item) => go(item.value)}>
-  <CommandTrigger render={<Button variant='secondary' />}>Mở bảng lệnh</CommandTrigger>
+  <CommandTrigger render={<Button variant='secondary'>Mở bảng lệnh</Button>} />
 </Command>
 ```
 

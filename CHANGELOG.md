@@ -6,7 +6,7 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ### Fixed
 
-- The examples in the editor hints of `DialogTrigger`, `AlertDialogTrigger`, `DrawerTrigger`, `PopoverTrigger`, `DropdownMenuTrigger` and `CommandTrigger` now pass type-checking when copied.
+- The examples in the editor hints of `DialogTrigger`, `AlertDialogTrigger`, `DrawerTrigger`, `PopoverTrigger`, `DropdownMenuTrigger` and `CommandTrigger`, and the `CommandTrigger` example in the docs and the AI skill, now pass type-checking when copied.
 
 ## 0.16.0 - 2026-12-29
 
