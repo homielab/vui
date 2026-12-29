@@ -5,21 +5,21 @@ description: "Pick the primary and accent colours, roof corners and text size fo
 
 import ThemeBuilder from '../../../components/ThemeBuilder.astro'
 
-Pick the colours, the roof curve and the text size for your brand; the sample screen changes at once in both Men ngọc and Sơn mài. Copy the CSS below and paste it after `vui.css`. Your choice is kept in this browser only (`localStorage`).
+Pick the colours, the roof curve and the text size, see both themes at once, then copy the CSS and paste it after `vui.css`. Your choice is kept in this browser only.
 
 <ThemeBuilder />
 
 ## What you can pick
 
-- **Primary and accent:** one of the nine base hues. There is no free colour picker, so the interface keeps its Vietnamese materials and text stays readable. Each role has four tokens (`default`, `hover`, `on`, `soft`); the page picks a step dark enough in the light theme and light enough in the dark theme for text to reach 4.5:1 on every background.
-- **Roof corners:** multiplies the `--vui-mai-radius-*` tokens by 0.5 (low roof) or 1.5 (high roof). It applies to cards, dialogs and the primary button. The corners stay uneven like a communal house roof, only more or less curved.
-- **Base text size:** body text from 14 to 17px; the eight `--vui-font-size-*` tokens scale with it.
+- **Primary and accent**: one of the nine primitive hues. The page picks the steps so that text reaches 4.5:1.
+- **Roof corners**: low (0.5×) or high (1.5×), for cards, dialogs and the primary button.
+- **Base text size**: body text from 14 to 17px; the other sizes scale with it.
 
-The page warns when a text / background pair drops below AA, and when the primary takes a colour that already means something else (fired brick is errors, rice green is success, indigo is information and the focus ring).
+The page warns when text gets hard to read, or when the primary takes a colour that already has a meaning: fired brick (errors), rice green (success), indigo (information, focus).
 
 ## Override by hand
 
-Redefine the semantic tokens after `vui.css`; styles outside a layer always win, no `!important` needed. Write all three blocks so the dark theme follows both `data-theme` and the operating system. An indigo primary:
+Redefine the tokens after `vui.css`. Write all three blocks, so dark mode works both with `data-theme` and with the operating system's setting. An indigo primary:
 
 ```css
 :root,
@@ -45,7 +45,7 @@ Redefine the semantic tokens after `vui.css`; styles outside a layer always win,
 }
 ```
 
-Corners and text size don't change with the theme; put them in `:root`:
+Corners and text size are the same in both themes, so put them in `:root`:
 
 ```css
 :root {
@@ -56,6 +56,6 @@ Corners and text size don't change with the theme; put them in `:root`:
 
 ## Tailwind CSS
 
-Paste the same CSS into `globals.css`, after the `@import` lines. Don't put it inside `@theme`: values in `@theme` are fixed at build time, so they wouldn't switch with the theme; Vietnam UI's `tailwind.css` already points `bg-primary`, `text-accent`, `text-body`… at these tokens, so the utilities follow. See [Tailwind CSS](/en/tailwind/).
+Paste that CSS into `globals.css`, after the `@import` lines. Not inside `@theme`, where values are fixed at build time. Classes such as `bg-primary`, `text-accent` and `text-body` follow by themselves.
 
-Every token: [Tokens](/en/tokens/). Light and dark themes and the no-flash script: [Light and dark](/en/theming/).
+See also: [Tokens](/en/tokens/), [Light and dark](/en/theming/), [Tailwind CSS](/en/tailwind/).

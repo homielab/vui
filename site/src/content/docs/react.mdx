@@ -10,20 +10,16 @@ import { Steps } from '@astrojs/starlight/components'
 
 import RegistryTable from '../../components/RegistryTable.astro'
 
-Component có hai cách cài, cùng một mã nguồn: gói npm `@homielab/vui-react`, hoặc [registry shadcn](https://ui.shadcn.com/docs/registry) chép mã vào dự án của bạn. Component chỉ gắn class `vui-*`, nên cần `@homielab/vui/vui.css` (và `patterns.css` cho Motif, Card).
-
-Cần React 19 trở lên (`ref` là prop thường, không `forwardRef`). Component theo đúng Rules of React và được kiểm bằng `eslint-plugin-react-hooks` (gồm các quy tắc của React Compiler), nên chạy được với [React Compiler](https://react.dev/learn/react-compiler) mà không phải sửa; không cần `useMemo` / `useCallback` tự viết.
-
-<RegistryTable head={['Mục', 'Gồm']} />
+Component có thể cài từ npm, hoặc chép mã nguồn về dự án qua [registry shadcn](https://ui.shadcn.com/docs/registry). Hai cách dùng chung một mã nguồn, cần React 19 trở lên và CSS của `@homielab/vui`. Chạy được với [React Compiler](https://react.dev/learn/react-compiler).
 
 ## Cài đặt
 
-| Chọn | Khi nào |
-| --- | --- |
-| **npm** | Bạn dùng component như có sẵn. Bản mới về theo lệnh nâng cấp gói, nhiều ứng dụng dùng chung được một phiên bản. |
-| **Registry** | Bạn muốn giữ mã nguồn để sửa: đổi HTML, đổi hành vi. Bản sửa lỗi về sau bạn tự lấy, bằng cách thêm lại component đó. [Màn hình mẫu](/blocks/) chỉ có cách này. |
+| Chọn | Khi nào | Bản sửa lỗi |
+| --- | --- | --- |
+| **npm** | Dùng component như có sẵn | Về theo lệnh nâng cấp gói |
+| **Registry** | Cần sửa HTML hay hành vi của component | Tự lấy bằng cách thêm lại component |
 
-Một ứng dụng dùng cả hai được, ví dụ lấy phần lớn từ npm, còn component cần sửa thì lấy từ registry.
+Một ứng dụng dùng cả hai cách được. [Màn hình mẫu](/blocks/) chỉ có ở registry.
 
 ### Từ npm
 
@@ -50,7 +46,7 @@ Một ứng dụng dùng cả hai được, ví dụ lấy phần lớn từ npm
 
 </Steps>
 
-Mỗi component cũng có đường dẫn riêng, như `@homielab/vui-react/button`. Ví dụ trên trang này import từ bản chép của registry; dùng gói npm thì đổi đường dẫn:
+Ví dụ trong tài liệu dùng đường dẫn của registry. Với gói npm, đổi như sau:
 
 | Trong ví dụ | Với gói npm |
 | --- | --- |
@@ -82,11 +78,11 @@ Mỗi component cũng có đường dẫn riêng, như `@homielab/vui-react/butt
 
 </Steps>
 
-Trang docs luôn phục vụ component của bản mới nhất. Muốn ghim một phiên bản, trỏ URL tới tag của nó: `https://raw.githubusercontent.com/homielab/vui/<tag>/site/public/r/{name}.json`.
+Registry luôn trả về bản mới nhất. Muốn ghim phiên bản, đổi URL thành `https://raw.githubusercontent.com/homielab/vui/<tag>/site/public/r/{name}.json`.
 
 ## Ngôn ngữ
 
-Chữ mà component tự viết hay tự đọc (tên nút, câu báo lỗi, chữ cho trình đọc màn hình) là tiếng Việt. Muốn chúng là tiếng Anh, bọc `VuiProvider` một lần quanh ứng dụng:
+Chữ có sẵn trong component (tên nút, câu báo lỗi, chữ cho trình đọc màn hình) là tiếng Việt. Muốn đổi sang tiếng Anh, bọc `VuiProvider` quanh ứng dụng:
 
 ```tsx
 import { VuiProvider } from '@/lib/locale'
@@ -96,15 +92,15 @@ import { VuiProvider } from '@/lib/locale'
 </VuiProvider>
 ```
 
-- Có hiệu lực với mọi component và các mẫu âm lịch (`AgeCard`, `AnniversaryCard`, `LunarConverter`). Các mẫu ghép sẵn khác là mẫu tiếng Việt: chữ nằm trong bản bạn chép về, cứ sửa ở đó.
-- Cách viết ngày và số cũng đổi theo: DatePicker đọc `mm/dd/yyyy`, NumberField viết `1,250.5`. Truyền `locale` cho riêng một component để chọn cách khác, ví dụ `locale='en-GB'` cho `dd/mm/yyyy`.
-- `labels`, `locale` và các prop khác của component luôn thắng provider.
-- Thứ của tiếng Việt vẫn là tiếng Việt: tên năm can chi, địa danh, ngày lễ như Tết, số tiền bằng chữ.
-- Không có provider thì câu báo lỗi trong form vẫn theo `lang` gần nhất trên trang.
-- `VuiProvider` là client component nên đặt được trong layout gốc của Next.js. Trong Astro, mỗi island là một cây React riêng: đặt provider bên trong island.
-- `useVuiLocale()` cho component của bạn biết ngôn ngữ của provider, hoặc `null` khi không có.
+- Ngày và số đổi theo ngôn ngữ: `mm/dd/yyyy`, `1,250.5`. Cần kiểu khác thì truyền `locale` cho riêng component, ví dụ `locale='en-GB'`.
+- Prop của component (`labels`, `locale`…) luôn thắng provider.
+- Tên năm can chi, địa danh, ngày lễ và số tiền bằng chữ vẫn là tiếng Việt.
+- [Màn hình mẫu](/blocks/) viết sẵn tiếng Việt, sửa trong bản bạn chép về. Riêng các [mẫu âm lịch](/lunar-blocks/) đổi theo provider.
+- Không có provider thì câu báo lỗi trong form theo `lang` gần nhất trên trang.
+- Next.js: đặt được trong layout gốc. Astro: đặt bên trong từng island.
+- `useVuiLocale()` trả về ngôn ngữ của provider, hoặc `null` khi không có.
 
-Dùng gói npm thì import từ `@homielab/vui-react`. Dùng registry thì nó được cài cùng các component dùng nó; tên mục là `@vui/locale`.
+Gói npm: import từ `@homielab/vui-react`. Registry: mục `@vui/locale`, tự cài cùng component cần nó.
 
 ## Ví dụ
 
@@ -126,3 +122,7 @@ export function Welcome() {
   )
 }
 ```
+
+## Danh sách component
+
+<RegistryTable head={['Mục', 'Gồm']} />

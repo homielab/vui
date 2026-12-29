@@ -3,17 +3,17 @@ title: "Dùng với shadcn/ui có sẵn"
 description: "Đổi màu ứng dụng shadcn/ui có sẵn sang Men ngọc và Sơn mài chỉ bằng một dòng import @homielab/vui/shadcn.css."
 ---
 
-Nếu ứng dụng của bạn đã dùng shadcn/ui, bạn không cần thay component để thử bảng màu Men ngọc và Sơn mài. `@homielab/vui/shadcn.css` ánh xạ mọi biến màu và bo góc mặc định của shadcn sang token `--vui-*`.
+`@homielab/vui/shadcn.css` đổi màu ứng dụng shadcn/ui sang Men ngọc và Sơn mài. Bạn không phải thay component nào.
 
 ## Cài đặt
 
-Cài gói `@homielab/vui`:
+1. Cài gói:
 
 ```sh
 npm install @homielab/vui
 ```
 
-Trong `app/globals.css`, giữ lại `@import "tailwindcss"` và khối `@theme inline` của shadcn, xoá hai khối màu `:root { … }` và `.dark { … }`, rồi thêm hai dòng import:
+2. Trong `app/globals.css`, xoá hai khối màu `:root { … }` và `.dark { … }` của shadcn, rồi thêm hai dòng import `@homielab/vui`:
 
 ```css title="app/globals.css"
 @import 'tailwindcss';
@@ -27,26 +27,24 @@ Trong `app/globals.css`, giữ lại `@import "tailwindcss"` và khối `@theme 
 
 ## Những gì thay đổi
 
-- Toàn bộ màu nền, chữ, viền, ô nhập, vòng focus (`--ring`), năm màu biểu đồ (`--chart-1`…`5`) và các biến `--sidebar-*`, ở cả hai chế độ sáng và tối.
-- `--radius` lấy `--vui-radius-md` (8px).
-- `--primary` là đỏ son — sắc nhấn duy nhất của giao diện, nên giữ ít nút `variant="default"` (thường chỉ một nút chính trên mỗi màn hình).
+- Mọi màu, ở cả hai chế độ: nền, chữ, viền, ô nhập, vòng focus, biểu đồ và sidebar.
+- `--radius` thành 8px.
+- `--primary` thành đỏ son. Mỗi màn hình nên có một nút `variant="default"`.
 
 ## Những gì giữ nguyên
 
-Hình dáng component vẫn là của shadcn/ui: góc mái đình, ngói vảy cá và hoa thị chỉ có ở component của Vietnam UI.
-
-Khi muốn thay dần từng phần bằng component của Vietnam UI, cài từ registry `@vui` (xem hướng dẫn đầy đủ ở trang [React](/react/)):
+Hình dáng component vẫn là của shadcn/ui. Muốn có góc đầu đao, ngói vảy cá và hoa thị thì thay dần bằng component của Vietnam UI ([hướng dẫn](/react/)):
 
 ```sh
 npx shadcn add @vui/button @vui/seal @vui/lotus @vui/theme-toggle
 ```
 
-Với trang quản trị, xem [Chuyển từ shadcn/ui sang Vietnam UI Admin](/admin-shadcn/): bảng đối chiếu từng component và thứ tự làm.
+Trang quản trị: xem [bảng đối chiếu từng component](/admin-shadcn/).
 
 ## Chế độ tối
 
-Cầu nối chuyển sang Sơn mài khi phần tử gốc có class `.dark` (ví dụ `next-themes` với `attribute="class"`) hoặc thuộc tính `data-theme="dark"`. Chỉ bật chế độ tối của hệ điều hành sẽ không tự đổi màu ứng dụng shadcn: không có `.dark` hay `data-theme`, ứng dụng vẫn giữ nền sáng Men ngọc. Class `.dark` phải nằm trên `<html>` (mặc định của shadcn): đặt trên một phần tử con thì không đổi màu.
+Sơn mài bật khi thẻ `<html>` có class `.dark` (ví dụ `next-themes` với `attribute="class"`) hoặc `data-theme="dark"`. Đặt trên phần tử con thì không có tác dụng. Chế độ tối của hệ điều hành không tự đổi màu ứng dụng.
 
 ## Lưu ý với nút destructive
 
-Mẫu `Button` mặc định của shadcn viết cứng `text-white` cho `variant="destructive"`. Trên nền `--destructive` sáng của Sơn mài, chữ trắng chỉ đạt độ tương phản 1,9:1. Hãy đổi `text-white` trong `button.tsx` thành `text-destructive-foreground` để chữ đạt chuẩn tương phản ở cả hai chế độ.
+Trong `button.tsx`, đổi `text-white` của `variant="destructive"` thành `text-destructive-foreground`. Giữ chữ trắng thì ở Sơn mài độ tương phản chỉ còn 1,9:1.

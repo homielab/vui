@@ -17,46 +17,49 @@ description: "Một điểm nhấn mỗi màn hình, màu có nghĩa, chữ Vi�
 
 ## Một điểm nhấn mỗi màn hình
 
-- **Hoa sen** là điểm nhấn: lớn (từ 500px), tràn ra mép, ở trang chủ hoặc màn chào. Ở màn phụ chỉ làm hình mờ khoảng 12%. Trên điện thoại: khoảng 120% bề ngang, đặt dưới thanh đầu trang, không để nút nằm trên hoa.
-- **Con triện** là dấu lặp lại: nhỏ, đỏ son, nghiêng −4° như đóng tay. Logo, số đời, một mục quan trọng.
-- **Đường chỉ vàng** khung tiêu đề các phần. Vàng không bao giờ là màu chữ ở chế độ sáng.
-- Mọi thứ khác yên tĩnh về màu: nền trơn, một nút chính, nhiều khoảng trắng. Hình dáng component thì có chữ ký riêng (Mái đình, bên dưới), nhưng không thêm màu hay hoạ tiết.
+- **Hoa sen** là điểm nhấn: từ 500px, tràn ra mép, ở trang chủ hoặc màn chào. Ở màn phụ chỉ làm hình mờ khoảng 12%. Trên điện thoại rộng khoảng 120% màn hình, đặt dưới thanh đầu trang; không để nút nằm trên hoa.
+- **Con triện** là dấu lặp lại: nhỏ, đỏ son, nghiêng −4°. Dùng cho logo, số đời, một mục quan trọng.
+- **Đường chỉ vàng** khung tiêu đề các phần. Không dùng vàng làm màu chữ ở chế độ sáng.
+- **Phần còn lại yên tĩnh**: nền trơn, một nút chính, nhiều khoảng trắng.
 
 ## Hình dáng: Mái đình
 
-Vietnam UI lấy nét riêng từ mái đình làng, chỉ bằng `border-radius` và mask, không ảnh, không chuyển động. Từng bước từ ảnh đình thật tới hình dáng: [Từ chất liệu tới giao diện](/origins/#mái-đình-thành-hình-dáng-component).
+Nét riêng của component lấy từ mái đình làng. Xem [từng bước từ ảnh đình thật tới hình dáng](/origins/#mái-đình-thành-hình-dáng-component).
 
-- **Góc đầu đao:** góc trên trái và dưới phải bo lớn, hai góc kia nhỏ (`--vui-mai-radius-lg`). Đây là điểm nhấn nên chỉ khối lớn (thẻ, hộp thoại, drawer, tờ lịch, lì xì), nút chính và FAB (`--vui-mai-radius-md`) mang nó; mọi component khác bo đều bằng `--vui-radius-xs` / `-sm` / `-md`, vì một nét lặp ở khắp nơi thì không còn là điểm nhấn. Góc là hình vẽ, không đảo chiều ở trang phải sang trái.
-- **Đường xà:** nút có một đường đậm ở mép dưới; ô nhập và ô chọn có mép dưới dày hơn. Khi nhấn, xà biến mất như mái vừa hạ xuống.
-- **Hoa thị** của song cửa đánh dấu radio được chọn và công tắc đang bật. Checkbox giữ dấu tích vì ở cỡ 20px dấu tích dễ đọc hơn.
-- **Ngói vảy cá** ở băng của thẻ, mép trên hộp thoại và phần đã chạy của thanh tiến trình. Hộp thoại cảnh báo (`alertdialog`), bảng lệnh, menu và popover để trơn.
-- Mục đang chọn của tab, navbar, menubar có một vạch đỏ son thẳng.
-- Chế độ tương phản cao bỏ phần trang trí, giữ viền và chữ.
+- **Góc đầu đao**: góc trên trái và dưới phải bo lớn, hai góc kia bo nhỏ. Chỉ khối lớn (thẻ, hộp thoại, drawer, tờ lịch, lì xì), nút chính và FAB có góc này; component khác bo đều.
+- **Đường xà**: mép dưới của nút, ô nhập và ô chọn dày hơn. Khi nhấn nút, xà biến mất.
+- **Hoa thị**: đánh dấu radio được chọn và công tắc đang bật. Checkbox vẫn dùng dấu tích vì dễ đọc hơn ở cỡ nhỏ.
+- **Ngói vảy cá**: ở băng của thẻ, mép trên hộp thoại và phần đã chạy của thanh tiến trình. Hộp thoại cảnh báo, bảng lệnh, menu và popover để trơn.
+- **Vạch đỏ son**: dưới mục đang chọn của tab, navbar, menubar.
+
+Token tương ứng: `--vui-mai-radius-*` cho góc đầu đao, `--vui-radius-*` cho góc bo đều. Góc không đảo chiều ở trang viết từ phải sang trái. Chế độ tương phản cao bỏ phần trang trí, giữ viền và chữ.
 
 ## Tránh
 
-Những thứ khiến giao diện nào trông cũng như nhau:
-
-- nền kem ấm, tiêu đề serif và điểm nhấn đỏ đất (chế độ sáng của Vietnam UI cố ý là men ngọc);
-- đốm màu mờ, gradient loang;
-- hàng thẻ giống hệt nhau cùng một bóng đổ;
-- nhãn VIẾT HOA trên mọi tiêu đề;
-- emoji làm trang trí;
-- gradient đỏ vàng gợi lá cờ để trang trí, rồng phượng vẽ chi tiết. Lá cờ thật thì được, khi nó mang nghĩa (chọn tiếng Việt, mã vùng +84): đúng tỉ lệ 2:3, sao đúng vị trí, màu phẳng, dùng [Vietnam flag](/components/vn-flag/).
+- Nền kem ấm, tiêu đề serif và điểm nhấn đỏ đất.
+- Đốm màu mờ, gradient loang.
+- Hàng thẻ giống hệt nhau cùng một bóng đổ.
+- Nhãn VIẾT HOA trên mọi tiêu đề.
+- Emoji làm trang trí.
+- Gradient đỏ vàng gợi lá cờ, rồng phượng vẽ chi tiết. Lá cờ thật thì dùng [Vietnam flag](/components/vn-flag/), khi nó mang nghĩa: chọn tiếng Việt, mã vùng +84.
 
 ## Màu có nghĩa
 
-- `primary` (đỏ son): hành động chính và thương hiệu. Một nút chính đặc mỗi màn hình.
-- `danger` (gạch nung): lỗi và xoá. Cố ý khác đỏ son, cả về độ sáng, để người mù màu đỏ lục vẫn phân biệt Lưu với Xoá. Nút xoá là nút viền, chữ rõ nghĩa.
-- `success` (lúa), `info` (chàm), `accent` (vàng): trạng thái, luôn kèm chữ hoặc icon.
-- `highlight` (sen): dịp đặc biệt như Tết, ngày giỗ. Không mang nghĩa trạng thái.
+| Token | Dùng cho |
+| --- | --- |
+| `primary` (đỏ son) | Hành động chính và thương hiệu. Một nút chính mỗi màn hình. |
+| `danger` (gạch nung) | Lỗi và xoá. Nút xoá là nút viền, chữ rõ nghĩa. |
+| `success` (lúa), `info` (chàm), `accent` (vàng) | Trạng thái, luôn kèm chữ hoặc icon. |
+| `highlight` (sen) | Dịp đặc biệt như Tết, ngày giỗ. Không phải trạng thái. |
+
+`danger` khác `primary` cả về độ sáng, để người mù màu đỏ lục vẫn phân biệt được Lưu với Xoá.
 
 ## Chữ tiếng Việt
 
-- Line-height chữ thân từ 1.5, tiêu đề từ 1.2: dấu chồng (Ặ, Ễ, Ở) cần khoảng trên dòng. Không cắt chữ bằng `overflow: hidden` sát dòng.
-- Tránh VIẾT HOA cả câu: dấu bị nén.
-- Không thu hẹp khoảng cách chữ ở chữ thân.
-- Không chặn `compositionstart`/`compositionend` trong ô nhập: gõ Telex, VNI cần chúng.
+- Line-height chữ thân từ 1.5, tiêu đề từ 1.2: dấu chồng (Ặ, Ễ, Ở) cần chỗ.
+- Không cắt chữ bằng `overflow: hidden` sát dòng.
+- Không VIẾT HOA cả câu, không thu hẹp khoảng cách chữ ở chữ thân.
+- Không chặn `compositionstart` / `compositionend` trong ô nhập: gõ Telex, VNI cần chúng.
 
 ## Giọng văn
 

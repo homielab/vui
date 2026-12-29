@@ -17,46 +17,49 @@ description: "One bold element per screen, colours with meaning, room for Vietna
 
 ## One bold element per screen
 
-- **The lotus** is the bold element: large (500px and up), bleeding off an edge, on a landing or welcome screen. On secondary screens use it only as a faint watermark, about 12%. On phones: about 120% of the width, below the top bar, with no button on the flower.
-- **The seal** is the repeated mark: small, cinnabar, tilted −4° like a hand stamp. Logo, generation numbers, one key item.
-- **Gold inlay rules** frame section headings. Gold is never text on the light theme.
-- Everything else stays quiet in colour: plain surfaces, one primary button, generous space. Component shapes do carry a signature (Mái đình, below), but no extra colour or pattern.
+- **The lotus** is the bold element: 500px and up, bleeding off an edge, on a landing or welcome screen. On secondary screens use it only as a watermark, about 12%. On phones make it about 120% of the width, below the top bar; never put a button on the flower.
+- **The seal** is the repeated mark: small, cinnabar, tilted −4°. Use it for the logo, generation numbers, one key item.
+- **Gold rules** frame section headings. Gold is never text on the light theme.
+- **Everything else stays quiet**: plain surfaces, one primary button, generous space.
 
 ## Shape: Mái đình
 
-Vietnam UI takes its signature from the roof of the village communal house (đình), with `border-radius` and masks only: no images, no motion. Step by step from a photo of a real communal house to the shape: [From material to UI](/en/origins/#the-communal-house-roof-becomes-the-component-shape).
+The components take their signature from the roof of the village communal house (đình). See [each step from a photo of a real one to the shape](/en/origins/#the-communal-house-roof-becomes-the-component-shape).
 
-- **Eave corners (đầu đao):** the top-left and bottom-right corners are large, the other two small (`--vui-mai-radius-lg`). They are an accent, so only large blocks (cards, dialogs, drawers, calendar sheets, lì xì), the primary button and the FAB (`--vui-mai-radius-md`) wear them; every other component has even corners from `--vui-radius-xs` / `-sm` / `-md`, because a mark repeated everywhere stops being an accent. The corners are drawn, so they do not flip on right-to-left pages.
-- **The beam (xà):** buttons carry a heavier line along the bottom edge; inputs and selects a thicker bottom border. Pressed, the beam disappears, as if the eave settled.
-- **Hoa thị** from lattice windows marks the chosen radio and a switch that is on. Checkboxes keep the tick, which reads better at 20px.
-- **Fish-scale tiles** line the band of a card, the top edge of a dialog and the filled part of a progress bar. Alert dialogs, the command palette, menus and popovers stay plain.
-- The chosen tab, navbar link or open menu has a straight cinnabar rule.
-- High-contrast modes drop the ornament and keep borders and text.
+- **Eave corners (đầu đao)**: the top-left and bottom-right corners are large, the other two small. Only large blocks (cards, dialogs, drawers, calendar sheets, lì xì), the primary button and the FAB have them; other components have even corners.
+- **The beam (xà)**: buttons, inputs and selects have a heavier bottom edge. It disappears when a button is pressed.
+- **Hoa thị**: the four-petal flower marks the chosen radio and a switch that is on. Checkboxes keep the tick, which reads better at a small size.
+- **Fish-scale tiles**: on the band of a card, the top edge of a dialog and the filled part of a progress bar. Alert dialogs, the command palette, menus and popovers stay plain.
+- **A cinnabar rule**: under the chosen tab, navbar link or open menu.
+
+The tokens: `--vui-mai-radius-*` for eave corners, `--vui-radius-*` for even ones. The corners do not flip on right-to-left pages. High-contrast modes drop the ornament and keep borders and text.
 
 ## Avoid
 
-What makes every interface look the same:
-
-- a warm cream background with a serif headline and a clay-red accent (Vietnam UI's light theme is celadon on purpose);
-- blurred colour blobs and gradient washes;
-- rows of identical cards with one shadow;
-- an all-caps label above every heading;
-- emoji as decoration;
-- red-and-gold gradients that hint at the flag as decoration, detailed dragons or phoenixes. The real flag is fine where it means something (choosing Vietnamese, the +84 country code): at 2:3, the star in place, in flat colour, with [Vietnam flag](/en/components/vn-flag/).
+- A warm cream background with a serif headline and a clay-red accent.
+- Blurred colour blobs and gradient washes.
+- Rows of identical cards with one shadow.
+- An all-caps label above every heading.
+- Emoji as decoration.
+- Red-and-gold gradients that hint at the flag, detailed dragons or phoenixes. For the real flag use [Vietnam flag](/en/components/vn-flag/), where it means something: choosing Vietnamese, the +84 country code.
 
 ## Colours carry meaning
 
-- `primary` (cinnabar): the main action and the brand. One filled primary button per screen.
-- `danger` (fired brick): errors and delete. Deliberately apart from cinnabar, in lightness too, so people with red-green colour blindness can still tell Save from Delete. Delete buttons are outlined, with clear words.
-- `success` (rice), `info` (indigo), `accent` (gold): states, always with words or an icon.
-- `highlight` (lotus): special occasions such as Tết or death anniversaries. Carries no state.
+| Token | Use |
+| --- | --- |
+| `primary` (cinnabar) | The main action and the brand. One primary button per screen. |
+| `danger` (fired brick) | Errors and delete. Delete buttons are outlined, with clear words. |
+| `success` (rice), `info` (indigo), `accent` (gold) | States, always with words or an icon. |
+| `highlight` (lotus) | Special occasions such as Tết or death anniversaries. Not a state. |
+
+`danger` differs from `primary` in lightness too, so people with red-green colour blindness can tell Save from Delete.
 
 ## Vietnamese text
 
-- Body line height at least 1.5, headings 1.2: stacked marks (Ặ, Ễ, Ở) need room. Never clip text with `overflow: hidden` close to a line.
-- Avoid all-caps sentences: the marks get crushed.
-- Do not tighten letter spacing on body text.
-- Do not block `compositionstart`/`compositionend` in inputs: Telex and VNI typing needs them.
+- Body line height at least 1.5, headings 1.2: stacked marks (Ặ, Ễ, Ở) need room.
+- Never clip text with `overflow: hidden` close to a line.
+- No all-caps sentences, no tightened letter spacing on body text.
+- Do not block `compositionstart` / `compositionend` in inputs: Telex and VNI typing needs them.
 
 ## Voice
 

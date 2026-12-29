@@ -6,15 +6,18 @@ description: "Install Vietnam UI and use it with CSS, Tailwind or React."
 import { Tabs, TabItem, Steps, Aside } from '@astrojs/starlight/components'
 import CssSizes from '../../../components/CssSizes.astro'
 
-Vietnam UI (`vui`) ships tokens, CSS, a Tailwind theme, motifs and React components. Take what you need.
+| Your project | Install |
+| --- | --- |
+| HTML, Vue, Svelte, Astro | `@homielab/vui` |
+| React | `@homielab/vui` and `@homielab/vui-react` |
+| A React admin app | also `@homielab/vui-admin`: see [Admin](/en/admin/) |
+| Already on shadcn/ui | `@homielab/vui`: see [Use with shadcn/ui](/en/shadcn/) |
 
 ## Install
 
 ```sh
 npm install @homielab/vui
 ```
-
-The package ships the built CSS, tokens and native files in `dist/`.
 
 ## Use
 
@@ -58,35 +61,14 @@ npm install @homielab/vui-react
 import { Button, Lotus, Seal } from '@homielab/vui-react'
 ```
 
-To own and edit the source of the components, copy them with the shadcn registry `@vui`: see [React](/en/react/).
+The components need the CSS of `@homielab/vui`: load it as in the CSS or Tailwind tab. To copy their source and edit it, see [React](/en/react/).
 
 </TabItem>
 </Tabs>
 
-## Only the components you use
-
-`vui.css` holds every component. A page that uses only a few can import `tokens.css`, `base.css` (leave it out if the page has its own type and background, as with `components.css`) and then one file per component from `components/`, named like the component's page:
-
-```css
-@import '@homielab/vui/tokens.css';
-@import '@homielab/vui/base.css';
-@import '@homielab/vui/components/button.css';
-@import '@homielab/vui/components/input.css';
-@import '@homielab/vui/components/dialog.css';
-```
-
-Each file imports what it needs (`dialog.css` brings `button.css`; files starting with `_` are shared parts), so the order of the lines doesn't matter and the result looks exactly like `vui.css`. Vite, PostCSS and Lightning CSS take the shared parts once, and a browser downloads each `<link>` file once. Tailwind CSS v4 copies the shared parts in for every import: the result still looks right, minifying merges most of the repeats and after gzip the difference is close to nothing (measured in the table below). Motifs are in `patterns.css`. React components (`@vui`) don't change: import the CSS of the components you added.
-
-<details>
-<summary>Size of each file</summary>
-
-<CssSizes lang="en" />
-
-</details>
-
 ## Font
 
-Vietnam UI names its fonts but does not download them, so it works offline and in extensions.
+Vietnam UI does not download its fonts. Install these two and import them:
 
 ```sh
 npm install @homielab/vietnam-ui-sans @fontsource-variable/alegreya
@@ -97,20 +79,44 @@ import '@homielab/vietnam-ui-sans/index.css'
 import '@fontsource-variable/alegreya'
 ```
 
-A project that already loads Be Vietnam Pro needs no change: it is next in the font stack. In Next.js take Alegreya from `next/font/google`: see [Light and dark](/en/theming/#nextjs-app-router).
+A project that already loads Be Vietnam Pro can keep it. For Next.js, see [how to load Alegreya](/en/theming/#nextjs-app-router).
 
 ## Light and dark
 
 <Steps>
 
-1. Add the init script to `<head>` so the wrong theme never flashes. The code is on [Light and dark](/en/theming/).
-2. Switch with `document.documentElement.dataset.theme = 'dark'`, or use the `ThemeToggle` component.
+1. Add the [no-flash script](/en/theming/#remember-the-choice-no-flash) to `<head>`.
+2. Switch with `document.documentElement.dataset.theme = 'dark'`, or use the [ThemeToggle](/en/components/theme-toggle/) component.
 
 </Steps>
 
+## Only the components you use
+
+`vui.css` holds every component. For less CSS, import one file per component, named like its page:
+
+```css
+@import '@homielab/vui/tokens.css';
+@import '@homielab/vui/base.css';
+@import '@homielab/vui/components/button.css';
+@import '@homielab/vui/components/input.css';
+@import '@homielab/vui/components/dialog.css';
+```
+
+- The order of the lines doesn't matter: each file brings what it needs, such as `button.css` for `dialog.css`.
+- Leave out `base.css` if the page has its own type and background. For every component without `base.css`, use `components.css`.
+- Motifs are in `patterns.css`.
+- Tailwind CSS v4 repeats the shared parts for every import. The result still looks right, and the size after gzip barely changes.
+
+<details>
+<summary>Size of each file</summary>
+
+<CssSizes lang="en" />
+
+</details>
+
 ## Utilities without React
 
-The lunar calendar, đồng in words, Vietnamese names, phone numbers, VietQR codes and the addresses of the 34 provinces are plain JavaScript modules (ESM, with TypeScript types). They run in the browser, in Node and under any framework, without React or the vui CSS.
+Plain JavaScript modules with TypeScript types. They run in the browser, in Node and under any framework, without React or the CSS.
 
 | Import | What it has |
 |---|---|
@@ -145,12 +151,11 @@ PROVINCES[0] // { code: '01', name: 'Hà Nội', kind: 'thanh-pho' }
 await loadWards('01') // [{ code: '09877', name: 'Xã An Khánh', kind: 'xa' }, …]
 ```
 
-`loadWards` fetches only the file of the province you ask for, so importing `@homielab/vui/vn-address` does not pull in all 3,321 wards.
+`loadWards` fetches only the province you ask for.
 
 ## Next
 
-- Try it at once with a [starter project](/en/examples/): Vite + React, Next.js, Vue, Svelte, Astro, plain HTML or an admin app.
-- On Vue, Svelte or Astro: see [Other frameworks](/en/frameworks/).
-- Read the [Principles](/en/principles/) before designing.
-- See [Colours](/en/colors/) and [Tokens](/en/tokens/).
-- Follow releases on [What's new](/en/changelog/) or by [RSS](/changelog.xml).
+- [Starter projects](/en/examples/): copy one and run it.
+- [Other frameworks](/en/frameworks/): Vue, Svelte, Astro.
+- [Principles](/en/principles/): read these before designing.
+- [What's new](/en/changelog/): releases, also by [RSS](/changelog.xml).

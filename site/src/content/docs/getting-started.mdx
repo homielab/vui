@@ -6,15 +6,18 @@ description: "Cài Vietnam UI và dùng với CSS, Tailwind hoặc React."
 import { Tabs, TabItem, Steps, Aside } from '@astrojs/starlight/components'
 import CssSizes from '../../components/CssSizes.astro'
 
-Vietnam UI (`vui`) gồm token, CSS, theme Tailwind, họa tiết và component React. Chọn phần bạn cần.
+| Dự án của bạn | Cần cài |
+| --- | --- |
+| HTML, Vue, Svelte, Astro | `@homielab/vui` |
+| React | `@homielab/vui` và `@homielab/vui-react` |
+| Trang quản trị React | thêm `@homielab/vui-admin`: xem [Admin](/admin/) |
+| Đang dùng shadcn/ui | `@homielab/vui`: xem [Dùng với shadcn/ui](/shadcn/) |
 
 ## Cài package
 
 ```sh
 npm install @homielab/vui
 ```
-
-Gói có sẵn CSS, token và file cho app native đã build trong `dist/`.
 
 ## Dùng
 
@@ -58,35 +61,14 @@ npm install @homielab/vui-react
 import { Button, Lotus, Seal } from '@homielab/vui-react'
 ```
 
-Muốn giữ mã nguồn component để sửa thì chép về bằng registry shadcn `@vui`: xem [React](/react/).
+Component cần CSS của `@homielab/vui`: nạp như tab CSS hoặc Tailwind. Muốn chép mã nguồn về để sửa: xem [React](/react/).
 
 </TabItem>
 </Tabs>
 
-## Chỉ lấy component cần dùng
-
-`vui.css` chứa mọi component. Trang chỉ dùng vài component thì import `tokens.css`, `base.css` (bỏ nếu trang đã có kiểu chữ và nền riêng, như `components.css`) rồi từng file trong `components/`, tên file trùng tên trang component:
-
-```css
-@import '@homielab/vui/tokens.css';
-@import '@homielab/vui/base.css';
-@import '@homielab/vui/components/button.css';
-@import '@homielab/vui/components/input.css';
-@import '@homielab/vui/components/dialog.css';
-```
-
-Mỗi file tự import phần nó cần (`dialog.css` kéo theo `button.css`; file bắt đầu bằng `_` là phần dùng chung), nên thứ tự các dòng không quan trọng và giao diện giống hệt `vui.css`. Vite, PostCSS và Lightning CSS chỉ lấy phần dùng chung một lần, trình duyệt cũng chỉ tải mỗi file `<link>` một lần. Tailwind CSS v4 chép lại phần dùng chung ở mỗi dòng import: giao diện vẫn đúng, bước minify gộp gần hết phần lặp và sau gzip gần như không chênh (số đo ở bảng dưới). Motif nằm ở `patterns.css`. Component React (`@vui`) không đổi: import CSS của những component bạn đã thêm.
-
-<details>
-<summary>Dung lượng từng file</summary>
-
-<CssSizes />
-
-</details>
-
 ## Font
 
-Vietnam UI khai báo font nhưng không tự tải, để chạy được offline và trong extension.
+Vietnam UI không tự tải font. Cài hai font này rồi import:
 
 ```sh
 npm install @homielab/vietnam-ui-sans @fontsource-variable/alegreya
@@ -97,20 +79,44 @@ import '@homielab/vietnam-ui-sans/index.css'
 import '@fontsource-variable/alegreya'
 ```
 
-Dự án đang dùng Be Vietnam Pro không cần đổi gì: font này đứng ngay sau trong danh sách. Với Next.js, Alegreya lấy từ `next/font/google`: xem [Sáng và tối](/theming/#nextjs-app-router).
+Đang dùng Be Vietnam Pro thì giữ nguyên cũng được. Với Next.js, xem [cách nạp Alegreya](/theming/#nextjs-app-router).
 
 ## Sáng và tối
 
 <Steps>
 
-1. Thêm script khởi tạo vào `<head>` để không nháy sai theme. Mã ở trang [Sáng và tối](/theming/).
-2. Đổi theme bằng `document.documentElement.dataset.theme = 'dark'`, hoặc dùng component `ThemeToggle`.
+1. Thêm [script chống nháy](/theming/#nhớ-lựa-chọn-không-nháy) vào `<head>`.
+2. Đổi chế độ bằng `document.documentElement.dataset.theme = 'dark'`, hoặc dùng component [ThemeToggle](/components/theme-toggle/).
 
 </Steps>
 
+## Chỉ lấy component cần dùng
+
+`vui.css` chứa mọi component. Để CSS nhẹ hơn, import từng file, tên trùng tên trang component:
+
+```css
+@import '@homielab/vui/tokens.css';
+@import '@homielab/vui/base.css';
+@import '@homielab/vui/components/button.css';
+@import '@homielab/vui/components/input.css';
+@import '@homielab/vui/components/dialog.css';
+```
+
+- Thứ tự các dòng không quan trọng: mỗi file tự kéo theo phần nó cần, ví dụ `dialog.css` kéo theo `button.css`.
+- Trang đã có kiểu chữ và nền riêng thì bỏ `base.css`. Muốn lấy mọi component mà không có `base.css` thì dùng `components.css`.
+- Họa tiết nằm ở `patterns.css`.
+- Tailwind CSS v4 chép lại phần dùng chung ở mỗi dòng import. Giao diện vẫn đúng, dung lượng sau gzip gần như không đổi.
+
+<details>
+<summary>Dung lượng từng file</summary>
+
+<CssSizes />
+
+</details>
+
 ## Hàm tiện ích không cần React
 
-Lịch âm, đọc số tiền, tên người Việt, số điện thoại, mã VietQR và địa chỉ 34 tỉnh thành là các module JavaScript thuần (ESM, có sẵn kiểu TypeScript), dùng được ở trình duyệt, Node hay bất kỳ framework nào, không cần React hay CSS của vui.
+Các module JavaScript thuần, có kiểu TypeScript. Chạy được ở trình duyệt, Node và mọi framework, không cần React hay CSS.
 
 | Import | Có gì |
 |---|---|
@@ -145,12 +151,11 @@ PROVINCES[0] // { code: '01', name: 'Hà Nội', kind: 'thanh-pho' }
 await loadWards('01') // [{ code: '09877', name: 'Xã An Khánh', kind: 'xa' }, …]
 ```
 
-`loadWards` chỉ tải file của tỉnh được hỏi, nên import `@homielab/vui/vn-address` không kéo theo cả 3.321 phường xã.
+`loadWards` chỉ tải dữ liệu của tỉnh được hỏi.
 
 ## Tiếp theo
 
-- Thử ngay với một [dự án mẫu](/examples/): Vite + React, Next.js, Vue, Svelte, Astro, HTML thuần hoặc trang quản trị.
-- Dùng Vue, Svelte hay Astro: xem [Framework khác](/frameworks/).
-- Đọc [Nguyên tắc](/principles/) trước khi thiết kế.
-- Xem [Màu sắc](/colors/) và [Token](/tokens/).
-- Theo dõi các bản phát hành ở [Có gì mới](/changelog/) hoặc qua [RSS](/changelog.xml).
+- [Dự án mẫu](/examples/): chép về là chạy.
+- [Framework khác](/frameworks/): Vue, Svelte, Astro.
+- [Nguyên tắc](/principles/): đọc trước khi thiết kế.
+- [Có gì mới](/changelog/): các bản phát hành, có [RSS](/changelog.xml).

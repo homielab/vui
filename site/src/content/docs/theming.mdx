@@ -5,17 +5,17 @@ description: "Chế độ Men ngọc và Sơn mài, script chống nháy, Next.j
 
 import Preview from '../../components/Preview.astro'
 
-`dist/tokens.css` định nghĩa token ngữ nghĩa ba lần:
+Chế độ màu do thuộc tính `data-theme` quyết định:
 
-1. `:root, [data-theme='light']`: Men ngọc.
-2. `[data-theme='dark']`: Sơn mài, chỉ trên màn hình.
-3. `@media screen and (prefers-color-scheme: dark)` khi trang không đặt theme: theo hệ điều hành.
+| `data-theme` | Kết quả |
+| --- | --- |
+| `light` | Men ngọc |
+| `dark` | Sơn mài |
+| không đặt | Theo hệ điều hành |
 
-Khi in luôn dùng Men ngọc: chữ đậm trên giấy trắng.
-
-Thêm nữa, `@media (prefers-contrast: more)` đẩy chữ phụ và đường kẻ lên mức đậm.
-
-Một vùng có thể có theme riêng: `<section data-theme="dark">`. Vùng đó tự tô màu nền và màu chữ của theme mình, vòng focus chừa khe theo màu nền vùng, nên một khung sáng giữa trang tối (hay ngược lại) vẫn đọc rõ.
+- Khi in luôn dùng Men ngọc.
+- Người dùng bật tương phản cao thì chữ phụ và đường kẻ tự đậm lên.
+- Một vùng có thể có chế độ riêng: `<section data-theme="dark">`.
 
 <Preview code={`<div class="vui-card" style="padding:16px;max-width:260px"><span class="vui-seal" data-size="sm" aria-hidden="true"><span>1</span></span> <strong>Cùng một mã</strong><p class="vui-card-text">Hai theme, chỉ khác data-theme.</p></div>`} />
 
@@ -37,7 +37,7 @@ Một vùng có thể có theme riêng: `<section data-theme="dark">`. Vùng đ�
 </script>
 ```
 
-Đổi theme: `document.documentElement.dataset.theme = 'dark'` và lưu `localStorage.setItem('vui-theme', 'dark')`. Component `ThemeToggle` và hàm `setTheme` làm cả hai; `setTheme('system')` quên lựa chọn và theo hệ điều hành.
+Để đổi chế độ, đặt `document.documentElement.dataset.theme = 'dark'` và lưu `localStorage.setItem('vui-theme', 'dark')`. Component [ThemeToggle](/components/theme-toggle/) và hàm `setTheme` làm cả hai; `setTheme('system')` quay về theo hệ điều hành.
 
 ## Next.js (App Router)
 
@@ -76,7 +76,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 ## Ghi đè
 
-CSS của Vietnam UI nằm trong `@layer vui.base, vui.components`. Style của bạn ngoài layer luôn thắng, không cần `!important`. Để đổi một màu ở mọi nơi, định nghĩa lại token ngữ nghĩa:
+CSS của Vietnam UI nằm trong `@layer`, nên style của bạn ngoài layer luôn thắng, không cần `!important`. Đổi một màu ở mọi nơi bằng cách định nghĩa lại token:
 
 ```css
 :root,
@@ -85,11 +85,11 @@ CSS của Vietnam UI nằm trong `@layer vui.base, vui.components`. Style của 
 }
 ```
 
-Thử chọn màu, bo góc, cỡ chữ và chép CSS ghi đè sẵn: [Tuỳ biến](/customize/).
+Chọn màu và chép CSS sẵn ở trang [Tuỳ biến](/customize/).
 
 ## Màu viết cứng
 
-Mã hex trong class hay style không đổi theo theme. Với SVG vẽ bằng code (d3…), đặt màu bằng `style`, không bằng thuộc tính: thuộc tính SVG không hiểu `var()`.
+Mã hex không đổi theo chế độ, nên dùng token. Với SVG vẽ bằng code (d3…), đặt màu bằng `style`, vì thuộc tính SVG không hiểu `var()`:
 
 ```js
 node.style('fill', 'var(--vui-color-bg-raised)') // đổi theo theme

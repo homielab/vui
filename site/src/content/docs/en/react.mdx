@@ -7,20 +7,16 @@ import { Steps } from '@astrojs/starlight/components'
 
 import RegistryTable from '../../../components/RegistryTable.astro'
 
-The components come in two ways, from the same source: the npm package `@homielab/vui-react`, or a [shadcn registry](https://ui.shadcn.com/docs/registry) that copies the code into your project. They only put `vui-*` classes on elements, so they need `@homielab/vui/vui.css` (and `patterns.css` for Motif and Card).
-
-They need React 19 or later (`ref` is a plain prop, no `forwardRef`). They follow the Rules of React and are checked with `eslint-plugin-react-hooks` (including the React Compiler rules), so they work with [React Compiler](https://react.dev/learn/react-compiler) as they are; no hand-written `useMemo` / `useCallback` needed.
-
-<RegistryTable head={['Item', 'Exports']} />
+Install the components from npm, or copy their source into your project with the [shadcn registry](https://ui.shadcn.com/docs/registry). Both ways share the same source, and need React 19 or later and the CSS of `@homielab/vui`. They work with [React Compiler](https://react.dev/learn/react-compiler).
 
 ## Install
 
-| Choose | When |
-| --- | --- |
-| **npm** | You use the components as they are. New versions arrive with a package update, and several apps can share one version. |
-| **Registry** | You want to own the source and change it: other markup, other behaviour. You bring in later fixes yourself, by adding the component again. [Screens](/en/blocks/) come only this way. |
+| Choose | When | Fixes |
+| --- | --- | --- |
+| **npm** | You use the components as they are | Arrive with a package update |
+| **Registry** | You need to change a component's markup or behaviour | You add the component again |
 
-An app can use both, for example npm for most components and the registry for the one you change.
+An app can use both. [Screens](/en/blocks/) come only from the registry.
 
 ### From npm
 
@@ -47,7 +43,7 @@ An app can use both, for example npm for most components and the registry for th
 
 </Steps>
 
-Each component also has a path of its own, such as `@homielab/vui-react/button`. The examples on this site import from the registry's copies; with the package, change the path:
+The examples in these docs use the registry paths. With the npm package, change them:
 
 | In the examples | With the package |
 | --- | --- |
@@ -79,11 +75,11 @@ Each component also has a path of its own, such as `@homielab/vui-react/button`.
 
 </Steps>
 
-The docs site serves the components of the latest release. To pin one, point the URL at its tag: `https://raw.githubusercontent.com/homielab/vui/<tag>/site/public/r/{name}.json`.
+The registry always serves the latest release. To pin a version, change the URL to `https://raw.githubusercontent.com/homielab/vui/<tag>/site/public/r/{name}.json`.
 
 ## Language
 
-The words components write or read out by themselves (button names, error messages, text for screen readers) are Vietnamese. Put `VuiProvider` once around your app to have them in English:
+The words built into components (button names, error messages, text for screen readers) are Vietnamese. For English, put `VuiProvider` around your app:
 
 ```tsx
 import { VuiProvider } from '@/lib/locale'
@@ -93,15 +89,15 @@ import { VuiProvider } from '@/lib/locale'
 </VuiProvider>
 ```
 
-- It covers every component, and the lunar blocks (`AgeCard`, `AnniversaryCard`, `LunarConverter`). The other blocks are samples in Vietnamese: their words are in your copy, to edit.
-- Dates and numbers follow it too: DatePicker reads `mm/dd/yyyy` and NumberField writes `1,250.5`. Pass `locale` to one component to choose another order, such as `locale='en-GB'` for `dd/mm/yyyy`.
-- `labels`, `locale` and the other props of a component always win over the provider.
-- Vietnamese things stay Vietnamese: the names of lunar years, place names, holidays such as Tết, amounts in words.
-- With no provider, form error messages still follow the nearest `lang` on the page.
-- `VuiProvider` is a client component, so it can sit in a Next.js root layout. In Astro each island is a React tree of its own: put the provider inside the island.
-- `useVuiLocale()` gives your own components the provider's language, or `null` when there is none.
+- Dates and numbers follow the language: `mm/dd/yyyy`, `1,250.5`. For another format, pass `locale` to that component, such as `locale='en-GB'`.
+- A component's own props (`labels`, `locale`…) always win over the provider.
+- Lunar year names, place names, holidays and amounts in words stay Vietnamese.
+- [Screens](/en/blocks/) are written in Vietnamese: edit the words in your copy. Only the [lunar blocks](/en/lunar-blocks/) follow the provider.
+- With no provider, form errors follow the nearest `lang` on the page.
+- Next.js: it can sit in the root layout. Astro: put it inside each island.
+- `useVuiLocale()` returns the provider's language, or `null` when there is none.
 
-From npm, import it from `@homielab/vui-react`. From the registry, it is installed with the components that use it; its item is `@vui/locale`.
+From npm: import it from `@homielab/vui-react`. From the registry: the item is `@vui/locale`, installed with the components that need it.
 
 ## Example
 
@@ -123,3 +119,7 @@ export function Welcome() {
   )
 }
 ```
+
+## All components
+
+<RegistryTable head={['Item', 'Exports']} />

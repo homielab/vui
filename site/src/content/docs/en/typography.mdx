@@ -5,9 +5,14 @@ description: "Vietnam UI Sans for the interface, Alegreya for headings, and rule
 
 import Preview from '../../../components/Preview.astro'
 
-- **[Vietnam UI Sans](https://github.com/homielab/vietnam-ui-fonts)**: all interface text. Vietnam UI's own font, based on [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro): stacked marks (Ặ, Ễ, Ở) sit well even in capitals, and digits share one width with `tabular-nums`, so prices, calendars and clocks line up. [Try it and download it](/en/vietnam-ui-sans/).
-- **Alegreya**: page and section headings (`h1`, `h2`, 20px and up), covers, greetings. A calligraphic serif that reads like a hand-kept family book. Small headings inside cards (`h3` and below) use Vietnam UI Sans: Alegreya's thin strokes blur at small sizes, above all light on sơn mài.
-- **JetBrains Mono**: code and token values.
+| Typeface | Use |
+| --- | --- |
+| [Vietnam UI Sans](/en/vietnam-ui-sans/) | All interface text, small headings inside cards (`h3` and below) |
+| Alegreya | Page and section headings (`h1`, `h2`, 20px and up), covers, greetings |
+| JetBrains Mono | Code and token values |
+
+- **Vietnam UI Sans** is based on [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro). Stacked marks (Ặ, Ễ, Ở) sit well, and digits line up with `tabular-nums`.
+- **Alegreya** has pen strokes, like a hand-kept family book. Its thin strokes blur at small sizes, so keep it for headings.
 
 <Preview stack code={`<p style="font-family:var(--vui-font-family-display);font-size:var(--vui-font-size-display);line-height:1.15;font-weight:700">Uống nước nhớ nguồn</p>
 <p style="font-family:var(--vui-font-family-display);font-size:var(--vui-font-size-title);line-height:1.25">Ặ Ễ Ở Ữ: stacked marks need room</p>
@@ -26,11 +31,12 @@ import Preview from '../../../components/Preview.astro'
 | `--vui-font-size-small` | 13px | captions, hints |
 | `--vui-font-size-label` | 12px | counts, marks without diacritics |
 
-In CSS `--vui-font-size-*` tokens emit `rem` (on a 16px root) so they follow the browser's default font size; JSON and native outputs keep pixel numbers. Line height: `--vui-font-line-height-tight` (1.2) for headings, `normal` (1.6) for body, `relaxed` (1.7) for reading.
+- In CSS, sizes are in `rem`, so they follow the browser's font size. JSON and native outputs use pixels.
+- Line height: `--vui-font-line-height-tight` (1.2) for headings, `normal` (1.6) for body, `relaxed` (1.7) for reading.
 
 ## Vietnamese text
 
-- Vietnamese interface text is 13px (`small`) or larger: at 12px two stacked marks on one letter (Đời, Ngưu, Dậu) run together.
-- Never set line height below 1.2, even on large headings.
-- Avoid all-caps sentences; accented capitals get crushed.
+- Use 13px (`small`) or larger: at 12px stacked marks (Đời, Ngưu, Dậu) run together.
+- Keep line height at 1.2 or more, even on large headings.
+- No all-caps sentences.
 - Never clip text with `overflow: hidden` close to a line.

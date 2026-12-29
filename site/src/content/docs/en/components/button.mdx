@@ -20,7 +20,7 @@ A button for one action. One cinnabar primary per screen.
 
 ### Large
 
-`data-size="lg"` is 48px tall with 17px text, for touch screens, sign-in pages and a hero; the corners stay those of `md`. Draw icons at 20px in a large button.
+48px tall, with 17px text and 20px icons. For touch screens, sign-in pages and heroes.
 
 <Preview code={`<button class="vui-btn" data-variant="primary" data-size="lg" type="button">Đăng nhập</button>
 <button class="vui-btn" data-variant="secondary" data-size="lg" type="button">Tạo gia phả mới</button>
@@ -28,16 +28,20 @@ A button for one action. One cinnabar primary per screen.
 
 ## Guidelines
 
-- `primary`: cinnabar, once per screen, for what the screen is for.
-- `secondary`: `border-strong` outline. `quiet`: cinnabar text, no fill. `accent`: gold, for upgrades and precious things.
-- `danger`: outlined in fired brick, always behind a confirmation.
-- `data-icon`: square, icon only, `aria-label` required.
-- Labels start with a verb, sentence case: “Save changes”. Long labels wrap onto a second line on narrow screens instead of overflowing.
-- `md` is at least 40px tall, `sm` 32px, `lg` 48px. On touch screens use `lg`, or keep a 44px target with padding.
-- Busy: `aria-busy="true"` and `aria-disabled="true"` (not `disabled`, so the button keeps focus), with a `.vui-spinner` inside. Browsers still fire click on an `aria-disabled` button: your code must ignore it. The React `Button` does that itself when `loading` or `aria-disabled` is set.
-- Off for good: `disabled`. For a link that looks like a button: drop the `href`, add `role="link"` and `aria-disabled="true"`.
-- Forced colours (Windows high contrast): the button keeps an outline, a focus ring and a greyed-out off state, in system colours.
-- Shape: only the `primary` button wears even corners (`--vui-radius-md`; `sm` uses `-sm`), so the main action stands out; the others have even corners. `primary`, `secondary`, `accent` and `danger` buttons have a beam along the bottom. The beam goes when the button is pressed or off.
+| `data-variant` | Use |
+| --- | --- |
+| `primary` | The main action, one per screen |
+| `secondary` | Other actions |
+| `quiet` | Minor actions, such as Skip |
+| `accent` | Upgrades and precious things |
+| `danger` | Delete, always behind a confirmation |
+
+- **Label**: start with a verb, in sentence case, such as “Save changes”.
+- **Icon only**: add `data-icon` and `aria-label`.
+- **Size**: `sm` 32px, `md` 40px, `lg` 48px. On touch screens use `lg`, or leave a 44px target.
+- **Busy**: set `aria-busy="true"` and `aria-disabled="true"`, with a `.vui-spinner`. Not `disabled`, so the button keeps focus. It still fires click, which your code must ignore; the React `Button` does that itself.
+- **Off**: use `disabled`. For a link, drop the `href` and add `role="link"` and `aria-disabled="true"`.
+- **Shape**: only `primary` has eave corners, so the main action stands out. The others have even corners.
 
 ## React
 
@@ -52,7 +56,7 @@ import { buttonProps } from '@/lib/vui'
 <Link href='/gia-pha' {...buttonProps({ variant: 'quiet' })}>Xem gia phả</Link>
 ```
 
-`size='lg'` for the 48px button: `<Button size='lg'>Đăng nhập</Button>`; `{...buttonProps({ size: 'lg' })}` for a link.
+`buttonProps` is for a link that looks like a button; it takes the same `variant` and `size`.
 
 Install: `npx shadcn add @vui/button`. See [React](/en/react/).
 

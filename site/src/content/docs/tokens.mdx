@@ -6,7 +6,7 @@ description: "Token theo chuẩn W3C DTCG 2025.10: sắc gốc tên Việt, toke
 import { FileTree } from '@astrojs/starlight/components'
 import SemanticSwatches from '../../components/SemanticSwatches.astro'
 
-Token là nguồn duy nhất của mọi màu, khoảng cách và cỡ chữ. Viết theo chuẩn [Design Tokens (DTCG) 2025.10](https://www.designtokens.org/tr/2025.10/), build bằng Style Dictionary.
+Mọi màu, khoảng cách và cỡ chữ đều là token, viết theo chuẩn [Design Tokens (DTCG) 2025.10](https://www.designtokens.org/tr/2025.10/).
 
 <FileTree>
 - src/tokens/
@@ -17,8 +17,8 @@ Token là nguồn duy nhất của mọi màu, khoảng cách và cỡ chữ. Vi
 
 ## Hai tầng
 
-- **Sắc gốc** giữ tên Việt: `ngoc`, `then`, `son`, `vang`, `lua`, `cham`, `sen`, `gach`, `bich`, mỗi sắc 11 bậc 50 → 950. Không đổi theo theme.
-- **Token ngữ nghĩa** có tên vai trò tiếng Anh (`bg-canvas`, `text-muted`, `primary-default`…) và trỏ tới sắc gốc. Component chỉ dùng tầng này.
+- **Sắc gốc** mang tên Việt: `ngoc`, `then`, `son`, `vang`, `lua`, `cham`, `sen`, `gach`, `bich`. Không đổi theo chế độ sáng tối.
+- **Token ngữ nghĩa** mang tên vai trò tiếng Anh: `bg-canvas`, `text-muted`, `primary-default`… Đổi theo chế độ. Hãy dùng tầng này trong giao diện.
 
 Trong CSS: `var(--vui-color-bg-canvas)`, `var(--vui-space-4)`, `var(--vui-radius-lg)`.
 

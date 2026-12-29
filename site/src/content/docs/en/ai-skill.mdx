@@ -3,11 +3,11 @@ title: "AI skill"
 description: "A skill that teaches AI assistants to build with Vietnam UI."
 ---
 
-The repository ships a skill so AI assistants (Claude Code, Claude, and agents that read skills) design and write interfaces the Vietnam UI way: tokens instead of hex values, one bold element per screen, contrast checks, Vietnamese text.
+This skill teaches AI assistants (Claude Code, Codex, Cursor…) to build with Vietnam UI: tokens instead of hex values, correct markup, enough contrast, Vietnamese text with its marks intact.
 
 ## The quickest way
 
-Copy the prompt at the top of this page into the agent that has your project open. It reads [`/skill.md`](/skill.md): which setup to pick, the order of work on an existing project, the rules for colour and text, and a final checklist. Each component page has a prompt for that component.
+Copy the prompt at the top of this page into the agent that has your project open. It reads [`/skill.md`](/skill.md) and follows it. Each component page has its own prompt too.
 
 ## Install the skill
 
@@ -17,20 +17,11 @@ Copy the prompt at the top of this page into the agent that has your project ope
 
 ## Docs for any AI assistant
 
-Without the skill, give an assistant the docs as plain Markdown, in English, following [llmstxt.org](https://llmstxt.org):
+The docs are also plain Markdown, in English, following [llmstxt.org](https://llmstxt.org):
 
-- [`/llms.txt`](/llms.txt): every page with a one-line summary and a link to its Markdown copy.
+- [`/llms.txt`](/llms.txt): the list of pages, with a one-line summary each.
+- [`/llms-full.txt`](/llms-full.txt): all the docs in one file.
 - One page: add `.md` to its address, such as [`/en/components/button.md`](/en/components/button.md).
-- [`/llms-full.txt`](/llms-full.txt): every page in one file, code examples included. Paste the link into a chat or add it to your editor's docs.
-
-## What it teaches
-
-- Installing and loading the CSS, Tailwind and React parts; the `@layer` order.
-- The semantic tokens and when to use each colour.
-- The signature: the lotus, the seal, gold inlay rules; what to avoid.
-- Correct markup for each component, and accessibility.
-- Light and dark: the init script, no hard-coded colours.
-- A checklist before handing work over.
 
 ## Example request
 

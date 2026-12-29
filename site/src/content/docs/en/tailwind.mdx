@@ -11,7 +11,7 @@ description: "Vietnam UI with Tailwind CSS v4: token utilities and a dark: varia
 @import '@homielab/vui/tailwind.css';
 ```
 
-Needs Tailwind CSS 4.0 or newer (tested with 4.3). The first `@layer` line puts Vietnam UI's layers below `utilities`, so `class="vui-btn px-8"` overrides without `!important`.
+Needs Tailwind CSS 4.0 or newer. The `@layer` line lets Tailwind classes override a component, such as `class="vui-btn px-8"`, without `!important`.
 
 ## Classes
 
@@ -35,9 +35,13 @@ Needs Tailwind CSS 4.0 or newer (tested with 4.3). The first `@layer` line puts 
 | `shadow-sm` `shadow-md` | `--vui-shadow-*`, per theme |
 | `h-control-sm` `min-h-control-md` `size-control-lg`… | `--vui-size-control-*`: 32, 40, 48px |
 
-The `dark:` variant follows `<html data-theme="dark">`, not `prefers-color-scheme`. Inside a `data-theme="light"` region nested in a dark one, `dark:` does not apply.
+Good to know:
 
-Each key has the token's name (`text-body` = `--vui-font-size-body`, `h-control-md` = `--vui-size-control-md`), so colour, type, shadow and control heights share one scale between utilities and components; `rounded-sm`/`md`/`lg` map the even `--vui-radius-*` scale, while cards, dialogs and the primary button use the uneven eave corners `--vui-mai-radius-*` (usable directly via `rounded-(--vui-mai-radius-lg)`). Tailwind keys that Vietnam UI does not have (`rounded-xl`, `shadow-lg`, `text-2xl`…) keep Tailwind's defaults; in a Vietnam UI interface, prefer the keys in the table above. `shadow-sm` and `shadow-md` read the token as a whole, so shadow colours such as `shadow-son-600` do not apply to them.
+- `dark:` follows `<html data-theme="dark">`, not `prefers-color-scheme`. It does not apply inside a `data-theme="light"` region of a dark page.
+- `rounded-sm` / `md` / `lg` are even corners. For the eave corners of cards and the primary button: `rounded-(--vui-mai-radius-lg)`.
+- Keys not in the table (`rounded-xl`, `shadow-lg`, `text-2xl`…) keep Tailwind's values. Prefer the keys in the table.
+- Shadow colours such as `shadow-son-600` do not apply to `shadow-sm` and `shadow-md`.
+- High contrast: use Tailwind's `forced-colors:` and `contrast-more:`.
 
 ## Tokens without a Tailwind namespace
 
@@ -50,9 +54,9 @@ Use the variable with the `(--…)` syntax:
 | `--vui-layer-overlay` `-popover` `-tooltip` `-toast` | `z-(--vui-layer-popover)` |
 | `--vui-opacity-pattern-quiet` `-bold` | `opacity-(--vui-opacity-pattern-quiet)` |
 
-The space scale is not mapped to `--spacing-*`: its steps differ from Tailwind's (`p-5` would become 24px instead of 20px), which would change every existing `p-*`, `m-*` and `gap-*`. Motifs use the `vui-motif vui-motif-<name>` classes from `patterns.css`; there is no utility for them.
+`p-*`, `m-*` and `gap-*` keep Tailwind's scale, so existing layouts do not shift. Motifs use the classes `vui-motif vui-motif-<name>`.
 
-High-contrast modes follow the browser's media queries, so use Tailwind's own `forced-colors:` and `contrast-more:` variants.
+Example:
 
 ```html
 <section class="rounded-lg border border-line bg-raised p-6 dark:shadow-none">
@@ -64,4 +68,4 @@ High-contrast modes follow the browser's media queries, so use Tailwind's own `f
 
 ## Moving an existing Tailwind project
 
-If a project uses `stone`, `amber` and friends everywhere, remap the Tailwind palette to Vietnam UI tokens in one CSS file instead of editing every class: point `--color-stone-*` at `ngoc` in light and `then` in dark. Gia Phả OS was moved this way.
+A project that uses `stone`, `amber`… everywhere needs no class changes: in one CSS file, point `--color-stone-*` at `ngoc` in light and `then` in dark. Gia Phả OS was moved this way.

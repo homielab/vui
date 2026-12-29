@@ -6,7 +6,7 @@ description: "W3C DTCG 2025.10 tokens: Vietnamese primitive hues, English semant
 import { FileTree } from '@astrojs/starlight/components'
 import SemanticSwatches from '../../../components/SemanticSwatches.astro'
 
-Tokens are the single source of every colour, space and size. They follow [Design Tokens (DTCG) 2025.10](https://www.designtokens.org/tr/2025.10/) and are built with Style Dictionary.
+Every colour, space and size is a token, written to [Design Tokens (DTCG) 2025.10](https://www.designtokens.org/tr/2025.10/).
 
 <FileTree>
 - src/tokens/
@@ -17,8 +17,8 @@ Tokens are the single source of every colour, space and size. They follow [Desig
 
 ## Two tiers
 
-- **Primitive hues** keep Vietnamese names: `ngoc`, `then`, `son`, `vang`, `lua`, `cham`, `sen`, `gach`, `bich`, each with 11 steps from 50 to 950. They never change with the theme.
-- **Semantic tokens** have English role names (`bg-canvas`, `text-muted`, `primary-default`…) and point at primitives. Components use only these.
+- **Primitive hues** have Vietnamese names: `ngoc`, `then`, `son`, `vang`, `lua`, `cham`, `sen`, `gach`, `bich`. They are the same in both themes.
+- **Semantic tokens** have English role names: `bg-canvas`, `text-muted`, `primary-default`… They change with the theme. Use these in your interface.
 
 In CSS: `var(--vui-color-bg-canvas)`, `var(--vui-space-4)`, `var(--vui-radius-lg)`.
 

@@ -5,17 +5,17 @@ description: "Men ngọc and Sơn mài, the no-flash script, Next.js, overriding
 
 import Preview from '../../../components/Preview.astro'
 
-`dist/tokens.css` defines the semantic tokens three times:
+The `data-theme` attribute sets the theme:
 
-1. `:root, [data-theme='light']`: Men ngọc.
-2. `[data-theme='dark']`: Sơn mài, on screen only.
-3. `@media screen and (prefers-color-scheme: dark)` when the page sets no theme: the system decides.
+| `data-theme` | Result |
+| --- | --- |
+| `light` | Men ngọc |
+| `dark` | Sơn mài |
+| not set | Follows the operating system |
 
-Printing always uses Men ngọc: dark ink on white paper.
-
-On top, `@media (prefers-contrast: more)` raises muted text and hairlines to their strong values.
-
-A subtree can have its own theme: `<section data-theme="dark">`. It paints its own page colour and text colour, and focus rings leave a gap in its colour, so a light panel inside a dark page (or the reverse) reads right.
+- Printing always uses Men ngọc.
+- With high contrast on, muted text and hairlines get stronger by themselves.
+- A region can have its own theme: `<section data-theme="dark">`.
 
 <Preview code={`<div class="vui-card" style="padding:16px;max-width:260px"><span class="vui-seal" data-size="sm" aria-hidden="true"><span>1</span></span> <strong>Same markup</strong><p class="vui-card-text">Two themes, only data-theme differs.</p></div>`} />
 
@@ -37,7 +37,7 @@ Put this in `<head>`, before the page paints:
 </script>
 ```
 
-Switch with `document.documentElement.dataset.theme = 'dark'` and save `localStorage.setItem('vui-theme', 'dark')`. The `ThemeToggle` component and `setTheme` do both; `setTheme('system')` forgets the choice and follows the OS.
+To switch, set `document.documentElement.dataset.theme = 'dark'` and save `localStorage.setItem('vui-theme', 'dark')`. The [ThemeToggle](/en/components/theme-toggle/) component and `setTheme` do both; `setTheme('system')` goes back to the operating system's setting.
 
 ## Next.js (App Router)
 
@@ -76,7 +76,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 ## Overriding
 
-Vietnam UI's CSS sits in `@layer vui.base, vui.components`. Your styles outside a layer always win, no `!important` needed. To change a colour everywhere, redefine the semantic token:
+Vietnam UI's CSS sits in `@layer`, so your styles outside a layer always win, without `!important`. To change a colour everywhere, redefine its token:
 
 ```css
 :root,
@@ -85,11 +85,11 @@ Vietnam UI's CSS sits in `@layer vui.base, vui.components`. Your styles outside 
 }
 ```
 
-To try colours, corners and text size and copy the override CSS: [Customise](/en/customize/).
+Pick colours and copy the CSS on [Customise](/en/customize/).
 
 ## Hard-coded colours
 
-A hex value in a class or style does not follow the theme. In SVG drawn by code (d3 and the like), set colours with `style`, not attributes: SVG presentation attributes do not resolve `var()`.
+A hex value does not follow the theme, so use tokens. In SVG drawn by code (d3…), set colours with `style`, because SVG attributes do not resolve `var()`:
 
 ```js
 node.style('fill', 'var(--vui-color-bg-raised)') // follows the theme
