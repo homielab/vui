@@ -4,6 +4,8 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
+## 0.15.0 - 2026-12-29
+
 ### Added
 
 - `@homielab/vui-react`: install the React components from npm and import them, with nothing to copy into your app. The shadcn registry stays, for when you want to edit the source.
