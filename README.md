@@ -30,7 +30,7 @@ Phần lớn các bộ thiết kế có thể là của bất kỳ nước nào.
 - **Dấu ấn riêng.** Hoa sen nhìn từ trên là điểm nhấn, con triện đỏ son là dấu lặp lại, đường chỉ vàng khung tiêu đề, mười một họa tiết truyền thống mang ý nghĩa.
 - **Dễ đọc mặc định.** Mọi cặp chữ và nền đạt WCAG 2.2 AA ở cả hai chế độ, đỏ thương hiệu và đỏ báo lỗi vẫn phân biệt được với người mù màu, hỗ trợ tương phản cao và giảm chuyển động. Tất cả được kiểm tra tự động.
 - **Làm cho tiếng Việt.** Vietnam UI Sans và Alegreya hiển thị dấu chồng (Ặ, Ễ, Ở) gọn gàng; khoảng cách dòng đủ chỗ cho dấu.
-- **Dùng ở mọi nơi.** CSS thuần, Tailwind CSS v4, React qua registry shadcn, token chuẩn W3C DTCG cho app native, theme VS Code, Zed và terminal, skill cho trợ lý AI.
+- **Dùng ở mọi nơi.** CSS thuần, Tailwind CSS v4, React qua npm hoặc registry shadcn, token chuẩn W3C DTCG cho app native, theme VS Code, Zed và terminal, skill cho trợ lý AI.
 
 ## Bắt đầu nhanh
 
@@ -64,11 +64,17 @@ Với Tailwind CSS v4:
 </main>
 ```
 
-Với React, thêm component từ registry:
+Với React, cài component từ npm:
 
 ```sh
-npx shadcn add @vui/button @vui/seal @vui/lotus @vui/theme-toggle
+npm install @homielab/vui-react
 ```
+
+```tsx
+import { Button, Seal } from '@homielab/vui-react'
+```
+
+Muốn giữ mã nguồn component để sửa thì chép về từ registry: `npx shadcn add @vui/button @vui/seal` ([nên chọn cách nào](https://vui.homielab.com/react/)).
 
 Với ứng dụng shadcn/ui có sẵn, import `@homielab/vui/tokens.css` cùng `@homielab/vui/shadcn.css` để đổi màu sang Men ngọc / Sơn mài mà giữ nguyên component ([hướng dẫn](https://vui.homielab.com/shadcn/)).
 
@@ -108,7 +114,8 @@ vui/
 │   ├── icons/         icon giao diện và icon đời sống Việt (SVG)
 │   ├── lotus/         hình học hoa sen
 │   └── themes/        ánh xạ màu cho editor và terminal
-├── registry/          component React (nguồn registry shadcn)
+├── registry/          component React (nguồn của registry shadcn và gói npm)
+├── packages/          gói npm vui-react (component React) và vui-icons (icon)
 ├── examples/          dự án mẫu chạy ngay: Vite + React, Next.js, Vue, Svelte, Astro, HTML thuần
 ├── site/              trang tài liệu (Astro Starlight, vi + en)
 ├── themes/            extension VS Code, theme Zed và terminal (sinh tự động)

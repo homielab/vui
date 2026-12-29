@@ -1,22 +1,64 @@
 ---
 title: "React"
-description: "Cài component React của Vietnam UI qua registry shadcn."
+description: "Cài component React của Vietnam UI từ npm, hoặc chép mã nguồn qua registry shadcn."
 head:
   - tag: title
-    content: "React: cài component qua shadcn | Vietnam UI"
+    content: "React: cài component qua npm, shadcn | Vietnam UI"
 ---
 
 import { Steps } from '@astrojs/starlight/components'
 
 import RegistryTable from '../../components/RegistryTable.astro'
 
-Component nằm trong một [registry shadcn](https://ui.shadcn.com/docs/registry): `npx shadcn add` chép mã nguồn vào dự án của bạn, bạn sở hữu và sửa được. Component chỉ gắn class `vui-*`, nên cần `@homielab/vui/vui.css` (và `patterns.css` cho Motif, Card).
+Component có hai cách cài, cùng một mã nguồn: gói npm `@homielab/vui-react`, hoặc [registry shadcn](https://ui.shadcn.com/docs/registry) chép mã vào dự án của bạn. Component chỉ gắn class `vui-*`, nên cần `@homielab/vui/vui.css` (và `patterns.css` cho Motif, Card).
 
 Cần React 19 trở lên (`ref` là prop thường, không `forwardRef`). Component theo đúng Rules of React và được kiểm bằng `eslint-plugin-react-hooks` (gồm các quy tắc của React Compiler), nên chạy được với [React Compiler](https://react.dev/learn/react-compiler) mà không phải sửa; không cần `useMemo` / `useCallback` tự viết.
 
 <RegistryTable head={['Mục', 'Gồm']} />
 
 ## Cài đặt
+
+| Chọn | Khi nào |
+| --- | --- |
+| **npm** | Bạn dùng component như có sẵn. Bản mới về theo lệnh nâng cấp gói, nhiều ứng dụng dùng chung được một phiên bản. |
+| **Registry** | Bạn muốn giữ mã nguồn để sửa: đổi HTML, đổi hành vi. Bản sửa lỗi về sau bạn tự lấy, bằng cách thêm lại component đó. [Màn hình mẫu](/blocks/) chỉ có cách này. |
+
+Một ứng dụng dùng cả hai được, ví dụ lấy phần lớn từ npm, còn component cần sửa thì lấy từ registry.
+
+### Từ npm
+
+<Steps>
+
+1. Cài component và CSS, cùng một phiên bản:
+
+   ```sh
+   npm install @homielab/vui-react @homielab/vui
+   ```
+
+2. Nạp CSS một lần, trong file CSS chính (dùng Tailwind thì xem [Bắt đầu](/getting-started/)):
+
+   ```css
+   @import '@homielab/vui/vui.css';
+   @import '@homielab/vui/patterns.css';
+   ```
+
+3. Import thứ bạn dùng. Bundle chỉ chứa đúng phần đó:
+
+   ```tsx
+   import { Button, Seal } from '@homielab/vui-react'
+   ```
+
+</Steps>
+
+Mỗi component cũng có đường dẫn riêng, như `@homielab/vui-react/button`. Ví dụ trên trang này import từ bản chép của registry; dùng gói npm thì đổi đường dẫn:
+
+| Trong ví dụ | Với gói npm |
+| --- | --- |
+| `@/components/ui/button` | `@homielab/vui-react/button` |
+| `@/lib/locale`, `@/lib/vui` | `@homielab/vui-react/locale`, `@homielab/vui-react/vui` |
+| `@/lib/lunar`, `vi`, `vnd`, `vn-id`, `vietqr`, `vn-address` | `@homielab/vui/lunar`, tương tự cho các file khác |
+
+### Từ registry
 
 <Steps>
 
@@ -62,7 +104,7 @@ import { VuiProvider } from '@/lib/locale'
 - `VuiProvider` là client component nên đặt được trong layout gốc của Next.js. Trong Astro, mỗi island là một cây React riêng: đặt provider bên trong island.
 - `useVuiLocale()` cho component của bạn biết ngôn ngữ của provider, hoặc `null` khi không có.
 
-Nó được cài cùng các component dùng nó; tên mục trong registry là `@vui/locale`.
+Dùng gói npm thì import từ `@homielab/vui-react`. Dùng registry thì nó được cài cùng các component dùng nó; tên mục là `@vui/locale`.
 
 ## Ví dụ
 

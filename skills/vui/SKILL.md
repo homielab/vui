@@ -15,7 +15,7 @@ Need one component only? Its page has the markup, the React version and the prop
 
 1. Look first: `package.json`, the main CSS file, Tailwind and its version, `components.json`, the UI components and themes already there.
 2. Pick one way in, then set it up as in section 1:
-   - React 19 with Tailwind v4, or a new React app: components from the `@vui` registry.
+   - React 19 with Tailwind v4, or a new React app: components from `@homielab/vui-react`, or from the `@vui` registry to edit their source.
    - An app already on shadcn/ui: `shadcn.css` recolours it at once; then swap in `@vui` components where their shape matters.
    - Vue, Svelte, Astro, plain HTML, older React: the CSS and the `vui-*` classes (https://vui.homielab.com/en/frameworks.md).
    - Native apps: the tokens (https://vui.homielab.com/en/native.md).
@@ -40,13 +40,15 @@ Check what the project already has before adding anything.
   @import '@homielab/vui/tailwind.css';
   ```
 
-- React: components come from the shadcn registry `@vui` (`npx shadcn add @vui/button`); they render the same `vui-*` markup and need React 19. See `references/components.md`. The project needs a `components.json` (`npx shadcn init` makes one) with the registry in it before the first `add`:
+- React 19: the same components come two ways and render the same `vui-*` markup. See `references/components.md`. Keep the way the project already uses; otherwise take npm, unless the source has to be changed.
+  - npm: `npm install @homielab/vui-react` at the version of `@homielab/vui`, then `import { Button } from '@homielab/vui-react'`. Where an example imports `@/components/ui/<name>`, use `@homielab/vui-react/<name>`; for `@/lib/locale` and `@/lib/vui`, `@homielab/vui-react/locale` and `/vui`; for the other `@/lib/<name>`, `@homielab/vui/<name>`.
+  - Registry `@vui` (`npx shadcn add @vui/button`): copies the source into the project; ready-made screens come only this way. The project needs a `components.json` (`npx shadcn init` makes one) with the registry in it before the first `add`:
 
   ```json
   { "registries": { "@vui": { "url": "https://vui.homielab.com/r/{name}.json" } } }
   ```
 
-  Their built-in words are Vietnamese; for an English app wrap it in `<VuiProvider locale='en'>` from `@/lib/locale`.
+  Their built-in words are Vietnamese; for an English app wrap it in `<VuiProvider locale='en'>` (from `@homielab/vui-react`, or `@/lib/locale` with the registry).
 - Existing shadcn/ui app: import `@homielab/vui/tokens.css` and `@homielab/vui/shadcn.css` in `app/globals.css` in place of shadcn's `:root` / `.dark` colour blocks (keep `@theme inline`); `.dark` switches to Sơn mài and OS dark alone is ignored.
 - Components (88), by job; pick the plainest that fits:
   - Basics: Button, Icon (more than 500 interface icons named as in Lucide, `SearchIcon`, `Trash2Icon` from `@vui/icon`, or from the package `@homielab/vui-icons` in an app without vui; use them instead of another icon set), Swap (one button, two faces, `aria-pressed`; the name never changes), Tag (words), Badge (counts/dots), Card, Hover3D (a card that tilts toward the pointer with a gold glint; flat on touch and reduced motion), Stack (things laid one over the next, first on top), ScrollArea (thin token scrollbars, focusable only when overflowing), Resizable (panes with a draggable and keyboard-movable handle), Divider, Avatar (initial of the *given* name, the last word), Kbd, TextRotate (cycles words, pauses on focus/hover or with a stop button), Mockup (a browser, window, phone or code frame around real content; the bar is `aria-hidden`), ThemeToggle (switches light and dark; bronze-drum variant included).

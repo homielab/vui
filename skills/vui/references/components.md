@@ -1,6 +1,6 @@
 # Vietnam UI components
 
-Each component is CSS classes in `@homielab/vui/vui.css`; the React versions (`npx shadcn add @vui/<name>`) render the same markup. Use React when the project already uses the registry; otherwise use the markup.
+Each component is CSS classes in `@homielab/vui/vui.css`; the React versions (`@homielab/vui-react`, or `npx shadcn add @vui/<name>` to copy the source) render the same markup. Use React in a React 19 project; otherwise use the markup. The examples import from the registry's copies: with the package, `@/components/ui/<name>` is `@homielab/vui-react/<name>`.
 
 Shapes follow Mái đình (the communal-house roof), built into the classes: eave corners (large top-left and bottom-right) on large blocks (`--vui-mai-radius-lg`: cards, dialogs, drawers, calendar sheets), the primary button and the FAB (`--vui-mai-radius-md`), even corners (`--vui-radius-xs|sm|md`) on everything else, a beam under buttons and a thicker bottom edge on inputs and selects, a hoa thị for the chosen radio and a switch that is on (checkboxes keep the tick); the chosen tab has a straight cinnabar rule, card bands end in fish-scale tiles, dialogs have two rows of them along the top (alert dialogs and the command palette stay plain), and progress bars fill with a row of roof tiles. Don't override `border-radius` on components with a plain value: it removes the signature. For your own elements: `var(--vui-mai-radius-lg)` on the one large block of an area, `var(--vui-radius-md)` or `-sm` on the rest; eave corners everywhere stop being an accent.
 

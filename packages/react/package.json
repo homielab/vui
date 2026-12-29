@@ -1,0 +1,73 @@
+{
+  "name": "@homielab/vui-react",
+  "version": "0.14.0",
+  "description": "The React components of Vietnam UI (vui), ready to import: buttons, forms, dialogs, menus, tables, charts and Vietnamese inputs. Accessible, typed, in Vietnamese and English.",
+  "license": "MIT",
+  "author": "HomieLab (https://homielab.com)",
+  "homepage": "https://vui.homielab.com/en/react/",
+  "bugs": "https://github.com/homielab/vui/issues",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/homielab/vui.git",
+    "directory": "packages/react"
+  },
+  "keywords": [
+    "react",
+    "components",
+    "design-system",
+    "ui",
+    "base-ui",
+    "vietnam"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./locale": {
+      "types": "./dist/lib/locale.d.ts",
+      "default": "./dist/lib/locale.js"
+    },
+    "./use-validity": {
+      "types": "./dist/lib/use-validity.d.ts",
+      "default": "./dist/lib/use-validity.js"
+    },
+    "./vui": {
+      "types": "./dist/lib/vui.d.ts",
+      "default": "./dist/lib/vui.js"
+    },
+    "./lotus-paths": null,
+    "./merit-flowers": null,
+    "./vn-icon-paths": null,
+    "./package.json": "./package.json",
+    "./*": {
+      "types": "./dist/ui/*.d.ts",
+      "default": "./dist/ui/*.js"
+    }
+  },
+  "scripts": {
+    "prepack": "node ../../scripts/build-react-package.mjs"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.10.0"
+  },
+  "peerDependencies": {
+    "@homielab/vui": "^0.14.0",
+    "@types/react": ">=19",
+    "react": ">=19",
+    "react-dom": ">=19"
+  },
+  "peerDependenciesMeta": {
+    "@types/react": {
+      "optional": true
+    }
+  }
+}

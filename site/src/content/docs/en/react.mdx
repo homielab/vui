@@ -1,19 +1,61 @@
 ---
 title: "React"
-description: "Install Vietnam UI React components from the shadcn registry."
+description: "Install Vietnam UI React components from npm, or copy their source with the shadcn registry."
 ---
 
 import { Steps } from '@astrojs/starlight/components'
 
 import RegistryTable from '../../../components/RegistryTable.astro'
 
-The components live in a [shadcn registry](https://ui.shadcn.com/docs/registry): `npx shadcn add` copies their source into your project, where you own it. They only put `vui-*` classes on elements, so they need `@homielab/vui/vui.css` (and `patterns.css` for Motif and Card).
+The components come in two ways, from the same source: the npm package `@homielab/vui-react`, or a [shadcn registry](https://ui.shadcn.com/docs/registry) that copies the code into your project. They only put `vui-*` classes on elements, so they need `@homielab/vui/vui.css` (and `patterns.css` for Motif and Card).
 
 They need React 19 or later (`ref` is a plain prop, no `forwardRef`). They follow the Rules of React and are checked with `eslint-plugin-react-hooks` (including the React Compiler rules), so they work with [React Compiler](https://react.dev/learn/react-compiler) as they are; no hand-written `useMemo` / `useCallback` needed.
 
 <RegistryTable head={['Item', 'Exports']} />
 
 ## Install
+
+| Choose | When |
+| --- | --- |
+| **npm** | You use the components as they are. New versions arrive with a package update, and several apps can share one version. |
+| **Registry** | You want to own the source and change it: other markup, other behaviour. You bring in later fixes yourself, by adding the component again. [Screens](/en/blocks/) come only this way. |
+
+An app can use both, for example npm for most components and the registry for the one you change.
+
+### From npm
+
+<Steps>
+
+1. Install the components and the CSS, at the same version:
+
+   ```sh
+   npm install @homielab/vui-react @homielab/vui
+   ```
+
+2. Load the CSS once, in your main CSS file (with Tailwind: see [Getting started](/en/getting-started/)):
+
+   ```css
+   @import '@homielab/vui/vui.css';
+   @import '@homielab/vui/patterns.css';
+   ```
+
+3. Import what you use. Your bundle gets only that:
+
+   ```tsx
+   import { Button, Seal } from '@homielab/vui-react'
+   ```
+
+</Steps>
+
+Each component also has a path of its own, such as `@homielab/vui-react/button`. The examples on this site import from the registry's copies; with the package, change the path:
+
+| In the examples | With the package |
+| --- | --- |
+| `@/components/ui/button` | `@homielab/vui-react/button` |
+| `@/lib/locale`, `@/lib/vui` | `@homielab/vui-react/locale`, `@homielab/vui-react/vui` |
+| `@/lib/lunar`, `vi`, `vnd`, `vn-id`, `vietqr`, `vn-address` | `@homielab/vui/lunar`, and so on |
+
+### From the registry
 
 <Steps>
 
@@ -59,7 +101,7 @@ import { VuiProvider } from '@/lib/locale'
 - `VuiProvider` is a client component, so it can sit in a Next.js root layout. In Astro each island is a React tree of its own: put the provider inside the island.
 - `useVuiLocale()` gives your own components the provider's language, or `null` when there is none.
 
-It is installed with the components that use it; its registry item is `@vui/locale`.
+From npm, import it from `@homielab/vui-react`. From the registry, it is installed with the components that use it; its item is `@vui/locale`.
 
 ## Example
 

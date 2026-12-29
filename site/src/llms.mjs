@@ -4,7 +4,7 @@ import { NAV } from './navigation.mjs'
 
 export const TITLE = 'Vietnam UI'
 export const SUMMARY =
-  'Vietnam UI (vui) is a design system built from Vietnamese materials (Lý dynasty celadon, lacquer, the lotus, the cinnabar seal): DTCG tokens, plain CSS with `vui-*` classes, a Tailwind CSS v4 theme, React components through a shadcn registry (`@vui`), editor and terminal themes. Two themes, Men ngọc (light) and Sơn mài (dark), both WCAG 2.2 AA.'
+  'Vietnam UI (vui) is a design system built from Vietnamese materials (Lý dynasty celadon, lacquer, the lotus, the cinnabar seal): DTCG tokens, plain CSS with `vui-*` classes, a Tailwind CSS v4 theme, React components from npm (`@homielab/vui-react`) or a shadcn registry (`@vui`), editor and terminal themes. Two themes, Men ngọc (light) and Sơn mài (dark), both WCAG 2.2 AA.'
 
 const LOCALE = 'en'
 

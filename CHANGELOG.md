@@ -6,6 +6,7 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ### Added
 
+- `@homielab/vui-react`: install the React components from npm and import them, with nothing to copy into your app. The shadcn registry stays, for when you want to edit the source.
 - `@homielab/vui-icons`, the interface icons and the Vietnamese life icons as a package of their own: React components and SVG files, with no other part of Vietnam UI to install and no CSS. Code written for `lucide-react` keeps its icon names; change the import.
 - `co-viet-nam`, the flag of Vietnam as a line icon, among the Vietnamese life icons.
 - 292 more interface icons, over 500 in all: files and folders, text formatting, sorting, charts, media, devices, shopping and money, food, health, weather, travel, animals, developer tools. The Icon page lists the Lucide names that differ here.

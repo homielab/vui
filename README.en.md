@@ -30,7 +30,7 @@ Most design systems could belong to any country. Vietnam UI starts from Vietname
 - **A signature of its own.** A lotus seen from above is the bold element, the cinnabar seal (con triện) the repeated mark, gold inlay rules frame the headings, and eleven traditional motifs carry meaning.
 - **Accessible by default.** Every text and background pair meets WCAG 2.2 AA in both themes, brand red and danger stay apart under colour blindness, and high contrast and reduced motion are respected. All checked in CI.
 - **Made for Vietnamese.** Vietnam UI Sans and Alegreya render stacked marks (Ặ, Ễ, Ở) cleanly; line heights leave them room.
-- **Use it anywhere.** Plain CSS, Tailwind CSS v4, React through a shadcn registry, tokens for SwiftUI, Android, React Native and Figma, VS Code, Zed and terminal themes, and a skill for AI assistants.
+- **Use it anywhere.** Plain CSS, Tailwind CSS v4, React from npm or a shadcn registry, tokens for SwiftUI, Android, React Native and Figma, VS Code, Zed and terminal themes, and a skill for AI assistants.
 
 ## Quick start
 
@@ -64,11 +64,17 @@ With Tailwind CSS v4:
 </main>
 ```
 
-With React, add components from the registry:
+With React, install the components from npm:
 
 ```sh
-npx shadcn add @vui/button @vui/seal @vui/lotus @vui/theme-toggle
+npm install @homielab/vui-react
 ```
+
+```tsx
+import { Button, Seal } from '@homielab/vui-react'
+```
+
+To own and edit their source, copy them from the registry instead: `npx shadcn add @vui/button @vui/seal` ([which to choose](https://vui.homielab.com/en/react/)).
 
 With an existing shadcn/ui app, import `@homielab/vui/tokens.css` and `@homielab/vui/shadcn.css` to apply the Men ngọc and Sơn mài palettes without replacing components ([guide](https://vui.homielab.com/en/shadcn/)).
 
@@ -108,7 +114,8 @@ vui/
 │   ├── icons/         interface icons and Vietnamese life icons (SVG)
 │   ├── lotus/         geometry of the lotus
 │   └── themes/        editor and terminal colour mapping
-├── registry/          React components (shadcn registry source)
+├── registry/          React components (source of the shadcn registry and the npm package)
+├── packages/          npm packages vui-react (React components) and vui-icons (icons)
 ├── examples/          starter projects that run at once: Vite + React, Next.js, Vue, Svelte, Astro, plain HTML
 ├── site/              documentation (Astro Starlight, vi + en)
 ├── themes/            generated VS Code extension, Zed and terminal themes
