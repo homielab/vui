@@ -37,12 +37,17 @@ export const clean = `for (const input of document.querySelectorAll('.vui-otp-in
 
 ## Hướng dẫn
 
-- Một `<input>` thật nằm trên một hàng ô vẽ sẵn (`.vui-otp-cells`, `aria-hidden`): trình đọc màn hình đọc là một ô nhập có nhãn, dán cả mã được, iOS và Android gợi ý mã từ SMS nhờ `autocomplete="one-time-code"`.
-- Số `<span>` trong `.vui-otp-cells` bằng số ký tự của mã (4 đến 8), khớp với `pattern`. Chỉ số thì thêm `inputmode="numeric"`; mã có chữ thì bỏ `inputmode` và đổi `pattern`.
-- Không đặt `maxlength`: nó cắt mã dán có khoảng trắng (`123 456` còn `123 45`). Đoạn script ngắn in dưới ví dụ trên đọc `pattern` để biết ký tự nào được nhận, bỏ ký tự thừa và giữ đủ số ô, nên dán `123 456` hay `123-456` đều ra `123456`. Không có script, mã dán giữ nguyên dấu cách và `pattern` báo lỗi khi gửi form, người dùng tự xoá dấu cách.
-- Luôn có nhãn thấy được, và một dòng hint nói mã gửi tới đâu. Lỗi: `data-invalid` trên `.vui-field` hoặc `aria-invalid="true"` trên input, nói rõ cách sửa.
-- `data-size="sm"` cho ô nhỏ. Mã luôn đọc trái sang phải, cả trong trang viết phải sang trái.
-- Đừng tự gửi form khi đủ ký tự nếu người dùng chưa kịp sửa; nếu tự gửi, báo kết quả bằng chữ.
+- **Cấu trúc**: một `<input>` thật nằm trên hàng ô vẽ sẵn (`.vui-otp-cells`, `aria-hidden`). Người dùng dán được cả mã, trình đọc màn hình đọc là một ô nhập.
+- **Điền từ SMS**: đặt `autocomplete="one-time-code"` để iOS và Android gợi ý mã.
+- **Số ô**: số `<span>` trong `.vui-otp-cells` bằng số ký tự của mã (4 đến 8) và khớp với `pattern`.
+- **Loại ký tự**: mã chỉ có số thì thêm `inputmode="numeric"`; mã có chữ thì bỏ `inputmode` và đổi `pattern`.
+- **Không đặt `maxlength`**: nó cắt mã dán có khoảng trắng (`123 456` còn `123 45`).
+- **Script**: đoạn script dưới ví dụ bỏ ký tự thừa, nên dán `123 456` hay `123-456` đều ra `123456`. Không có script, `pattern` báo lỗi khi gửi form và người dùng phải tự xoá dấu cách.
+- **Nhãn và gợi ý**: nhãn luôn nhìn thấy, gợi ý nói mã gửi tới đâu.
+- **Lỗi**: đặt `data-invalid` trên `.vui-field` hoặc `aria-invalid="true"` trên ô, và nói rõ cách sửa.
+- **Tự gửi form**: đừng gửi ngay khi đủ ký tự nếu người dùng chưa kịp sửa. Nếu tự gửi, báo kết quả bằng chữ.
+- **Cỡ nhỏ**: `data-size="sm"`.
+- **Chiều đọc**: mã luôn đọc từ trái sang phải, cả trong trang viết từ phải sang trái.
 
 ## React
 
@@ -53,8 +58,10 @@ import { OtpInput } from '@/components/ui/otp'
 <OtpInput label='Mã mời' length={8} mode='alphanumeric' error='Mã đã hết hạn.' />
 ```
 
-- Một input như bản HTML; dán "123 456" hay "123-456" đều được làm sạch thành "123456". Không dùng OTP Field của Base UI vì nó tách mỗi ký tự thành một ô nhập riêng.
-- `length` (mặc định 6, ngoài khoảng 4–8 thì lấy đầu gần nhất), `required` thêm dấu `*` cạnh nhãn, `mode` `'numeric'` hoặc `'alphanumeric'`, `size`, `onComplete(code)`; các props khác vào `<input>`.
+- Mã dán vào tự được làm sạch: "123 456" hay "123-456" thành "123456".
+- `length`: mặc định 6; ngoài khoảng 4–8 thì lấy đầu gần nhất.
+- `mode='alphanumeric'`: cho mã có chữ.
+- `onComplete(code)`: gọi khi đủ ký tự.
 
 Cài: `npx shadcn add @vui/otp`. Xem [React](/react/).
 

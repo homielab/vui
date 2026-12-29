@@ -3,9 +3,15 @@ title: "App native và Figma"
 description: "Token Vietnam UI cho SwiftUI, Android (XML và Compose), React Native và biến Figma, đủ hai theme Men ngọc và Sơn mài."
 ---
 
-Token có sẵn ở dạng mỗi nền tảng đọc được, sinh cùng lúc với CSS từ một nguồn `src/tokens/`: màu (ngữ nghĩa theo theme, sắc gốc), khoảng cách, bo góc, cỡ chữ. Tên giữ như CSS, bỏ tiền tố, viết theo kiểu của từng nền tảng: `--vui-color-bg-canvas` là `Color.vuiBgCanvas` trong Swift, `@color/vui_bg_canvas` trên Android, `colors.light.bgCanvas` trong JavaScript.
+Màu, khoảng cách, bo góc và cỡ chữ của Vietnam UI có sẵn ở dạng mỗi nền tảng đọc được. Tên giữ như CSS, bỏ tiền tố:
 
-Cài gói (`bun add @homielab/vui`) rồi chép tệp từ `node_modules/@homielab/vui/dist/`, hoặc tải gói từ trang phát hành. Mỗi lần nâng phiên bản thì chép lại.
+| Nơi dùng | Tên của `--vui-color-bg-canvas` |
+| --- | --- |
+| Swift | `Color.vuiBgCanvas` |
+| Android XML | `@color/vui_bg_canvas` |
+| JavaScript | `colors.light.bgCanvas` |
+
+Cài gói (`bun add @homielab/vui`) rồi chép tệp từ `node_modules/@homielab/vui/dist/`, hoặc tải gói từ trang phát hành. Nâng phiên bản thì chép lại.
 
 | Tệp | Dành cho |
 | --- | --- |
@@ -16,7 +22,7 @@ Cài gói (`bun add @homielab/vui`) rồi chép tệp từ `node_modules/@homiel
 | `tokens.js` + `tokens.d.ts` | React Native, JavaScript; có kiểu TypeScript |
 | `figma/men-ngoc.tokens.json`, `figma/son-mai.tokens.json` | biến Figma, mỗi tệp một mode |
 
-Không có trong các tệp này: bóng, chuyển động, hình mái đình và hoạ tiết (chúng là CSS). Phông chữ (Vietnam UI Sans, Alegreya, JetBrains Mono) thêm vào app theo cách của từng nền tảng.
+Các tệp này không có bóng, chuyển động, hình mái đình và hoạ tiết. Phông chữ (Vietnam UI Sans, Alegreya, JetBrains Mono) thì bạn tự thêm vào app.
 
 ## SwiftUI
 
@@ -36,11 +42,11 @@ struct GioCard: View {
 }
 ```
 
-Sắc gốc cũng có, không đổi theo theme: `Color.vuiSon600`, `Color.vuiNgoc100`…
+Sắc gốc không đổi theo theme: `Color.vuiSon600`, `Color.vuiNgoc100`…
 
 ## Android (XML)
 
-Chép `values/` và `values-night/` vào `app/src/main/res/`. Hệ thống chọn giá trị tối khi máy ở chế độ tối.
+Chép `values/` và `values-night/` vào `app/src/main/res/`. Máy ở chế độ tối thì hệ thống tự lấy giá trị tối.
 
 ```xml
 <TextView
@@ -70,7 +76,16 @@ fun GioCard() {
 }
 ```
 
-Sắc gốc ở `VuiPalette.son600`… Có `MaterialTheme` thì gán màu Vietnam UI vào `ColorScheme` một lần: `primary = c.primaryDefault`, `onPrimary = c.primaryOn`, `background = c.bgCanvas`, `surface = c.bgRaised`, `onSurface = c.textDefault`.
+- **Sắc gốc**: `VuiPalette.son600`…
+- **`MaterialTheme`**: gán màu Vietnam UI vào `ColorScheme` một lần:
+
+| `ColorScheme` | Vietnam UI |
+| --- | --- |
+| `primary` | `c.primaryDefault` |
+| `onPrimary` | `c.primaryOn` |
+| `background` | `c.bgCanvas` |
+| `surface` | `c.bgRaised` |
+| `onSurface` | `c.textDefault` |
 
 ## React Native và JavaScript
 
@@ -89,10 +104,15 @@ export function GioCard() {
 }
 ```
 
-Số là px (với React Native là dp). Kiểu `VuiColorName` liệt kê tên màu ngữ nghĩa, gõ sai tên thì TypeScript báo.
+Số là px (với React Native là dp). Kiểu `VuiColorName` liệt kê tên các màu ngữ nghĩa.
 
 ## Figma
 
-Hai tệp theo chuẩn W3C DTCG, cùng tên biến, khác giá trị: `men-ngoc.tokens.json` (sáng) và `son-mai.tokens.json` (tối). Trong bảng Variables của Figma, tạo một collection có hai mode Men ngọc và Sơn mài rồi nhập mỗi tệp vào mode của nó (Import). Bản Figma chưa có mục nhập thì dùng một plugin nhập DTCG. Màu là biến color, khoảng cách, bo góc và cỡ chữ là biến number, nhóm theo tên: `color/bg/canvas`, `space/4`, `font/size/body`.
+Hai tệp theo chuẩn W3C DTCG, cùng tên biến: `men-ngoc.tokens.json` (sáng) và `son-mai.tokens.json` (tối).
 
-Xem thêm [Token](/tokens/) để biết mỗi màu ngữ nghĩa dùng vào đâu.
+1. Trong bảng Variables, tạo một collection có hai mode Men ngọc và Sơn mài.
+2. Nhập (Import) mỗi tệp vào mode của nó. Bản Figma chưa có mục này thì dùng một plugin nhập DTCG.
+
+Màu là biến color; khoảng cách, bo góc và cỡ chữ là biến number. Biến nhóm theo tên: `color/bg/canvas`, `space/4`, `font/size/body`.
+
+Mỗi màu ngữ nghĩa dùng vào đâu: xem [Token](/tokens/).

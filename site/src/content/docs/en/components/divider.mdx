@@ -17,10 +17,9 @@ A hairline, or gold inlay rules framing a heading.
 ## Guidelines
 
 - `vui-divider`: a hairline in lists and forms.
-- `vui-divider` + `data-variant="inlay"`: gold rules on both sides of its content, for major sections.
-- `<hr>` is a meaningful separator: screen readers announce it. For decoration only, use a border, not `<hr>`.
-- The seal in an `inlay` divider repeats the heading beside it: `aria-hidden="true"` (React `decorative`).
-- Shape: the gold inlay rules curl up at their outer ends (đầu đao), like half a roof line on each side; forced colours show plain hairlines.
+- `vui-divider` + `data-variant="inlay"`: gold rules on both sides of its content, for major sections. Each rule curls up at its outer end like a roof corner (đầu đao), making half a roof line.
+- **Decoration only**: use a border, not `<hr>`, because screen readers announce `<hr>` as a separator.
+- **The seal in an `inlay`**: it repeats the heading beside it, so set `aria-hidden="true"` (React: `decorative`).
 
 ## React
 

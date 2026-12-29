@@ -17,10 +17,9 @@ The shape of content on its way.
 
 ## Guidelines
 
-- Draw roughly the real content's shape so the page doesn't jump when data arrives.
-- Hidden from screen readers (`aria-hidden`); the loading region gets `aria-busy="true"` and a `vui-sr-only` line saying what is loading.
-- A slow sheen; off with reduced motion.
-- Shape: even corners (`--vui-radius-sm`, text lines `-xs`), so placeholders look like the components that replace them; `data-shape="circle"` stays round.
+- **Shape**: draw roughly the real content, so the page doesn't jump when data arrives.
+- **Screen readers**: skeletons have `aria-hidden="true"`; the loading region gets `aria-busy="true"` and a `vui-sr-only` line saying what is loading.
+- **Motion**: the sheen is off with reduced motion.
 
 ## React
 
@@ -33,8 +32,8 @@ import { Skeleton } from '@/components/ui/skeleton'
 </div>
 ```
 
-- `shape`: `block` (default), `text`, `circle`. `lines` draws several text lines, the last one shorter, inside a wrapper with the class `vui-skeleton-lines`; `className` and `style` go to that wrapper.
-- On right-to-left pages the sheen moves from right to left.
+- `shape`: `block` (default), `text`, `circle`.
+- `lines`: draws several text lines, the last one shorter, inside a `vui-skeleton-lines` wrapper; `className` and `style` go to that wrapper.
 
 Install: `npx shadcn add @vui/skeleton`. See [React](/en/react/).
 

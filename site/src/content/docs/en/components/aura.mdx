@@ -6,7 +6,7 @@ description: "A gold-leaf glow around one block: the single accent of a screen."
 import Preview from '../../../../components/Preview.astro'
 import PropsTable from '../../../../components/PropsTable.astro'
 
-Aura comes from [red lacquer and gold leaf](/en/origins/#red-and-gold-lacquer-become-the-dark-theme): gold from the village of Kiêu Kỵ is beaten as thin as paper, laid on the piece, covered in lacquer and polished, and where the polishing reaches it the gold shines up from beneath. Aura is a gold-leaf ring 2px clear of the block, with a soft glow; when the block appears, and each time the pointer or focus comes to it, a glint runs once along the ring, like lamplight across gold. The ring follows the eave corners of [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape).
+Aura comes from [red lacquer and gold leaf](/en/origins/#red-and-gold-lacquer-become-the-dark-theme): gold from the village of Kiêu Kỵ is beaten as thin as paper, laid on the piece, covered in lacquer and polished, and where the polishing reaches it the gold shines up from beneath. Aura is a gold-leaf ring around a block, with a soft glow. When the block appears, and each time the pointer or focus comes to it, a glint runs along the ring, like lamplight across gold.
 
 <Preview stack code={`<div class="vui-aura" style="max-inline-size: 22rem">
   <article class="vui-card">
@@ -20,12 +20,12 @@ Aura comes from [red lacquer and gold leaf](/en/origins/#red-and-gold-lacquer-be
 
 ## Guidelines
 
-- One Aura per screen, and not next to a large [lotus](/en/components/lotus/): both are the accent. Use it for what people should look at first (the plan to choose, the card that invites).
-- Wrap exactly one block with `--vui-mai-radius-lg` corners (Card, Dialog). The ring sits 4px outside the block: the parent needs room; with `overflow: hidden` the ring is clipped.
-- The ring and glow are decoration and carry no meaning: don't use Aura for a chosen or error state.
-- The glint runs for 1.6 seconds and stops; it does not loop. `prefers-reduced-motion`: no glint, the ring and glow stay still.
-- Forced colours: the glow goes, the ring becomes a line in the text colour.
-- `--vui-aura-color` changes the colour (default `--vui-color-gold`).
+- **How many**: one Aura per screen, for what people should look at first, such as the plan to choose. Not next to a large [lotus](/en/components/lotus/), because both are the accent.
+- **The block inside**: exactly one, with `--vui-mai-radius-lg` corners, such as Card or Dialog.
+- **Leave room**: the ring sits 4px outside the block, and a parent with `overflow: hidden` clips it.
+- **Decoration only**: don't use Aura for a chosen or error state.
+- **Motion**: the glint runs once and stops, and is off with `prefers-reduced-motion`.
+- **Colour**: `--vui-aura-color`, `--vui-color-gold` by default.
 
 ## React
 
@@ -40,7 +40,7 @@ import { Card } from '@/components/ui/card'
 </Aura>
 ```
 
-- `color` changes the ring and glow; every other attribute goes to the `<div>`.
+- `color` changes the ring and glow; other props go to the `<div>`.
 
 Install: `npx shadcn add @vui/aura`. See [React](/en/react/).
 

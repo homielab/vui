@@ -27,7 +27,7 @@ Chọn một trong danh sách dài, bằng select gốc của trình duyệt.
 
 ### Cỡ lớn
 
-`data-size="lg"` trên `<select>`: cao 48px, chữ 17px; mũi tên lùi vào theo khoảng đệm.
+`data-size="lg"` trên `<select>`: cao 48px, chữ 17px.
 
 <Preview stack code={`<div class="vui-field" style="width:100%;max-width:280px">
   <label class="vui-label" for="tinh-lg">Tỉnh, thành</label>
@@ -42,13 +42,11 @@ Chọn một trong danh sách dài, bằng select gốc của trình duyệt.
 
 ## Hướng dẫn
 
-- `<select>` gốc: điện thoại mở bộ chọn của hệ điều hành, bàn phím và trình đọc màn hình dùng được ngay.
-- Bọc trong `.vui-select-wrap` để có mũi tên theo màu của theme; không bọc thì select giữ mũi tên của trình duyệt.
-- Dòng đầu là gợi ý (`placeholder`): `disabled hidden`, không chọn được và không hiện trong danh sách.
-- Ít hơn khoảng 6 phương án thì dùng Radio group để người dùng thấy hết.
-- Lỗi dùng chung cách của Input: `data-invalid` trên `.vui-field`.
-- `disabled` cũng như Input: viền đứt trên nền chìm, không chỉ mờ đi.
-- Hình dáng giống ô nhập: góc bo đều và mép dưới dày 2px.
+- **Khi nào dùng**: từ khoảng 6 phương án. Ít hơn thì dùng Radio group để người dùng thấy hết.
+- **Select gốc**: điện thoại mở bộ chọn của hệ điều hành, bàn phím và trình đọc màn hình dùng được ngay.
+- **Mũi tên**: bọc trong `.vui-select-wrap` để mũi tên theo màu của theme; không bọc thì giữ mũi tên của trình duyệt.
+- **Dòng gợi ý**: `<option>` đầu tiên có `disabled hidden`, không chọn được và không hiện trong danh sách. Ở React dùng `placeholder`.
+- **Lỗi**: như Input, `data-invalid` trên `.vui-field`.
 
 ## React
 
@@ -61,9 +59,9 @@ import { Select } from '@/components/ui/select'
 </Select>
 ```
 
-Props của `<select>` (kể cả `ref`, `className`) tới thẳng select; `fieldClassName` cho khung ngoài. Không có hook nên dùng được trong server component.
-
-`size='lg'` cho select 48px. Vì thế thuộc tính `size` gốc của `<select>` (số dòng hiện) không còn nhận.
+- Props của `<select>` (kể cả `ref`, `className`) tới thẳng select; `fieldClassName` cho khung ngoài.
+- Là client component (`'use client'`).
+- `size='lg'` cho select 48px. Vì thế thuộc tính `size` gốc của `<select>` (số dòng hiện) không còn nhận.
 
 Cài: `npx shadcn add @vui/select`. Xem [React](/react/).
 

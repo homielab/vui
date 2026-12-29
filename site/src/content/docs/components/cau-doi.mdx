@@ -21,7 +21,7 @@ import { cauDoiMarkup } from '../../../tet-example.tsx'
   href='https://commons.wikimedia.org/wiki/File:%C3%94ng_%C4%91%E1%BB%93_vi%E1%BA%BFt_c%C3%A2u_%C4%91%E1%BB%91i_t%E1%BA%BFt.jpg'
 />
 
-Component giữ lại giấy đỏ, hai dải dọc cân nhau và cách xếp chữ từ trên xuống. Phần cách điệu: ông đồ trong ảnh viết chữ Hán bằng mực đen; ở đây là chữ Quốc ngữ, mỗi chữ một hàng, màu vàng như câu đối in ngày nay, bằng phông Alegreya chứ không giả nét bút lông.
+Component giữ giấy đỏ, hai dải dọc cân nhau và cách xếp chữ từ trên xuống. Phần cách điệu: ông đồ trong ảnh viết chữ Hán bằng mực đen; ở đây là chữ Quốc ngữ, mỗi chữ một hàng, màu vàng như câu đối in ngày nay, bằng phông Alegreya chứ không giả nét bút lông.
 
 <ReactDemo name="cau-doi">
   <CauDoiDemo client:visible />
@@ -33,17 +33,18 @@ Component giữ lại giấy đỏ, hai dải dọc cân nhau và cách xếp ch
 
 ### Hoành phi, vế trên bên phải
 
-Hoành phi là tấm biển ngang treo phía trên. Chữ Hán, chữ Nôm viết từ phải sang trái nên vế trên nằm bên phải; thêm `data-right-first` nếu bạn muốn treo theo lối ấy. Chữ Quốc ngữ đọc từ trái sang phải nên mặc định vế trên ở bên trái.
+Hoành phi là tấm biển ngang treo phía trên. Mặc định vế trên ở bên trái, vì chữ Quốc ngữ đọc từ trái sang phải. Thêm `data-right-first` để treo vế trên bên phải, theo lối chữ Hán, chữ Nôm.
 
 <Preview code={cauDoiMarkup({ label: 'Câu đối Tết', top: 'Cung chúc tân xuân', lines: ['Tuế tuế bình an nhật', 'Niên niên như ý xuân'], rightFirst: true })} />
 
 ## Hướng dẫn
 
-- Mỗi vế là một `<p>` chứa trọn câu; CSS tự đưa mỗi chữ xuống một hàng. Trình đọc màn hình đọc thành hai câu liền, tìm trong trang và sao chép cũng ra nguyên câu. Đừng bọc từng chữ trong một thẻ riêng.
-- Trong mã nguồn, vế trên luôn đứng trước, kể cả khi `data-right-first` treo nó bên phải.
-- Hai vế bằng số chữ, đối nhau từng chữ. Thường thì vế trên kết bằng thanh trắc (sắc, hỏi, ngã, nặng), vế dưới kết bằng thanh bằng (ngang, huyền): "đỏ", "xanh".
-- Cỡ chữ theo bề rộng khung, không dưới 18px; hai vế nằm cạnh nhau cả khi khung chỉ rộng 200px. Vế từ bốn đến chín chữ là vừa mắt.
-- Giấy đỏ, chữ vàng giống nhau ở cả hai theme. Đổi bằng `--vui-cau-doi-paper`, `--vui-cau-doi-ink`, `--vui-cau-doi-edge`.
+- **Mỗi vế** là một `<p>` chứa trọn câu; CSS tự đưa mỗi chữ xuống một hàng. Đừng bọc từng chữ trong thẻ riêng, để trình đọc màn hình, tìm trong trang và sao chép vẫn ra nguyên câu.
+- **Thứ tự trong mã nguồn**: vế trên luôn đứng trước, kể cả khi có `data-right-first`.
+- **Luật đối**: hai vế bằng số chữ, đối nhau từng chữ. Vế trên thường kết bằng thanh trắc (sắc, hỏi, ngã, nặng), vế dưới bằng thanh bằng (ngang, huyền): "đỏ", "xanh".
+- **Độ dài**: mỗi vế bốn đến chín chữ là vừa mắt.
+- **Cỡ chữ**: theo bề rộng khung, không dưới 18px. Hai vế vẫn nằm cạnh nhau khi khung chỉ rộng 200px.
+- **Màu**: giấy đỏ, chữ vàng ở cả hai theme. Đổi bằng `--vui-cau-doi-paper`, `--vui-cau-doi-ink`, `--vui-cau-doi-edge`.
 
 ## React
 

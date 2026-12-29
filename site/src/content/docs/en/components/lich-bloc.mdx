@@ -22,7 +22,7 @@ Every Vietnamese home has had a *lịch bloc* on the wall: a block as thick as t
   href='https://commons.wikimedia.org/wiki/File:L%E1%BB%8Bch_treo_t%C6%B0%E1%BB%9Dng_2019.JPG'
 />
 
-Lịch bloc keeps exactly those things on one sheet. The cinnabar band at the top is the binding, its lower edge following the row of tear-off holes; the two lines under the sheet are the sheets still on the block. What is stylised: a real sheet also prints lucky hours, good and bad days and a proverb; they are left out here, because none of them can be computed from astronomy. The corners are the upturned roof corners of [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape).
+Lịch bloc keeps exactly those things on one sheet. The cinnabar band at the top is the binding with its row of tear-off holes; the two lines under the sheet are the sheets still on the block. What is stylised: a real sheet also prints lucky hours, good and bad days and a proverb; they are left out here, because they cannot be computed from astronomy. The corners are the upturned roof corners of [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape).
 
 <ReactDemo name="lich-bloc">
   <LichBlocDemo client:visible />
@@ -47,12 +47,13 @@ ${lichBlocMarkup('2026-12-22', 'en')}
 
 ## Guidelines
 
-- The whole sheet is one image: `role="img"` with an `aria-label` that reads the solar date, the holiday, the lunar date, the can chi names and the solar term in one sentence. The words on the sheet are not read a second time.
-- `data-red` on `.vui-lich-bloc` prints the day in cinnabar, for Sundays and holidays. Colour is not the only signal: the weekday line says Sunday, and a holiday has its name right under.
-- Every size follows the sheet's width (`cqi`); a sheet is at most 15rem wide, set `max-inline-size` to change that. Small text never goes under 13px.
-- Lunar dates are reckoned in Vietnam's time (UTC+7; UTC+8 before 1968, as the calendar then was). Solar terms come from the sun's apparent longitude, within about 15 minutes of the times the Hong Kong Observatory publishes (2019–2027, every day agrees): a term that begins right at midnight may still be a day off the printed calendar.
-- There are no lucky hours and no good or bad days, and do not add them: no source for them can be checked.
-- For a whole month use [Calendar](/en/components/calendar/); to count down to a day use [Countdown](/en/components/countdown/).
+- **Screen readers**: the whole sheet is one image, `role="img"` with an `aria-label` that gives the solar date, the holiday, the lunar date, the can chi names and the solar term in one sentence.
+- **Red days**: `data-red` on `.vui-lich-bloc`, for Sundays and holidays. Always with words: the weekday line says Sunday, and a holiday has its name right under.
+- **Size**: a sheet is at most 15rem wide, set `max-inline-size` to change that; text scales with the sheet and never goes under 13px.
+- **Lunar dates**: reckoned in Vietnam's time (UTC+7; UTC+8 before 1968, as the calendar then was).
+- **Solar terms**: accurate to about 15 minutes, so a term that begins right at midnight may be a day off the printed calendar.
+- **Lucky hours, good and bad days**: not included, and do not add them, because no source for them can be checked.
+- **Other components**: for a whole month use [Calendar](/en/components/calendar/); to count down to a day use [Countdown](/en/components/countdown/).
 
 ## React
 
@@ -64,11 +65,11 @@ import { LichBloc } from '@/components/ui/lich-bloc'
 <LichBloc date={date} holidays={[{ date: new Date(2026, 3, 2), name: 'Grandfather Phúc’s anniversary' }]} />
 ```
 
-- `date` (controlled) or `defaultDate`; with neither it is today. When rendering on a server pass a date, because the server's today and the reader's may differ.
-- `holidays`: `true` by default, Vietnam's holidays as in [Calendar](/en/components/calendar/); an array of `{ date, name }` for your own days (a death anniversary, a clan meeting); `false` for none.
-- `navigation` adds three buttons under the sheet: the day before, today, the day after. They work from the keyboard; after each turn the new day is read out (`aria-live`). With reduced motion the sheet changes in place.
-- `locale` names the weekday and the full date; anything but `vi` puts the sheet's words in English, while can chi names and solar terms stay in Vietnamese. Left out, it follows [`VuiProvider`](/en/react/#language). `labels` replaces any word.
-- Functions in `@/lib/lunar`: `dayName(date)`, `lunarMonthCanChi(lunar)`, `lunarMonthDays(date)`, `solarTermOn(date)`.
+- `date` (controlled) or `defaultDate`: with neither it is today. When rendering on a server pass a date, because the server's today and the reader's may differ.
+- `holidays`: `true` by default, Vietnam's holidays as in [Calendar](/en/components/calendar/). An array of `{ date, name }` for your own days (a death anniversary, a clan meeting); `false` for none.
+- `navigation`: adds three buttons under the sheet: the day before, today, the day after. After each turn the new day is read out. With reduced motion the sheet changes in place.
+- `locale`: anything but `vi` puts the sheet's words in English, while can chi names and solar terms stay in Vietnamese. Left out, it follows [`VuiProvider`](/en/react/#language). `labels` replaces any word.
+- **Functions in `@/lib/lunar`**: `dayName(date)`, `lunarMonthCanChi(lunar)`, `lunarMonthDays(date)`, `solarTermOn(date)`.
 
 Install: `npx shadcn add @vui/lich-bloc`. See [React](/en/react/).
 

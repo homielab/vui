@@ -16,11 +16,10 @@ import PropsTable from '../../../components/PropsTable.astro'
 
 ## Hướng dẫn
 
-- `vui-divider`: kẻ mảnh trong danh sách, form.
-- `vui-divider` + `data-variant="inlay"`: hai đường chỉ vàng hai bên nội dung, cho đầu các phần lớn.
-- `<hr>` là đường phân cách có nghĩa: trình đọc màn hình báo "đường phân cách". Chỉ để trang trí thì dùng viền (`border`), không dùng `<hr>`.
-- Con triện trong divider `inlay` lặp lại tiêu đề bên cạnh: `aria-hidden="true"` (React `decorative`).
-- Hình dáng: hai đường khảm vàng cong vểnh ở đầu ngoài (đầu đao), như nửa đường mái mỗi bên; ở forced colors là đường mảnh thường.
+- `vui-divider`: kẻ mảnh trong danh sách, biểu mẫu.
+- `vui-divider` + `data-variant="inlay"`: hai đường chỉ vàng hai bên nội dung, cho đầu các phần lớn. Đầu ngoài mỗi đường cong vểnh như đầu đao, thành nửa đường mái.
+- **Chỉ để trang trí**: dùng viền (`border`), không dùng `<hr>`, vì trình đọc màn hình đọc `<hr>` là "đường phân cách".
+- **Con triện trong `inlay`**: lặp lại tiêu đề bên cạnh nên đặt `aria-hidden="true"` (React: `decorative`).
 
 ## React
 

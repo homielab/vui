@@ -28,12 +28,11 @@ for (const anchor of document.querySelectorAll('.vui-tooltip-anchor')) {
 
 ## Guidelines
 
-- A few words. Nothing important and nothing clickable inside: phones cannot hover.
-- A tooltip that names an icon button: the button points at it with `aria-labelledby`, so the name read out is the text on screen. With `aria-label`, use the same words as the tooltip.
-- A tooltip that adds information (a shortcut): link it with `aria-describedby`.
-- Plain HTML: wrap the button and its tooltip in `.vui-tooltip-anchor`; the tooltip shows above on hover and keyboard focus, and stays while the pointer is on it. The short script above hides it on Esc.
-- Reverse colours (text on ink) set it apart, with the contrast of body text.
-- Shape: small corners (`--vui-radius-sm`).
+- **Content**: a few words. Nothing important and nothing clickable, because phones cannot hover.
+- **Naming an icon button**: the button points at the tooltip with `aria-labelledby`. If you use `aria-label`, write the same words as the tooltip.
+- **Adding information**, such as a shortcut: link it with `aria-describedby`.
+- **Plain HTML**: wrap the button and its tooltip in `.vui-tooltip-anchor`. The short script above is needed for Esc to hide it.
+- **Showing**: above the button, on hover or keyboard focus. It stays while the pointer is on it.
 
 ## React
 
@@ -47,8 +46,8 @@ import { Tooltip, TooltipProvider } from '@/components/ui/tooltip'
 </TooltipProvider>
 ```
 
-- `TooltipProvider` is optional: around a group (a toolbar), moving from one tooltip to the next shows it at once; `delay` and `closeDelay` set the timing for the group.
-- `delayDuration` per tooltip (default 600 ms); `className`, `ref`, `side`, `align`… go to the tooltip itself. It shows on keyboard focus and hides on Esc.
+- **`TooltipProvider`**: optional. Around a group, such as a toolbar, moving from one tooltip to the next shows it at once. `delay` and `closeDelay` set the timing for the group.
+- **`delayDuration`**: the wait for one tooltip, 600 ms by default.
 
 Install: `npx shadcn add @vui/tooltip`. See [React](/en/react/).
 

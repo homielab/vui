@@ -8,7 +8,7 @@ import PropsTable from '../../../components/PropsTable.astro'
 import OriginPhoto from '../../../components/OriginPhoto.astro'
 import { docSoTienVND } from '@/registry/vui/lib/vnd'
 
-Tờ "Une piastre" dưới đây là một đồng bạc Đông Dương, Ngân hàng Đông Dương phát hành những năm 1921–1931 và người Việt tiêu khắp ba kỳ. Số tiền được in ba lần: hai chữ số "1" ở hai góc, và ở giữa, to hơn cả, là số tiền viết bằng chữ. Chữ số thì dễ nhìn nhầm, dễ thêm một số 0; chữ viết thì khó sửa. Cùng lý do ấy, giấy nộp tiền, uỷ nhiệm chi, séc ở ngân hàng Việt Nam hôm nay vẫn có hai dòng: "Số tiền bằng số" và "Số tiền bằng chữ", dòng sau để trống trên một hàng chấm cho người gửi tự viết.
+Tờ "Une piastre" dưới đây là một đồng bạc Đông Dương, Ngân hàng Đông Dương phát hành những năm 1921–1931. Số tiền được in ba lần: chữ số "1" ở hai góc và, to hơn cả, số tiền viết bằng chữ ở giữa. Chữ số dễ nhìn nhầm, dễ thêm một số 0; chữ viết thì khó sửa. Vì thế giấy nộp tiền, uỷ nhiệm chi, séc ở Việt Nam hôm nay vẫn có hai dòng: "Số tiền bằng số" và "Số tiền bằng chữ", dòng sau để trống trên một hàng chấm cho người gửi tự viết.
 
 <OriginPhoto
   src='/origins/dong-bac-dong-duong.webp'
@@ -20,7 +20,7 @@ Tờ "Une piastre" dưới đây là một đồng bạc Đông Dương, Ngân h
   href='https://commons.wikimedia.org/wiki/File:1_Piastre_French_Indo-China_(1921-1931_issue)_01.jpg'
 />
 
-Currency input viết hộ dòng thứ hai: gõ số, ô tự chia nhóm bằng dấu chấm (`1.000.000 ₫`), và ngay dưới ô hiện số tiền bằng chữ, "Một triệu đồng", đọc theo cách đọc số tiếng Việt (linh, mốt, lăm, tư; nghìn, triệu, tỷ). Phần cách điệu: tờ bạc in chữ Pháp, vui đọc bằng tiếng Việt; chữ nằm trên hàng chấm như dòng để trống của tờ giấy in; khung là khung của [Input](/components/input/), thanh xà ở mép dưới lấy từ [Mái đình](/origins/#mái-đình-thành-hình-dáng-component); ký hiệu ₫ đứng riêng một ô như ô đơn vị in sẵn trên mẫu đơn.
+Currency input viết hộ dòng thứ hai: gõ số, ô tự chia nhóm (`1.000.000 ₫`) và hiện "Một triệu đồng" ngay bên dưới. Phần cách điệu: tờ bạc in chữ Pháp, ở đây đọc bằng tiếng Việt; chữ nằm trên hàng chấm như tờ giấy in; khung lấy từ [Input](/components/input/), có thanh xà của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component); ký hiệu ₫ đứng riêng một ô như ô đơn vị trên mẫu đơn.
 
 export const wire = `{
 const docSoTienVND = ${docSoTienVND.toString()}
@@ -55,7 +55,7 @@ for (const box of document.querySelectorAll('.vui-currency:not([data-wired])')) 
 
 ### Trống, lỗi, tắt
 
-Khi ô trống, hàng chấm vẫn hiện như dòng chưa điền. Lỗi đặt `data-invalid` trên `.vui-field` và `aria-invalid="true"` trên ô.
+Ô trống vẫn hiện hàng chấm. Khi có lỗi, đặt `data-invalid` trên `.vui-field` và `aria-invalid="true"` trên ô.
 
 <Preview stack script={wire} code={`<div class="vui-field" style="width:100%;max-width:360px">
   <label class="vui-label" for="cong-duc">Tiền công đức sửa đình</label>
@@ -85,7 +85,7 @@ Khi ô trống, hàng chấm vẫn hiện như dòng chưa điền. Lỗi đặt
 
 ### Cỡ lớn
 
-`data-size="lg"` trên `.vui-currency`: cao 48px, chữ 17px, cho màn hình cảm ứng.
+Đặt `data-size="lg"` trên `.vui-currency`: cao 48px, chữ 17px. Dùng cho màn hình cảm ứng.
 
 <Preview stack script={wire} code={`<div class="vui-field" style="width:100%;max-width:360px">
   <label class="vui-label" for="tien-hoc">Học phí học kỳ I</label>
@@ -98,15 +98,17 @@ Khi ô trống, hàng chấm vẫn hiện như dòng chưa điền. Lỗi đặt
 
 ## Hướng dẫn
 
-- Dùng cho số tiền người dùng gõ: chuyển khoản, thanh toán, đóng góp. Số cần tăng giảm từng nấc (số mâm, số người) dùng [Number field](/components/number-field/).
-- Dòng chữ `.vui-currency-words` là mô tả của ô (`aria-describedby`), nên trình đọc màn hình đọc số tiền bằng chữ ngay sau con số. Ký hiệu ₫ để `aria-hidden`; bỏ dòng chữ thì ghi đơn vị vào nhãn ("Số tiền (đồng)").
-- Ô là `<input inputmode="numeric">` (bàn phím số trên điện thoại), không phải `type="number"`: kiểu number không hiện được dấu chấm chia nhóm. Script mẫu ở trên chia nhóm khi gõ, giữ con trỏ sau đúng chữ số, và viết chữ bằng `docSoTienVND`.
-- Gửi lên máy chủ con số trơn (`1500000`), không gửi chữ có dấu chấm: bản React làm việc này qua `name` (một `<input type="hidden">`).
-- Số tiền là đồng chẵn, tối đa 15 chữ số (dưới một triệu tỷ).
+- **Khi nào dùng**: số tiền người dùng gõ, như chuyển khoản, thanh toán, đóng góp. Số tăng giảm từng nấc (số mâm, số người) thì dùng [Number field](/components/number-field/).
+- **Giới hạn**: đồng chẵn, không âm, tối đa 15 chữ số.
+- **Dòng chữ**: nối `.vui-currency-words` với ô bằng `aria-describedby` để trình đọc màn hình đọc số tiền bằng chữ sau con số.
+- **Đơn vị**: ký hiệu ₫ để `aria-hidden`. Nếu bỏ dòng chữ, ghi đơn vị vào nhãn: "Số tiền (đồng)".
+- **Kiểu ô**: dùng `<input inputmode="numeric">` để có bàn phím số trên điện thoại. Không dùng `type="number"` vì nó không hiện được dấu chấm chia nhóm.
+- **HTML thuần**: cần đoạn script ở trên. React tự chia nhóm và viết chữ.
+- **Gửi form**: gửi số trơn (`1500000`), không gửi chữ có dấu chấm. Bản React tự làm việc này khi có `name`.
 
 ## Đọc số thành chữ
 
-`registry/vui/lib/vnd.ts` dùng được riêng, không cần ô nhập (`npx shadcn add @vui/vnd`):
+`registry/vui/lib/vnd.ts` dùng riêng được, không cần ô nhập (`npx shadcn add @vui/vnd`):
 
 ```ts
 import { docSoTienVND, formatVND, parseVND } from '@/lib/vnd'
@@ -122,9 +124,20 @@ parseVND('1,5 triệu')               // 1500000
 parseVND('1tr2')                    // 1200000
 ```
 
-- Đọc theo cách viết trên giấy tờ ngân hàng: "linh" (miền Bắc, mặc định) hoặc "lẻ" (miền Nam) khi hàng chục là 0; "mốt", "tư", "lăm" sau hàng chục từ hai mươi; nhóm sau nhóm đầu đọc đủ "không trăm"; nhóm toàn số 0 bỏ qua; từ tỷ trở lên lặp "tỷ" (10<sup>18</sup> là "một tỷ tỷ").
-- Nhận số tới `Number.MAX_SAFE_INTEGER` (9.007.199.254.740.991) hoặc `bigint` bao nhiêu cũng được; số âm hay số lẻ thập phân báo `RangeError`.
-- `parseVND` đọc số như người Việt gõ: dấu chấm chia nghìn, dấu phẩy trước phần thập phân (một dấu chấm hay phẩy theo sau đúng ba chữ số thì là chia nghìn, nên `100,000đ` vẫn là một trăm nghìn); dấu trừ phía trước cho số âm; `k`, `nghìn` / `ngàn`, `tr` / `triệu` / `củ`, `tỷ` / `tỉ` sau số thì nhân lên, số ngay sau đơn vị cuối là phần lẻ của nó (`1tr2` là 1,2 triệu); phần thập phân làm tròn tới đồng. Không có số, hay số rời không rõ nghĩa (`5 triệu 12345`): `null`. Ô nhập không nhận số âm.
+`docSoTienVND` đọc theo cách viết trên giấy tờ ngân hàng:
+
+- **Hàng chục là 0**: "linh" (miền Bắc, mặc định) hoặc "lẻ" (miền Nam).
+- **Sau hàng chục từ hai mươi**: "mốt", "tư", "lăm".
+- **Nhóm ba chữ số**: nhóm sau nhóm đầu đọc đủ "không trăm"; nhóm toàn số 0 bỏ qua.
+- **Từ tỷ trở lên**: lặp "tỷ" (10<sup>18</sup> là "một tỷ tỷ").
+- **Giá trị nhận**: số tới `Number.MAX_SAFE_INTEGER` (9.007.199.254.740.991), hoặc `bigint` bao nhiêu cũng được. Số âm hay số lẻ báo `RangeError`.
+
+`parseVND` đọc số như người Việt gõ:
+
+- **Dấu chấm, phẩy**: chấm chia nghìn, phẩy trước phần thập phân. Một dấu duy nhất đứng trước đúng ba chữ số là chia nghìn, nên `100,000đ` là một trăm nghìn.
+- **Đơn vị**: `k`, `nghìn` / `ngàn`, `tr` / `triệu` / `củ`, `tỷ` / `tỉ`. Số ngay sau đơn vị cuối là phần lẻ: `1tr2` là 1,2 triệu.
+- **Số âm và phần lẻ**: nhận dấu trừ phía trước; phần thập phân làm tròn tới đồng.
+- **Không đọc được**: trả về `null` khi không có số, hoặc có số rời không rõ nghĩa (`5 triệu 12345`).
 
 ## React
 
@@ -139,10 +152,8 @@ import { CurrencyInput } from '@/components/ui/currency-input'
 />
 ```
 
-- `value` / `defaultValue` / `onValueChange(number | null)` tính bằng đồng; `null` là ô trống.
-- `max` (mặc định 15 chữ số): gõ quá thì chữ số thừa không được nhận.
-- `words`: đổi cách viết chữ, ví dụ tiếng Anh `words={(n) => ...}`, hoặc `false` để bỏ dòng chữ. `unit` đổi ký hiệu sau số (mặc định `₫`).
-- `size='lg'`, `label`, `hint`, `error` như [Input](/components/input/); `className` vào ô, `fieldClassName` vào khung ngoài.
+- **Giá trị**: `value` / `defaultValue` / `onValueChange(number | null)` tính bằng đồng; `null` là ô trống.
+- **`words`**: đổi cách viết chữ, như `words={(n) => ...}` cho tiếng Anh, hoặc `false` để bỏ dòng chữ. `unit` đổi ký hiệu sau số.
 
 Cài: `npx shadcn add @vui/currency-input`. Xem [React](/react/).
 

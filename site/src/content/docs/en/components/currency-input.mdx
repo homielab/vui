@@ -8,7 +8,7 @@ import PropsTable from '../../../../components/PropsTable.astro'
 import OriginPhoto from '../../../../components/OriginPhoto.astro'
 import { docSoTienVND } from '@/registry/vui/lib/vnd'
 
-The "Une piastre" note below is one silver đồng of French Indochina, issued by the Banque de l'Indochine in 1921–1931 and spent all over Vietnam, where people called it *đồng bạc*. The amount is printed three times: a figure "1" in two corners and, in the middle and larger than anything else, the amount in words. Figures are easy to misread and easy to add a zero to; words are hard to alter. For the same reason, deposit slips, payment orders and cheques at Vietnamese banks still have two lines today: "Số tiền bằng số" (amount in figures) and "Số tiền bằng chữ" (amount in words), the second left blank on a dotted line for the sender to write out.
+The "Une piastre" note below is one silver đồng of French Indochina (*đồng bạc*), issued by the Banque de l'Indochine in 1921–1931. The amount is printed three times: a figure "1" in two corners and, larger than anything else, the amount in words in the middle. Figures are easy to misread and easy to add a zero to; words are hard to alter. That is why deposit slips, payment orders and cheques in Vietnam still have two lines: "Số tiền bằng số" (amount in figures) and "Số tiền bằng chữ" (amount in words), the second left blank on a dotted line for the sender to write out.
 
 <OriginPhoto
   src='/origins/dong-bac-dong-duong.webp'
@@ -20,7 +20,7 @@ The "Une piastre" note below is one silver đồng of French Indochina, issued b
   href='https://commons.wikimedia.org/wiki/File:1_Piastre_French_Indo-China_(1921-1931_issue)_01.jpg'
 />
 
-Currency input writes the second line for you: type digits, the field groups them with dots (`1.000.000 ₫`), and right under it the amount appears in words, "Một triệu đồng", read the way Vietnamese reads numbers (linh, mốt, lăm, tư; nghìn, triệu, tỷ). The stylised part: the note is printed in French, vui writes Vietnamese; the words sit on a dotted line like the blank on a printed form; the frame is the one of [Input](/en/components/input/), its heavier bottom beam from the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape); the ₫ sign stands in a cell of its own like the unit box printed on a form.
+Currency input writes the second line for you: type digits, and the field groups them (`1.000.000 ₫`) and shows "Một triệu đồng" right below. The stylised part: the note is printed in French, here the words are Vietnamese; they sit on a dotted line as on a printed form; the frame is that of [Input](/en/components/input/), with the beam of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape); the ₫ sign has a cell of its own, like the unit box on a form.
 
 export const wire = `{
 const docSoTienVND = ${docSoTienVND.toString()}
@@ -55,7 +55,7 @@ for (const box of document.querySelectorAll('.vui-currency:not([data-wired])')) 
 
 ### Empty, error, disabled
 
-While the field is empty the dotted line still shows, like a blank on a form. An error puts `data-invalid` on `.vui-field` and `aria-invalid="true"` on the input.
+An empty field still shows the dotted line. For an error, set `data-invalid` on `.vui-field` and `aria-invalid="true"` on the input.
 
 <Preview stack script={wire} code={`<div class="vui-field" style="width:100%;max-width:360px">
   <label class="vui-label" for="cong-duc">Donation to repair the communal house</label>
@@ -85,7 +85,7 @@ While the field is empty the dotted line still shows, like a blank on a form. An
 
 ### Large
 
-`data-size="lg"` on `.vui-currency`: 48px tall with 17px text, for touch screens.
+Set `data-size="lg"` on `.vui-currency`: 48px tall, with 17px text. For touch screens.
 
 <Preview stack script={wire} code={`<div class="vui-field" style="width:100%;max-width:360px">
   <label class="vui-label" for="tien-hoc">School fees, first term</label>
@@ -98,11 +98,13 @@ While the field is empty the dotted line still shows, like a blank on a form. An
 
 ## Guidelines
 
-- For amounts people type: transfers, payments, donations. A number nudged up and down (tables, guests) takes [Number field](/en/components/number-field/).
-- The words line `.vui-currency-words` is the input's description (`aria-describedby`), so screen readers read the amount in words right after the figures. The ₫ sign is `aria-hidden`; without the words line, put the unit in the label ("Amount (đồng)").
-- The input is `<input inputmode="numeric">` (a number pad on phones), not `type="number"`, which cannot show grouping dots. The script above groups the digits as you type, keeps the caret after the same digit, and writes the words with `docSoTienVND`.
-- Send the plain number (`1500000`) to the server, not the dotted text: the React version does it with `name` (an `<input type="hidden">`).
-- Amounts are whole đồng, up to 15 digits (under a million tỷ).
+- **When to use**: amounts people type, such as transfers, payments and donations. For a number nudged up and down (tables, guests), use [Number field](/en/components/number-field/).
+- **Limits**: whole đồng, not negative, up to 15 digits.
+- **Words line**: link `.vui-currency-words` to the input with `aria-describedby`, so screen readers read the amount in words after the figures.
+- **Unit**: the ₫ sign is `aria-hidden`. Without the words line, put the unit in the label: "Amount (đồng)".
+- **Input type**: use `<input inputmode="numeric">` for a number pad on phones. Not `type="number"`, which cannot show grouping dots.
+- **Plain HTML**: needs the script above. React groups the digits and writes the words itself.
+- **Forms**: send the plain number (`1500000`), not the dotted text. The React version does this when it has a `name`.
 
 ## Amounts in words
 
@@ -122,9 +124,20 @@ parseVND('1,5 triệu')               // 1500000
 parseVND('1tr2')                    // 1200000
 ```
 
-- It reads the way bank papers write it: "linh" (the North, default) or "lẻ" (the South) for a zero tens digit; "mốt", "tư", "lăm" after a tens digit from twenty up; a group after the first is read in full with "không trăm"; groups of zeros are left out; from tỷ up "tỷ" repeats (10<sup>18</sup> is "một tỷ tỷ").
-- Takes a number up to `Number.MAX_SAFE_INTEGER` (9.007.199.254.740.991) or a `bigint` of any size; a negative or fractional amount throws a `RangeError`.
-- `parseVND` reads a number the way Vietnamese people type it: dots between thousands, a comma before decimals (a single dot or comma followed by exactly three digits groups thousands, so `100,000đ` is still a hundred thousand); a minus in front makes it negative; `k`, `nghìn` / `ngàn`, `tr` / `triệu` / `củ`, `tỷ` / `tỉ` after a number multiply it, and digits right after the last unit are its decimals (`1tr2` is 1.2 million); decimals are rounded to whole đồng. No number, or a loose number that could mean two things (`5 triệu 12345`): `null`. The input does not take a negative amount.
+`docSoTienVND` reads the way bank papers write it:
+
+- **A zero tens digit**: "linh" (the North, default) or "lẻ" (the South).
+- **After a tens digit from twenty up**: "mốt", "tư", "lăm".
+- **Groups of three digits**: a group after the first is read in full with "không trăm"; groups of zeros are left out.
+- **From tỷ up**: "tỷ" repeats (10<sup>18</sup> is "một tỷ tỷ").
+- **Accepted values**: a number up to `Number.MAX_SAFE_INTEGER` (9.007.199.254.740.991), or a `bigint` of any size. A negative or fractional amount throws a `RangeError`.
+
+`parseVND` reads a number the way Vietnamese people type it:
+
+- **Dots and commas**: dots between thousands, a comma before decimals. A single mark followed by exactly three digits groups thousands, so `100,000đ` is a hundred thousand.
+- **Units**: `k`, `nghìn` / `ngàn`, `tr` / `triệu` / `củ`, `tỷ` / `tỉ`. Digits right after the last unit are its decimals: `1tr2` is 1.2 million.
+- **Negatives and decimals**: a minus in front is accepted; decimals are rounded to whole đồng.
+- **Not readable**: returns `null` when there is no number, or a loose number that could mean two things (`5 triệu 12345`).
 
 ## React
 
@@ -139,10 +152,8 @@ import { CurrencyInput } from '@/components/ui/currency-input'
 />
 ```
 
-- `value` / `defaultValue` / `onValueChange(number | null)` in đồng; `null` is an empty field.
-- `max` (default 15 digits): digits past it are not taken.
-- `words`: write the words another way, such as English with `words={(n) => ...}`, or `false` to drop the line. `unit` changes the sign after the number (default `₫`).
-- `size='lg'`, `label`, `hint`, `error` as on [Input](/en/components/input/); `className` goes on the input, `fieldClassName` on the wrapper.
+- **Value**: `value` / `defaultValue` / `onValueChange(number | null)` in đồng; `null` is an empty field.
+- **`words`**: write the words another way, such as `words={(n) => ...}` for English, or `false` to drop the line. `unit` changes the sign after the number.
 
 Install: `npx shadcn add @vui/currency-input`. See [React](/en/react/).
 

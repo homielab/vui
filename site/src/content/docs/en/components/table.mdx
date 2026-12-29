@@ -28,7 +28,7 @@ for (const frame of document.querySelectorAll('.vui-table-wrap')) {
 
 ## Sorting
 
-The column header is a button; `aria-sort` on the `th` gives the order, the arrow draws it, and hidden text in the button (", ascending") reads it for screen readers that skip `aria-sort`. Unsorted columns show a faint two-way arrow. You sort the data; the script below is only an example.
+The column header is a button. `aria-sort` on the `th` gives the order; the hidden text in the button (", ascending") is for screen readers that skip `aria-sort`. You sort the data yourself; the script below is only an example.
 
 <Preview stack code={`<div class="vui-table-wrap" role="region" aria-labelledby="tbl-sort-cap">
   <table class="vui-table">
@@ -65,7 +65,9 @@ for (const th of document.querySelectorAll('.vui-table th[aria-sort]')) {
 
 ## Row selection
 
-The first column holds `.vui-checkbox` boxes, each named ("Select Vạn Văn Minh"). The one in the header selects all and is mixed (`indeterminate`) while only some are. A selected row has `data-selected`: a soft cinnabar tint and a cinnabar bar at its start, so it does not rely on colour alone.
+- Each `.vui-checkbox` in the first column has its own name, such as "Select Vạn Văn Minh".
+- The box in the header selects all; set `indeterminate` while only some are selected.
+- A selected row has `data-selected`.
 
 <Preview stack code={`<div class="vui-table-wrap" role="region" aria-labelledby="tbl-pick-cap">
   <table class="vui-table">
@@ -97,7 +99,7 @@ for (const table of document.querySelectorAll('.vui-table:has(thead .vui-table-s
 
 ## Sticky header and first column
 
-`data-sticky="header"`, `"column"` or `"header column"` on the `<table>`: the header row and / or the first column (with the selection column, if any) stay put while the frame scrolls. The frame is then at most `--vui-table-max` tall (24rem by default). Long tables add `data-density="compact"` for shorter rows.
+Set `data-sticky` on the `<table>`: `"header"`, `"column"` or `"header column"`. A selection column sticks with the first column. The frame is at most `--vui-table-max` tall (24rem by default). For long tables, add `data-density="compact"` for shorter rows.
 
 <Preview stack code={`<div class="vui-table-wrap" role="region" aria-labelledby="tbl-sticky-cap" tabindex="0" style="--vui-table-max:14rem">
   <table class="vui-table" data-sticky="header column" data-density="compact">
@@ -117,7 +119,8 @@ for (const table of document.querySelectorAll('.vui-table:has(thead .vui-table-s
 
 ## Empty and loading
 
-No rows: one `.vui-table-empty` row across every column, holding an [Empty state](../empty-state/). Loading: `aria-busy="true"` on the table, `.vui-table-loading` rows of [Skeleton](../skeleton/) hidden from screen readers, and a `role="status"` saying it loads.
+- **Empty**: one `.vui-table-empty` row across every column, holding an [Empty state](../empty-state/).
+- **Loading**: `aria-busy="true"` on the table, `.vui-table-loading` rows with `aria-hidden="true"` holding [Skeleton](../skeleton/), and a `role="status"` saying it loads.
 
 <Preview stack code={`<div class="vui-table-wrap" role="region" aria-labelledby="tbl-empty-cap">
   <table class="vui-table">
@@ -147,13 +150,13 @@ No rows: one `.vui-table-empty` row across every column, holding an [Empty state
 
 ## Guidelines
 
-- Wrap it in `.vui-table-wrap`: wide tables scroll sideways on phones instead of squeezing columns.
-- Numbers align right (`data-align="end"`) with even digits, so columns compare.
-- The frame is a named `role="region"` (by the caption through `aria-labelledby`, else `aria-label`). The frame starts with `tabindex="0"`, so keyboard users can always scroll it, also before scripts run; the script above drops it while the table fits, so there is no extra Tab stop.
-- Give it a `caption` or a nearby heading; column headers are `th scope="col"`, the first cell of each row is `th scope="row"`.
-- Cells don't wrap, so columns stay straight and wide tables scroll. Long text cells (notes, addresses) take `data-wrap`.
-- Say what an empty cell means ("Unknown") rather than leaving it blank or a dash.
-- Shape: even corners on the frame (`--vui-radius-md`).
+- **Scrolling frame**: wrap the table in `.vui-table-wrap`, so wide tables scroll sideways on phones instead of squeezing columns.
+- **Frame name**: `role="region"` with `aria-labelledby` pointing at the caption; without a caption, use `aria-label`.
+- **Keyboard**: the frame has `tabindex="0"` so the keyboard can scroll it. The script in the first example drops it while the table fits.
+- **Headings**: give a `caption` or a nearby heading; column headers are `th scope="col"`, the first cell of each row is `th scope="row"`.
+- **Numbers**: align them right with `data-align="end"`.
+- **Long text**: cells don't wrap by default; add `data-wrap` for notes and addresses.
+- **Empty cells**: say what is missing ("Unknown") rather than leaving a blank or a dash.
 
 ## React
 
@@ -166,8 +169,8 @@ import { Table } from '@/components/ui/table'
 </Table>
 ```
 
-- Without a `caption`, give it a `label` (default "Bảng"). The frame gets `tabindex="0"` by itself while the table overflows (and on first render, before it is measured).
-- `density='compact'`: shorter rows for long tables (HTML: `data-density="compact"` on the `<table>`).
+- Without a `caption`, set `label` (default "Bảng"). The frame gets `tabindex="0"` by itself while the table overflows.
+- `density='compact'`: shorter rows for long tables.
 - `className`, `ref` and other props go to the `<table>`; the frame takes `wrapClassName` and `wrapProps` (`ref` too).
 
 Sorting, row selection, empty, loading:
@@ -203,11 +206,12 @@ const rows = sortBy(guests, sort) // you sort
 </Table>
 ```
 
-- `sort` + `onSortChange` (`{ column, direction }` or `null`) with `TableSortHeader column="..."`: the first press sorts ascending, the next descending. The table does not sort; you sort the data by `sort`.
-- `selected` + `onSelectedChange` (an array of ids), `rowIds` (ids of the rows on screen, for select all); `TableSelectAll` in the header, `TableRow rowId` + `TableSelectCell label` in each row.
-- `sticky="header" | "column" | "both"`, `maxHeight` (24rem by default).
-- `loading` marks the table busy and tells screen readers; show `TableLoadingRows columns={n}` meanwhile. No rows: `TableEmpty colSpan={n}` holding an `EmptyState`.
-- `labels` changes the hidden text (`loading`, `ascending`, `descending`, `selectAll`); Vietnamese by default, English under [`VuiProvider`](/en/react/#language).
+- **Sorting**: `sort` + `onSortChange` (`{ column, direction }` or `null`) with `TableSortHeader column="..."`. The first press sorts ascending, the next descending. The table does not sort the data.
+- **Row selection**: `selected` + `onSelectedChange` (an array of ids); `rowIds` are the ids of the rows on screen. Put `TableSelectAll` in the header, `TableRow rowId` and `TableSelectCell label` in each row.
+- **Sticky**: `sticky="header" | "column" | "both"`, `maxHeight` (24rem by default).
+- **Loading**: `loading` tells screen readers; you show `TableLoadingRows columns={n}` yourself.
+- **Empty**: `TableEmpty colSpan={n}` holding an `EmptyState`.
+- `labels`: changes the hidden words `loading`, `ascending`, `descending`, `selectAll`. Vietnamese by default, or as set by [`VuiProvider`](/en/react/#language).
 
 Install: `npx shadcn add @vui/table`. See [React](/en/react/).
 

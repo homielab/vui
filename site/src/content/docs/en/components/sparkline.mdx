@@ -7,17 +7,17 @@ import Preview from '../../../../components/Preview.astro'
 import PropsTable from '../../../../components/PropsTable.astro'
 import { pagesSparklineEn } from '../../../../chart-examples.tsx'
 
-A line the size of a word that stands beside a figure and shows whether it is going up or down. There is no axis: the figure next to it has the exact number.
+A line the size of a word that stands beside a figure and shows whether it is going up or down. It has no axis.
 
 <Preview wide code={pagesSparklineEn} />
 
 ## Guidelines
 
-- Always beside a written figure. The dot at the end of the line is the latest value.
-- Each line is scaled to its own lowest and highest value: compare shapes, not heights between two lines. To compare sizes, use a [Line chart](/en/components/line-chart/).
-- In a table column use one colour for every row; the colour does not say good or bad.
-- `label` says what the line is. Screen readers get the label, the first, last, lowest and highest value, then every number. When those numbers already stand beside it, set `decorative` so they are not read twice.
-- HTML: a `<span class="vui-sparkline">` holding the sentence to read (`vui-sr-only`) and one SVG with `aria-hidden="true"`.
+- **Figure**: always write it beside the line. The dot at the end is the latest value.
+- **Comparing**: each line is scaled to its own lowest and highest value, so only shapes compare. To compare sizes, use a [Line chart](/en/components/line-chart/).
+- **Colour**: in a table column use one colour for every row; the colour does not say good or bad.
+- **Screen readers**: `label` says what the line is, then the numbers are read out. When those numbers already stand beside it, set `decorative` so they are not read twice.
+- **HTML**: a `<span class="vui-sparkline">` holding the sentence to read (`vui-sr-only`) and one SVG with `aria-hidden="true"`.
 
 ## React
 

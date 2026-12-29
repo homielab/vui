@@ -94,10 +94,10 @@ Gom các trường liên quan dưới một tiêu đề nhóm.
 
 ## Hướng dẫn
 
-- Nhóm checkbox trả lời cùng một câu hỏi, hoặc một phần của biểu mẫu dài (Thông tin cá nhân, Liên lạc).
-- `legend` được trình đọc màn hình đọc trước mỗi trường trong nhóm: viết ngắn.
-- Ghi chú cho cả nhóm: một `.vui-hint` ở cuối, nối bằng `aria-describedby` trên `<fieldset>`.
-- Lỗi của cả nhóm (chưa chọn gì, hai trường không khớp): thêm `data-invalid` lên `<fieldset>`; `.vui-hint` chuyển màu lỗi kèm dấu cảnh báo. Lỗi của một trường thì để ở trường đó.
+- **Khi nào dùng**: nhóm checkbox trả lời cùng một câu hỏi, hoặc một phần của biểu mẫu dài (Thông tin cá nhân, Liên lạc).
+- **`legend`**: viết ngắn, vì trình đọc màn hình đọc nó trước mỗi trường trong nhóm.
+- **Ghi chú cho cả nhóm**: một `.vui-hint` ở cuối, nối bằng `aria-describedby` trên `<fieldset>`.
+- **Lỗi của cả nhóm** (chưa chọn gì, hai trường không khớp): thêm `data-invalid` lên `<fieldset>`; `.vui-hint` tự chuyển màu lỗi. Lỗi của một trường thì để ở trường đó.
 
 ## React
 
@@ -116,22 +116,31 @@ import { Fieldset } from '@/components/ui/fieldset'
 </Fieldset>
 ```
 
-- `hint`: ghi chú dưới các trường. `error` thay cho `hint`, được đọc lên khi xuất hiện (`role='alert'`); cả hai tự nối với nhóm qua `aria-describedby`.
-- `orientation='horizontal'` xếp các trường thành hàng; các prop khác của `<fieldset>` (như `disabled`) và `ref` đi thẳng tới nó.
+- `hint`, `error`: tự nối với nhóm qua `aria-describedby`. `error` thay cho `hint` và được đọc lên khi xuất hiện.
+- `orientation='horizontal'`: xếp các trường thành hàng.
+- Các prop khác của `<fieldset>` (như `disabled`) và `ref` đi thẳng tới nó.
 
 Cài: `npx shadcn add @vui/fieldset`. Xem [React](/react/).
 
 ## Thông báo lỗi
 
-Các trường React của Vietnam UI (`Input`, `Textarea`, `Select`, `NumberField`, `Checkbox`, `RadioGroup`) thay bong bóng tiếng Anh mặc định của trình duyệt bằng câu báo lỗi ngay trong trường, theo ngôn ngữ gần nhất trên trang (`lang="en"` ra tiếng Anh, còn lại ra tiếng Việt). Trong React, [`VuiProvider`](/react/#ngôn-ngữ) quyết định trước.
+Các trường React của Vietnam UI (`Input`, `Textarea`, `Select`, `NumberField`, `Checkbox`, `RadioGroup`) hiện câu báo lỗi ngay trong trường, thay cho bong bóng mặc định của trình duyệt.
 
-- Chạy tự động với các thuộc tính HTML có sẵn: `required`, `type="email"`, `type="url"`, `minLength`, `maxLength`, `min`, `max`, `step`, `pattern` kèm `title`. Khi gửi biểu mẫu có nhiều trường sai, con trỏ chỉ nhảy vào trường sai đầu tiên; sửa đúng là lỗi tự biến mất.
-- Truyền prop `error` luôn thắng thông báo tự động.
-- Với trường tự viết, dùng thẳng `thongBaoLoi(el.validity, el)` từ `@vui/vi` (xem [Thiết kế giao diện cho tiếng Việt](/vietnamese-text/#tìm-kiếm-sắp-xếp-ngày-và-số)).
+- **Điều kiện**: dùng các thuộc tính HTML có sẵn: `required`, `type="email"`, `type="url"`, `minLength`, `maxLength`, `min`, `max`, `step`, `pattern` kèm `title`.
+- **Ngôn ngữ**: theo [`VuiProvider`](/react/#ngôn-ngữ) trước, rồi tới `lang` gần nhất trên trang (`lang="en"` ra tiếng Anh, còn lại ra tiếng Việt).
+- **Khi gửi biểu mẫu**: con trỏ nhảy vào trường sai đầu tiên. Sửa đúng là lỗi tự biến mất.
+- **Lỗi của bạn**: prop `error` luôn thắng thông báo tự động.
+- **Trường tự viết**: gọi `thongBaoLoi(el.validity, el)` từ `@vui/vi` (xem [Thiết kế giao diện cho tiếng Việt](/vietnamese-text/#tìm-kiếm-sắp-xếp-ngày-và-số)).
 
 ### HTML thuần (chỉ dùng CSS)
 
-Không dùng React thì thêm đoạn script tự đủ dưới đây cho `<form data-vui-validate>`: bắt sự kiện `invalid` ở pha capture, chặn bong bóng trình duyệt, điền câu tiếng Việt vào `.vui-hint` (tự tạo và nối `aria-describedby` nếu chưa có), đánh dấu `data-invalid` / `aria-invalid`, đưa con trỏ vào trường sai đầu tiên, xoá lỗi khi gõ và khi `form.reset()`. `form.checkValidity()` chỉ trả kết quả, không hiện lỗi, không chuyển focus.
+Không dùng React thì đặt `data-vui-validate` trên `<form>` và thêm đoạn script dưới ví dụ. Script này:
+
+- Điền câu báo lỗi tiếng Việt vào `.vui-hint`, tự tạo và nối `aria-describedby` nếu chưa có.
+- Đánh dấu `data-invalid` và `aria-invalid`, đưa con trỏ vào trường sai đầu tiên.
+- Xoá lỗi khi người dùng gõ và khi gọi `form.reset()`.
+
+`form.checkValidity()` chỉ trả kết quả, không hiện lỗi và không chuyển focus.
 
 <Preview stack script={validate} code={`<form data-vui-validate onsubmit="return false" style="display:grid;gap:var(--vui-space-3);width:100%;max-width:320px">
   <div class="vui-field">

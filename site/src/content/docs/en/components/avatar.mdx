@@ -20,12 +20,12 @@ A photo, or the initial of a name on one of the nine hues.
 
 ## Guidelines
 
-- The initial comes from the **given name** (the last word): Vietnamese people go by their given name, so "Nguyễn Văn An" is "A", not "N". With two letters, the family name joins: "NA". The function is `chuDau` of [`vi.ts`](/en/vietnamese-text/#search-sorting-dates-and-numbers), also exported here as `initials`.
-- The colour follows the name: the same name always gets the same hue. The 700 step of each primitive keeps white at 5.6:1 or more.
-- When the name is written right beside it, mark it `decorative` so screen readers don't read it twice.
-- Photos: `<img src="…" alt="" width="40" height="40" loading="lazy">` inside `.vui-avatar` (the name is already the frame's `aria-label`). The size is set so the page does not jump when the photo arrives.
-- Groups: a few people, then "+N". `data-size="sm"` / `"lg"` on `.vui-avatar-group` sizes every avatar in it, the "+N" tile too.
-- Shape: even corners (`--vui-radius-md`; size `sm` uses `-sm`).
+- **Initial**: it comes from the **given name** (the last word), because Vietnamese people go by it: "Nguyễn Văn An" is "A", not "N". With two letters, the family name joins: "NA". The function `chuDau` in [`vi.ts`](/en/vietnamese-text/#search-sorting-dates-and-numbers) does this; Avatar also exports it as `initials`.
+- **Colour**: set it with `data-hue`. React picks it from the name, so the same name always gets the same hue.
+- **Name written beside it**: hide the avatar from screen readers so the name is not read twice, with `aria-hidden="true"` (React: `decorative`).
+- **Photo**: put `<img src="…" alt="" width="40" height="40" loading="lazy">` inside `.vui-avatar`; the name goes in the frame's `aria-label`. Set the size so the page does not jump.
+- **Size**: `data-size="sm"` 28px, 40px by default, `"lg"` 64px.
+- **Groups**: show a few people, then "+N". `data-size` on `.vui-avatar-group` sizes the whole group.
 
 ## React
 
@@ -39,9 +39,9 @@ import { Avatar, AvatarGroup } from '@/components/ui/avatar'
 </AvatarGroup>
 ```
 
-- A photo that fails to load falls back to the initials. Photos load lazily (`loading='lazy'`) with `width` / `height` set.
-- `size` on `AvatarGroup` is the size of the whole row, the "+N" tile included; give photos inside the same `size` so `width` / `height` match.
-- `Avatar` and `AvatarGroup` take the `<span>` props and `ref`; `AvatarGroup` takes one child or many.
+- A photo that fails to load falls back to the initials. Photos load lazily, with `width` / `height` set.
+- `size` on `AvatarGroup` is the size of the whole row; give photos inside the same `size` so `width` / `height` match.
+- `Avatar` and `AvatarGroup` take the `<span>` props and `ref`.
 
 Install: `npx shadcn add @vui/avatar`. See [React](/en/react/).
 

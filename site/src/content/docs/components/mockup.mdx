@@ -54,13 +54,13 @@ Số dòng cũng là một tiền tố:
 
 ## Hướng dẫn
 
-- Thanh trên cùng là trang trí: luôn kèm `aria-hidden="true"`. Tiêu đề hay địa chỉ cần cho người đọc thì viết thêm ở phần chữ quanh khung.
-- Nội dung trong `vui-mockup-body` là nội dung thật: chữ đọc được, ảnh có `alt`. Khung không tự thêm lề: đặt `padding` theo nội dung của bạn.
-- Khối mã: thân là `<pre class="vui-mockup-body" tabindex="0" role="group" aria-label="…">` chứa `<code>`. `tabindex="0"` để bàn phím cuộn ngang được khi dòng dài; `aria-label` cho biết khối đó là gì.
-- Mỗi dòng là một `vui-mockup-line`. Tiền tố (`$`, `>`, số dòng) ghi ở `data-prefix`: nó không bị chép theo khi người dùng sao chép lệnh.
-- `data-highlight` chỉ là dấu nhìn bằng mắt: nói rõ trong phần chữ dòng nào đáng chú ý.
-- Khối mã không tô màu cú pháp; cần thì bọc từng phần bằng `<span>` với màu của bạn.
-- Điện thoại rộng 280px, tỉ lệ 9:19; nội dung dài thì cuộn bên trong.
+- **Thanh trên cùng**: là trang trí, luôn có `aria-hidden="true"`. Tiêu đề hay địa chỉ cần cho người đọc thì viết thêm ở phần chữ quanh khung.
+- **Nội dung** trong `vui-mockup-body`: là nội dung thật, chữ đọc được, ảnh có `alt`. Khung không có lề, tự đặt `padding`.
+- **Khối mã**: thân là `<pre class="vui-mockup-body" tabindex="0" role="group" aria-label="…">` chứa `<code>`. `tabindex="0"` để cuộn ngang được bằng bàn phím; `aria-label` cho biết khối đó là gì.
+- **Dòng mã**: mỗi dòng là một `vui-mockup-line`. Tiền tố (`$`, `>`, số dòng) ghi ở `data-prefix`, không bị chép theo khi sao chép lệnh.
+- **Đánh dấu dòng**: `data-highlight` chỉ thấy bằng mắt, nên nói rõ trong phần chữ dòng nào đáng chú ý.
+- **Màu cú pháp**: không có sẵn; cần thì bọc từng phần bằng `<span>` với màu của bạn.
+- **Điện thoại**: rộng 280px, tỉ lệ 9:19; nội dung dài thì cuộn bên trong.
 
 ## React
 
@@ -77,7 +77,8 @@ import { MockupBrowser, MockupCode, MockupLine, MockupPhone, MockupWindow } from
 <MockupPhone>…</MockupPhone>
 ```
 
-`MockupCode`: `title` (bỏ trống thì không có thanh), `label` (tên cho trình đọc màn hình, mặc định "Mã nguồn", trong [`VuiProvider`](/react/#ngôn-ngữ) tiếng Anh là "Source code"). `MockupLine`: `prefix`, `highlight`.
+- `MockupCode`: `title` (bỏ trống thì không có thanh), `label` (tên cho trình đọc màn hình, mặc định "Mã nguồn", trong [`VuiProvider`](/react/#ngôn-ngữ) tiếng Anh là "Source code").
+- `MockupLine`: `prefix`, `highlight`.
 
 Cài: `npx shadcn add @vui/mockup`. Xem [React](/react/).
 

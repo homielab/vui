@@ -15,12 +15,18 @@ Thông báo nằm lại trên trang: thông tin, thành công, cảnh báo, lỗ
 
 ## Hướng dẫn
 
-- `data-tone`: `info` (mặc định), `success`, `accent` (cảnh báo), `danger`. Không có giá trị `warning`.
-- Bốn sắc thái, mỗi sắc có icon riêng: không bao giờ chỉ dựa vào màu. Icon không có chữ, nên tiêu đề bắt đầu bằng chữ ẩn `vui-sr-only` ("Lỗi: ", "Cảnh báo: "…); React tự thêm, đổi bằng `toneLabel`.
-- Alert hiện ra khi trang đang mở (sau khi lưu, khi lỗi) mới cần role: `danger` dùng `role="alert"` để trình đọc màn hình báo ngay, các sắc khác dùng `role="status"` (React: `live`). Alert có sẵn lúc tải trang thì không đặt role: nó không được đọc mà chỉ làm nhiễu.
-- Tiêu đề nói chuyện gì xảy ra, câu sau nói người dùng làm gì. Lỗi không xin lỗi, không mơ hồ.
-- Thông báo tạm thời, tự biến mất: dùng Toast.
-- Hình dáng: góc bo đều (`--vui-radius-md`).
+| `data-tone` | Dùng cho |
+| --- | --- |
+| `info` | Thông tin (mặc định) |
+| `success` | Thành công |
+| `accent` | Cảnh báo (không có giá trị `warning`) |
+| `danger` | Lỗi |
+
+- **Nội dung**: tiêu đề nói chuyện gì xảy ra, câu sau nói người dùng làm gì. Lỗi không xin lỗi, không mơ hồ.
+- **Chữ thay icon**: tiêu đề bắt đầu bằng chữ ẩn `vui-sr-only` ("Lỗi: ", "Cảnh báo: "…), vì trình đọc màn hình không đọc icon. React tự thêm.
+- **Hiện ra khi trang đang mở** (sau khi lưu, khi lỗi): `danger` dùng `role="alert"`, các sắc thái khác dùng `role="status"` (React: `live`).
+- **Có sẵn lúc tải trang**: không đặt role.
+- **Thông báo tự biến mất**: dùng Toast.
 
 ## React
 
@@ -32,8 +38,8 @@ import { Alert } from '@/components/ui/alert'
 </Alert>
 ```
 
-- `tone`: `info` (mặc định), `success`, `accent`, `danger`. Tone cảnh báo tên là `accent` (màu vàng của bảng màu), không phải `warning`.
-- Alert không có chữ sẵn nên không có nhãn cần đổi: tiêu đề và nội dung do bạn viết.
+- `tone`: cùng giá trị với `data-tone`.
+- `toneLabel`: đổi chữ ẩn trước tiêu đề, mặc định tiếng Việt ("Lỗi"), tiếng Anh trong [`VuiProvider`](/react/#ngôn-ngữ) ("Error").
 
 Cài: `npx shadcn add @vui/alert`. Xem [React](/react/).
 

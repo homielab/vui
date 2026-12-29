@@ -10,21 +10,23 @@ import AddressSelectDemo from '../../../../demos/en/address-select.tsx'
 import { addressScriptEn } from '../../../../address-example.ts'
 import { PROVINCES, sortByName } from '@/registry/vui/lib/vn-address'
 
-On the morning of 1 July 2025 Vietnam's administrative map changed overnight. Under Resolution 202/2025/QH15 the 63 provinces and cities became 34 (28 provinces, 6 cities). The Constitution, amended by Resolution 203/2025/QH15, did away with the district level: its 696 districts and towns stopped working. Under resolutions of the National Assembly Standing Committee, 10,035 communes, wards and townships were rearranged into 3,321 units: 2,621 communes (*xã*), 687 wards (*phường*) and 13 special zones (*đặc khu*) such as Côn Đảo, Phú Quốc, Hoàng Sa and Trường Sa. An address went from three levels to two: a province, then a commune.
+On 1 July 2025 Vietnam's administrative map changed overnight. The 63 provinces and cities became 34 (28 provinces, 6 cities) under Resolution 202/2025/QH15. The district level, 696 units, was removed by Resolution 203/2025/QH15, which amended the Constitution. 10,035 communes, wards and townships were rearranged into 3,321 units: 2,621 communes (*xã*), 687 wards (*phường*) and 13 special zones (*đặc khu*) such as Côn Đảo, Phú Quốc, Hoàng Sa and Trường Sa.
 
-That same morning every address form with three fields, "Province → District → Ward", became wrong: Bình Dương and Bà Rịa - Vũng Tàu were gone from the list of provinces (both joined Ho Chi Minh City), and the district field had nothing left to offer. Address select is the address form written for the new map: two linked fields, a province or city first, then the wards, communes and special zones of that place. Names and codes come from the list of the National Statistics Office and ship with the library; no service is called. The component has no artefact of its own: the two fields are two [Combobox](/en/components/combobox/) fields, their heavier bottom beam comes from the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape), and both sit in one [Fieldset](/en/components/fieldset/).
+Address forms with three fields, "Province → District → Ward", are therefore out of date. Address select has two linked fields: choose a province or city, then a ward, commune or special zone of that place. Names and codes come from the list of the National Statistics Office and ship with the library; no service is called. The component has no artefact of its own: it is two [Combobox](/en/components/combobox/) fields, with the bottom beam of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape), in one [Fieldset](/en/components/fieldset/).
 
 <ReactDemo name="address-select">
   <AddressSelectDemo client:visible />
 </ReactDemo>
 
-- Typing without marks ("ha noi"), initials ("hcm", "hn", "tphcm", "brvt") or the name of a province that was merged in ("binh duong", "sai gon") all find the new province.
-- The wards are fetched only once a province is chosen, one file per province (Hà Nội: 126 units, about 5 KB): a page never downloads all 3,321 rows.
-- Changing the province clears the chosen ward. If the list fails to load, the ward field shows an error with a "Try again" button.
+- **Search**: typing without marks ("ha noi"), initials ("hcm", "hn", "tphcm", "brvt") or the name of a province that was merged in ("binh duong", "sai gon") finds the new province.
+- **Loading**: wards are fetched only once a province is chosen, one file per province (about 5 KB for Hà Nội). If that fails, the ward field shows an error with a "Try again" button.
+- **Changing the province**: clears the chosen ward.
 
 ## Plain HTML
 
-Two `<select>` elements in a `<fieldset>`, and a short script that fills the wards when the province changes. The data is static JSON: download [`/address/provinces.json`](/address/provinces.json) and the 34 files `/address/<province code>.json` (for example [`/address/01.json`](/address/01.json)) and serve them from your own site; do not point at this one. A browser's `<select>` cannot search without marks; use the React version when people need to type to find.
+Two `<select>` elements in a `<fieldset>`, and a short script that fills the wards when the province changes. A browser's `<select>` cannot search without marks; use the React version when people need to type to find.
+
+The data is static JSON: [`/address/provinces.json`](/address/provinces.json) and the 34 files `/address/<province code>.json` (for example [`/address/01.json`](/address/01.json)). Download them and serve them from your own site; do not point at this one.
 
 export const options = sortByName(PROVINCES)
   .map((province) => `<option value="${province.code}">${province.name}</option>`)
@@ -91,18 +93,19 @@ The error of one field stays with that field: `data-invalid` on `.vui-field`, `a
 
 ## Guidelines
 
-- Each field has its own label; the `<legend>` says which address this is ("Home address", "Delivery address"). House number and street are a separate [Input](/en/components/input/), placed after these two.
-- The ward field is disabled until a province is chosen, and the line under it says why ("Choose a province or city first."); that line is the field's description (`aria-describedby`).
-- Send the **codes** to the server (province: 2 digits, `01`, `79`; ward: 5 digits, `00004`) and store the names next to them for printing. A name may change at the next rearrangement; the code is what other systems share. The server must still check that the ward belongs to the province.
-- Old three-level addresses already stored: keep the text as typed. Do not convert them to a new commune yourself, because one old commune may have been split between several new ones; let people choose again when they update.
-- Province codes here are not the 3-digit province codes inside a citizen ID number ([ID input](/en/components/id-input/)): an ID keeps the code of one of the 63 old provinces.
+- **Labels**: each field has its own; the `<legend>` says which address this is ("Home address", "Delivery address").
+- **House number and street**: use a separate [Input](/en/components/input/), placed after these two fields.
+- **No province yet**: the ward field is disabled, and the line under it says why ("Choose a province or city first."), joined to the field by `aria-describedby`.
+- **Store codes**: send the **codes** to the server (province: 2 digits, `01`, `79`; ward: 5 digits, `00004`) and keep the names next to them for printing, because a name may change at the next rearrangement. The server must still check that the ward belongs to the province.
+- **Old three-level addresses**: keep the text as typed. Do not convert them yourself, because one old commune may have been split between several new ones; let people choose again when they update.
+- **Citizen ID numbers**: province codes here are not the 3-digit codes inside an ID number ([ID input](/en/components/id-input/)), which keeps the codes of the 63 old provinces.
 
 ## Data
 
-- **Source:** the conversion table of new and old administrative units ("Bảng chuyển đổi ĐVHC mới - cũ") of the National Statistics Office (Cục Thống kê, Ministry of Finance), at [danhmuchanhchinh.nso.gov.vn](https://danhmuchanhchinh.nso.gov.vn/). Codes follow the national list of administrative units and codes (Decision 19/2025/QĐ-TTg); the provinces follow Resolution 202/2025/QH15, the communes the 2025 resolutions of the National Assembly Standing Committee on commune-level units.
-- **Data date:** the Office's file updated on 23 October 2025, fetched on 21 December 2026. All 34 provinces and cities and 3,321 wards, communes and special zones; a test counts them on every run.
-- **Licence:** the list of administrative units is an administrative document of the State and is not covered by copyright (Article 15 of Vietnam's Law on Intellectual Property). The data files in vui are under vui's MIT licence.
-- **Updating:** after a new rearrangement, download the Office's new table and run `python3 scripts/tools/vn-address.py <file.xlsx>` in the vui repo; the script uses only the standard library and rewrites `vn-provinces.ts` and the 34 files `vn-wards-<province code>.ts`.
+- **Source:** the conversion table of new and old administrative units ("Bảng chuyển đổi ĐVHC mới - cũ") of the National Statistics Office (Cục Thống kê, Ministry of Finance), at [danhmuchanhchinh.nso.gov.vn](https://danhmuchanhchinh.nso.gov.vn/). Codes follow Decision 19/2025/QĐ-TTg; provinces follow Resolution 202/2025/QH15; communes follow the 2025 resolutions of the National Assembly Standing Committee.
+- **Data date:** the file updated on 23 October 2025, fetched on 21 December 2026.
+- **Licence:** the list of administrative units is an administrative document of the State and is not covered by copyright (Article 15 of Vietnam's Law on Intellectual Property). The data files in vui are under the MIT licence.
+- **Updating:** after a new rearrangement, download the Office's new table and run `python3 scripts/tools/vn-address.py <file.xlsx>` in the vui repo.
 
 ## React
 
@@ -113,16 +116,16 @@ import { AddressSelect } from '@/components/ui/address-select'
 <AddressSelect legend='Địa chỉ nhận hàng' value={address} onValueChange={setAddress} error={error} size='lg' />
 ```
 
-- `value` / `defaultValue`: `{ province, ward }`, two codes or `null`. `onValueChange(value, { province, ward })`: the second argument holds the province and ward themselves (`code`, `name`, `kind`).
-- `name='address'`: the form gets four fields, `address.province` and `address.ward` (codes) and `address.provinceName` and `address.wardName` (official names: "Thành phố Hà Nội", "Phường Ba Đình").
-- Keyboard and screen readers as in [Combobox](/en/components/combobox/): ↓ ↑ move through the list, Enter chooses, Esc closes. While the wards load, the list says so and it is read out.
-- `required` marks both fields; `error` is an error of the whole address (it replaces `hint` and is read out when it appears); `provinceError` and `wardError` belong to one field. `disabled` and `size='lg'` apply to both.
+- `value` / `defaultValue`: `{ province, ward }`, two codes or `null`. `onValueChange(value, { province, ward })`: the second argument holds the chosen province and ward (`code`, `name`, `kind`).
+- `name='address'`: the form gets `address.province` and `address.ward` (codes), and `address.provinceName` and `address.wardName` (official names: "Thành phố Hà Nội", "Phường Ba Đình").
+- `error` is for the whole address; it replaces `hint` and is read out when it appears. `provinceError` and `wardError` belong to one field. `required`, `disabled` and `size='lg'` apply to both fields.
 - `provinces`: limit the provinces offered, for example to where you deliver: `provinces={PROVINCES.filter((p) => ['01', '79'].includes(p.code))}`.
-- `labels={{ province, ward, provincePlaceholder, wardPlaceholder, provinceFirst, loading, empty, loadError, retry, clear, open }}` changes the words; they are Vietnamese by default, English under [`VuiProvider`](/en/react/#language) (as in the demo above).
+- `labels`: changes the words; Vietnamese by default, English under [`VuiProvider`](/en/react/#language).
+- **Keyboard**: as in [Combobox](/en/components/combobox/): ↓ ↑ move through the list, Enter chooses, Esc closes.
 
 ### Your own data
 
-By default the wards of a province come from a dynamic `import()` of that province's file. To take them from your API instead (your own list, only wards with a branch), pass a function as `loadWards`: it gets the province code and returns a `Promise` of `{ code, name, kind }` objects. If it throws, the ward field shows the error with "Try again", which calls it again.
+To take wards from your API (your own list, only wards with a branch), pass a function as `loadWards`: it gets the province code and returns a `Promise` of `{ code, name, kind }` objects. If it throws, the ward field shows an error; "Try again" calls the function again.
 
 ```tsx
 import { AddressSelect } from '@/components/ui/address-select'

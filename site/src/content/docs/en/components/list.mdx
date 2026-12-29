@@ -6,7 +6,7 @@ description: "Rows of people or things: an avatar or icon, a title and a subtitl
 import Preview from '../../../../components/Preview.astro'
 import PropsTable from '../../../../components/PropsTable.astro'
 
-List has no object of its own: like every other component it follows the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape). Its rows sit one under the other, parted by a thin line, like the courses of tiles on a communal house roof; the tray that holds them has eave corners. The row that is open carries a cinnabar beam at its start, like the beam under a raised control. This is a stylisation, not a copy of a real object.
+List has no object of its own: it follows the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape). Its rows are parted by a thin line, like the courses of tiles on the roof; the tray that holds them has eave corners; the row that is open carries a cinnabar beam at its start. This is a stylisation, not a copy of a real object.
 
 <Preview code={`<ul class="vui-list" aria-label="The fourth generation" style="max-inline-size: 26rem">
   <li class="vui-list-item">
@@ -28,7 +28,7 @@ List has no object of its own: like every other component it follows the [Mái �
 
 ### Rows you can open
 
-The whole row is one link (or one button): click anywhere on it, Tab moves from row to row.
+The whole row is one link or one button: click anywhere on it, Tab moves from row to row.
 
 <Preview code={`<ul class="vui-list" aria-label="Getting ready for Tết" style="max-inline-size: 26rem">
   <li><a class="vui-list-item" href="#" aria-current="page">
@@ -62,13 +62,16 @@ The whole row is one link (or one button): click anywhere on it, Tab moves from 
 
 ## Guidelines
 
-- `<ul class="vui-list">`, or `<ol>` when the order means something (a ranking, turns). Name it with `aria-label` when the page has more than one list.
-- Each row is `<li class="vui-list-item">` with `vui-list-start` (avatar, icon), `vui-list-body` holding `vui-list-title` and `vui-list-subtitle`, and `vui-list-end` (a value, a button).
-- A whole row you can open: `<li><a class="vui-list-item" href="…">` or `<li><button class="vui-list-item" type="button">`. Such a row must not hold another link or button; a row that needs its own button at the end stays a plain row.
-- The row of the page you're on: `aria-current="page"` on the row (a link, a button or a plain `<li>`) adds the cinnabar beam at its start and a bold title.
-- A link that can't be opened yet: no `href`, with `role="link" aria-disabled="true"` (muted text, no click, out of the Tab order). A button takes `disabled`.
-- `<svg class="vui-list-chevron" aria-hidden="true">` at the end of a row that leads to another page; it flips in right-to-left pages.
-- `data-variant="plain"`: no tray, only the rows and their dividers, for a list that already sits in a Card.
+- **Element**: `<ul class="vui-list">`, or `<ol>` when the order means something (a ranking, turns). Name it with `aria-label` when the page has more than one list.
+- **Each row**: `<li class="vui-list-item">` with three parts:
+  - `vui-list-start`: an avatar, an icon.
+  - `vui-list-body`: holds `vui-list-title` and `vui-list-subtitle`.
+  - `vui-list-end`: a value, a button.
+- **Rows you can open**: `<li><a class="vui-list-item" href="…">` or `<li><button class="vui-list-item" type="button">`. Such a row must not hold another link or button; a row that needs its own button at the end stays a plain row.
+- **Open page**: set `aria-current="page"` on the row (a link, a button or a plain `<li>`).
+- **Off**: a button takes `disabled`. For a link, drop the `href` and add `role="link" aria-disabled="true"`.
+- **Chevron**: `<svg class="vui-list-chevron" aria-hidden="true">` at the end of a row that leads to another page; it flips in right-to-left pages.
+- **In a Card**: `data-variant="plain"` drops the tray and leaves only the rows and their dividers.
 
 ## React
 
@@ -82,8 +85,8 @@ import { List, ListItem } from '@/components/ui/list'
 </List>
 ```
 
-- `List`: `ordered` (an `<ol>`), `variant` `'tray'` (default) or `'plain'`; other props go on the list element.
-- `ListItem`: `title`, `subtitle`, `start`, `end`, `current`, `chevron` (the arrow after a row that leads to another page). With `href` the row is a link, with `onClick` a button. `disabled`: a button is disabled; a link loses its `href`, carries `aria-disabled` and takes no clicks. Your router's link goes in `render`: `<ListItem render={<NextLink href='/an' />} title='An' />`.
+- `ListItem`: with `href` the row is a link, with `onClick` a button.
+- Your router's link goes in `render`: `<ListItem render={<NextLink href='/an' />} title='An' />`.
 
 Install: `npx shadcn add @vui/list`. See [React](/en/react/).
 

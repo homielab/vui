@@ -24,12 +24,18 @@ Công việc đã xong bao nhiêu: tải ảnh lên, nhập dữ liệu, các b�
 
 ## Hướng dẫn
 
-- Biết tổng khối lượng thì cho giá trị; chưa biết thì bỏ `value` để thanh chạy.
-- Hiện con số người dùng hiểu (12 / 40 ảnh) thay vì chỉ phần trăm, và đặt chữ đó vào `aria-valuetext` để trình đọc màn hình đọc giống vậy (React tự làm).
-- Khi người dùng chọn giảm chuyển động, thanh chưa biết giá trị không chạy mà nhạt màu cả thanh.
-- `data-tone`: mặc định đỏ son; `success` khi xong, `info`, `accent` (cảnh báo: sắp đầy) và `danger` (lỗi, vượt giới hạn). Luôn nói bằng chữ nữa, không chỉ bằng màu.
-- Dưới khoảng 2 giây thì không cần thanh tiến độ.
-- Hình dáng: hàng ngói: phần đã đầy có vạch ngói vảy cá, góc bo nhỏ (`--vui-radius-sm`); cao 14px.
+| `data-tone` | Dùng cho |
+| --- | --- |
+| không ghi | Đang làm (đỏ son) |
+| `success` | Đã xong |
+| `info` | Thông tin |
+| `accent` | Cảnh báo: sắp đầy |
+| `danger` | Lỗi, vượt giới hạn |
+
+- **Màu**: luôn nói bằng chữ nữa, không chỉ bằng màu.
+- **Giá trị**: biết tổng khối lượng thì đặt `value`; chưa biết thì bỏ `value`, thanh sẽ chạy liên tục (khi giảm chuyển động thì cả thanh nhạt màu, không chạy).
+- **Con số**: hiện số người dùng hiểu (12 / 40 ảnh) thay vì chỉ phần trăm, và đặt chữ đó vào `aria-valuetext` (React tự làm).
+- **Việc ngắn**: dưới khoảng 2 giây thì không cần thanh tiến trình.
 
 ## React
 
@@ -40,7 +46,9 @@ import { Progress } from '@/components/ui/progress'
 <Progress label='Đang đọc tệp GEDCOM' />
 ```
 
-- `tone`: `primary` (mặc định), `success`, `info`, `accent`, `danger`. `format` viết giá trị; `wrapProps` là props của khối bọc.
+- `tone`: `primary` (mặc định), `success`, `info`, `accent`, `danger`.
+- `format`: hàm viết giá trị.
+- `wrapProps`: props của khối bọc.
 
 Cài: `npx shadcn add @vui/progress`. Xem [React](/react/).
 

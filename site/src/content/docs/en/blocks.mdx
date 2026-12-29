@@ -9,18 +9,23 @@ import { lotusSvg } from '../../../../../src/lotus/lotus.mjs'
 export const lotus = lotusSvg({ ink: 'currentColor', ground: 'var(--vui-lotus-ground)', detail: 'icon', attrs: ' class="vui-lotus" aria-hidden="true"' })
 export const lotusFull = lotusSvg({ ink: 'currentColor', ground: 'var(--vui-lotus-ground)', attrs: ' class="vui-lotus" aria-hidden="true" style="display:block"' })
 
-Three screens and two parts of a page (Hero, Footer) built from the components: copy one, change the content, and it runs. Each comes as plain HTML and as a React block from the registry. The sample text is Vietnamese, as in the React blocks; replace it with your own. Screens for the inside of an app (an overview, a frame with a sidebar, a data table) are in [App screens](/en/app-screens/). The middle of a landing page (features, pricing, testimonials, a call to act) and a whole page are in [Landing page](/en/landing/).
+Three screens (sign in, settings, a list) and two parts of a page (Hero, Footer) to copy and fill with your content. Each comes as plain HTML and as a React block. The sample text is Vietnamese.
+
+| You need | See |
+| --- | --- |
+| An overview, a frame with a sidebar, a data table | [App screens](/en/app-screens/) |
+| Features, pricing, testimonials, a call to act, a whole landing page | [Landing page](/en/landing/) |
 
 ## How to use them
 
-- No CSS or tokens of their own: the layout is a few `style` lines on tokens (`--vui-space-*`, `--vui-font-*`), so it moves to Tailwind or your own CSS as is.
-- One primary button per screen and at most one large accent (the lotus).
-- The lotus in HTML: inline the package's `dist/lotus-icon.svg` (as in [Lotus](/en/components/lotus/)); on a card, set `--vui-lotus-ground: var(--vui-color-bg-raised)`. React uses `<Lotus simple />`.
-- The React blocks install into `components/` and bring the components they use.
+- **CSS**: none of their own. The layout is a few `style` lines on tokens (`--vui-space-*`, `--vui-font-*`), which you can move to Tailwind or your own CSS.
+- **Accent**: one primary button per screen and at most one lotus.
+- **Lotus**: in HTML, inline the package's `dist/lotus-icon.svg` (as in [Lotus](/en/components/lotus/)); on a card, set `--vui-lotus-ground: var(--vui-color-bg-raised)`. In React, use `<Lotus simple />`.
+- **React**: a block installs into `components/`, with the components it uses.
 
 ## Sign in
 
-Card, Input, Checkbox, Button and one lotus. Both fields carry `autocomplete` so browsers can fill them; Tab goes username, password, remember me, sign in, forgot password.
+Made of Card, Input, Checkbox, Button and one lotus. Keep `autocomplete` on both fields so browsers can fill them.
 
 <Preview wide stack code={`<article class="vui-card" style="width:100%;max-width:400px;margin-inline:auto">
   <div class="vui-card-body">
@@ -78,7 +83,7 @@ Install: `npx shadcn add @vui/sign-in`. See [React](/en/react/).
 
 ## Account settings
 
-Alert, Fieldset, Input, Select, Switch and Button. The switches here are saved with the form on "Lưu thay đổi" (Save changes); to apply one at once, save it in `onCheckedChange`.
+Made of Alert, Fieldset, Input, Select, Switch and Button. The switches are saved with the form on "Lưu thay đổi" (Save changes); to apply one at once, save it in `onCheckedChange`.
 
 <Preview wide stack code={`<form method="post" style="display:grid;gap:var(--vui-space-5);width:100%;max-width:560px">
   <h2 style="margin:0;font-family:var(--vui-font-family-display);font-size:var(--vui-font-size-title);line-height:var(--vui-font-line-height-tight)">Cài đặt tài khoản</h2>
@@ -135,7 +140,10 @@ Install: `npx shadcn add @vui/account-settings`. See [React](/en/react/).
 
 ## List
 
-Table, Tag, DropdownMenu, Pagination; with nobody yet, an EmptyState takes the table's place. Each row's actions button has its own name ("Thao tác cho Vạn Văn Minh", Actions for …); "Xoá khỏi cây" (Remove from the tree) should open a confirming Dialog.
+Made of Table, Tag, DropdownMenu and Pagination; when the list is empty, an EmptyState takes the table's place.
+
+- **Actions button**: each row's needs its own name, such as "Thao tác cho Vạn Văn Minh" (Actions for …).
+- **Delete**: "Xoá khỏi cây" (Remove from the tree) should open a confirming Dialog.
 
 <Preview wide stack code={`<section aria-labelledby="ml-title" style="display:grid;gap:var(--vui-space-4);width:100%">
   <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--vui-space-3)">
@@ -240,7 +248,11 @@ Install: `npx shadcn add @vui/member-list`. See [React](/en/react/).
 
 ## Hero
 
-The opening of a landing page: a title, a line of text, one primary and one secondary button. The lotus is the only accent: large, bleeding off the end edge; on a narrow screen it moves under the words, never behind them. The two buttons are links with Button's classes (`<a class="vui-btn …">`) because they go to another page. In a real page the title is an `<h1>`.
+The opening of a landing page: a title, a line of text, one primary and one secondary button.
+
+- **Lotus**: the only accent, large and bleeding off the end edge. On a narrow screen it moves under the words, never behind them.
+- **Buttons**: links with Button's classes (`<a class="vui-btn …">`), because they go to another page.
+- **Title**: an `<h1>` in a real page.
 
 <Preview wide stack code={`<section aria-labelledby="hero-title" style="position:relative;overflow:hidden;box-sizing:border-box;width:100%;padding:var(--vui-space-7) var(--vui-space-5);border:1px solid var(--vui-color-border-default);border-radius:var(--vui-mai-radius-lg);background:var(--vui-color-bg-raised);--vui-lotus-ground:var(--vui-color-bg-raised)">
   <div style="position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:var(--vui-space-6)">
@@ -268,7 +280,8 @@ The opening of a landing page: a title, a line of text, one primary and one seco
   </div>
 </section>`} />
 
-With a motif behind the words: a [Motif](/en/components/motif/) at `data-strength="quiet"` over the whole block (needs `patterns.css`). For a photo, put it in place of the lotus, cut to eave corners with [Mask](/en/components/mask/); with a photo, drop the lotus: one accent per screen.
+- **Motif behind the words**: lay a [Motif](/en/components/motif/) at `data-strength="quiet"` over the whole block (needs `patterns.css`).
+- **Photo**: put it in place of the lotus, cut to eave corners with [Mask](/en/components/mask/). With a photo, drop the lotus.
 
 <Preview wide stack code={`<section aria-labelledby="hero-motif-title" style="position:relative;overflow:hidden;box-sizing:border-box;width:100%;padding:var(--vui-space-7) var(--vui-space-5);border:1px solid var(--vui-color-border-default);border-radius:var(--vui-mai-radius-lg);background:var(--vui-color-bg-raised);--vui-lotus-ground:var(--vui-color-bg-raised)">
   <div class="vui-motif vui-motif-song-nuoc" data-strength="quiet" aria-hidden="true" style="position:absolute;inset:0"></div>
@@ -312,13 +325,25 @@ import { Hero } from '@/components/hero'
 />
 ```
 
-- `title`, `description`, `primary` and `secondary` (`{ label, href }`), `motif` (a motif name), `media` (in place of the lotus), `headingLevel` (1 by default, or 2); other props go to the `<section>`.
+| Prop | Meaning |
+| --- | --- |
+| `title`, `description` | The title and the line of text |
+| `primary`, `secondary` | The two buttons: `{ label, href }` |
+| `motif` | The name of the motif behind |
+| `media` | What takes the place of the lotus |
+| `headingLevel` | `1` (the default) or `2` |
+
+Other props go to the `<section>`.
 
 Install: `npx shadcn add @vui/hero`. See [React](/en/react/).
 
 ## Footer
 
-The end of a page. A piece of calligraphy ends with the lạc khoản: the writer's name and a cinnabar seal; so does the page, its name next to the [seal](/en/components/seal/). Beside it, columns of links in one `<nav aria-label="Chân trang">` (each column's title names its list), and the copyright line last. The links have the [Link](/en/components/link/) look: always underlined. The seal is `aria-hidden` here because the name stands right next to it. The columns wrap when narrow.
+A piece of calligraphy ends with the lạc khoản: the writer's name and a cinnabar seal. So does the page: its name stands next to the [seal](/en/components/seal/), with columns of links beside it and the copyright line last.
+
+- **Navigation**: the columns sit in one `<nav aria-label="Chân trang">`; each column's title names its list.
+- **Links**: they have the [Link](/en/components/link/) look, always underlined.
+- **Seal**: set `aria-hidden`, because the name stands right next to it.
 
 <Preview wide stack code={`<footer style="display:grid;gap:var(--vui-space-6);box-sizing:border-box;width:100%;padding:var(--vui-space-6) var(--vui-space-5);border-block-start:1px solid var(--vui-color-border-default)">
   <div style="display:flex;flex-wrap:wrap;gap:var(--vui-space-6) var(--vui-space-7)">
@@ -379,6 +404,15 @@ import { Footer } from '@/components/footer'
 />
 ```
 
-- `name`, `seal` (one or two short lines), `tagline`, `groups` (`{ title, links }`, each link `{ label, href }` or `render` for your router's link), `copyright`, `legal` (the links on the copyright line), `label` (the name of the `<nav>`, "Chân trang" by default); other props go to the `<footer>`.
+| Prop | Meaning |
+| --- | --- |
+| `name`, `tagline` | The site's name and the line under it |
+| `seal` | The text in the seal, one or two short lines |
+| `groups` | The columns: `{ title, links }`; each link is `{ label, href }`, or has `render` for your router's link |
+| `copyright` | The copyright line |
+| `legal` | The links on the copyright line |
+| `label` | The name of the `<nav>`, "Chân trang" by default |
+
+Other props go to the `<footer>`.
 
 Install: `npx shadcn add @vui/footer`. See [React](/en/react/).

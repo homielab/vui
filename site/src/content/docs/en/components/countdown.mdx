@@ -7,7 +7,7 @@ import OriginPhoto from '../../../../components/OriginPhoto.astro'
 import Preview from '../../../../components/Preview.astro'
 import PropsTable from '../../../../components/PropsTable.astro'
 
-A Vietnamese tear-off wall calendar (lịch bloc) loses one sheet a day; at the end of the year, many households count the sheets left until Tết. Countdown sets its numbers like those sheets: one sheet per unit, a cinnabar band across the top like the stapled binding, and when a number changes the new one comes down like the next sheet coming into view. The stylised part: a lịch bloc counts only days; hours, minutes and seconds are added.
+A Vietnamese tear-off wall calendar (lịch bloc) loses one sheet a day; at the end of the year, many households count the sheets left until Tết. Countdown sets its numbers like those sheets: one sheet per unit, a cinnabar band across the top like the binding, and when a number changes the new one comes down like the next sheet coming into view. The stylised part: a lịch bloc counts only days; hours, minutes and seconds are added.
 
 <OriginPhoto
   src='/origins/lich-bloc.webp'
@@ -55,11 +55,11 @@ export const tick = `for (const timer of document.querySelectorAll('.vui-countdo
 
 ## Guidelines
 
-- `<div class="vui-countdown" role="timer" aria-label="…">`, each unit a `vui-countdown-unit` holding `vui-countdown-value` and `vui-countdown-label`. The label says what it counts down to ("Time left until Lunar New Year's Eve").
-- `role="timer"` is not read out each time the number changes (it implies `aria-live="off"`); don't add `aria-live`. People read it when they want. For moments that matter (5 minutes left, time is up), tell them separately with a [Toast](/en/components/toast/).
-- The script updates the numbers; replace the number element with a new copy so the sheet turns again. With reduced motion, numbers change in place without sliding.
-- The first unit holds everything larger: drop "days" and hours can pass 24. Later units have two digits; digits share one width (`tabular-nums`), so the row does not jump.
-- `data-variant="inline"` sets it in a sentence, without sheets.
+- **Structure**: `<div class="vui-countdown" role="timer" aria-label="…">`, each unit a `vui-countdown-unit` holding `vui-countdown-value` and `vui-countdown-label`. The `aria-label` says what it counts down to ("Time left until Lunar New Year's Eve").
+- **Screen readers**: don't add `aria-live`, so the number is not read out every second. For moments that matter (5 minutes left, time is up), use a separate [Toast](/en/components/toast/).
+- **Script in plain HTML**: update a number by replacing its element with a new copy, so the sheet turns again. With reduced motion, numbers change in place.
+- **Units**: the first unit holds everything larger, so without "days" the hours can pass 24. Later units have two digits.
+- **In a sentence**: `data-variant="inline"`, without sheets.
 
 ## React
 
@@ -75,8 +75,10 @@ import { Countdown, useCountdown } from '@/components/ui/countdown'
 const { days, hours, minutes, seconds, done } = useCountdown(deadline)
 ```
 
-- `to` (a Date or milliseconds), `label`, `units` (all four by default), `labels` ("ngày", "giờ"… by default, "days", "hours"… under an English [`VuiProvider`](/en/react/#language)), `variant` (`'sheets'`, `'inline'`), `onDone`.
-- `useCountdown(to)` returns what is left, updates on each whole second and stops at 0; use it to draw your own.
+- `to`: a Date or milliseconds.
+- `units`: all four by default.
+- `labels`: changes the words "ngày", "giờ"…; under an English [`VuiProvider`](/en/react/#language) the default is "days", "hours"…
+- `useCountdown(to)`: returns what is left, updates every second and stops at 0; use it to draw your own.
 
 Install: `npx shadcn add @vui/countdown`. See [React](/en/react/).
 

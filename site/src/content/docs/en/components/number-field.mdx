@@ -6,7 +6,7 @@ description: "A number input with a button to lower it and one to raise it, in o
 import Preview from '../../../../components/Preview.astro'
 import PropsTable from '../../../../components/PropsTable.astro'
 
-Number field has no object of its own: its frame is the frame of [Input](/en/components/input/), with the heavier beam along the bottom edge of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape) shape; the two buttons sit inside the frame, parted from the number by a thin line. Inside is a real `<input type="number">`, so the ↑ ↓ keys always change the number.
+Number field has no object of its own: the frame is the frame of [Input](/en/components/input/), with the heavier bottom beam of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape). The two buttons sit inside the frame, parted from the number by a thin line.
 
 export const wire = `for (const field of document.querySelectorAll('.vui-number:not([data-wired])')) {
   field.dataset.wired = ''
@@ -72,7 +72,7 @@ The example counts the tables (mâm) for the feast on the ancestors' day: six pe
 
 ### Large
 
-`data-size="lg"` on `.vui-number`: 48px tall, 17px text, 48px buttons, for touch screens.
+Set `data-size="lg"` on `.vui-number`: 48px tall, 17px text, 48px buttons, for touch screens.
 
 <Preview stack script={wire} code={`<div class="vui-field" style="width:100%;max-width:320px">
   <label class="vui-label" for="so-nguoi-lg">Guests</label>
@@ -85,11 +85,14 @@ The example counts the tables (mâm) for the feast on the ancestors' day: six pe
 
 ## Guidelines
 
-- For a number people nudge: tables, people, a quantity. Numbers that are not counted (a phone number, a birth year, a code) take [Input](/en/components/input/) with `inputmode="numeric"`; a rough pick within a range: [Slider](/en/components/slider/).
-- The two buttons are `hidden` in the markup; the script removes `hidden` when it runs, and then the browser's own arrows go. Without the script it is still the browser's number input, with no dead buttons.
-- The buttons have `tabindex="-1"`: the keyboard stops only at the number, and ↑ ↓ change it by `step`. Each button has an `aria-label` that says what it does ("Thêm một mâm", one more table).
-- Always a visible label; write the unit in it ("nghìn đồng", thousand đồng). Hint and error as on Input: `aria-describedby`, `aria-invalid="true"` on the input, `data-invalid` on `.vui-field`.
-- `<input type="number">` shows numbers the browser's way and without thousands separators. For `1.250.000` use the React component.
+- **When to use**: a number people nudge, such as tables, people or a quantity.
+- **When not to**: numbers that are not counted (a phone number, a birth year, a code) take [Input](/en/components/input/) with `inputmode="numeric"`; a rough pick within a range takes [Slider](/en/components/slider/).
+- **Script**: keep the two buttons `hidden` in the markup; the script removes `hidden` when it runs. Without it the field is still the browser's number input.
+- **Keyboard**: the buttons have `tabindex="-1"`, so Tab stops only at the number; ↑ ↓ change it by `step`.
+- **Button names**: each button has an `aria-label` that says what it does ("Thêm một mâm", one more table).
+- **Label**: always visible, with the unit in it ("nghìn đồng", thousand đồng).
+- **Hint and error**: as on Input, with `aria-describedby` and `aria-invalid="true"` on the input, `data-invalid` on `.vui-field`.
+- **Thousands separators**: `<input type="number">` has none. For `1.250.000` use the React component.
 
 ## React
 
@@ -100,9 +103,11 @@ import { NumberField } from '@/components/ui/number-field'
 <NumberField label='Đóng góp quỹ họ' defaultValue={1250000} step={50000} min={0} format={{ style: 'currency', currency: 'VND' }} />
 ```
 
-- Built on Base UI's Number Field: holding a button repeats, ↑ ↓ step by `step`, Shift + ↑ ↓ by `largeStep` (10), Home / End go to `min` / `max`; the value never passes `min` / `max`.
-- Numbers are written for `locale`, `'vi-VN'` by default (`'en-US'` under an English [`VuiProvider`](/en/react/#language)): `1.250,5` (a dot between thousands, a comma for decimals). `format` takes `Intl.NumberFormat` options (currency, percent, unit).
-- `size='lg'` for the 48px field. `label`, `hint`, `error` as on Input; `value` / `defaultValue` / `onValueChange(value)` (a number, or `null` when empty); `labels={{ decrement, increment }}` rename the two buttons (Vietnamese by default, English under [`VuiProvider`](/en/react/#language)); `className` for the input, `fieldClassName` for the wrapper.
+- **Keyboard**: ↑ ↓ step by `step`, Shift + ↑ ↓ by `largeStep` (10), Home / End go to `min` / `max`. Holding a button repeats.
+- `locale`: `'vi-VN'` by default, written `1.250,5` (a dot between thousands, a comma for decimals); `'en-US'` under an English [`VuiProvider`](/en/react/#language).
+- `format`: `Intl.NumberFormat` options (currency, percent, unit).
+- `value` / `defaultValue` / `onValueChange(value)`: a number, or `null` when empty. The value never passes `min` / `max`.
+- `labels={{ decrement, increment }}`: names of the two buttons, by default in the language of `VuiProvider`.
 
 Install: `npx shadcn add @vui/number-field`. See [React](/en/react/).
 

@@ -5,21 +5,21 @@ description: "Move an admin app from shadcn/ui to @homielab/vui-admin page by pa
 
 import { Steps } from '@astrojs/starlight/components'
 
-For an admin app built with shadcn/ui on Radix that wants the frame, tables and components of [Vietnam UI Admin](/en/admin/). Both sets of components run side by side, so you can move one page at a time and release in between.
+For an admin app built with shadcn/ui on Radix. Both sets of components run side by side, so you can move one page at a time and release in between.
 
-You need React 19 and Tailwind CSS v4. To start a new app instead, copy the [Admin](/en/examples/#admin) starter project.
+Needs React 19 and Tailwind CSS v4. For a new app, copy the [Admin](/en/examples/#admin) starter project.
 
 ## Order of work
 
 <Steps>
 
-1. **Colours first.** Install the packages and change the main CSS file as [below](#css-while-both-are-in-use). Every shadcn page takes the Vietnam UI colours at once, with no change to its code.
+1. **Colours first.** Install the packages and change the [main CSS file](#css-while-both-are-in-use). Every shadcn page takes the Vietnam UI colours at once, with no change to its code.
 
-2. **The frame.** Replace the sidebar, the top bar, sign-in and the theme switch with `AdminProvider` and `AdminShell`. See [The frame, sign-in and data](#the-frame-sign-in-and-data).
+2. **The frame.** Replace the sidebar, the top bar, sign-in and the theme switch with `AdminProvider` and `AdminShell`: build the frame as on the [Admin](/en/admin/#config) page, then check [this table](#the-frame-sign-in-and-data).
 
-3. **Page by page.** Swap the components with the [table](#which-component-replaces-which), lists and forms first.
+3. **Page by page.** Start with lists and forms. Look up [what replaces each component](#which-component-replaces-which), then change the places where [Radix and Base UI differ](#radix-and-base-ui).
 
-4. **Clean up.** When nothing imports `components/ui` any more, delete it, remove the old packages and [change the class names](#clean-up).
+4. **Clean up.** When nothing imports `components/ui` any more, [delete the old code and rename the classes](#clean-up).
 
 </Steps>
 
@@ -29,7 +29,11 @@ You need React 19 and Tailwind CSS v4. To start a new app instead, copy the [Adm
 npm install @homielab/vui-admin @homielab/vui-react @homielab/vui @homielab/vietnam-ui-sans @fontsource-variable/alegreya
 ```
 
-In the main CSS file, delete shadcn's `:root { … }` and `.dark { … }` colour blocks and keep its `@theme inline` block:
+In the main CSS file:
+
+- Delete shadcn's two colour blocks, `:root { … }` and `.dark { … }`.
+- Keep the `@theme inline` block.
+- Order the imports like this:
 
 ```css title="src/index.css"
 @layer theme, base, vui, components, utilities;
@@ -48,17 +52,17 @@ In the main CSS file, delete shadcn's `:root { … }` and `.dark { … }` colour
 }
 ```
 
-- Leave out `@homielab/vui/tailwind.css` for now. It and shadcn both define `accent`, with different meanings: a hover background in shadcn, gold in Vietnam UI.
-- Leave out `@homielab/vui-admin/styles.css` too: the lines above already load what it holds.
-- The theme now lives in `data-theme` on `<html>`. Remove `next-themes` or your own `ThemeProvider`, and put the script from [Light and dark](/en/theming/) in the `<head>`.
-- shadcn's destructive button needs a [small fix](/en/shadcn/#destructive-button-note) to be readable in the dark theme.
+- **Leave out `@homielab/vui/tailwind.css` for now**: it and shadcn both define `accent`, a hover background in shadcn but gold in Vietnam UI.
+- **Leave out `@homielab/vui-admin/styles.css`**: the lines above cover it.
+- **Light and dark**: the theme now lives in `data-theme` on `<html>`. Remove `next-themes` or your own `ThemeProvider`, and put the [no-flash script](/en/theming/#remember-the-choice-no-flash) in the `<head>`.
+- **Destructive button**: needs a [small fix](/en/shadcn/#destructive-button-note) to be readable in the dark theme.
 
 ## The frame, sign-in and data
 
 | In the shadcn app | With Vietnam UI Admin |
 | --- | --- |
-| `SidebarProvider`, `Sidebar`, `SidebarMenu`…, `SidebarInset`, `SidebarTrigger` | `menu` in the [config](/en/admin/#config) and `AdminShell`. Folding, the drawer on phones and the current item are built in |
-| The breadcrumb in the top bar | Built in; a page adds its own entry with [`useBreadcrumb`](/en/admin/#breadcrumb) |
+| `SidebarProvider`, `Sidebar`, `SidebarMenu`…, `SidebarInset`, `SidebarTrigger` | `AdminShell`, with `menu` in the [config](/en/admin/#config) |
+| The breadcrumb in the top bar | Built in; a page adds its own part with [`useBreadcrumb`](/en/admin/#breadcrumb) |
 | The theme switch, the user menu | Built in |
 | `CommandDialog` on Ctrl+K | The [quick search](/en/admin/#quick-search) and `commands` in the config |
 | The sign-in page, a guard around the routes | [`accessAuth`, `passwordAuth`](/en/admin/#signing-in) or an adapter of your own |
@@ -69,13 +73,13 @@ In the main CSS file, delete shadcn's `:root { … }` and `.dark { … }` colour
 | A `Sheet` with the details of a row | `RecordSheet` |
 | A `Badge` for a status | `StatusBadge` |
 | `<Toaster />` | Built in; call `toast` from `@homielab/vui-admin` |
-| `error`, `not found` pages | [`RouteErrorPage`, `NotFoundPage`](/en/admin/#error-not-found-and-offline-pages) |
+| Error and not-found pages | [`RouteErrorPage`, `NotFoundPage`](/en/admin/#error-not-found-and-offline-pages) |
 
-`DataTable` has no resizable, pinned or hidden columns and no virtual rows. A table that needs them can keep TanStack Table for the logic and draw with `Table` of `vui-react`.
+`DataTable` has no resizable, pinned or hidden columns and no virtual rows. For a table that needs them, keep TanStack Table for the logic and draw with `Table` of `vui-react`.
 
 ## Radix and Base UI
 
-Where a component needs behaviour, `vui-react` uses [Base UI](https://base-ui.com), and shadcn usually uses Radix. If your copy of shadcn/ui is the Base UI one, most of this section already holds.
+`vui-react` is built on [Base UI](https://base-ui.com), while shadcn usually uses Radix. If your copy of shadcn/ui is already on Base UI, you can skip most of this section.
 
 | Radix | Base UI |
 | --- | --- |
@@ -91,17 +95,17 @@ Where a component needs behaviour, `vui-react` uses [Base UI](https://base-ui.co
 | `data-[state=active]:` (tabs), `data-[state=on]:` (toggle) | `data-active:`, `data-pressed:` |
 | `--radix-…-trigger-width`, `--radix-…-content-available-height` | `--anchor-width`, `--available-height` |
 
-Menu items with a checkbox or a radio keep the menu open by default, unlike Radix; `closeOnClick` closes it.
+Menu items with a checkbox or a radio keep the menu open by default, unlike Radix. Add `closeOnClick` to close it.
 
 ## Which component replaces which
 
-Import from `@homielab/vui-react/<name>`. The page of each component lists all its props.
+Import from `@homielab/vui-react/<name>`, unless the table gives another path. Follow a component's link for all its props.
 
 ### Buttons and menus
 
 | shadcn/ui | vui-react | What changes |
 | --- | --- | --- |
-| `Button` | [`Button`](/en/components/button/) | `default` → `primary` (the default, one per screen), `outline` and `secondary` → `secondary`, `ghost` → `quiet`, `destructive` → `danger`, `link` → [`Link`](/en/components/link/). An icon goes in `icon`; `size='icon'` → `icon` and `aria-label` with no children. `loading` is built in. **`type` is `button` by default**: write `type='submit'` in forms |
+| `Button` | [`Button`](/en/components/button/) | **`type` is `button` by default**: write `type='submit'` in forms. Variants: see the table below. An icon goes in `icon`; `size='icon'` → `icon` and `aria-label` with no children. `loading` is built in |
 | `ButtonGroup` | [`Join`](/en/components/join/) | Add `role='group'` and `aria-label` |
 | `Toggle`, `ToggleGroup` | [`Toggle`, `ToggleGroup`](/en/components/toggle-group/) | `ToggleGroupItem` → `Toggle`. `type='multiple'` → `multiple`. The value is always an array, for a single choice too |
 | `DropdownMenu` | [`DropdownMenu`](/en/components/dropdown-menu/) | `DropdownMenuShortcut` → `shortcut`, an icon among the children → `icon`, `variant='destructive'` → `tone='danger'`. No submenus |
@@ -110,12 +114,22 @@ Import from `@homielab/vui-react/<name>`. The page of each component lists all i
 | `NavigationMenu` | [`Navbar`](/en/components/navbar/) and [`Megamenu`](/en/components/megamenu/) | Rebuild it from these parts |
 | `Command` | [`Command`](/en/components/command/) | An `items` array in place of `CommandGroup` and `CommandItem`. It is always a dialog |
 
+Variants of `Button`:
+
+| shadcn/ui | vui-react |
+| --- | --- |
+| `default` | `primary` (the default, one per screen) |
+| `outline`, `secondary` | `secondary` |
+| `ghost` | `quiet` |
+| `destructive` | `danger` |
+| `link` | The [`Link`](/en/components/link/) component |
+
 ### Dialogs and overlays
 
 | shadcn/ui | vui-react | What changes |
 | --- | --- | --- |
 | `Dialog` | [`Dialog`](/en/components/dialog/) | Drop `DialogHeader`; `DialogFooter` → `DialogActions` |
-| `AlertDialog` | [`AlertDialog`](/en/components/dialog/), from `/dialog` | `AlertDialogCancel` and `AlertDialogAction` → `<AlertDialogClose render={<Button variant='secondary'>Keep</Button>} />`; the action has `onClick` on its `Button`. The safe answer comes first |
+| `AlertDialog` | [`AlertDialog`](/en/components/dialog/), from `/dialog` | `AlertDialogCancel` → `<AlertDialogClose render={<Button variant='secondary'>Keep</Button>} />`, placed first. `AlertDialogAction` → a `Button` with `onClick` |
 | `Sheet` | [`Drawer`](/en/components/drawer/) | `side`: `right` → `end` (the default), `left` → `start`, `bottom`. There is no `top`. `SheetFooter` → `DrawerActions` |
 | `Drawer` (Vaul) | [`Drawer`](/en/components/drawer/) | `side='bottom'`. No swipe to close |
 | `Popover` | [`Popover`](/en/components/popover/) | `PopoverAnchor` → `anchor` on `PopoverContent` |
@@ -125,7 +139,7 @@ Import from `@homielab/vui-react/<name>`. The page of each component lists all i
 
 ### Forms
 
-Every field carries its own `label`, `hint` and `error`, so `Label`, `FormItem`, `FormMessage` and `Field` have nothing left to do.
+Every field has its own `label`, `hint` and `error`, so drop `Label`, `FormItem`, `FormMessage` and `Field`.
 
 | shadcn/ui | vui-react | What changes |
 | --- | --- | --- |
@@ -182,11 +196,14 @@ Every field carries its own `label`, `hint` and `error`, so `Label`, `FormItem`,
 | Radar, radial and stacked charts | Keep Recharts, with the colours `var(--vui-color-chart-1)` to `8` |
 | `Attachment`, `Marker`, `MessageScroller`, `Questionnaire`, `Trace` | Keep the shadcn component |
 
-Keeping a few shadcn components is fine: with `shadcn.css` they have the same colours. In that case, skip the CSS and class name steps of the clean-up.
+Keeping a few shadcn components is fine: `shadcn.css` gives them the same colours. In that case, skip steps 2 and 3 of the [clean-up](#clean-up).
 
 ## React Hook Form
 
-The form library and the validation rules stay. `Input`, `Textarea`, `Select`, `Checkbox` and `Switch` are native elements, so `register` is enough:
+The form library and the validation rules stay.
+
+- **Use `register`**: `Input`, `Textarea`, `Select`, `Checkbox`, `Switch`.
+- **Use `Controller`**: `Combobox`, `DatePicker`, `RadioGroup`, `NumberField`, `Slider`.
 
 ```tsx
 import { Button } from '@homielab/vui-react/button'
@@ -234,8 +251,6 @@ export function CustomerForm({ save }: { save: (values: Customer) => Promise<voi
 }
 ```
 
-`Combobox`, `DatePicker`, `RadioGroup`, `NumberField` and `Slider` need `Controller`, as above.
-
 ## Clean up
 
 When no page imports from `components/ui`:
@@ -261,8 +276,8 @@ When no page imports from `components/ui`:
    | `text-destructive` | `text-danger` |
    | `ring-ring` | `ring-focus` |
 
-   `bg-primary` and `text-primary` keep their names. Look for `bg-accent` with care: it still exists, and is now gold.
+   `bg-primary` and `text-primary` keep their names. Change every `bg-accent`: the class still exists, but is now gold.
 
-4. Open every page in the light and dark themes, and go through it once with the keyboard.
+4. Open every page in the light and dark themes, then try it with the keyboard.
 
 </Steps>

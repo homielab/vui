@@ -6,7 +6,7 @@ description: "A floating button in the corner of the screen for the main action,
 import Preview from '../../../../components/Preview.astro'
 import PropsTable from '../../../../components/PropsTable.astro'
 
-A piece of calligraphy, a royal decree or an ink painting has one spot of red: the **cinnabar seal** (con triện) stamped in the corner, where the writer signs. The FAB is that seal on a screen: a single cinnabar button in the bottom corner, for what people do most here. Where it departs: the button has the eave corners and the beam of a [Button](/en/components/button/), not the square of the [seal](/en/components/seal/), because it is pressed, not signed. Where the shapes come from: [The communal house roof becomes the component shape](/en/origins/#the-communal-house-roof-becomes-the-component-shape).
+A piece of calligraphy, a royal decree or an ink painting has one spot of red: the **cinnabar seal** (con triện) stamped in the corner, where the writer signs. The FAB is that seal on a screen: a single cinnabar button in the bottom corner, for what people do most here. The stylised part: the button has the eave corners and the beam of a [Button](/en/components/button/), not the square of the [seal](/en/components/seal/), because it is pressed, not signed. Where the shapes come from: [The communal house roof becomes the component shape](/en/origins/#the-communal-house-roof-becomes-the-component-shape).
 
 <Preview code={`<div style="max-inline-size:360px;margin-inline:auto;overflow:auto;border:1px solid var(--vui-color-border-default);background:var(--vui-color-bg-canvas);block-size:300px" role="group" aria-label="A phone screen" tabindex="0">
   <div style="display:grid;gap:12px;padding:16px">
@@ -25,7 +25,7 @@ A piece of calligraphy, a royal decree or an ink painting has one spot of red: t
   </div>
 </div>`} />
 
-The button alone, and with its words (use it when there is room: words are clearer than an icon):
+The button alone, and with its words. Use the words when there is room, because they are clearer than an icon:
 
 <Preview code={`<div class="vui-fab" style="position:static;margin:0">
   <button class="vui-btn vui-fab-trigger" data-variant="primary" data-icon type="button" aria-label="Add a person"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -36,14 +36,16 @@ The button alone, and with its words (use it when there is room: words are clear
 
 ## Guidelines
 
-- One FAB per screen at most, for that screen's main job ("Add a person"). Not for destructive or rare actions. A screen that already has a clear main button in the page needs no FAB.
-- The button is a primary [Button](/en/components/button/) with the `vui-fab-trigger` class (56px), inside `<div class="vui-fab">`. Icon only: it must have an `aria-label`.
-- Speed dial: the button's `popovertarget` points at `<div class="vui-fab-actions" popover role="group" aria-label="…">`. Each action is a `<button class="vui-fab-action">` with its words in `vui-fab-label` (required) and a `vui-fab-icon`; add `popovertarget` + `popovertargetaction="hide"` so choosing one closes the dial. 2 to 5 actions of one kind; more than that opens a Drawer or a page.
-- Keyboard (the native `popover` attribute, no script): Enter or Space opens, Tab walks the actions, Esc or a click outside closes and focus goes back to the button. While open, the plus turns into a cross.
-- Place: `.vui-fab` is `position: sticky` in the end corner. Put it last in the page, right before the [Dock](/en/components/dock/) when there is one (it stands above the Dock by itself). It floats over the page while it scrolls and, at the end, rests in its own row after the last line, so it covers no content; it also keeps out of the device's safe area (`env(safe-area-inset-*)`).
-- Browsers without CSS anchor positioning: the actions show in the bottom corner of the window, above where the button is.
-- Target size: the button is 56px, each action 44px tall.
-- Shape: the button wears eave corners (`--vui-mai-radius-md`) and keeps Button's beam.
+- **When to use**: one FAB per screen at most, for the main job ("Add a person"). Not for destructive or rare actions, nor when the page already has a clear main button.
+- **Button**: a primary [Button](/en/components/button/) with the `vui-fab-trigger` class (56px), inside `<div class="vui-fab">`. With an icon only, it must have an `aria-label`.
+- **Place**: put `.vui-fab` last in the page, right before the [Dock](/en/components/dock/) when there is one. It floats in the corner while the page scrolls and rests in its own row at the end, so it covers no content.
+
+Speed dial, for 2 to 5 actions of one kind (for more, open a Drawer or a page):
+
+- **Opening**: the button's `popovertarget` points at `<div class="vui-fab-actions" popover role="group" aria-label="…">`.
+- **Each action**: a `<button class="vui-fab-action">` (44px tall) with its words in `vui-fab-label` (required) and a `vui-fab-icon`. Add `popovertarget` + `popovertargetaction="hide"` so choosing one closes the dial.
+- **Keyboard**: Enter or Space opens, Tab walks the actions, Esc or a click outside closes and focus goes back to the button. No script needed.
+- **Browsers without CSS anchor positioning**: the actions show in the bottom corner of the window, above where the button is.
 
 ## React
 
@@ -58,8 +60,9 @@ import { Fab, FabAction } from '@/components/ui/fab'
 <Fab label='Add a person' showLabel onClick={addPerson} />
 ```
 
-- `Fab`: `label` (the name of the button and of the group of actions), `icon` (a plus by default), `showLabel` shows the words next to the icon. With `FabAction` inside, the button opens the speed dial; without, it acts itself through `onClick`. `className` and other props go to the button, `wrapClassName` to the wrapper.
-- `FabAction`: `icon`, the words are its children, `onClick`; choosing it closes the dial.
+- With `FabAction` inside, the button opens the speed dial; without, it runs `onClick`.
+- `label`: names the button and the group of actions; `showLabel` shows it next to the icon.
+- `className` and other props go to the button, `wrapClassName` to the wrapper.
 
 Install: `npx shadcn add @vui/fab`. See [React](/en/react/).
 

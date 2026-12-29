@@ -6,7 +6,7 @@ description: "A box that scrolls with thin bars in the theme's colours, and stil
 import Preview from '../../../../components/Preview.astro'
 import PropsTable from '../../../../components/PropsTable.astro'
 
-Scroll area has no object of its own: the frame has even corners, the bar is thin and border-coloured, lacquer red under the pointer. Use it for a long list in a narrow place (a sidebar, a card, a dialog) when the whole page should not grow.
+A scrolling box for a long list in a narrow place (a sidebar, a card, a dialog), so the whole page does not grow. Scroll area has no object of its own: the frame has even corners, the bar is thin and turns cinnabar under the pointer.
 
 <Preview stack code={`<div class="vui-scroll-area" role="region" aria-label="Con cháu đời thứ 6" tabindex="0" style="--vui-scroll-area-max: 12rem; max-width: 280px">
   <ul style="margin:0;padding:var(--vui-space-2) var(--vui-space-4);line-height:2">
@@ -27,11 +27,11 @@ Scroll area has no object of its own: the frame has even corners, the bar is thi
 
 ## Guidelines
 
-- The keyboard must reach the box: the HTML version has `tabindex="0"`, `role="region"` and an `aria-label` saying what it holds; focus it, then ↓ ↑, Page Up / Page Down scroll. The React version takes focus only when its content overflows.
-- Largest height: the `--vui-scroll-area-max` variable (HTML) or the `maxHeight` prop (React); without it, as tall as the parent allows.
-- No scroll box inside a scroll box, and not for the page's main content: let the page scroll.
-- Don't hide important information at the bottom: people can't tell what is below. A long list people search: [Combobox](/en/components/combobox/) or pagination.
-- Plain HTML keeps the browser's own bars and only colours them (`scrollbar-color`); React hides the browser's bars and draws thin ones, shown on hover, while scrolling, while focused, and always on touch screens. High contrast mode uses system colours.
+- **Keyboard**: the HTML version needs `tabindex="0"`, `role="region"` and an `aria-label` saying what the box holds, so people can focus it and scroll with ↓ ↑, Page Up / Page Down. The React version takes focus by itself when its content overflows.
+- **Largest height**: the `--vui-scroll-area-max` variable (HTML) or the `maxHeight` prop (React). Without it, as tall as the parent allows.
+- **Not for** the page's main content, and not inside another scroll box.
+- **Important information**: don't leave it at the bottom of the box, because people can't tell what is below. For a long list people search, use [Combobox](/en/components/combobox/) or pagination.
+- **Scrollbar**: HTML uses the browser's own bars and only colours them. React draws thin ones, shown on hover, while scrolling or focused, and always on touch screens.
 
 ## React
 
@@ -44,7 +44,7 @@ import { ScrollArea } from '@/components/ui/scroll-area'
 <ScrollArea label='Cây gia phả' orientation='both'>…</ScrollArea>
 ```
 
-- Built on Base UI ScrollArea. `label` names the region (`role="region"`); `orientation` is `'vertical'` (default), `'horizontal'` or `'both'`.
+- `label` names the region. `orientation`: `'vertical'` (default), `'horizontal'` or `'both'`.
 
 Install: `npx shadcn add @vui/scroll-area`. See [React](/en/react/).
 

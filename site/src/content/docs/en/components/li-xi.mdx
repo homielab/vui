@@ -22,7 +22,7 @@ On the first morning of Tết, children fold their arms and wish their grandpare
   href='https://commons.wikimedia.org/wiki/File:LiXi.jpg'
 />
 
-The component keeps the upright envelope, the red paper, the printed gold border and the wish on the front. What is stylised: real envelopes are usually covered in pictures (the God of Wealth, the animal of the year, apricot blossom), while here one lotus or one seal sits where the flap folds down. A real envelope also hides the amount inside; the amount line is for interfaces that need to say it, and is left out by default. The corners are the eave corners of the [communal house](/en/origins/#the-communal-house-roof-becomes-the-component-shape).
+The component keeps the upright envelope, the red paper, the printed gold border and the wish on the front. What is stylised: real envelopes are usually covered in pictures (the God of Wealth, the animal of the year, apricot blossom), while here one lotus or one seal sits where the flap folds down. A real envelope hides the amount inside, so the amount line is left out by default. The corners are the eave corners of the [communal house](/en/origins/#the-communal-house-roof-becomes-the-component-shape).
 
 <ReactDemo name="li-xi">
   <LiXiDemo client:visible />
@@ -40,10 +40,10 @@ With a lotus and an amount:
 
 ## Guidelines
 
-- The `aria-label` of the `<article>` is the word for the envelope and the wish. The wish, the amount and the giver's name stay ordinary text that can be read and copied. The lotus and the seal are decoration, hidden from screen readers.
-- The paper is red and the print gold in both themes, as on a real envelope. Change them with `--vui-li-xi-ground`, `--vui-li-xi-flap`, `--vui-li-xi-ink` and `--vui-li-xi-gold`; keep text at 4.5:1 or more on its background.
-- Every size follows the envelope's width (`cqi`), at most 15rem; set `max-inline-size` to change it. A long wish makes the envelope taller, never cut.
-- Use it for wishes at Tết. A voucher or an amount to pay belongs in a [Card](/en/components/card/) or a [Stat](/en/components/stat/).
+- **When to use**: wishes at Tết. A voucher or an amount to pay belongs in a [Card](/en/components/card/) or a [Stat](/en/components/stat/).
+- **Accessibility**: the `aria-label` of the `<article>` is the word for the envelope and the wish. The lotus and the seal are decoration, hidden from screen readers.
+- **Colour**: red paper and gold print in both themes. Change them with `--vui-li-xi-ground`, `--vui-li-xi-flap`, `--vui-li-xi-ink` and `--vui-li-xi-gold`; keep text at 4.5:1 or more on its background.
+- **Size**: at most 15rem wide, set `max-inline-size` to change it; text scales with the width. A long wish makes the envelope taller, never cut.
 
 ## React
 
@@ -55,7 +55,8 @@ import { LiXi } from '@/components/ui/li-xi'
 <LiXi greeting='Chúc mừng năm mới' amount={100000} />
 ```
 
-The amount is written by `tien()` from [Vietnamese text](/en/vietnamese-text/): `100.000 ₫`. Take the can chi name of a year from `lunarYearName(year)` in `@/lib/lunar` instead of typing it.
+- **The amount** is written by `tien()` from [Vietnamese text](/en/vietnamese-text/): `100.000 ₫`.
+- **The can chi name of a year** comes from `lunarYearName(year)` in `@/lib/lunar`; do not type it by hand.
 
 Install: `npx shadcn add @vui/li-xi`. See [React](/en/react/).
 

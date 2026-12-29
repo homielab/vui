@@ -8,7 +8,7 @@ import PropsTable from '../../../components/PropsTable.astro'
 import ReactDemo from '../../../components/ReactDemo.astro'
 import ResizableDemo from '../../../demos/resizable.tsx'
 
-Nhà gỗ truyền thống không chia phòng bằng tường mà bằng **gian**: khoảng trống giữa hai hàng cột. Đình Đình Bảng (Từ Sơn, Bắc Ninh) có bảy gian hai chái dưới một mái. Resizable chia màn hình theo cách ấy: các khung nằm cạnh nhau dưới một đường bao, giữa hai khung là một nét mảnh như hàng cột, có một tay nắm nhỏ ở giữa. Phần cách điệu: cột thật đứng yên, bề rộng gian định từ lúc dựng nhà; ở đây "hàng cột" dời được, và người dùng tự chia lại gian. Đường bao và tay nắm bo đều; khi đang kéo hay có focus, nét và tay nắm chuyển đỏ son.
+Nhà gỗ truyền thống không chia phòng bằng tường mà bằng **gian**: khoảng trống giữa hai hàng cột. Đình Đình Bảng (Từ Sơn, Bắc Ninh) có bảy gian hai chái dưới một mái. Resizable chia màn hình theo cách ấy: các khung nằm cạnh nhau dưới một đường bao, giữa hai khung là một nét mảnh như hàng cột, có tay nắm nhỏ ở giữa. Phần cách điệu: cột thật đứng yên, còn ở đây người dùng dời được "hàng cột" để tự chia lại gian.
 
 <ReactDemo name="resizable"><ResizableDemo client:visible /></ReactDemo>
 
@@ -59,20 +59,21 @@ Cỡ của một khung là `flex-grow` của nó (tính theo phần trăm). Tay 
   })
 }`} />
 
-Bản HTML thuần đổi cỡ hai khung cạnh tay kéo trong khoảng `aria-valuemin` tới `aria-valuemax`; gập khung, nhấp đúp để về cỡ ban đầu và `onSizesChange` chỉ có ở bản React.
+Bản HTML thuần đổi cỡ hai khung cạnh tay kéo trong khoảng `aria-valuemin` tới `aria-valuemax`. Gập khung, nhấp đúp để về cỡ ban đầu và `onSizesChange` chỉ có ở bản React.
 
 ## Hướng dẫn
 
-- Cho màn hình làm việc lâu, nơi mỗi người cần một cách chia riêng: danh sách bên cạnh chi tiết, trình soạn thảo bên cạnh bản xem trước. Bố cục cố định thì dùng grid, đừng thêm tay kéo.
-- Đặt cỡ nhỏ nhất đủ để nội dung của khung còn dùng được; khung phụ (danh sách, thanh bên) có thể gập hẳn (`collapsible`).
-- Tay kéo theo mẫu window splitter của WAI-ARIA: `role="separator"` có focus, `aria-valuenow` là cỡ của khung đứng trước nó (phần trăm), `aria-controls` chỉ tới khung ấy. Phím: ← → (nhóm ngang) hoặc ↑ ↓ (nhóm dọc) dời một bước, Home / End về cỡ nhỏ nhất / lớn nhất, Enter gập và mở lại khung gập được.
-- Tay kéo nào cũng có tên (`aria-label`); nhiều tay kéo thì tên nói rõ khung nào: "Đổi cỡ khung: Các chi".
-- Nét vẽ mảnh 1px nhưng vùng bắt con trỏ rộng 24px, đủ cho ngón tay; `touch-action: none` để kéo không cuộn trang.
-- Cỡ tính theo hướng đọc: ở trang viết từ phải sang trái, khung đầu nằm bên phải và phím mũi tên, hướng kéo đảo theo.
-- Khung gập còn trong DOM nhưng không hiển thị (`data-collapsed`): Tab không đi vào, trình đọc màn hình bỏ qua; trạng thái bên trong vẫn giữ.
-- HTML thuần: đặt padding ở phần tử bên trong khung, không đặt trên khung, để tay kéo luôn nằm dưới con trỏ. Bản React tự trừ padding của khung.
-- Nhóm dọc cần chiều cao (`block-size`) trên `.vui-resizable`. Trên điện thoại, xếp các khung thành một cột thường thay vì chia khung.
-- Chế độ tương phản cao: nét và tay nắm dùng màu hệ thống; khi có focus hay đang kéo dùng `Highlight`.
+- **Khi nào dùng**: màn hình làm việc lâu, nơi mỗi người cần một cách chia riêng, như danh sách bên cạnh chi tiết, trình soạn thảo bên cạnh bản xem trước. Bố cục cố định thì dùng grid.
+- **Điện thoại**: xếp các khung thành một cột thường thay vì chia khung.
+- **Cỡ nhỏ nhất**: đặt đủ để nội dung của khung còn dùng được. Khung phụ (danh sách, thanh bên) có thể gập hẳn (`collapsible`).
+- **Trợ năng**: tay kéo là `role="separator"` có focus; `aria-valuenow` là cỡ của khung đứng trước nó (phần trăm), `aria-controls` chỉ tới khung ấy.
+- **Tên tay kéo**: luôn có `aria-label`; nhiều tay kéo thì tên nói rõ khung nào: "Đổi cỡ khung: Các chi".
+- **Bàn phím**: ← → (nhóm ngang) hoặc ↑ ↓ (nhóm dọc) dời một bước; Home / End về cỡ nhỏ nhất / lớn nhất; Enter gập và mở lại khung gập được.
+- **Vùng chạm**: rộng 24px dù nét vẽ chỉ 1px.
+- **Khung đã gập** (`data-collapsed`): Tab và trình đọc màn hình bỏ qua; trạng thái bên trong vẫn giữ.
+- **Padding**: ở HTML thuần, đặt vào phần tử bên trong khung, không đặt trên khung, để tay kéo luôn nằm dưới con trỏ. Bản React tự trừ padding của khung.
+- **Nhóm dọc**: cần chiều cao (`block-size`) trên `.vui-resizable`.
+- **Trang viết từ phải sang trái**: khung đầu nằm bên phải; phím mũi tên và hướng kéo đảo theo.
 
 ## React
 
@@ -92,14 +93,14 @@ import { Resizable, ResizablePanel } from '@/components/ui/resizable'
 </Resizable>
 ```
 
-- Không dùng thư viện nào: pointer events và flexbox. `Resizable` tự đặt tay kéo giữa các khung; con trực tiếp của nó phải là `ResizablePanel` (nó đọc `defaultSize`, `min`, `max`, `collapsible`, `label` từ đó).
-- `defaultSize`, `min` (mặc định 10), `max` (mặc định 100) tính bằng phần trăm của nhóm. Khung không có `defaultSize` chia đều phần còn lại.
-- Một tay kéo chỉ đổi cỡ hai khung cạnh nó, mỗi khung trong giới hạn của mình.
-- `collapsible`: kéo quá nửa cỡ nhỏ nhất thì khung gập hẳn; phím mũi tên dừng ở cỡ nhỏ nhất rồi mới gập ở lần bấm sau; Enter gập và mở lại đúng cỡ trước đó.
-- Nhấp đúp tay kéo: mọi khung về cỡ ban đầu.
-- `onSizesChange(sizes)` nhận cỡ của mọi khung sau mỗi lần đổi: lưu lại (localStorage, cookie) rồi truyền vào `defaultSize` ở lần sau.
-- `step` (mặc định 5) là bước của phím mũi tên; `locale='en'` hoặc `labels={{ resize }}` đổi tên tay kéo; không có thì theo [`VuiProvider`](/react/#ngôn-ngữ), mặc định tiếng Việt.
-- Lồng nhóm dọc trong một khung của nhóm ngang để chia cả hai chiều; nhóm bên trong tự lấp đầy khung và bỏ đường bao.
+- Con trực tiếp của `Resizable` phải là `ResizablePanel`; tay kéo tự thêm vào giữa các khung.
+- `defaultSize`, `min` (mặc định 10), `max` (mặc định 100): phần trăm của nhóm. Khung không có `defaultSize` chia đều phần còn lại.
+- `collapsible`: kéo quá nửa cỡ nhỏ nhất thì khung gập hẳn. Phím mũi tên dừng ở cỡ nhỏ nhất, bấm thêm lần nữa mới gập. Enter gập và mở lại đúng cỡ trước đó.
+- **Nhấp đúp tay kéo**: mọi khung về cỡ ban đầu.
+- `onSizesChange(sizes)`: nhận cỡ của mọi khung sau mỗi lần đổi. Lưu lại (localStorage, cookie) rồi truyền vào `defaultSize` ở lần sau.
+- `step`: bước của phím mũi tên, mặc định 5.
+- `locale='en'` hoặc `labels={{ resize }}`: đổi tên tay kéo; không có thì theo [`VuiProvider`](/react/#ngôn-ngữ), mặc định tiếng Việt.
+- **Chia cả hai chiều**: lồng nhóm dọc trong một khung của nhóm ngang; nhóm bên trong tự lấp đầy khung và bỏ đường bao.
 
 Cài: `npx shadcn add @vui/resizable`. Xem [React](/react/).
 

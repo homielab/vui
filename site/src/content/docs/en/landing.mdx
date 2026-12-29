@@ -6,19 +6,19 @@ description: "The middle parts of a landing page (features, pricing, testimonial
 import Preview from '../../../components/Preview.astro'
 import { ctaBlock, featuresBlock, landing, landingShown, pricingBlock, testimonialsBlock } from '../../../landing-example.mjs'
 
-Hero and Footer in [Screens](/en/blocks/) are the top and the end of a landing page; here is the middle: features, testimonials, pricing and a call to act, and a whole page with all of them. The example is an app for a family genealogy book (gia phả). Each comes as plain HTML and as a React block from the registry. The sample text is Vietnamese, as in the React blocks.
+The middle of a landing page (features, pricing, testimonials, a call to act) and a whole page put together. Hero and Footer are in [Screens](/en/blocks/). Each comes as plain HTML and as a React block; the example is an app for a family genealogy book (gia phả), with Vietnamese text.
 
 ## How to use them
 
-- Each part is a `<section>` named by its `<h2>` title; points inside are `<h3>`. The page's one `<h1>` is in the Hero.
-- One lotus accent on the whole page, in the Hero. The other parts use small seals, a quiet motif, a cinnabar border.
-- The primary button does one thing: the Hero states it, the call to act at the end repeats that same thing. The picked plan in Pricing uses the primary button too; the other plans use secondary ones.
-- No CSS of their own: the layout is a few `style` lines on tokens; the grids wrap when narrow, without media queries.
-- The motif behind the call to act needs `patterns.css`.
+- **Titles**: each part is a `<section>` with an `<h2>` title; points inside are `<h3>`. The one `<h1>` is in the Hero.
+- **Accent**: one lotus on the whole page, in the Hero. The other parts use small seals, a quiet motif, a cinnabar border.
+- **Primary button**: the Hero and the call to act at the end name the same action. In Pricing, only the plan to pick uses the primary button.
+- **CSS**: none of their own. The layout is a few `style` lines on tokens, and the grids wrap when narrow.
+- **Motif**: the one behind the call to act needs `patterns.css`.
 
 ## Features
 
-A title, a line, then a grid of three to six points. Each has an icon, or a small [seal](/en/components/seal/) with its number (`aria-hidden`, since the order means nothing here). The grid fits as many columns as there is room for.
+A title, a line, then a grid of three to six points. Each has an icon, or a small [seal](/en/components/seal/) with its number. The number is `aria-hidden` because the order means nothing.
 
 <Preview wide stack code={featuresBlock} />
 
@@ -34,7 +34,11 @@ Install: `npx shadcn add @vui/features`. See [React](/en/react/).
 
 ## Pricing
 
-Two or three plans side by side; the one to pick has a cinnabar border, a [Tag](/en/components/tag/) and the primary button. Below is the comparison: a [Table](/en/components/table/) with a `<caption>`, plan names as column headers and features as row headers, so a screen reader reads each cell with its plan and its feature. Yes / no cells say "Có" / "Không" next to the mark, not by the shape alone.
+Two or three plans side by side, with a comparison table below.
+
+- **The plan to pick**: has a cinnabar border, a [Tag](/en/components/tag/) "Nhiều họ chọn" (most chosen) and the primary button.
+- **Comparison**: the [Table](/en/components/table/) needs a `<caption>`, plan names as column headers and features as row headers, so a screen reader reads each cell correctly.
+- **Yes / no cells**: say "Có" / "Không" next to the mark, not by the shape alone.
 
 <Preview wide stack code={pricingBlock} />
 
@@ -50,7 +54,7 @@ Install: `npx shadcn add @vui/pricing`. See [React](/en/react/).
 
 ## Testimonials
 
-Each quote is a `<figure>`: the words in a `<blockquote>`, the person in a `<figcaption>` with an [Avatar](/en/components/avatar/) (hidden from screen readers, as the name is written beside it). Use real words with a real name and place.
+Each quote is a `<figure>`: the words in a `<blockquote>`, the person in a `<figcaption>` with an [Avatar](/en/components/avatar/). The Avatar is hidden from screen readers because the name is written beside it. Use real words with a real name and place.
 
 <Preview wide stack code={testimonialsBlock} />
 
@@ -82,7 +86,10 @@ Install: `npx shadcn add @vui/cta`. See [React](/en/react/).
 
 ## The whole page
 
-Navbar (its links open in a Drawer when narrow), Hero, Features, Testimonials, Pricing, the call to act and Footer. The bar's links go to the parts of the page; the parts have a `scroll-margin` so the sticky bar does not cover them. On this page the Hero title is an `<h2>`, the content a `<div>` and the bar does not stick, because the docs page has its own `<h1>`, `<main>` and bar; the printed code uses `<h1>`, `<main>` and a sticky bar.
+Navbar, Hero, Features, Testimonials, Pricing, the call to act and Footer.
+
+- **Navbar**: its links go to the parts of the page; on a narrow screen they open in a Drawer. The parts need a `scroll-margin` so the sticky bar does not cover them.
+- **The code to copy**: uses `<h1>`, `<main>` and a sticky bar. The preview on this page uses `<h2>`, a `<div>` and a bar that does not stick, because the docs page already has its own.
 
 <Preview wide stack code={landing} shown={landingShown} />
 
@@ -94,6 +101,6 @@ import { Landing } from '@/components/landing'
 <Landing />
 ```
 
-Change the content in `components/landing.tsx` itself (it puts the other blocks together and installs them with it), or pass your own parts as `children`.
+To change the content, edit `components/landing.tsx` itself, or pass your own parts as `children`; they replace what is between Hero and Footer. The other blocks are installed with it.
 
 Install: `npx shadcn add @vui/landing`. See [React](/en/react/).

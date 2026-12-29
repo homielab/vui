@@ -6,11 +6,11 @@ description: "Hàng nút bật / tắt ghép liền: chọn một (bộ lọc d�
 import Preview from '../../../components/Preview.astro'
 import PropsTable from '../../../components/PropsTable.astro'
 
-Mặt trước nhiều ngôi đình là một dãy **cửa bức bàn**: những tấm cửa gỗ đứng sát nhau suốt chiều ngang gian, ngày thường đóng, ngày hội mở từng tấm hay mở hết. Toggle group là một dãy như thế: các nút đứng liền nhau trong một [Join](/components/join/), nút đang bật được tô đỏ son như tấm cửa đã mở ra sân. Phần cách điệu: hai đầu dãy bo góc, cửa bức bàn thật thì vuông.
+Mặt trước nhiều ngôi đình là một dãy **cửa bức bàn**: những tấm cửa gỗ đứng sát nhau suốt chiều ngang gian, ngày thường đóng, ngày hội mở từng tấm hay mở hết. Toggle group là một dãy như thế: các nút đứng liền nhau trong một [Join](/components/join/), nút đang bật tô đỏ son như tấm cửa đã mở. Phần cách điệu: hai đầu dãy bo góc, cửa bức bàn thật thì vuông.
 
 ### Chọn một
 
-HTML thuần dùng radio cùng `name`: phím mũi tên vừa chuyển vừa chọn như mọi nhóm radio, và form gửi đi giá trị đang chọn.
+HTML thuần dùng radio cùng `name`: phím mũi tên vừa chuyển vừa chọn, form gửi đi giá trị đang chọn.
 
 <Preview stack wide code={`<div class="vui-join vui-toggle-group" role="radiogroup" aria-label="Lọc theo đời">
   <label class="vui-toggle"><input type="radio" name="doi" value="tat-ca" checked> Tất cả</label>
@@ -39,12 +39,11 @@ Nút có `aria-pressed`, bấm thì đảo `true` / `false`.
 
 ## Hướng dẫn
 
-- Nhóm là một `.vui-join` thêm class `.vui-toggle-group`; mỗi nút là `.vui-toggle`. `data-orientation="vertical"` xếp dọc, `data-size="sm"` cho nút cao 32px.
-- Chọn một: `role="radiogroup"` và `aria-label` cho nhóm, mỗi nút là `<label class="vui-toggle">` bọc một `<input type="radio">`. Radio phủ kín nút nhưng trong suốt, nên bấm, chạm, đọc màn hình và phím mũi tên đều đi vào radio thật.
-- Chọn nhiều: `role="group"` và `aria-label`, mỗi nút là `<button aria-pressed>`. Đừng đổi chữ trên nút khi bật / tắt; `aria-pressed` đã báo trạng thái.
-- Nút đang bật tô đỏ son (chữ `primary-on` trên `primary-default`), khác nút thường ở cả nền lẫn viền, không chỉ ở màu chữ.
-- Hai đến năm lựa chọn ngắn. Nhiều hơn, hoặc chữ dài: dùng [Radio group](/components/radio-group/) hay [Select](/components/select/). Chuyển giữa các khung nội dung: dùng [Tabs](/components/tabs/).
-- Chế độ tương phản cao: nút đang bật dùng màu Highlight của hệ thống.
+- **Cấu trúc**: nhóm là `.vui-join` thêm class `.vui-toggle-group`, mỗi nút là `.vui-toggle`. `data-orientation="vertical"` xếp dọc, `data-size="sm"` cho nút cao 32px.
+- **Chọn một**: `role="radiogroup"` và `aria-label` cho nhóm, mỗi nút là `<label class="vui-toggle">` bọc một `<input type="radio">`.
+- **Chọn nhiều**: `role="group"` và `aria-label` cho nhóm, mỗi nút là `<button aria-pressed>`. Không đổi chữ trên nút khi bật / tắt.
+- **Số lựa chọn**: hai đến năm, chữ ngắn. Nhiều hơn hoặc chữ dài thì dùng [Radio group](/components/radio-group/) hay [Select](/components/select/).
+- **Chuyển giữa các khung nội dung**: dùng [Tabs](/components/tabs/).
 
 ## React
 
@@ -62,9 +61,10 @@ import { Toggle, ToggleGroup } from '@/components/ui/toggle-group'
 </ToggleGroup>
 ```
 
-- Dựng trên ToggleGroup của Base UI: mỗi nút báo trạng thái bằng `aria-pressed`. Phím mũi tên chuyển giữa các nút, Space hoặc Enter bật nút. Cần form gửi giá trị và phím mũi tên chọn luôn thì dùng bản HTML với radio ở trên.
+- **Bàn phím**: mũi tên chuyển giữa các nút, Space hoặc Enter bật nút. Mỗi nút báo trạng thái bằng `aria-pressed`.
+- **Trong form**: cần gửi giá trị cùng form, hoặc cần mũi tên chọn luôn, thì dùng bản HTML với radio ở trên.
 - `value` / `defaultValue` luôn là mảng các `value` đang bật. `multiple` cho bật nhiều nút.
-- `size`: `'md'` (mặc định) hoặc `'sm'`. `orientation`: `'horizontal'` hoặc `'vertical'`.
+- `size`: `'md'` (mặc định) hoặc `'sm'`. `orientation`: `'horizontal'` (mặc định) hoặc `'vertical'`.
 
 Cài: `npx shadcn add @vui/toggle-group`. Xem [React](/react/).
 

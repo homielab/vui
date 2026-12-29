@@ -7,7 +7,7 @@ import OriginPhoto from '../../../components/OriginPhoto.astro'
 import Preview from '../../../components/Preview.astro'
 import PropsTable from '../../../components/PropsTable.astro'
 
-Gia phả chép dòng họ từng đời một: đời thứ nhất là thuỷ tổ, mỗi đời sau ghi tên, năm sinh, nơi ở, nối tiếp đời trước. Một ngôi đình cũng giữ lịch sử của mình theo thứ tự, trên bia đá và trong thần phả: năm dựng, những lần trùng tu. Timeline vẽ các mốc như thế, từ trên xuống hoặc từ trái sang. Phần cách điệu: mỗi mốc là một viên nhỏ, đường nối giữa các mốc như thanh xà; mốc đã qua tô đỏ son, mốc hiện tại có thêm một vòng viền.
+Gia phả chép dòng họ từng đời một: đời thứ nhất là thuỷ tổ, mỗi đời sau ghi tên, năm sinh, nơi ở. Ngôi đình cũng giữ lịch sử của mình theo thứ tự, trên bia đá và trong thần phả: năm dựng, những lần trùng tu. Timeline vẽ các mốc như thế, từ trên xuống hoặc từ trái sang. Phần cách điệu: mỗi mốc là một viên nhỏ, đường nối giữa các mốc như thanh xà.
 
 <OriginPhoto
   src='/origins/gia-pha.webp'
@@ -48,7 +48,7 @@ Gia phả chép dòng họ từng đời một: đời thứ nhất là thuỷ t
 
 ### So le
 
-Nội dung lần lượt ở hai bên đường nối; khi khung hẹp hơn 32rem thì về một bên. Làng và năm tháng ở đây là ví dụ.
+Đặt `data-align="alternate"`: nội dung lần lượt ở hai bên đường nối, hợp trang rộng có nhiều chữ. Khung hẹp hơn 32rem thì tự về một bên. Làng và năm tháng ở đây là ví dụ.
 
 <Preview wide code={`<ol class="vui-timeline" data-align="alternate" aria-label="Lịch sử đình làng">
   <li class="vui-timeline-item" data-status="done">
@@ -112,13 +112,17 @@ Nội dung lần lượt ở hai bên đường nối; khi khung hẹp hơn 32re
 
 ## Hướng dẫn
 
-- `<ol class="vui-timeline" aria-label="…">`, mỗi mốc là `<li class="vui-timeline-item">` gồm `<span class="vui-timeline-marker" aria-hidden="true">` và `<div class="vui-timeline-content">` với `vui-timeline-time`, `vui-timeline-title`, `vui-timeline-text`. Thứ tự đọc là thứ tự trong HTML, đúng thứ tự thời gian.
-- Ngày tháng đổi được sang máy đọc thì dùng `<time datetime="1821">`; ngày âm lịch hay "Nửa đêm" thì để `<span>`.
-- Mốc đã qua: `data-status="done"` (viên đỏ son, đường nối tới mốc sau cũng đỏ). Mốc hiện tại: `aria-current="true"` (viên đỏ có vòng viền, tên đỏ son), trình đọc màn hình đọc là "hiện tại". Không có gì: mốc sắp tới.
-- Viên đánh dấu chỉ để nhìn (`aria-hidden`), nên mốc đã qua thêm chữ ẩn `<span class="vui-sr-only">, đã qua</span>` vào sau tên mốc, như Steps.
-- `data-align="alternate"`: so le hai bên, hợp trang rộng có nhiều chữ; khung hẹp hơn 32rem tự về một bên.
-- `data-orientation="horizontal"`: các mốc ngang, chia đều bề rộng, chữ tự xuống dòng. Dùng cho 3 đến 6 mốc tên ngắn; dài hơn thì dùng bản dọc. Ngang cũng so le được (nội dung trên, dưới). Khung hẹp hơn 32rem thì tự về dọc.
-- Timeline chỉ để đọc. Mốc nào mở ra chi tiết thì đặt `<a>` trong `vui-timeline-title`.
+| Mốc | Đặt trên `<li>` | Cách hiện |
+| --- | --- | --- |
+| Đã qua | `data-status="done"` | Viên đỏ son, đường nối tới mốc sau cũng đỏ |
+| Hiện tại | `aria-current="true"` | Viên đỏ son có vòng viền, tên đỏ son |
+| Sắp tới | Không đặt gì | Viên rỗng |
+
+- **Cấu trúc**: `<ol class="vui-timeline" aria-label="…">` chứa các `<li class="vui-timeline-item">`, xếp theo thứ tự thời gian. Mỗi mốc gồm `<span class="vui-timeline-marker" aria-hidden="true">` và `<div class="vui-timeline-content">` với `vui-timeline-time`, `vui-timeline-title`, `vui-timeline-text`.
+- **Ngày tháng**: máy đọc được thì dùng `<time datetime="1821">`; ngày âm lịch hay "Nửa đêm" thì dùng `<span>`.
+- **Trình đọc màn hình**: mốc đã qua cần chữ ẩn `<span class="vui-sr-only">, đã qua</span>` sau tên mốc. Mốc hiện tại được đọc nhờ `aria-current`.
+- **Ngang**: `data-orientation="horizontal"`, cho 3 đến 6 mốc tên ngắn. Khung hẹp hơn 32rem thì tự về dọc. Dùng cùng `data-align="alternate"` thì nội dung so le trên, dưới.
+- **Mở chi tiết**: đặt `<a>` trong `vui-timeline-title`. Timeline chỉ để đọc, không có thao tác khác.
 
 ## React
 
@@ -131,8 +135,7 @@ import { Timeline, TimelineItem } from '@/components/ui/timeline'
 </Timeline>
 ```
 
-- `Timeline`: `orientation` `'vertical'` (mặc định) hoặc `'horizontal'`, `align` `'start'` (mặc định) hoặc `'alternate'`; các props khác vào `<ol>`.
-- `TimelineItem`: `time` (có `dateTime` thì là `<time>`, không thì `<span>`), `title`, `description` (hoặc children), `status` (`'done'`, `'current'`, `'upcoming'` mặc định). Mốc `'done'` tự thêm chữ ẩn "đã qua" (trong [`VuiProvider`](/react/#ngôn-ngữ) tiếng Anh là "passed"); đổi một lần cho mọi mốc bằng `labels={{ done: '…' }}` trên `Timeline`, hoặc từng mốc bằng `statusText`.
+Mốc `status='done'` tự thêm chữ ẩn "đã qua" (trong [`VuiProvider`](/react/#ngôn-ngữ) tiếng Anh là "passed"). Đổi cho mọi mốc bằng `labels={{ done: '…' }}` trên `Timeline`, hoặc từng mốc bằng `statusText`.
 
 Cài: `npx shadcn add @vui/timeline`. Xem [React](/react/).
 

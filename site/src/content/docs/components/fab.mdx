@@ -6,7 +6,7 @@ description: "Nút nổi ở góc màn hình cho việc chính, đứng một m�
 import Preview from '../../../components/Preview.astro'
 import PropsTable from '../../../components/PropsTable.astro'
 
-Bức thư pháp, tờ sắc phong hay bức tranh thuỷ mặc chỉ có một chỗ màu đỏ: **con triện son** đóng ở góc, nơi người viết ký tên. FAB là con triện ấy của màn hình: một nút đỏ son duy nhất, ở góc dưới, cho việc người dùng làm nhiều nhất ở đây. Chỗ cách điệu: nút dùng góc đầu đao và thanh xà của [Button](/components/button/) chứ không vuông như [con triện](/components/seal/), vì nó để bấm chứ không để ký. Nguồn gốc hình dáng: [Mái đình thành hình dáng component](/origins/#mái-đình-thành-hình-dáng-component).
+Bức thư pháp, tờ sắc phong hay bức tranh thuỷ mặc chỉ có một chỗ màu đỏ: **con triện son** đóng ở góc, nơi người viết ký tên. FAB là con triện ấy của màn hình: một nút đỏ son duy nhất ở góc dưới, cho việc người dùng làm nhiều nhất ở đây. Phần cách điệu: nút dùng góc đầu đao và thanh xà của [Button](/components/button/) chứ không vuông như [con triện](/components/seal/), vì nó để bấm chứ không để ký. Nguồn gốc hình dáng: [Mái đình thành hình dáng component](/origins/#mái-đình-thành-hình-dáng-component).
 
 <Preview code={`<div style="max-inline-size:360px;margin-inline:auto;overflow:auto;border:1px solid var(--vui-color-border-default);background:var(--vui-color-bg-canvas);block-size:300px" role="group" aria-label="Màn hình điện thoại" tabindex="0">
   <div style="display:grid;gap:12px;padding:16px">
@@ -25,7 +25,7 @@ Bức thư pháp, tờ sắc phong hay bức tranh thuỷ mặc chỉ có một 
   </div>
 </div>`} />
 
-Nút đứng một mình, và bản có chữ (dùng khi còn chỗ: chữ rõ hơn icon):
+Nút đứng một mình, và bản có chữ. Còn chỗ thì dùng bản có chữ, vì chữ rõ hơn icon:
 
 <Preview code={`<div class="vui-fab" style="position:static;margin:0">
   <button class="vui-btn vui-fab-trigger" data-variant="primary" data-icon type="button" aria-label="Thêm thành viên"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -36,14 +36,16 @@ Nút đứng một mình, và bản có chữ (dùng khi còn chỗ: chữ rõ h
 
 ## Hướng dẫn
 
-- Mỗi màn hình nhiều nhất một FAB, cho việc chính của màn hình ấy ("Thêm thành viên"). Không dùng cho việc phá huỷ hay việc ít khi làm. Màn hình đã có nút chính rõ ràng trong trang thì không cần FAB.
-- Nút là một [Button](/components/button/) chính thêm class `vui-fab-trigger` (56px), nằm trong `<div class="vui-fab">`. Chỉ có icon thì phải có `aria-label`.
-- Speed dial: nút có `popovertarget` trỏ tới `<div class="vui-fab-actions" popover role="group" aria-label="…">`. Mỗi hành động là `<button class="vui-fab-action">` gồm nhãn chữ `vui-fab-label` (bắt buộc) và `vui-fab-icon`; thêm `popovertarget` + `popovertargetaction="hide"` để chọn xong là đóng. 2 đến 5 hành động cùng loại; nhiều hơn thì mở Drawer hoặc trang riêng.
-- Bàn phím (thuộc tính `popover` gốc, không cần script): Enter hoặc Space mở, Tab đi qua các hành động, Esc hoặc bấm ra ngoài là đóng và focus trở về nút. Khi mở, dấu cộng xoay thành dấu nhân.
-- Vị trí: `.vui-fab` là `position: sticky` ở góc cuối. Đặt nó cuối trang, ngay trước [Dock](/components/dock/) nếu có (nó tự đứng trên Dock). Nó nổi trên trang khi cuộn, và tới cuối trang thì nằm ở hàng riêng sau dòng cuối, nên không che nội dung; nó cũng tránh vùng an toàn của máy (`env(safe-area-inset-*)`).
-- Trình duyệt chưa có CSS anchor positioning: nhóm hành động hiện ở góc dưới của cửa sổ, phía trên chỗ của nút.
-- Vùng bấm: nút 56px, mỗi hành động cao 44px.
-- Hình dáng: nút mang góc đầu đao (`--vui-mai-radius-md`) và giữ thanh xà của Button.
+- **Khi nào dùng**: nhiều nhất một FAB mỗi màn hình, cho việc chính ("Thêm thành viên"). Không dùng cho việc phá huỷ hay ít khi làm, hoặc khi trang đã có nút chính rõ ràng.
+- **Nút**: một [Button](/components/button/) chính thêm class `vui-fab-trigger` (56px), nằm trong `<div class="vui-fab">`. Chỉ có icon thì phải có `aria-label`.
+- **Vị trí**: đặt `.vui-fab` cuối trang, ngay trước [Dock](/components/dock/) nếu có. Nút nổi ở góc khi cuộn, và nằm ở hàng riêng khi tới cuối trang nên không che nội dung.
+
+Speed dial, từ 2 đến 5 hành động cùng loại (nhiều hơn thì mở Drawer hoặc trang riêng):
+
+- **Mở nhóm**: `popovertarget` của nút trỏ tới `<div class="vui-fab-actions" popover role="group" aria-label="…">`.
+- **Mỗi hành động**: `<button class="vui-fab-action">` (cao 44px) gồm nhãn chữ `vui-fab-label` (bắt buộc) và `vui-fab-icon`. Thêm `popovertarget` + `popovertargetaction="hide"` để chọn xong là đóng.
+- **Bàn phím**: Enter hoặc Space mở, Tab đi qua các hành động, Esc hoặc bấm ra ngoài là đóng và focus trở về nút. Không cần script.
+- **Trình duyệt chưa có CSS anchor positioning**: nhóm hành động hiện ở góc dưới cửa sổ, phía trên chỗ của nút.
 
 ## React
 
@@ -58,8 +60,9 @@ import { Fab, FabAction } from '@/components/ui/fab'
 <Fab label='Thêm thành viên' showLabel onClick={addPerson} />
 ```
 
-- `Fab`: `label` (tên của nút và của nhóm hành động), `icon` (mặc định dấu cộng), `showLabel` hiện chữ cạnh icon. Có `FabAction` bên trong thì nút mở speed dial, không thì tự làm việc qua `onClick`. `className` và props khác vào nút, `wrapClassName` vào khung.
-- `FabAction`: `icon`, nhãn là children, `onClick`; chọn xong tự đóng.
+- Có `FabAction` bên trong thì nút mở speed dial, không thì nút chạy `onClick`.
+- `label`: tên của nút và của nhóm hành động; `showLabel` hiện chữ đó cạnh icon.
+- `className` và props khác vào nút, `wrapClassName` vào khung.
 
 Cài: `npx shadcn add @vui/fab`. Xem [React](/react/).
 

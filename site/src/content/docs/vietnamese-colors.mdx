@@ -5,28 +5,28 @@ description: "Chín màu truyền thống Việt Nam từ men ngọc, sơn mài,
 
 import TraditionalPalette from '../../components/TraditionalPalette.astro'
 
-Màu Việt Nam không nằm trong một cuốn sách màu chuẩn nào. Nó nằm trên đồ vật: lớp men xanh của chiếc đĩa thời Lý, lớp sơn son trên tượng chùa, vạt lúa non trên ruộng bậc thang, nét lam trên gốm Chu Đậu. Vietnam UI đo màu trên ảnh của chính những hiện vật và cảnh ấy, rồi dựng thành chín sắc dưới đây.
+Màu Việt Nam không nằm trong một cuốn sách màu chuẩn nào. Nó nằm trên đồ vật: lớp men xanh của chiếc đĩa thời Lý, lớp sơn son trên tượng chùa, vạt lúa non trên ruộng bậc thang, nét lam trên gốm Chu Đậu. Chín màu dưới đây được đo trên ảnh của chính những hiện vật và cảnh ấy.
 
-Mỗi thẻ là bậc gần với màu đo được nhất. Bấm **Chép** để lấy mã hex hay OKLCH, hoặc chép cả chín màu dạng CSS ở cuối bảng. Cách đo từng màu, kèm ảnh và nguồn ảnh, ở trang [Từ chất liệu tới giao diện](/origins/).
+Bấm **Chép** để lấy mã hex hay OKLCH, hoặc chép cả chín màu dạng CSS ở cuối bảng. Ảnh, nguồn ảnh và cách đo từng màu ở trang [Từ chất liệu tới giao diện](/origins/).
 
 <TraditionalPalette />
 
 ## Chỗ nào là màu thật, chỗ nào là cách điệu
 
-Số đo lấy trên ảnh, nên phụ thuộc ánh sáng lúc chụp và độ cũ của hiện vật. Vài màu đã được chỉnh có chủ ý, để dùng được trên màn hình:
+Số đo phụ thuộc ánh sáng lúc chụp và độ cũ của hiện vật. Vài màu đã được chỉnh có chủ ý để dùng được trên màn hình:
 
-- **Men ngọc**: men thật ngả vàng ô liu (hue khoảng 97). Token xoay về xanh xám (hue khoảng 130) và giảm độ đậm, để làm nền đọc lâu không mỏi mắt.
-- **Sơn then**: sơn ở bệ tượng là nâu đỏ sẫm. Token giữ sắc, hạ độ sáng và độ đậm xuống mức nền, để chữ và màu trạng thái không bị đục.
-- **Đỏ son**: son trên tượng 400 năm đã sẫm và ngả nâu. Token lấy màu son tươi của con triện: đỏ hơn và đậm gấp đôi.
-- **Xanh lúa**: lúa ngoài đồng phủ bụi nên xỉn. Token giữ sắc, đậm gần gấp đôi để màu trạng thái đọc ra ngay.
-- **Hồng sen**: cánh sen trong ảnh ngả tím. Token xoay về phía ấm, để không lẫn với tím và tách khỏi đỏ son.
-- **Ngọc bích**: nước sông dưới nắng rất rực. Token giữ sắc, giảm độ đậm để dịu mắt trong terminal.
+- **Men ngọc**: men thật ngả vàng ô liu. Token xoay về xanh xám và nhạt hơn, để làm nền đọc lâu không mỏi mắt.
+- **Sơn then**: sơn ở bệ tượng là nâu đỏ sẫm. Token giữ sắc, hạ độ sáng và độ đậm để làm nền, cho chữ và màu trạng thái rõ.
+- **Đỏ son**: son trên tượng 400 năm đã sẫm và ngả nâu. Token lấy màu son tươi của con triện, đỏ và đậm hơn.
+- **Xanh lúa**: lúa ngoài đồng phủ bụi nên xỉn. Token giữ sắc và đậm hơn, để màu trạng thái dễ nhận ra.
+- **Hồng sen**: cánh sen trong ảnh ngả tím. Token ấm hơn, để không lẫn với tím và tách khỏi đỏ son.
+- **Ngọc bích**: nước sông dưới nắng rất rực. Token giữ sắc và nhạt hơn, để dịu mắt trong terminal.
 
 Vàng thếp và chàm gần như trùng màu đo được; gạch nung chỉ đỏ và đậm hơn một chút.
 
 ## Dùng trong dự án
 
-Mỗi màu có thang 11 bậc, từ 50 (nhạt nhất) đến 950 (đậm nhất), ở [Màu sắc](/colors/). Khi dùng Vietnam UI, đừng gọi thẳng màu gốc trong component: dùng token ngữ nghĩa như `--vui-color-primary-default` hay `--vui-color-danger-default`, vì chúng tự đổi bậc theo chế độ sáng, tối và đã được kiểm tra độ tương phản.
+Mỗi màu có thang 11 bậc, từ 50 (nhạt nhất) đến 950 (đậm nhất), ở [Màu sắc](/colors/). Khi dùng Vietnam UI, đừng gọi thẳng màu gốc trong component. Dùng token ngữ nghĩa như `--vui-color-primary-default` hay `--vui-color-danger-default`: chúng tự đổi theo chế độ sáng, tối và đủ tương phản.
 
 ```css
 .nut-luu {

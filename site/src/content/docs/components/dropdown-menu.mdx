@@ -31,15 +31,14 @@ Bản chạy thật, bằng thuộc tính `popover` gốc (không cần JavaScri
 
 ## Hướng dẫn
 
-- Cho hành động, không cho điều hướng chính hay chọn giá trị (dùng Select).
-- Hành động nguy hiểm ở cuối, sau đường kẻ, màu gạch nung; mở Dialog xác nhận.
-- Nhãn mở đầu bằng động từ: "Sửa thông tin", "Thêm con".
-- HTML thuần là một nhóm nút trong `popover`, không phải `role="menu"`: Tab đi qua từng mục, Enter chọn, Esc hoặc bấm ra ngoài là đóng; nút mở (`popovertarget`) tự báo mở/đóng. Sau khi làm xong hành động, đóng bằng `menu.hidePopover()`.
-- Vị trí: trình duyệt có CSS anchor positioning thì menu nằm ngay dưới nút mở và lật khi chạm mép cửa sổ; chưa có thì menu hiện giữa màn hình (mở, đóng, focus vẫn như cũ). Bản React tự đặt vị trí trên mọi trình duyệt.
-- Mục bị khoá (`disabled`) giữ màu xám khi rê chuột hay đi bằng phím mũi tên.
-- Muốn menu đúng mẫu WAI-ARIA (mũi tên di chuyển, gõ chữ để nhảy): dùng bản React (Base UI).
-- Icon `aria-hidden="true"`; phím tắt hiện bằng `.vui-menu-shortcut` (`aria-hidden`) và báo cho trình đọc màn hình bằng `aria-keyshortcuts` trên mục.
-- Hình dáng: góc bo đều (`--vui-radius-md`); mục đang trỏ dùng `-sm`.
+- **Khi nào dùng**: cho hành động, không cho điều hướng chính hay chọn giá trị (dùng Select).
+- **Nhãn**: mở đầu bằng động từ: "Sửa thông tin", "Thêm con".
+- **Hành động nguy hiểm**: để ở cuối, sau đường kẻ, và mở Dialog xác nhận.
+- **Bàn phím**: bản HTML là một nhóm nút trong `popover`, không phải `role="menu"`. Tab đi qua từng mục, Enter chọn, Esc hoặc bấm ra ngoài là đóng. Muốn đúng mẫu menu của WAI-ARIA (mũi tên, gõ chữ để nhảy) thì dùng bản React.
+- **Đóng sau khi chọn**: gọi `menu.hidePopover()`.
+- **Vị trí**: ngay dưới nút mở, tự lật khi chạm mép cửa sổ. Trình duyệt chưa có CSS anchor positioning thì hiện menu giữa màn hình; bản React đúng vị trí trên mọi trình duyệt.
+- **Icon**: đặt `aria-hidden="true"`.
+- **Phím tắt**: hiện bằng `.vui-menu-shortcut` (`aria-hidden`), và báo cho trình đọc màn hình bằng `aria-keyshortcuts` trên mục.
 
 ## React
 
@@ -58,9 +57,11 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
 </DropdownMenu>
 ```
 
-- `icon` được ẩn với trình đọc màn hình; `shortcut` hiện ở cuối mục, `keyshortcuts` là dạng cho trình đọc màn hình (`"Meta+D"`, mặc định bằng `shortcut`).
-- `DropdownMenuLabel` là tiêu đề; đặt trong `DropdownMenuGroup` hoặc `DropdownMenuRadioGroup` thì nó còn là tên của nhóm với trình đọc màn hình.
-- Có thêm `DropdownMenuCheckboxItem`, `DropdownMenuRadioGroup` + `DropdownMenuRadioItem`, `DropdownMenuGroup`. Mục checkbox và radio giữ menu mở (`closeOnClick` để đóng). Menu con (Sub) chưa có.
+- `icon`: ẩn với trình đọc màn hình.
+- `shortcut`: phím tắt hiện ở cuối mục. `keyshortcuts` là dạng cho trình đọc màn hình (`"Meta+D"`), mặc định bằng `shortcut`.
+- `DropdownMenuLabel`: tiêu đề. Đặt trong `DropdownMenuGroup` hoặc `DropdownMenuRadioGroup` thì nó còn là tên của nhóm với trình đọc màn hình.
+- `DropdownMenuCheckboxItem`, `DropdownMenuRadioItem` (trong `DropdownMenuRadioGroup`): chọn xong menu vẫn mở; thêm `closeOnClick` để đóng.
+- Chưa có menu con (Sub).
 
 Cài: `npx shadcn add @vui/dropdown-menu`. Xem [React](/react/).
 

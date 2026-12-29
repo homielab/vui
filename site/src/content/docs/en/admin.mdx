@@ -5,31 +5,46 @@ description: "A ready-made frame for React admin apps: sign-in, sidebar, top bar
 
 import { Steps } from '@astrojs/starlight/components'
 
-The package `@homielab/vui-admin` is the part every admin app needs: signing in, the sidebar, the top bar, the breadcrumb, the theme switch, the error pages, and the parts pages are built from: tables, confirmations, live figures. You describe the menu and write the pages inside. The frame is built from the Vietnam UI [React components](/en/react/) and needs React 19 or later.
+`@homielab/vui-admin` is a ready-made frame for React admin apps: sign-in, sidebar, top bar, breadcrumb, error pages, and tables, confirmations and live figures. You describe the menu and write the pages. Needs React 19 or later.
 
-The package is new, so its API may change between 0.x versions; [What's new](/en/changelog/) lists each change. To own and edit the source of a frame, copy the `app-shell` block from [App screens](/en/app-screens/).
+| You want | Start from |
+| --- | --- |
+| A running app to change bit by bit | The [Admin](/en/examples/#admin) starter project |
+| To move from shadcn/ui | [Page by page](/en/admin-shadcn/) |
+| To own and edit the source of a frame | The `app-shell` block in [App screens](/en/app-screens/) |
 
-To start from an app that already runs, take the [Admin](/en/examples/#admin) starter project. If your admin app is on shadcn/ui, [move it page by page](/en/admin-shadcn/).
+The package is still at 0.x, so its API may change: read [What's new](/en/changelog/) before you upgrade.
+
+This page builds the app in the order of these files, using TanStack Router with file-based routes. For any other router, see [Another router](#another-router).
+
+| File | What it holds |
+| --- | --- |
+| `src/admin.config.tsx` | The [config](#config): name, menu |
+| `src/routes/__root.tsx` | [The frame](#the-frame) around every page |
+| `src/main.tsx` | CSS, router, [error pages](#error-not-found-and-offline-pages) |
+| `src/auth.ts` | [Signing in](#signing-in); can be added later |
+| `src/api.ts` | [Calling the API](#calling-the-api) |
+| `src/routes/orders.tsx`… | Your [pages](#building-pages) |
 
 ## Install
 
 <Steps>
 
-1. Install the three packages, at the same version:
+1. Install the three packages, at the same version. If the app has no TanStack Router yet, also install `@tanstack/react-router` and the Vite plugin `@tanstack/router-plugin` ([TanStack's guide](https://tanstack.com/router/latest/docs/framework/react/installation/with-vite)).
 
    ```sh
    npm install @homielab/vui-admin @homielab/vui-react @homielab/vui
    ```
 
-2. Load the CSS once. The file holds the tokens, the components, the motifs and the two fonts, Vietnam UI Sans and Alegreya:
+2. Load the CSS once. The file holds the tokens, the components, the motifs and the two fonts:
 
    ```ts title="src/main.tsx"
    import '@homielab/vui-admin/styles.css'
    ```
 
-   With Tailwind CSS, load the parts yourself in the layer order shown in [Installation](/en/getting-started/), not this file.
+   With Tailwind CSS, leave this file out and load the parts in the order shown in [Installation](/en/getting-started/), with the two fonts.
 
-3. Put the script from [Light and dark](/en/theming/) in the `<head>` of `index.html`, so the wrong theme never flashes on load.
+3. Put the [no-flash script](/en/theming/#remember-the-choice-no-flash) in the `<head>` of `index.html`.
 
 </Steps>
 
@@ -61,17 +76,17 @@ export const config: AdminConfig = {
 | Field | Meaning |
 | --- | --- |
 | `name` | The app's name, in the top bar and at the top of the drawer |
-| `logo` | A picture before the name; decoration, so screen readers skip it |
+| `logo` | A picture before the name. Screen readers skip it |
 | `homeHref` | Where the name leads, `/` by default |
-| `menu` | Groups of items. A group may have a `label`; an item has `href`, `label`, `icon`, `badge` |
-| `commands` | Commands of your own in the [quick search](#quick-search) |
+| `menu` | Groups of items. A group may have a `label`; an item has `href` and `label`, and may have `icon` and `badge` |
+| `commands` | Your own commands in the [quick search](#quick-search) |
 | `locale` | `vi` (default) or `en`, for the frame and every component inside. Set the `lang` of `<html>` to match |
-| `router` | How the frame talks to your router |
-| `auth` | Who may come in, see [Signing in](#signing-in). Without it, the frame shows to everyone |
+| `router` | Connects the frame to your router |
+| `auth` | Who may come in, see [Signing in](#signing-in). Without it, anyone can |
 
-- `badge` needs a `label`: screen readers read it in place of the number. Nothing shows at 0.
-- An item whose `href` is a full address (`https://…`) is a plain link, outside the router.
-- The config may change while the app runs, for example to update a count in the menu: build the new object in a component and pass it to `AdminProvider`.
+- **Counts in the menu**: `badge` needs a `label`, which screen readers read in place of the number. Nothing shows at 0.
+- **Links to other sites**: an item whose `href` is a full address (`https://…`) does not go through the router.
+- **Changing it while the app runs**, for example to update a `badge`: build a new config object in a component and pass it to `AdminProvider`.
 
 ## The frame
 
@@ -94,17 +109,18 @@ export const Route = createRootRoute({
 })
 ```
 
-- **Where you are**: the menu marks the item that matches the path. On `/orders/1042` it marks `/orders`; when several match, the longest wins. The item `/` matches only itself.
-- **The sidebar** folds to a column of icons and remembers it. When the frame is narrower than 36rem, the menu button opens a drawer instead.
+- **Current item**: `/orders/1042` belongs to `/orders`. When several items match, the longest wins. The item `/` matches only itself.
+- **Sidebar**: folds to a column of icons and remembers the choice. When the frame is narrower than 36rem, it becomes a drawer.
 - **Theme**: light, dark or as the system, remembered.
-- **Keyboard**: the first Tab shows the link "Skip to main content" ([Skip link](/en/components/skip-link/)), past the top bar and the menu. It is built in, so don't add a second one.
+- **Keyboard**: the [Skip link](/en/components/skip-link/) "Skip to main content" is built in, so don't add a second one.
 - **Offline**: the frame says so above the content and leaves the open page as it is.
+- **Title**: each page needs one `<h1>`; [`Page`](#building-pages) has it built in.
 
-`AdminShell` has two places for your own parts in the top bar: `actions` (a help link, for example) and `userMenu`, in place of the built-in user menu. Each page has its own `<h1>`.
+The `actions` prop of `AdminShell` adds your own parts to the top bar, such as a help link; `userMenu` replaces the built-in user menu.
 
 ### Quick search
 
-Ctrl+K (⌘K on a Mac) or the magnifier in the top bar opens the quick search: type a few letters, press Enter, and you are at that item of the menu. The name of a group finds everything in it. Add commands of your own with `commands` in the config:
+Ctrl+K (⌘K on a Mac) or the magnifier opens the quick search, to go to an item of the menu. Words without Vietnamese marks and names of groups work too. Add your own commands with `commands` in the config:
 
 ```tsx
 commands: [
@@ -113,11 +129,17 @@ commands: [
 ]
 ```
 
-A command has either `href` (a path of the app or a full address) or `onSelect`. `keywords` are other words that find it, `group` is its heading, "Commands" by default. The quick search stays closed while a confirmation is waiting for an answer.
+| Field | Meaning |
+| --- | --- |
+| `href` or `onSelect` | Where it leads (a path of the app or a full address), or what it does |
+| `keywords` | Other words that find it |
+| `group` | Its heading, "Commands" by default |
+
+The quick search does not open while a confirmation is on screen.
 
 ### Breadcrumb
 
-The breadcrumb is the group, the menu item, then what the page adds:
+The frame shows the group and the menu item. A page below them adds its own part with `useBreadcrumb`:
 
 ```tsx
 import { useBreadcrumb } from '@homielab/vui-admin'
@@ -128,29 +150,41 @@ function OrderPage() {
 }
 ```
 
-On a page under a menu item that adds nothing, the item stays a link back to its list. When the page itself would be the only entry, the breadcrumb is hidden, since it would repeat the page's title.
+When such a page adds nothing, the menu item is still a link back to the list. The breadcrumb is hidden when the open page would be its only entry.
 
 ## Error, not-found and offline pages
 
 ```tsx title="src/main.tsx"
+import '@homielab/vui-admin/styles.css'
+
+import { createRoot } from 'react-dom/client'
 import { NotFoundPage } from '@homielab/vui-admin'
 import { RouteErrorPage } from '@homielab/vui-admin/tanstack-router'
+import { createRouter, RouterProvider } from '@tanstack/react-router'
+
+import { routeTree } from './routeTree.gen'
 
 const router = createRouter({
   routeTree,
   defaultErrorComponent: RouteErrorPage,
   defaultNotFoundComponent: () => <NotFoundPage />
 })
+
+createRoot(document.getElementById('root')!).render(<RouterProvider router={router} />)
 ```
 
-- `RouteErrorPage` shows the error of a route; "Try again" also runs its loader again. If the error came while offline, the page says you are offline and tries again by itself once the connection is back.
-- `NotFoundPage` takes `title`, `description` and `actions`, so it also serves for a record that was deleted.
-- An error while rendering a page replaces only the content; the menu keeps working.
-- `ErrorPage`, `OfflinePage` and `AdminErrorBoundary` are the separate parts, for use with another router.
+- **`RouteErrorPage`**: shows the error of a route. "Try again" also runs the loader again. While offline, the page says so and tries again by itself once the connection is back.
+- **`NotFoundPage`**: takes `title`, `description` and `actions`, so it also serves for a record that was deleted.
+- **Errors while rendering**: only the content is replaced by the error page; the menu keeps working.
+- **Another router**: use the separate parts `ErrorPage`, `OfflinePage` and `AdminErrorBoundary`.
+
+The Vite plugin `@tanstack/router-plugin` generates `routeTree.gen.ts` from the `src/routes` folder.
 
 ## Signing in
 
-With `auth` in the config, the frame shows only once someone is signed in, and the top bar has a user menu: name, email, signing out. Create the adapter once, outside any component. Two come with the package, both relying on a cookie your server sets; the package keeps no token in the browser.
+Create an adapter in `src/auth.ts`, outside any component, and put it in the `auth` field of the config. The frame then shows only to someone signed in, and the top bar gets a user menu: name, email, signing out.
+
+`accessAuth` and `passwordAuth` are built in. Both rely on a cookie your server sets and keep no token in the browser.
 
 :::caution
 The frame only hides the screen. Your server must still check every request.
@@ -158,7 +192,7 @@ The frame only hides the screen. Your server must still check every request.
 
 ### Cloudflare Access
 
-Access shows its own sign-in page before the app loads, so the app only needs to know who came in:
+Access handles the sign-in page before the app loads. The app only asks your server who came in:
 
 ```ts title="src/auth.ts"
 import { accessAuth } from '@homielab/vui-admin'
@@ -166,7 +200,10 @@ import { accessAuth } from '@homielab/vui-admin'
 export const auth = accessAuth({ user: '/api/me' })
 ```
 
-`user` is the address that answers `{ name, email, picture }`; `name` or `email` is enough. For an answer of another shape, read it with `toUser`. Signing out goes through `/cdn-cgi/access/logout`, which ends the session in **every** app behind the same Access; `returnTo` is the full address to come back to, in the same Access account.
+- **`user`**: the address that answers `{ name, email, picture }`, with at least `name` or `email`.
+- **`toUser`**: a function that turns the answer into that shape, when your server sends another one.
+- **`returnTo`**: the full address to come back to after signing out, in the same Access account.
+- **Signing out**: ends the session in **every** app behind the same Access.
 
 ### Username and password
 
@@ -188,11 +225,17 @@ export const auth = passwordAuth({
 | `POST /api/login` | Gets `{ username, password }` and sets the session cookie, `HttpOnly; Secure; SameSite=Lax`. Answers 401 when they are wrong, 429 after too many tries |
 | `POST /api/logout` | Clears the session and the cookie |
 
-Add `remember: true` for a "Keep me signed in on this device" checkbox (the server also gets `remember`), `forgotHref` for a "Forgot your password?" link, and `description` for the line under the title (the app's name by default). After signing in or out the page loads again, so nothing of the previous user is left.
+| Option | Effect |
+| --- | --- |
+| `remember: true` | A "Keep me signed in on this device" checkbox; the server also gets `remember` |
+| `forgotHref` | A "Forgot your password?" link |
+| `description` | The line under the title, the app's name by default |
+
+`toUser` works as above. After signing in or out, the page loads again by itself.
 
 ### An adapter of your own
 
-An adapter is an object: `getUser`, `logout`, and optionally `login` and `onExpired`. With OIDC, for example, when your server does the redirects and keeps the session in a cookie:
+With OIDC, for example, when your server does the redirects and keeps the session in a cookie:
 
 ```tsx title="src/auth.tsx"
 import { ApiError, createApi, SignInPage, type AdminAuth, type AdminUser } from '@homielab/vui-admin'
@@ -219,10 +262,14 @@ export const auth: AdminAuth = {
 }
 ```
 
-- `login` is the screen shown while nobody is signed in. Without one, the frame offers to reload the page.
-- `logout` ends the session, then leaves the page or reloads it. Let it throw when signing out failed: the frame tells the user.
-- `onExpired` is called once when the session ends, for you to clear what you keep.
-- In a component, `useUser()` tells who is signed in. `AuthGuard` is the guard alone, for use without `AdminShell`.
+| Member | What it does |
+| --- | --- |
+| `getUser` | Returns the user, or `null` when nobody is signed in. Throws when it cannot tell |
+| `logout` | Ends the session, then leaves the page or reloads it. Throws when signing out failed, so the frame can tell the user |
+| `login` (optional) | The screen while nobody is signed in. Without one, the frame offers to reload the page |
+| `onExpired` (optional) | Called once when the session ends, for you to clear the data you keep |
+
+In a component, `useUser()` returns who is signed in. Without `AdminShell`, wrap the page in `AuthGuard` to keep out anyone not signed in.
 
 ## Calling the API
 
@@ -236,9 +283,10 @@ const orders = await api.get<Order[]>('/orders', { query: { status: 'new' } })
 await api.post('/orders', { item: 'Conical hat', quantity: 2 })
 ```
 
-- **The session ends**: when the API answers 401 to someone signed in, the frame says so and offers to sign in again. The open page stays, so the user can copy what they were writing.
-- **CSRF**: `csrf.cookie` is the cookie in which your server puts the token. It goes back in the `X-CSRF-Token` header (rename it with `csrf.header`), only with requests that change something.
-- **Errors**: every failure is an `ApiError`, whether the server sends problem+json (RFC 9457), `{ error: '…' }` or `{ error: { message, fields } }`:
+- **The session ends**: when the API answers 401, the frame offers to sign in again and keeps the open page, so the user can copy what they were writing. This needs `auth`, as above.
+- **CSRF**: `csrf.cookie` is the cookie in which your server puts the token. Requests that change something send it back in the `X-CSRF-Token` header; rename it with `csrf.header`.
+- **Files and streams**: `api.raw(method, path)` returns the `Response` itself.
+- **Errors**: every failure is an `ApiError`. The server may send problem+json (RFC 9457), `{ error: '…' }` or `{ error: { message, fields } }`:
 
 ```ts
 try {
@@ -252,18 +300,19 @@ try {
 }
 ```
 
-`api.raw(method, path)` gives the `Response` itself, for a file or a stream.
-
 ## Building pages
 
-These parts all work alone; take the ones you need. They need `AdminProvider` above, which also holds the toasts: don't add another `<Toaster />`.
+Take the parts you need. They must all be inside `AdminProvider`. It already holds the toasts, so don't add another `<Toaster />`.
 
 ### A list with a table
+
+The example has four parts: `offsetPages` loads the data, `useDataTable` holds the state, `DataTable` draws the table, `RecordSheet` shows the details of the open row.
 
 ```tsx title="src/routes/orders.tsx"
 import { useState } from 'react'
 import { DataTable, offsetPages, Page, RecordSheet, StatusBadge, useDataTable, useFormat, type StatusMap } from '@homielab/vui-admin'
 import { Button } from '@homielab/vui-react/button'
+import { createFileRoute } from '@tanstack/react-router'
 
 import { api } from '../api'
 
@@ -284,7 +333,9 @@ const pages = offsetPages<Order>(({ offset, limit, search, filters, sort, signal
   api.get('/orders', { query: { offset, limit, q: search, status: filters.status, sort: sort?.column, dir: sort?.direction }, signal })
 )
 
-export function OrdersPage() {
+export const Route = createFileRoute('/orders')({ component: OrdersPage })
+
+function OrdersPage() {
   const format = useFormat()
   const [open, setOpen] = useState<Order | null>(null)
   const table = useDataTable({
@@ -315,24 +366,28 @@ export function OrdersPage() {
 }
 ```
 
-- **Columns**: `value` is what the column holds, `cell` what it shows; one of the two is enough. The first column names the row.
-- **States**: loading, empty, nothing found, and failed with "Try again" are built in and read by screen readers. `empty` changes the words of an empty list.
-- **Choosing rows**: `bulkActions={(ids) => <Button>…</Button>}` adds the checkboxes. Chosen rows stay from page to page, and are let go when the search or a filter changes.
-- **After a change**, call `table.reload()` to load the same page again. If the chosen rows are gone, after deleting them for example, also call `table.setSelected([])`.
-- `size` is the number of rows per page, 20 by default.
-- `resetKey` starts again from the first page, for example when the user picks another shop.
+- **Columns**: `value` is what the column holds, `cell` what it shows; at least one is needed. The first column names the row.
+- **States**: loading, empty, nothing found, and failed with "Try again" are built in. Change the words of an empty list with `empty`.
+- **Choosing rows**: `bulkActions={(ids) => <Button>…</Button>}` adds the checkboxes. Chosen rows stay from page to page, and are cleared when the search or a filter changes.
+- **After a change**: call `table.reload()`. If you have just deleted the chosen rows, also call `table.setSelected([])`.
+- **Rows per page**: `size`, 20 by default.
+- **Back to the first page**: change `resetKey`, for example when the user picks another shop.
 
 ### Where the rows come from
 
-| Adapter | For | Gets | Answers |
+Pick an adapter by how your API answers:
+
+| Adapter | For | `load` gets | `load` returns |
 | --- | --- | --- | --- |
 | `clientPages(rows)` | Rows the app holds, all of them | | |
 | `offsetPages(load)` | An API that counts | `offset`, `limit` | `{ items, total }` |
 | `cursorPages(load)` | An API with a cursor | `cursor`, `limit` | `{ items, next_cursor }` |
 
-The last two also pass `search`, `filters`, `sort` and `signal`; the server does the searching. `clientPages` does it in the browser: search ignores Vietnamese marks (`duc` finds `Đức`), sorting follows the Vietnamese alphabet, and `compare: 'name'` on a column sorts people by their given name. Each of its filters needs a `match`.
+- **The server searches and filters**: with `offsetPages` and `cursorPages`, `load` also gets `search`, `filters`, `sort` and `signal` to pass on.
+- **The browser searches and filters**: `clientPages` ignores Vietnamese marks (`duc` finds `Đức`) and sorts by the Vietnamese alphabet. Each filter needs a `match`.
+- **People's names**: with `clientPages`, set `compare: 'name'` on a column to sort by given name, not family name.
 
-No data-fetching library is needed. With TanStack Query, for example:
+A data-fetching library is optional. `clientPages` with TanStack Query, for example:
 
 ```tsx
 const query = useQuery({ queryKey: ['customers'], queryFn: () => api.get<Customer[]>('/customers') })
@@ -344,7 +399,7 @@ const table = useDataTable({
 })
 ```
 
-An API of another shape needs an adapter: an object whose `load` answers `rows`, with `total` or `next`. What you give as `next` comes back as `cursor` for the next page:
+For an API of another shape, write your own adapter: an object whose `load` returns `rows`, with `total` or `next`. The value of `next` comes back as `cursor` for the next page:
 
 ```ts
 import type { PagesAdapter } from '@homielab/vui-admin'
@@ -357,7 +412,7 @@ const pages: PagesAdapter<Order> = {
 }
 ```
 
-`Pager` is the previous and next buttons alone, for a list of your own: `<Pager table={table} label='Orders' />`.
+A list of your own can still use the previous and next buttons: `<Pager table={table} label='Orders' />`.
 
 ### Asking before a step that matters
 
@@ -381,7 +436,10 @@ async function cancelOrder(order: Order) {
 }
 ```
 
-The answer is `null` for no, `{ reason }` for yes. `reason` may be `'optional'`, or left out. `ConfirmDialog` is the dialog itself, when you want to hold `open` yourself.
+- **The answer**: `null` for no, `{ reason }` for yes.
+- **`reason`**: `'required'` insists on a reason, `'optional'` leaves it to the user. Without it, the dialog does not ask.
+- **`tone: 'danger'`**: for deleting and for what cannot be undone.
+- **To hold the open state yourself**: use `ConfirmDialog` with `open`.
 
 ### Live figures
 
@@ -404,11 +462,13 @@ function ServerPage() {
 }
 ```
 
-`useLive` waits `interval` after each answer before it asks again. It rests while the tab is hidden, asks at once when the tab is back, and stops when the session ends. `refresh()` asks now.
+- **Pace**: `useLive` waits `interval` (10 seconds by default) after each answer before it asks again.
+- **Rest**: it pauses while the tab is hidden and asks at once when the tab is back. When the session ends, it stops for good.
+- **Ask now**: call `refresh()`.
 
 ### Numbers, dates and money
 
-`useFormat()` writes in the language of the app and the time zone of the device. A missing value gives `–`.
+`useFormat()` writes in the language of the app and the time zone of the device. A missing value shows as `–`.
 
 | | English | Vietnamese |
 | --- | --- | --- |
@@ -419,11 +479,11 @@ function ServerPage() {
 | `duration(3900000)` | 1 hr 5 min | 1 giờ 5 phút |
 | `relative(…)` | 5 minutes ago | 5 phút trước |
 
-`date` and `time` give the two halves of `dateTime`. For another time zone, or outside React: `createFormat('en', { timeZone: 'Asia/Ho_Chi_Minh' })`.
+`date` and `time` are the two halves of `dateTime`. For another time zone, or outside React: `createFormat('en', { timeZone: 'Asia/Ho_Chi_Minh' })`.
 
 ## A Cloudflare Worker in front of the API
 
-When the app runs on Cloudflare Workers and the API on another server, `accessProxy` passes requests on to that server with the JWT of Access. The browser talks to one domain only, so there is no CORS to set up:
+For an app on Cloudflare Workers behind Cloudflare Access, with the API on another server. `accessProxy` passes requests on to that server with the JWT of Access. The browser calls one domain only, so no CORS is needed:
 
 ```ts title="worker/index.ts"
 import { accessProxy } from '@homielab/vui-admin/worker'
@@ -462,19 +522,19 @@ export default {
 <Steps>
 
 1. Create an Access application for the whole domain `admin.example.com`, not only for `/api`.
-2. Turn off `workers_dev` and `preview_urls` as above. Those addresses are not covered by the Access application you just made.
+2. Turn off `workers_dev` and `preview_urls` as above, because Access does not protect those addresses.
 3. On the server, check the JWT in the `Cf-Access-Jwt-Assertion` header on every request: signature, `iss`, `aud`, expiry. The Worker only looks whether the header is there. Follow [Cloudflare's guide](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/).
 
 </Steps>
 
-- The path of `upstream` takes the place of `prefix`: `/api/orders` becomes `https://api.example.com/v1/orders`. A path outside `prefix` gives `null`, so the Worker goes on.
-- The Worker answers 401 without a JWT, 405 to a method you did not allow, and 403 to a request that changes something and comes from another site.
-- The browser sees only the common headers of the answer. To let others through, `Set-Cookie` included, list them in `exposeHeaders`.
-- `headers` go to the server only, for example a key by which it refuses requests that did not come through the Worker. Keep the value in a secret.
+- **Paths**: the path of `upstream` takes the place of `prefix`, so `/api/orders` becomes `https://api.example.com/v1/orders`. Outside `prefix`, `proxy` returns `null` and the Worker goes on.
+- **Errors from the Worker itself**: 401 without a JWT, 405 for a method you did not allow, 403 when a request that changes something comes from another site.
+- **`exposeHeaders`**: the browser gets only the common headers of the answer. List here the others to let through, `Set-Cookie` included.
+- **`headers`**: sent to the server only, for example a key by which it refuses requests that did not come through the Worker. Keep the value in a secret.
 
 ## Another router
 
-The package comes with an adapter for TanStack Router. For another router, write an object with three members, once, outside any component. With React Router, for example:
+`tanstackRouter` is built in. For another router, write an object with three members, outside any component, and put it in the `router` field of the config. With React Router, for example:
 
 ```tsx
 import type { AdminRouter } from '@homielab/vui-admin'
@@ -490,4 +550,5 @@ export const reactRouter: AdminRouter = {
 }
 ```
 
-`Link` must pass its other props (`ref` included) to the `<a>`. `usePathname` returns the path without the query, the hash or the base path.
+- **`Link`**: passes every other prop, `ref` included, to the `<a>`.
+- **`usePathname`**: returns the path without the query, the hash or the base path.

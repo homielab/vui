@@ -28,7 +28,7 @@ for (const frame of document.querySelectorAll('.vui-table-wrap')) {
 
 ## Sắp xếp
 
-Tiêu đề cột là một nút; `aria-sort` trên `th` cho biết thứ tự, mũi tên vẽ nó, còn chữ ẩn trong nút (", tăng dần") đọc nó cho trình đọc màn hình không đọc `aria-sort`. Cột chưa sắp có mũi tên hai chiều mờ. Bạn tự sắp dữ liệu; đoạn script dưới chỉ là ví dụ.
+Tiêu đề cột là một nút. `aria-sort` trên `th` cho biết thứ tự; chữ ẩn trong nút (", tăng dần") dành cho trình đọc màn hình không đọc `aria-sort`. Bạn tự sắp dữ liệu; script dưới đây chỉ là ví dụ.
 
 <Preview stack code={`<div class="vui-table-wrap" role="region" aria-labelledby="tbl-sort-cap">
   <table class="vui-table">
@@ -65,7 +65,9 @@ for (const th of document.querySelectorAll('.vui-table th[aria-sort]')) {
 
 ## Chọn dòng
 
-Cột đầu là các ô `.vui-checkbox`, mỗi ô có tên ("Chọn Vạn Văn Minh"). Ô ở đầu bảng chọn tất cả, ở trạng thái lửng (`indeterminate`) khi mới chọn một phần. Dòng được chọn có `data-selected`: nền son nhạt và một vạch son ở đầu dòng, nên không chỉ dựa vào màu.
+- Mỗi ô `.vui-checkbox` ở cột đầu có tên riêng, như "Chọn Vạn Văn Minh".
+- Ô ở đầu bảng chọn tất cả; đặt `indeterminate` khi mới chọn một phần.
+- Dòng được chọn có `data-selected`.
 
 <Preview stack code={`<div class="vui-table-wrap" role="region" aria-labelledby="tbl-pick-cap">
   <table class="vui-table">
@@ -97,7 +99,7 @@ for (const table of document.querySelectorAll('.vui-table:has(thead .vui-table-s
 
 ## Đầu bảng và cột đầu dính
 
-`data-sticky="header"`, `"column"` hoặc `"header column"` trên `<table>`: đầu bảng và / hoặc cột đầu (cùng cột chọn dòng nếu có) đứng yên khi khung cuộn. Khung khi đó cao tối đa `--vui-table-max` (mặc định 24rem). Bảng dài thêm `data-density="compact"` để hàng thấp hơn.
+Đặt `data-sticky` trên `<table>`: `"header"`, `"column"` hoặc `"header column"`. Cột chọn dòng dính cùng cột đầu. Khung cao tối đa `--vui-table-max` (mặc định 24rem). Bảng dài thêm `data-density="compact"` để hàng thấp hơn.
 
 <Preview stack code={`<div class="vui-table-wrap" role="region" aria-labelledby="tbl-sticky-cap" tabindex="0" style="--vui-table-max:14rem">
   <table class="vui-table" data-sticky="header column" data-density="compact">
@@ -117,7 +119,8 @@ for (const table of document.querySelectorAll('.vui-table:has(thead .vui-table-s
 
 ## Trống và đang tải
 
-Không có dòng nào: một dòng `.vui-table-empty` trải hết các cột, trong đó là [Empty state](../empty-state/). Đang tải: `aria-busy="true"` trên bảng, các dòng `.vui-table-loading` chứa [Skeleton](../skeleton/) ẩn khỏi trình đọc màn hình, và một `role="status"` nói "Đang tải dữ liệu".
+- **Trống**: một dòng `.vui-table-empty` trải hết các cột, chứa [Empty state](../empty-state/).
+- **Đang tải**: `aria-busy="true"` trên bảng, các dòng `.vui-table-loading` có `aria-hidden="true"` chứa [Skeleton](../skeleton/), và một `role="status"` ghi "Đang tải dữ liệu".
 
 <Preview stack code={`<div class="vui-table-wrap" role="region" aria-labelledby="tbl-empty-cap">
   <table class="vui-table">
@@ -147,13 +150,13 @@ Không có dòng nào: một dòng `.vui-table-empty` trải hết các cột, t
 
 ## Hướng dẫn
 
-- Bọc trong `.vui-table-wrap`: bảng rộng cuộn ngang trên điện thoại thay vì bóp cột.
-- Số căn phải (`data-align="end"`), chữ số đều nhau để so được theo cột.
-- Khung là `role="region"` có tên (từ caption qua `aria-labelledby`, không có caption thì `aria-label`). Khung có sẵn `tabindex="0"` để người dùng bàn phím luôn cuộn được, kể cả trước khi script chạy; đoạn script ở trên bỏ nó khi bảng vừa khung, nên không thêm một điểm Tab thừa.
-- Có `caption` hoặc tiêu đề gần đó; tiêu đề cột dùng `th scope="col"`, ô đầu mỗi hàng là `th scope="row"`.
-- Ô không xuống dòng để cột thẳng hàng; bảng rộng thì cuộn. Ô chữ dài (ghi chú, địa chỉ) thêm `data-wrap`.
-- Ô trống ghi rõ ("Chưa rõ") thay vì để trắng hay gạch ngang.
-- Hình dáng: khung có góc bo đều (`--vui-radius-md`).
+- **Khung cuộn**: bọc bảng trong `.vui-table-wrap`, để bảng rộng cuộn ngang trên điện thoại thay vì bóp cột.
+- **Tên khung**: `role="region"` với `aria-labelledby` trỏ tới caption; không có caption thì dùng `aria-label`.
+- **Bàn phím**: khung có `tabindex="0"` để cuộn được bằng bàn phím. Script ở ví dụ đầu bỏ nó khi bảng vừa khung.
+- **Tiêu đề**: có `caption` hoặc tiêu đề gần đó; tiêu đề cột là `th scope="col"`, ô đầu mỗi hàng là `th scope="row"`.
+- **Số**: căn phải bằng `data-align="end"`.
+- **Chữ dài**: ô mặc định không xuống dòng; ghi chú, địa chỉ thì thêm `data-wrap`.
+- **Ô trống**: ghi rõ ("Chưa rõ") thay vì để trắng hay gạch ngang.
 
 ## React
 
@@ -166,8 +169,8 @@ import { Table } from '@/components/ui/table'
 </Table>
 ```
 
-- Không có `caption` thì đặt `label` (mặc định "Bảng"). Khung tự nhận `tabindex="0"` khi bảng tràn (và lúc mới hiện, trước khi đo).
-- `density='compact'`: hàng thấp hơn cho bảng nhiều dòng (HTML: `data-density="compact"` trên `<table>`).
+- Không có `caption` thì đặt `label` (mặc định "Bảng"). Khung tự nhận `tabindex="0"` khi bảng tràn.
+- `density='compact'`: hàng thấp hơn cho bảng nhiều dòng.
 - `className`, `ref` và props khác vào `<table>`; khung nhận `wrapClassName` và `wrapProps` (cả `ref`).
 
 Sắp xếp, chọn dòng, trống, đang tải:
@@ -203,11 +206,12 @@ const rows = sortBy(guests, sort) // bạn tự sắp
 </Table>
 ```
 
-- `sort` + `onSortChange` (dạng `{ column, direction }` hoặc `null`) và `TableSortHeader column="..."`: bấm lần đầu sắp tăng dần, lần nữa giảm dần. Bảng không tự sắp; bạn sắp dữ liệu theo `sort`.
-- `selected` + `onSelectedChange` (mảng id), `rowIds` (id các dòng đang hiện, cho ô chọn tất cả); `TableSelectAll` ở đầu bảng, `TableRow rowId` + `TableSelectCell label` ở mỗi dòng.
-- `sticky="header" | "column" | "both"`, `maxHeight` (mặc định 24rem).
-- `loading` đánh dấu bảng bận và báo cho trình đọc màn hình; hiện `TableLoadingRows columns={n}` trong lúc đó. Không có dòng: `TableEmpty colSpan={n}` chứa `EmptyState`.
-- `labels` đổi chữ ẩn (`loading`, `ascending`, `descending`, `selectAll`), mặc định tiếng Việt, tiếng Anh trong [`VuiProvider`](/react/#ngôn-ngữ).
+- **Sắp xếp**: `sort` + `onSortChange` (`{ column, direction }` hoặc `null`) và `TableSortHeader column="..."`. Bấm lần đầu sắp tăng dần, lần nữa giảm dần. Bảng không tự sắp dữ liệu.
+- **Chọn dòng**: `selected` + `onSelectedChange` (mảng id), `rowIds` là id các dòng đang hiện. Đặt `TableSelectAll` ở đầu bảng, `TableRow rowId` và `TableSelectCell label` ở mỗi dòng.
+- **Dính**: `sticky="header" | "column" | "both"`, `maxHeight` (mặc định 24rem).
+- **Đang tải**: `loading` báo cho trình đọc màn hình; bạn tự hiện `TableLoadingRows columns={n}`.
+- **Trống**: `TableEmpty colSpan={n}` chứa `EmptyState`.
+- `labels`: đổi chữ ẩn `loading`, `ascending`, `descending`, `selectAll`. Mặc định tiếng Việt, hoặc theo [`VuiProvider`](/react/#ngôn-ngữ).
 
 Cài: `npx shadcn add @vui/table`. Xem [React](/react/).
 

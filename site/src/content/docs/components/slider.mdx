@@ -25,13 +25,11 @@ Chọn một giá trị trên khoảng, khi cảm nhận quan trọng hơn con s
 
 ## Hướng dẫn
 
-- Luôn hiện giá trị hiện tại cạnh nhãn (`<output>`).
-- Cần con số chính xác (tuổi, năm sinh) thì dùng Input.
-- `--vui-slider-fill` (0%–100%) tô phần đã chọn trên Chrome và Safari, Firefox tự tô. HTML thuần cần đoạn script ngắn ở trên để cập nhật nó và `<output>`; component React tự làm.
-- `<output>` nối với một thanh trượt có `aria-valuetext` thì thêm `aria-live="off"`, để giá trị không bị đọc hai lần khi kéo.
-- `aria-valuetext` khi giá trị có đơn vị ("110%"), để trình đọc màn hình đọc đúng như chữ đang hiện.
-- Bàn phím: mũi tên đổi theo `step`, Home/End về hai đầu.
-- Núm kéo là một viên bo đều, dễ thấy và dễ nắm.
+- **Khi nào dùng**: chỉnh theo cảm nhận. Cần con số chính xác (tuổi, năm sinh) thì dùng Input.
+- **Giá trị hiện tại**: luôn hiện cạnh nhãn (`<output>`).
+- **HTML thuần**: cần đoạn script ngắn ở trên để cập nhật `<output>` và `--vui-slider-fill` (0%–100%, tô phần đã chọn trên Chrome và Safari). React tự làm.
+- **Đơn vị**: giá trị có đơn vị ("110%") thì đặt `aria-valuetext` đúng như chữ đang hiện. Khi đó thêm `aria-live="off"` cho `<output>`, để giá trị không bị đọc hai lần.
+- **Bàn phím**: mũi tên đổi theo `step`, Home/End về hai đầu.
 
 ## React
 
@@ -41,7 +39,10 @@ import { Slider } from '@/components/ui/slider'
 <Slider label='Cỡ chữ' min={80} max={150} defaultValue={110} format={(v) => `${v}%`} />
 ```
 
-Props của `<input>` (`name`, `disabled`, `ref`, `className`, `style`…) tới thẳng thanh trượt; `fieldClassName` cho khung ngoài. `onValueChange` nhận số, `onChange` nhận sự kiện gốc. `hint` và `error` như Input. Form `reset` đưa thanh trượt về `defaultValue`.
+- Props của `<input>` (`name`, `disabled`, `ref`, `className`, `style`…) tới thẳng thanh trượt; `fieldClassName` cho khung ngoài.
+- `onValueChange` nhận số, `onChange` nhận sự kiện gốc.
+- `hint` và `error` như Input.
+- Form `reset` đưa thanh trượt về `defaultValue`.
 
 Cài: `npx shadcn add @vui/slider`. Xem [React](/react/).
 

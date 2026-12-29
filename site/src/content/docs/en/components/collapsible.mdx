@@ -6,7 +6,7 @@ description: "One region that opens and closes under its button; plain HTML is a
 import Preview from '../../../../components/Preview.astro'
 import PropsTable from '../../../../components/PropsTable.astro'
 
-Collapsible has no object of its own: the button is lacquer-red text with a chevron that turns when open. Use it when a bit of secondary content is wanted by few ("Xem 3 đời trước", see three generations back); several sections in a row, each with a title: [Accordion](/en/components/accordion/).
+Collapsible hides a bit of secondary content that few people need ("Xem 3 đời trước", see three generations back). For several sections in a row, each with a title, use [Accordion](/en/components/accordion/). The component has no artefact of its own: the button is cinnabar text with a chevron that turns when open.
 
 <Preview stack code={`<div style="max-width:30rem">
   <p style="margin:0">Vạn Văn Minh, đời thứ 5, chi trưởng.</p>
@@ -24,10 +24,10 @@ Collapsible has no object of its own: the button is lacquer-red text with a chev
 
 ## Guidelines
 
-- The button's words say what the region holds ("Xem 3 đời trước", "Thêm ghi chú"), not just "Xem thêm" (more). Changing the words when open is fine; `aria-expanded` already reports the state.
-- Don't hide what most people need, or form errors, in a closed region.
-- Plain HTML: `<details>` + `<summary>`, no script; the browser's Ctrl+F finds text in a closed region and opens it.
-- React: the button is a `<button aria-expanded>`, the region slides open by height (still with `prefers-reduced-motion`). `hiddenUntilFound` on `CollapsiblePanel` lets Ctrl+F find the text, as with `<details>`.
+- **Button text**: says what the region holds ("Xem 3 đời trước", "Thêm ghi chú"), not just "Xem thêm" (more). It may change when open ("Ẩn 3 đời trước", hide).
+- **Don't hide** what most people need, or form errors.
+- **Plain HTML**: `<details>` + `<summary>`, no script. The browser's Ctrl+F finds text in a closed region and opens it.
+- **React**: the button is a `<button aria-expanded>`. Add `hiddenUntilFound` on `CollapsiblePanel` so Ctrl+F finds the text, as with `<details>`.
 
 ## React
 
@@ -42,7 +42,8 @@ import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from '@/components/
 </Collapsible>
 ```
 
-- Built on Base UI Collapsible: `open` / `defaultOpen` / `onOpenChange`, `disabled` on `Collapsible`; `keepMounted` on `CollapsiblePanel` keeps the content in the page while closed.
+- `Collapsible`: `open` / `defaultOpen` / `onOpenChange`, `disabled`.
+- `CollapsiblePanel`: `keepMounted` keeps the content in the page while closed.
 
 Install: `npx shadcn add @vui/collapsible`. See [React](/en/react/).
 

@@ -6,7 +6,7 @@ description: "One spot in a sentence shows its words in turn, like the paper fig
 import Preview from '../../../../components/Preview.astro'
 import PropsTable from '../../../../components/PropsTable.astro'
 
-Text rotate comes from the **đèn kéo quân**, the Mid-Autumn trotting-horse lantern with a candle inside: its heat turns a ring of paper cut-outs (a ploughman, a scholar, soldiers on horseback), and their shadows pass one after another across the paper outside. Vietnamese still say memories come back "like a trotting-horse lantern". Here words take the place of figures: one spot in a sentence shows its words in turn, the new one rising as the old one drifts off. Under the spot runs a rule in gold leaf.
+Text rotate comes from the **đèn kéo quân**, the Mid-Autumn trotting-horse lantern with a candle inside: its heat turns a ring of paper cut-outs (a ploughman, a scholar, soldiers on horseback), and their shadows pass one after another across the paper outside. Vietnamese still say memories come back "like a trotting-horse lantern". Here words take the place of figures: one spot in a sentence shows its words in turn, over a rule in gold leaf.
 
 <Preview stack code={`<div>
   <p style="font-size: var(--vui-font-size-heading)">The calendar reminds the whole family of every
@@ -27,13 +27,13 @@ Text rotate comes from the **đèn kéo quân**, the Mid-Autumn trotting-horse l
 
 ## Guidelines
 
-- Two to six words, short and of one kind, so the sentence reads right with any of them. The first word is the one kept when it stops: put the most important first.
-- Screen readers read the `vui-sr-only` text once (all the words as one phrase, such as "death anniversary, wedding or Tết"); the moving words are `aria-hidden="true"`. No `aria-live` or `role="status"`: words that keep changing would keep being read.
-- The words go round twice, then rest on the first (`--vui-text-rotate-loops`); each stays 2.5 seconds (`--vui-text-rotate-step`). A pointer over them, or focus inside, pauses them.
-- Longer than 5 seconds (three words, twice round, is 15 seconds): a stop button follows the words (WCAG 2.2.2), `.vui-text-rotate-pause` with `aria-pressed`, inside `.vui-text-rotate`. Pressed, it sets `data-paused`, which stops the words on the first one. `data-loops="infinite"` never rests; the stop button is a must then too. With reduced motion the button hides, since nothing moves.
-- The spot is as wide as the longest word, so the sentence never jumps; a short word leaves a gap after it.
-- `prefers-reduced-motion`: nothing moves, every word shows at once, split by " / ".
-- At most one such spot per screen, usually in a heading.
+- **Words**: two to six, short and of one kind; the sentence must read right with any of them. Put the most important first, because it is the one left when they stop.
+- **How many**: at most one such spot per screen, usually in a heading.
+- **Screen readers**: write all the words as one phrase in `vui-sr-only` ("death anniversary, wedding or Tết"); the moving words are `aria-hidden="true"`. No `aria-live` or `role="status"`, or the words would keep being read.
+- **Timing**: each word stays 2.5 seconds (`--vui-text-rotate-step`); they go round twice (`--vui-text-rotate-loops`), then rest on the first. `data-loops="infinite"` never rests. A pointer over them, or focus inside, pauses them.
+- **Stop button**: required when the words move for more than 5 seconds (WCAG 2.2.2); three words, twice round, is already 15 seconds. Put `.vui-text-rotate-pause` with `aria-pressed` inside `.vui-text-rotate`, right after the words. Pressing it sets `data-paused` on `.vui-text-rotate`, which stops them on the first word.
+- **Width**: that of the longest word, so the sentence never jumps; a short word leaves a gap after it.
+- **Reduced motion**: under `prefers-reduced-motion` every word shows at once, split by " / ", and the stop button hides.
 
 ## React
 
@@ -45,7 +45,8 @@ import { TextRotate } from '@/components/ui/text-rotate'
 </p>
 ```
 
-- `words` (2 to 6), `label` (the phrase for screen readers; by default the words joined by commas), `interval` (seconds per word), `loops` (a count or `'infinite'`). The stop button comes by itself when the words move over 5 seconds; `labels.pause` names it (default 'Dừng chữ chạy', 'Stop the moving words' under an English [`VuiProvider`](/en/react/#language)). `paused` with `onPausedChange` drives it from outside; `pauseButton={false}` when the page has its own stop button.
+- **Stop button**: comes by itself when the words move for more than 5 seconds. Set `pauseButton={false}` when the page has its own.
+- **Control from outside**: use `paused` with `onPausedChange`.
 
 Install: `npx shadcn add @vui/text-rotate`. See [React](/en/react/).
 

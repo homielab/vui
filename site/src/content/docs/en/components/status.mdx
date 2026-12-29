@@ -6,7 +6,7 @@ description: "The state of something in words, with a coloured tile: open, pause
 import Preview from '../../../../components/Preview.astro'
 import PropsTable from '../../../../components/PropsTable.astro'
 
-Status has no object of its own: it is a small roof tile, like Badge's dot, set beside a line of text. The words give the state; the tile's colour only repeats it, and the neutral state is a hollow tile, so it reads the same without colour.
+Status has no object of its own: it is a small roof tile, like Badge's dot, set beside a line of text. The words give the state; the tile's colour only repeats it.
 
 <Preview code={`<span class="vui-status" data-tone="success"><span class="vui-status-dot" aria-hidden="true"></span>House open</span>
 <span class="vui-status" data-tone="accent"><span class="vui-status-dot" aria-hidden="true"></span>Under restoration</span>
@@ -16,18 +16,26 @@ Status has no object of its own: it is a small roof tile, like Badge's dot, set 
 
 ### The tile only
 
-Where room is short (a table cell, the corner of an avatar), the words stay, hidden from sight only.
+For tight spots, such as a table cell or the corner of an avatar. The words must still be there, in `vui-sr-only`.
 
 <Preview code={`<span class="vui-status" data-tone="success"><span class="vui-status-dot" aria-hidden="true"></span><span class="vui-sr-only">Online</span></span>
 <span class="vui-status" data-size="lg" data-tone="danger"><span class="vui-status-dot" aria-hidden="true"></span>Disconnected</span>`} />
 
 ## Guidelines
 
-- `<span class="vui-status">` holds `<span class="vui-status-dot" aria-hidden="true">` and the words. Always have words; to show only the tile, put them in `vui-sr-only`.
-- `data-tone` follows Alert: none (neutral, hollow tile), `info`, `success`, `accent` (warning), `danger`. `data-size="lg"` for body-size text.
-- Status gives one state; to flag something new (the `data-dot` dot) or count (3 new) use [Badge](/en/components/badge/), and for labels to filter by use [Tag](/en/components/tag/).
-- When a state changes while people look and they need to know now (disconnected), also tell them with a [Toast](/en/components/toast/) or an `aria-live` region; Status is not read out when it changes.
-- To put it on a corner of another element, use [Indicator](/en/components/indicator/).
+| `data-tone` | Meaning |
+| --- | --- |
+| Not set | Neutral, a hollow tile |
+| `info` | Information |
+| `success` | Success |
+| `accent` | Warning |
+| `danger` | Error |
+
+- **Structure**: `<span class="vui-status">` holds `<span class="vui-status-dot" aria-hidden="true">` and the words.
+- **Size**: `data-size="lg"` for body-size text.
+- **When to use something else**: to flag something new or show a count, use [Badge](/en/components/badge/); for labels to filter by, use [Tag](/en/components/tag/).
+- **A state that changes while people look**: Status is not read out. If they need to know now (disconnected), add a [Toast](/en/components/toast/) or an `aria-live` region.
+- **On a corner of another element**: use [Indicator](/en/components/indicator/).
 
 ## React
 
@@ -37,8 +45,6 @@ import { Status } from '@/components/ui/status'
 <Status tone='success'>House open</Status>
 <Status tone='success' hideLabel>Online</Status>
 ```
-
-- `tone` (`'neutral'` by default, `'info'`, `'success'`, `'accent'`, `'danger'`), `size` (`'md'`, `'lg'`), `hideLabel` (words for screen readers only).
 
 Install: `npx shadcn add @vui/status`. See [React](/en/react/).
 

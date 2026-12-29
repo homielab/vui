@@ -6,7 +6,7 @@ description: "Cắt ảnh hoặc một khối theo hình dáng Mái đình: góc
 import Preview from '../../../components/Preview.astro'
 import PropsTable from '../../../components/PropsTable.astro'
 
-Các hình cắt lấy từ ngôi đình làng đã kể ở [Mái đình thành hình dáng component](/origins/#mái-đình-thành-hình-dáng-component): góc mái cong thành góc đầu đao, hàng ngói vảy cá ở mép mái, và hoa thị bốn cánh của song cửa gỗ. Đây là hình cách điệu, không phải bản vẽ đo từ hiện vật.
+Các hình cắt lấy từ ngôi đình làng ở [Mái đình thành hình dáng component](/origins/#mái-đình-thành-hình-dáng-component): góc mái cong thành góc đầu đao, hàng ngói vảy cá ở mép mái, và hoa thị bốn cánh của song cửa gỗ. Đây là hình cách điệu, không phải bản vẽ đo từ hiện vật.
 
 <Preview code={`<img class="vui-mask" src="/origins/sen.webp" width="160" height="160" alt="Một bông sen hồng hé nở">
 <img class="vui-mask" data-shape="hoa-thi" src="/origins/sen.webp" width="160" height="160" alt="Một bông sen hồng hé nở">
@@ -36,11 +36,11 @@ Các hình cắt lấy từ ngôi đình làng đã kể ở [Mái đình thành
 
 ## Hướng dẫn
 
-- Hình cắt là trang trí: ảnh vẫn cần `alt` của nó, hoặc `alt=""` khi ảnh không mang thông tin.
-- Hoa thị cắt mất bốn góc và các khe giữa cánh: đừng dùng cho ảnh có chữ hay khuôn mặt nằm sát mép, và đừng dùng cho Avatar chỉ có chữ cái (chữ bị cắt mất); Avatar có ảnh thì được.
-- Ghi `width` và `height` cho ảnh để trang không giật khi ảnh tải xong; ảnh được phủ kín khung (`object-fit: cover`).
-- Phần bị cắt vẫn nhận cú nhấp ở vài trình duyệt: đừng đặt nút sát bên dưới một hình hoa thị.
-- Ở chế độ `forced-colors` ảnh vẫn hiện và vẫn được cắt; khối không có ảnh được tô màu chữ của hệ thống để còn thấy hình.
+- **Trợ năng**: ảnh vẫn cần `alt`, hoặc `alt=""` khi ảnh không mang thông tin.
+- **Hoa thị** cắt mất bốn góc và các khe giữa cánh. Đừng dùng cho ảnh có chữ hay khuôn mặt sát mép, hay cho Avatar chỉ có chữ cái.
+- **Kích thước ảnh**: ghi `width` và `height` để trang không giật khi ảnh tải xong. Ảnh phủ kín khung (`object-fit: cover`).
+- **Vùng nhấp**: ở vài trình duyệt, phần bị cắt vẫn nhận cú nhấp, nên đừng đặt nút sát bên dưới một hình hoa thị.
+- **Tương phản cao**: ảnh vẫn được cắt; khối không có ảnh được tô màu chữ của hệ thống để còn thấy hình.
 
 ## React
 
@@ -55,7 +55,8 @@ import { Avatar } from '@/components/ui/avatar'
 <Mask shape='circle' render={<Avatar name='Nguyễn Văn An' size='lg' />} />
 ```
 
-`shape`: `'dau-dao'` (mặc định), `'hoa-thi'`, `'ngoi'`, `'circle'`, `'square'`. `render` đặt hình cắt lên chính phần tử bạn đưa vào thay vì bọc thêm một `<span>`.
+- `shape`: `'dau-dao'` (mặc định), `'hoa-thi'`, `'ngoi'`, `'circle'`, `'square'`.
+- `render`: đặt hình cắt lên chính phần tử bạn đưa vào thay vì bọc thêm một `<span>`.
 
 Cài: `npx shadcn add @vui/mask`. Xem [React](/react/).
 

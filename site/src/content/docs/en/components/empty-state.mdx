@@ -25,10 +25,10 @@ Nothing here yet, and how to start.
 
 ## Guidelines
 
-- Say why it is empty and the first thing to do. One primary button, at most one more.
-- A small lotus (the simple version) is the default art; swap in a motif that suits the content. It is decoration only: `.vui-empty-art` has `aria-hidden="true"`.
-- Proverbs belong here (empty and welcome screens), not in error messages.
-- Empty search results: say what was searched and suggest another way to look.
+- **Content**: say why it is empty and the first thing to do. One primary button, at most one more.
+- **Art**: a small lotus by default; swap in a motif that suits the content. It is decoration only, so `.vui-empty-art` has `aria-hidden="true"`.
+- **Proverbs**: suit empty and welcome screens, not error messages.
+- **Empty search results**: say what was searched and suggest another way to look.
 
 ## React
 
@@ -43,9 +43,8 @@ import { EmptyState } from '@/components/ui/empty-state'
 />
 ```
 
-- `headingLevel` (2, 3 or 4; default 3) sets the title's heading level to fit the page outline.
-- `art` replaces the small lotus (decoration, hidden from screen readers); `null` shows none.
-- It has no words of its own: nothing to translate.
+- `headingLevel`: the title's heading level (2, 3 or 4; default 3), to fit the page outline.
+- `art`: replaces the lotus, hidden from screen readers; `null` shows none.
 
 Install: `npx shadcn add @vui/empty-state`. See [React](/en/react/).
 

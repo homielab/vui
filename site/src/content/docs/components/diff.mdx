@@ -6,7 +6,7 @@ description: "So hai ảnh hay hai khối chồng lên nhau bằng một thanh k
 import Preview from '../../../components/Preview.astro'
 import PropsTable from '../../../components/PropsTable.astro'
 
-Diff không có hiện vật riêng: khung và tay kéo mang góc mái của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component), tay kéo là anh em của nút trượt trong [Slider](/components/slider/). Bên dưới nó là một `<input type="range">` thật, nên phím mũi tên kéo được thanh.
+Diff không có hiện vật riêng: khung mang góc mái của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component), tay kéo là anh em của nút trượt trong [Slider](/components/slider/).
 
 export const wire = `for (const range of document.querySelectorAll('.vui-diff-range:not([data-wired])')) {
   range.dataset.wired = ''
@@ -30,7 +30,7 @@ export const wire = `for (const range of document.querySelectorAll('.vui-diff-ra
 
 ### Hai khối
 
-Hai bên không cần là ảnh: hai khối cùng kích thước cũng so được, như một thẻ ở hai theme.
+Hai khối cùng kích thước cũng so được, như một thẻ ở hai theme.
 
 <Preview stack script={wire} code={`<div class="vui-diff" style="--vui-diff: 50; max-inline-size: 28rem">
   <div class="vui-diff-before" data-theme="light" style="padding: var(--vui-space-5); background: var(--vui-color-bg-canvas); color: var(--vui-color-text-default)">
@@ -47,12 +47,20 @@ Hai bên không cần là ảnh: hai khối cùng kích thước cũng so đư�
 
 ## Hướng dẫn
 
-- Thứ tự: `vui-diff-before` (hiện ở phía đầu dòng), `vui-diff-after` (phía cuối dòng), `<input class="vui-diff-range" type="range">`, rồi `<span class="vui-diff-handle" aria-hidden="true">`.
-- `--vui-diff` (0–100) trên khung là vị trí thanh; script chỉ chép giá trị của input sang đó. Không có script, khung dừng ở giá trị ban đầu và vẫn thấy cả hai bên.
-- Input cần tên (`aria-label`) nói rõ đang so cái gì. Bàn phím: Tab tới, ← → để kéo, Home / End tới hai đầu.
-- Hai bên cùng kích thước. Mỗi ảnh có `alt` riêng nói nó khác bên kia ở đâu; điều quan trọng chỉ thấy khi kéo thì viết thêm bằng chữ bên ngoài.
-- Nhãn góc `vui-diff-label` ("Trước" / "Sau") giúp người xem biết bên nào là bên nào.
-- Ở chữ viết từ phải sang, hai bên và hướng kéo tự đảo.
+Bên trong `.vui-diff`, đặt theo thứ tự:
+
+1. `vui-diff-before`: hiện ở phía đầu dòng.
+2. `vui-diff-after`: hiện ở phía cuối dòng.
+3. `<input class="vui-diff-range" type="range">`: thanh kéo.
+4. `<span class="vui-diff-handle" aria-hidden="true">`: tay kéo.
+
+- **Vị trí thanh**: `--vui-diff` (0–100) trên khung; script chép giá trị của input sang đó. Không có script, khung dừng ở giá trị ban đầu.
+- **Tên**: input cần `aria-label` nói rõ đang so cái gì.
+- **Bàn phím**: Tab tới, ← → để kéo, Home / End tới hai đầu.
+- **Hai bên**: cùng kích thước. Mỗi ảnh có `alt` riêng nói nó khác bên kia ở đâu.
+- **Điều quan trọng chỉ thấy khi kéo**: viết thêm bằng chữ bên ngoài.
+- **Nhãn góc**: `vui-diff-label` ("Trước" / "Sau") cho biết bên nào là bên nào.
+- **Trang viết từ phải sang trái**: hai bên và hướng kéo tự đảo.
 
 ## React
 
@@ -68,7 +76,9 @@ import { Diff } from '@/components/ui/diff'
 />
 ```
 
-- `before`, `after` (hai bên), `label` (tên thanh kéo), `beforeLabel` / `afterLabel`; `value` / `defaultValue` (0–100, mặc định 50) / `onValueChange`.
+- `before`, `after`: hai bên. `beforeLabel`, `afterLabel`: nhãn góc.
+- `label`: tên thanh kéo cho trình đọc màn hình.
+- `value` / `defaultValue` (0–100, mặc định 50) / `onValueChange`.
 
 Cài: `npx shadcn add @vui/diff`. Xem [React](/react/).
 

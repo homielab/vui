@@ -9,18 +9,23 @@ import { lotusSvg } from '../../../../src/lotus/lotus.mjs'
 export const lotus = lotusSvg({ ink: 'currentColor', ground: 'var(--vui-lotus-ground)', detail: 'icon', attrs: ' class="vui-lotus" aria-hidden="true"' })
 export const lotusFull = lotusSvg({ ink: 'currentColor', ground: 'var(--vui-lotus-ground)', attrs: ' class="vui-lotus" aria-hidden="true" style="display:block"' })
 
-Ba màn hình và hai phần của trang (Hero, Footer) ghép sẵn từ các component: chép về, đổi nội dung là chạy. Mỗi mẫu có bản HTML thuần và bản React cài từ registry. Màn hình bên trong một app (tổng quan, khung có sidebar, bảng dữ liệu) ở [Màn hình ứng dụng](/app-screens/). Phần giữa của trang giới thiệu (tính năng, bảng giá, cảm nhận, kêu gọi) và một trang ghép đủ ở [Trang giới thiệu](/landing/).
+Ba màn hình (đăng nhập, cài đặt, danh sách) và hai phần của trang (Hero, Footer), chép về rồi đổi nội dung. Mỗi mẫu có bản HTML thuần và bản React.
+
+| Cần | Xem |
+| --- | --- |
+| Tổng quan, khung có sidebar, bảng dữ liệu | [Màn hình ứng dụng](/app-screens/) |
+| Tính năng, bảng giá, cảm nhận, kêu gọi, cả trang giới thiệu | [Trang giới thiệu](/landing/) |
 
 ## Cách dùng
 
-- Không có CSS hay token riêng: bố cục là vài dòng `style` dùng token (`--vui-space-*`, `--vui-font-*`), nên chuyển sang Tailwind hay CSS của bạn đều được.
-- Mỗi màn hình một nút primary và tối đa một điểm nhấn lớn (hoa sen).
-- Hoa sen trong HTML: chèn nội dung `dist/lotus-icon.svg` của gói (như [Lotus](/components/lotus/)); trên thẻ, đặt `--vui-lotus-ground: var(--vui-color-bg-raised)`. Bản React dùng `<Lotus simple />`.
-- Bản React cài vào `components/` và kéo theo các component nó dùng.
+- **CSS**: không có CSS riêng. Bố cục là vài dòng `style` dùng token (`--vui-space-*`, `--vui-font-*`), chuyển sang Tailwind hay CSS của bạn đều được.
+- **Điểm nhấn**: mỗi màn hình một nút primary và tối đa một hoa sen.
+- **Hoa sen**: trong HTML, chèn nội dung `dist/lotus-icon.svg` của gói (như [Lotus](/components/lotus/)); trên thẻ, đặt `--vui-lotus-ground: var(--vui-color-bg-raised)`. Trong React, dùng `<Lotus simple />`.
+- **React**: mẫu được cài vào `components/`, kèm các component nó dùng.
 
 ## Đăng nhập
 
-Card, Input, Checkbox, Button và một hoa sen. Hai ô có `autocomplete` để trình duyệt điền sẵn; tab đi theo thứ tự: tên đăng nhập, mật khẩu, ghi nhớ, Đăng nhập, Quên mật khẩu.
+Gồm Card, Input, Checkbox, Button và một hoa sen. Giữ `autocomplete` ở hai ô để trình duyệt điền sẵn.
 
 <Preview wide stack code={`<article class="vui-card" style="width:100%;max-width:400px;margin-inline:auto">
   <div class="vui-card-body">
@@ -78,7 +83,7 @@ Cài: `npx shadcn add @vui/sign-in`. Xem [React](/react/).
 
 ## Cài đặt tài khoản
 
-Alert, Fieldset, Input, Select, Switch và Button. Các switch ở đây lưu cùng biểu mẫu khi bấm "Lưu thay đổi"; muốn bật là có hiệu lực ngay thì lưu trong `onCheckedChange`.
+Gồm Alert, Fieldset, Input, Select, Switch và Button. Các switch được lưu cùng biểu mẫu khi bấm "Lưu thay đổi"; muốn có hiệu lực ngay thì lưu trong `onCheckedChange`.
 
 <Preview wide stack code={`<form method="post" style="display:grid;gap:var(--vui-space-5);width:100%;max-width:560px">
   <h2 style="margin:0;font-family:var(--vui-font-family-display);font-size:var(--vui-font-size-title);line-height:var(--vui-font-line-height-tight)">Cài đặt tài khoản</h2>
@@ -135,7 +140,10 @@ Cài: `npx shadcn add @vui/account-settings`. Xem [React](/react/).
 
 ## Danh sách
 
-Table, Tag, DropdownMenu, Pagination; chưa có ai thì EmptyState thay cho bảng. Nút thao tác mỗi hàng có tên riêng ("Thao tác cho Vạn Văn Minh"); "Xoá khỏi cây" nên mở Dialog xác nhận.
+Gồm Table, Tag, DropdownMenu và Pagination; khi danh sách trống, EmptyState thay cho bảng.
+
+- **Nút thao tác**: mỗi hàng cần một tên riêng, như "Thao tác cho Vạn Văn Minh".
+- **Xoá**: "Xoá khỏi cây" nên mở Dialog xác nhận.
 
 <Preview wide stack code={`<section aria-labelledby="ml-title" style="display:grid;gap:var(--vui-space-4);width:100%">
   <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--vui-space-3)">
@@ -240,7 +248,11 @@ Cài: `npx shadcn add @vui/member-list`. Xem [React](/react/).
 
 ## Hero
 
-Phần mở đầu của trang chủ: tiêu đề, một câu mô tả, một nút chính và một nút phụ. Hoa sen là điểm nhấn duy nhất: lớn, tràn ra mép cuối; màn hình hẹp thì nó xuống dưới chữ chứ không nằm sau chữ. Hai nút là link mang class của Button (`<a class="vui-btn …">`) vì chúng dẫn sang trang khác. Trong trang thật, tiêu đề là `<h1>`.
+Phần mở đầu của trang chủ: tiêu đề, một câu mô tả, một nút chính và một nút phụ.
+
+- **Hoa sen**: điểm nhấn duy nhất, lớn và tràn ra mép cuối. Trên màn hình hẹp, nó xuống dưới chữ chứ không nằm sau chữ.
+- **Nút**: là link mang class của Button (`<a class="vui-btn …">`), vì chúng dẫn sang trang khác.
+- **Tiêu đề**: trong trang thật dùng `<h1>`.
 
 <Preview wide stack code={`<section aria-labelledby="hero-title" style="position:relative;overflow:hidden;box-sizing:border-box;width:100%;padding:var(--vui-space-7) var(--vui-space-5);border:1px solid var(--vui-color-border-default);border-radius:var(--vui-mai-radius-lg);background:var(--vui-color-bg-raised);--vui-lotus-ground:var(--vui-color-bg-raised)">
   <div style="position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:var(--vui-space-6)">
@@ -268,7 +280,8 @@ Phần mở đầu của trang chủ: tiêu đề, một câu mô tả, một n�
   </div>
 </section>`} />
 
-Bản có hoạ tiết nền: một [Motif](/components/motif/) `data-strength="quiet"` phủ kín phía sau chữ (cần `patterns.css`). Muốn dùng ảnh thì thay hoa sen bằng ảnh cắt góc đầu đao với [Mask](/components/mask/); đã có ảnh thì bỏ hoa sen, vì mỗi màn hình chỉ một điểm nhấn.
+- **Hoạ tiết nền**: phủ một [Motif](/components/motif/) `data-strength="quiet"` phía sau chữ (cần `patterns.css`).
+- **Ảnh**: thay hoa sen bằng ảnh cắt góc đầu đao với [Mask](/components/mask/). Đã có ảnh thì bỏ hoa sen.
 
 <Preview wide stack code={`<section aria-labelledby="hero-motif-title" style="position:relative;overflow:hidden;box-sizing:border-box;width:100%;padding:var(--vui-space-7) var(--vui-space-5);border:1px solid var(--vui-color-border-default);border-radius:var(--vui-mai-radius-lg);background:var(--vui-color-bg-raised);--vui-lotus-ground:var(--vui-color-bg-raised)">
   <div class="vui-motif vui-motif-song-nuoc" data-strength="quiet" aria-hidden="true" style="position:absolute;inset:0"></div>
@@ -312,13 +325,25 @@ import { Hero } from '@/components/hero'
 />
 ```
 
-- `title`, `description`, `primary` và `secondary` (`{ label, href }`), `motif` (tên hoạ tiết), `media` (thay hoa sen), `headingLevel` (1 mặc định, hoặc 2); các props khác vào `<section>`.
+| Prop | Ý nghĩa |
+| --- | --- |
+| `title`, `description` | Tiêu đề và câu mô tả |
+| `primary`, `secondary` | Hai nút: `{ label, href }` |
+| `motif` | Tên hoạ tiết nền |
+| `media` | Nội dung thay hoa sen |
+| `headingLevel` | `1` (mặc định) hoặc `2` |
+
+Prop khác đi vào `<section>`.
 
 Cài: `npx shadcn add @vui/hero`. Xem [React](/react/).
 
 ## Footer
 
-Phần cuối trang. Bức thư pháp kết thúc bằng lạc khoản: tên người viết và con triện son; chân trang cũng vậy, tên trang đứng cạnh [con triện](/components/seal/). Bên cạnh là các cột liên kết trong một `<nav aria-label="Chân trang">` (mỗi cột có tiêu đề đặt tên cho danh sách của nó), dưới cùng là dòng bản quyền. Liên kết dùng kiểu [Link](/components/link/): luôn gạch chân. Con triện ở đây `aria-hidden` vì tên trang đã nằm ngay cạnh. Các cột tự xuống hàng khi hẹp.
+Bức thư pháp kết thúc bằng lạc khoản: tên người viết và con triện son. Chân trang cũng vậy: tên trang đứng cạnh [con triện](/components/seal/), bên cạnh là các cột liên kết, dưới cùng là dòng bản quyền.
+
+- **Điều hướng**: các cột nằm trong một `<nav aria-label="Chân trang">`; tiêu đề mỗi cột đặt tên cho danh sách của nó.
+- **Liên kết**: dùng kiểu [Link](/components/link/), luôn gạch chân.
+- **Con triện**: đặt `aria-hidden`, vì tên trang đã nằm ngay cạnh.
 
 <Preview wide stack code={`<footer style="display:grid;gap:var(--vui-space-6);box-sizing:border-box;width:100%;padding:var(--vui-space-6) var(--vui-space-5);border-block-start:1px solid var(--vui-color-border-default)">
   <div style="display:flex;flex-wrap:wrap;gap:var(--vui-space-6) var(--vui-space-7)">
@@ -379,6 +404,15 @@ import { Footer } from '@/components/footer'
 />
 ```
 
-- `name`, `seal` (một hai dòng ngắn), `tagline`, `groups` (`{ title, links }`, mỗi link `{ label, href }` hoặc `render` cho link của router), `copyright`, `legal` (các link trên dòng bản quyền), `label` (tên của `<nav>`, mặc định "Chân trang"); các props khác vào `<footer>`.
+| Prop | Ý nghĩa |
+| --- | --- |
+| `name`, `tagline` | Tên trang và câu giới thiệu |
+| `seal` | Chữ trong con triện, một hoặc hai dòng ngắn |
+| `groups` | Các cột: `{ title, links }`; mỗi link là `{ label, href }`, hoặc có `render` cho link của router |
+| `copyright` | Dòng bản quyền |
+| `legal` | Các link trên dòng bản quyền |
+| `label` | Tên của `<nav>`, mặc định "Chân trang" |
+
+Prop khác đi vào `<footer>`.
 
 Cài: `npx shadcn add @vui/footer`. Xem [React](/react/).

@@ -7,41 +7,42 @@ import Preview from '../../components/Preview.astro'
 import SemanticSwatches from '../../components/SemanticSwatches.astro'
 import { feastChart, temperaturesChart, viewsChart } from '../../chart-examples.tsx'
 
-Tám màu cho các chuỗi số liệu, một thang tuần tự và một thang phân kỳ, đều rút từ chín màu gốc và đổi theo theme. Test kiểm ở cả hai theme: mỗi màu đạt 3:1 trên mọi nền, và hai màu kề nhau vẫn tách được khi mù màu đỏ-lục. Không cần thư viện vẽ: các mẫu dưới đây là SVG chép được, và là component React.
+Tám màu cho các chuỗi số liệu, một thang tuần tự và một thang phân kỳ, đổi theo theme. Mỗi màu đạt tương phản 3:1 trên mọi nền, và hai màu kề nhau vẫn tách được với người mù màu đỏ lục. Các biểu đồ dưới đây là SVG chép được, và có sẵn component React; không cần thư viện vẽ.
 
 <SemanticSwatches group="chart" />
 
 ## Quy tắc
 
-- Dùng theo thứ tự: `chart-1`, `chart-2`… Thứ tự đã xếp để hai màu kề nhau khác nhau nhiều nhất.
-- Không quá tám chuỗi. Gộp phần nhỏ vào "Khác" và tô bằng `chart-8`.
-- Không chỉ dựa vào màu: ghi nhãn trực tiếp (cuối đường, cạnh lát), thêm nét đứt hoặc chấm cho đường, đặt chú giải sát biểu đồ.
-- Màu biểu đồ không mang nghĩa trạng thái. Cột nghĩa là đạt / không đạt thì dùng `success` / `danger`.
-- `chart-seq-*` cho một đại lượng từ thấp tới cao (bản đồ nhiệt). `chart-div-*` khi mốc giữa có nghĩa (0, trung bình, chỉ tiêu): `chart-div-3` là mốc giữa.
-- Mỗi biểu đồ có tên (`aria-labelledby`) và bảng số liệu cho trình đọc màn hình và cho ai cần số chính xác.
-- Trong SVG, đặt màu bằng `style` (`fill: var(--vui-color-chart-1)`) để màu đổi theo theme.
+- **Thứ tự**: dùng lần lượt `chart-1`, `chart-2`…, vì hai màu kề nhau đã được xếp để khác nhau nhiều nhất.
+- **Số chuỗi**: không quá tám. Gộp phần nhỏ vào "Khác" và tô bằng `chart-8`.
+- **Không chỉ dựa vào màu**: ghi nhãn trực tiếp (cuối đường, cạnh lát), thêm nét đứt hoặc chấm cho đường, đặt chú giải sát biểu đồ.
+- **Trạng thái**: màu biểu đồ không mang nghĩa. Cột nghĩa là đạt / không đạt thì dùng `success` / `danger`.
+- **Thang tuần tự** `chart-seq-*`: một đại lượng từ thấp tới cao, như bản đồ nhiệt.
+- **Thang phân kỳ** `chart-div-*`: khi mốc giữa có nghĩa (0, trung bình, chỉ tiêu). `chart-div-3` là mốc giữa.
+- **Trợ năng**: mỗi biểu đồ cần tên (`aria-labelledby`) và bảng số liệu, cho trình đọc màn hình và cho người cần số chính xác.
+- **SVG**: đặt màu bằng `style` (`fill: var(--vui-color-chart-1)`) để màu đổi theo theme.
 
 ## Cột
 
-Ba chi, bốn quý; số liệu ví dụ. Vẽ bằng [Biểu đồ cột](/components/bar-chart/): mỗi chuỗi có thêm một hình ở đầu cột.
+Vẽ bằng [Biểu đồ cột](/components/bar-chart/): mỗi chuỗi có thêm một hình ở đầu cột. Số liệu ví dụ.
 
 <Preview stack code={viewsChart} />
 
 ## Đường
 
-Mỗi đường một màu, một kiểu nét đứt và tên ghi ở cuối đường nên không cần chú giải. Vẽ bằng [Biểu đồ đường](/components/line-chart/).
+Vẽ bằng [Biểu đồ đường](/components/line-chart/): mỗi đường một màu, một kiểu nét đứt và tên ở cuối đường, nên không cần chú giải.
 
 <Preview stack code={temperaturesChart} />
 
 ## Vành khuyên
 
-Phần nhỏ gộp vào "Khác" (`chart-8`); tỉ lệ ghi cạnh tên. Số liệu ví dụ. Vẽ bằng [Biểu đồ vành khuyên](/components/donut-chart/).
+Vẽ bằng [Biểu đồ vành khuyên](/components/donut-chart/): phần nhỏ gộp vào "Khác" (`chart-8`), tỉ lệ ghi cạnh tên. Số liệu ví dụ.
 
 <Preview stack code={feastChart} />
 
 ## Recharts và Chart.js
 
-Thư viện vẽ bằng canvas (Chart.js) không đọc được biến CSS, còn thuộc tính SVG không phải trình duyệt nào cũng hiểu `var()`. Lấy mã màu của theme đang dùng từ `@homielab/vui/tokens.js` (`colors.light.chart1` … `colors.dark.chart8`) và vẽ lại khi theme đổi.
+Chart.js vẽ bằng canvas nên không đọc được biến CSS, còn `var()` trong thuộc tính SVG không chạy ở mọi trình duyệt. Hãy lấy mã màu của theme đang dùng từ `@homielab/vui/tokens.js` (`colors.light.chart1` … `colors.dark.chart8`) và vẽ lại khi theme đổi.
 
 Recharts:
 

@@ -16,12 +16,11 @@ Danh sách mục đóng mở: câu hỏi thường gặp, cài đặt dài.
 
 ## Hướng dẫn
 
-- `<details>`/`<summary>` gốc: bàn phím, trình đọc màn hình và tìm trong trang (Ctrl+F) đều dùng được, không cần script.
-- Cùng thuộc tính `name` thì mở mục này sẽ đóng mục khác.
-- Tiêu đề mục là một heading trong `<summary>` (`<summary><h3>…</h3></summary>`, cấp theo trang): người dùng trình đọc màn hình nhảy giữa các câu hỏi bằng phím heading. Chỉ đặt chữ trong heading, không đặt link hay nút trong `<summary>`.
-- Tiêu đề mục là câu hỏi hoặc tên phần, đủ rõ để không phải mở ra mới biết bên trong có gì.
-- Nội dung quan trọng mà ai cũng cần thì không giấu trong accordion.
-- Hình dáng: vòng focus của tiêu đề mục có góc bo nhỏ (`--vui-radius-sm`).
+- **Không cần script**: `<details>` / `<summary>` gốc lo bàn phím, trình đọc màn hình và tìm trong trang (Ctrl+F).
+- **Mở từng mục một**: đặt cùng `name` cho các mục, mở mục này thì mục kia đóng.
+- **Tiêu đề mục**: đặt một heading trong `<summary>` (`<summary><h3>…</h3></summary>`, cấp theo trang), để người dùng trình đọc màn hình nhảy giữa các mục. Không đặt link hay nút trong `<summary>`.
+- **Chữ**: câu hỏi hoặc tên phần, đủ rõ để biết bên trong có gì.
+- **Nội dung ai cũng cần**: không giấu trong accordion.
 
 ## React
 
@@ -36,7 +35,8 @@ import { Accordion, AccordionItem } from '@/components/ui/accordion'
 </Accordion>
 ```
 
-- `AccordionItem`: `title` nằm trong heading cấp 3; `headingLevel` (`2` đến `6`) đổi cấp theo trang, `headingLevel={false}` bỏ heading. `name`, `open` và props khác vào `<details>`.
+- `title` nằm trong heading cấp 3; `headingLevel` (`2` đến `6`) đổi cấp, `headingLevel={false}` bỏ heading.
+- `name`, `open` và props khác vào `<details>`.
 
 Cài: `npx shadcn add @vui/accordion`. Xem [React](/react/).
 

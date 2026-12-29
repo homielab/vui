@@ -6,7 +6,7 @@ description: "Xếp vài phần tử chồng lệch lên nhau, cái đầu tiên
 import Preview from '../../../components/Preview.astro'
 import PropsTable from '../../../components/PropsTable.astro'
 
-Ngói vảy cá trên mái đình lợp chồng lên nhau: viên trên che phần lớn viên dưới, chỉ để lộ một mép cong. Stack xếp các phần tử theo đúng cách ấy: cái đầu tiên nằm trên cùng, mỗi cái bên dưới lộ ra một mép. Phần cách điệu: ngói lợp so le thành hàng; Stack xếp thẳng một chồng và chỉ hiện bốn lớp. Chuyện mái đình: [Mái đình](/origins/#mái-đình-thành-hình-dáng-component).
+Ngói vảy cá trên mái đình lợp chồng lên nhau: viên trên che phần lớn viên dưới, chỉ để lộ một mép cong. Stack xếp các phần tử theo cách ấy: cái đầu tiên nằm trên cùng, mỗi cái bên dưới lộ ra một mép. Phần cách điệu: ngói lợp so le thành hàng; Stack xếp thẳng một chồng. Chuyện mái đình: [Mái đình](/origins/#mái-đình-thành-hình-dáng-component).
 
 <Preview code={`<div class="vui-stack">
   <div class="vui-card" style="padding: 1rem 1.5rem; inline-size: 14rem"><strong>Giỗ cụ tổ</strong><br>12 tháng Giêng</div>
@@ -34,11 +34,13 @@ Ngói vảy cá trên mái đình lợp chồng lên nhau: viên trên che phầ
 
 ## Hướng dẫn
 
-- `<div class="vui-stack">` với các phần tử con trực tiếp. Phần tử đầu tiên trong mã nằm trên cùng; trình đọc màn hình và bàn phím vẫn đi từ đầu tới cuối như trong mã.
-- `data-direction`: phía các lớp dưới lộ ra: `down` (mặc định), `up`, `end`, `start` (`end` / `start` theo chiều viết). `--vui-stack-offset` là phần lộ ra của mỗi lớp (mặc định 8px).
-- Hiện tối đa bốn lớp; từ lớp thứ năm nằm khuất dưới lớp thứ tư.
-- Lớp dưới chỉ để gợi "còn nữa" thì cho `aria-hidden="true"` và đừng đặt nút, link trong đó: phần bị che không bấm được. Lớp dưới có nội dung cần đọc thì Stack không hợp, dùng [List](/components/list/).
-- Các phần tử nên cùng kích thước. Hàng avatar chồng mép thông thường đã có `vui-avatar-group` của [Avatar](/components/avatar/).
+- **Cấu trúc**: `<div class="vui-stack">` với các phần tử con trực tiếp, nên cùng kích thước. Phần tử đầu tiên trong mã nằm trên cùng và được đọc trước.
+- **Hướng**: `data-direction` là phía các lớp dưới lộ ra: `down` (mặc định), `up`, `end`, `start` (`end` / `start` theo chiều viết).
+- **Độ lệch**: `--vui-stack-offset` là phần lộ ra của mỗi lớp, mặc định 8px.
+- **Số lớp**: hiện tối đa bốn; từ lớp thứ năm nằm khuất dưới lớp thứ tư.
+- **Lớp dưới chỉ để gợi "còn nữa"**: cho `aria-hidden="true"` và đừng đặt nút, link trong đó, vì phần bị che không bấm được.
+- **Lớp dưới có nội dung cần đọc**: dùng [List](/components/list/) thay cho Stack.
+- **Hàng avatar chồng mép**: dùng `vui-avatar-group` của [Avatar](/components/avatar/).
 
 ## React
 

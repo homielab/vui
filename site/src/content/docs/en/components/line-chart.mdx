@@ -9,7 +9,7 @@ import ReactDemo from '../../../../components/ReactDemo.astro'
 import LineChartDemo from '../../../../demos/en/line-chart.tsx'
 import { temperaturesChartEn, visitorsChartEn } from '../../../../chart-examples.tsx'
 
-Shows a number going up and down over time. Each line has its own dashes and its name at the end, so there is no legend to look up.
+Shows a number going up and down over time. Each line has its own dashes and its name at the end.
 
 <ReactDemo name="line-chart">
   <LineChartDemo client:visible />
@@ -25,16 +25,17 @@ A tinted area (`area`) for one series; the line breaks at the week without data:
 
 ## Guidelines
 
-- One to four series. More become a tangle: split the chart, or draw only the series to compare.
-- Names sit at the line ends while there is room; when it is too narrow or the names are long they become a legend above, with the same dashes.
-- The axis does not start at zero, so small changes show. Use `fromZero` when the size itself is the point; `area` always starts at zero.
-- An area suits one series. Areas cover each other, so keep plain lines for several.
-- Pass `null` for missing data: the line breaks there instead of pretending.
-- Pointing at the chart shows a rule and the numbers of that moment; people without a mouse have the data table.
-- Two quantities with different units are two charts, never two axes.
-- A chart is a `<figure class="vui-chart">`: the name in the `<figcaption>`, one SVG with `role="img"` named by it, then the data table. The table is for screen readers (`vui-sr-only`); `showTable` shows it to everyone.
-- The name says what is measured, where and when. If there is something to notice, write it in `summary`; without one the component makes a summary for screen readers.
-- The HTML version is a static SVG you can copy: colours come from `data-color` (`1` to `8`, `seq-1` to `seq-5`), and text keeps its size while the SVG shows at its own width. The React version measures its place and redraws to fit.
+- **Number of series**: one to four. With more, split the chart, or draw only the series to compare.
+- **Line names**: sit at the line ends; when it is too narrow or the names are long, they become a legend above.
+- **Axis**: does not start at zero, so small changes show. Use `fromZero` when the size itself is the point.
+- **Tinted area** (`area`): for one series, because areas cover each other. The axis then always starts at zero.
+- **Missing data**: pass `null` and the line breaks there.
+- **Two quantities with different units**: draw two charts, never two axes.
+- **Chart name**: say what is measured, where and when.
+- **Summary**: if there is something to notice, write it in `summary`. Without one the component makes a summary for screen readers.
+- **Reading the numbers**: pointing at the chart shows the numbers of that moment. The data table is for screen readers; `showTable` shows it to everyone.
+- **HTML structure**: a `<figure class="vui-chart">` with the name in the `<figcaption>`, one SVG with `role="img"` named by it, then the data table (`vui-sr-only`).
+- **The HTML version** is a static SVG you can copy, with colours from `data-color` (`1` to `8`, `seq-1` to `seq-5`). The React version redraws to fit its place.
 
 ## React
 

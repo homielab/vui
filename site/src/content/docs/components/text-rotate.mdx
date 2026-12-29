@@ -6,7 +6,7 @@ description: "Một chỗ trong câu lần lượt đổi chữ, như hình gi�
 import Preview from '../../../components/Preview.astro'
 import PropsTable from '../../../components/PropsTable.astro'
 
-Text rotate lấy từ **đèn kéo quân**, đèn Trung thu có ngọn nến ở giữa: hơi nóng làm quay một vòng hình cắt giấy (người cày, ông đồ, lính cưỡi ngựa), bóng của chúng lần lượt đi qua mặt giấy bên ngoài. Người ta vẫn nói kỷ niệm hiện về "như đèn kéo quân". Ở đây chữ thay cho hình: một chỗ trong câu lần lượt hiện từng chữ, chữ mới trồi lên, chữ cũ trôi đi. Dưới chỗ ấy là một vạch vàng thếp.
+Text rotate lấy từ **đèn kéo quân**, đèn Trung thu có ngọn nến ở giữa: hơi nóng làm quay một vòng hình cắt giấy (người cày, ông đồ, lính cưỡi ngựa), bóng của chúng lần lượt đi qua mặt giấy bên ngoài. Người ta vẫn nói kỷ niệm hiện về "như đèn kéo quân". Ở đây chữ thay cho hình: một chỗ trong câu lần lượt hiện từng chữ, bên dưới là một vạch vàng thếp.
 
 <Preview stack code={`<div>
   <p style="font-size: var(--vui-font-size-heading)">Lịch nhắc cả họ ngày
@@ -27,13 +27,13 @@ Text rotate lấy từ **đèn kéo quân**, đèn Trung thu có ngọn nến �
 
 ## Hướng dẫn
 
-- Hai tới sáu chữ, ngắn, cùng loại, câu đọc vẫn đúng với chữ nào. Chữ đầu là chữ được giữ lại khi dừng: đặt chữ quan trọng nhất lên đầu.
-- Trình đọc màn hình đọc một lần chữ trong `vui-sr-only` (viết đủ các chữ thành một cụm, như "giỗ, cưới hỏi hay Tết"); phần chữ chạy có `aria-hidden="true"`. Không đặt `aria-live` hay `role="status"`: chữ đổi liên tục sẽ bị đọc liên tục.
-- Chữ chạy hai vòng rồi dừng ở chữ đầu (`--vui-text-rotate-loops`); mỗi chữ đứng 2,5 giây (`--vui-text-rotate-step`). Con trỏ đặt lên, hay focus vào bên trong, thì tạm dừng.
-- Chạy quá 5 giây (ba chữ, hai vòng là 15 giây) thì có nút dừng ngay sau chữ (WCAG 2.2.2): `.vui-text-rotate-pause` có `aria-pressed`, nằm trong `.vui-text-rotate`. Bấm thì đặt `data-paused`, chữ dừng hẳn ở chữ đầu. `data-loops="infinite"` chạy mãi, khi đó càng phải có nút dừng. Khi giảm chuyển động, nút ẩn đi vì không còn gì chạy.
-- Chỗ đổi chữ rộng bằng chữ dài nhất, nên câu không xô đẩy; chữ ngắn để lại khoảng trống phía sau.
-- `prefers-reduced-motion`: không chuyển động, mọi chữ hiện cùng lúc, cách nhau dấu " / ".
-- Mỗi màn hình tối đa một chỗ đổi chữ, thường ở tiêu đề.
+- **Chọn chữ**: hai tới sáu chữ, ngắn, cùng loại; câu phải đọc đúng với chữ nào cũng được. Đặt chữ quan trọng nhất lên đầu, vì đó là chữ còn lại khi dừng.
+- **Số lượng**: mỗi màn hình tối đa một chỗ đổi chữ, thường ở tiêu đề.
+- **Trình đọc màn hình**: viết đủ các chữ thành một cụm trong `vui-sr-only` ("giỗ, cưới hỏi hay Tết"); phần chữ chạy có `aria-hidden="true"`. Không đặt `aria-live` hay `role="status"`, vì chữ sẽ bị đọc liên tục.
+- **Thời gian**: mỗi chữ đứng 2,5 giây (`--vui-text-rotate-step`), chạy hai vòng (`--vui-text-rotate-loops`) rồi dừng ở chữ đầu. `data-loops="infinite"` để chạy mãi. Đặt con trỏ lên hay focus vào bên trong thì tạm dừng.
+- **Nút dừng**: bắt buộc khi chữ chạy quá 5 giây (WCAG 2.2.2); ba chữ, hai vòng đã là 15 giây. Đặt `.vui-text-rotate-pause` có `aria-pressed` trong `.vui-text-rotate`, ngay sau chữ. Bấm thì đặt `data-paused` trên `.vui-text-rotate`, chữ dừng ở chữ đầu.
+- **Bề rộng**: bằng chữ dài nhất nên câu không xô đẩy; chữ ngắn để lại khoảng trống phía sau.
+- **Giảm chuyển động**: với `prefers-reduced-motion`, mọi chữ hiện cùng lúc, cách nhau dấu " / ", và nút dừng ẩn đi.
 
 ## React
 
@@ -45,7 +45,8 @@ import { TextRotate } from '@/components/ui/text-rotate'
 </p>
 ```
 
-- `words` (2–6 chữ), `label` (câu cho trình đọc màn hình, mặc định nối các chữ bằng dấu phẩy), `interval` (giây mỗi chữ), `loops` (số vòng hoặc `'infinite'`). Nút dừng tự có khi chữ chạy quá 5 giây; `labels.pause` đặt tên nút (mặc định 'Dừng chữ chạy', trong [`VuiProvider`](/react/#ngôn-ngữ) tiếng Anh là 'Stop the moving words'). `paused` cùng `onPausedChange` để điều khiển từ ngoài; `pauseButton={false}` khi trang đã có nút dừng riêng.
+- **Nút dừng**: tự có khi chữ chạy quá 5 giây. Đặt `pauseButton={false}` khi trang đã có nút dừng riêng.
+- **Điều khiển từ ngoài**: dùng `paused` cùng `onPausedChange`.
 
 Cài: `npx shadcn add @vui/text-rotate`. Xem [React](/react/).
 

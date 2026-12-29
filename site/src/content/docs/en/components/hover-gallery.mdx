@@ -6,9 +6,9 @@ description: "One frame, a few pictures: the picture follows the pointer, a tap 
 import Preview from '../../../../components/Preview.astro'
 import PropsTable from '../../../../components/PropsTable.astro'
 
-Hover gallery has no object of its own: the frame has the eave corners of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape) shape, and under it runs a row of marks, one for each picture. The mark of the picture on show is thicker and changes colour, so it differs by more than colour.
+Hover gallery has no object of its own: the frame has the eave corners of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape), and under it runs a row of marks, one for each picture. The mark of the picture on show is thicker and changes colour.
 
-Move the pointer across the frame to see each picture. Each picture is a real radio: tapping a part of the frame, or Tab then ← →, chooses one too. No script.
+Move the pointer across the frame to see each picture. Tapping a part of the frame, or Tab then ← →, chooses one too. No script.
 
 <Preview stack code={`<div class="vui-hover-gallery" role="radiogroup" aria-label="Photos of the Đình Bảng communal house" style="--vui-hover-gallery-ratio: 16 / 9; max-inline-size: 28rem">
   <input class="vui-hover-gallery-pick" type="radio" name="dinh-bang" aria-label="Picture 1 of 3: the whole house" checked>
@@ -23,12 +23,12 @@ Photo: Bình Giang, public domain, Wikimedia Commons; the last two are cropped f
 
 ## Guidelines
 
-- In the frame: all the radios first, then all the pictures, in the same order; six pictures at most. The radios share one `name`.
-- The frame is a named `role="radiogroup"` (`aria-label`); each radio is named "Picture n of total", plus a few words for what it shows.
-- The picked radio's picture shows when no pointer is over the frame; with none picked, the first shows. Hidden pictures are not read out.
-- Each picture has its own `alt`. Every picture loads from the start, so keep them light and no more than six.
-- `--vui-hover-gallery-ratio` is the frame's ratio (default `4 / 3`); pictures are cropped to fit.
-- Use it for a few pictures of one thing in a small frame (a product, a communal house). Pictures to look at large, with captions: [Carousel](/en/components/carousel/).
+- **When to use**: a few pictures of one thing in a small frame, such as a product or a communal house. For pictures to look at large, with captions, use [Carousel](/en/components/carousel/).
+- **Structure**: all the radios first, then all the pictures, in the same order. The radios share one `name`.
+- **Number of pictures**: six at most. Every picture loads from the start, so keep them light.
+- **Names**: the frame is a `role="radiogroup"` with an `aria-label`. Each radio is named "Picture n of total" plus a few words for what it shows. Each picture has its own `alt`; hidden ones are not read out.
+- **Default picture**: with no pointer over the frame, the picked radio's picture shows; with none picked, the first.
+- **Frame ratio**: `--vui-hover-gallery-ratio`, `4 / 3` by default. Pictures are cropped to fit.
 
 ## React
 
@@ -47,7 +47,7 @@ import { HoverGallery } from '@/components/ui/hover-gallery'
 />
 ```
 
-- `label` (the frame's name), `images` (`src`, `alt`, `name` and any `<img>` attribute), `ratio`, `pickLabel(n, total, name)` for the words (Vietnamese by default, English under [`VuiProvider`](/en/react/#language)).
+Each entry of `images` has `src`, `alt`, `name` (words added to the radio's name) and any `<img>` attribute.
 
 Install: `npx shadcn add @vui/hover-gallery`. See [React](/en/react/).
 

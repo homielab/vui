@@ -6,19 +6,19 @@ description: "Các phần giữa của một trang giới thiệu (tính năng, 
 import Preview from '../../components/Preview.astro'
 import { ctaBlock, featuresBlock, landing, landingShown, pricingBlock, testimonialsBlock } from '../../landing-example.mjs'
 
-Hero và Footer ở [Màn hình mẫu](/blocks/) là đầu và cuối của một trang giới thiệu sản phẩm; đây là phần giữa: tính năng, cảm nhận, bảng giá và một dải kêu gọi, cùng một trang ghép sẵn đủ cả. Ví dụ là một app ghi gia phả. Mỗi mẫu có bản HTML thuần và bản React cài từ registry.
+Phần giữa của một trang giới thiệu (tính năng, bảng giá, cảm nhận, kêu gọi) và một trang ghép sẵn. Hero và Footer ở [Màn hình mẫu](/blocks/). Mỗi mẫu có bản HTML thuần và bản React; ví dụ là một app ghi gia phả.
 
 ## Cách dùng
 
-- Mỗi phần là một `<section>` có tiêu đề `<h2>` đặt tên cho nó; các ý bên trong là `<h3>`. `<h1>` duy nhất của trang nằm ở Hero.
-- Cả trang chỉ một điểm nhấn hoa sen, ở Hero. Các phần khác dùng con triện nhỏ, hoạ tiết nhạt, viền màu son.
-- Nút chính chỉ một việc: Hero nêu nó, dải kêu gọi cuối trang nhắc lại đúng việc đó. Gói được nhấn trong bảng giá cũng dùng nút chính; các gói khác dùng nút phụ.
-- Không có CSS riêng: bố cục là vài dòng `style` dùng token; lưới tự xuống hàng khi hẹp, không cần media query.
-- Hoạ tiết nền của dải kêu gọi cần `patterns.css`.
+- **Tiêu đề**: mỗi phần là một `<section>` có tiêu đề `<h2>`, các ý bên trong là `<h3>`. `<h1>` duy nhất nằm ở Hero.
+- **Điểm nhấn**: cả trang chỉ một hoa sen, ở Hero. Các phần khác dùng con triện nhỏ, hoạ tiết nhạt, viền màu son.
+- **Nút chính**: Hero và dải kêu gọi cuối trang nêu cùng một việc. Trong bảng giá, chỉ gói nên chọn dùng nút chính.
+- **CSS**: không có CSS riêng. Bố cục là vài dòng `style` dùng token, lưới tự xuống hàng khi hẹp.
+- **Hoạ tiết**: nền của dải kêu gọi cần `patterns.css`.
 
 ## Tính năng
 
-Một tiêu đề, một câu, rồi lưới ba tới sáu ý. Mỗi ý có icon, hoặc một [con triện](/components/seal/) nhỏ đánh số (`aria-hidden`, vì thứ tự ở đây không mang nghĩa). Lưới vừa bao nhiêu cột thì xếp bấy nhiêu.
+Một tiêu đề, một câu, rồi lưới ba tới sáu ý. Mỗi ý có icon, hoặc một [con triện](/components/seal/) nhỏ đánh số. Số này để `aria-hidden` vì thứ tự không mang nghĩa.
 
 <Preview wide stack code={featuresBlock} />
 
@@ -34,7 +34,11 @@ Cài: `npx shadcn add @vui/features`. Xem [React](/react/).
 
 ## Bảng giá
 
-Hai hoặc ba gói cạnh nhau; gói nên chọn có viền son, [Tag](/components/tag/) "Nhiều họ chọn" và nút chính. Dưới là bảng so sánh: [Table](/components/table/) có `<caption>`, tiêu đề cột là tên gói, tiêu đề dòng là tính năng, nên trình đọc màn hình đọc từng ô kèm gói và tính năng của nó. Ô có / không có chữ "Có" / "Không" cạnh dấu, không chỉ dựa vào hình.
+Hai hoặc ba gói cạnh nhau, và một bảng so sánh bên dưới.
+
+- **Gói nên chọn**: có viền son, [Tag](/components/tag/) "Nhiều họ chọn" và nút chính.
+- **Bảng so sánh**: [Table](/components/table/) cần `<caption>`, tiêu đề cột là tên gói và tiêu đề dòng là tính năng, để trình đọc màn hình đọc đúng từng ô.
+- **Ô có / không**: ghi chữ "Có" / "Không" cạnh dấu, không chỉ dựa vào hình.
 
 <Preview wide stack code={pricingBlock} />
 
@@ -50,7 +54,7 @@ Cài: `npx shadcn add @vui/pricing`. Xem [React](/react/).
 
 ## Cảm nhận
 
-Mỗi lời là một `<figure>`: lời nói trong `<blockquote>`, người nói trong `<figcaption>` với [Avatar](/components/avatar/) (ẩn khỏi trình đọc màn hình vì tên đã viết ngay cạnh). Nên dùng lời thật, có tên và nơi ở thật.
+Mỗi lời là một `<figure>`: lời nói trong `<blockquote>`, người nói trong `<figcaption>` với [Avatar](/components/avatar/). Avatar ẩn khỏi trình đọc màn hình vì tên đã viết ngay cạnh. Nên dùng lời thật, có tên và nơi ở thật.
 
 <Preview wide stack code={testimonialsBlock} />
 
@@ -82,7 +86,10 @@ Cài: `npx shadcn add @vui/cta`. Xem [React](/react/).
 
 ## Ghép cả trang
 
-Navbar (hẹp thì link mở trong Drawer), Hero, Tính năng, Cảm nhận, Bảng giá, Kêu gọi và Footer. Link trên thanh dẫn tới từng phần trong trang; các phần có `scroll-margin` để không bị thanh dính che. Trên trang này tiêu đề Hero là `<h2>`, vùng nội dung là `<div>` và thanh không dính, vì trang tài liệu đã có `<h1>`, `<main>` và thanh của nó; mã in ra dùng `<h1>`, `<main>` và thanh dính.
+Gồm Navbar, Hero, Tính năng, Cảm nhận, Bảng giá, Kêu gọi và Footer.
+
+- **Navbar**: link dẫn tới từng phần trong trang; trên màn hình hẹp chúng mở trong Drawer. Các phần cần `scroll-margin` để không bị thanh dính che.
+- **Mã để chép**: dùng `<h1>`, `<main>` và thanh dính. Bản xem trên trang này dùng `<h2>`, `<div>` và thanh không dính, vì trang tài liệu đã có sẵn chúng.
 
 <Preview wide stack code={landing} shown={landingShown} />
 
@@ -94,6 +101,6 @@ import { Landing } from '@/components/landing'
 <Landing />
 ```
 
-Muốn đổi nội dung thì sửa thẳng trong `components/landing.tsx` (nó ghép các block kia, cài cùng lúc), hoặc truyền các phần của bạn làm `children`.
+Để đổi nội dung, sửa thẳng trong `components/landing.tsx`, hoặc truyền các phần của bạn làm `children`; chúng thay phần giữa Hero và Footer. Các mẫu kia được cài cùng lúc.
 
 Cài: `npx shadcn add @vui/landing`. Xem [React](/react/).

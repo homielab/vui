@@ -7,7 +7,7 @@ import OriginPhoto from '../../../components/OriginPhoto.astro'
 import Preview from '../../../components/Preview.astro'
 import PropsTable from '../../../components/PropsTable.astro'
 
-Ngôi sao chấm điểm là quy ước của web, không phải của ta. VUI dùng **hoa thị**, bông hoa bốn cánh chạm trên song cửa gỗ đình chùa, trong [Họa tiết](/motifs/) mang nghĩa sung túc, hài hoà, và cũng là dấu của radio đã chọn. Bông đã chấm thếp vàng đặc, bông chưa chấm chỉ còn nét viền. Phần cách điệu: hoa thị trên song cửa không dùng để đếm; ở đây mỗi bông là một điểm.
+Ngôi sao chấm điểm là quy ước của web, không phải của ta. VUI dùng **hoa thị**, bông hoa bốn cánh chạm trên song cửa gỗ đình chùa, trong [Họa tiết](/motifs/) mang nghĩa sung túc, hài hoà. Bông đã chấm thếp vàng đặc, bông chưa chấm chỉ còn nét viền. Phần cách điệu: hoa thị trên song cửa không dùng để đếm; ở đây mỗi bông là một điểm.
 
 <OriginPhoto
   src='/origins/hoa-tiet-hoa-thi.webp'
@@ -38,11 +38,12 @@ Ngôi sao chấm điểm là quy ước của web, không phải của ta. VUI d
 
 ## Hướng dẫn
 
-- Nhóm radio thật, cùng `name`: Tab vào nhóm, phím mũi tên chọn điểm, form gửi đi con số; không cần script. Đặt trong `.vui-fieldset` có `legend` là câu hỏi.
-- Mỗi bông có chữ ẩn `<span class="vui-sr-only">4 trên 5</span>` để trình đọc màn hình đọc điểm, không đọc "radio" trơn.
-- Điểm thấy được bằng hình, không chỉ bằng màu: bông đã chấm đặc, bông chưa chấm rỗng ruột.
-- Bản chỉ đọc là một hình: `role="img"` và `aria-label` nói điểm bằng chữ, các bông `data-on` bên trong. Kèm số đánh giá bằng chữ bên cạnh khi có.
-- `data-size="sm"` cho bông nhỏ (trong danh sách, thẻ). Hint và lỗi như [Fieldset](/components/fieldset/): nhóm có lỗi thì các bông chưa chấm đổi sang màu lỗi, bông đã chấm vẫn vàng.
+- **Cấu trúc**: nhóm radio thật cùng `name`, đặt trong `.vui-fieldset` có `legend` là câu hỏi. Không cần script.
+- **Bàn phím**: Tab vào nhóm, phím mũi tên chọn điểm.
+- **Chữ cho trình đọc màn hình**: mỗi bông có `<span class="vui-sr-only">4 trên 5</span>`.
+- **Bản chỉ đọc**: `role="img"` và `aria-label` nói điểm bằng chữ, bên trong là các bông, bông đã chấm có `data-on`. Có số lượt đánh giá thì viết bằng chữ bên cạnh.
+- **Cỡ nhỏ**: `data-size="sm"`, cho danh sách và thẻ.
+- **Gợi ý và lỗi**: như [Fieldset](/components/fieldset/).
 
 ## React
 
@@ -53,8 +54,9 @@ import { Rating, RatingDisplay } from '@/components/ui/rating'
 <RatingDisplay value={3} size='sm' />
 ```
 
-- `Rating`: `max` (mặc định 5), `value` / `defaultValue` / `onValueChange` (số), `onChange` (sự kiện gốc của radio vừa chọn), `required`, `size`, `hint`, `error`, `itemLabel(value, max)` để đổi chữ đọc cho từng bông (mặc định "3 trên 5", trong [`VuiProvider`](/react/#ngôn-ngữ) tiếng Anh là "3 out of 5").
-- `RatingDisplay`: `value`, `max`, `size`, `label` (mặc định "3 trên 5 điểm"); điểm lẻ làm tròn tới nửa bông: 4,5 vẽ bốn bông rưỡi, 4,8 thành năm bông.
+- `Rating`: `onValueChange` nhận số điểm, `onChange` nhận sự kiện gốc của radio vừa chọn.
+- `itemLabel(value, max)`: chữ đọc cho từng bông, mặc định "3 trên 5" (tiếng Anh trong [`VuiProvider`](/react/#ngôn-ngữ): "3 out of 5").
+- `RatingDisplay`: `label` mặc định "3 trên 5 điểm". Điểm lẻ làm tròn tới nửa bông: 4,5 vẽ bốn bông rưỡi, 4,8 vẽ năm bông.
 
 Cài: `npx shadcn add @vui/rating`. Xem [React](/react/).
 

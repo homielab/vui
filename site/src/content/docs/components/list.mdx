@@ -6,7 +6,7 @@ description: "Danh sách hàng: avatar hoặc icon, tên và dòng phụ, một 
 import Preview from '../../../components/Preview.astro'
 import PropsTable from '../../../components/PropsTable.astro'
 
-List không có hiện vật riêng: nó theo [Mái đình](/origins/#mái-đình-thành-hình-dáng-component) như mọi component khác. Các hàng xếp dưới nhau, ngăn bằng một vạch mảnh, gợi các lớp ngói trên mái đình; khay chứa có góc đầu đao. Hàng đang mở mang một thanh xà đỏ son ở đầu, giống xà dưới các nút nổi. Đây là cách điệu, không chép một vật có thật.
+List không có hiện vật riêng: nó theo [Mái đình](/origins/#mái-đình-thành-hình-dáng-component). Các hàng ngăn nhau bằng một vạch mảnh, gợi các lớp ngói trên mái; khay chứa có góc đầu đao; hàng đang mở mang một thanh xà đỏ son ở đầu. Đây là cách điệu, không chép một vật có thật.
 
 <Preview code={`<ul class="vui-list" aria-label="Con cháu đời thứ tư" style="max-inline-size: 26rem">
   <li class="vui-list-item">
@@ -28,7 +28,7 @@ List không có hiện vật riêng: nó theo [Mái đình](/origins/#mái-đìn
 
 ### Hàng bấm được
 
-Cả hàng là một link (hoặc một nút): bấm chỗ nào trên hàng cũng được, Tab đi qua từng hàng.
+Cả hàng là một link hoặc một nút: bấm chỗ nào trên hàng cũng được, Tab đi qua từng hàng.
 
 <Preview code={`<ul class="vui-list" aria-label="Việc chuẩn bị Tết" style="max-inline-size: 26rem">
   <li><a class="vui-list-item" href="#" aria-current="page">
@@ -62,13 +62,16 @@ Cả hàng là một link (hoặc một nút): bấm chỗ nào trên hàng cũn
 
 ## Hướng dẫn
 
-- `<ul class="vui-list">`, hoặc `<ol>` khi thứ tự có nghĩa (thứ hạng, lượt). Trang có nhiều danh sách thì đặt tên bằng `aria-label`.
-- Mỗi hàng là `<li class="vui-list-item">` gồm `vui-list-start` (avatar, icon), `vui-list-body` với `vui-list-title` và `vui-list-subtitle`, `vui-list-end` (giá trị, nút).
-- Cả hàng bấm được: `<li><a class="vui-list-item" href="…">` hoặc `<li><button class="vui-list-item" type="button">`. Khi đó trong hàng không được có link hay nút khác; hàng nào cần nút riêng ở cuối thì để hàng ấy là hàng thường.
-- Hàng của trang đang mở: `aria-current="page"` trên hàng (link, nút hay `<li>` thường), thêm thanh xà đỏ son ở đầu và tên đậm.
-- Link chưa mở được: bỏ `href`, thêm `role="link" aria-disabled="true"` (chữ mờ, không bấm được, không nằm trong thứ tự Tab). Nút thì dùng `disabled`.
-- `<svg class="vui-list-chevron" aria-hidden="true">` ở cuối hàng mở sang trang khác; tự lật khi trang viết từ phải sang trái.
-- `data-variant="plain"`: bỏ khay, chỉ còn các hàng và vạch chia, khi danh sách đã nằm trong một Card.
+- **Thẻ**: `<ul class="vui-list">`, hoặc `<ol>` khi thứ tự có nghĩa (thứ hạng, lượt). Trang có nhiều danh sách thì đặt tên bằng `aria-label`.
+- **Mỗi hàng**: `<li class="vui-list-item">` gồm ba phần:
+  - `vui-list-start`: avatar, icon.
+  - `vui-list-body`: chứa `vui-list-title` và `vui-list-subtitle`.
+  - `vui-list-end`: giá trị, nút.
+- **Hàng bấm được**: `<li><a class="vui-list-item" href="…">` hoặc `<li><button class="vui-list-item" type="button">`. Trong hàng này không được có link hay nút khác; cần nút riêng ở cuối thì dùng hàng thường.
+- **Trang đang mở**: đặt `aria-current="page"` trên hàng (link, nút hay `<li>` thường).
+- **Tắt**: nút dùng `disabled`. Với link, bỏ `href`, thêm `role="link" aria-disabled="true"`.
+- **Mũi tên**: `<svg class="vui-list-chevron" aria-hidden="true">` ở cuối hàng mở sang trang khác; tự lật khi trang viết từ phải sang trái.
+- **Trong Card**: `data-variant="plain"` bỏ khay, chỉ còn các hàng và vạch chia.
 
 ## React
 
@@ -82,8 +85,8 @@ import { List, ListItem } from '@/components/ui/list'
 </List>
 ```
 
-- `List`: `ordered` (dùng `<ol>`), `variant` `'tray'` (mặc định) hoặc `'plain'`; các props khác vào thẻ danh sách.
-- `ListItem`: `title`, `subtitle`, `start`, `end`, `current`, `chevron` (mũi tên ở cuối hàng mở sang trang khác). Có `href` thì hàng là link, có `onClick` thì là nút. `disabled`: nút bị tắt; link mất `href`, mang `aria-disabled` và không nhận click. Link của router đặt trong `render`: `<ListItem render={<NextLink href='/an' />} title='An' />`.
+- `ListItem`: có `href` thì hàng là link, có `onClick` thì là nút.
+- Link của router đặt trong `render`: `<ListItem render={<NextLink href='/an' />} title='An' />`.
 
 Cài: `npx shadcn add @vui/list`. Xem [React](/react/).
 

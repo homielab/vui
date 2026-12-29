@@ -18,7 +18,7 @@ import PropsTable from '../../../components/PropsTable.astro'
 
 Ngoài vòng tròn, spinner có hai hình lấy từ đồ vật Việt, đặt bằng `data-variant`:
 
-- `trong-dong`: ngôi sao mười bốn cánh ở tâm mặt trống đồng Ngọc Lũ. Sao đứng yên, ánh sáng chạy quanh từng cánh một, như tiếng trống đánh đều từng nhịp.
+- `trong-dong`: ngôi sao mười bốn cánh ở tâm mặt trống đồng Ngọc Lũ. Sao đứng yên, ánh sáng chạy quanh từng cánh, như tiếng trống đánh đều nhịp.
 - `hoa-thi`: bông hoa bốn cánh của cửa sổ hoa thị, mỗi nhịp xoay một phần tư vòng.
 
 <Preview code={`<span class="vui-spinner-wrap" role="status"><span class="vui-spinner" data-variant="trong-dong" data-size="sm" aria-hidden="true"></span><span class="vui-sr-only">Đang tải</span></span>
@@ -49,11 +49,11 @@ Ngoài vòng tròn, spinner có hai hình lấy từ đồ vật Việt, đặt 
 />
 </div>
 
-Phần cách điệu: mặt trống không quay, ánh sáng chạy vòng là hình dung nhịp trống; sao giữ mười bốn cánh và mặt trời ở tâm, bỏ các vành hoa văn (xem [Họa tiết › Trống đồng](/motifs/#trống-đồng)). Hoa thị giữ bốn cánh như mặt nạ `--vui-mai-hoathi` của radio và switch. Cả hai hình đối xứng quanh tâm nên không lắc khi chuyển động. Màu theo `color` như vòng tròn.
+Phần cách điệu: mặt trống thật không quay, ánh sáng chạy vòng là hình dung nhịp trống. Sao giữ mười bốn cánh và mặt trời ở tâm, bỏ các vành hoa văn (xem [Họa tiết › Trống đồng](/motifs/#trống-đồng)). Hoa thị giữ bốn cánh như ở radio và switch. Màu theo `color` như vòng tròn.
 
 ## Đèn kéo quân và chong chóng
 
-Đêm Trung thu, trẻ con ngồi quanh chiếc đèn kéo quân: thắp nến lên, hơi nóng bốc qua cái chong chóng giấy trên đỉnh làm trục đèn quay, và những hình người cắt giấy gắn trên trục in bóng lên vách đèn, nối nhau đi vòng mãi như một đoàn quân. Cái chong chóng làm đèn quay cũng là món đồ chơi của riêng nó: mấy cánh giấy màu ghim vào đầu que tre, người bán cắm kín một bó sau xe đạp, gió thổi là cả bó quay.
+Đêm Trung thu, trẻ con ngồi quanh chiếc đèn kéo quân. Thắp nến lên, hơi nóng làm quay cái chong chóng giấy trên đỉnh trục, và những hình người cắt giấy gắn trên trục in bóng lên vách đèn, nối nhau đi vòng như một đoàn quân. Chong chóng cũng là một món đồ chơi riêng: mấy cánh giấy màu ghim vào đầu que tre, người bán cắm kín một bó sau xe đạp, gió thổi là cả bó quay.
 
 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'start' }}>
 <OriginPhoto
@@ -86,17 +86,23 @@ Phần cách điệu: mặt trống không quay, ánh sáng chạy vòng là hì
 <span class="vui-spinner-wrap" role="status"><span class="vui-spinner" data-variant="chong-chong" aria-hidden="true"></span><span class="vui-sr-only">Đang tải</span></span>
 <span class="vui-spinner-wrap" role="status"><span class="vui-spinner" data-variant="chong-chong" data-size="lg" aria-hidden="true"></span><span class="vui-sr-only">Đang tải</span></span>`} />
 
-Phần cách điệu: đèn trong ảnh là đèn trang trí cỡ lớn ở đường hoa Tết, đèn Trung thu trong nhà nhỏ hơn nhiều nhưng cùng cách làm; vui vẽ đèn thành một khung có mái và đế, bóng người rút lại thành nón, đầu và áo, và đi ngang thay vì đi vòng. Chong chóng trong ảnh có tám cánh hai màu; vui giữ bốn cánh một màu để hình rõ ở cỡ nhỏ. Chong chóng giống hệt nhau sau mỗi phần tư vòng nên quay không lắc. Màu theo `color` như vòng tròn.
+Phần cách điệu:
+
+- **Đèn**: đèn trong ảnh là đèn trang trí cỡ lớn ở đường hoa Tết; đèn Trung thu trong nhà nhỏ hơn nhiều nhưng cùng cách làm. vui vẽ đèn thành một khung có mái và đế, bóng người rút lại thành nón, đầu và áo, đi ngang thay vì đi vòng.
+- **Chong chóng**: chong chóng trong ảnh có tám cánh hai màu; vui giữ bốn cánh một màu để hình rõ ở cỡ nhỏ.
+
+Màu theo `color` như vòng tròn.
 
 ## Hướng dẫn
 
-- Luôn kèm chữ cho trình đọc màn hình (`vui-sr-only`) trong `<span class="vui-spinner-wrap" role="status">`.
-- Vùng `role="status"` chỉ được đọc khi chữ bên trong đổi: đặt vùng sẵn rồi mới điền chữ, không chèn cả vùng lẫn chữ một lúc (React `Spinner` tự làm).
-- Chờ trên khoảng 2 giây: dùng Skeleton (biết hình dạng nội dung) hoặc Progress (biết khối lượng).
-- Trong nút đang bận: `aria-busy="true"` và `aria-disabled="true"`, không dùng `disabled`, để nút giữ focus (xem [Button](/components/button/)).
-- Khi người dùng chọn giảm chuyển động, vòng không quay mà nhạt dần rồi đậm lại; hàng người trong đèn kéo quân đứng yên.
-- Hình dáng: vòng tròn là mặc định; `trong-dong`, `hoa-thi`, `den-keo-quan` và `chong-chong` hợp với màn hình có chất Việt (chào, lễ, Trung thu, gia phả), mỗi màn hình dùng một kiểu. Ở cỡ `sm` (trong nút) các cánh sao và bóng người trong đèn rất nhỏ: nên dùng vòng tròn, `hoa-thi` hoặc `chong-chong`. Không tự vẽ hình lệch: hình bất đối xứng khi quay sẽ lắc, không đọc ra là đang chạy.
-- Chế độ tương phản cao (forced colors): hình vẽ theo màu `Highlight` của hệ thống.
+- **Chữ cho trình đọc màn hình**: luôn có, trong `vui-sr-only`, bên trong `<span class="vui-spinner-wrap" role="status">`.
+- **Thứ tự**: đặt vùng `role="status"` sẵn rồi mới điền chữ; chèn cả hai cùng lúc thì chữ không được đọc. `Spinner` của React tự làm việc này.
+- **Chờ trên khoảng 2 giây**: dùng Skeleton khi biết hình dạng nội dung, Progress khi biết khối lượng.
+- **Trong nút đang bận**: đặt `aria-busy="true"` và `aria-disabled="true"`, không dùng `disabled`, để nút giữ focus (xem [Button](/components/button/)).
+- **Chọn hình**: vòng tròn là mặc định. Bốn hình kia hợp với màn hình có chất Việt (chào, lễ, Trung thu, gia phả), mỗi màn hình một kiểu.
+- **Cỡ `sm`**: dùng vòng tròn, `hoa-thi` hoặc `chong-chong`; hai hình còn lại có chi tiết quá nhỏ.
+- **Hình tự vẽ**: phải đối xứng quanh tâm, vì hình lệch khi quay sẽ lắc.
+- **Giảm chuyển động**: khi người dùng chọn giảm chuyển động, spinner đứng yên, chỉ nhạt dần rồi đậm lại.
 
 ## React
 
@@ -108,7 +114,8 @@ import { Spinner } from '@/components/ui/spinner'
 <Spinner variant='trong-dong' label='Đang mở lễ hội' />
 ```
 
-- Nhãn mặc định là "Đang tải", trong [`VuiProvider`](/react/#ngôn-ngữ) tiếng Anh là "Loading"; đổi bằng `label`. `size`: `sm`, `md`, `lg`. `variant`: `ring` (mặc định), `trong-dong`, `hoa-thi`, `den-keo-quan`, `chong-chong`.
+- `label`: mặc định "Đang tải" (tiếng Anh trong [`VuiProvider`](/react/#ngôn-ngữ): "Loading").
+- `variant`: `ring` (mặc định) hoặc một trong bốn hình trên.
 
 Cài: `npx shadcn add @vui/spinner`. Xem [React](/react/).
 

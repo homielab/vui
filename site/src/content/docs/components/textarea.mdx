@@ -29,7 +29,7 @@ import PropsTable from '../../../components/PropsTable.astro'
 
 ### Cỡ lớn
 
-`data-size="lg"` trên `<textarea>`: chữ 17px, khoảng đệm rộng hơn, cao tối thiểu 120px; dùng cùng các ô nhập cỡ lớn trong một form.
+Đặt `data-size="lg"` trên `<textarea>`: chữ 17px, cao tối thiểu 120px. Dùng cùng các ô nhập cỡ lớn trong một form.
 
 <Preview stack code={`<div class="vui-field" style="width:100%">
   <label class="vui-label" for="loi-nhan-lg">Lời nhắn cho ban liên lạc họ</label>
@@ -38,12 +38,11 @@ import PropsTable from '../../../components/PropsTable.astro'
 
 ## Hướng dẫn
 
-- Cao tối thiểu 96px, người dùng kéo giãn theo chiều dọc.
-- Có giới hạn ký tự thì hiện bộ đếm (`showCount`), không cắt chữ lặng lẽ.
-- Bộ đếm nối với ô bằng `aria-describedby` nên được đọc khi vào ô. Nó không phải vùng live: trình đọc màn hình chỉ nghe "Còn 12 ký tự" khi gần hết, qua một `role="status"` ẩn (`.vui-sr-only`), không phải sau mỗi phím.
-- HTML thuần cần đoạn script ngắn ở trên để cập nhật bộ đếm; `Textarea` của React tự làm.
-- Gợi ý và lỗi giống Input.
-- Hình dáng giống ô nhập: góc bo đều và mép dưới dày 2px.
+- **Kích thước**: cao tối thiểu 96px, người dùng kéo giãn theo chiều dọc.
+- **Giới hạn ký tự**: hiện bộ đếm (React `showCount`), không cắt chữ lặng lẽ.
+- **Bộ đếm và trình đọc màn hình**: nối với ô bằng `aria-describedby`. Đừng biến nó thành vùng live; chỉ báo "Còn 12 ký tự" khi gần hết, qua một `role="status"` ẩn (`.vui-sr-only`).
+- **HTML thuần**: cần đoạn script ngắn ở trên để cập nhật bộ đếm. `Textarea` của React tự làm.
+- **Gợi ý, lỗi và hình dáng**: giống Input.
 
 ## React
 
@@ -54,11 +53,8 @@ import { Textarea } from '@/components/ui/textarea'
 <Textarea label='Tiểu sử' maxLength={500} showCount value={bio} onChange={(e) => setBio(e.target.value)} />
 ```
 
-- Bộ đếm chạy cả khi không kiểm soát (`defaultValue` hoặc để trống) lẫn có kiểm soát (`value`). Vì đếm trong lúc gõ nên đây là client component.
-- `remainingLabel={(n) => …}` đổi câu báo cho trình đọc màn hình (`n` âm khi vượt giới hạn); mặc định tiếng Việt, tiếng Anh trong [`VuiProvider`](/react/#ngôn-ngữ).
-- Props của `<textarea>` (kể cả `ref`, `className`) tới thẳng ô nhập; `fieldClassName` cho khung ngoài.
-
-`size='lg'` cho ô chữ 17px, đi cùng Input cỡ lớn.
+- **Bộ đếm**: `showCount` cần `maxLength`, chạy với cả `value` lẫn `defaultValue`. Đây là client component.
+- **`remainingLabel={(n) => …}`**: đổi câu báo cho trình đọc màn hình (`n` âm khi vượt giới hạn). Mặc định tiếng Việt, tiếng Anh trong [`VuiProvider`](/react/#ngôn-ngữ).
 
 Cài: `npx shadcn add @vui/textarea`. Xem [React](/react/).
 

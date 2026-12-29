@@ -6,7 +6,7 @@ description: "Cuts a picture or a block to a Mái đình shape: eave corners, ho
 import Preview from '../../../../components/Preview.astro'
 import PropsTable from '../../../../components/PropsTable.astro'
 
-The shapes come from the village communal house told in [The communal house roof becomes the component shape](/en/origins/#the-communal-house-roof-becomes-the-component-shape): the upturned roof corner becomes the eave corners, the fish-scale tiles line the edge of the roof, and hoa thị is the four-petal flower of the wooden lattice window. They are stylised, not measured from an artefact.
+The shapes come from the village communal house in [The communal house roof becomes the component shape](/en/origins/#the-communal-house-roof-becomes-the-component-shape): the upturned roof corner becomes the eave corners, the fish-scale tiles line the edge of the roof, and hoa thị is the four-petal flower of the wooden lattice window. They are stylised, not measured from an artefact.
 
 <Preview code={`<img class="vui-mask" src="/origins/sen.webp" width="160" height="160" alt="A pink lotus half open">
 <img class="vui-mask" data-shape="hoa-thi" src="/origins/sen.webp" width="160" height="160" alt="A pink lotus half open">
@@ -36,11 +36,11 @@ Put `vui-mask` on the element to cut, or on a wrapper around a picture. Avatar t
 
 ## Guidelines
 
-- The shape is decoration: the picture still needs its `alt`, or `alt=""` when it carries no information.
-- Hoa thị cuts away the four corners and the gaps between petals: avoid it for pictures with text or a face near the edge, and for an Avatar that only has initials (they are cut away); an Avatar with a picture is fine.
-- Set `width` and `height` on the picture so the page does not jump when it loads; the picture covers the box (`object-fit: cover`).
-- The cut-away part still takes clicks in some browsers: do not put a button right under a hoa thị shape.
-- With `forced-colors` the picture still shows and is still cut; a block without a picture is painted in the system text colour so the shape stays visible.
+- **Accessibility**: the picture still needs its `alt`, or `alt=""` when it carries no information.
+- **Hoa thị** cuts away the four corners and the gaps between petals. Avoid it for pictures with text or a face near the edge, and for an Avatar that only has initials.
+- **Picture size**: set `width` and `height` so the page does not jump when it loads. The picture covers the box (`object-fit: cover`).
+- **Clicks**: in some browsers the cut-away part still takes them, so do not put a button right under a hoa thị shape.
+- **Forced colours**: a picture is still cut; a block without a picture is painted in the system text colour so the shape stays visible.
 
 ## React
 
@@ -55,7 +55,8 @@ import { Avatar } from '@/components/ui/avatar'
 <Mask shape='circle' render={<Avatar name='Nguyễn Văn An' size='lg' />} />
 ```
 
-`shape`: `'dau-dao'` (default), `'hoa-thi'`, `'ngoi'`, `'circle'`, `'square'`. `render` puts the shape on the element you pass instead of wrapping it in another `<span>`.
+- `shape`: `'dau-dao'` (default), `'hoa-thi'`, `'ngoi'`, `'circle'`, `'square'`.
+- `render`: puts the shape on the element you pass instead of wrapping it in another `<span>`.
 
 Install: `npx shadcn add @vui/mask`. See [React](/en/react/).
 

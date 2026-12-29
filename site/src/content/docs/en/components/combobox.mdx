@@ -8,9 +8,11 @@ import PropsTable from '../../../../components/PropsTable.astro'
 import ReactDemo from '../../../../components/ReactDemo.astro'
 import ComboboxDemo from '../../../../demos/en/combobox.tsx'
 
-Combobox has no object of its own: its frame is the frame of [Input](/en/components/input/), with the heavier beam along the bottom edge of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape) shape; the list that drops down is the panel of [Dropdown menu](/en/components/dropdown-menu/). Use it when a list is long enough that typing is the quick way through it, such as a list of provinces and cities.
+Combobox has no object of its own: the frame is the frame of [Input](/en/components/input/), with the heavier bottom beam of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape), and the list that drops down is the panel of [Dropdown menu](/en/components/dropdown-menu/).
 
-In plain HTML it is the browser's own pair, `<input list>` + `<datalist>`: vui draws the frame and the arrow, the browser draws the list.
+Use it when a list is long enough that typing is the quick way through it, such as a list of provinces and cities.
+
+The plain HTML version is the pair `<input list>` + `<datalist>`: vui draws the frame and the arrow, the browser draws the list.
 
 <Preview stack code={`<div class="vui-field">
   <label class="vui-label" for="que-quan">Quê quán</label>
@@ -58,7 +60,7 @@ The example asks for a family's home province (quê quán), where the founder of
 
 ### Large
 
-`data-size="lg"` on `.vui-combobox`: 48px tall, 17px text, for touch screens and sign-in pages.
+Set `data-size="lg"` on `.vui-combobox`: 48px tall, 17px text, for touch screens and sign-in pages.
 
 <Preview stack code={`<div class="vui-field" style="width:100%;max-width:320px">
   <label class="vui-label" for="noi-o-lg">Where you live now</label>
@@ -70,12 +72,14 @@ The example asks for a family's home province (quê quán), where the founder of
 
 ## Guidelines
 
-- Under about seven choices: [Select](/en/components/select/) or [Radio group](/en/components/radio-group/), no typing needed. Free search (the answer need not be in the list): Input `type="search"`.
-- Always a visible label; the placeholder is only an example. Hint and error as on Input: `aria-describedby`, `aria-invalid="true"` on the input, `data-invalid` on `.vui-field`.
-- What `<datalist>` (plain HTML) cannot do, so use the React component in a real form:
-  - The browser draws the list: it does not follow the theme and looks different in each browser.
-  - The browser does the matching and keeps the marks: "ha noi" does not find "Hà Nội".
-  - People can type words that are not in the list; to insist on the list, check again when the form is sent.
+- **Under about seven choices**: use [Select](/en/components/select/) or [Radio group](/en/components/radio-group/).
+- **Free search**, where the answer need not be in the list: use Input `type="search"`.
+- **Label**: always visible; the placeholder is only an example.
+- **Hint and error**: as on Input, with `aria-describedby` and `aria-invalid="true"` on the input, `data-invalid` on `.vui-field`.
+- **Real forms**: use the React component, because `<datalist>` has limits:
+  - The list does not follow the theme and looks different in each browser.
+  - Matching keeps the marks: "ha noi" does not find "Hà Nội".
+  - People can type words that are not in the list, so check again when the form is sent.
   - No choosing several, no "loading" or "nothing found" state.
 
 ## React
@@ -98,12 +102,13 @@ const provinces = [
 <Combobox label='Nơi ở hiện nay' items={results} loading={isLoading} onInputValueChange={search} error={error} />
 ```
 
-- Built on Base UI's Combobox, after the APG combobox pattern: ↓ ↑ move in the list, Enter chooses, Esc closes, and only items of the list can be chosen. The form gets the item's `value`.
-- Matching ignores case and Vietnamese marks: "ha noi" finds "Hà Nội", "da" finds "Đà Nẵng". `foldVietnamese` is exported too (it is `khongDau` of [`vi.ts`](/en/vietnamese-text/#search-sorting-dates-and-numbers)); `filter={(item, query) => …}` replaces the matching.
-- `items`: an array of `{ value, label, disabled? }`. `value` / `defaultValue` / `onValueChange` take one item (or `null`), or an array with `multiple`.
-- `multiple`: chosen items show as [Tag](/en/components/tag/)s in the frame, each with a remove button; Backspace at the start of the input removes the last one, ← walks into the tags.
-- `loading`: the list is being fetched, and the panel says "Đang tải…" instead of "Không tìm thấy mục nào"; both are read out. A failed fetch or a field error goes in `error`.
-- `size='lg'` for the 48px field. `label`, `hint`, `error` as on Input; `labels={{ empty, loading, clear, open, remove }}` change the words (Vietnamese by default, English under [`VuiProvider`](/en/react/#language)); `className` for the input, `fieldClassName` for the wrapper.
+- **Keyboard**: ↓ ↑ move in the list, Enter chooses, Esc closes. Only items of the list can be chosen.
+- **Matching**: ignores case and Vietnamese marks: "ha noi" finds "Hà Nội", "da" finds "Đà Nẵng". Replace it with `filter={(item, query) => …}`; the mark-stripping `foldVietnamese` is exported too (it is `khongDau` of [`vi.ts`](/en/vietnamese-text/#search-sorting-dates-and-numbers)).
+- `items`: an array of `{ value, label, disabled? }`. The form gets the `value` of the chosen item.
+- `value` / `defaultValue` / `onValueChange`: one item (or `null`), or an array with `multiple`.
+- `multiple`: chosen items show as [Tag](/en/components/tag/)s in the frame, each with a remove button. Backspace at the start of the input removes the last one, ← walks into the tags.
+- `loading`: the panel says "Đang tải…" instead of "Không tìm thấy mục nào"; both are read out. A failed fetch goes in `error`.
+- `labels={{ empty, loading, clear, open, remove }}`: change the words, Vietnamese by default, English under [`VuiProvider`](/en/react/#language).
 
 Install: `npx shadcn add @vui/combobox`. See [React](/en/react/).
 

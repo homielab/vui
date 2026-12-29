@@ -8,7 +8,7 @@ import PropsTable from '../../../components/PropsTable.astro'
 import OriginPhoto from '../../../components/OriginPhoto.astro'
 import { qrCode, VIETQR_MEMO_MAX, vietQRMemo, vietQRPayload } from '@/registry/vui/lib/vietqr'
 
-Tấm bia dưới đây ghi công đức xây đền ở Mỹ Đình năm 2008: mỗi dòng một cái tên, một số tiền, khắc lên đá để cả làng đọc được ai góp bao nhiêu. Hôm nay cạnh hòm công đức của nhiều đình chùa có thêm một tờ giấy ép plastic in mã QR: người đi lễ giơ điện thoại lên quét, ứng dụng ngân hàng điền sẵn tài khoản, số tiền, nội dung. Mã QR thì máy đọc, người không đọc được, nên tờ giấy nào in tử tế cũng ghi lại bằng chữ ngay bên dưới: ngân hàng nào, số tài khoản nào, tên ai.
+Tấm bia dưới đây ghi công đức xây đền ở Mỹ Đình năm 2008: mỗi dòng một cái tên, một số tiền, khắc lên đá để cả làng đọc được ai góp bao nhiêu. Hôm nay, cạnh hòm công đức của nhiều đình chùa có thêm một tờ giấy ép plastic in mã QR để người đi lễ quét bằng ứng dụng ngân hàng. Người không đọc được mã QR, nên tờ nào in tử tế cũng ghi lại bằng chữ ngay bên dưới: ngân hàng nào, số tài khoản nào, tên ai.
 
 <OriginPhoto
   src='/origins/bang-cong-duc.webp'
@@ -20,7 +20,9 @@ Tấm bia dưới đây ghi công đức xây đền ở Mỹ Đình năm 2008: 
   href='https://commons.wikimedia.org/wiki/File:Bia_c%C3%B4ng_%C4%91%E1%BB%A9c_mi%E1%BA%BFu_th%E1%BB%9D_%C4%90%E1%BB%A9c_Th%C3%A1nh_C%E1%BA%A3,_M%E1%BB%B9_%C4%90%C3%ACnh,_H%C3%A0_N%E1%BB%99i_005.JPG'
 />
 
-VietQR làm đúng tờ giấy ấy: mã ở trên, các dòng "tên mục, giá trị" ở dưới, kẻ chấm giữa các dòng như các hàng tên trên bia. Mã được tạo ngay trên trình duyệt theo chuẩn VietQR của NAPAS (cấu trúc EMVCo), không gọi dịch vụ nào, không gửi số tài khoản đi đâu. Phần cách điệu: chỉ có khung và các dòng chữ là của vui, với góc đầu đao của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component); bản thân mã QR là chuẩn, vui không vẽ lại, không bo tròn, không chèn logo, và luôn là đen trên trắng ở cả hai theme để máy nào cũng quét được. Bia đá ghi tiền đã góp; mã QR ghi tiền sắp chuyển.
+VietQR làm đúng tờ giấy ấy: mã ở trên, các dòng "tên mục, giá trị" ở dưới, kẻ chấm giữa các dòng như các hàng tên trên bia. Mã được tạo ngay trên trình duyệt theo chuẩn VietQR của NAPAS; số tài khoản không gửi đi đâu.
+
+Phần cách điệu chỉ có khung và các dòng chữ, với góc đầu đao của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component). Mã QR giữ đúng chuẩn: không bo tròn, không chèn logo, luôn đen trên trắng ở cả hai theme. Bia đá ghi tiền đã góp; mã QR ghi tiền sắp chuyển.
 
 export const transfer = { bin: '970415', account: 'CT1111', amount: 200000, memo: 'Ủng hộ đồng bào' }
 
@@ -117,13 +119,14 @@ Tài khoản ví dụ: tài khoản cứu trợ của Mặt trận Tổ quốc V
 
 ## Hướng dẫn
 
-- Luôn để các dòng chữ dưới mã. Người đang mở trang trên chính chiếc điện thoại có ứng dụng ngân hàng không tự quét được màn hình của mình: họ chép số tài khoản. Người dùng trình đọc màn hình nghe `aria-label` của mã, nên nhãn ấy phải nói đủ ngân hàng, số tài khoản, số tiền, nội dung.
-- Ghi tên chủ tài khoản. Tên không nằm trong mã: ứng dụng ngân hàng tự tra và hiện ra, người chuyển so với tên trên trang trước khi bấm chuyển.
-- `bin` là mã 6 chữ số của ngân hàng do Ngân hàng Nhà nước cấp, ví dụ Vietcombank `970436`, VietinBank `970415`, BIDV `970418`, Agribank `970405`, Techcombank `970407`, MB `970422`. vui không kèm danh sách ngân hàng: lấy mã từ ngân hàng của bạn hoặc danh sách NAPAS.
-- Nội dung trong mã là chữ không dấu, tối đa 25 ký tự (giới hạn của chuẩn EMVCo cho trường này; `VIETQR_MEMO_MAX`): "Ủng hộ đồng bào" thành "Ung ho dong bao". Các dòng chữ hiện đúng bản không dấu ấy (`vietQRMemo`), để người chuyển thấy trên trang giống trong ứng dụng. Nội dung dùng để đối soát thì đặt mã ngắn: `DH1024`.
-- Có số tiền thì mã là mã dùng một lần cho giao dịch ấy; không có số tiền thì là mã dùng lại nhiều lần (tờ giấy cạnh hòm công đức), người chuyển tự nhập số tiền.
-- Mã luôn đen trên trắng, có lề trắng bốn ô quanh mã. Đừng đổi màu, đừng chèn logo vào giữa, đừng để mã nhỏ hơn khoảng 3 cm khi in.
-- Quét thử bằng ứng dụng ngân hàng của bạn trước khi đưa lên trang thật hay đem in: sai một chữ số là tiền sang tài khoản khác.
+- **Các dòng chữ dưới mã**: luôn giữ. Người mở trang trên chính điện thoại có ứng dụng ngân hàng không tự quét được màn hình của mình, họ cần chép số tài khoản.
+- **Trình đọc màn hình**: `aria-label` của mã phải nói đủ ngân hàng, số tài khoản, số tiền, nội dung.
+- **Tên chủ tài khoản**: luôn ghi, để người chuyển so với tên mà ứng dụng ngân hàng hiện ra. Tên không nằm trong mã.
+- **`bin`**: mã 6 chữ số của ngân hàng, ví dụ Vietcombank `970436`, VietinBank `970415`, BIDV `970418`, Agribank `970405`, Techcombank `970407`, MB `970422`. vui không kèm danh sách ngân hàng: lấy mã từ ngân hàng của bạn hoặc danh sách NAPAS.
+- **Nội dung**: chữ không dấu, tối đa 25 ký tự (`VIETQR_MEMO_MAX`): "Ủng hộ đồng bào" thành "Ung ho dong bao". Các dòng chữ cũng hiện bản không dấu (`vietQRMemo`), để trang giống ứng dụng. Cần đối soát thì đặt mã ngắn: `DH1024`.
+- **Số tiền**: có số tiền thì mã dùng một lần cho giao dịch ấy. Không có thì mã dùng lại nhiều lần, người chuyển tự nhập số tiền.
+- **Hình mã**: giữ đen trên trắng và lề trắng bốn ô quanh mã. Đừng đổi màu, đừng chèn logo, đừng in nhỏ hơn khoảng 3 cm.
+- **Quét thử** bằng ứng dụng ngân hàng của bạn trước khi đăng hay in: sai một chữ số là tiền sang tài khoản khác.
 
 ## Tạo payload và mã QR
 
@@ -141,8 +144,8 @@ const { size, path } = qrCode(payload)
 // <svg viewBox={`-4 -4 ${size + 8} ${size + 8}`}><path d={path} /></svg>
 ```
 
-- `vietQRPayload` báo `RangeError` khi `bin` không đủ 6 chữ số, số tài khoản không phải 1–19 chữ và số, số tiền không phải số nguyên dương, hoặc nội dung sau khi bỏ dấu dài quá 25 ký tự (`VIETQR_MEMO_MAX`). `card: true` khi `account` là số thẻ.
-- `qrCode(text)` vẽ một chuỗi bất kỳ (tối đa 412 byte UTF-8) thành mã QR mức sửa lỗi M: `modules` là lưới ô đậm nhạt, `path` là đường vẽ SVG mỗi ô một đơn vị. Lề trắng bốn ô do `viewBox` tạo ra.
+- `vietQRPayload` báo `RangeError` khi `bin` không đủ 6 chữ số, số tài khoản không phải 1–19 chữ và số, số tiền không phải số nguyên dương, hoặc nội dung bỏ dấu dài quá 25 ký tự. Đặt `card: true` khi `account` là số thẻ.
+- `qrCode(text)` vẽ một chuỗi bất kỳ (tối đa 412 byte UTF-8) thành mã QR mức sửa lỗi M: `modules` là lưới ô đậm nhạt, `path` là đường vẽ SVG, mỗi ô một đơn vị. Chừa lề trắng bốn ô quanh mã bằng `viewBox`.
 
 ## React
 
@@ -160,11 +163,12 @@ import { VietQR } from '@/components/ui/vietqr'
 />
 ```
 
-- `amount` tính bằng đồng, bỏ đi thì người chuyển tự nhập; `memo` nhận chữ có dấu, mã và dòng chữ dùng bản không dấu.
-- `bankName` và `accountName` chỉ để hiện và đọc, không nằm trong mã. Thiếu `bankName` thì dòng ngân hàng hiện mã BIN.
-- `details={false}` bỏ các dòng chữ khi trang đã ghi chúng ở chỗ khác; `aria-label` của mã vẫn đọc đủ.
-- `labels` đổi chữ của các dòng và của nhãn mã (mặc định tiếng Việt, tiếng Anh trong [`VuiProvider`](/react/#ngôn-ngữ)): `code`, `bank`, `account`, `accountName`, `amount`, `memo`, `invalid`.
-- Dữ liệu sai (BIN, số tài khoản, số tiền, nội dung quá dài) không làm vỡ trang: chỗ của mã hiện dòng `labels.invalid` (mặc định "Không tạo được mã QR: thông tin chuyển khoản chưa đúng.") và lỗi ghi ra console. Vẫn nên kiểm tra dữ liệu người dùng gõ trước khi đưa vào.
+- `amount`: tính bằng đồng; bỏ đi thì người chuyển tự nhập.
+- `memo`: nhận chữ có dấu; mã và dòng chữ dùng bản không dấu.
+- `bankName`, `accountName`: chỉ để hiện và đọc, không nằm trong mã. Thiếu `bankName` thì dòng ngân hàng hiện mã BIN.
+- `details={false}`: bỏ các dòng chữ khi trang đã ghi chúng ở chỗ khác; `aria-label` của mã vẫn đọc đủ.
+- `labels`: đổi chữ của các dòng và của nhãn mã, gồm `code`, `bank`, `account`, `accountName`, `amount`, `memo`, `invalid`. Mặc định tiếng Việt, tiếng Anh trong [`VuiProvider`](/react/#ngôn-ngữ).
+- **Dữ liệu sai**: chỗ của mã hiện `labels.invalid` (mặc định "Không tạo được mã QR: thông tin chuyển khoản chưa đúng.") và lỗi ghi ra console. Vẫn nên kiểm tra dữ liệu người dùng gõ trước khi đưa vào.
 
 Cài: `npx shadcn add @vui/vietqr`. Xem [React](/react/).
 

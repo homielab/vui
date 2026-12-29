@@ -37,12 +37,17 @@ export const clean = `for (const input of document.querySelectorAll('.vui-otp-in
 
 ## Guidelines
 
-- One real `<input>` over a row of drawn boxes (`.vui-otp-cells`, `aria-hidden`): screen readers read one labelled field, the whole code can be pasted, and iOS and Android offer the code from an SMS through `autocomplete="one-time-code"`.
-- The number of `<span>`s in `.vui-otp-cells` is the length of the code (4 to 8) and matches `pattern`. Digits only: add `inputmode="numeric"`; codes with letters drop `inputmode` and change `pattern`.
-- No `maxlength`: it cuts a pasted code that has a space (`123 456` becomes `123 45`). The short script printed under the example above reads `pattern` to know which characters are allowed, drops the others and keeps as many as there are boxes, so a pasted `123 456` or `123-456` becomes `123456`. Without the script the pasted code keeps its space and `pattern` reports it when the form is sent; the user removes the space.
-- Always a visible label, and a hint saying where the code was sent. Errors: `data-invalid` on `.vui-field` or `aria-invalid="true"` on the input, saying how to fix it.
-- `data-size="sm"` for small boxes. Codes always read left to right, also on right-to-left pages.
-- Don't submit as soon as the last character is typed unless people can still fix it; if you do, report the result in words.
+- **Structure**: one real `<input>` over a row of drawn boxes (`.vui-otp-cells`, `aria-hidden`). The whole code can be pasted, and screen readers read one field.
+- **SMS autofill**: set `autocomplete="one-time-code"` so iOS and Android offer the code.
+- **Number of boxes**: the number of `<span>`s in `.vui-otp-cells` is the length of the code (4 to 8) and matches `pattern`.
+- **Kind of characters**: for digits only, add `inputmode="numeric"`; for codes with letters, drop `inputmode` and change `pattern`.
+- **No `maxlength`**: it cuts a pasted code that has a space (`123 456` becomes `123 45`).
+- **Script**: the script under the example drops extra characters, so a pasted `123 456` or `123-456` becomes `123456`. Without it, `pattern` reports the error when the form is sent and the user has to remove the space.
+- **Label and hint**: the label is always visible, and the hint says where the code was sent.
+- **Errors**: set `data-invalid` on `.vui-field` or `aria-invalid="true"` on the input, and say how to fix it.
+- **Submitting by itself**: don't submit on the last character unless people can still fix it. If you do, report the result in words.
+- **Small boxes**: `data-size="sm"`.
+- **Direction**: codes always read left to right, also on right-to-left pages.
 
 ## React
 
@@ -53,8 +58,10 @@ import { OtpInput } from '@/components/ui/otp'
 <OtpInput label='Invite code' length={8} mode='alphanumeric' error='This code has expired.' />
 ```
 
-- One input like the HTML version; a pasted "123 456" or "123-456" is cleaned to "123456". It doesn't use Base UI OTP Field, which splits every character into an input of its own.
-- `length` (default 6; outside 4–8 it is brought to the nearest of the two), `required` adds the `*` mark next to the label, `mode` `'numeric'` or `'alphanumeric'`, `size`, `onComplete(code)`; other props go to the `<input>`.
+- Pasted codes are cleaned: "123 456" or "123-456" becomes "123456".
+- `length`: 6 by default; outside 4–8 it is brought to the nearest of the two.
+- `mode='alphanumeric'`: for codes with letters.
+- `onComplete(code)`: called once every box is filled.
 
 Install: `npx shadcn add @vui/otp`. See [React](/en/react/).
 

@@ -7,7 +7,7 @@ import Preview from '../../../components/Preview.astro'
 import OriginPhoto from '../../../components/OriginPhoto.astro'
 import PropsTable from '../../../components/PropsTable.astro'
 
-Người H'Mông ở Mù Cang Chải khai phá sườn núi thành [ruộng bậc thang](/origins/#xanh-lúa-ruộng-bậc-thang-mù-cang-chải): từng thửa một, thửa trên nối thửa dưới bằng bờ ruộng, lúa non xanh dần theo mùa. Steps vẽ một việc nhiều bước như thế: mỗi bước là một thửa, bước đã xong xanh lúa và bờ tới thửa sau cũng xanh, bước đang làm đỏ son. Phần cách điệu: mỗi thửa là một ô bo đều, thửa ruộng thật thì uốn theo đường đồng mức.
+Người H'Mông ở Mù Cang Chải khai phá sườn núi thành [ruộng bậc thang](/origins/#xanh-lúa-ruộng-bậc-thang-mù-cang-chải): từng thửa một, thửa trên nối thửa dưới bằng bờ ruộng, lúa non xanh dần theo mùa. Steps vẽ một việc nhiều bước như thế: mỗi bước là một thửa, bước đã xong và bờ tới thửa sau xanh lúa, bước đang làm đỏ son. Phần cách điệu: mỗi thửa là một ô bo đều, thửa ruộng thật thì uốn theo đường đồng mức.
 
 <OriginPhoto
   src='/origins/lua-mu-cang-chai.webp'
@@ -61,7 +61,7 @@ Người H'Mông ở Mù Cang Chải khai phá sườn núi thành [ruộng bậ
 
 ## Ruộng bậc thang
 
-Đặt `data-variant="bac-thang"` (React `variant='bac-thang'`) để các bước leo lên như ruộng trên sườn núi trong ảnh đầu trang: mỗi bước đứng trên thửa ruộng của nó, thửa sau cao hơn thửa trước một bậc. Thửa chưa tới là đất trống, viền đứt; thửa đang làm đã đổ nước, bờ đỏ son; thửa đã xong đã cấy, kín hàng lúa xanh. Dùng cho việc có mùa vụ, có tiến độ rõ: đăng ký nhiều bước, quy trình làm hồ sơ, một mùa lúa.
+`data-variant="bac-thang"` (React `variant='bac-thang'`) cho các bước leo lên như ruộng trên sườn núi, thửa sau cao hơn thửa trước một bậc. Thửa chưa tới là đất trống, viền đứt; thửa đang làm đã đổ nước, bờ đỏ son; thửa đã xong kín hàng lúa xanh. Dùng cho việc có tiến độ rõ: đăng ký nhiều bước, quy trình làm hồ sơ, một mùa lúa.
 
 <Preview wide stack code={`<ol class="vui-steps" data-variant="bac-thang" aria-label="Mùa lúa ở Mù Cang Chải">
   <li class="vui-step" data-status="done">
@@ -86,7 +86,7 @@ Người H'Mông ở Mù Cang Chải khai phá sườn núi thành [ruộng bậ
   </li>
 </ol>`} />
 
-Phần cách điệu: ruộng thật uốn theo đường đồng mức và bờ đắp bằng đất; ở đây mỗi thửa là một khối vuông, bờ là nét viền trên, góc ngoài bo theo [Mái đình](/origins/#mái-đình-thành-hình-dáng-component), hàng lúa là các vạch dọc màu `success`. Bậc lên tới bước thứ tám thì dừng, để danh sách dài không cao mãi. Trạng thái không chỉ nói bằng màu: ô số vẫn có dấu tích hay chữ `!`, viền đất trống là nét đứt, thửa đã cấy có vạch lúa, bước hiện tại mang `aria-current="step"`.
+Phần cách điệu: ruộng thật uốn theo đường đồng mức và bờ đắp bằng đất; ở đây mỗi thửa là một khối vuông, bờ là nét viền trên, góc ngoài bo theo [Mái đình](/origins/#mái-đình-thành-hình-dáng-component), hàng lúa là các vạch dọc. Từ bước thứ tám, các thửa không cao thêm.
 
 Dọc, các thửa bậc xuống và lùi vào dần, mỗi thửa một dải dưới tên bước:
 
@@ -111,12 +111,19 @@ Dọc, các thửa bậc xuống và lùi vào dần, mỗi thửa một dải d
 
 ## Hướng dẫn
 
-- `<ol class="vui-steps">` với `aria-label`, mỗi bước là `<li class="vui-step">`. Số thứ tự tự đếm.
-- Trạng thái: `data-status="done"` (dấu tích trên nền xanh lúa), `data-status="danger"` (viền và dấu `!` màu đỏ cảnh báo), bước hiện tại có `aria-current="step"` (nền đỏ son). Không có gì: bước chưa tới. Bước đang làm mà có lỗi mang cả hai: `data-status="danger" aria-current="step"`.
-- Ô số chỉ để nhìn (`aria-hidden`), nên bước đã xong hoặc có lỗi thêm chữ ẩn `<span class="vui-sr-only">, đã xong</span>` vào sau tên bước. Bước hiện tại đã được đọc là "bước hiện tại" nhờ `aria-current`.
-- Steps chỉ hiển thị tiến trình; chuyển bước, kiểm tra dữ liệu là việc của trang. Muốn bấm quay lại bước trước thì bọc tên bước trong `<a>`.
-- Ngang cho 3 đến 5 bước có tên ngắn; nhiều bước, tên dài hay màn hình hẹp thì dùng `data-orientation="vertical"`.
-- `vui-step-hint`: một dòng phụ dưới tên bước (ngày, người làm, lỗi gì).
+| Trạng thái | Thuộc tính trên `<li>` | Hình |
+| --- | --- | --- |
+| Chưa tới | không ghi | Số thứ tự |
+| Đang làm | `aria-current="step"` | Nền đỏ son |
+| Đã xong | `data-status="done"` | Dấu tích trên nền xanh lúa |
+| Có lỗi | `data-status="danger"` | Viền và dấu `!` màu đỏ cảnh báo |
+| Đang làm, có lỗi | `data-status="danger" aria-current="step"` | Như Có lỗi, là bước hiện tại |
+
+- **Cấu trúc**: `<ol class="vui-steps">` với `aria-label`, mỗi bước là `<li class="vui-step">`. Số thứ tự tự đếm.
+- **Trình đọc màn hình**: ô số có `aria-hidden`, nên bước đã xong hoặc có lỗi cần chữ ẩn sau tên bước: `<span class="vui-sr-only">, đã xong</span>`. Bước hiện tại đã được đọc nhờ `aria-current`.
+- **Chuyển bước**: Steps chỉ hiển thị tiến trình; chuyển bước và kiểm tra dữ liệu là việc của trang. Muốn bấm quay lại bước trước thì bọc tên bước trong `<a>`.
+- **Hướng**: ngang cho 3 đến 5 bước có tên ngắn. Nhiều bước, tên dài hay màn hình hẹp thì dùng `data-orientation="vertical"`.
+- **Dòng phụ**: `vui-step-hint` dưới tên bước (ngày, người làm, lỗi gì).
 
 ## React
 
@@ -130,8 +137,9 @@ import { Step, Steps } from '@/components/ui/steps'
 </Steps>
 ```
 
-- `Steps`: `orientation` `'horizontal'` (mặc định) hoặc `'vertical'`; `variant='bac-thang'` cho [ruộng bậc thang](#ruộng-bậc-thang); `labels={{ done, danger }}` đổi chữ ẩn cho mọi bước một lần (mặc định "đã xong", "có lỗi"; trong [`VuiProvider`](/react/#ngôn-ngữ) tiếng Anh là "done", "has an error"); các props khác vào `<ol>`.
-- `Step`: `title`, `hint`, `status` (`'done'`, `'current'`, `'upcoming'` mặc định, `'danger'`), `current` cho bước đang làm mà trạng thái là thứ khác (`<Step status='danger' current />`). Chữ ẩn cho trình đọc màn hình tự thêm; `statusText` đổi riêng một bước.
+- `Steps`: `orientation` là `'horizontal'` (mặc định) hoặc `'vertical'`; `variant='bac-thang'` cho [ruộng bậc thang](#ruộng-bậc-thang).
+- `Step`: `title`, `hint`, `status` (`'done'`, `'current'`, `'upcoming'` mặc định, `'danger'`). Bước đang làm mà có lỗi: `<Step status='danger' current />`.
+- **Chữ ẩn** cho trình đọc màn hình tự thêm: "đã xong", "có lỗi", hoặc "done", "has an error" trong [`VuiProvider`](/react/#ngôn-ngữ) tiếng Anh. Đổi cho mọi bước bằng `labels={{ done, danger }}` trên `Steps`, cho một bước bằng `statusText`.
 
 Cài: `npx shadcn add @vui/steps`. Xem [React](/react/).
 

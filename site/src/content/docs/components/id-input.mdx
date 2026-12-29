@@ -8,7 +8,7 @@ import PropsTable from '../../../components/PropsTable.astro'
 import OriginPhoto from '../../../components/OriginPhoto.astro'
 import { formatCCCD, formatPhoneVN, parseCCCD, parsePhoneVN } from '@/registry/vui/lib/vn-id'
 
-Trong sảnh Bưu điện Trung tâm Sài Gòn (xây 1886–1891) có một dãy buồng điện thoại bằng gỗ. Mỗi cửa buồng gắn một biển số bằng đồng, trên mái là đồng hồ giờ của các thành phố xa. Trước khi nhà nhà có điện thoại, muốn gọi đi xa thì ra bưu điện: đăng ký ở quầy, chờ nối máy, rồi vào buồng mang số được gọi. Gọi nhầm số là mất tiền, mất công chờ.
+Trong sảnh Bưu điện Trung tâm Sài Gòn (xây 1886–1891) có một dãy buồng điện thoại bằng gỗ, mỗi cửa gắn một biển số bằng đồng. Trước khi nhà nhà có điện thoại, muốn gọi đi xa thì ra bưu điện: đăng ký ở quầy, chờ nối máy, rồi vào buồng mang số được gọi. Gọi nhầm số là mất tiền, mất công chờ.
 
 <OriginPhoto
   src='/origins/buu-dien-sai-gon.webp'
@@ -20,7 +20,13 @@ Trong sảnh Bưu điện Trung tâm Sài Gòn (xây 1886–1891) có một dãy
   href='https://commons.wikimedia.org/wiki/File:Saigon_Central_Post_Office_Telephone_Booth.jpg'
 />
 
-Số điện thoại hôm nay dài 10 chữ số, số căn cước công dân 12 chữ số: một dãy số liền nhau thì rất dễ gõ thừa, thiếu hay đảo một số. ID input chia nhóm khi gõ (`0912 345 678`, `001 090 012 345`), nhận cả `0…` lẫn `+84…`, và đọc lại số vừa gõ ngay dưới ô: di động hay máy bàn kèm dạng `+84`; với số căn cước là tỉnh, giới tính và năm sinh mà số đó mang. Năm sinh hiện sai là biết ngay mình gõ nhầm. Phần cách điệu: ô vuông nhỏ viền vàng thếp ở đầu ô lấy từ biển số đồng trên cửa buồng; khung là khung của [Input](/components/input/), thanh xà ở mép dưới lấy từ [Mái đình](/origins/#mái-đình-thành-hình-dáng-component). Mọi việc làm ngay trên trang, không gửi số đi đâu.
+Số điện thoại hôm nay dài 10 chữ số, số căn cước công dân 12 chữ số: rất dễ gõ thừa, thiếu hay đảo một số. ID input giúp người dùng thấy ngay chỗ sai:
+
+- **Chia nhóm khi gõ**: `0912 345 678`, `001 090 012 345`. Ô điện thoại nhận cả `0…` lẫn `+84…`.
+- **Đọc lại số ngay dưới ô**: di động hay máy bàn, kèm dạng `+84`; với số căn cước là tỉnh, giới tính và năm sinh.
+- **Không gửi số đi đâu**: mọi việc làm ngay trên trang.
+
+Phần cách điệu: ô vuông nhỏ viền vàng thếp ở đầu ô lấy từ biển số đồng trên cửa buồng. Khung là khung của [Input](/components/input/), thanh xà ở mép dưới lấy từ [Mái đình](/origins/#mái-đình-thành-hình-dáng-component).
 
 export const wire = `{
 const formatPhoneVN = ${formatPhoneVN.toString()}
@@ -119,7 +125,7 @@ for (const box of document.querySelectorAll('.vui-id:not([data-wired])')) {
 
 ### Trống, lỗi, tắt
 
-Số chưa đủ hay sai chỉ báo lỗi khi người dùng rời ô, không báo giữa lúc đang gõ. Lỗi đặt `data-invalid` trên `.vui-field`, `aria-invalid="true"` trên ô, lời nhắn trong `.vui-hint` (cũng nằm trong `aria-describedby`).
+Ô chỉ báo lỗi khi người dùng rời ô, không báo lúc đang gõ. Khi có lỗi, đặt `data-invalid` trên `.vui-field`, `aria-invalid="true"` trên ô, và nối lời nhắn `.vui-hint` bằng `aria-describedby`.
 
 <Preview stack script={wire} code={`<div class="vui-field" style="width:100%;max-width:360px">
   <label class="vui-label" for="lien-he">Số điện thoại liên hệ</label>
@@ -148,7 +154,7 @@ Số chưa đủ hay sai chỉ báo lỗi khi người dùng rời ô, không b�
 
 ### Cỡ lớn
 
-`data-size="lg"` trên `.vui-id`: cao 48px, chữ 17px, cho màn hình cảm ứng.
+Đặt `data-size="lg"` trên `.vui-id`: cao 48px, chữ 17px, cho màn hình cảm ứng.
 
 <Preview stack script={wire} code={`<div class="vui-field" style="width:100%;max-width:360px">
   <label class="vui-label" for="phu-huynh">Số điện thoại phụ huynh</label>
@@ -161,12 +167,17 @@ Số chưa đủ hay sai chỉ báo lỗi khi người dùng rời ô, không b�
 
 ## Hướng dẫn
 
-- Điện thoại: `type="tel" inputmode="tel" autocomplete="tel"` (bàn phím số, trình duyệt gợi ý số đã lưu). Căn cước: `type="text" inputmode="numeric" autocomplete="off"`; không dùng `type="number"`, kiểu đó bỏ số 0 ở đầu và không hiện được khoảng trắng.
-- Dòng đọc lại `.vui-id-readback` là mô tả của ô (`aria-describedby`): trình đọc màn hình đọc nó ngay sau số. Dòng ẩn khi trống, chỉ hiện khi số đủ và đúng.
-- Báo lỗi khi rời ô, không báo lúc đang gõ dở. Lời nhắn nói cần gì ("gồm 10 số, bắt đầu bằng…"), không chỉ "Sai định dạng".
-- Dòng đọc lại của số căn cước có giới tính và năm sinh: màn hình có người khác nhìn (quầy, ki-ốt) thì tắt nó (`readback={false}` trong React, bỏ `.vui-id-readback` ở HTML).
-- Gửi lên máy chủ số trơn (`0912345678`, `001090012345`), không gửi chữ có khoảng trắng: bản React làm việc này qua `name` (một `<input type="hidden">`). Máy chủ vẫn phải kiểm tra lại.
-- Mã OTP gửi qua tin nhắn dùng [OTP](/components/otp/); số tiền dùng [Currency input](/components/currency-input/).
+| Loại số | Thuộc tính của ô |
+| --- | --- |
+| Điện thoại | `type="tel" inputmode="tel" autocomplete="tel"` |
+| Căn cước | `type="text" inputmode="numeric" autocomplete="off"` |
+
+- **Không dùng `type="number"`**: kiểu này bỏ số 0 ở đầu và không hiện được khoảng trắng.
+- **Dòng đọc lại**: nối `.vui-id-readback` với ô bằng `aria-describedby` để trình đọc màn hình đọc nó sau số. Dòng chỉ hiện khi số đủ và đúng.
+- **Lời nhắn lỗi**: nói cần gì ("gồm 10 số, bắt đầu bằng…"), không chỉ "Sai định dạng".
+- **Riêng tư**: dòng đọc lại của số căn cước có giới tính và năm sinh. Màn hình có người khác nhìn (quầy, ki-ốt) thì tắt nó: `readback={false}` trong React, bỏ `.vui-id-readback` ở HTML.
+- **Gửi lên máy chủ**: gửi số trơn (`0912345678`, `001090012345`), không gửi khoảng trắng. Bản React tự làm việc này khi có `name`. Máy chủ vẫn phải kiểm tra lại.
+- **Loại khác**: mã OTP dùng [OTP](/components/otp/), số tiền dùng [Currency input](/components/currency-input/).
 
 ## Kiểm tra và chia nhóm
 
@@ -186,8 +197,24 @@ parseCCCD('003 090 012 345')      // null: 003 không phải mã tỉnh
 formatCCCD('001090012345')        // "001 090 012 345"
 ```
 
-- Điện thoại: nhận `0…`, `+84…`, `+84 (0)…`, `0084…`, `84…`, bỏ qua khoảng trắng, dấu chấm, gạch ngang, ngoặc. Di động 10 số bắt đầu bằng đầu số đã cấp cho nhà mạng (032–039, 052, 055, 056, 058, 059, 070, 076–079, 081–089, 090–094, 096–099; 030, 050, 071, 080, 095… chưa cấp nên không nhận); máy bàn 11 số bắt đầu bằng 02 (Hà Nội 024, TP.HCM 028 chia `024 3825 1234`, tỉnh khác `0236 382 1234`). Không đoán nhà mạng: số chuyển mạng giữ số cũ.
-- Căn cước: 12 chữ số = 3 số mã tỉnh nơi đăng ký khai sinh, 1 số giới tính và thế kỷ (0, 1: sinh 1900–1999; 2, 3: sinh 2000–2099; chẵn nam, lẻ nữ), 2 số cuối năm sinh, 6 số ngẫu nhiên. Mã tỉnh theo danh sách 63 tỉnh khi mã được cấp; sau khi sáp nhập tỉnh năm 2025 số căn cước không đổi, nên tên tỉnh đọc ra là tỉnh cũ. Năm sinh ở tương lai cũng là số sai.
+Số điện thoại:
+
+- **Cách viết**: nhận `0…`, `+84…`, `+84 (0)…`, `0084…`, `84…`; bỏ qua khoảng trắng, dấu chấm, gạch ngang, ngoặc.
+- **Di động**: 10 số, đầu số đã cấp cho nhà mạng: 032–039, 052, 055, 056, 058, 059, 070, 076–079, 081–089, 090–094, 096–099. Đầu số chưa cấp (030, 050, 071, 080, 095…) không được nhận.
+- **Máy bàn**: 11 số, bắt đầu bằng 02. Hà Nội (024) và TP.HCM (028) chia `024 3825 1234`, tỉnh khác chia `0236 382 1234`.
+- **Nhà mạng**: không đoán, vì số chuyển mạng giữ đầu số cũ.
+
+Số căn cước, 12 chữ số:
+
+| Chữ số | Ý nghĩa |
+| --- | --- |
+| 1–3 | Mã tỉnh nơi đăng ký khai sinh |
+| 4 | Giới tính và thế kỷ: 0 nam, 1 nữ (sinh 1900–1999); 2 nam, 3 nữ (sinh 2000–2099) |
+| 5–6 | Hai số cuối năm sinh |
+| 7–12 | Số ngẫu nhiên |
+
+- **Tên tỉnh**: theo 63 tỉnh khi mã được cấp. Số căn cước không đổi sau khi sáp nhập năm 2025, nên tên đọc ra là tỉnh cũ.
+- **Năm sinh**: ở tương lai cũng là số sai.
 
 ## React
 
@@ -199,10 +226,11 @@ import { CccdInput, PhoneInput } from '@/components/ui/id-input'
 <CccdInput label='Số căn cước (quầy)' readback={false} />
 ```
 
-- `value` / `defaultValue` là chữ như đã gõ (ô tự chia nhóm); `onValueChange(text, number)`, `number` là kết quả của `parsePhoneVN` / `parseCCCD`, `null` khi chưa đủ hay sai.
-- `name`: form nhận số trơn qua một `<input type="hidden">`.
-- `readback`: đổi dòng đọc lại, hoặc `false` để bỏ; chữ mặc định là tiếng Việt, tiếng Anh trong [`VuiProvider`](/react/#ngôn-ngữ). `invalidMessage`: lời nhắn khi rời ô với số chưa đúng; `error` thay hẳn phần kiểm tra có sẵn (ví dụ lỗi từ máy chủ).
-- `size='lg'`, `label`, `hint`, `required`, `disabled` như [Input](/components/input/); `className` vào ô, `fieldClassName` vào khung ngoài.
+- `value` / `defaultValue`: chữ như đã gõ, ô tự chia nhóm.
+- `onValueChange(text, number)`: `number` là kết quả của `parsePhoneVN` / `parseCCCD`, `null` khi chưa đủ hay sai. `sex` trong đó là `'nam'` hoặc `'nữ'`.
+- `readback`: hàm viết lại dòng đọc lại, hoặc `false` để bỏ. Chữ mặc định là tiếng Việt, tiếng Anh trong [`VuiProvider`](/react/#ngôn-ngữ).
+- `error`: thay hẳn phần kiểm tra có sẵn, như lỗi từ máy chủ. Muốn chỉ đổi lời nhắn thì dùng `invalidMessage`.
+- Các prop còn lại như [Input](/components/input/).
 
 Cài: `npx shadcn add @vui/id-input`. Xem [React](/react/).
 

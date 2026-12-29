@@ -11,7 +11,9 @@ import Preview from '../../../components/Preview.astro'
 import PropsTable from '../../../components/PropsTable.astro'
 import { MERIT_FLOWERS } from '@/registry/vui/ui/merit-flowers'
 
-Cuối tuần, cô giáo mầm non phát phiếu bé ngoan cho bé nào ngoan: tờ giấy nhỏ in hoa, ghi tên bé bằng chữ hoa mỹ và một lời khen. Bé cầm phiếu về khoe bố mẹ, nhà nào cũng còn giữ vài tờ. Merit card vẽ lại tờ phiếu ấy cho app trường mầm non, sổ liên lạc điện tử, app học tập của trẻ: nhập tên và lời khen, chọn hoa và màu, rồi in hoặc gửi cho phụ huynh.
+Cuối tuần, cô giáo mầm non phát phiếu bé ngoan cho bé nào ngoan: tờ giấy nhỏ in hoa, ghi tên bé bằng chữ hoa mỹ và một lời khen. Bé cầm phiếu về khoe bố mẹ, nhà nào cũng còn giữ vài tờ.
+
+Merit card vẽ lại tờ phiếu ấy cho app trường mầm non, sổ liên lạc điện tử, app học tập của trẻ: nhập tên và lời khen, chọn hoa và màu, rồi in hoặc gửi cho phụ huynh.
 
 <MeritDemo />
 
@@ -26,16 +28,33 @@ Cuối tuần, cô giáo mầm non phát phiếu bé ngoan cho bé nào ngoan: t
 
 ## Hướng dẫn
 
-- Bốn loài hoa: `be-ngoan` (bông hoa mặt cười nhiều màu, mặc định), `cuc` (cúc trắng), `huong-duong` (bó hướng dương), `sen` (hoa sen). Lấy SVG của từng hoa từ `merit-flowers.ts` (cài kèm React) hoặc chép từ ví dụ trên.
-- Hai màu khung, tiêu đề, tên: vàng (mặc định) và hồng (`data-tone="sen"`). Muốn màu khác: đặt `--vui-merit-tone` (tiêu đề, tên; cần tương phản 4.5:1 trên nền giấy), `--vui-merit-frame` (khung) và `--vui-merit-ray` (tia nắng).
-- Phiếu luôn là tờ giấy sáng, cả ở theme tối. Mọi cỡ chữ theo bề ngang phiếu: một phiếu vừa điện thoại, lưới nhiều phiếu, hay bản in cỡ A6 (khoảng 10,5 cm).
-- Tên dài (bốn, năm chữ) tự xuống hai dòng cân nhau. Lời khen nên ngắn, một dòng: "Chúc mừng bé ngoan nhất tuần 6", "Lớp mẫu giáo Bé 1".
-- Trình đọc màn hình đọc tên phiếu qua `aria-label` ("Phiếu Bé Ngoan: Vũ Minh Ngọc"), bỏ qua hình hoa.
-- In: phiếu giữ màu khi in (`print-color-adjust: exact`) và không bị cắt ngang trang.
+| Hoa | Hình |
+| --- | --- |
+| `be-ngoan` | Bông hoa mặt cười nhiều màu (mặc định) |
+| `cuc` | Cúc trắng |
+| `huong-duong` | Bó hướng dương |
+| `sen` | Hoa sen |
+
+- **SVG của hoa**: lấy từ `merit-flowers.ts` (cài kèm React) hoặc chép từ ví dụ trên.
+- **Màu**: vàng (mặc định) hoặc hồng (`data-tone="sen"`), cho khung, tiêu đề và tên.
+- **Màu khác**: đặt `--vui-merit-tone` (tiêu đề, tên; cần tương phản 4.5:1 trên nền giấy), `--vui-merit-frame` (khung) và `--vui-merit-ray` (tia nắng).
+- **Theme tối**: phiếu vẫn là tờ giấy sáng.
+- **Cỡ**: chữ co theo bề ngang phiếu, từ lưới nhiều phiếu tới bản in cỡ A6 (khoảng 10,5 cm).
+- **Tên và lời khen**: tên dài (bốn, năm chữ) tự xuống hai dòng. Lời khen nên gọn trong một dòng: "Chúc mừng bé ngoan nhất tuần 6", "Lớp mẫu giáo Bé 1".
+- **Trình đọc màn hình**: đặt `aria-label` cho phiếu ("Phiếu Bé Ngoan: Vũ Minh Ngọc"); hình hoa được bỏ qua.
+- **In**: phiếu giữ màu và không bị cắt ngang trang.
 
 ## Font
 
-Font giống phiếu in: **Oswald** đậm cho tiêu đề, **Great Vibes** cho tên, **Nunito** đậm cho lời khen; cả ba có tiếng Việt, giấy phép SIL Open Font License. Vietnam UI không tự nạp font: thiếu font thì phiếu dùng font của vui. Nạp bằng Fontsource (chỉ phần tiếng Việt và Latin):
+Phiếu dùng ba font, đều có tiếng Việt và theo giấy phép SIL Open Font License:
+
+| Font | Dùng cho | Đổi bằng |
+| --- | --- | --- |
+| **Oswald** đậm | Tiêu đề | `--vui-merit-font-title` |
+| **Great Vibes** | Tên | `--vui-merit-font-name` |
+| **Nunito** đậm | Lời khen | `--vui-merit-font-note` |
+
+Vietnam UI không tự nạp font; thiếu font thì phiếu dùng font của vui. Nạp bằng Fontsource (chỉ phần tiếng Việt và Latin):
 
 ```sh
 bun add @fontsource/oswald @fontsource/great-vibes @fontsource/nunito
@@ -50,7 +69,7 @@ import '@fontsource/nunito/vietnamese-700.css'
 import '@fontsource/nunito/latin-700.css'
 ```
 
-Hoặc Google Fonts: `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@700&family=Oswald:wght@700&display=swap" />`. Đổi font bằng `--vui-merit-font-title`, `--vui-merit-font-name`, `--vui-merit-font-note`.
+Hoặc Google Fonts: `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@700&family=Oswald:wght@700&display=swap" />`.
 
 ## React
 
@@ -61,7 +80,8 @@ import { MeritCard } from '@/components/ui/merit-card'
 <MeritCard name='Vũ Duy Bảo' note='Lớp mẫu giáo Bé 1' flower='huong-duong' tone='sen' />
 ```
 
-- `name` (bắt buộc), `note`, `flower`: `be-ngoan` | `cuc` | `huong-duong` | `sen`, `tone`: `vang` | `sen`, `title` (mặc định "Phiếu Bé Ngoan", trong [`VuiProvider`](/react/#ngôn-ngữ) tiếng Anh là "Merit Card").
+- `flower`: một trong bốn tên hoa ở trên. `tone='sen'` cho màu hồng.
+- `title`: mặc định "Phiếu Bé Ngoan", trong [`VuiProvider`](/react/#ngôn-ngữ) tiếng Anh là "Merit Card". Gia đình Việt dùng app tiếng Anh thì truyền tiêu đề tiếng Việt.
 
 Cài: `npx shadcn add @vui/merit-card`. Xem [React](/react/).
 

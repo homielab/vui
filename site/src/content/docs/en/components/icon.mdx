@@ -8,7 +8,7 @@ import PropsTable from '../../../../components/PropsTable.astro'
 import Tool from '../../../../components/Tool.astro'
 import UiIconGrid from '../../../../tools/ui-icon-grid.tsx'
 
-An interface needs many icons for very ordinary things: search, edit, delete, download. This set draws them with the same hand as the rest of Vietnam UI, so there is no other icon set to install.
+Icons for everyday actions such as search, edit, delete and download, drawn with the same stroke as the rest of Vietnam UI.
 
 <Tool>
   <UiIconGrid client:load lang="en" />
@@ -16,9 +16,9 @@ An interface needs many icons for very ordinary things: search, edit, delete, do
 
 ## Where Vietnam shows
 
-Where the shape curves anyway. The roof of the house sags and turns up at both ends like that of a village communal house. The bell is a temple bell, with a loop and a band across it, not a hand bell. Arrows and ticks bend slightly, like a brush stroke.
+It shows where the shape curves anyway. The roof of the house sags and turns up at both ends like that of a village communal house. The bell is a temple bell, with a loop and a band across it. Arrows and ticks bend slightly, like a brush stroke.
 
-A magnifying glass, a bin, a calendar and a pencil are drawn as they are: a straight handle, a flat lid. Bending them to look Vietnamese would only make them harder to recognise.
+A magnifying glass, a bin, a calendar and a pencil are drawn as they are, so they are easy to recognise.
 
 ## A package of their own, for apps without vui
 
@@ -35,7 +35,9 @@ import { Search, Trash2 } from '@homielab/vui-icons'
 <Trash2 size={16} />
 ```
 
-Coming from `lucide-react`, change `'lucide-react'` to `'@homielab/vui-icons'`: each icon has its Lucide names, with and without `Icon`, old ones such as `Home` and `Trash` too, and the types `LucideIcon` and `LucideProps` are there. The [Vietnamese life icons](/en/components/vn-icon/) are in it too, such as `NonLa` and `BatPho`. The default size is 24px; the line is lighter than Lucide's, so set `strokeWidth={2}` to keep it.
+- **Coming from `lucide-react`**: change `'lucide-react'` to `'@homielab/vui-icons'`. Each icon has its Lucide names, with and without `Icon`, old ones such as `Home` and `Trash` too, and the types `LucideIcon` and `LucideProps`.
+- **Vietnamese life icons**: the package has [this set](/en/components/vn-icon/) too, such as `NonLa` and `BatPho`.
+- **Size and stroke**: 24px by default, with a lighter line than Lucide's. For Lucide's line, set `strokeWidth={2}`.
 
 ## In an interface
 
@@ -47,15 +49,16 @@ Coming from `lucide-react`, change `'lucide-react'` to `'@homielab/vui-icons'`: 
 
 ## Guidelines
 
-- Words beside it say the same: the icon is decoration, `aria-hidden="true"` (the default in React). A button with only an icon takes an `aria-label` on the button.
-- The colour is the text's `color`. 1.25em by default, following the text.
-- The stroke is 1.5 on a 24 × 24 grid. At 16px use 1.75 so it does not fade; React does it by itself when `size` is a small number.
-- Left and right arrows and chevrons do not flip by themselves in a right-to-left interface.
-- Things and places of Vietnam, such as the conical hat or a bowl of phở, are in [Vietnamese life icons](/en/components/vn-icon/), on the same grid with the same stroke.
+- **Decorative icons**: with words beside it, set `aria-hidden="true"` (the default in React).
+- **Icon-only buttons**: put an `aria-label` on the button.
+- **Colour and size**: they follow the text. The colour is its `color`, the size 1.25em by default.
+- **Stroke**: 1.5 on a 24 × 24 grid. At 16px use 1.75 so it does not fade; React thickens it by itself when `size` is a small number.
+- **Right-to-left pages**: left and right arrows and chevrons do not flip by themselves.
+- **Things and places of Vietnam**, such as the conical hat or a bowl of phở, are in [Vietnamese life icons](/en/components/vn-icon/).
 
 ## Without React
 
-Each icon is a file in the `@homielab/vui` package: `@homielab/vui/icons/ui/search.svg`. Paste its content into the page and add the class `vui-icon`, so it follows the colour and size of the text.
+Each icon is a file in the `@homielab/vui` package, such as `@homielab/vui/icons/ui/search.svg`. Paste its content into the page and add the class `vui-icon`, so it follows the colour and size of the text.
 
 ## React
 
@@ -68,14 +71,20 @@ import { DownloadIcon, SearchIcon } from '@/components/ui/icons'
 
 Each icon is a component of its own, so a page loads only the icons it imports.
 
-Coming from `lucide-react`, with the icons kept in your own code? The names are the same, so only the import changes. If your code uses the names without `Icon`, add `as`:
+Coming from `lucide-react`, with the icons kept in your own code, you only change the import. If your code uses the names without `Icon`, add `as`:
 
 ```tsx
 import { SearchIcon as Search, Trash2Icon as Trash2 } from '@/components/ui/icons'
 ```
 
-A few old Lucide names go by their current ones: `Loader2` is `LoaderCircleIcon`, `AlertCircle` is `CircleAlertIcon`, `AlertTriangle` is `TriangleAlertIcon`, `CheckCircle2` is `CircleCheckIcon`, `MoreHorizontal` is `EllipsisIcon`, `MoreVertical` is `EllipsisVerticalIcon`. Other old names, and near twins that share one drawing, are in this list.
+These Lucide names go by another name here, because they are old or near twins that share one drawing:
 
+- `Loader2` → `LoaderCircleIcon`
+- `AlertCircle` → `CircleAlertIcon`
+- `AlertTriangle` → `TriangleAlertIcon`
+- `CheckCircle2` → `CircleCheckIcon`
+- `MoreHorizontal` → `EllipsisIcon`
+- `MoreVertical` → `EllipsisVerticalIcon`
 - `UserRound` → `UserIcon`
 - `UsersRound` → `UsersIcon`
 - `UserRoundX` → `UserXIcon`

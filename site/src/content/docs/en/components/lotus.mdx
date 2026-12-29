@@ -34,13 +34,14 @@ In plain HTML: paste the content of `dist/lotus.svg` (or `lotus-icon.svg`) into 
 
 ## Guidelines
 
-- Large (500px and up), bleeding off an edge, on a landing or welcome screen. Secondary screens: a 12% watermark.
-- On phones (under 640px): about 120% of the screen width, set lower than the top bar (or below the opening text), clear of the heading. Buttons, the language select and the theme toggle never sit on the lotus; if they must, give them their own surface (raised, with a border).
-- Cinnabar in light, gold leaf in dark (automatic). `vui-lotus-son` keeps cinnabar.
-- Each ring of petals is filled with `--vui-lotus-ground` to hide the ring behind. It defaults to the canvas colour; set it when the lotus sits on another background, for example `--vui-lotus-ground: var(--vui-color-bg-raised)` inside a card.
-- `vui-lotus-bloom` opens it into place once on load; off with reduced motion.
-- A lotus used as a logo or with meaning: `role="img"` and `aria-label` (React `label`); otherwise `aria-hidden="true"`. As an `<img>`, `alt=""` when decorative.
-- Hidden in high-contrast mode, except a named lotus (drawn in the system text colour).
+- **Placement**: 500px and up, bleeding off an edge, on a landing or welcome screen. On secondary screens, only a 12% watermark.
+- **Phones** (under 640px): about 120% of the screen width, below the top bar or the opening text, clear of the heading.
+- **Buttons and selects**: never on the lotus. If they must be, give them their own surface (raised, with a border).
+- **Colour**: cinnabar in light, gold leaf in dark. `vui-lotus-son` always keeps cinnabar.
+- **Background**: when the lotus is not on the canvas colour, set `--vui-lotus-ground` to match, for example `--vui-lotus-ground: var(--vui-color-bg-raised)` inside a card.
+- **Motion**: `vui-lotus-bloom` opens the lotus once on load; it is off with reduced motion.
+- **Accessibility**: a lotus used as a logo or with meaning gets `role="img"` and `aria-label` (React `label`); otherwise `aria-hidden="true"`. As an `<img>`, `alt=""` when decorative.
+- **High contrast**: a decorative lotus is hidden; a named one is drawn in the system text colour.
 
 ## React
 

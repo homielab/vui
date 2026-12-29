@@ -12,12 +12,10 @@ A link has no shape of its own: it sits in a line of text, so it should look lik
 
 ## Guidelines
 
-- `vui.css` already styles every `<a>` this way. `.vui-link` is for pages that load `components.css` only, or to bring the link look back inside a component.
-- Always underlined, so a link differs from the text around it by more than colour (WCAG 1.4.1). On hover the underline gets thicker and fully coloured.
-- Visited: lotus pink text (`highlight-default`). Focus: the focus ring around the text.
-- The link's words say where it leads ("eldest branch's family tree"), never "click here".
-- Links in navigation, buttons and cards have their own look ([Navbar](/en/components/navbar/), [Nav menu](/en/components/nav-menu/), [Breadcrumb](/en/components/breadcrumb/)); a link that looks like a button uses `buttonProps()`.
-- High-contrast mode uses the system LinkText and VisitedText colours.
+- **When you need the class**: `vui.css` already styles every `<a>`. Add `.vui-link` when you load `components.css` only, or to bring the link look back inside a component.
+- **Underline**: always keep it, so a link differs from the text around it by more than colour (WCAG 1.4.1).
+- **Words**: say where the link leads ("eldest branch's family tree"), never "click here".
+- **Links with their own look**: in [Navbar](/en/components/navbar/), [Nav menu](/en/components/nav-menu/), [Breadcrumb](/en/components/breadcrumb/), buttons and cards. A link that looks like a button uses `buttonProps()`.
 
 ## React
 
@@ -28,7 +26,7 @@ import { Link } from '@/components/ui/link'
 <Link render={<NextLink href='/eldest' />}>eldest branch's family tree</Link>
 ```
 
-- `render`: swaps the `<a>` for your router's link (e.g. Next.js `Link`); the class and props are merged in.
+- `render`: swaps the `<a>` for your router's link (such as Next.js `Link`); the class and props are merged in.
 - Takes every `<a>` prop and `ref`.
 
 Install: `npx shadcn add @vui/link`. See [React](/en/react/).

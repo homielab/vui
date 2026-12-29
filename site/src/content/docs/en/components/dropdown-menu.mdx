@@ -31,15 +31,14 @@ Live, with the native `popover` attribute (no JavaScript):
 
 ## Guidelines
 
-- For actions; not for main navigation or picking a value (use Select).
-- Destructive actions go last, after a separator, in fired brick, and open a confirming Dialog.
-- Labels start with a verb: "Edit details", "Add a child".
-- Plain HTML is a group of buttons in a `popover`, not `role="menu"`: Tab moves through the items, Enter picks, Esc or a click outside closes; the trigger (`popovertarget`) reports open/closed by itself. After the action, close it with `menu.hidePopover()`.
-- Where it shows: with CSS anchor positioning, right under its button, flipping at the edge of the window; in browsers without it, in the middle of the screen (it still opens, closes and takes focus the same way). The React version places itself in every browser.
-- A disabled item (`disabled`) stays grey under the pointer and the arrow keys.
-- For a menu that follows the WAI-ARIA pattern (arrow keys, typing to jump), use the React version (Base UI).
-- Icons are `aria-hidden="true"`; a shortcut shows in `.vui-menu-shortcut` (`aria-hidden`) and reaches screen readers through `aria-keyshortcuts` on the item.
-- Shape: even corners (`--vui-radius-md`); the highlighted item uses `-sm`.
+- **When to use**: for actions; not for main navigation or picking a value (use Select).
+- **Labels**: start with a verb: "Edit details", "Add a child".
+- **Destructive actions**: put them last, after a separator, and open a confirming Dialog.
+- **Keyboard**: the HTML version is a group of buttons in a `popover`, not `role="menu"`. Tab moves through the items, Enter picks, Esc or a click outside closes. For the WAI-ARIA menu pattern (arrow keys, typing to jump), use the React version.
+- **Closing after a choice**: call `menu.hidePopover()`.
+- **Position**: right under its button, flipping at the edge of the window. Browsers without CSS anchor positioning show it in the middle of the screen; the React version is placed right in every browser.
+- **Icons**: set `aria-hidden="true"`.
+- **Shortcuts**: show them in `.vui-menu-shortcut` (`aria-hidden`), and tell screen readers with `aria-keyshortcuts` on the item.
 
 ## React
 
@@ -58,9 +57,11 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
 </DropdownMenu>
 ```
 
-- `icon` is hidden from screen readers; `shortcut` shows at the end of the item, `keyshortcuts` is the form for screen readers (`"Meta+D"`, defaults to `shortcut`).
-- `DropdownMenuLabel` is a heading; inside a `DropdownMenuGroup` or `DropdownMenuRadioGroup` it also names the group for screen readers.
-- Also `DropdownMenuCheckboxItem`, `DropdownMenuRadioGroup` + `DropdownMenuRadioItem`, `DropdownMenuGroup`. Checkbox and radio items keep the menu open (`closeOnClick` to close it). Submenus are not included yet.
+- `icon`: hidden from screen readers.
+- `shortcut`: shown at the end of the item. `keyshortcuts` is the form for screen readers (`"Meta+D"`), the same as `shortcut` by default.
+- `DropdownMenuLabel`: a heading. Inside a `DropdownMenuGroup` or `DropdownMenuRadioGroup` it also names the group for screen readers.
+- `DropdownMenuCheckboxItem`, `DropdownMenuRadioItem` (in a `DropdownMenuRadioGroup`): the menu stays open after a choice; add `closeOnClick` to close it.
+- Submenus are not included yet.
 
 Install: `npx shadcn add @vui/dropdown-menu`. See [React](/en/react/).
 

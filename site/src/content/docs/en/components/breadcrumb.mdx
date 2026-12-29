@@ -19,11 +19,10 @@ Where this page sits in the site.
 
 ## Guidelines
 
-- For deep structures. A site one or two levels deep doesn't need one.
-- The last item is the current page: not a link, with `aria-current="page"`.
-- Links are underlined, so they differ from the current page by more than weight, and at least 24px tall to press (WCAG 2.5.8). The `/` is drawn by CSS and not read out: the `<ol>` already tells how many items there are.
-- On phones, keeping only the parent ("← Generation 5") is often enough.
-- Shape: the focus ring of a link has very small corners (`--vui-radius-xs`).
+- **When to use**: deep sites. A site one or two levels deep doesn't need one.
+- **Last item**: the current page, not a link, with `aria-current="page"`.
+- **The `/`**: drawn by CSS; don't write it in the HTML. It is not read out.
+- **On phones**: keeping only the parent ("← Generation 5") is often enough.
 
 ## React
 
@@ -41,9 +40,10 @@ import { Breadcrumb } from '@/components/ui/breadcrumb'
 />
 ```
 
-- `render`: your router's link (e.g. Next.js `Link`) for every item, like `render` elsewhere: a function given `href` and `children`, or an element. Default `<a>`.
-- The last item is the current page. On a page that is not in `items` itself, give the last item `current: false`: it stays a link to the page above.
-- Takes the `<nav>` props and `ref`; `label` names the navigation (default "Đường dẫn", or "Breadcrumb" under an English [`VuiProvider`](/en/react/#language)).
+- `render`: your router's link (such as Next.js `Link`) for every item: a function given `href` and `children`, or an element. `<a>` by default.
+- `current: false` on the last item: use it when the open page is not in `items`, so that item stays a link to the page above.
+- `label`: names the navigation, "Đường dẫn" by default ("Breadcrumb" under an English [`VuiProvider`](/en/react/#language)).
+- Takes the `<nav>` props and `ref`.
 
 Install: `npx shadcn add @vui/breadcrumb`. See [React](/en/react/).
 

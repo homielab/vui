@@ -12,7 +12,7 @@ export const tet = calendarMarkup({ id: 'tet', year: 2026, month: 2, locale: 'en
 export const plain = calendarMarkup({ id: 'plain', year: 2026, month: 9, locale: 'en', selected: 2 })
 export const feasts = calendarMarkup({ id: 'feasts', year: 2026, month: 4, locale: 'en', lunar: true, holidays: true, selected: 26 })
 
-Most Vietnamese homes have hung a **tear-off block calendar** (lịch bloc): one sheet torn off each day, the solar date printed large in the middle, the lunar date small beneath it with the lunar month and the can chi year. People read it to know which day is the first of the lunar month and which is the full moon (rằm), when to burn incense, when a grandparent's death anniversary falls. Calendar lays those sheets out as a month grid: the solar number large, the lunar one small beneath, the 1st also naming its lunar month, the 1st and the 15th bold in cinnabar. The stylised part: the frame wears the eave corners of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape), and today sits in the frame of a [seal](/en/components/seal/) (con triện); a real sheet calendar has no chosen day.
+Most Vietnamese homes have hung a **tear-off block calendar** (lịch bloc): one sheet a day, the solar date printed large in the middle, the lunar date small beneath it with the lunar month and the can chi year. People read it to know when the lunar month begins and when the moon is full (rằm), the days to burn incense, and when a grandparent's death anniversary falls. Calendar lays those sheets out as a month grid: the solar number large, the lunar one small, the 1st and the 15th bold in cinnabar. The stylised part: the frame wears the eave corners of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape), and today sits in the frame of a [seal](/en/components/seal/) (con triện).
 
 <OriginPhoto
   src='/origins/lich-bloc.webp'
@@ -24,7 +24,7 @@ Most Vietnamese homes have hung a **tear-off block calendar** (lịch bloc): one
   href='https://commons.wikimedia.org/wiki/File:L%E1%BB%8Bch_treo_t%C6%B0%E1%BB%9Dng_2019.JPG'
 />
 
-The lunar calendar is reckoned for Vietnam's time zone (UTC+7) with Hồ Ngọc Đức's published algorithm, so in some years Tết falls a day apart from the Chinese calendar (2007, 2030). Before 1968 the Vietnamese calendar was computed on UTC+8, and dates before that year are reckoned that way (Tết 1965 was 2 February).
+The lunar calendar uses Vietnam's time zone (UTC+7) and Hồ Ngọc Đức's algorithm, so in some years Tết falls a day apart from the Chinese calendar (2007, 2030). Dates before 1968 use UTC+8, as the Vietnamese calendar did then.
 
 <Preview stack wide code={tet.code} shown={tet.shown} script={calendarScript} />
 
@@ -34,17 +34,19 @@ Without the lunar calendar the cells are shorter:
 
 ## Holidays
 
-On a block calendar a holiday's number is printed in red, with its name on the sheet: "Giỗ Tổ Hùng Vương", "Ngày Giải phóng miền Nam". Calendar does the same: a holiday's number in cinnabar with a small flag in the corner, cut on the slant like the upturned roof corner (stylised: a real sheet has no flag; it is there so a holiday shows without telling colours apart), and under the grid the month's holidays, like the line printed on the sheet. April 2026 holds the Cold Food Festival (lunar 3/3), the Hùng Kings' Commemoration (lunar 3/10) and 30 April:
+A block calendar prints a holiday's number in red, with its name. Calendar does the same: the number in cinnabar, the name in a list under the grid. The small flag in the corner of the cell is stylised; it shows a holiday without relying on colour.
 
 <Preview stack wide code={feasts.code} shown={feasts.shown} script={calendarScript} />
 
-- A holiday's button has `data-holiday`, and its name is read right after the date in the `aria-label` ("Sunday, April 26, 2026, Hùng Kings’ Commemoration, lunar day 10, month 3"). The list `<ul class="vui-calendar-holidays">` has an `aria-label`, each line a `<span class="vui-calendar-holiday-date">`.
-- The built-in list: solar 1/1, 8/3, 30/4, 1/5, 1/6, 2/9, 20/10, 20/11 (day/month); lunar Tết, the first full moon, the Cold Food Festival (3/3), the Hùng Kings' Commemoration (3/10), Buddha's Birthday (4/15), the Double Fifth (5/5), Vu Lan (7/15), Mid-Autumn (8/15), the Kitchen Gods (12/23) and New Year's Eve (the last day of the lunar year, the 29th or the 30th of month 12). In a year with a leap month, a lunar feast falls in the ordinary month, not the leap one.
-- Lunar days become solar ones through `lunar.ts`, checked against the published calendar (the Hùng Kings' day was 29 April in 2023 because month 2 was doubled that year; Mid-Autumn 2025 was 6 October because month 6 was). The bridge days off around a holiday are announced by the government each year and are not computed here.
+- **HTML**: a holiday's button has `data-holiday`, with its name right after the date in the `aria-label`. The list is a `<ul class="vui-calendar-holidays">` with an `aria-label`; the date of each line sits in a `<span class="vui-calendar-holiday-date">`.
+- **Built-in solar holidays** (day/month): 1/1, 8/3, 30/4, 1/5, 1/6, 2/9, 20/10, 20/11.
+- **Built-in lunar holidays** (month/day): Tết, the first full moon, the Cold Food Festival (3/3), the Hùng Kings' Commemoration (3/10), Buddha's Birthday (4/15), the Double Fifth (5/5), Vu Lan (7/15), Mid-Autumn (8/15), the Kitchen Gods (12/23), New Year's Eve (the last day of month 12).
+- **Leap years**: a lunar holiday falls in the ordinary month, not the leap one.
+- **Bridge days off**: not included, because the government announces them each year.
 
 ## Age, zodiac animal and death anniversaries
 
-Asked their age, Vietnamese people are asked "which animal are you", and the answer is the can chi year printed in the corner of the block calendar, not the solar year. A baby born on 20 January 1990 is a Snake (Tỵ), not a Horse, because Tết came on 27 January that year; a converter that looks only at the solar year gets it wrong. When a grandparent dies, the family writes the death anniversary (ngày giỗ) in lunar terms in the family record, and each year looks up its solar day on the calendar. These functions do those sums:
+Vietnamese people ask "which animal are you", and the answer follows the lunar year, not the solar one. A baby born on 20 January 1990 is a Snake (Tỵ), not a Horse, because Tết came on 27 January that year. A death anniversary (ngày giỗ) is also kept by its lunar date in the family record, so its solar day changes every year. These functions do those sums:
 
 ```ts
 import { lunarYearOf, nextAnniversary, tuoiMu, zodiac } from '@/lib/lunar'
@@ -54,21 +56,23 @@ tuoiMu({ year: 2026, month: 2, day: 16 }, { year: 2026, month: 2, day: 17 })  //
 nextAnniversary({ year: 2020, month: 3, day: 10, leap: false }, { year: 2026, month: 1, day: 1 })  // { year: 2026, month: 4, day: 26 }
 ```
 
-- `zodiac(lunarYear)` with Vietnam's animals: Sửu is the Buffalo, Mão the Cat, Hợi the Pig (the Chinese calendar has the ox, the rabbit and the boar). Pass the lunar year, not the solar one.
+- `zodiac(lunarYear)`: Vietnam's animals, with the Buffalo, the Cat and the Pig. Pass the lunar year, not the solar one.
 - `lunarYearOf(date)`: the lunar year of a day; it turns at Tết, not on 1 January.
 - `tuoiMu(birth, today)`: the traditional age, one at birth and one more at each Tết.
-- `nextAnniversary(deathLunarDate, from)`: the next death anniversary on or after `from` (the first is a year after the death). As families keep it: a death in a leap month is remembered in the ordinary month of that number; a death on the 30th, in a year whose month has 29 days, on the 29th, its last day. Some families do otherwise: work it out with `fromLunar` then.
-- No five elements, nạp âm or compatible ages: that is fortune telling, out of scope.
+- `nextAnniversary(deathLunarDate, from)`: the next death anniversary on or after `from`; the first is a year after the death. A death in a leap month is kept in the ordinary month of that number. A death on the 30th is kept on the 29th when the month has 29 days. For families that do otherwise, use `fromLunar`.
+- No five elements, nạp âm or compatible ages.
 
 ## Guidelines
 
-- A table with `role="grid"` and `aria-labelledby` pointing at the month title. Each day is a `<button class="vui-calendar-day">` in its cell; one button has `tabindex="0"` (the chosen day; with none, plain HTML puts it on the 1st, React on today or the nearest day within `min` / `max`), the others `-1`.
-- The button's `aria-label` says the whole date (weekday, day, month, year) and the lunar date; the visible lunar number is `aria-hidden`. Weekday headings carry `abbr` so screen readers say "Monday", not "Mon".
-- States: `aria-selected="true"` on the chosen cell; a range adds `data-range="start|middle|end"` on its cells and `aria-multiselectable="true"` on the table; today is `aria-current="date"`; a day that can't be picked is `aria-disabled="true"` (still reachable by keyboard, struck through).
-- Lunar: `data-lunar` on `.vui-calendar`, `<span class="vui-calendar-lunar">` in the button, `data-lunar-day="1"` or `"15"` to mark the 1st and the full moon, the lunar months and can chi year in `.vui-calendar-subtitle`.
-- Weeks start on Monday, as calendars in Vietnam do (React: `weekStartsOn` changes it).
-- Keyboard (APG date grid): arrows to the next day and the week before / after, Home / End to the start / end of the week, Enter / Space to pick. React adds PageUp / PageDown for the month, Shift + PageUp / PageDown for the year, and month / year buttons; at `min` / `max` they carry `aria-disabled`, so focus is not lost. Right to left: the left / right arrow keys swap and the arrows drawn on the buttons flip.
-- Plain HTML shows one month: the server or a template builds the grid (the lunar functions are in `lunar.ts`), the script above handles keys and picking; another month means building the grid again. To switch months in place, pick a range or set min / max, use React.
+- **Grid**: a table with `role="grid"` and `aria-labelledby` pointing at the month title. Each day is a `<button class="vui-calendar-day">` in its cell.
+- **Focus**: only one button has `tabindex="0"`, the others `-1`. It is the chosen day; with none, the 1st (HTML), or today or the nearest day within `min` / `max` (React).
+- **Spoken name**: the button's `aria-label` has the weekday, day, month, year and lunar date; the visible lunar number is `aria-hidden="true"`. Weekday headings carry `abbr`, so "Monday" is read, not "Mon".
+- **Chosen day**: `aria-selected="true"` on the cell. A range adds `data-range="start|middle|end"` on the cells and `aria-multiselectable="true"` on the table.
+- **Today**: `aria-current="date"`.
+- **Days that can't be picked**: `aria-disabled="true"`; the keyboard still reaches them.
+- **Lunar**: `data-lunar` on `.vui-calendar`, the lunar number in `<span class="vui-calendar-lunar">`. The 1st and the full moon have `data-lunar-day="1"` / `"15"`. The lunar months and can chi year go in `.vui-calendar-subtitle`.
+- **Keyboard**: arrows move to the next day, or the week before or after; Home / End to the start or end of the week; Enter / Space picks. React adds PageUp / PageDown for the month, with Shift for the year. On right-to-left pages the left and right arrows swap.
+- **HTML or React**: plain HTML shows one month, built by the server or a template; the script above handles keys and picking. To switch months in place, pick a range or set `min` / `max`, use React.
 
 ## React
 
@@ -80,13 +84,33 @@ import { Calendar } from '@/components/ui/calendar'
 <Calendar locale='en' isDateDisabled={(d) => d.getDay() === 0} />
 ```
 
-- `mode`: `'single'` (default, a `Date`) or `'range'` (`{ start, end }`, `end` is `null` after the first pick; picking a second day before the first swaps the ends).
-- `lunar`, `locale` (`'vi'` by default, or `'en'`: month and weekday names from `Intl`; left out, it follows [`VuiProvider`](/en/react/#language)), `min`, `max`, `isDateDisabled`. A `value`, `min` or `max` with a time of day (like `new Date()`) still matches its cell.
-- The month shown: `defaultMonth` (where it opens) or `month` + `onMonthChange` (controlled). When a controlled `value` changes from outside (a reset, a "Today" button), the grid goes to its month. Today follows the browser's clock: a server render leaves it unmarked and hydration marks it; the opening month with no chosen day follows the clock too: hydration keeps the month the server drew (no hydration mismatch), then the grid moves to the browser's month when the two differ (a server in another time zone, on the first of a month). Pass `defaultMonth` to pin the opening month.
+- `mode`: `'single'` (default) holds a `Date`; `'range'` holds `{ start, end }`, where `end` is `null` after the first pick. Picking a second day before the first swaps the ends.
+- A `value`, `min` or `max` with a time of day (like `new Date()`) still matches its cell.
+- `locale`: `'vi'` (default) or `'en'`; left out, it follows [`VuiProvider`](/en/react/#language).
+- **Month shown**: `defaultMonth` is where it opens; `month` + `onMonthChange` control it. When `value` changes from outside, the grid goes to its month.
+- **Server rendering**: today and the opening month follow the browser's clock, so they are only right after hydration. Pass `defaultMonth` to pin the opening month.
 - `weekStartsOn`: `1` Monday (default), `0` Sunday … `6` Saturday.
-- `holidays`: `true` marks Vietnam's holidays (named in `locale`), or pass your own `{ date, name }[]`, such as a family's death anniversaries: `holidays={[{ date: new Date(2026, 3, 12), name: 'Giỗ ông nội' }]}`.
-- `labels` replaces words one by one, the rest follow `locale` (`'en'` gives English): `prevYear`, `prevMonth`, `nextMonth`, `nextYear` (button names), `lunarMonth(month, leap)`, `lunarYear(year)`, `lunarTitle(months)` (the line under the title), `lunarDate(day, month)` (the spoken lunar date), `lunarFirstDay(month, leap)` (the small mark on the first day of a lunar month, e.g. "1/12"), `holidays` (the name of the list under the grid).
-- The lunar functions work on their own: `toLunar({ year, month, day })`, `fromLunar({ year, month, day, leap })` (`null` when that day does not exist, such as the 30th of a 29-day month), `lunarYearName(2026)` → "Bính Ngọ", `lunarMonthName(12)` → "Chạp", `holidays(2026)` → `{ id, date, name, en, lunar, dayOff }[]` in date order (`dayOff`: a day off under the Labour Code 2019, article 112), from `@/lib/lunar`.
+- `holidays`: `true` for Vietnam's holidays, or your own list, such as a family's death anniversaries: `holidays={[{ date: new Date(2026, 3, 12), name: 'Giỗ ông nội' }]}`.
+- `labels`: replaces any of the words below; the rest follow `locale`.
+
+| `labels` | Words |
+| --- | --- |
+| `prevYear`, `prevMonth`, `nextMonth`, `nextYear` | Button names |
+| `lunarTitle(months)` | The line under the title |
+| `lunarMonth(month, leap)`, `lunarYear(year)` | The lunar month, the lunar year |
+| `lunarDate(day, month)` | The spoken lunar date |
+| `lunarFirstDay(month, leap)` | The small mark on the 1st of a lunar month, such as "1/12" |
+| `holidays` | The name of the holiday list under the grid |
+
+The lunar functions in `@/lib/lunar` also work on their own:
+
+| Function | Returns |
+| --- | --- |
+| `toLunar({ year, month, day })` | The lunar date |
+| `fromLunar({ year, month, day, leap })` | The solar date; `null` if that day does not exist, such as the 30th of a 29-day month |
+| `lunarYearName(2026)` | "Bính Ngọ" |
+| `lunarMonthName(12)` | "Chạp" |
+| `holidays(2026)` | A list of `{ id, date, name, en, lunar, dayOff }` in date order; `dayOff` is a day off under the Labour Code 2019 |
 
 Install: `npx shadcn add @vui/calendar` (brings `@vui/lunar`). See [React](/en/react/).
 

@@ -20,13 +20,12 @@ Bản chạy thật, bằng thuộc tính `popover` gốc (không cần JavaScri
 
 ## Hướng dẫn
 
-- Không chặn trang: bấm ra ngoài hoặc Esc là đóng.
-- Nội dung ngắn. Cần quyết định hoặc biểu mẫu dài thì dùng Dialog.
-- Chỉ là một nhãn ngắn khi rê chuột thì dùng Tooltip.
-- Có tên cho trình đọc màn hình: `role="dialog"` + `aria-labelledby` trỏ tới tiêu đề (hoặc `aria-label`).
-- `popover` gốc: nút mở có `popovertarget`, trình duyệt tự báo trạng thái mở/đóng và trả focus. Có CSS anchor positioning thì popover nằm ngay dưới nút đó (nút mở là anchor) và lật khi chạm mép; không có thì hiện giữa màn hình. Mờ dần khi mở và khi đóng.
-- Bản React (Base UI) tự đặt vị trí cạnh nút mở và lật khi chạm mép; mở trong Dialog vẫn nằm trên.
-- Hình dáng: góc bo đều (`--vui-radius-md`).
+- **Khi nào dùng**: nội dung ngắn. Cần quyết định hoặc biểu mẫu dài thì dùng Dialog; chỉ một nhãn ngắn khi rê chuột thì dùng Tooltip.
+- **Đóng**: bấm ra ngoài hoặc nhấn Esc. Popover không chặn trang.
+- **Tên cho trình đọc màn hình**: `role="dialog"` và `aria-labelledby` trỏ tới tiêu đề (hoặc `aria-label`).
+- **HTML gốc**: đặt `popovertarget` trên nút mở; trình duyệt tự báo trạng thái mở/đóng và trả focus.
+- **Vị trí**: ngay dưới nút mở, lật khi chạm mép. Bản HTML cần trình duyệt có CSS anchor positioning; không có thì popover hiện giữa màn hình.
+- **Trong Dialog**: bản React mở trong Dialog vẫn nằm trên.
 
 ## React
 
@@ -42,9 +41,10 @@ import { Popover, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigg
 </Popover>
 ```
 
-- `PopoverTitle` là tên của popover cho trình đọc màn hình; không có tiêu đề thì truyền `aria-label` cho `PopoverContent`.
-- `anchor` trên `PopoverContent` (một phần tử hoặc ref) đặt popover cạnh phần tử khác nút mở; `side`, `align`, `sideOffset` chỉnh vị trí; `collisionPadding` giữ khoảng cách với mép cửa sổ, `sticky` giữ popover trong tầm nhìn khi anchor cuộn khuất.
-- `PopoverDescription` được đọc sau tên khi popover mở (`aria-describedby`); đoạn văn khác trong popover là `<p className='vui-popover-text'>`.
+- **Tên**: `PopoverTitle` là tên của popover cho trình đọc màn hình. Không có tiêu đề thì truyền `aria-label` cho `PopoverContent`.
+- **Mô tả**: `PopoverDescription` được đọc sau tên khi popover mở. Đoạn văn khác dùng `<p className='vui-popover-text'>`.
+- **Vị trí**: `side`, `align`, `sideOffset` trên `PopoverContent`. `anchor` (một phần tử hoặc ref) đặt popover cạnh phần tử khác nút mở.
+- **Mép cửa sổ**: `collisionPadding` giữ khoảng cách với mép; `sticky` giữ popover trong tầm nhìn khi anchor cuộn khuất.
 
 Cài: `npx shadcn add @vui/popover`. Xem [React](/react/).
 

@@ -6,7 +6,7 @@ description: "Compare two pictures or two blocks laid one over the other, with a
 import Preview from '../../../../components/Preview.astro'
 import PropsTable from '../../../../components/PropsTable.astro'
 
-Diff has no object of its own: the frame has the eave corners of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape) shape, and the grip is a sibling of the thumb in [Slider](/en/components/slider/). Under it is a real `<input type="range">`, so the arrow keys move the bar.
+Diff has no object of its own: the frame has the eave corners of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape), and the grip is a sibling of the thumb in [Slider](/en/components/slider/).
 
 export const wire = `for (const range of document.querySelectorAll('.vui-diff-range:not([data-wired])')) {
   range.dataset.wired = ''
@@ -30,7 +30,7 @@ Photo: Bình Giang, public domain, Wikimedia Commons.
 
 ### Two blocks
 
-The sides need not be pictures: two blocks of the same size compare just as well, such as one card in both themes.
+Two blocks of the same size compare just as well, such as one card in both themes.
 
 <Preview stack script={wire} code={`<div class="vui-diff" style="--vui-diff: 50; max-inline-size: 28rem">
   <div class="vui-diff-before" data-theme="light" style="padding: var(--vui-space-5); background: var(--vui-color-bg-canvas); color: var(--vui-color-text-default)">
@@ -47,12 +47,20 @@ The sides need not be pictures: two blocks of the same size compare just as well
 
 ## Guidelines
 
-- Order: `vui-diff-before` (shows on the start side), `vui-diff-after` (the end side), `<input class="vui-diff-range" type="range">`, then `<span class="vui-diff-handle" aria-hidden="true">`.
-- `--vui-diff` (0–100) on the frame is where the bar is; the script only copies the input's value to it. Without the script the frame stays at its first value and both sides still show.
-- The input needs a name (`aria-label`) that says what is compared. Keyboard: Tab to it, ← → to drag, Home / End for the two ends.
-- Both sides the same size. Each picture has its own `alt` that says how it differs from the other; what matters and only shows when dragging should also be written in words outside.
-- The corner labels, `vui-diff-label` ("Before" / "After"), say which side is which.
-- In right-to-left scripts the sides and the drag direction swap by themselves.
+Inside `.vui-diff`, in this order:
+
+1. `vui-diff-before`: shows on the start side.
+2. `vui-diff-after`: shows on the end side.
+3. `<input class="vui-diff-range" type="range">`: the bar to drag.
+4. `<span class="vui-diff-handle" aria-hidden="true">`: the grip.
+
+- **Bar position**: `--vui-diff` (0–100) on the frame; the script copies the input's value to it. Without the script the frame stays at its first value.
+- **Name**: the input needs an `aria-label` that says what is compared.
+- **Keyboard**: Tab to it, ← → to drag, Home / End for the two ends.
+- **Both sides**: the same size. Each picture has its own `alt` that says how it differs from the other.
+- **What matters and only shows when dragging**: also write it in words outside.
+- **Corner labels**: `vui-diff-label` ("Before" / "After") says which side is which.
+- **Right-to-left pages**: the sides and the drag direction swap by themselves.
 
 ## React
 
@@ -68,7 +76,9 @@ import { Diff } from '@/components/ui/diff'
 />
 ```
 
-- `before`, `after` (the two sides), `label` (the bar's name), `beforeLabel` / `afterLabel`; `value` / `defaultValue` (0–100, default 50) / `onValueChange`.
+- `before`, `after`: the two sides. `beforeLabel`, `afterLabel`: the corner labels.
+- `label`: the bar's name for screen readers.
+- `value` / `defaultValue` (0–100, default 50) / `onValueChange`.
 
 Install: `npx shadcn add @vui/diff`. See [React](/en/react/).
 

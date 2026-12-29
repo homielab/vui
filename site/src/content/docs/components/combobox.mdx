@@ -8,9 +8,11 @@ import PropsTable from '../../../components/PropsTable.astro'
 import ReactDemo from '../../../components/ReactDemo.astro'
 import ComboboxDemo from '../../../demos/combobox.tsx'
 
-Combobox không có hiện vật riêng: khung của nó là khung của [Input](/components/input/), thanh xà dày ở mép dưới lấy từ [Mái đình](/origins/#mái-đình-thành-hình-dáng-component); danh sách thả xuống là tấm của [Dropdown menu](/components/dropdown-menu/). Dùng khi danh sách dài tới mức phải gõ mới tìm nhanh, như danh sách tỉnh thành.
+Combobox không có hiện vật riêng: khung là khung của [Input](/components/input/), thanh xà dày ở mép dưới lấy từ [Mái đình](/origins/#mái-đình-thành-hình-dáng-component), danh sách thả xuống là tấm của [Dropdown menu](/components/dropdown-menu/).
 
-Với HTML thuần, đó là cặp `<input list>` + `<datalist>` của trình duyệt: vui vẽ khung và mũi tên, danh sách do trình duyệt vẽ.
+Dùng khi danh sách dài tới mức phải gõ mới tìm nhanh, như danh sách tỉnh thành.
+
+Bản HTML thuần là cặp `<input list>` + `<datalist>`: vui vẽ khung và mũi tên, trình duyệt vẽ danh sách.
 
 <Preview stack code={`<div class="vui-field">
   <label class="vui-label" for="que-quan">Quê quán</label>
@@ -56,7 +58,7 @@ Với HTML thuần, đó là cặp `<input list>` + `<datalist>` của trình du
 
 ### Cỡ lớn
 
-`data-size="lg"` trên `.vui-combobox`: cao 48px, chữ 17px, cho màn hình cảm ứng và trang đăng nhập.
+Đặt `data-size="lg"` trên `.vui-combobox`: cao 48px, chữ 17px, cho màn hình cảm ứng và trang đăng nhập.
 
 <Preview stack code={`<div class="vui-field" style="width:100%;max-width:320px">
   <label class="vui-label" for="noi-o-lg">Nơi ở hiện nay</label>
@@ -68,12 +70,14 @@ Với HTML thuần, đó là cặp `<input list>` + `<datalist>` của trình du
 
 ## Hướng dẫn
 
-- Dưới khoảng bảy lựa chọn: [Select](/components/select/) hoặc [Radio group](/components/radio-group/), không cần gõ. Tìm kiếm tự do (không buộc chọn trong danh sách): Input `type="search"`.
-- Luôn có nhãn nhìn thấy; placeholder chỉ là ví dụ. Gợi ý và lỗi đặt như Input: `aria-describedby`, `aria-invalid="true"` trên ô, `data-invalid` trên `.vui-field`.
-- Giới hạn của `<datalist>` (HTML thuần), nên form thật hãy dùng component React:
-  - Danh sách do trình duyệt vẽ: không theo theme, mỗi trình duyệt một kiểu.
-  - Trình duyệt tự lọc và không bỏ dấu: gõ "ha noi" không ra "Hà Nội".
-  - Người dùng gõ được chữ ngoài danh sách; muốn buộc chọn thì phải kiểm lại khi gửi form.
+- **Dưới khoảng bảy lựa chọn**: dùng [Select](/components/select/) hoặc [Radio group](/components/radio-group/).
+- **Tìm kiếm tự do**, không buộc chọn trong danh sách: dùng Input `type="search"`.
+- **Nhãn**: luôn nhìn thấy; placeholder chỉ là ví dụ.
+- **Gợi ý và lỗi**: như Input, với `aria-describedby` và `aria-invalid="true"` trên ô, `data-invalid` trên `.vui-field`.
+- **Form thật**: dùng component React, vì `<datalist>` có giới hạn:
+  - Danh sách không theo theme, mỗi trình duyệt một kiểu.
+  - Không bỏ dấu khi lọc: gõ "ha noi" không ra "Hà Nội".
+  - Người dùng gõ được chữ ngoài danh sách, nên phải kiểm lại khi gửi form.
   - Không chọn được nhiều, không có trạng thái "đang tải" hay "không tìm thấy".
 
 ## React
@@ -96,12 +100,13 @@ const tinhThanh = [
 <Combobox label='Nơi ở hiện nay' items={ketQua} loading={dangTai} onInputValueChange={timTinh} error={loi} />
 ```
 
-- Dựng trên Combobox của Base UI, theo mẫu combobox của APG: ↓ ↑ đi trong danh sách, Enter chọn, Esc đóng, chỉ chọn được mục có trong danh sách. Giá trị gửi theo form là `value` của mục.
-- Lọc bỏ qua hoa thường và dấu tiếng Việt: "ha noi" ra "Hà Nội", "da" ra "Đà Nẵng". Hàm `foldVietnamese` được xuất kèm (chính là `khongDau` trong [`vi.ts`](/vietnamese-text/#tìm-kiếm-sắp-xếp-ngày-và-số)); `filter={(item, query) => …}` để tự lọc.
-- `items`: mảng `{ value, label, disabled? }`. `value` / `defaultValue` / `onValueChange` nhận một mục (hoặc `null`), hay một mảng khi có `multiple`.
-- `multiple`: các mục đã chọn hiện thành [Tag](/components/tag/) trong khung, mỗi tag có nút bỏ; Backspace ở đầu ô xoá mục cuối, ← đi vào các tag.
-- `loading`: danh sách đang được tải, tấm thả xuống ghi "Đang tải…" thay cho "Không tìm thấy mục nào"; cả hai được đọc lên. Lỗi khi tải hay lỗi của ô đưa vào `error`.
-- `size='lg'` cho ô 48px. `label`, `hint`, `error` như Input; `labels={{ empty, loading, clear, open, remove }}` để đổi chữ (mặc định tiếng Việt, tiếng Anh trong [`VuiProvider`](/react/#ngôn-ngữ)); `className` cho ô, `fieldClassName` cho khung ngoài.
+- **Bàn phím**: ↓ ↑ đi trong danh sách, Enter chọn, Esc đóng. Chỉ chọn được mục có trong danh sách.
+- **Lọc**: bỏ qua hoa thường và dấu tiếng Việt: "ha noi" ra "Hà Nội", "da" ra "Đà Nẵng". Tự lọc bằng `filter={(item, query) => …}`; hàm bỏ dấu `foldVietnamese` được xuất kèm (chính là `khongDau` trong [`vi.ts`](/vietnamese-text/#tìm-kiếm-sắp-xếp-ngày-và-số)).
+- `items`: mảng `{ value, label, disabled? }`. Form nhận `value` của mục đã chọn.
+- `value` / `defaultValue` / `onValueChange`: một mục (hoặc `null`), hay một mảng khi có `multiple`.
+- `multiple`: mục đã chọn hiện thành [Tag](/components/tag/) trong khung, có nút bỏ. Backspace ở đầu ô xoá mục cuối, ← đi vào các tag.
+- `loading`: tấm thả xuống ghi "Đang tải…" thay cho "Không tìm thấy mục nào"; cả hai được đọc lên. Lỗi khi tải đưa vào `error`.
+- `labels={{ empty, loading, clear, open, remove }}`: đổi chữ, mặc định tiếng Việt, tiếng Anh trong [`VuiProvider`](/react/#ngôn-ngữ).
 
 Cài: `npx shadcn add @vui/combobox`. Xem [React](/react/).
 

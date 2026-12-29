@@ -6,9 +6,9 @@ description: "Một khung, vài tấm ảnh: ảnh đổi theo chỗ con trỏ, 
 import Preview from '../../../components/Preview.astro'
 import PropsTable from '../../../components/PropsTable.astro'
 
-Hover gallery không có hiện vật riêng: khung ảnh mang góc mái của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component), dưới khung là một hàng vạch, mỗi vạch một ảnh. Vạch của ảnh đang hiện dày hơn và đổi màu, nên không chỉ khác màu.
+Hover gallery không có hiện vật riêng: khung ảnh mang góc mái của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component), dưới khung là một hàng vạch, mỗi vạch một ảnh. Vạch của ảnh đang hiện dày hơn và đổi màu.
 
-Đưa con trỏ ngang qua khung để xem từng ảnh. Mỗi ảnh là một ô radio thật: chạm vào một phần khung, hoặc Tab tới rồi bấm ← →, cũng chọn được ảnh. Không cần script.
+Đưa con trỏ ngang qua khung để xem từng ảnh. Chạm vào một phần khung, hoặc Tab tới rồi bấm ← →, cũng chọn được ảnh. Không cần script.
 
 <Preview stack code={`<div class="vui-hover-gallery" role="radiogroup" aria-label="Ảnh đình Bảng" style="--vui-hover-gallery-ratio: 16 / 9; max-inline-size: 28rem">
   <input class="vui-hover-gallery-pick" type="radio" name="dinh-bang" aria-label="Ảnh 1 trên 3: toàn cảnh" checked>
@@ -23,12 +23,12 @@ Hover gallery không có hiện vật riêng: khung ảnh mang góc mái của [
 
 ## Hướng dẫn
 
-- Trong khung: tất cả ô radio trước, rồi tất cả ảnh, cùng thứ tự; tối đa sáu ảnh. Các radio chung một `name`.
-- Khung là `role="radiogroup"` có tên (`aria-label`); mỗi radio có tên "Ảnh n trên tổng", thêm vài chữ nói ảnh ấy là gì.
-- Ảnh của radio đang chọn hiện khi không có con trỏ trên khung; chưa chọn gì thì ảnh đầu hiện. Ảnh đang ẩn không được đọc lên.
-- Mỗi ảnh có `alt` riêng. Ảnh nào cũng được tải ngay từ đầu, nên giữ ảnh nhẹ và đừng quá sáu tấm.
-- `--vui-hover-gallery-ratio` là tỉ lệ khung (mặc định `4 / 3`); ảnh được cắt cho vừa.
-- Dùng cho vài ảnh của cùng một thứ trong khung nhỏ (một món hàng, một ngôi đình). Ảnh cần xem lớn kèm chú thích: [Carousel](/components/carousel/).
+- **Khi nào dùng**: vài ảnh của cùng một thứ trong khung nhỏ, như một món hàng hay một ngôi đình. Ảnh cần xem lớn kèm chú thích thì dùng [Carousel](/components/carousel/).
+- **Cấu trúc**: tất cả ô radio trước, rồi tất cả ảnh, cùng thứ tự. Các radio chung một `name`.
+- **Số ảnh**: tối đa sáu. Ảnh nào cũng được tải ngay từ đầu, nên giữ ảnh nhẹ.
+- **Tên**: khung là `role="radiogroup"` có `aria-label`. Mỗi radio có tên "Ảnh n trên tổng" kèm vài chữ nói ảnh ấy là gì. Mỗi ảnh có `alt` riêng; ảnh đang ẩn không được đọc lên.
+- **Ảnh mặc định**: khi không có con trỏ trên khung, ảnh của radio đang chọn hiện; chưa chọn gì thì ảnh đầu.
+- **Tỉ lệ khung**: `--vui-hover-gallery-ratio`, mặc định `4 / 3`. Ảnh được cắt cho vừa.
 
 ## React
 
@@ -46,7 +46,7 @@ import { HoverGallery } from '@/components/ui/hover-gallery'
 />
 ```
 
-- `label` (tên khung), `images` (`src`, `alt`, `name` và mọi thuộc tính của `<img>`), `ratio`, `pickLabel(n, total, name)` để đổi chữ (mặc định tiếng Việt, tiếng Anh trong [`VuiProvider`](/react/#ngôn-ngữ)).
+Mỗi phần tử của `images` gồm `src`, `alt`, `name` (chữ thêm vào tên của radio) và mọi thuộc tính của `<img>`.
 
 Cài: `npx shadcn add @vui/hover-gallery`. Xem [React](/react/).
 

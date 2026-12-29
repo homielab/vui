@@ -6,7 +6,7 @@ description: "Put a Badge, Status or Tag on a corner or edge of another element 
 import Preview from '../../../../components/Preview.astro'
 import PropsTable from '../../../../components/PropsTable.astro'
 
-Indicator has no object of its own: it fixes a small tile of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape) (a dot, a count, a label) to the edge of something else, like the upturned eave at a roof's corner. The tile has a ring in the background colour to set it apart from what it sits on, and clicks pass through it.
+Indicator has no object of its own: it fixes a small tile (a dot, a count, a label) to the edge of something else, like the upturned eave at the corner of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape). The tile has a ring in the background colour to set it apart from what it sits on.
 
 <Preview code={`<span class="vui-indicator">
   <button class="vui-btn" data-variant="secondary" type="button">Family news<span class="vui-sr-only">, 3 new</span></button>
@@ -37,12 +37,12 @@ Indicator has no object of its own: it fixes a small tile of the [Mái đình](/
 
 ## Guidelines
 
-- Wrap both in `<span class="vui-indicator">`: the main element first, then the item (`vui-indicator-item` added to a Badge, Status or Tag), in reading order.
-- `data-placement`: `top-start`, `top`, `top-end` (default), `middle-start`, `middle-end`, `bottom-start`, `bottom`, `bottom-end`. `start` / `end` swap sides on right-to-left pages.
-- The item ignores the pointer (`pointer-events: none`): clicking it clicks the button underneath.
-- On a button or link, put the item's words inside the button (`<span class="vui-sr-only">, 3 new</span>`) and hide the item with `aria-hidden="true"`, so the button's name says it all. Elsewhere, give the item its own words in `vui-sr-only`.
-- For just a Badge on the top end corner, [Badge](/en/components/badge/)'s `vui-badge-anchor` is enough; use Indicator for other placements or to fix a Status or Tag.
-- The ring around the item takes `--vui-focus-gap`; on a Card or another surface, set it to that surface's colour.
+- **When to use**: a placement other than the top end corner, or a Status or Tag to fix on. For just a Badge on the top end corner, `vui-badge-anchor` of [Badge](/en/components/badge/) is enough.
+- **Structure**: `<span class="vui-indicator">` wraps the main element first, then the item. The item is a Badge, Status or Tag with `vui-indicator-item` added.
+- **Placement**: `data-placement` takes `top-start`, `top`, `top-end` (default), `middle-start`, `middle-end`, `bottom-start`, `bottom`, `bottom-end`. `start` / `end` swap sides on right-to-left pages.
+- **Clicks pass through**: the item ignores the pointer; clicking it clicks the button underneath.
+- **On a button or link**: put the item's words inside the button (`<span class="vui-sr-only">, 3 new</span>`) and hide the item with `aria-hidden="true"`. Elsewhere, give the item its own words in `vui-sr-only`.
+- **Ring colour**: on a Card or another surface, set `--vui-focus-gap` to that surface's colour.
 
 ## React
 
@@ -58,8 +58,6 @@ import { Status } from '@/components/ui/status'
   <Avatar name='Nguyễn Văn An' />
 </Indicator>
 ```
-
-- `item`: the element to fix on (it gets `vui-indicator-item`), `placement` (default `'top-end'`); other props go to the wrapping `<span>`.
 
 Install: `npx shadcn add @vui/indicator`. See [React](/en/react/).
 

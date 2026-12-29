@@ -6,18 +6,19 @@ description: "Three ready app screens: an overview, an app frame with a sidebar,
 import Preview from '../../../components/Preview.astro'
 import { appShell, appShellScript, appShellShown, dashboard, dataTable, dataTableEmpty, dataTableScript } from '../../../app-screens-example.mjs'
 
-Three screens for the inside of an app, built from Stat, Table, Timeline, Navbar, Navigation menu, Drawer, ToggleGroup and Pagination. The example is an app for the fund of a village communal house (đình) in Phú Mỹ: copy one, change the content, and it runs. Each comes as plain HTML and as a React block from the registry. The sample text is Vietnamese, as in the React blocks. Sign in, settings, a list and the parts of a landing page are in [Screens](/en/blocks/).
+Three screens for the inside of an app, to copy and fill with your content. Each comes as plain HTML and as a React block; the example is an app for the fund of a village communal house (đình) in Phú Mỹ, with Vietnamese text. Sign in, settings and a list are in [Screens](/en/blocks/).
 
 ## How to use them
 
-- In a real app, each screen has one `<h1>` (the page title) and one primary button; parts inside use `<h2>`. On this page the samples use `<h2>` so the page keeps one `<h1>`.
-- No CSS of their own: the layout is a few `style` lines on tokens, as in [Screens](/en/blocks/).
-- The app shell wraps the other screens: `<AppShell><Dashboard /></AppShell>`.
-- The React blocks install into `components/` and bring the components they use.
+- **Titles**: each screen in an app has one `<h1>`, and parts inside use `<h2>`. The previews on this page use `<h2>` so the page keeps one `<h1>`.
+- **Primary button**: one per screen.
+- **CSS**: none of their own. The layout is a few `style` lines on tokens.
+- **Together**: the app shell wraps the other screens, `<AppShell><Dashboard /></AppShell>`.
+- **React**: a block installs into `components/`, with the components it uses.
 
 ## Overview
 
-Stat for four figures, a [BarChart](/en/components/bar-chart/) of six months of money in and out, a table of the five latest entries (compact) and a Timeline of what was done, is under way and comes next. The two columns become one when narrow. The only accent is the "Ghi khoản thu" (record an entry) button.
+Four figures (Stat), a [BarChart](/en/components/bar-chart/) of six months of money in and out, a table of the five latest entries and a Timeline of tasks. The two columns become one when narrow. The only accent is the "Ghi khoản thu" (record an entry) button.
 
 <Preview wide stack code={dashboard} />
 
@@ -41,7 +42,11 @@ Install: `npx shadcn add @vui/dashboard`. See [React](/en/react/).
 
 ## App shell
 
-A Navbar on top, a Navigation menu at the side that folds to a rail of icons (the "Thu gọn mục lục" button has `aria-pressed`), the page in `<main>`. The frame is a container named `vui-navbar` (`container: vui-navbar / inline-size`), so below 36rem the sidebar (it has `.vui-navbar-collapse`) hides together with the Navbar's links, and the bar's menu button opens the same links in a Drawer. On this page the content area is a `<div>` because the page already has a `<main>`; the printed code uses `<main>`.
+A Navbar on top, a Navigation menu at the side, the page in `<main>`.
+
+- **Folding**: the side menu folds to a rail of icons with the "Thu gọn mục lục" (fold the menu) button, which has `aria-pressed`.
+- **Narrow screens**: the frame needs `container: vui-navbar / inline-size` and the side menu needs the `.vui-navbar-collapse` class. Below 36rem the menu hides together with the Navbar's links, and the menu button opens those links in a Drawer.
+- **The code to copy**: uses `<main>`. The preview on this page uses a `<div>` because the page already has a `<main>`.
 
 <Preview wide stack code={appShell} shown={appShellShown} script={appShellScript} />
 
@@ -55,17 +60,22 @@ import { AppShell } from '@/components/app-shell'
 </AppShell>
 ```
 
-Your router's links: in the file, give `NavMenuItem` and `NavbarBrand` a `render={<Link href='…' />}`.
+For your router's links, edit the file: give `NavMenuItem` and `NavbarBrand` a `render={<Link href='…' />}`.
 
 Install: `npx shadcn add @vui/app-shell`. See [React](/en/react/).
 
 ## Data table
 
-Search (typing without Vietnamese marks still matches: "binh" finds "Bình"), a ToggleGroup filter on dues, sortable columns, rows to select for one action ("Nhắc đóng hội phí", remind to pay), Pagination. Vietnamese names sort by the given name, the last word, not the family name: "Trần Thị Hoa" files under H. The row count and the selection are told through `role="status"`.
+Search, a ToggleGroup filter on dues, sortable columns, rows to select and Pagination.
+
+- **Search**: typing without Vietnamese marks still matches, so "binh" finds "Bình".
+- **Sorting**: Vietnamese names sort by the given name, the last word, not the family name. "Trần Thị Hoa" files under H.
+- **Selecting rows**: shows the button for one action, such as "Nhắc đóng hội phí" (remind to pay).
+- **Accessibility**: the row count and the selection are told through `role="status"`.
 
 <Preview wide stack code={dataTable} script={dataTableScript} />
 
-When nothing matches, one row across the table holds an Empty state with a "Xoá bộ lọc" (clear filters) button, a secondary one since "Thêm hội viên" stays the primary:
+When nothing matches, one row across the table holds an Empty state with a secondary "Xoá bộ lọc" (clear filters) button:
 
 <Preview wide stack code={dataTableEmpty} />
 
@@ -77,6 +87,6 @@ import { DataTable } from '@/components/data-table'
 <DataTable members={members} pageSize={20} onAdd={openAddDialog} onRemind={(picked) => sendReminders(picked)} />
 ```
 
-It searches, filters, sorts and pages the members it is given. Data on a server: lift the state (`query`, `filter`, `sort`, `page`) up and fetch by it; Pagination then uses real addresses.
+It searches, filters, sorts and pages the members it is given. If the data is on a server, lift the state (`query`, `filter`, `sort`, `page`) up, fetch by it, and give Pagination real addresses.
 
 Install: `npx shadcn add @vui/data-table`. See [React](/en/react/).

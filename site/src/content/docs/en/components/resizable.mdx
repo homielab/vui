@@ -8,7 +8,7 @@ import PropsTable from '../../../../components/PropsTable.astro'
 import ReactDemo from '../../../../components/ReactDemo.astro'
 import ResizableDemo from '../../../../demos/en/resizable.tsx'
 
-A traditional Vietnamese timber house is not divided by walls but by **bays** (gian): the space between two rows of columns. Đình Bảng communal house (Từ Sơn, Bắc Ninh) has seven bays and two side bays under one roof. Resizable divides a screen the same way: panes side by side inside one frame, and between two panes a thin line like a row of columns, with a small grip in the middle. What is stylised: real columns stay where they are, and the width of a bay is set when the house is raised; here the "row of columns" moves and people divide the bays themselves. The frame and the grip have even corners; while dragged or focused, the line and the grip turn cinnabar.
+A traditional Vietnamese timber house is not divided by walls but by **bays** (gian): the space between two rows of columns. Đình Bảng communal house (Từ Sơn, Bắc Ninh) has seven bays and two side bays under one roof. Resizable divides a screen the same way: panes side by side inside one frame, and between two panes a thin line like a row of columns, with a small grip in the middle. What is stylised: real columns stay where they are, while here people move the "row of columns" to divide the bays themselves.
 
 <ReactDemo name="resizable"><ResizableDemo client:visible /></ReactDemo>
 
@@ -59,20 +59,21 @@ A pane's size is its `flex-grow` (in percent). The handle is a focusable `role="
   })
 }`} />
 
-The plain HTML version resizes the two panes beside a handle between `aria-valuemin` and `aria-valuemax`; folding a pane, the double click that restores the first sizes, and `onSizesChange` are in the React version only.
+The plain HTML version resizes the two panes beside a handle between `aria-valuemin` and `aria-valuemax`. Folding a pane, the double click that restores the first sizes, and `onSizesChange` are in the React version only.
 
 ## Guidelines
 
-- For screens people work in for a long time, where each person wants their own split: a list beside the detail, an editor beside its preview. For a fixed layout use a grid and add no handle.
-- Set a minimum at which the pane's content still works; a secondary pane (a list, a sidebar) may fold away entirely (`collapsible`).
-- The handle follows the WAI-ARIA window splitter pattern: a focusable `role="separator"`, `aria-valuenow` is the size of the pane before it (percent), `aria-controls` points at that pane. Keys: ← → (horizontal group) or ↑ ↓ (vertical group) move one step, Home / End go to the smallest / largest size, Enter folds a collapsible pane and brings it back.
-- Every handle has a name (`aria-label`); with several handles the name says which pane: "Resize panel: Branches".
-- The line drawn is 1px but the area that takes the pointer is 24px wide, enough for a finger; `touch-action: none` so dragging does not scroll the page.
-- Sizes follow the reading direction: on a right-to-left page the first pane is on the right, and the arrow keys and the drag direction turn with it.
-- A folded pane stays in the DOM but is not displayed (`data-collapsed`): Tab does not enter it and screen readers skip it; its state is kept.
-- Plain HTML: put padding on an element inside the pane, not on the pane, so the handle stays under the pointer. The React version allows for a pane's own padding.
-- A vertical group needs a height (`block-size`) on `.vui-resizable`. On a phone, stack the panes in one plain column instead of splitting.
-- High contrast mode: the line and the grip use system colours; `Highlight` while focused or dragged.
+- **When to use**: screens people work in for a long time, where each person wants their own split, such as a list beside the detail or an editor beside its preview. For a fixed layout use a grid.
+- **Phones**: stack the panes in one plain column instead of splitting.
+- **Minimum size**: enough for the pane's content to still work. A secondary pane (a list, a sidebar) may fold away entirely (`collapsible`).
+- **Accessibility**: the handle is a focusable `role="separator"`; `aria-valuenow` is the size of the pane before it (percent), and `aria-controls` points at that pane.
+- **Handle names**: always set `aria-label`; with several handles, say which pane: "Resize panel: Branches".
+- **Keyboard**: ← → (horizontal group) or ↑ ↓ (vertical group) move one step; Home / End go to the smallest / largest size; Enter folds a collapsible pane and brings it back.
+- **Touch area**: 24px wide, although the line drawn is only 1px.
+- **Folded pane** (`data-collapsed`): Tab and screen readers skip it; its state is kept.
+- **Padding**: in plain HTML, put it on an element inside the pane, not on the pane, so the handle stays under the pointer. The React version allows for a pane's own padding.
+- **Vertical group**: needs a height (`block-size`) on `.vui-resizable`.
+- **Right-to-left pages**: the first pane is on the right; the arrow keys and the drag direction turn with it.
 
 ## React
 
@@ -92,14 +93,14 @@ import { Resizable, ResizablePanel } from '@/components/ui/resizable'
 </Resizable>
 ```
 
-- No library behind it: pointer events and flexbox. `Resizable` puts the handles between the panes itself; its direct children must be `ResizablePanel`s (it reads `defaultSize`, `min`, `max`, `collapsible` and `label` from them).
-- `defaultSize`, `min` (10 by default) and `max` (100 by default) are percent of the group. Panes without a `defaultSize` share what is left.
-- A handle changes only the two panes beside it, each within its own limits.
-- `collapsible`: dragged past half its minimum, the pane folds away; the arrow keys stop at the minimum and fold on the next press; Enter folds it and brings back the size it had.
-- A double click on a handle puts every pane back to its first size.
-- `onSizesChange(sizes)` gets the size of every pane after each change: save them (localStorage, a cookie) and pass them as `defaultSize` next time.
-- `step` (5 by default) is the step of the arrow keys; `locale='en'` or `labels={{ resize }}` change the handles' names; without them the names follow [`VuiProvider`](/en/react/#language), Vietnamese by default.
-- Nest a vertical group in a pane of a horizontal one to split both ways; the inner group fills the pane and drops its frame.
+- The direct children of `Resizable` must be `ResizablePanel`s; the handles between them are added for you.
+- `defaultSize`, `min` (10 by default), `max` (100 by default): percent of the group. Panes without a `defaultSize` share what is left.
+- `collapsible`: dragged past half its minimum, the pane folds away. The arrow keys stop at the minimum and fold on the next press. Enter folds it and brings back the size it had.
+- **Double click on a handle**: every pane goes back to its first size.
+- `onSizesChange(sizes)`: gets the size of every pane after each change. Save them (localStorage, a cookie) and pass them as `defaultSize` next time.
+- `step`: the step of the arrow keys, 5 by default.
+- `locale='en'` or `labels={{ resize }}`: changes the handles' names; without them the names follow [`VuiProvider`](/en/react/#language), Vietnamese by default.
+- **Splitting both ways**: nest a vertical group in a pane of a horizontal one; the inner group fills the pane and drops its frame.
 
 Install: `npx shadcn add @vui/resizable`. See [React](/en/react/).
 

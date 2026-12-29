@@ -6,7 +6,7 @@ description: "A row of pictures or cards that scrolls sideways, one at a time; i
 import Preview from '../../../../components/Preview.astro'
 import PropsTable from '../../../../components/PropsTable.astro'
 
-Carousel has no object of its own: each slide has the eave corners of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape) shape, like Card, and the dots are small tiles. The dot of the slide in view is filled and longer, so it differs by more than colour. The row never moves by itself: people swipe, scroll or press.
+Carousel has no object of its own: each slide has the eave corners of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape), like Card, and the dots are small tiles. The dot of the slide in view is filled and longer. The row never moves by itself: people swipe, scroll or press.
 
 export const wire = `for (const carousel of document.querySelectorAll('.vui-carousel:not([data-wired])')) {
   carousel.dataset.wired = ''
@@ -62,7 +62,7 @@ export const wire = `for (const carousel of document.querySelectorAll('.vui-caro
 
 ### The next slide peeks in
 
-`--vui-carousel-size` is the width of a slide. Below 100% the next one peeks in, which says there is more. Without a script the row still scrolls: swipe, the scrollbar, the arrow keys.
+`--vui-carousel-size` is the width of a slide. Below 100% the next one peeks in, which says there is more. This example has no script: the row still scrolls by swipe, scrollbar and arrow keys.
 
 <Preview stack code={`<section class="vui-carousel" aria-roledescription="carousel" aria-label="The clan's year" style="--vui-carousel-size: 70%; max-inline-size: 26rem">
   <div class="vui-carousel-track" tabindex="0">
@@ -80,14 +80,15 @@ export const wire = `for (const carousel of document.querySelectorAll('.vui-caro
 
 ## Guidelines
 
-- The outer region is `<section aria-roledescription="carousel" aria-label="…">`; each slide is `role="group" aria-roledescription="slide"` named "n of total" (`aria-label="2 of 3"`).
-- The row, `vui-carousel-track`, has `tabindex="0"` so the keyboard can scroll it: Tab to it, then ← →. Previous / next and the dots are real `<button>`s.
-- The row of buttons, `vui-carousel-controls`, is `hidden` in the HTML; the script removes `hidden` when it runs, so there are no dead buttons without it. Once the buttons show, the scrollbar goes.
-- The dot of the slide in view has `aria-current="true"`. At either end, previous / next get `aria-disabled="true"` and keep focus.
-- Never move slides on a timer. Don't hide what everyone needs in the second slide or later: many people never scroll that far.
-- Smooth scrolling is off under `prefers-reduced-motion`.
-- Pictures from the second slide on take `loading="lazy"`; credit photos in `vui-carousel-caption`.
-- A few pictures of one thing in a small frame: [Hover gallery](/en/components/hover-gallery/). A long list: [Pagination](/en/components/pagination/).
+- **Outer region**: `<section aria-roledescription="carousel" aria-label="…">`.
+- **Each slide**: `role="group" aria-roledescription="slide"`, named like `aria-label="2 of 3"`.
+- **Keyboard**: `vui-carousel-track` has `tabindex="0"`, so people Tab to it and scroll with ← →. Previous / next and the dots are `<button>` elements.
+- **Controls**: `vui-carousel-controls` is `hidden` in the HTML and the script shows it, so there are no dead buttons without a script. Once it shows, the scrollbar goes.
+- **State**: the dot of the slide in view has `aria-current="true"`. At either end, previous / next get `aria-disabled="true"` and keep focus.
+- **Never move slides on a timer**, and don't hide what everyone needs in the second slide or later: many people never scroll that far.
+- **Reduced motion**: smooth scrolling is off under `prefers-reduced-motion`.
+- **Pictures**: from the second slide on use `loading="lazy"`; credit photos in `vui-carousel-caption`.
+- **When to use something else**: for a few pictures of one thing in a small frame, [Hover gallery](/en/components/hover-gallery/); for a long list, [Pagination](/en/components/pagination/).
 
 ## React
 
@@ -111,8 +112,8 @@ import { Carousel, CarouselCaption } from '@/components/ui/carousel'
 </Carousel>
 ```
 
-- `label` (the region's name), each child is one slide; `slideSize` (e.g. `'80%'`); `labels` for the words (Vietnamese by default, English under [`VuiProvider`](/en/react/#language)): `previous`, `next`, `pick`, `slide(n, total)`, `dot(n)`.
-- The buttons and dots show once the page's script runs; with one slide there are none.
+- **`labels`**: change the words with `previous`, `next`, `pick`, `slide(n, total)`, `dot(n)`. Vietnamese by default, English under [`VuiProvider`](/en/react/#language).
+- **Buttons and dots**: show once the page's script runs; with one slide there are none.
 
 Install: `npx shadcn add @vui/carousel`. See [React](/en/react/).
 

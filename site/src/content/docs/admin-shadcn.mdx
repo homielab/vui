@@ -8,21 +8,21 @@ head:
 
 import { Steps } from '@astrojs/starlight/components'
 
-Trang này dành cho trang quản trị đang dùng shadcn/ui trên nền Radix và muốn chuyển sang khung, bảng và component của [Vietnam UI Admin](/admin/). Hai bộ component chạy được cạnh nhau, nên bạn có thể chuyển từng trang và vẫn phát hành đều.
+Dành cho trang quản trị đang dùng shadcn/ui trên nền Radix. Hai bộ component chạy được cạnh nhau, nên bạn chuyển từng trang và vẫn phát hành đều.
 
-Cần có React 19 và Tailwind CSS v4. Nếu làm app mới, hãy chép dự án mẫu [Admin](/examples/#admin) thay vì theo trang này.
+Cần React 19 và Tailwind CSS v4. Làm app mới thì chép dự án mẫu [Admin](/examples/#admin).
 
 ## Thứ tự làm
 
 <Steps>
 
-1. **Đổi màu trước.** Cài các gói và sửa file CSS chính như [bên dưới](#css-khi-dùng-cả-hai). Mọi trang shadcn nhận màu Vietnam UI ngay, không phải sửa code.
+1. **Đổi màu trước.** Cài các gói và sửa [file CSS chính](#css-khi-dùng-cả-hai). Mọi trang shadcn nhận màu Vietnam UI ngay, không phải sửa code.
 
-2. **Thay khung.** Đổi sidebar, thanh trên, đăng nhập và nút đổi giao diện sang `AdminProvider` và `AdminShell`. Xem [Khung, đăng nhập và dữ liệu](#khung-đăng-nhập-và-dữ-liệu).
+2. **Thay khung.** Đổi sidebar, thanh trên, đăng nhập và nút đổi giao diện sang `AdminProvider` và `AdminShell`: dựng khung theo trang [Admin](/admin/#khai-báo), rồi đối chiếu [bảng này](#khung-đăng-nhập-và-dữ-liệu).
 
-3. **Thay từng trang.** Đổi component theo [bảng đối chiếu](#component-nào-thay-component-nào), bắt đầu từ danh sách và form.
+3. **Thay từng trang.** Bắt đầu từ danh sách và form. Tra [component thay thế](#component-nào-thay-component-nào), rồi sửa những chỗ [Radix khác Base UI](#radix-và-base-ui).
 
-4. **Dọn dẹp.** Khi không còn trang nào import `components/ui`, xoá thư mục đó, gỡ các gói cũ và [đổi tên class](#dọn-dẹp).
+4. **Dọn dẹp.** Khi không còn trang nào import `components/ui`, [xoá code cũ và đổi tên class](#dọn-dẹp).
 
 </Steps>
 
@@ -32,7 +32,11 @@ Cần có React 19 và Tailwind CSS v4. Nếu làm app mới, hãy chép dự á
 npm install @homielab/vui-admin @homielab/vui-react @homielab/vui @homielab/vietnam-ui-sans @fontsource-variable/alegreya
 ```
 
-Trong file CSS chính, xoá hai khối màu `:root { … }` và `.dark { … }` của shadcn, giữ lại khối `@theme inline`:
+Trong file CSS chính:
+
+- Xoá hai khối màu `:root { … }` và `.dark { … }` của shadcn.
+- Giữ khối `@theme inline`.
+- Sắp các dòng import như sau:
 
 ```css title="src/index.css"
 @layer theme, base, vui, components, utilities;
@@ -51,17 +55,17 @@ Trong file CSS chính, xoá hai khối màu `:root { … }` và `.dark { … }` 
 }
 ```
 
-- Chưa nạp `@homielab/vui/tailwind.css` lúc này. File đó và shadcn cùng đặt tên `accent` cho hai thứ khác nhau: nền khi rê chuột ở shadcn, màu vàng ở Vietnam UI.
-- Cũng không nạp `@homielab/vui-admin/styles.css`: các dòng trên đã gồm đủ nội dung của file đó.
-- Giao diện sáng tối giờ nằm ở `data-theme` trên thẻ `<html>`. Gỡ `next-themes` hoặc `ThemeProvider` của bạn, rồi đặt đoạn script ở [Sáng và tối](/theming/) vào `<head>`.
-- Nút destructive của shadcn cần [sửa một chỗ nhỏ](/shadcn/#lưu-ý-với-nút-destructive) để dễ đọc ở giao diện tối.
+- **Chưa nạp `@homielab/vui/tailwind.css`**: file này và shadcn cùng đặt tên `accent`, nhưng ở shadcn là nền khi rê chuột, ở Vietnam UI là màu vàng.
+- **Không nạp `@homielab/vui-admin/styles.css`**: các dòng trên đã đủ.
+- **Sáng và tối**: theme giờ nằm ở `data-theme` trên thẻ `<html>`. Gỡ `next-themes` hoặc `ThemeProvider` của bạn, rồi đặt [script chống nháy](/theming/#nhớ-lựa-chọn-không-nháy) vào `<head>`.
+- **Nút destructive**: cần [sửa một chỗ nhỏ](/shadcn/#lưu-ý-với-nút-destructive) để dễ đọc ở giao diện tối.
 
 ## Khung, đăng nhập và dữ liệu
 
 | Trong app shadcn | Với Vietnam UI Admin |
 | --- | --- |
-| `SidebarProvider`, `Sidebar`, `SidebarMenu`…, `SidebarInset`, `SidebarTrigger` | `menu` trong [config](/admin/#khai-báo) và `AdminShell`. Thu gọn, drawer trên điện thoại và mục đang mở đều có sẵn |
-| Breadcrumb ở thanh trên | Có sẵn; trang thêm phần của mình bằng [`useBreadcrumb`](/admin/#breadcrumb) |
+| `SidebarProvider`, `Sidebar`, `SidebarMenu`…, `SidebarInset`, `SidebarTrigger` | `AdminShell`, với `menu` trong [config](/admin/#khai-báo) |
+| Breadcrumb ở thanh trên | Có sẵn; trang con thêm phần của mình bằng [`useBreadcrumb`](/admin/#breadcrumb) |
 | Nút đổi giao diện, menu người dùng | Có sẵn |
 | `CommandDialog` mở bằng Ctrl+K | Ô [tìm nhanh](/admin/#tìm-nhanh) và `commands` trong config |
 | Trang đăng nhập, phần chặn quanh các route | [`accessAuth`, `passwordAuth`](/admin/#đăng-nhập) hoặc adapter của riêng bạn |
@@ -74,11 +78,11 @@ Trong file CSS chính, xoá hai khối màu `:root { … }` và `.dark { … }` 
 | `<Toaster />` | Có sẵn; gọi `toast` từ `@homielab/vui-admin` |
 | Trang lỗi, trang không tìm thấy | [`RouteErrorPage`, `NotFoundPage`](/admin/#trang-lỗi-không-tìm-thấy-mất-mạng) |
 
-`DataTable` chưa kéo rộng, ghim hay ẩn cột được, và chưa có cuộn ảo cho danh sách rất dài. Bảng nào cần những thứ đó thì giữ TanStack Table để xử lý dữ liệu và vẽ bằng `Table` của `vui-react`.
+`DataTable` chưa có kéo rộng, ghim, ẩn cột và cuộn ảo. Bảng nào cần thì giữ TanStack Table để xử lý dữ liệu và vẽ bằng `Table` của `vui-react`.
 
 ## Radix và Base UI
 
-Những component có hành vi phức tạp của `vui-react` dựa trên [Base UI](https://base-ui.com), còn shadcn thường dùng Radix. Nếu app của bạn dùng bản shadcn/ui trên Base UI, phần lớn mục này bạn đã quen.
+`vui-react` dựa trên [Base UI](https://base-ui.com), còn shadcn thường dùng Radix. Nếu bản shadcn/ui của bạn đã dùng Base UI thì bỏ qua được phần lớn mục này.
 
 | Radix | Base UI |
 | --- | --- |
@@ -94,17 +98,17 @@ Những component có hành vi phức tạp của `vui-react` dựa trên [Base 
 | `data-[state=active]:` (tab), `data-[state=on]:` (toggle) | `data-active:`, `data-pressed:` |
 | `--radix-…-trigger-width`, `--radix-…-content-available-height` | `--anchor-width`, `--available-height` |
 
-Khác với Radix, mục menu có ô chọn hoặc nút radio mặc định giữ menu mở; thêm `closeOnClick` để đóng.
+Mục menu có ô chọn hoặc nút radio mặc định giữ menu mở, khác với Radix. Thêm `closeOnClick` để đóng.
 
 ## Component nào thay component nào
 
-Import từ `@homielab/vui-react/<tên>`. Trang của từng component liệt kê đủ các prop.
+Import từ `@homielab/vui-react/<tên>`, trừ khi bảng ghi đường dẫn khác. Bấm tên component để xem đủ các prop.
 
 ### Nút và menu
 
 | shadcn/ui | vui-react | Khác gì |
 | --- | --- | --- |
-| `Button` | [`Button`](/components/button/) | `default` → `primary` (mặc định, mỗi màn hình một nút), `outline` và `secondary` → `secondary`, `ghost` → `quiet`, `destructive` → `danger`, `link` → [`Link`](/components/link/). Icon đặt ở `icon`; `size='icon'` → `icon` và `aria-label`, không có children. Có sẵn `loading`. **`type` mặc định là `button`**: trong form phải ghi `type='submit'` |
+| `Button` | [`Button`](/components/button/) | **`type` mặc định là `button`**: trong form phải ghi `type='submit'`. Các biến thể: xem bảng dưới. Icon đặt ở `icon`; `size='icon'` → `icon` và `aria-label`, không có children. Có sẵn `loading` |
 | `ButtonGroup` | [`Join`](/components/join/) | Thêm `role='group'` và `aria-label` |
 | `Toggle`, `ToggleGroup` | [`Toggle`, `ToggleGroup`](/components/toggle-group/) | `ToggleGroupItem` → `Toggle`. `type='multiple'` → `multiple`. Giá trị luôn là mảng, kể cả khi chỉ chọn một |
 | `DropdownMenu` | [`DropdownMenu`](/components/dropdown-menu/) | `DropdownMenuShortcut` → `shortcut`, icon trong children → `icon`, `variant='destructive'` → `tone='danger'`. Không có menu con |
@@ -113,12 +117,22 @@ Import từ `@homielab/vui-react/<tên>`. Trang của từng component liệt k�
 | `NavigationMenu` | [`Navbar`](/components/navbar/) và [`Megamenu`](/components/megamenu/) | Dựng lại từ các phần này |
 | `Command` | [`Command`](/components/command/) | Một mảng `items` thay cho `CommandGroup` và `CommandItem`. Luôn là hộp thoại |
 
+Biến thể của `Button`:
+
+| shadcn/ui | vui-react |
+| --- | --- |
+| `default` | `primary` (mặc định, mỗi màn hình một nút) |
+| `outline`, `secondary` | `secondary` |
+| `ghost` | `quiet` |
+| `destructive` | `danger` |
+| `link` | Component [`Link`](/components/link/) |
+
 ### Hộp thoại và lớp nổi
 
 | shadcn/ui | vui-react | Khác gì |
 | --- | --- | --- |
 | `Dialog` | [`Dialog`](/components/dialog/) | Bỏ `DialogHeader`; `DialogFooter` → `DialogActions` |
-| `AlertDialog` | [`AlertDialog`](/components/dialog/), từ `/dialog` | `AlertDialogCancel` và `AlertDialogAction` → `<AlertDialogClose render={<Button variant='secondary'>Giữ lại</Button>} />`; nút thực hiện có `onClick` trên `Button`. Đặt lựa chọn an toàn trước |
+| `AlertDialog` | [`AlertDialog`](/components/dialog/), từ `/dialog` | `AlertDialogCancel` → `<AlertDialogClose render={<Button variant='secondary'>Giữ lại</Button>} />`, đặt trước. `AlertDialogAction` → `Button` có `onClick` |
 | `Sheet` | [`Drawer`](/components/drawer/) | `side`: `right` → `end` (mặc định), `left` → `start`, `bottom`. Không có `top`. `SheetFooter` → `DrawerActions` |
 | `Drawer` (Vaul) | [`Drawer`](/components/drawer/) | `side='bottom'`. Không vuốt để đóng được |
 | `Popover` | [`Popover`](/components/popover/) | `PopoverAnchor` → `anchor` trên `PopoverContent` |
@@ -128,7 +142,7 @@ Import từ `@homielab/vui-react/<tên>`. Trang của từng component liệt k�
 
 ### Form
 
-Mỗi ô nhập có sẵn `label`, `hint` và `error`, nên không còn cần `Label`, `FormItem`, `FormMessage` hay `Field`.
+Mỗi ô nhập có sẵn `label`, `hint` và `error`, nên bỏ `Label`, `FormItem`, `FormMessage` và `Field`.
 
 | shadcn/ui | vui-react | Khác gì |
 | --- | --- | --- |
@@ -185,11 +199,14 @@ Mỗi ô nhập có sẵn `label`, `hint` và `error`, nên không còn cần `L
 | Biểu đồ radar, vòng tròn đồng tâm, cột chồng | Giữ Recharts, lấy màu từ `var(--vui-color-chart-1)` đến `8` |
 | `Attachment`, `Marker`, `MessageScroller`, `Questionnaire`, `Trace` | Giữ component của shadcn |
 
-Giữ lại vài component shadcn cũng không sao: có `shadcn.css` thì chúng cùng màu với phần còn lại. Khi đó, bỏ qua bước đổi CSS và class ở phần dọn dẹp.
+Giữ lại vài component shadcn cũng được: `shadcn.css` cho chúng cùng màu với phần còn lại. Khi đó bỏ qua bước 2 và 3 ở phần [Dọn dẹp](#dọn-dẹp).
 
 ## React Hook Form
 
-Thư viện form và các luật kiểm tra giữ nguyên. `Input`, `Textarea`, `Select`, `Checkbox` và `Switch` là thẻ của trình duyệt nên chỉ cần `register`:
+Thư viện form và các luật kiểm tra giữ nguyên.
+
+- **Dùng `register`**: `Input`, `Textarea`, `Select`, `Checkbox`, `Switch`.
+- **Dùng `Controller`**: `Combobox`, `DatePicker`, `RadioGroup`, `NumberField`, `Slider`.
 
 ```tsx
 import { Button } from '@homielab/vui-react/button'
@@ -237,8 +254,6 @@ export function CustomerForm({ save }: { save: (values: Customer) => Promise<voi
 }
 ```
 
-`Combobox`, `DatePicker`, `RadioGroup`, `NumberField` và `Slider` cần `Controller` như trên.
-
 ## Dọn dẹp
 
 Khi không còn trang nào import từ `components/ui`:
@@ -264,8 +279,8 @@ Khi không còn trang nào import từ `components/ui`:
    | `text-destructive` | `text-danger` |
    | `ring-ring` | `ring-focus` |
 
-   `bg-primary` và `text-primary` giữ nguyên tên. Để ý `bg-accent`: class này vẫn còn, nhưng giờ là màu vàng.
+   `bg-primary` và `text-primary` giữ nguyên tên. Nhớ đổi hết `bg-accent`: class này vẫn còn, nhưng giờ là màu vàng.
 
-4. Mở từng trang ở cả giao diện sáng và tối, rồi đi qua một lượt bằng bàn phím.
+4. Mở từng trang ở cả giao diện sáng và tối, rồi thử lại bằng bàn phím.
 
 </Steps>

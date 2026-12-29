@@ -49,14 +49,13 @@ for (const list of document.querySelectorAll('.vui-tablist[role=tablist]')) {
 
 ## Guidelines
 
-- Tabs are equals, views of one thing. Steps in a sequence are not tabs.
-- Short noun labels, optionally with a count Badge.
-- The chosen tab is in full-strength text with a cinnabar rule under it: not colour alone.
-- Keyboard follows the WAI-ARIA tabs pattern: left/right arrows switch tabs (the panel follows), Home/End jump to the first/last, Tab moves into the panel. Only the chosen tab is in the Tab order (`tabindex="-1"` on the others). Plain HTML needs the script above; the React version (Base UI) has it built in.
-- Each tab points at its panel (`aria-controls`); hidden panels get `hidden`. Name the `tablist` with `aria-label`.
-- Many tabs on a phone: the tab bar scrolls sideways, with a thin scrollbar to show there are more.
-- A tab that can't be used yet: `disabled` (React: Base UI sets `aria-disabled`), faded text and a `not-allowed` cursor; arrow keys still reach it, so people know it is there.
-- Vertical tabs: `data-orientation="vertical"` on `.vui-tabs` and `aria-orientation="vertical"` on the `tablist`. The tabs stand in a column at the start, the rule moves to the edge next to the panel; up / down arrows switch tabs (the script above reads `aria-orientation` and changes the keys itself). For wide settings pages, not for phones.
+- **When to use**: tabs are equals, views of one thing. Steps in a sequence are not tabs.
+- **Labels**: short nouns, optionally with a count Badge.
+- **ARIA**: name the `tablist` with `aria-label`. Each tab points at its panel with `aria-controls`; panels not on show get `hidden`.
+- **Keyboard**: left / right arrows switch tabs, Home / End jump to the first / last, Tab moves into the panel. Only the chosen tab is in the Tab order; the others have `tabindex="-1"`. Plain HTML needs the script above; React has it built in.
+- **Phones**: with many tabs, the tab bar scrolls sideways.
+- **A tab that can't be used yet**: set `disabled`. In React, arrow keys still reach it, so people know it is there.
+- **Vertical tabs**: `data-orientation="vertical"` on `.vui-tabs` and `aria-orientation="vertical"` on the `tablist`; up / down arrows switch tabs. For wide settings pages, not for phones.
 
 ## React
 
@@ -73,8 +72,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 </Tabs>
 ```
 
-- `Tabs` carries the `vui-tabs` class; every part takes `className` and the Base UI props: `value` + `onValueChange` (controlled), `orientation='vertical'`, `disabled` on a `TabsTrigger`.
-- `TabsList` has `activateOnFocus` on by default: arrow keys switch the tab at once. `activateOnFocus={false}` when a panel is heavy (it loads): arrows only move focus, Enter or Space picks.
+- Every part takes `className` and the Base UI props, such as `value` + `onValueChange` to control it, and `orientation='vertical'`.
+- `TabsList` has `activateOnFocus` on by default: arrow keys switch the tab at once. For heavy panels or ones that load, set `activateOnFocus={false}`: arrows only move focus, Enter or Space picks.
 
 Install: `npx shadcn add @vui/tabs`. See [React](/en/react/).
 

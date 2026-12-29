@@ -8,7 +8,7 @@ import PropsTable from '../../../components/PropsTable.astro'
 import ReactDemo from '../../../components/ReactDemo.astro'
 import MenubarDemo from '../../../demos/menubar.tsx'
 
-Dưới mép ngói của ngôi đình là một cây xà gỗ chạy suốt chiều dài mái, các gian mở ra bên dưới nó. Menubar là cây xà ấy của một ứng dụng: một thanh ngang nằm yên, mỗi tên trên thanh mở ra một menu bên dưới. Menu đang mở có một vạch đỏ son dưới tên, cùng dấu với tab đang chọn và link trang đang mở của [Navbar](/components/navbar/). Chuyện mái đình: [Mái đình thành hình dáng component](/origins/#mái-đình-thành-hình-dáng-component). Phần cách điệu: xà thật không treo gì bên dưới; ở đây chỉ mượn vị trí của nó (ngay dưới mái, chạy suốt). Tấm menu là tấm của [Dropdown menu](/components/dropdown-menu/).
+Dưới mép ngói của ngôi đình là một cây xà gỗ chạy suốt chiều dài mái, các gian mở ra bên dưới nó. Menubar là cây xà ấy của một ứng dụng: một thanh ngang nằm yên, mỗi tên trên thanh mở ra một menu bên dưới. Phần cách điệu: xà thật không treo gì bên dưới; ở đây chỉ mượn vị trí của nó. Chuyện mái đình: [Mái đình thành hình dáng component](/origins/#mái-đình-thành-hình-dáng-component).
 
 <ReactDemo name="menubar"><MenubarDemo client:visible /></ReactDemo>
 
@@ -38,26 +38,23 @@ Một hàng nút, mỗi nút mở menu `popover` đứng ngay sau nó (không c�
   </div>
 </div>`} />
 
-Bản HTML thuần là nhóm nút, không phải `role="menubar"`, nên ít hơn bản React ở mấy chỗ:
+Bản HTML thuần là nhóm nút, không phải `role="menubar"`, nên ít hơn bản React:
 
-- Mỗi tên menu là một điểm dừng của Tab; mũi tên trái / phải không chuyển menu, rê chuột sang tên khác không tự mở menu đó.
-- Trong menu: Tab đi qua từng mục, Enter chọn, Esc hoặc bấm ra ngoài đóng và focus về nút mở; không có mũi tên lên / xuống hay gõ chữ để nhảy.
-- Không có menu con, mục tích chọn hay mục chọn một.
-- Trình duyệt chưa có CSS anchor positioning thì menu hiện giữa màn hình thay vì dưới tên của nó.
-- Vạch dưới tên menu đang mở cần `:has()` và `:popover-open`; menu phải đứng ngay sau nút của nó.
-
-Cần đủ các thứ trên thì dùng bản React.
+- **Giữa các menu**: mỗi tên menu là một điểm dừng của Tab; mũi tên trái / phải và rê chuột không chuyển menu.
+- **Trong menu**: Tab đi qua từng mục, Enter chọn, Esc hoặc bấm ra ngoài đóng và focus về nút mở. Không có mũi tên lên / xuống hay gõ chữ để nhảy.
+- **Không có** menu con, mục tích chọn hay mục chọn một.
+- **Trình duyệt chưa có CSS anchor positioning**: menu hiện giữa màn hình thay vì dưới tên của nó.
+- **Vạch dưới tên menu đang mở**: cần `:has()` và `:popover-open`; menu phải đứng ngay sau nút của nó.
 
 ## Hướng dẫn
 
-- Cho ứng dụng có nhiều lệnh xếp theo nhóm (trình soạn thảo, bảng tính, công cụ quản trị). Trang web thường dùng [Navbar](/components/navbar/); vài thao tác sau một nút dùng [Dropdown menu](/components/dropdown-menu/).
-- Tên menu ngắn, một hai chữ: "Tệp", "Sửa", "Xem". Mục bên trong mở đầu bằng động từ.
-- Đặt tên cho thanh bằng `aria-label`.
-- Phím tắt hiện bằng [Kbd](/components/kbd/) ở cuối mục (`aria-hidden`) và báo cho trình đọc màn hình bằng `aria-keyshortcuts` trên mục. Menu chỉ hiển thị phím tắt: việc bắt phím là của ứng dụng.
-- Lệnh chưa dùng được thì khoá (`disabled`), đừng ẩn: người dùng nhớ vị trí của lệnh.
-- Hành động nguy hiểm ở cuối menu, sau đường kẻ, màu gạch nung.
-- Menu đang mở không chỉ khác màu: tên đậm màu hơn và có vạch đỏ son bên dưới, giữ cả ở chế độ tương phản cao.
-- Thanh hẹp thì các tên xuống dòng; trên điện thoại nên gom lệnh vào một Dropdown menu.
+- **Khi nào dùng**: ứng dụng có nhiều lệnh xếp theo nhóm (trình soạn thảo, bảng tính, công cụ quản trị). Trang web dùng [Navbar](/components/navbar/); vài thao tác sau một nút dùng [Dropdown menu](/components/dropdown-menu/).
+- **Tên menu**: một hai chữ, như "Tệp", "Sửa", "Xem". Mục bên trong mở đầu bằng động từ.
+- **Tên thanh**: đặt bằng `aria-label`.
+- **Phím tắt**: hiện bằng [Kbd](/components/kbd/) ở cuối mục (`aria-hidden`), báo cho trình đọc màn hình bằng `aria-keyshortcuts` trên mục. Menu chỉ hiển thị; việc bắt phím là của ứng dụng.
+- **Lệnh chưa dùng được**: khoá (`disabled`), đừng ẩn, vì người dùng nhớ vị trí của lệnh.
+- **Hành động nguy hiểm**: đặt ở cuối menu, sau đường kẻ, màu gạch nung.
+- **Màn hình hẹp**: các tên tự xuống dòng; trên điện thoại nên gom lệnh vào một Dropdown menu.
 
 ## React
 
@@ -86,11 +83,11 @@ import { Menubar, MenubarCheckboxItem, MenubarContent, MenubarItem, MenubarMenu,
 </Menubar>
 ```
 
-- Dựng trên Base UI Menubar, theo mẫu menubar của WAI-ARIA: cả thanh là một điểm dừng của Tab; ← → chuyển giữa các tên, ↓ hoặc Enter mở menu; khi một menu đang mở, ← → mở menu bên cạnh, rê chuột sang tên khác cũng vậy; Esc đóng và focus về tên menu.
+- **Bàn phím**: cả thanh là một điểm dừng của Tab. ← → chuyển giữa các tên, ↓ hoặc Enter mở menu, Esc đóng và focus về tên menu. Khi một menu đang mở, ← → hoặc rê chuột sang tên khác mở menu đó.
 - `MenubarItem`: `icon`, `shortcut` (một chuỗi hoặc mảng phím, mỗi phím một Kbd), `keyshortcuts` (dạng cho trình đọc màn hình, mặc định là các phím nối bằng `+`), `tone='danger'`.
-- Menu con: `MenubarSub` + `MenubarSubTrigger` + `MenubarSubContent`; mở bằng rê chuột, Enter hoặc mũi tên chỉ về phía nó, đóng bằng mũi tên ngược lại. Chỉ nên một tầng.
-- `MenubarCheckboxItem`, `MenubarRadioGroup` + `MenubarRadioItem`, `MenubarGroup`, `MenubarLabel`, `MenubarSeparator` là các mục của Dropdown menu, đổi tên. Mục tích chọn giữ menu mở (`closeOnClick` để đóng).
-- `orientation='vertical'` xếp các tên thành cột (↑ ↓ chuyển menu).
+- **Menu con**: `MenubarSub` + `MenubarSubTrigger` + `MenubarSubContent`. Mở bằng rê chuột, Enter hoặc mũi tên chỉ về phía nó, đóng bằng mũi tên ngược lại. Chỉ nên một tầng.
+- **Mục khác**, giống Dropdown menu: `MenubarCheckboxItem`, `MenubarRadioGroup` + `MenubarRadioItem`, `MenubarGroup`, `MenubarLabel`, `MenubarSeparator`. Chọn mục tích chọn hay mục chọn một không đóng menu; muốn đóng thì thêm `closeOnClick`.
+- `orientation='vertical'`: xếp các tên thành cột, ↑ ↓ chuyển menu.
 
 Cài: `npx shadcn add @vui/menubar`. Xem [React](/react/).
 

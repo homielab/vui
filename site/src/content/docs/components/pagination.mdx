@@ -24,12 +24,11 @@ import PropsTable from '../../../components/PropsTable.astro'
 
 ## Hướng dẫn
 
-- Link thật (`<a href>`), để mở trong tab mới và chia sẻ được.
-- Luôn có trang đầu, trang cuối và một trang mỗi bên trang hiện tại.
-- Mũi tên nằm ngoài tên đọc lên (`aria-hidden`), link có `rel="prev"` / `rel="next"`. Ở trang đầu (hay cuối), "Trước" (hay "Sau") không phải link: `<span class="vui-page" data-step data-disabled aria-hidden="true">`, giữ chỗ cho mắt nhưng trình đọc màn hình bỏ qua.
-- Số trang có `aria-label="Trang 5"`; trang hiện tại có `aria-current="page"`.
-- Người dùng tìm một thứ cụ thể thì ưu tiên tìm kiếm và bộ lọc; dòng thời gian, bảng tin thì dùng "Xem thêm".
-- Hình dáng: mỗi ô trang có góc bo nhỏ (`--vui-radius-sm`).
+- **Khi nào dùng**: danh sách dài. Tìm một thứ cụ thể thì ưu tiên tìm kiếm và bộ lọc; dòng thời gian, bảng tin thì dùng "Xem thêm".
+- **Link thật** (`<a href>`), để mở trong tab mới và chia sẻ được.
+- **Số trang**: luôn có trang đầu, trang cuối và một trang mỗi bên trang hiện tại. Mỗi số có `aria-label="Trang 5"`; trang hiện tại có `aria-current="page"`.
+- **Trước và Sau**: link có `rel="prev"` / `rel="next"`, mũi tên có `aria-hidden`.
+- **Ở trang đầu hay cuối**: "Trước" hay "Sau" không phải link mà là `<span class="vui-page" data-step data-disabled aria-hidden="true">`, để giữ chỗ.
 
 ## React
 
@@ -46,7 +45,8 @@ import { Pagination } from '@/components/ui/pagination'
 ```
 
 - `page` được giữ trong khoảng 1 đến `total`; `total` dưới 1 thì không hiện gì.
-- `render`: link của router cho mọi trang, như `render` ở các component khác: một hàm nhận `href`, `className`, `rel`, `data-step`, `aria-label`, `aria-current`, `children` (chuyển hết sang thẻ `<a>`), hoặc một phần tử. `labels` đổi chữ; ví dụ trên ghi đúng các giá trị mặc định, bỏ đi cũng được. Trong [`VuiProvider`](/react/#ngôn-ngữ) tiếng Anh, chữ mặc định là tiếng Anh.
+- `render`: dùng link của router cho mọi trang. Đưa vào một phần tử, hoặc một hàm nhận `href`, `className`, `rel`, `data-step`, `aria-label`, `aria-current`, `children` và chuyển hết sang thẻ `<a>`.
+- `labels`: đổi chữ; mặc định tiếng Việt, tiếng Anh trong [`VuiProvider`](/react/#ngôn-ngữ).
 
 Cài: `npx shadcn add @vui/pagination`. Xem [React](/react/).
 

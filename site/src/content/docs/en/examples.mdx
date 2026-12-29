@@ -3,13 +3,13 @@ title: "Starter projects"
 description: "Seven starter projects that run at once: Vite + React, Next.js, Vue, Svelte, Astro, plain HTML, an admin app. Copy one or open it in StackBlitz."
 ---
 
-Seven small projects that run at once, so you can try Vietnam UI in a minute. The first six show the same screen: a class sign-up form with a name field, a birthday with the lunar calendar, a fee written out in words, a primary button, a theme toggle and one lotus. The seventh is an [admin app](#admin).
+Seven small projects that run at once. The first six show the same class sign-up form: a birthday with the lunar calendar, a fee written out in words, a theme toggle and one lotus. The seventh is an [admin app](#admin).
 
-Copy one with the command below (you need [Bun](https://bun.sh)), or open it in the browser with StackBlitz. The source is in [`examples/`](https://github.com/homielab/vui/tree/main/examples) in the repository.
+Copy one with the command below (you need [Bun](https://bun.sh)), or open it in the browser with StackBlitz. Source: [`examples/`](https://github.com/homielab/vui/tree/main/examples).
 
 ## Vite + React
 
-React 19, Tailwind CSS v4 and components from the `@vui` registry. The component code is already in `src/components/ui/` for you to edit; add more with `bunx shadcn add @vui/<name>`.
+React 19, Tailwind CSS v4 and components from the `@vui` registry. The component code is in `src/components/ui/` for you to edit; add more with `bunx shadcn add @vui/<name>`.
 
 ```sh
 bunx degit homielab/vui/examples/vite-react my-app
@@ -22,7 +22,7 @@ bun run dev
 
 ## Next.js
 
-The App Router, fonts through `next/font`, and the theme script in `<head>`, so the page never flashes the wrong theme on load. The form is a client component; the rest renders on the server.
+The App Router, fonts through `next/font`, the no-flash script in `<head>`. The form is a client component; the rest renders on the server.
 
 ```sh
 bunx degit homielab/vui/examples/nextjs my-app
@@ -35,7 +35,7 @@ bun run dev
 
 ## Vue
 
-Vue 3 and Vite. The theme toggle, the amount field and the birthday field are three small components in `src/components/`; the amount in words and the lunar date come from `@homielab/vui`.
+Vue 3 and Vite. The theme toggle, the amount field and the birthday field are three small components in `src/components/`.
 
 ```sh
 bunx degit homielab/vui/examples/vue my-app
@@ -61,7 +61,7 @@ bun run dev
 
 ## Astro
 
-The page is static HTML with a few short scripts for the theme toggle, the amount field and the lunar date. No React integration needed.
+Static HTML with a few short scripts, no React integration needed.
 
 ```sh
 bunx degit homielab/vui/examples/astro my-app
@@ -74,7 +74,7 @@ bun run dev
 
 ## Plain HTML
 
-One `index.html`, no framework: `vui.css` comes from a CDN, with a few lines of script for the theme toggle and the amount field. The birthday uses the browser's `<input type="date">`, because the lunar calendar needs the React component.
+One `index.html`, with `vui.css` from a CDN. The birthday uses the browser's `<input type="date">`, because the lunar calendar needs React.
 
 ```sh
 bunx degit homielab/vui/examples/html my-app
@@ -87,7 +87,9 @@ bun run dev
 
 ## Admin
 
-The admin app of a shop on [`@homielab/vui-admin`](/en/admin/), Vite and TanStack Router: sign-in, an overview with figures and a chart, a list of orders with pages, a form that asks before it saves, settings, and a quick search on Ctrl+K. In Vietnamese and English. The server is a pretend one inside the browser, so any name and password sign you in.
+The admin app of a shop on [`@homielab/vui-admin`](/en/admin/), Vite and TanStack Router, in Vietnamese and English. It has sign-in, an overview with a chart, a list of orders, an edit form that asks before it saves, settings and a quick search.
+
+The server is a pretend one inside the browser: any name and password sign you in. To use a real server, delete `src/fake-api.ts` and its import in `src/main.tsx`.
 
 ```sh
 bunx degit homielab/vui/examples/admin my-app
@@ -100,10 +102,8 @@ bun run dev
 
 ## Real apps
 
-Two live apps with interfaces built on Vietnam UI:
-
-- [Gia Phả OS](https://giapha-os.homielab.com): keeps a family's genealogy and shows it as a tree. [Open source](https://github.com/homielab/giapha-os), written in Next.js.
-- [Mate](https://mate.homielab.com): the lunar calendar, lucky hours, gold prices and exchange rates. Opens ready to use.
+- [Gia Phả OS](https://giapha-os.homielab.com): keeps a family's genealogy and shows it as a tree. Next.js, [open source](https://github.com/homielab/giapha-os).
+- [Mate](https://mate.homielab.com): the lunar calendar, lucky hours, gold prices and exchange rates.
 
 ## Next
 

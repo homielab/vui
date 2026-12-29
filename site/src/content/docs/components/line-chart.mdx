@@ -9,7 +9,7 @@ import ReactDemo from '../../../components/ReactDemo.astro'
 import LineChartDemo from '../../../demos/line-chart.tsx'
 import { temperaturesChart, visitorsChart } from '../../../chart-examples.tsx'
 
-Cho thấy một con số lên xuống theo thời gian. Mỗi đường có kiểu nét riêng và tên ghi ngay ở cuối, nên không phải dò chú giải.
+Cho thấy một con số lên xuống theo thời gian. Mỗi đường có kiểu nét riêng và tên ghi ngay ở cuối.
 
 <ReactDemo name="line-chart">
   <LineChartDemo client:visible />
@@ -25,16 +25,17 @@ Tô vùng (`area`) cho một chuỗi; tuần thiếu số liệu thì đường 
 
 ## Hướng dẫn
 
-- Từ một đến bốn chuỗi. Nhiều hơn thì các đường rối vào nhau: tách biểu đồ, hoặc chỉ vẽ những chuỗi cần so.
-- Tên ghi ở cuối đường khi còn chỗ; hẹp quá hoặc tên dài thì chuyển thành chú giải ở trên, kèm đúng kiểu nét.
-- Trục không bắt đầu từ 0 để thấy được thay đổi nhỏ. `fromZero` khi độ lớn mới là điều cần nói; `area` luôn từ 0.
-- Tô vùng hợp với một chuỗi. Các vùng tô đè lên nhau nên nhiều chuỗi thì để đường trơn.
-- Thiếu số liệu thì truyền `null`: đường ngắt ở đó, không nối liền cho đẹp.
-- Rê chuột vào biểu đồ thấy vạch dọc và số của thời điểm ấy; ai không dùng chuột có bảng số liệu.
-- Hai đại lượng khác đơn vị thì vẽ hai biểu đồ, không dùng hai trục.
-- Biểu đồ là `<figure class="vui-chart">`: tên trong `<figcaption>`, hình là một SVG `role="img"` lấy tên từ đó, rồi bảng số liệu. Bảng chỉ dành cho trình đọc màn hình (`vui-sr-only`); `showTable` hiện nó cho mọi người.
-- Tên nói rõ đo gì, ở đâu, khi nào. Có điều muốn người đọc thấy thì viết ra trong `summary`; không viết thì component tự tóm tắt cho trình đọc màn hình.
-- Bản HTML là SVG tĩnh, chép được: màu theo `data-color` (`1` đến `8`, `seq-1` đến `seq-5`), chữ giữ cỡ khi SVG hiện đúng bề rộng của nó. Bản React đo chỗ đứng rồi vẽ lại cho vừa.
+- **Số chuỗi**: từ một đến bốn. Nhiều hơn thì tách biểu đồ, hoặc chỉ vẽ những chuỗi cần so.
+- **Tên đường**: ghi ở cuối đường; hẹp quá hoặc tên dài thì tự chuyển thành chú giải ở trên.
+- **Trục**: không bắt đầu từ 0, để thấy được thay đổi nhỏ. Dùng `fromZero` khi độ lớn mới là điều cần nói.
+- **Tô vùng** (`area`): cho một chuỗi, vì các vùng đè lên nhau. Trục khi đó luôn từ 0.
+- **Thiếu số liệu**: truyền `null`, đường ngắt ở đó.
+- **Hai đại lượng khác đơn vị**: vẽ hai biểu đồ, không dùng hai trục.
+- **Tên biểu đồ**: nói rõ đo gì, ở đâu, khi nào.
+- **Tóm tắt**: có điều muốn người đọc thấy thì viết trong `summary`. Không viết thì component tự tóm tắt cho trình đọc màn hình.
+- **Đọc số**: rê chuột vào biểu đồ thấy số của thời điểm ấy. Bảng số liệu dành cho trình đọc màn hình; `showTable` hiện nó cho mọi người.
+- **Cấu trúc HTML**: `<figure class="vui-chart">` gồm tên trong `<figcaption>`, một SVG `role="img"` lấy tên từ đó, rồi bảng số liệu (`vui-sr-only`).
+- **Bản HTML** là SVG tĩnh, chép được, màu theo `data-color` (`1` đến `8`, `seq-1` đến `seq-5`). Bản React tự vẽ lại cho vừa chỗ đứng.
 
 ## React
 

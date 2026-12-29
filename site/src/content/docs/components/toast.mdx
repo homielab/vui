@@ -15,13 +15,12 @@ Thông báo ngắn, hiện rồi tự ẩn, sau một hành động.
 
 ## Hướng dẫn
 
-- Phản hồi cho việc người dùng vừa làm: đã lưu, đã xoá, đã gửi. Thông tin quan trọng phải ở lại thì dùng Alert.
-- Tự ẩn sau 5 giây; có nút hành động (Hoàn tác) thì 10 giây. Dừng lại khi rê chuột hoặc focus.
-- Tối đa một hành động. Nút đóng luôn có.
-- Góc dưới cuối dòng trên màn hình rộng (phải dưới, trái dưới khi viết từ phải sang trái), giữa dưới trên điện thoại. Vuốt về phía cuối dòng để đóng (React tự theo `<html dir>`; `dir` trên `Toaster` để ghi đè).
-- Không dùng React: vùng `<div class="vui-toaster" role="status">` phải có sẵn trên trang từ đầu, rồi chèn `.vui-toast` vào đó; toast chèn kèm vùng của nó thì không được đọc.
-- Bàn phím: F6 nhảy tới vùng thông báo.
-- Hình dáng: góc bo đều (`--vui-radius-md`); sắc thái ở viền đầu dòng.
+- **Khi nào dùng**: phản hồi cho việc người dùng vừa làm: đã lưu, đã xoá, đã gửi. Thông tin phải ở lại thì dùng Alert.
+- **Thời gian**: tự ẩn sau 5 giây, có nút hành động (Hoàn tác) thì 10 giây. Dừng đếm khi rê chuột hoặc focus.
+- **Nút**: tối đa một hành động, luôn có nút đóng.
+- **Vị trí**: góc dưới cuối dòng trên màn hình rộng, giữa dưới trên điện thoại. Vuốt về phía cuối dòng để đóng.
+- **Bàn phím**: F6 nhảy tới vùng thông báo.
+- **Không dùng React**: đặt sẵn vùng `<div class="vui-toaster" role="status">` trên trang, rồi chèn `.vui-toast` vào đó. Chèn toast kèm vùng của nó thì trình đọc màn hình không đọc.
 
 ## React
 
@@ -44,9 +43,9 @@ toast({
 })
 ```
 
-- Nhãn mặc định là tiếng Việt, tiếng Anh trong [`VuiProvider`](/react/#ngôn-ngữ): `closeLabel` (mặc định "Đóng") là tên nút đóng, `label` (mặc định "Vùng thông báo (F6)") là tên vùng.
-- `limit` (mặc định 3) là số toast hiện cùng lúc; `className` gắn vào vùng chứa. `duration` từng toast: mặc định 5 giây, có nút hành động thì 10 giây.
-- Màu tone đi kèm style của toast: trang không dùng Alert vẫn có màu.
+- `duration` đổi thời gian hiện của từng toast (mili giây), `limit` đổi số toast hiện cùng lúc (mặc định 3).
+- `dir`: hướng vuốt, mặc định theo `<html dir>`.
+- `closeLabel`, `label`: tên nút đóng và tên vùng, mặc định tiếng Việt, tiếng Anh trong [`VuiProvider`](/react/#ngôn-ngữ).
 
 Cài: `npx shadcn add @vui/toast`. Xem [React](/react/).
 

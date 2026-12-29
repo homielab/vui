@@ -6,7 +6,7 @@ description: "Thẻ xem trước nơi một link dẫn tới, hiện khi rê chu
 import Preview from '../../../components/Preview.astro'
 import PropsTable from '../../../components/PropsTable.astro'
 
-Preview card (thẻ xem trước) không có hiện vật riêng: nó là tấm của [Popover](/components/popover/). Rê chuột lên tên một người trong đoạn văn, thẻ cho xem nhanh người ấy là ai, khỏi mở trang. Thẻ chỉ nhắc lại điều trang kia đã có, nên người dùng trình đọc màn hình không mất gì khi đi thẳng theo link.
+Preview card (thẻ xem trước) không có hiện vật riêng: nó là tấm của [Popover](/components/popover/). Rê chuột hoặc focus bàn phím vào tên một người trong đoạn văn, thẻ cho xem nhanh người ấy là ai, khỏi mở trang.
 
 <Preview stack code={`<p style="margin:0;max-width:34rem">
   <span class="vui-preview-anchor">
@@ -29,11 +29,11 @@ for (const anchor of document.querySelectorAll('.vui-preview-anchor')) {
 
 ## Hướng dẫn
 
-- Chỉ đặt trong thẻ điều trang đích đã có (tên, năm sinh, quan hệ), không đặt nút hay link: trên điện thoại không rê chuột được, trình đọc màn hình không vào thẻ. Thông tin hay thao tác chỉ có ở đây: dùng [Popover](/components/popover/).
-- Chữ của link vẫn tự nói nó dẫn tới đâu; thẻ chỉ giúp đỡ phải mở trang.
-- Thẻ hiện sau khoảng nửa giây để lướt chuột qua không làm nó chớp; rê lên thẻ vẫn giữ nó, Esc ẩn nó (WCAG 1.4.13).
-- Thẻ: ảnh hoặc [Avatar](/components/avatar/) bên trái (`.vui-preview-card-media`), tên (`.vui-preview-card-title`), một hai dòng (`.vui-preview-card-text`); không có ảnh thì chữ chiếm hết bề ngang.
-- HTML thuần: bọc link và thẻ trong `.vui-preview-anchor`, thẻ mang `aria-hidden="true"`; đoạn script ngắn ở trên ẩn nó khi bấm Esc, như [Tooltip](/components/tooltip/).
+- **Nội dung**: chỉ đặt điều trang đích đã có (tên, năm sinh, quan hệ), không đặt nút hay link. Trên điện thoại không rê chuột được, và trình đọc màn hình không vào thẻ. Thông tin hay thao tác chỉ có ở đây thì dùng [Popover](/components/popover/).
+- **Chữ của link**: vẫn phải tự nói nó dẫn tới đâu.
+- **Hiện và ẩn**: hiện sau khoảng nửa giây, giữ nguyên khi rê lên thẻ, ẩn khi nhấn Esc (WCAG 1.4.13).
+- **Cấu trúc thẻ**: ảnh hoặc [Avatar](/components/avatar/) bên trái (`.vui-preview-card-media`, không bắt buộc), tên (`.vui-preview-card-title`), một hai dòng (`.vui-preview-card-text`).
+- **HTML thuần**: bọc link và thẻ trong `.vui-preview-anchor`, thẻ mang `aria-hidden="true"`. Cần đoạn script ngắn ở trên để Esc ẩn thẻ.
 
 ## React
 
@@ -51,8 +51,8 @@ import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from '@/component
 </PreviewCard>
 ```
 
-- Dựng trên PreviewCard của Base UI. `PreviewCardTrigger` là `<a class="vui-link">`; `delay` (600 ms) và `closeDelay` (300 ms) đặt trên nó; `render={<NextLink href=… />}` cho link của router.
-- `PreviewCardContent` nhận `side`, `align`, `sideOffset` (8), `alignOffset`, `collisionPadding`.
+- **`PreviewCardTrigger`**: là `<a class="vui-link">`, nhận `delay` (600 ms) và `closeDelay` (300 ms). Link của router đặt trong `render={<NextLink href=… />}`.
+- **`PreviewCardContent`**: nhận `side`, `align`, `sideOffset` (8), `alignOffset`, `collisionPadding`.
 
 Cài: `npx shadcn add @vui/preview-card`. Xem [React](/react/).
 

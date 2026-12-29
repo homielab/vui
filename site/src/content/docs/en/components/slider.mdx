@@ -25,13 +25,11 @@ A value along a range, when the feel matters more than the exact number.
 
 ## Guidelines
 
-- Always show the current value next to the label (`<output>`).
-- When the exact number matters (age, birth year), use Input.
-- `--vui-slider-fill` (0%–100%) paints the filled part in Chrome and Safari; Firefox fills by itself. Plain HTML needs the short script above to update it and the `<output>`; the React component does it.
-- An `<output>` tied to a slider that has `aria-valuetext` takes `aria-live="off"`, so the value is not read twice while dragging.
-- `aria-valuetext` when the value has a unit ("110%"), so screen readers say what is shown.
-- Keyboard: arrows move by `step`, Home/End go to the ends.
-- The thumb is a small block with even corners, easy to see and to grab.
+- **When to use**: adjusting by feel. When the exact number matters (age, birth year), use Input.
+- **Current value**: always show it next to the label (`<output>`).
+- **Plain HTML**: needs the short script above to update the `<output>` and `--vui-slider-fill` (0%–100%, which paints the filled part in Chrome and Safari). React does it.
+- **Units**: when the value has a unit ("110%"), set `aria-valuetext` to the words shown. Then add `aria-live="off"` to the `<output>`, so the value is not read twice.
+- **Keyboard**: arrows move by `step`, Home/End go to the ends.
 
 ## React
 
@@ -41,7 +39,10 @@ import { Slider } from '@/components/ui/slider'
 <Slider label='Text size' min={80} max={150} defaultValue={110} format={(v) => `${v}%`} />
 ```
 
-`<input>` props (`name`, `disabled`, `ref`, `className`, `style`…) go straight to the slider; `fieldClassName` styles the wrapper. `onValueChange` gets the number, `onChange` the native event. `hint` and `error` as on Input. A form `reset` puts the slider back to `defaultValue`.
+- `<input>` props (`name`, `disabled`, `ref`, `className`, `style`…) go straight to the slider; `fieldClassName` styles the wrapper.
+- `onValueChange` gets the number, `onChange` the native event.
+- `hint` and `error` work as on Input.
+- A form `reset` puts the slider back to `defaultValue`.
 
 Install: `npx shadcn add @vui/slider`. See [React](/en/react/).
 

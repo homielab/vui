@@ -16,12 +16,11 @@ Sections that open and close: frequently asked questions, long settings.
 
 ## Guidelines
 
-- Native `<details>`/`<summary>`: keyboards, screen readers and find-in-page (Ctrl+F) all work, with no script.
-- Give items the same `name` and opening one closes the others.
-- Each title is a heading inside `<summary>` (`<summary><h3>…</h3></summary>`, at the level the page needs): screen reader users jump between questions with the heading key. Only text in the heading; no links or buttons inside `<summary>`.
-- Each title is a question or section name, clear enough that people know what is inside before opening it.
-- Don't hide what everyone needs in an accordion.
-- Shape: the focus ring of an item's title has small corners (`--vui-radius-sm`).
+- **No script**: native `<details>` / `<summary>` handle the keyboard, screen readers and find-in-page (Ctrl+F).
+- **One open at a time**: give the items the same `name`, and opening one closes the others.
+- **Item title**: put a heading inside `<summary>` (`<summary><h3>…</h3></summary>`, at the level the page needs), so screen reader users can jump between items. No links or buttons inside `<summary>`.
+- **Words**: a question or section name, clear enough to tell what is inside.
+- **What everyone needs**: don't hide it in an accordion.
 
 ## React
 
@@ -36,7 +35,8 @@ import { Accordion, AccordionItem } from '@/components/ui/accordion'
 </Accordion>
 ```
 
-- `AccordionItem`: the `title` sits in a level 3 heading; `headingLevel` (`2` to `6`) sets the level the page needs, `headingLevel={false}` leaves the heading out. `name`, `open` and other props go to the `<details>`.
+- `title` sits in a level 3 heading; `headingLevel` (`2` to `6`) changes the level, `headingLevel={false}` leaves the heading out.
+- `name`, `open` and other props go to the `<details>`.
 
 Install: `npx shadcn add @vui/accordion`. See [React](/en/react/).
 

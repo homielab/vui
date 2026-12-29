@@ -6,7 +6,7 @@ description: "Bảng lệnh mở bằng ⌘K / Ctrl+K: gõ vài chữ, không c�
 import Preview from '../../../components/Preview.astro'
 import PropsTable from '../../../components/PropsTable.astro'
 
-Command (bảng lệnh) không có hiện vật riêng: nó là một [Dialog](/components/dialog/) để trơn, không có hàng ngói vì mở nhiều lần trong ngày; góc đầu đao lấy từ [Mái đình](/origins/#mái-đình-thành-hình-dáng-component), ô tìm có thanh xà dày ở mép dưới như [Input](/components/input/), mỗi dòng là một dòng của [Dropdown menu](/components/dropdown-menu/). Người quen bàn phím mở nó bằng ⌘K (Mac) hoặc Ctrl+K, gõ vài chữ rồi Enter, khỏi tìm nút trong menu. Gõ không dấu vẫn ra: "ha noi" tìm thấy "Hà Nội".
+Mở bằng ⌘K (Mac) hoặc Ctrl+K, gõ vài chữ rồi Enter để chạy lệnh. Gõ không dấu vẫn ra: "ha noi" tìm thấy "Hà Nội". Command không có hiện vật riêng: nó là một [Dialog](/components/dialog/) mang góc đầu đao của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component), để trơn không có hàng ngói vì mở nhiều lần trong ngày.
 
 <Preview stack code={`<div class="vui-command-demo">
   <button class="vui-btn" data-variant="secondary" type="button">Mở bảng lệnh</button>
@@ -84,7 +84,7 @@ for (const demo of document.querySelectorAll('.vui-command-demo')) {
   for (const o of options) o.addEventListener('click', () => run(o))
 }`} />
 
-Trang này không mở bằng Ctrl+K vì phím đó đã mở ô tìm của trang docs. Trong app của bạn, thêm vào script trên:
+Trang này không gắn Ctrl+K vì phím đó đã mở ô tìm của trang docs. Trong app của bạn, thêm vào script trên:
 
 ```js
 addEventListener('keydown', (event) => {
@@ -98,12 +98,12 @@ addEventListener('keydown', (event) => {
 
 ## Hướng dẫn
 
-- Bàn phím theo mẫu combobox + listbox của APG: focus luôn ở ô tìm, ↓ ↑ chuyển dòng được tô (`aria-activedescendant`), Enter chạy dòng ấy, Esc đóng và focus về chỗ cũ. Dòng đầu được tô sẵn, nên gõ rồi Enter là chạy.
-- Lọc bỏ qua hoa thường và dấu tiếng Việt, đọc cả nhãn lẫn từ khoá thêm (`data-keywords` ở bản HTML, `keywords` ở React): "co do" ra "Chi họ ở Huế".
-- Bảng lệnh là lối tắt, không thay menu: mọi lệnh trong đó vẫn phải có nút hoặc mục menu ở đâu đó cho người dùng chuột hay màn hình cảm ứng. Có thêm một nút mở (như trên) để người không biết phím tắt cũng thấy.
-- Phím tắt in bên phải dòng (`.vui-menu-shortcut` với [Kbd](/components/kbd/)) chỉ để chỉ cho người dùng; tự gắn phím ấy trong app.
-- Tên nhóm ngắn (Gia phả, Tìm chi họ), mỗi nhóm vài dòng, lệnh viết bằng động từ: "Thêm người vào cây", không phải "Người mới".
-- Kết quả tải từ máy chủ: báo "Đang tải…" trong lúc chờ, "Không thấy lệnh nào" khi không có gì; cả hai được đọc lên.
+- **Bàn phím**: focus luôn ở ô tìm. ↓ ↑ chuyển dòng được tô (`aria-activedescendant`), Enter chạy dòng ấy, Esc đóng và trả focus về chỗ cũ. Dòng đầu được tô sẵn.
+- **Lọc**: bỏ qua hoa thường và dấu tiếng Việt, tìm cả trong từ khoá thêm (`data-keywords` ở HTML, `keywords` ở React): "co do" ra "Chi họ ở Huế".
+- **Không thay menu**: mọi lệnh vẫn phải có nút hoặc mục menu cho người dùng chuột và màn hình cảm ứng. Có một nút mở bảng lệnh cho người không biết phím tắt.
+- **Phím tắt ở cuối dòng**: `.vui-menu-shortcut` với [Kbd](/components/kbd/) chỉ để hiển thị; bạn tự gắn phím trong app.
+- **Chữ**: tên nhóm ngắn, mỗi nhóm vài dòng, lệnh bắt đầu bằng động từ: "Thêm người vào cây", không phải "Người mới".
+- **Tải từ máy chủ**: báo "Đang tải…" trong lúc chờ, "Không thấy lệnh nào" khi không có kết quả; cả hai phải được đọc lên.
 
 ## React
 
@@ -123,10 +123,12 @@ const lenh = [
 </Command>
 ```
 
-- Dựng trên Dialog và Autocomplete của Base UI; ⌘K / Ctrl+K mở và đóng (`hotkey='k'`, `hotkey={null}` để tắt). `open` / `defaultOpen` / `onOpenChange` để tự điều khiển.
-- `items`: mảng `{ value, label, group?, keywords?, shortcut?, icon?, disabled?, onSelect? }`. Nhóm theo `group`, giữ thứ tự xuất hiện. Chọn một dòng thì chạy `onSelect` của dòng, rồi `onSelect` của Command, rồi đóng; mở lại thì ô tìm trống.
-- Tải kết quả theo chữ gõ: `query` / `onQueryChange` cho chữ trong ô, `loading` khi đang chờ. `filter={(item, query) => …}` để tự lọc; mặc định là `matchCommand` (xuất kèm).
-- `placeholder`; `labels={{ title, input, empty, loading, hints }}` để đổi chữ, mặc định tiếng Việt, tiếng Anh trong [`VuiProvider`](/react/#ngôn-ngữ) (`hints: null` bỏ dòng gợi ý phím); `className` cho hộp.
+- `hotkey`: chữ đi cùng ⌘ / Ctrl để mở và đóng, mặc định `'k'`; `hotkey={null}` để tắt.
+- `items`: mảng `{ value, label, group?, keywords?, shortcut?, icon?, disabled?, onSelect? }`. Các nhóm theo thứ tự xuất hiện.
+- **Khi chọn**: chạy `onSelect` của dòng, rồi `onSelect` của Command, rồi đóng và xoá ô tìm.
+- **Tải theo chữ gõ**: `query` + `onQueryChange` cho chữ trong ô, `loading` khi đang chờ.
+- `filter={(item, query) => …}`: tự lọc; mặc định là `matchCommand` (xuất kèm).
+- `labels={{ title, input, empty, loading, hints }}`: đổi chữ; `hints: null` bỏ dòng gợi ý phím. Mặc định tiếng Việt, hoặc theo [`VuiProvider`](/react/#ngôn-ngữ).
 
 Cài: `npx shadcn add @vui/command`. Xem [React](/react/).
 

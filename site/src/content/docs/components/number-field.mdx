@@ -6,7 +6,7 @@ description: "Ô nhập số có nút giảm và nút tăng trong cùng một kh
 import Preview from '../../../components/Preview.astro'
 import PropsTable from '../../../components/PropsTable.astro'
 
-Number field không có hiện vật riêng: khung của nó là khung của [Input](/components/input/), thanh xà dày ở mép dưới lấy từ [Mái đình](/origins/#mái-đình-thành-hình-dáng-component); hai nút giảm / tăng nằm trong khung, ngăn với con số bằng một nét mảnh. Bên trong là `<input type="number">` thật, nên phím ↑ ↓ luôn đổi được số.
+Number field không có hiện vật riêng: khung là khung của [Input](/components/input/), thanh xà dày ở mép dưới lấy từ [Mái đình](/origins/#mái-đình-thành-hình-dáng-component). Hai nút giảm / tăng nằm trong khung, ngăn với con số bằng một nét mảnh.
 
 export const wire = `for (const field of document.querySelectorAll('.vui-number:not([data-wired])')) {
   field.dataset.wired = ''
@@ -40,7 +40,7 @@ export const wire = `for (const field of document.querySelectorAll('.vui-number:
 
 ### Bước nhảy, lỗi, tắt
 
-`step` là mỗi lần bấm đổi bao nhiêu. Tới `min` hoặc `max` thì nút tương ứng tắt.
+`step` là mức thay đổi mỗi lần bấm. Tới `min` hoặc `max` thì nút tương ứng tắt.
 
 <Preview stack script={wire} code={`<div class="vui-field">
   <label class="vui-label" for="dong-gop">Đóng góp quỹ họ (nghìn đồng)</label>
@@ -70,7 +70,7 @@ export const wire = `for (const field of document.querySelectorAll('.vui-number:
 
 ### Cỡ lớn
 
-`data-size="lg"` trên `.vui-number`: cao 48px, chữ 17px, hai nút rộng 48px, cho màn hình cảm ứng.
+Đặt `data-size="lg"` trên `.vui-number`: cao 48px, chữ 17px, hai nút rộng 48px, cho màn hình cảm ứng.
 
 <Preview stack script={wire} code={`<div class="vui-field" style="width:100%;max-width:320px">
   <label class="vui-label" for="so-nguoi-lg">Số người dự</label>
@@ -83,11 +83,14 @@ export const wire = `for (const field of document.querySelectorAll('.vui-number:
 
 ## Hướng dẫn
 
-- Dùng cho con số người ta chỉnh từng chút: số mâm, số người, số lượng. Số không đếm (số điện thoại, năm sinh, mã) dùng [Input](/components/input/) với `inputmode="numeric"`; chọn trong một khoảng mà không cần chính xác: [Slider](/components/slider/).
-- Hai nút để `hidden` trong HTML; script bỏ `hidden` khi chạy và khi đó mũi tên của trình duyệt ẩn đi. Không có script, ô vẫn là ô số của trình duyệt, không có nút chết.
-- Hai nút có `tabindex="-1"`: bàn phím chỉ dừng ở ô số, ↑ ↓ đổi theo `step`. Mỗi nút có `aria-label` nói rõ nó làm gì ("Thêm một mâm").
-- Luôn có nhãn nhìn thấy; đơn vị viết trong nhãn ("nghìn đồng"). Gợi ý và lỗi đặt như Input: `aria-describedby`, `aria-invalid="true"` trên ô, `data-invalid` trên `.vui-field`.
-- `<input type="number">` hiện số theo ngôn ngữ của trình duyệt và không có dấu ngăn nghìn. Cần `1.250.000` thì dùng component React.
+- **Khi nào dùng**: con số người ta chỉnh từng chút, như số mâm, số người, số lượng.
+- **Khi nào không**: số không đếm (số điện thoại, năm sinh, mã) dùng [Input](/components/input/) với `inputmode="numeric"`; chọn áng chừng trong một khoảng dùng [Slider](/components/slider/).
+- **Script**: để hai nút `hidden` trong HTML, script bỏ `hidden` khi chạy. Không có script, ô vẫn là ô số của trình duyệt.
+- **Bàn phím**: hai nút có `tabindex="-1"` nên Tab chỉ dừng ở ô số; ↑ ↓ đổi theo `step`.
+- **Tên nút**: mỗi nút có `aria-label` nói rõ nó làm gì ("Thêm một mâm").
+- **Nhãn**: luôn nhìn thấy, viết đơn vị trong nhãn ("nghìn đồng").
+- **Gợi ý và lỗi**: như Input, với `aria-describedby` và `aria-invalid="true"` trên ô, `data-invalid` trên `.vui-field`.
+- **Dấu ngăn nghìn**: `<input type="number">` không có. Cần `1.250.000` thì dùng component React.
 
 ## React
 
@@ -98,9 +101,11 @@ import { NumberField } from '@/components/ui/number-field'
 <NumberField label='Đóng góp quỹ họ' defaultValue={1250000} step={50000} min={0} format={{ style: 'currency', currency: 'VND' }} />
 ```
 
-- Dựng trên Number Field của Base UI: giữ nút để lặp, ↑ ↓ theo `step`, Shift + ↑ ↓ theo `largeStep` (10), Home / End tới `min` / `max`; không vượt được `min` / `max`.
-- Số hiện theo `locale`, mặc định `'vi-VN'` (`'en-US'` trong [`VuiProvider`](/react/#ngôn-ngữ) tiếng Anh): `1.250,5` (chấm ngăn nghìn, phẩy thập phân). `format` nhận tuỳ chọn của `Intl.NumberFormat` (tiền, phần trăm, đơn vị).
-- `size='lg'` cho ô 48px. `label`, `hint`, `error` như Input; `value` / `defaultValue` / `onValueChange(value)` (số, hoặc `null` khi ô trống); `labels={{ decrement, increment }}` để đổi tên hai nút (mặc định tiếng Việt, tiếng Anh trong [`VuiProvider`](/react/#ngôn-ngữ)); `className` cho ô, `fieldClassName` cho khung ngoài.
+- **Bàn phím**: ↑ ↓ theo `step`, Shift + ↑ ↓ theo `largeStep` (10), Home / End tới `min` / `max`. Giữ nút để lặp.
+- `locale`: mặc định `'vi-VN'`, hiện `1.250,5` (chấm ngăn nghìn, phẩy thập phân); trong [`VuiProvider`](/react/#ngôn-ngữ) tiếng Anh là `'en-US'`.
+- `format`: tuỳ chọn của `Intl.NumberFormat` (tiền, phần trăm, đơn vị).
+- `value` / `defaultValue` / `onValueChange(value)`: số, hoặc `null` khi ô trống. Giá trị không vượt được `min` / `max`.
+- `labels={{ decrement, increment }}`: tên hai nút, mặc định theo ngôn ngữ của `VuiProvider`.
 
 Cài: `npx shadcn add @vui/number-field`. Xem [React](/react/).
 

@@ -6,7 +6,7 @@ description: "The actions for one thing, opened on the thing itself: right click
 import Preview from '../../../../components/Preview.astro'
 import PropsTable from '../../../../components/PropsTable.astro'
 
-Context menu has no object of its own: the panel is the panel of [Dropdown menu](/en/components/dropdown-menu/). What differs is how it opens: there is no button, the menu opens on the thing to act on (a person in a family tree, a photo) right where the pointer is. While the menu is open, that thing has a lacquer-red ring, so it is clear what the actions act on.
+Context menu has no button: the menu opens on the thing to act on (a person in a family tree, a photo), right where the pointer is. While the menu is open, that thing has a cinnabar ring. The component has no artefact of its own: the panel is the panel of [Dropdown menu](/en/components/dropdown-menu/).
 
 HTML has no context menu of its own, so the plain HTML version is a `popover` menu and a short script that opens it at the pointer.
 
@@ -67,11 +67,11 @@ HTML has no context menu of its own, so the plain HTML version is a `popover` me
 
 ## Guidelines
 
-- A context menu is a shortcut: every action in it needs another way in (a "…" button opening a [Dropdown menu](/en/components/dropdown-menu/), a detail page). Few people know the long press on phones or the menu key on keyboards.
-- Only the actions for the thing pressed, the frequent ones first, deleting last after a separator, in fired brick, opening a [Dialog](/en/components/dialog/) to confirm.
-- Labels start with a verb: "Sửa thông tin" (edit details), "Thêm con" (add a child). Put the thing's name in the menu's name (`aria-label="Thao tác cho Vạn Văn Minh"`).
-- The area that opens the menu (`.vui-context-area`) must take focus (`tabindex="0"` unless it is a link or button) so the menu key / Shift+F10 can open it, with a hint joined by `aria-describedby`. A long press does not bring up the phone's text selection.
-- Plain HTML: the menu is a group of buttons in a `popover`, as in Dropdown menu; the script opens it at the pointer (`--vui-context-x`, `--vui-context-y`), ↓ ↑ move between buttons, Esc or a click outside closes it and focus goes back to the area. For the full WAI-ARIA menu pattern (typing to jump, submenus), use the React version.
+- **Only a shortcut**: every action in it needs another way in (a "…" button opening a [Dropdown menu](/en/components/dropdown-menu/), a detail page), because few people know the long press or the menu key.
+- **Content**: only the actions for the thing pressed, the frequent ones first. Deleting comes last, after a separator, in fired brick, and opens a [Dialog](/en/components/dialog/) to confirm.
+- **Labels**: start with a verb, such as "Sửa thông tin" (edit details), "Thêm con" (add a child). The menu's name says what it acts on (`aria-label="Thao tác cho Vạn Văn Minh"`).
+- **The area that opens the menu** (`.vui-context-area`): must take focus (`tabindex="0"` unless it is a link or button) so the menu key / Shift+F10 can open it, with a hint joined by `aria-describedby`.
+- **Keyboard in plain HTML**: ↓ ↑ move between buttons, Esc or a click outside closes it and focus goes back to the area. For typing to jump or submenus, use the React version.
 
 ## React
 
@@ -89,9 +89,9 @@ import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator,
 </ContextMenu>
 ```
 
-- Built on Base UI ContextMenu: right click, long press on touch screens; ↓ ↑ move through the menu, typing jumps to an item, Esc closes.
-- The items are Dropdown menu's items, renamed: `ContextMenuItem` (`icon`, `shortcut`, `tone`), `ContextMenuCheckboxItem`, `ContextMenuRadioGroup` + `ContextMenuRadioItem`, `ContextMenuGroup`, `ContextMenuLabel`, `ContextMenuSeparator`.
-- `ContextMenuTrigger` renders a `<div class="vui-context-area">`; `render` to use your own element.
+- **Interaction**: opens with a right click, or a long press on touch screens; ↓ ↑ move through the menu, typing jumps to an item, Esc closes.
+- **Items**, as in Dropdown menu: `ContextMenuItem` (`icon`, `shortcut`, `tone`), `ContextMenuCheckboxItem`, `ContextMenuRadioGroup` + `ContextMenuRadioItem`, `ContextMenuGroup`, `ContextMenuLabel`, `ContextMenuSeparator`.
+- `ContextMenuTrigger`: renders a `<div class="vui-context-area">`; `render` to use your own element.
 
 Install: `npx shadcn add @vui/context-menu`. See [React](/en/react/).
 

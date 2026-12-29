@@ -28,12 +28,11 @@ for (const anchor of document.querySelectorAll('.vui-tooltip-anchor')) {
 
 ## Hướng dẫn
 
-- Vài chữ. Không đặt thông tin quan trọng hay nút bấm trong tooltip: trên điện thoại không rê chuột được.
-- Tooltip gọi tên nút icon: nút trỏ tới nó bằng `aria-labelledby`, nên tên đọc lên đúng là chữ đang hiện. Dùng `aria-label` thì phải cùng chữ với tooltip.
-- Tooltip thêm thông tin (phím tắt): nối bằng `aria-describedby`.
-- HTML thuần: bọc nút và tooltip trong `.vui-tooltip-anchor`; tooltip hiện phía trên khi rê chuột hoặc focus bàn phím, rê lên tooltip vẫn giữ nó. Đoạn script ngắn ở trên ẩn nó khi bấm Esc.
-- Màu đảo (nền chữ, chữ nền) để tách khỏi nội dung, đạt tương phản như chữ thân.
-- Hình dáng: góc bo nhỏ (`--vui-radius-sm`).
+- **Nội dung**: vài chữ. Không đặt thông tin quan trọng hay nút bấm, vì trên điện thoại không rê chuột được.
+- **Gọi tên nút icon**: nút trỏ tới tooltip bằng `aria-labelledby`. Nếu dùng `aria-label`, viết cùng chữ với tooltip.
+- **Thêm thông tin**, như phím tắt: nối bằng `aria-describedby`.
+- **HTML thuần**: bọc nút và tooltip trong `.vui-tooltip-anchor`. Cần đoạn script ngắn ở trên để Esc ẩn tooltip.
+- **Hiện**: phía trên nút, khi rê chuột hoặc focus bàn phím. Rê lên tooltip vẫn giữ nó.
 
 ## React
 
@@ -47,8 +46,8 @@ import { Tooltip, TooltipProvider } from '@/components/ui/tooltip'
 </TooltipProvider>
 ```
 
-- `TooltipProvider` không bắt buộc: bọc một nhóm (thanh công cụ) thì rê từ tooltip này sang tooltip khác hiện ngay; `delay` và `closeDelay` chỉnh thời gian cho cả nhóm.
-- `delayDuration` cho từng tooltip (mặc định 600 ms); `className`, `ref`, `side`, `align`… tới chính tooltip. Hiện khi focus bàn phím, ẩn khi Esc.
+- **`TooltipProvider`**: không bắt buộc. Bọc một nhóm, như thanh công cụ, thì rê từ tooltip này sang tooltip khác hiện ngay. `delay` và `closeDelay` chỉnh thời gian cho cả nhóm.
+- **`delayDuration`**: thời gian chờ của từng tooltip, mặc định 600 ms.
 
 Cài: `npx shadcn add @vui/tooltip`. Xem [React](/react/).
 

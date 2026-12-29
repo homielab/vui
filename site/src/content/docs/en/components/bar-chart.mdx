@@ -27,14 +27,14 @@ Long names go horizontal, with the value at the end of each bar:
 
 ## Guidelines
 
-- Many items or long names: `orientation='horizontal'`. Upright, long names break between words; when it is too narrow only every second or third is written, and the data table still has them all.
-- Sort in an order that means something: keep time as it is, put the rest from largest to smallest.
-- In a group each series has its own colour and its own shape at the end of the bar, the same as in the legend, so it reads without telling colours apart. Past four series, split it into several charts.
-- Negative values go to the other side of the zero line. A `null` leaves its place empty.
-- `showValues` writes the number on each bar, good for a few bars; a number that does not fit is left out.
-- A chart is a `<figure class="vui-chart">`: the name in the `<figcaption>`, one SVG with `role="img"` named by it, then the data table. The table is for screen readers (`vui-sr-only`); `showTable` shows it to everyone.
-- The name says what is measured, where and when. If there is something to notice, write it in `summary`; without one the component makes a summary for screen readers.
-- The HTML version is a static SVG you can copy: colours come from `data-color` (`1` to `8`, `seq-1` to `seq-5`), and text keeps its size while the SVG shows at its own width. The React version measures its place and redraws to fit.
+- **Direction**: for many items or long names use `orientation='horizontal'`. With upright bars, long names wrap; when it is too narrow some names are skipped, and the data table still has them all.
+- **Order**: keep time as it is, put the rest from largest to smallest.
+- **Groups**: four series at most; split more into several charts. Each series has its own colour and its own shape at the end of the bar, so it reads without telling colours apart.
+- **Negative values** go to the other side of the zero line. A `null` leaves its place empty.
+- **Values on bars**: `showValues`, good for a few bars; a number that does not fit is left out.
+- **Name of the chart**: says what is measured, where and when. If there is something to notice, write it in `summary`; without one the component makes a summary for screen readers.
+- **Structure**: a `<figure class="vui-chart">` with the name in the `<figcaption>`, one SVG with `role="img"` named by it, then the data table. The table is for screen readers (`vui-sr-only`); `showTable` shows it to everyone.
+- **The HTML version** is a static SVG you can copy: colours come from `data-color` (`1` to `8`, `seq-1` to `seq-5`), and text keeps its size while the SVG shows at its own width. The React version redraws to fit its place.
 
 ## React
 
@@ -52,8 +52,8 @@ import { BarChart } from '@/components/ui/bar-chart'
 <BarChart orientation='horizontal' showValues title='Gifts by hamlet' format='vnd' labels={hamlets} series={[{ name: 'Gifts', values: amounts }]} />
 ```
 
-- `format`: `'number'` (default), `'vnd'` (đồng, shortened on the axis) or your own function. `formatTick` changes only the axis. Numbers are written the Vietnamese way (`1.234,5`) unless the app is wrapped in [`VuiProvider locale='en'`](/en/react/#language).
-- Colours follow the order of the series: `chart-1`, `chart-2`…; set `color` on a series to keep its colour while others are hidden. See [Chart colours](/en/chart-colors/).
+- `format`: `'number'` (default, `1.234,5`), `'vnd'` (`1.234.500 ₫`, shortened to `1,2 tr` on the axis) or your own function. `formatTick` changes only the axis. Under an English [`VuiProvider`](/en/react/#language) numbers are written the English way.
+- **Colours** follow the order of the series: `chart-1`, `chart-2`…; set `color` on a series to keep its colour while others are hidden. See [Chart colours](/en/chart-colors/).
 
 Install: `npx shadcn add @vui/bar-chart`. See [React](/en/react/).
 

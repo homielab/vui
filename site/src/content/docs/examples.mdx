@@ -3,13 +3,13 @@ title: "Dự án mẫu"
 description: "Bảy dự án mẫu chạy ngay: Vite + React, Next.js, Vue, Svelte, Astro, HTML thuần, trang quản trị. Chép về bằng một lệnh hoặc mở trong StackBlitz."
 ---
 
-Bảy dự án nhỏ chạy được ngay, để bạn thử Vietnam UI trong một phút. Sáu dự án đầu hiện cùng một màn hình: form đăng ký lớp học có ô họ tên, ngày sinh kèm lịch âm, học phí đọc thành chữ, một nút chính, nút đổi theme và một bông sen. Dự án thứ bảy là một [trang quản trị](#admin).
+Bảy dự án nhỏ chạy được ngay. Sáu dự án đầu hiện cùng một form đăng ký lớp học: ngày sinh kèm lịch âm, học phí đọc thành chữ, nút đổi theme và một bông sen. Dự án thứ bảy là một [trang quản trị](#admin).
 
-Chép về máy bằng lệnh bên dưới (cần [Bun](https://bun.sh)), hoặc mở thẳng trong trình duyệt bằng StackBlitz. Mã nguồn nằm ở [`examples/`](https://github.com/homielab/vui/tree/main/examples) trong repo.
+Chép về máy bằng lệnh bên dưới (cần [Bun](https://bun.sh)), hoặc mở trong trình duyệt bằng StackBlitz. Mã nguồn: [`examples/`](https://github.com/homielab/vui/tree/main/examples).
 
 ## Vite + React
 
-React 19, Tailwind CSS v4 và component lấy từ registry `@vui`. Mã component nằm sẵn trong `src/components/ui/`, bạn sửa được; thêm component khác bằng `bunx shadcn add @vui/<tên>`.
+React 19, Tailwind CSS v4 và component từ registry `@vui`. Mã component nằm trong `src/components/ui/` để bạn sửa; thêm component khác bằng `bunx shadcn add @vui/<tên>`.
 
 ```sh
 bunx degit homielab/vui/examples/vite-react my-app
@@ -22,7 +22,7 @@ bun run dev
 
 ## Next.js
 
-App Router, font qua `next/font`, và script đặt theme trong `<head>` nên trang không nháy sai theme khi tải. Form là một client component, phần còn lại render ở server.
+App Router, font qua `next/font`, script chống nháy trong `<head>`. Form là client component, phần còn lại render ở server.
 
 ```sh
 bunx degit homielab/vui/examples/nextjs my-app
@@ -35,7 +35,7 @@ bun run dev
 
 ## Vue
 
-Vue 3 và Vite. Nút đổi theme, ô tiền và ô ngày sinh là ba component nhỏ trong `src/components/`; đọc số tiền và lịch âm lấy từ `@homielab/vui`.
+Vue 3 và Vite. Nút đổi theme, ô tiền và ô ngày sinh là ba component nhỏ trong `src/components/`.
 
 ```sh
 bunx degit homielab/vui/examples/vue my-app
@@ -61,7 +61,7 @@ bun run dev
 
 ## Astro
 
-Trang là HTML tĩnh, chỉ có vài script ngắn cho nút đổi theme, ô tiền và ngày âm lịch. Không cần tích hợp React.
+HTML tĩnh với vài script ngắn, không cần tích hợp React.
 
 ```sh
 bunx degit homielab/vui/examples/astro my-app
@@ -74,7 +74,7 @@ bun run dev
 
 ## HTML thuần
 
-Một file `index.html`, không framework: `vui.css` nạp từ CDN, vài dòng script cho nút đổi theme và ô tiền. Ngày sinh dùng `<input type="date">` của trình duyệt, vì bảng lịch âm cần component React.
+Một file `index.html`, `vui.css` nạp từ CDN. Ngày sinh dùng `<input type="date">` của trình duyệt, vì bảng lịch âm cần React.
 
 ```sh
 bunx degit homielab/vui/examples/html my-app
@@ -87,7 +87,9 @@ bun run dev
 
 ## Admin
 
-Một trang quản trị cửa hàng dựng trên [`@homielab/vui-admin`](/admin/), Vite và TanStack Router: đăng nhập, tổng quan có số liệu và biểu đồ, danh sách đơn hàng có phân trang, form sửa hỏi lại trước khi lưu, trang cài đặt, tìm nhanh bằng Ctrl+K. Có tiếng Việt và tiếng Anh. Server là giả, chạy ngay trong trình duyệt, nên nhập tên và mật khẩu nào cũng vào được.
+Trang quản trị cửa hàng dựng trên [`@homielab/vui-admin`](/admin/), Vite và TanStack Router, có tiếng Việt và tiếng Anh. Gồm đăng nhập, tổng quan có biểu đồ, danh sách đơn hàng, form sửa có hỏi lại, trang cài đặt và tìm nhanh.
+
+Server là giả, chạy ngay trong trình duyệt: nhập tên và mật khẩu nào cũng vào được. Muốn nối server thật, xoá `src/fake-api.ts` và dòng import nó trong `src/main.tsx`.
 
 ```sh
 bunx degit homielab/vui/examples/admin my-app
@@ -100,10 +102,8 @@ bun run dev
 
 ## Ứng dụng thật
 
-Hai ứng dụng đang chạy, giao diện dựng bằng Vietnam UI:
-
-- [Gia Phả OS](https://giapha-os.homielab.com): lưu gia phả dòng họ và xem cây gia phả. [Mã nguồn mở](https://github.com/homielab/giapha-os), viết bằng Next.js.
-- [Mate](https://mate.homielab.com): lịch âm, giờ hoàng đạo, giá vàng và tỷ giá. Mở là dùng được ngay.
+- [Gia Phả OS](https://giapha-os.homielab.com): lưu gia phả dòng họ và xem cây gia phả. Next.js, [mã nguồn mở](https://github.com/homielab/giapha-os).
+- [Mate](https://mate.homielab.com): lịch âm, giờ hoàng đạo, giá vàng và tỷ giá.
 
 ## Tiếp theo
 

@@ -6,7 +6,7 @@ description: "Đặt Badge, Status hay Tag lên góc hoặc cạnh của một p
 import Preview from '../../../components/Preview.astro'
 import PropsTable from '../../../components/PropsTable.astro'
 
-Indicator không có hiện vật riêng: nó gắn một viên nhỏ của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component) (chấm, số, nhãn) lên mép một thứ khác, như đầu đao nhô ra ở góc mái. Viên ấy có viền bằng màu nền để tách khỏi thứ nó nằm trên, và để bấm xuyên qua.
+Indicator không có hiện vật riêng: nó gắn một viên nhỏ (chấm, số, nhãn) lên mép một thứ khác, như đầu đao nhô ra ở góc [Mái đình](/origins/#mái-đình-thành-hình-dáng-component). Viên ấy có viền bằng màu nền để tách khỏi thứ nó nằm trên.
 
 <Preview code={`<span class="vui-indicator">
   <button class="vui-btn" data-variant="secondary" type="button">Tin họ<span class="vui-sr-only">, 3 tin mới</span></button>
@@ -37,12 +37,12 @@ Indicator không có hiện vật riêng: nó gắn một viên nhỏ của [Má
 
 ## Hướng dẫn
 
-- Bọc cả hai trong `<span class="vui-indicator">`: phần tử chính trước, viên gắn (`vui-indicator-item` thêm vào Badge, Status hay Tag) sau, đúng thứ tự đọc.
-- `data-placement`: `top-start`, `top`, `top-end` (mặc định), `middle-start`, `middle-end`, `bottom-start`, `bottom`, `bottom-end`. `start` / `end` tự đổi bên khi trang viết từ phải sang trái.
-- Viên gắn không nhận chuột (`pointer-events: none`): bấm vào nó là bấm vào nút bên dưới.
-- Trên một nút hay link, đặt chữ của viên vào trong nút (`<span class="vui-sr-only">, 3 tin mới</span>`) và ẩn viên bằng `aria-hidden="true"`, để tên nút đủ nghĩa. Ở chỗ khác, cho viên chữ riêng bằng `vui-sr-only`.
-- Chỉ cần một Badge ở góc trên cuối thì `vui-badge-anchor` của [Badge](/components/badge/) là đủ; Indicator dùng khi cần vị trí khác hay gắn Status, Tag.
-- Viền quanh viên lấy màu `--vui-focus-gap`; đặt trên Card hay nền khác thì đặt biến này bằng màu nền ấy.
+- **Khi nào dùng**: cần vị trí khác góc trên cuối, hoặc gắn Status, Tag. Chỉ một Badge ở góc trên cuối thì `vui-badge-anchor` của [Badge](/components/badge/) là đủ.
+- **Cấu trúc**: `<span class="vui-indicator">` bọc phần tử chính trước, viên gắn sau. Viên gắn là Badge, Status hay Tag có thêm `vui-indicator-item`.
+- **Vị trí**: `data-placement` nhận `top-start`, `top`, `top-end` (mặc định), `middle-start`, `middle-end`, `bottom-start`, `bottom`, `bottom-end`. `start` / `end` tự đổi bên khi trang viết từ phải sang trái.
+- **Bấm xuyên qua**: viên gắn không nhận chuột; bấm vào nó là bấm vào nút bên dưới.
+- **Trên nút hay link**: đặt chữ của viên vào trong nút (`<span class="vui-sr-only">, 3 tin mới</span>`) và ẩn viên bằng `aria-hidden="true"`. Ở chỗ khác, cho viên chữ riêng bằng `vui-sr-only`.
+- **Màu viền**: trên Card hay nền khác, đặt `--vui-focus-gap` bằng màu nền ấy.
 
 ## React
 
@@ -58,8 +58,6 @@ import { Status } from '@/components/ui/status'
   <Avatar name='Nguyễn Văn An' />
 </Indicator>
 ```
-
-- `item`: phần tử gắn lên (được thêm `vui-indicator-item`), `placement` (mặc định `'top-end'`); các props khác vào `<span>` bọc ngoài.
 
 Cài: `npx shadcn add @vui/indicator`. Xem [React](/react/).
 

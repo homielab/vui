@@ -7,9 +7,9 @@ import { Tabs, TabItem } from '@astrojs/starlight/components'
 
 import ScriptedComponents from '../../components/ScriptedComponents.astro'
 
-Chỉ component React trong registry `@vui` cần React. Phần còn lại của Vietnam UI là CSS và JavaScript thuần, nên chạy như nhau trong Vue, Svelte, Astro hay framework bất kỳ: bạn viết HTML với class `vui-*`, mỗi trang component đều có đoạn HTML để chép.
+Vietnam UI là CSS và JavaScript thuần, nên dùng được với Vue, Svelte, Astro hay framework bất kỳ. Bạn viết HTML với class `vui-*`; trang nào của component cũng có đoạn HTML để chép. Chỉ `@homielab/vui-react` và registry `@vui` cần React.
 
-Muốn thử ngay thì lấy dự án mẫu [Vue](/examples/#vue), [Svelte](/examples/#svelte) hoặc [Astro](/examples/#astro).
+Dự án mẫu: [Vue](/examples/#vue), [Svelte](/examples/#svelte), [Astro](/examples/#astro).
 
 ## Cài đặt
 
@@ -56,11 +56,12 @@ import '@homielab/vui/patterns.css'
 </TabItem>
 </Tabs>
 
-Trang chỉ dùng vài component thì import từng file: xem [Chỉ lấy component cần dùng](/getting-started/#chỉ-lấy-component-cần-dùng). Dự án có Tailwind CSS: xem [Tailwind CSS](/tailwind/).
+- Chỉ dùng vài component: [import từng file](/getting-started/#chỉ-lấy-component-cần-dùng).
+- Dự án có Tailwind CSS: xem [Tailwind CSS](/tailwind/).
 
 ## Viết giao diện
 
-Class và thuộc tính `data-*` viết thẳng trong template, không cần component bọc ngoài:
+Viết class và thuộc tính `data-*` thẳng trong template:
 
 <Tabs syncKey="framework">
 <TabItem label="Vue">
@@ -108,7 +109,7 @@ const { saving = false } = Astro.props
 
 ## Đổi theme
 
-Đặt [script chống nháy](/theming/#nhớ-lựa-chọn-không-nháy) vào `<head>`, trước CSS. File cần sửa:
+Đặt [script chống nháy](/theming/#nhớ-lựa-chọn-không-nháy) vào `<head>`, trước CSS:
 
 | Dự án | Đặt script ở |
 |---|---|
@@ -117,7 +118,7 @@ const { saving = false } = Astro.props
 | Nuxt | `app.head.script` trong `nuxt.config.ts`, dùng `innerHTML` |
 | Astro | `<script is:inline>` trong `<head>` của layout |
 
-Nút đổi theme chỉ cần đổi `data-theme` trên `<html>` và nhớ lựa chọn:
+Nút đổi theme đổi `data-theme` trên `<html>` và nhớ lựa chọn:
 
 <Tabs syncKey="framework">
 <TabItem label="Vue">
@@ -169,11 +170,11 @@ function toggle() {
 </TabItem>
 </Tabs>
 
-Mẫu đầy đủ có biểu tượng mặt trăng, mặt trời, tên nút đổi theo theme và tự theo hệ điều hành khi người dùng chưa chọn: xem `ThemeToggle` trong ba dự án mẫu.
+`ThemeToggle` trong ba dự án mẫu là bản đầy đủ: có biểu tượng, tên nút đổi theo theme, và theo hệ điều hành khi người dùng chưa chọn.
 
 ## Hàm JavaScript
 
-Lịch âm, đọc số tiền, tên người Việt và các hàm khác không cần React, import thẳng trong component. Danh sách ở [Hàm tiện ích không cần React](/getting-started/#hàm-tiện-ích-không-cần-react).
+Lịch âm, đọc số tiền, tên người Việt và [các hàm khác](/getting-started/#hàm-tiện-ích-không-cần-react) import thẳng trong component:
 
 <Tabs syncKey="framework">
 <TabItem label="Vue">
@@ -230,10 +231,12 @@ const lunar = toLunar({ year: 2027, month: 2, day: 6 })
 
 ## Component cần script
 
-Phần lớn component chỉ là HTML và CSS. Dialog, Drawer, Popover và DropdownMenu dùng `<dialog>` và `popover` có sẵn của trình duyệt nên cũng không cần script. Những component sau cần một đoạn script ngắn; đoạn đó in ngay dưới ví dụ HTML ở trang của từng component:
+Phần lớn component chỉ là HTML và CSS, kể cả Dialog, Drawer, Popover và DropdownMenu. Những component sau cần một script ngắn, in ngay dưới ví dụ HTML ở trang của từng component:
 
 <ScriptedComponents />
 
-Script tìm phần tử bằng `document.querySelectorAll`, nên phải chạy sau khi phần tử đã có trên trang: trong `onMounted` (Vue), `onMount` (Svelte) hoặc thẻ `<script>` của component (Astro). Phần tử hiện ra sau đó, như trong `v-if` hay `{#if}`, thì chạy script khi nó hiện ra. Script gắn sự kiện vào `document` hay `window` thì gỡ khi component bị huỷ.
+- **Khi nào chạy**: sau khi phần tử đã có trên trang, tức là trong `onMounted` (Vue), `onMount` (Svelte) hoặc thẻ `<script>` của component (Astro).
+- **Phần tử hiện ra sau**, như trong `v-if` hay `{#if}`: chạy script khi nó hiện ra.
+- **Dọn dẹp**: script gắn sự kiện vào `document` hay `window` thì gỡ khi component bị huỷ.
 
-Trong Astro, nếu cần đúng component React của `@vui`, thêm tích hợp `@astrojs/react` rồi làm theo trang [React](/react/).
+Muốn dùng component React của `@vui` trong Astro, thêm tích hợp `@astrojs/react` rồi làm theo trang [React](/react/).

@@ -6,7 +6,7 @@ description: "Danh sách link dọc làm sidebar: nhóm có tiêu đề, mục c
 import Preview from '../../../components/Preview.astro'
 import PropsTable from '../../../components/PropsTable.astro'
 
-Song cửa đình làng hay chạm **hoa thị**: bông hoa bốn cánh lặp lại trong khung gỗ. Vietnam UI đã dùng nó để đánh dấu radio được chọn; ở menu, hoa thị nhỏ cuối dòng đánh dấu trang đang mở, cùng nền đỏ son nhạt và chữ đậm. Phần còn lại của menu yên lặng: không viền, không bóng, chỉ nền nhạt khi rê chuột. Nguồn gốc hình dáng: [Mái đình thành hình dáng component](/origins/#mái-đình-thành-hình-dáng-component).
+Song cửa đình làng hay chạm **hoa thị**: bông hoa bốn cánh lặp lại trong khung gỗ. Trong menu, một hoa thị nhỏ ở cuối dòng đánh dấu trang đang mở, cùng nền đỏ son nhạt và chữ đậm. Nguồn gốc hình dáng: [Mái đình thành hình dáng component](/origins/#mái-đình-thành-hình-dáng-component).
 
 <Preview code={`<nav class="vui-nav-menu" aria-label="Gia phả họ Vạn" style="max-width:260px">
   <ul>
@@ -54,14 +54,13 @@ Bản chỉ có icon, cho sidebar thu hẹp (`data-collapsed`):
 
 ## Hướng dẫn
 
-- Là `<nav aria-label>` chứa các `<ul>` link. Khác [Dropdown menu](/components/dropdown-menu/) (nút hành động trong popover): không dùng `role="menu"`, người dùng Tab qua từng link như mọi link khác.
-- Trang đang mở có `aria-current="page"` trên link: nền `primary-soft`, chữ đậm và hoa thị, không chỉ khác màu.
-- Nhóm có tiêu đề: `<p class="vui-nav-menu-title" id>` rồi `<ul aria-labelledby>` để trình đọc màn hình đọc tên nhóm.
-- Mục con thu mở dùng `<details class="vui-nav-menu-sub">`, `<summary class="vui-nav-menu-item">` là dòng mở; Enter và Space mở, đóng sẵn. Thêm `open` để mở sẵn nhóm chứa trang hiện tại.
-- Icon (`svg` hay `.vui-nav-menu-icon`) đứng trước nhãn `.vui-nav-menu-label`, có `aria-hidden="true"`.
-- `data-collapsed`: chỉ còn icon, nhãn và tiêu đề vẫn được đọc lên. Mục không có icon (thường là mục con) hiện chữ cái đầu của nhãn; trang đang mở có thêm khung đỏ son. Người dùng chuột không thấy nhãn: đặt `title` bằng nhãn trên từng mục (React tự đặt), hoặc kèm [Tooltip](/components/tooltip/).
-- Trên điện thoại, đặt menu vào [Drawer](/components/drawer/) mà [Navbar](/components/navbar/) mở.
-- Hình dáng: mục có góc bo `--vui-radius-sm`; chế độ tương phản cao tô trang đang mở bằng màu Highlight của hệ thống.
+- **Cấu trúc**: `<nav aria-label>` chứa các `<ul>` link. Không dùng `role="menu"`; người dùng Tab qua từng link. Nút hành động trong popover thì dùng [Dropdown menu](/components/dropdown-menu/).
+- **Trang đang mở**: `aria-current="page"` trên link.
+- **Nhóm có tiêu đề**: `<p class="vui-nav-menu-title" id>` rồi `<ul aria-labelledby>`, để trình đọc màn hình đọc tên nhóm.
+- **Mục con**: `<details class="vui-nav-menu-sub">` với dòng mở là `<summary class="vui-nav-menu-item">`. Thêm `open` cho nhóm chứa trang hiện tại.
+- **Icon**: `svg` hoặc `.vui-nav-menu-icon` đứng trước nhãn `.vui-nav-menu-label`, có `aria-hidden="true"`.
+- **Chỉ có icon** (`data-collapsed`): nhãn và tiêu đề ẩn đi nhưng vẫn được đọc lên. Mục không có icon hiện chữ cái đầu của nhãn. Đặt `title` bằng nhãn trên từng mục cho người dùng chuột (React tự đặt), hoặc dùng [Tooltip](/components/tooltip/).
+- **Điện thoại**: đặt menu vào [Drawer](/components/drawer/) mà [Navbar](/components/navbar/) mở.
 
 ## React
 
@@ -82,10 +81,10 @@ import { NavMenu, NavMenuGroup, NavMenuItem, NavMenuSub } from '@/components/ui/
 </NavMenu>
 ```
 
-- `NavMenu`: `label` đặt tên vùng (mặc định "Mục lục", trong [`VuiProvider`](/react/#ngôn-ngữ) tiếng Anh là "Contents"), `collapsed` để chỉ còn icon (mục không icon hiện chữ cái đầu, nhãn thành `title`).
-- `NavMenuGroup`: một `<ul>`; `title` thêm tiêu đề đặt tên cho danh sách.
-- `NavMenuItem`: `render` nhận link của router, mặc định `<a>`; `current` đặt `aria-current="page"`; `icon` được ẩn khỏi trình đọc màn hình.
-- `NavMenuSub`: `<details>` với `label`, `icon`; `open` để mở sẵn.
+- `NavMenu`: `label` đặt tên vùng (mặc định "Mục lục", tiếng Anh trong [`VuiProvider`](/react/#ngôn-ngữ) là "Contents"); `collapsed` để chỉ còn icon.
+- `NavMenuGroup`: một `<ul>`; `title` thêm tiêu đề và đặt tên cho danh sách.
+- `NavMenuItem`: mặc định là `<a>`, link của router đặt trong `render`; `current` đánh dấu trang đang mở; `icon` được ẩn khỏi trình đọc màn hình.
+- `NavMenuSub`: mục con với `label`, `icon`; `open` để mở sẵn.
 
 Cài: `npx shadcn add @vui/nav-menu`. Xem [React](/react/).
 

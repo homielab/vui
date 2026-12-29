@@ -3,7 +3,13 @@ title: "Native apps and Figma"
 description: "Vietnam UI tokens for SwiftUI, Android (XML and Compose), React Native and Figma variables, in both themes, Men ngọc and Sơn mài."
 ---
 
-The tokens come in forms each platform reads, built together with the CSS from one source, `src/tokens/`: colours (semantic per theme, and the primitive hues), spacing, radius, font size. Names stay the CSS names without the prefix, in each platform's case: `--vui-color-bg-canvas` is `Color.vuiBgCanvas` in Swift, `@color/vui_bg_canvas` on Android, `colors.light.bgCanvas` in JavaScript.
+The colours, spacing, radius and font sizes of Vietnam UI come in forms each platform reads. Names stay the CSS names, without the prefix:
+
+| Where | The name of `--vui-color-bg-canvas` |
+| --- | --- |
+| Swift | `Color.vuiBgCanvas` |
+| Android XML | `@color/vui_bg_canvas` |
+| JavaScript | `colors.light.bgCanvas` |
 
 Install the package (`bun add @homielab/vui`) and copy the files from `node_modules/@homielab/vui/dist/`, or download the package from the releases page. Copy them again after each upgrade.
 
@@ -16,7 +22,7 @@ Install the package (`bun add @homielab/vui`) and copy the files from `node_modu
 | `tokens.js` + `tokens.d.ts` | React Native, JavaScript; with TypeScript types |
 | `figma/men-ngoc.tokens.json`, `figma/son-mai.tokens.json` | Figma variables, one mode per file |
 
-Not in these files: shadows, motion, the roof shapes and the motifs (they are CSS). Add the fonts (Vietnam UI Sans, Alegreya, JetBrains Mono) to the app the way each platform does.
+These files hold no shadows, motion, roof shapes or motifs. Add the fonts (Vietnam UI Sans, Alegreya, JetBrains Mono) to the app yourself.
 
 ## SwiftUI
 
@@ -36,7 +42,7 @@ struct GioCard: View {
 }
 ```
 
-The primitive hues are there too, the same in both themes: `Color.vuiSon600`, `Color.vuiNgoc100`…
+The primitive hues are the same in both themes: `Color.vuiSon600`, `Color.vuiNgoc100`…
 
 ## Android (XML)
 
@@ -70,7 +76,16 @@ fun GioCard() {
 }
 ```
 
-Primitive hues are in `VuiPalette.son600`… With `MaterialTheme`, map the Vietnam UI colours into its `ColorScheme` once: `primary = c.primaryDefault`, `onPrimary = c.primaryOn`, `background = c.bgCanvas`, `surface = c.bgRaised`, `onSurface = c.textDefault`.
+- **Primitive hues**: `VuiPalette.son600`…
+- **`MaterialTheme`**: map the Vietnam UI colours into its `ColorScheme` once:
+
+| `ColorScheme` | Vietnam UI |
+| --- | --- |
+| `primary` | `c.primaryDefault` |
+| `onPrimary` | `c.primaryOn` |
+| `background` | `c.bgCanvas` |
+| `surface` | `c.bgRaised` |
+| `onSurface` | `c.textDefault` |
 
 ## React Native and JavaScript
 
@@ -89,10 +104,15 @@ export function GioCard() {
 }
 ```
 
-Numbers are px (dp in React Native). The `VuiColorName` type lists the semantic colour names, so TypeScript catches a misspelt one.
+Numbers are px (dp in React Native). The `VuiColorName` type lists the semantic colour names.
 
 ## Figma
 
-Two files in the W3C DTCG format, the same variable names with different values: `men-ngoc.tokens.json` (light) and `son-mai.tokens.json` (dark). In Figma's Variables panel, make a collection with two modes, Men ngọc and Sơn mài, and import each file into its mode (Import). If your Figma has no import yet, use a plugin that imports DTCG. Colours become color variables; spacing, radius and font size become number variables, grouped by name: `color/bg/canvas`, `space/4`, `font/size/body`.
+Two files in the W3C DTCG format, with the same variable names: `men-ngoc.tokens.json` (light) and `son-mai.tokens.json` (dark).
 
-See [Tokens](/en/tokens/) for what each semantic colour is for.
+1. In the Variables panel, make a collection with two modes, Men ngọc and Sơn mài.
+2. Import each file into its mode (Import). If your Figma has no import yet, use a plugin that imports DTCG.
+
+Colours become color variables; spacing, radius and font size become number variables. They are grouped by name: `color/bg/canvas`, `space/4`, `font/size/body`.
+
+What each semantic colour is for: see [Tokens](/en/tokens/).

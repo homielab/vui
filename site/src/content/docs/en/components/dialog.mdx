@@ -29,7 +29,7 @@ Live, with the browser's own `<dialog>`:
 
 ## Alert dialog
 
-A delete or another step that cannot be undone asks with `role="alertdialog"`: screen readers announce it as an alert and read the description at once. A click outside does not close it and there is no corner button: the person picks an answer. Focus starts on the safe one.
+Use `role="alertdialog"` to ask before a delete or another step that cannot be undone. Screen readers announce it as an alert and read the description at once. A click outside does not close it and there is no corner button: the person must pick an answer.
 
 <Preview code={`<button class="vui-btn" data-variant="danger" type="button" onclick="this.nextElementSibling.showModal()">Delete the tree</button>
 <dialog class="vui-dialog" role="alertdialog" aria-labelledby="adlg-t" aria-describedby="adlg-d">
@@ -38,22 +38,21 @@ A delete or another step that cannot be undone asks with `role="alertdialog"`: s
   <form method="dialog" class="vui-dialog-actions"><button class="vui-btn" data-variant="secondary" autofocus>Keep the tree</button><button class="vui-btn" data-variant="danger" value="remove">Delete the tree</button></form>
 </dialog>`} />
 
-- Native `<dialog>`: `role="alertdialog"`, no `closedby` (only Esc and the buttons close it), `aria-describedby` is required, and `autofocus` on the safe button.
-- The safe answer comes first and takes focus, so Enter pressed out of habit keeps the data; Esc is the same answer.
-- Use it only for what cannot be undone. Where an undo is possible, do the action and offer the undo in a Toast.
+- **Native `<dialog>`**: set `role="alertdialog"` and `aria-describedby`, without `closedby`.
+- **Safe answer**: comes first and has `autofocus`, so Enter pressed out of habit keeps the data. Esc is the same answer.
+- **If it can be undone**, don't ask: do it and offer the undo in a Toast.
 
 ## Guidelines
 
-- Only when a decision is needed now (confirm a delete, a few short fields). Long or unhurried content: a page or a Drawer.
-- The title is a question or the task. Buttons say what they do ("Remove person"), never "OK".
-- The main action is last, on the right; on phones the buttons stack with the main one on top.
-- Focus moves in on open and back to the trigger on close. Esc and the close button always work.
-- A native `<dialog>` with `showModal()`: its name comes from `aria-labelledby` (the title), its description from `aria-describedby`; `closedby="any"` also closes it on a click on the backdrop (where a browser lacks it, Esc and the close button remain). The page behind does not scroll while it is open; it fades in and out.
-- Built from `role="dialog"` instead of `<dialog>`: add `aria-modal="true"`, keep focus inside and lock the page's scroll with a script. The static example above has no `aria-modal` because it sits in the middle of a docs page.
-- The close button comes last in the DOM: first focus lands on the content and the answer buttons; the corner button is a shortcut.
-- The React version (Base UI Dialog) uses the same classes. Popovers, menus and tooltips opened inside always sit above it (the `--vui-layer-*` tokens).
-- Shape: large eave corners (`--vui-mai-radius-lg`) and two rows of fish-scale tiles along the top edge, drawn like the band of a [Card](/en/components/card/); the top padding and the close button move down 24px (`--vui-dialog-tiles`) to keep the tiles clear of the text. In a long dialog the tiles scroll away with the title.
-- `role="alertdialog"` (React `AlertDialog`) stays plain, without tiles: decoration would soften the warning.
+- **When to use**: a decision is needed now, such as confirming a delete or filling in a few short fields. For long or unhurried content, use a page or a Drawer.
+- **Words**: the title is a question or the task. Buttons say what they do ("Remove person"), never "OK".
+- **Button order**: the main action is last, on the right; on narrow screens the buttons stack with the main one on top.
+- **Close button**: put it last in the DOM, so first focus lands on the content and the answer buttons.
+- **Focus**: moves in on open and back to the trigger on close. Esc and the close button always work.
+- **Native `<dialog>`**: open it with `showModal()`, name it with `aria-labelledby` (the title), describe it with `aria-describedby`. `closedby="any"` also closes it on a click on the backdrop; where a browser lacks it, Esc and the close button remain.
+- **Built from `role="dialog"`**: add `aria-modal="true"`, keep focus inside and lock the page's scroll with a script. With a native `<dialog>` and the React version, the page behind is locked for you.
+- **Layers**: popovers, menus and tooltips opened inside the React version always sit above it (the `--vui-layer-*` tokens).
+- **Shape**: large eave corners and two rows of fish-scale tiles along the top edge, like the band of a [Card](/en/components/card/). An alert dialog stays plain, because decoration would soften the warning.
 
 ## React
 
@@ -78,11 +77,11 @@ import { Dialog, DialogActions, DialogClose, DialogContent, DialogDescription, D
 </Dialog>
 ```
 
-- Always a `DialogTitle`; `DialogDescription` is optional.
-- `DialogTrigger` and `DialogClose` take your own button through `render`.
-- `closeLabel` renames the close button (default "Đóng", or "Close" under an English [`VuiProvider`](/en/react/#language)); `null` leaves it out. `DialogActions` takes any `<div>` props.
+- **Title**: always include a `DialogTitle`; `DialogDescription` is optional.
+- **Your own button**: pass it through `render` on `DialogTrigger` and `DialogClose`.
+- **Close button**: `closeLabel` renames it (default "Đóng", or "Close" under an English [`VuiProvider`](/en/react/#language)); `null` leaves it out.
 
-An alert dialog (Base UI AlertDialog) comes from the same file. It has no close button and a click outside does not close it; the first button in `AlertDialogActions` takes focus, so put the safe answer there:
+The alert dialog comes from the same file. The first button in `AlertDialogActions` takes focus, so put the safe answer there:
 
 ```tsx
 import { AlertDialog, AlertDialogActions, AlertDialogClose, AlertDialogContent, AlertDialogDescription, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/dialog'

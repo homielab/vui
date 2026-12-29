@@ -8,7 +8,7 @@ import PropsTable from '../../../../components/PropsTable.astro'
 import OriginPhoto from '../../../../components/OriginPhoto.astro'
 import { qrCode, VIETQR_MEMO_MAX, vietQRMemo, vietQRPayload } from '@/registry/vui/lib/vietqr'
 
-The stele below records the donations that built a temple in Mỹ Đình in 2008: a name and an amount on each line, carved in stone so the whole village can read who gave how much. Today a laminated sheet with a QR code sits next to the donation box of many communal houses and pagodas: visitors point their phone at it, and their banking app fills in the account, the amount and the message. A QR code is read by machines, not by people, so every well-made sheet repeats it in words underneath: which bank, which account number, whose name.
+The stele below records the donations that built a temple in Mỹ Đình in 2008: a name and an amount on each line, carved in stone so the whole village can read who gave how much. Today a laminated sheet with a QR code sits next to the donation box of many communal houses and pagodas, for visitors to scan with their banking app. People cannot read a QR code, so every well-made sheet repeats it in words underneath: which bank, which account number, whose name.
 
 <OriginPhoto
   src='/origins/bang-cong-duc.webp'
@@ -20,7 +20,9 @@ The stele below records the donations that built a temple in Mỹ Đình in 2008
   href='https://commons.wikimedia.org/wiki/File:Bia_c%C3%B4ng_%C4%91%E1%BB%A9c_mi%E1%BA%BFu_th%E1%BB%9D_%C4%90%E1%BB%A9c_Th%C3%A1nh_C%E1%BA%A3,_M%E1%BB%B9_%C4%90%C3%ACnh,_H%C3%A0_N%E1%BB%99i_005.JPG'
 />
 
-VietQR is that sheet: the code on top, rows of "label, value" below, with a dotted rule between rows like the lines of names on the stele. The code is made in the browser to NAPAS's VietQR standard (the EMVCo structure); no service is called and the account number goes nowhere. What is stylised: only the frame and the rows are vui's, with the upturned corners of the [communal house roof](/en/origins/#the-communal-house-roof-becomes-the-component-shape); the QR code itself is the standard, so vui does not redraw it, round it or put a logo in it, and it stays black on white in both themes so that any phone can scan it. The stele records money given; the code records money about to be sent.
+VietQR is that sheet: the code on top, rows of "label, value" below, with a dotted rule between rows like the lines of names on the stele. The code is made in the browser to NAPAS's VietQR standard; the account number goes nowhere.
+
+Only the frame and the rows are stylised, with the upturned corners of the [communal house roof](/en/origins/#the-communal-house-roof-becomes-the-component-shape). The QR code keeps to the standard: no rounding, no logo, always black on white in both themes. The stele records money given; the code records money about to be sent.
 
 export const transfer = { bin: '970415', account: 'CT1111', amount: 200000, memo: 'Ủng hộ đồng bào' }
 
@@ -117,13 +119,14 @@ Example account: the relief account of the Vietnam Fatherland Front, not an acco
 
 ## Guidelines
 
-- Always keep the rows under the code. Someone reading the page on the very phone that has their banking app cannot scan their own screen: they copy the account number. Screen reader users hear the code's `aria-label`, so it must name the bank, the account number, the amount and the message.
-- Show the account holder's name. It is not in the code: the banking app looks it up and shows it, and the sender compares it with the name on the page before confirming.
-- `bin` is the bank's 6-digit code assigned by the State Bank of Vietnam, for example Vietcombank `970436`, VietinBank `970415`, BIDV `970418`, Agribank `970405`, Techcombank `970407`, MB `970422`. vui ships no list of banks: take the code from your bank or from the NAPAS list.
-- The message in the code is plain letters without Vietnamese marks, 25 characters at most (the EMVCo standard's limit for this field; `VIETQR_MEMO_MAX`): "Ủng hộ đồng bào" becomes "Ung ho dong bao". The rows show that same plain text (`vietQRMemo`), so the page matches what the app shows. For reconciling payments, use a short reference: `DH1024`.
-- With an amount, the code is a one-time code for that payment; without one it is reusable (the sheet by the donation box) and the sender types the amount.
-- The code is always black on white, with a white margin of four modules around it. Do not recolour it, do not put a logo in the middle, and do not print it smaller than about 3 cm.
-- Scan it with your own banking app before you publish or print it: one wrong digit sends the money to another account.
+- **Rows under the code**: always keep them. Someone reading the page on the phone that has their banking app cannot scan their own screen; they need to copy the account number.
+- **Screen readers**: the code's `aria-label` must name the bank, the account number, the amount and the message.
+- **Account holder**: always show the name, so the sender can compare it with the one the banking app shows. It is not in the code.
+- **`bin`**: the bank's 6-digit code, for example Vietcombank `970436`, VietinBank `970415`, BIDV `970418`, Agribank `970405`, Techcombank `970407`, MB `970422`. vui ships no list of banks: take the code from your bank or from the NAPAS list.
+- **Message**: letters without Vietnamese marks, 25 characters at most (`VIETQR_MEMO_MAX`): "Ủng hộ đồng bào" becomes "Ung ho dong bao". The rows show the same plain text (`vietQRMemo`), so the page matches the app. For reconciling payments, use a short reference: `DH1024`.
+- **Amount**: with one, the code is for that single payment. Without one, it is reusable and the sender types the amount.
+- **Look of the code**: keep it black on white with a white margin of four modules. Do not recolour it, add a logo or print it smaller than about 3 cm.
+- **Test scan** with your own banking app before you publish or print: one wrong digit sends the money to another account.
 
 ## The payload and the QR code
 
@@ -141,8 +144,8 @@ const { size, path } = qrCode(payload)
 // <svg viewBox={`-4 -4 ${size + 8} ${size + 8}`}><path d={path} /></svg>
 ```
 
-- `vietQRPayload` throws a `RangeError` when `bin` is not 6 digits, the account is not 1–19 letters and digits, the amount is not a positive whole number, or the message without marks is longer than 25 characters (`VIETQR_MEMO_MAX`). `card: true` when `account` is a card number.
-- `qrCode(text)` draws any text (up to 412 UTF-8 bytes) as a QR code at error correction level M: `modules` is the grid of dark and light modules, `path` an SVG path with one unit per module. The white margin of four modules comes from the `viewBox`.
+- `vietQRPayload` throws a `RangeError` when `bin` is not 6 digits, the account is not 1–19 letters and digits, the amount is not a positive whole number, or the message without marks is longer than 25 characters. Set `card: true` when `account` is a card number.
+- `qrCode(text)` draws any text (up to 412 UTF-8 bytes) as a QR code at error correction level M: `modules` is the grid of dark and light modules, `path` an SVG path with one unit per module. Leave a white margin of four modules around it with the `viewBox`.
 
 ## React
 
@@ -160,11 +163,12 @@ import { VietQR } from '@/components/ui/vietqr'
 />
 ```
 
-- `amount` is in đồng; leave it out and the sender types it. `memo` takes Vietnamese text; the code and the row use it without marks.
-- `bankName` and `accountName` are only shown and read out, they are not in the code. Without `bankName` the bank row shows the BIN.
-- `details={false}` drops the rows when the page already states them elsewhere; the code's `aria-label` still reads them all.
-- `labels` changes the words of the rows and of the code's label, which are Vietnamese by default, English under [`VuiProvider`](/en/react/#language): `code`, `bank`, `account`, `accountName`, `amount`, `memo`, `invalid`.
-- Invalid data (BIN, account, amount, a message that is too long) does not break the page: the code's place shows `labels.invalid` (default "Không tạo được mã QR: thông tin chuyển khoản chưa đúng.") and the error goes to the console. Still check what the user typed before passing it in.
+- `amount`: in đồng; leave it out and the sender types it.
+- `memo`: takes Vietnamese text; the code and the row use it without marks.
+- `bankName`, `accountName`: only shown and read out, not in the code. Without `bankName` the bank row shows the BIN.
+- `details={false}`: drops the rows when the page already states them elsewhere; the code's `aria-label` still reads them all.
+- `labels`: changes the words of the rows and of the code's label: `code`, `bank`, `account`, `accountName`, `amount`, `memo`, `invalid`. Vietnamese by default, English under [`VuiProvider`](/en/react/#language).
+- **Invalid data**: the code's place shows `labels.invalid` (default "Không tạo được mã QR: thông tin chuyển khoản chưa đúng.") and the error goes to the console. Still check what the user typed before passing it in.
 
 Install: `npx shadcn add @vui/vietqr`. See [React](/en/react/).
 

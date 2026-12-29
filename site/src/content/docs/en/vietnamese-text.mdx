@@ -5,32 +5,32 @@ description: "How to design interfaces for Vietnamese text: stacked diacritics, 
 
 import Preview from '../../../components/Preview.astro'
 
-Vietnamese is written in the Latin alphabet, but almost every word carries diacritics, and one letter can carry two marks stacked on each other: â with an acute becomes ấ, ô with a dot below becomes ộ. Interfaces made for English tend to break in four places: clipped marks, cramped lines, fonts missing letters, and words split in the wrong place. This page goes through each one and how Vietnam UI handles it.
+Most Vietnamese words carry diacritics, and one letter can carry two marks stacked on each other: â with an acute becomes ấ, ô with a dot below becomes ộ. Interfaces made for English tend to break in four places: clipped marks, cramped lines, fonts missing letters, and words split in the wrong place.
 
 ## Stacked marks need room
 
-Vietnamese has six tones, five of them written as a mark. The tone mark sits above or below the vowel, even when the vowel already has a hat or a horn (ă, â, ê, ô, ơ, ư). In capitals, stacked marks such as Ấ, Ầ, Ẩ, Ẫ rise above the cap height, sometimes above the ascenders too; the dot below (Ậ, Ộ) hangs under the baseline.
+The tone mark sits above or below the vowel, even when the vowel already has a hat or a horn (ă, â, ê, ô, ơ, ư). In capitals, stacked marks such as Ấ, Ầ, Ẩ, Ẫ rise above the cap height; the dot below (Ậ, Ộ) hangs under the baseline.
 
-So `line-height: 1` with `overflow: hidden` cuts the marks off. On the top line Ễ loses its tilde and the hook on Ả is cut down to what looks like an acute, so "VIỄN CẢNH" (prospect) reads "VIÊN CÁNH". The line below has room:
+So `line-height: 1` with `overflow: hidden` cuts the marks off. On the top line "VIỄN CẢNH" (prospect) reads "VIÊN CÁNH". The line below has room:
 
 <Preview stack code={`<p style="margin:0;font-family:var(--vui-font-family-display);font-size:var(--vui-font-size-display);font-weight:700;line-height:1;overflow:hidden">VIỄN CẢNH</p>
 <p style="margin:0;font-family:var(--vui-font-family-display);font-size:var(--vui-font-size-display);font-weight:700;line-height:var(--vui-font-line-height-tight)">VIỄN CẢNH</p>`} />
 
-- Headings: a line height of 1.2 or more (`--vui-font-line-height-tight`).
-- Body text: 1.5 or more; Vietnam UI uses 1.6 (`normal`) and 1.7 (`relaxed`) for long reading. The dot below on one line and the stacked marks on the next need space so they don't touch.
-- Buttons and inputs: take their height from a size token (`--vui-size-control-md`), not from line height, and don't set `overflow: hidden` tight around the text.
-- Avoid whole sentences in capitals: capitals with stacked marks are tall, dense and harder to read than lower case.
+- **Headings**: a line height of 1.2 or more (`--vui-font-line-height-tight`).
+- **Body text**: 1.5 or more, so the dot below on one line doesn't touch the stacked marks on the next. Vietnam UI uses 1.6 (`normal`), and 1.7 (`relaxed`) for long reading.
+- **Buttons and inputs**: take their height from a size token (`--vui-size-control-md`), not from line height. Don't set `overflow: hidden` tight around the text.
+- **Capitals**: avoid whole sentences in capitals, because stacked marks make them dense and hard to read.
 
 ## Fonts must have every letter
 
-A font without Vietnamese still shows the text, but the browser takes the letters with marks from a fallback font. One word ends up in two typefaces: "Vi" in one, "ệ" in another. Before picking a font, type `Ặ Ễ Ở Ữ ặ ễ ở ữ Đ đ` in regular, bold and italic.
+When a font lacks Vietnamese, the browser takes the letters with marks from a fallback font, so one word ends up in two typefaces: "Vi" in one, "ệ" in another. Before picking a font, type `Ặ Ễ Ở Ữ ặ ễ ở ữ Đ đ` in regular, bold and italic.
 
 On Google Fonts and Fontsource, fonts that support Vietnamese have a `vietnamese` subset. Vietnam UI uses:
 
-- **Vietnam UI Sans** for interface text: based on Be Vietnam Pro, by Vietnamese designers, its stacked marks sit right even in capitals.
-- **Alegreya** for headings and **JetBrains Mono** for code: both have the `vietnamese` subset.
+- **[Vietnam UI Sans](/en/vietnam-ui-sans/)** for interface text, based on Be Vietnam Pro, by Vietnamese designers.
+- **Alegreya** for headings and **JetBrains Mono** for code, both with the `vietnamese` subset.
 
-Vietnam UI Sans is one file with every letter, so preload just that. In fonts from Google Fonts or Fontsource, the `vietnamese` subset is a file of its own, declared with `unicode-range`. A Vietnamese page almost always needs both the `latin` and the `vietnamese` file, so preload both, or the marks arrive later than the letters:
+Preload the font. Vietnam UI Sans is one file with every letter, so preload just that. Fonts from Google Fonts or Fontsource keep the `vietnamese` subset in its own file, declared with `unicode-range`; a Vietnamese page should preload both the `latin` and the `vietnamese` file, or the marks arrive later than the letters:
 
 ```css
 @font-face {
@@ -45,7 +45,7 @@ Vietnam UI Sans is one file with every letter, so preload just that. In fonts fr
 
 ## One letter, two encodings
 
-The letter "ế" can be stored as one character (NFC) or as three: e, a circumflex and an acute (NFD). Text copied from macOS file names or from some keyboards can be NFD. It looks the same, but search, comparison and length differ, and some fonts place NFD marks wrongly. Normalise to NFC when data comes in, and sort with Vietnamese rules:
+The letter "ế" can be stored as one character (NFC) or as three: e, a circumflex and an acute (NFD). Text copied from macOS file names or from some keyboards can be NFD. It looks the same, but search, comparison and length give different results. Normalise to NFC when data comes in, and sort with Vietnamese rules:
 
 ```js
 const name = input.value.normalize('NFC')
@@ -57,29 +57,29 @@ const plain = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd
 
 ## Line breaks and truncation
 
-- Vietnamese words are syllables separated by spaces, so the browser may break a line inside a word: "Việt" on one line, "Nam" on the next. For short names and important labels, use a no-break space (`Hà&nbsp;Nội`) or `white-space: nowrap`.
-- One-line truncation with `text-overflow: ellipsis` needs `overflow: hidden`: keep the line height at 1.4 or more, or add `padding-block`, or the marks are cut as in the example above. The same goes for `line-clamp` over several lines.
-- Don't size things to the English text: "Sign out" becomes "Đăng xuất", "Download" becomes "Tải xuống".
-- Set `<html lang="vi">`: screen readers then use a Vietnamese voice, and the browser applies the right rules for capitals and quotation marks.
+- **Line breaks**: the browser may break inside a word, with "Việt" on one line and "Nam" on the next. For short names and important labels, use a no-break space (`Hà&nbsp;Nội`) or `white-space: nowrap`.
+- **Truncation**: `text-overflow: ellipsis` and `line-clamp` need `overflow: hidden`, so keep the line height at 1.4 or more, or add `padding-block`, or the marks are cut.
+- **Widths**: don't fix them to the English text. "Sign out" becomes "Đăng xuất", "Download" becomes "Tải xuống".
+- **Language**: set `<html lang="vi">`, so screen readers use a Vietnamese voice and the browser applies the right rules for capitals and quotation marks.
 
 <Preview code={`<p lang="vi" style="margin:0;max-width:16rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;line-height:var(--vui-font-line-height-normal)">Ủy ban nhân dân phường Hoàn Kiếm, thành phố Hà Nội</p>`} />
 
 ## Search, sorting, dates and numbers
 
-Every Vietnamese app has to do the things below, and the habits brought over from English usually give a wrong result.
+Every Vietnamese app needs the things below, and habits brought over from English usually give a wrong result.
 
 | Task | The usual way | What comes out | Right |
 | --- | --- | --- | --- |
-| Remove marks for search | `normalize('NFD')`, then strip the marks | "Đà Nẵng" becomes "Đa Nang": typing "da nang" finds nothing, because đ is a letter of its own that Unicode does not decompose | `boDau('Đà Nẵng')` → "Da Nang" |
+| Remove marks for search | `normalize('NFD')`, then strip the marks | "Đà Nẵng" becomes "Đa Nang" and typing "da nang" finds nothing, because Unicode does not decompose đ | `boDau('Đà Nẵng')` → "Da Nang" |
 | Compare while filtering | `includes()` on the raw strings | "Huế" stored with combining marks does not match "Huế" stored precomposed | `timKhongDau('Thừa Thiên Huế', 'hue')` → `true` |
-| Sort a list of people | `sort()` on the full name | The class is ordered by family name: half of it sits under N (Nguyễn) | `soSanhTen`: by the given name, then the family name; "Lê Văn An" before "Bùi Thị Bình" |
+| Sort a list of people | `sort()` on the full name | Ordered by family name, with half the list under N (Nguyễn) | `soSanhTen`: by the given name, then the family name; "Lê Văn An" before "Bùi Thị Bình" |
 | Alphabetical order | the default `sort()` (by Unicode value) | "Ân" and "Đạt" fall to the end, after "Vũ" | `soSanhTen` uses the Vietnamese alphabet: a ă â, d đ, o ô ơ |
-| Initials for an avatar | The first letter of the first word | "Nguyễn Thị Minh Khai" gives "N", like millions of other Nguyễns | `chuDau(…)` → "K": Vietnamese people go by their given name |
+| Initials for an avatar | The first letter of the first word | "Nguyễn Thị Minh Khai" gives "N", like every other Nguyễn | `chuDau(…)` → "K": Vietnamese people go by their given name |
 | Dates | `toLocaleDateString()` | "12/21/2026" on a machine set to English | `dinhDangNgay(date)` → "21/12/2026" |
 | Numbers | `toLocaleString()` | "1,234,567.5": in Vietnam the comma marks the decimals | `dinhDangSo(1234567.5)` → "1.234.567,5" |
 | Form validation messages | The browser's default bubble | "Please fill out this field" on an English OS | `thongBaoLoi(el.validity, el)` → "Vui lòng điền ô này." |
 
-The functions live in one file with no dependency, `vi.ts`. Their names are Vietnamese, as the words they work on are:
+The functions live in one file with no dependency, `vi.ts`:
 
 ```sh
 npx shadcn add @vui/vi
@@ -107,15 +107,16 @@ tien(1234567) // "1.234.567 ₫"
 thongBaoLoi(input.validity, input) // "Vui lòng điền ô này."
 ```
 
-- **Initials come from the given name.** One letter: the first letter of the last word. Two letters: family name, then given name ("NK"). A one-word name gives one letter. [Avatar](/en/components/avatar/) uses this very function through its `name` prop.
-- **The given name is the last word.** True of nearly every Vietnamese name; a double given name ("Minh Khai") still files under "Khai", as a school register does.
-- `cachDay` counts calendar days: 11 pm yesterday stays "hôm qua" (yesterday) all of today. Its second argument is the moment to count from, so a test or a server can fix it. It answers in Vietnamese only, and an invalid date (`NaN`) gives an empty string.
-- `dinhDangNgay` reads the date in the machine's time zone; an amount in words is on [Currency input](/en/components/currency-input/).
-- `thongBaoLoi` turns any `ValidityState` flag into a Vietnamese sentence (or English with `lang: 'en'`); React form fields call it automatically — see [Error messages](/en/components/fieldset/#error-messages).
-- [Combobox](/en/components/combobox/), [Command](/en/components/command/), [Tree view](/en/components/tree/) and the [data table](/en/app-screens/) block filter and sort with these same functions.
+- **`tenGoi`**: takes the last word, the given name. A double given name ("Minh Khai") still counts as "Khai", as in a school register.
+- **`chuDau`**: one letter is the first letter of the given name; two letters are family name, then given name ("NK"). A one-word name gives one letter. [Avatar](/en/components/avatar/) uses this function through its `name` prop.
+- **`cachDay`**: counts calendar days, so 11 pm yesterday stays "hôm qua" (yesterday) all of today. Its second argument is the moment to count from, for tests or a server. It answers in Vietnamese only; an invalid date (`NaN`) gives an empty string.
+- **`dinhDangNgay`**: uses the machine's time zone.
+- **`tien`**: gives figures only. For an amount in words, see [Currency input](/en/components/currency-input/).
+- **`thongBaoLoi`**: turns any `ValidityState` flag into a Vietnamese sentence, or English with `lang: 'en'`. React form fields call it automatically; see [Error messages](/en/components/fieldset/#error-messages).
+- **Already in use**: [Combobox](/en/components/combobox/), [Command](/en/components/command/), [Tree view](/en/components/tree/) and the [data table](/en/app-screens/) block filter and sort with these functions.
 
 Try it as a tool: [Remove Vietnamese marks](/en/tools/remove-marks/) turns pasted text into plain text or slugs.
 
 ## In Vietnam UI
 
-The type scale, line heights and the three fonts are on [Typography](/en/typography/). Inputs and buttons take their height from size tokens; [Navbar](/en/components/navbar/) truncates a long name with an ellipsis inside a 40px line, so no mark is cut.
+The type scale, line heights and the three fonts are on [Typography](/en/typography/). The components already follow the rules above: inputs and buttons take their height from size tokens, and [Navbar](/en/components/navbar/) truncates a long name without cutting its marks.

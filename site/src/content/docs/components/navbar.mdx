@@ -6,9 +6,9 @@ description: "Thanh trên cùng của trang: tên, các link chính, nút tài k
 import Preview from '../../../components/Preview.astro'
 import PropsTable from '../../../components/PropsTable.astro'
 
-Mái là thứ nhìn thấy đầu tiên của ngôi đình và che cho mọi gian bên dưới. Navbar là mái của trang: ở trên cùng, giống nhau ở mọi trang con. Thanh không vẽ lại mái: nó là một dải phẳng, chỉ link của trang đang mở có một vạch đỏ son bên dưới, cùng dấu với tab đang chọn. Chuyện mái đình: [Mái đình thành hình dáng component](/origins/#mái-đình-thành-hình-dáng-component).
+Mái là thứ nhìn thấy đầu tiên của ngôi đình và che cho mọi gian bên dưới. Navbar là mái của trang: ở trên cùng, giống nhau ở mọi trang con. Phần cách điệu: thanh là một dải phẳng, không vẽ lại mái; link của trang đang mở có một vạch đỏ son bên dưới, cùng dấu với tab đang chọn. Chuyện mái đình: [Mái đình thành hình dáng component](/origins/#mái-đình-thành-hình-dáng-component).
 
-Thanh hẹp hơn 36rem thì các link chính ẩn đi và hiện nút menu; nút mở một [Drawer](/components/drawer/) chứa đúng các link đó. Bấm thử ở ví dụ dưới:
+Thanh hẹp hơn 36rem thì các link chính ẩn đi và hiện nút menu, mở một [Drawer](/components/drawer/) chứa đúng các link đó:
 
 <Preview code={`<header class="vui-navbar">
   <div class="vui-navbar-start">
@@ -106,7 +106,10 @@ Navbar ở trên, [Menu điều hướng](/components/nav-menu/) bên trái làm
 
 ## Tên dài
 
-Thanh hẹp mà tên dài thì tên co lại, cắt bằng "…" trên một dòng; các nút ở `.vui-navbar-end` giữ nguyên cỡ. Đặt tên đầy đủ vào `title` để rê chuột vẫn đọc được. Có logo thì bọc tên trong `<span>` sau logo: logo giữ cỡ, chỉ tên bị cắt.
+Tên dài tự co lại và cắt bằng "…" trên một dòng; các nút ở `.vui-navbar-end` giữ nguyên cỡ.
+
+- Đặt tên đầy đủ vào `title` để rê chuột vẫn đọc được.
+- Có logo thì bọc tên trong `<span>` sau logo, để chỉ tên bị cắt.
 
 <Preview code={`<div style="inline-size:330px;max-inline-size:100%;border:1px solid var(--vui-color-border-default);border-radius:var(--vui-mai-radius-lg);overflow:hidden">
 <header class="vui-navbar">
@@ -126,13 +129,18 @@ Thanh hẹp mà tên dài thì tên co lại, cắt bằng "…" trên một dò
 
 ## Hướng dẫn
 
-- Ba vùng: `.vui-navbar-start` (nút menu, tên), `.vui-navbar-center` (`<nav aria-label>` với danh sách link chính), `.vui-navbar-end` (tìm kiếm, tài khoản, đổi theme).
-- Thanh là `<header class="vui-navbar">`, hoặc một `<nav>` nằm trong `<header>` của trang.
-- Link của trang đang mở có `aria-current="page"`: chữ màu thường (link khác màu nhạt hơn) và vạch đỏ son bên dưới, không chỉ khác màu.
-- Co gọn theo bề rộng của chính thanh (container query), không theo màn hình: dưới 36rem, mọi thứ có `.vui-navbar-collapse` ẩn đi và `.vui-navbar-toggle` hiện ra. Nút mở Drawer (`data-side="start"`) chứa cùng các link, thường là một [Menu điều hướng](/components/nav-menu/). Không tự làm menu trượt riêng.
-- Năm link chính là nhiều; còn lại cho vào sidebar hay menu tài khoản.
-- Muốn thanh dính trên cùng khi cuộn: `position: sticky; top: 0` trên phần tử bọc ngoài.
-- Hình dáng: link và tên có vòng focus bo đều (`--vui-radius-sm`); chế độ tương phản cao giữ vạch dưới link đang mở.
+| Vùng | Chứa |
+| --- | --- |
+| `.vui-navbar-start` | Nút menu, tên |
+| `.vui-navbar-center` | `<nav aria-label>` với danh sách link chính |
+| `.vui-navbar-end` | Tìm kiếm, tài khoản, đổi theme |
+
+- **Thẻ**: `<header class="vui-navbar">`, hoặc một `<nav>` nằm trong `<header>` của trang.
+- **Trang đang mở**: đặt `aria-current="page"` trên link.
+- **Số link**: nhiều nhất khoảng năm link chính; còn lại cho vào sidebar hay menu tài khoản.
+- **Co gọn**: theo bề rộng của chính thanh, không theo màn hình. Dưới 36rem, `.vui-navbar-collapse` ẩn đi và `.vui-navbar-toggle` hiện ra.
+- **Menu trên thanh hẹp**: nút mở Drawer (`data-side="start"`) chứa cùng các link, thường là một [Menu điều hướng](/components/nav-menu/). Không tự làm menu trượt riêng.
+- **Dính khi cuộn**: đặt `position: sticky; top: 0` trên phần tử bọc ngoài.
 
 ## React
 
@@ -161,9 +169,9 @@ import { Drawer, DrawerContent, DrawerTitle, DrawerTrigger } from '@/components/
 </Navbar>
 ```
 
-- `NavbarLink`, `NavbarBrand`: `render` nhận link của router (vd. `Link` của Next.js); mặc định là `<a>`. `current` đặt `aria-current="page"`.
-- `NavbarCenter` là `<nav>`, `label` đặt tên cho vùng (mặc định "Chính", trong [`VuiProvider`](/react/#ngôn-ngữ) tiếng Anh là "Main"); nó tự bọc các link trong `<ul>`.
-- `NavbarToggle` là nút chỉ hiện khi thanh hẹp; `label` đổi tên (mặc định "Mở menu", tiếng Anh "Open menu").
+- `NavbarLink`, `NavbarBrand`: `render` nhận link của router (như `Link` của Next.js), mặc định là `<a>`. `current` đặt `aria-current="page"` cho `NavbarLink`.
+- `NavbarCenter`: thẻ `<nav>`, tự bọc các link trong `<ul>`. `label` đặt tên cho vùng, mặc định "Chính" (tiếng Anh trong [`VuiProvider`](/react/#ngôn-ngữ): "Main").
+- `NavbarToggle`: nút chỉ hiện khi thanh hẹp. `label` mặc định "Mở menu" (tiếng Anh: "Open menu").
 
 Cài: `npx shadcn add @vui/navbar`. Xem [React](/react/).
 

@@ -7,7 +7,7 @@ import OriginPhoto from '../../../components/OriginPhoto.astro'
 import Preview from '../../../components/Preview.astro'
 import PropsTable from '../../../components/PropsTable.astro'
 
-Tree view (cây) lấy dáng từ gia phả. Trong ảnh là hai trang gia phả chép tay: mỗi người một cột, đời trước rồi tới đời sau, tên ai cũng được chấm một nét son. Nhiều cuốn gia phả còn có trang phả đồ vẽ cả dòng họ thành cây: tên cụ tổ ở trên, mỗi đời con cháu xuống một bậc, nối với cha mẹ bằng một đường thẳng. Tree view có hai dáng. Dạng danh sách (mặc định) giữ đường ấy thành nét mảnh chạy dọc dưới mỗi mục đang mở; dạng [phả đồ](#phả-đồ) vẽ hẳn cây từ trên xuống.
+Tree view (cây) lấy dáng từ gia phả. Ảnh dưới là hai trang gia phả chép tay: mỗi người một cột, đời trước rồi tới đời sau, tên ai cũng được chấm một nét son. Nhiều cuốn còn có trang phả đồ vẽ cả dòng họ thành cây: cụ tổ ở trên, mỗi đời xuống một bậc, nối với cha mẹ bằng một đường thẳng. Dạng danh sách (mặc định) giữ đường ấy thành nét mảnh dưới mỗi mục đang mở; dạng [phả đồ](#phả-đồ) vẽ cả cây từ trên xuống.
 
 <OriginPhoto
   src='/origins/gia-pha.webp'
@@ -19,9 +19,9 @@ Tree view (cây) lấy dáng từ gia phả. Trong ảnh là hai trang gia phả
   href='https://commons.wikimedia.org/wiki/File:GiaPhaNom.jpg'
 />
 
-Trong cả hai dáng, mục đang chọn mang nền đỏ son nhạt và một bông hoa thị như trang hiện tại của [Menu điều hướng](/components/nav-menu/). Cây dùng cho dữ liệu phân cấp mà người dùng cần mở từng nhánh: gia phả, thư mục, danh mục nhiều tầng.
+Dùng cây cho dữ liệu phân cấp mà người dùng mở từng nhánh: gia phả, thư mục, danh mục nhiều tầng. Mục đang chọn có nền đỏ son nhạt và một bông hoa thị.
 
-Bản không cần script là các thẻ `<details>` lồng nhau: bấm vào một người để xem con cháu.
+Bản không cần script là các thẻ `<details>` lồng nhau. Bấm vào một người để xem con cháu:
 
 <Preview stack code={`<ul class="vui-tree" style="max-width:22rem">
   <li class="vui-tree-item">
@@ -57,7 +57,11 @@ Bản không cần script là các thẻ `<details>` lồng nhau: bấm vào m�
   </li>
 </ul>`} />
 
-Bản đủ bàn phím theo mẫu tree của WAI-ARIA: `role="tree"`, mỗi `<li>` là `role="treeitem"` mang `aria-expanded` (mục có con) và `aria-selected`, danh sách con là `role="group"`; một đoạn script ngắn lo bàn phím và việc chọn. Ví dụ là thư mục mã nguồn của chính vui.
+Bản đủ bàn phím theo mẫu tree của WAI-ARIA, cần đoạn script ngắn đi kèm:
+
+- **Danh sách ngoài cùng**: `role="tree"`.
+- **Mỗi `<li>`**: `role="treeitem"`, `aria-selected`, và `aria-expanded` nếu có con.
+- **Danh sách con**: `role="group"`.
 
 <Preview stack code={`<div style="max-width:20rem">
   <ul class="vui-tree" role="tree" aria-label="Mã nguồn của vui">
@@ -152,9 +156,11 @@ for (const tree of document.querySelectorAll('.vui-tree[role="tree"]:not([data-v
 
 ## Phả đồ
 
-Đặt `data-variant="pha-do"` (React `variant='pha-do'`) để vẽ cây như trang phả đồ: cụ tổ ở trên, mỗi đời xuống một hàng, một nét kẻ từ cha mẹ xuống, một thanh ngang nối anh chị em, rồi một nét ngắn xuống từng người. Markup, bàn phím và ARIA y như dạng danh sách: ↓ ↑ đi theo thứ tự đọc (cha rồi tới con, hết chi này sang chi khác), → mở hoặc xuống con đầu, ← đóng hoặc lên cha.
+Đặt `data-variant="pha-do"` (React `variant='pha-do'`) để vẽ cây từ trên xuống như trang phả đồ. Markup, ARIA và bàn phím giống dạng danh sách; ↓ ↑ đi từ cha tới con, hết chi này sang chi khác.
 
-Phần cách điệu: trang gia phả trong ảnh viết dọc, đọc từ phải sang trái; phả đồ của vui viết ngang, con lớn đứng trước, theo chiều chữ của trang (`dir="rtl"` thì đảo lại). Mỗi tên nằm trên một thẻ nhỏ, nét son nhỏ trước tên lấy từ dấu son chấm bên tên người trên trang giấy. Đường nối là nét kẻ vuông góc, màu `--vui-color-border-strong`; đổi bằng `--vui-tree-line`, khoảng giữa các đời bằng `--vui-tree-gap`.
+Phần cách điệu: gia phả trong ảnh viết dọc, đọc từ phải sang trái; phả đồ ở đây viết ngang, con lớn đứng trước, theo chiều chữ của trang (`dir="rtl"` thì đảo lại). Nét son nhỏ trước mỗi tên lấy từ dấu son bên tên người trên trang giấy.
+
+Đổi màu đường nối bằng `--vui-tree-line`, khoảng cách giữa các đời bằng `--vui-tree-gap`.
 
 <Preview stack code={`<div style="overflow-x:auto">
   <ul class="vui-tree" role="tree" data-variant="pha-do" aria-label="Phả đồ họ Vạn">
@@ -245,14 +251,25 @@ for (const tree of document.querySelectorAll('.vui-tree[role="tree"][data-varian
 
 ## Hướng dẫn
 
-- Dùng cây khi các mục thật sự lồng nhau và người dùng cần mở từng nhánh. Chỉ một tầng: dùng [List](/components/list/); vài phần nội dung có tiêu đề: [Accordion](/components/accordion/); các trang của một website: [Menu điều hướng](/components/nav-menu/).
-- Đặt tên cho cây bằng `aria-label` hoặc `aria-labelledby` ("Gia phả họ Vạn", "Mã nguồn của vui").
-- Bàn phím: ↓ ↑ đi giữa các mục đang hiện, → mở mục hoặc vào con đầu tiên, ← đóng mục hoặc về cha, Home / End về đầu / cuối, `*` mở mọi mục cùng cấp, gõ chữ để nhảy tới mục bắt đầu bằng chữ ấy (gõ "d" tìm được "Đức"). Enter chọn và mở / đóng, Space chọn. Cả cây chỉ là một điểm dừng Tab.
-- Mục đang chọn không chỉ khác màu: chữ đậm và có hoa thị; chọn nhiều thì mỗi dòng có ô đánh dấu.
-- Số đếm hay ghi chú (`.vui-tree-count`: "đời 4", "12 tệp") được đọc cùng tên mục.
-- Mục `aria-disabled="true"` vẫn tới được bằng bàn phím để người dùng biết nó có ở đó, nhưng không chọn được.
-- Phả đồ rộng theo số người ở đời đông nhất: đặt cây trong một khối `overflow-x: auto` (hoặc [Scroll area](/components/scroll-area/)) để trang không tràn; mục được focus tự cuộn vào tầm nhìn. Họ lớn, nhiều đời: mở sẵn vài đời gần nhất, các chi xa để đóng.
-- Cây rất lớn (hàng nghìn mục): chỉ đưa vào trang các nhánh đang mở (bản React làm vậy), dữ liệu con có thể tải khi mở.
+- **Khi nào dùng**: các mục thật sự lồng nhau. Chỉ một tầng thì dùng [List](/components/list/); vài phần nội dung có tiêu đề: [Accordion](/components/accordion/); các trang của một website: [Menu điều hướng](/components/nav-menu/).
+- **Tên cây**: đặt bằng `aria-label` hoặc `aria-labelledby`, như "Gia phả họ Vạn".
+- **Số đếm, ghi chú**: đặt trong `.vui-tree-count` ("đời 4", "12 tệp"), được đọc cùng tên mục.
+- **Mục bị tắt**: đặt `aria-disabled="true"`. Bàn phím vẫn tới được, nhưng không chọn được.
+- **Phả đồ rộng**: đặt trong khối `overflow-x: auto` hoặc [Scroll area](/components/scroll-area/) để trang không tràn; mục được focus tự cuộn vào tầm nhìn. Họ lớn thì mở sẵn vài đời gần nhất, để đóng các chi xa.
+- **Cây hàng nghìn mục**: chỉ đưa vào trang các nhánh đang mở (React tự làm), tải dữ liệu con khi mở.
+
+Cả cây là một điểm dừng Tab. Bên trong cây:
+
+| Phím | Tác dụng |
+| --- | --- |
+| ↓ ↑ | Đi giữa các mục đang hiện |
+| → | Mở mục, hoặc vào con đầu tiên |
+| ← | Đóng mục, hoặc về cha |
+| Home / End | Về mục đầu / cuối |
+| `*` | Mở mọi mục cùng cấp |
+| Gõ chữ | Nhảy tới mục bắt đầu bằng chữ ấy; gõ "d" tìm được "Đức" |
+| Enter | Chọn và mở / đóng |
+| Space | Chọn |
 
 ## React
 
@@ -280,12 +297,15 @@ const [chon, setChon] = useState<string[]>([])
 <Tree aria-label='Mời dự giỗ' items={giaPha} selectionMode='multiple' selected={chon} onSelectedChange={setChon} />
 ```
 
-- `items` là mảng `TreeNode`: `id` (duy nhất trong cả cây), `label`, `children`, và tuỳ chọn `icon`, `count`, `disabled`, `textValue` (chữ để gõ nhảy khi `label` không phải chuỗi).
-- `selectionMode`: `single` (mặc định), `multiple` (ô đánh dấu, Space thêm / bớt, Shift + ↓ ↑ chọn thêm khi đi, Ctrl / ⌘ + A chọn hết), `none` (chỉ mở / đóng).
-- `variant`: `list` (mặc định, các dòng thụt vào) hoặc `pha-do` (phả đồ từ trên xuống).
-- Chọn: `selected` + `onSelectedChange` (controlled) hoặc `defaultSelected`. Mở: `expanded` + `onExpandedChange` hoặc `defaultExpanded`. Cả hai là mảng `id`.
-- `onAction` chạy khi bấm hay Enter trên một mục không bị tắt: mở tệp, sang trang của người ấy.
-- Không dựa trên Base UI (Base UI chưa có tree); chỉ vẽ con của mục đang mở.
+- **`items`**: mảng `TreeNode` gồm `id` (duy nhất trong cả cây), `label`, `children`, và tuỳ chọn `icon`, `count`, `disabled`, `textValue` (chữ để gõ nhảy khi `label` không phải chuỗi).
+- **Chọn và mở**: `selected` + `onSelectedChange` hoặc `defaultSelected`; `expanded` + `onExpandedChange` hoặc `defaultExpanded`. Giá trị đều là mảng `id`.
+- **`onAction`**: chạy khi bấm hay Enter trên một mục không bị tắt, để mở tệp hoặc sang trang.
+
+| `selectionMode` | Cách chọn |
+| --- | --- |
+| `single` (mặc định) | Một mục |
+| `multiple` | Có ô đánh dấu. Space thêm / bớt, Shift + ↓ ↑ chọn thêm khi đi, Ctrl / ⌘ + A chọn hết |
+| `none` | Chỉ mở / đóng |
 
 Cài: `npx shadcn add @vui/tree`. Xem [React](/react/).
 

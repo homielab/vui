@@ -16,7 +16,7 @@ Read before writing a new component or guessing the markup of one: every compone
 | `data-size` | `sm`, `lg` | No attribute is the middle size (40px controls). On the control itself: `.vui-btn`, `.vui-input`, `.vui-select`, `.vui-checkbox`… |
 | `data-tone` | see [Tones](#tones) | No attribute is the component's default tone. |
 | `data-orientation` | `horizontal`, `vertical` | |
-| `data-status` | `done`, `current`, `danger` | Where a step or an item has got to. |
+| `data-status` | `done`, `danger` | A step or an event that is finished or has failed. The current one uses `aria-current`. |
 | `data-variant` | a name per component (`primary`, `quiet`, `plain`, `inline`…) | A different look of the same thing. |
 | `data-icon` | no value | An icon-only button: square, `aria-label` required. |
 | `data-side`, `data-align` | `start`, `end`, `top`, `bottom`… | Where it sits. `start` / `end` follow the writing direction. |
@@ -75,7 +75,7 @@ Text boxes (Input, Select, Textarea) put the outline right on their border (`out
 | Prop | Rule |
 | --- | --- |
 | `size`, `tone`, `orientation` | the same names and values as the `data-*` attributes |
-| `className` | merged with the component's classes; everything else and `ref` go to the root element |
+| `className` | merged with the component's classes. `className`, `ref` and the remaining props go to the root element; on a field with a label, to the control itself |
 | `fieldClassName` | the class of the wrapper, when the component draws a label and a hint around its control (`.vui-field`). Any other wrapper's class prop is named after that wrapper: `wrapClassName` (Table, FAB), `anchorClassName` (Badge) |
 | `render` | swaps the element for your own, such as your router's link: `<Link render={<NextLink href='/' />}>` |
 | `onChange` | on components that are one native input (Input, Textarea, Select, Checkbox, Switch): the native event |

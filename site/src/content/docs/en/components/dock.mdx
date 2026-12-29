@@ -6,7 +6,7 @@ description: "The bar at the bottom of a phone screen: 3 to 5 main places."
 import Preview from '../../../../components/Preview.astro'
 import PropsTable from '../../../../components/PropsTable.astro'
 
-The Dock has no artefact of its own: it reuses the story of the đình (communal house) roof. Where you are, the icon is cinnabar on a pale cinnabar ground with small round corners. Where the shapes come from: [The communal house roof becomes the component shape](/en/origins/#the-communal-house-roof-becomes-the-component-shape).
+Dock has no object of its own: it reuses the story of the [communal house roof](/en/origins/#the-communal-house-roof-becomes-the-component-shape). The current item has a cinnabar icon on a pale cinnabar ground with small round corners.
 
 <Preview code={`<div style="max-inline-size:360px;margin-inline:auto;overflow:auto;border:1px solid var(--vui-color-border-default);background:var(--vui-color-bg-canvas);block-size:240px" role="group" aria-label="A phone screen" tabindex="0">
   <div style="display:grid;gap:12px;padding:16px">
@@ -27,13 +27,15 @@ The Dock has no artefact of its own: it reuses the story of the đình (communal
 
 ## Guidelines
 
-- For the 3 to 5 main places of an app on a phone, each an icon and a short label (a word or two). More than that goes behind a "More" item or in a Drawer. Wide screens use the [Navbar](/en/components/navbar/) or the [Nav menu](/en/components/nav-menu/): hide the Dock there with your page's media query.
-- `<nav class="vui-dock" aria-label="…">` holds a `<ul class="vui-dock-list">`; each item is an `<a class="vui-dock-item">` (or a `<button>` when it opens something instead of going to a page) with an `aria-hidden="true"` icon and a `<span class="vui-dock-label">`. Always with words: an icon alone is not enough.
-- Where you are: `aria-current="page"`. It differs by the pale ground behind its icon, the text colour and the icon colour, not colour alone.
-- The Dock is `position: sticky`, not `fixed`: put it last in the page (or in the scrolling area) and make the page at least as tall as the screen (`min-block-size: 100dvh`, the main content `flex: 1`). It stays at the bottom while the page scrolls and sits after the last line at the end, so it never covers content.
-- The device's safe area: the Dock keeps `env(safe-area-inset-bottom)` clear; the page needs `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">` for that value to apply.
-- Each item is 56px tall and at least 44px wide. Keyboard: Tab through the items like any link.
-- Shape: the focus ring and the ground behind the icon have small corners (`--vui-radius-sm`); forced colours replace the ground with a frame round the icon.
+- **When to use**: the 3 to 5 main places of an app on a phone. Put the rest behind a "More" item or in a Drawer.
+- **Wide screens**: use the [Navbar](/en/components/navbar/) or the [Nav menu](/en/components/nav-menu/), and hide the Dock with your page's media query.
+- **Structure**: `<nav class="vui-dock" aria-label="…">` holds a `<ul class="vui-dock-list">`. Each item is an `<a class="vui-dock-item">`, or a `<button>` when it opens something instead of going to a page.
+- **Label**: each item has an `aria-hidden="true"` icon and a `<span class="vui-dock-label">` of a word or two. An icon alone is not enough.
+- **Current item**: set `aria-current="page"`.
+- **Position**: the Dock is `position: sticky`, not `fixed`, so it never covers content. Put it last in the page or in the scrolling area, and make the page at least as tall as the screen (`min-block-size: 100dvh`, the main content `flex: 1`).
+- **Safe area**: the Dock keeps `env(safe-area-inset-bottom)` clear, but the page needs `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">`.
+- **Size**: each item is 56px tall and at least 44px wide.
+- **Keyboard**: Tab through the items like any link.
 
 ## React
 
@@ -47,8 +49,9 @@ import { Dock, DockItem } from '@/components/ui/dock'
 </Dock>
 ```
 
-- `Dock`: `label` names the navigation (default "Chính", or "Main" under an English [`VuiProvider`](/en/react/#language)); other props go to the `<nav>`.
-- `DockItem`: `icon`, `current`, the label is its children. With `href` it is a link, without one a button. Your router's link goes in `render`: `<DockItem render={<NextLink href='/' />} icon={<Home />}>Family tree</DockItem>`.
+- **`Dock`**: `label` names the navigation (default "Chính", or "Main" under an English [`VuiProvider`](/en/react/#language)).
+- **`DockItem`**: a link with `href`, a button without. The label is its children.
+- **Your router's link**: goes in `render`, such as `<DockItem render={<NextLink href='/' />} icon={<Home />}>Family tree</DockItem>`.
 
 Install: `npx shadcn add @vui/dock`. See [React](/en/react/).
 

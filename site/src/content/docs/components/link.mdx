@@ -12,12 +12,10 @@ Link không có hình riêng: nó nằm giữa dòng chữ nên phải giống c
 
 ## Hướng dẫn
 
-- `vui.css` đã tô mọi `<a>` như vậy. Class `.vui-link` cho khi chỉ nạp `components.css`, hoặc để trả lại kiểu link bên trong một component.
-- Luôn gạch chân, để link khác chữ quanh nó không chỉ ở màu (WCAG 1.4.1). Rê chuột: gạch chân đậm hơn và rõ màu hơn.
-- Đã xem: chữ hồng sen (`highlight-default`). Focus: viền focus quanh chữ.
-- Chữ của link nói nó dẫn tới đâu ("gia phả chi trưởng"), không viết "bấm vào đây".
-- Link trong thanh điều hướng, nút hay thẻ đã có kiểu riêng ([Navbar](/components/navbar/), [Menu điều hướng](/components/nav-menu/), [Breadcrumb](/components/breadcrumb/)); link trông như nút dùng `buttonProps()`.
-- Chế độ tương phản cao dùng màu LinkText và VisitedText của hệ thống.
+- **Khi nào cần class**: `vui.css` đã tô mọi `<a>`. Thêm `.vui-link` khi chỉ nạp `components.css`, hoặc để trả lại kiểu link bên trong một component.
+- **Gạch chân**: luôn giữ, để link khác chữ quanh nó không chỉ ở màu (WCAG 1.4.1).
+- **Chữ**: nói link dẫn tới đâu ("gia phả chi trưởng"), không viết "bấm vào đây".
+- **Link đã có kiểu riêng**: trong [Navbar](/components/navbar/), [Menu điều hướng](/components/nav-menu/), [Breadcrumb](/components/breadcrumb/), nút và thẻ. Link trông như nút dùng `buttonProps()`.
 
 ## React
 
@@ -28,7 +26,7 @@ import { Link } from '@/components/ui/link'
 <Link render={<NextLink href='/chi-truong' />}>gia phả chi trưởng</Link>
 ```
 
-- `render`: thay `<a>` bằng link của router (vd. `Link` của Next.js); class và props được ghép vào.
+- `render`: thay `<a>` bằng link của router (như `Link` của Next.js); class và props được ghép vào.
 - Nhận mọi props của `<a>` và `ref`.
 
 Cài: `npx shadcn add @vui/link`. Xem [React](/react/).

@@ -8,7 +8,7 @@ import PropsTable from '../../../../components/PropsTable.astro'
 import ReactDemo from '../../../../components/ReactDemo.astro'
 import MenubarDemo from '../../../../demos/en/menubar.tsx'
 
-Under the tiles of a communal house (đình) a wooden beam runs the whole length of the roof, and the bays open below it. Menubar is that beam for an application: one bar that stays put, each name on it opening a menu underneath. The open menu has a cinnabar rule under its name, the same mark as the chosen tab and the current link of [Navbar](/en/components/navbar/). The story of the roof: [The communal house roof becomes the component shape](/en/origins/#the-communal-house-roof-becomes-the-component-shape). What is stylised: nothing hangs from the real beam; only its place (right under the roof, end to end) is borrowed. The panel is the panel of [Dropdown menu](/en/components/dropdown-menu/).
+Under the tiles of a communal house (đình) a wooden beam runs the whole length of the roof, and the bays open below it. Menubar is that beam for an application: one bar that stays put, each name on it opening a menu underneath. What is stylised: nothing hangs from the real beam; only its place is borrowed. The story of the roof: [The communal house roof becomes the component shape](/en/origins/#the-communal-house-roof-becomes-the-component-shape).
 
 <ReactDemo name="menubar"><MenubarDemo client:visible /></ReactDemo>
 
@@ -40,24 +40,21 @@ A row of buttons, each opening the `popover` menu right after it (no JavaScript)
 
 The plain HTML version is a group of buttons, not `role="menubar"`, so it does less than the React one:
 
-- Every menu name is a Tab stop; Left and Right do not move between menus, and hovering another name does not open its menu.
-- Inside a menu: Tab moves through the items, Enter picks, Esc or a click outside closes and focus returns to the button; no Up / Down arrows, no typing to jump.
-- No submenus, checkbox items or radio items.
-- Where the browser has no CSS anchor positioning the menu shows in the middle of the screen instead of under its name.
-- The rule under the open menu's name needs `:has()` and `:popover-open`; the menu must come right after its button.
-
-When you need those, use the React version.
+- **Between menus**: every menu name is a Tab stop; Left, Right and hovering do not move between menus.
+- **Inside a menu**: Tab moves through the items, Enter picks, Esc or a click outside closes and focus returns to the button. No Up / Down arrows, no typing to jump.
+- **Not available**: submenus, checkbox items and radio items.
+- **Browsers without CSS anchor positioning**: the menu shows in the middle of the screen instead of under its name.
+- **The rule under the open menu's name**: needs `:has()` and `:popover-open`; the menu must come right after its button.
 
 ## Guidelines
 
-- For applications with many commands in groups (editors, spreadsheets, admin tools). A website usually wants [Navbar](/en/components/navbar/); a few actions behind one button want [Dropdown menu](/en/components/dropdown-menu/).
-- Menu names are short, one word: "File", "Edit", "View". Items inside start with a verb.
-- Name the bar with `aria-label`.
-- A shortcut shows as [Kbd](/en/components/kbd/) keys at the end of the item (`aria-hidden`) and reaches screen readers through `aria-keyshortcuts` on the item. The menu only shows the shortcut: listening for the keys is the application's job.
-- Disable a command that cannot be used now (`disabled`), do not hide it: people remember where commands are.
-- Destructive actions go last, after a separator, in fired brick.
-- The open menu does not differ by colour alone: its name is stronger and has a cinnabar rule under it, kept in high contrast mode.
-- On a narrow bar the names wrap; on a phone, gather the commands in one Dropdown menu.
+- **When to use**: applications with many commands in groups (editors, spreadsheets, admin tools). A website wants [Navbar](/en/components/navbar/); a few actions behind one button want [Dropdown menu](/en/components/dropdown-menu/).
+- **Menu names**: one word, such as "File", "Edit", "View". Items inside start with a verb.
+- **Name of the bar**: set it with `aria-label`.
+- **Shortcuts**: show them as [Kbd](/en/components/kbd/) keys at the end of the item (`aria-hidden`), and give them to screen readers with `aria-keyshortcuts` on the item. The menu only shows them; listening for the keys is the application's job.
+- **Commands that cannot be used now**: disable them (`disabled`), do not hide them, because people remember where commands are.
+- **Destructive actions**: last in the menu, after a separator, in fired brick.
+- **Narrow screens**: the names wrap; on a phone, gather the commands in one Dropdown menu.
 
 ## React
 
@@ -86,11 +83,11 @@ import { Menubar, MenubarCheckboxItem, MenubarContent, MenubarItem, MenubarMenu,
 </Menubar>
 ```
 
-- Built on Base UI Menubar, following the WAI-ARIA menubar pattern: the whole bar is one Tab stop; ← → move between the names, ↓ or Enter opens a menu; while a menu is open, ← → open its neighbour, and so does hovering another name; Esc closes and focus returns to the menu's name.
+- **Keyboard**: the whole bar is one Tab stop. ← → move between the names, ↓ or Enter opens a menu, Esc closes it and focus returns to its name. While a menu is open, ← → or hovering another name opens that one.
 - `MenubarItem`: `icon`, `shortcut` (a string or an array of keys, one Kbd each), `keyshortcuts` (the form for screen readers, by default the keys joined with `+`), `tone='danger'`.
-- Submenus: `MenubarSub` + `MenubarSubTrigger` + `MenubarSubContent`; opened by hover, Enter or the arrow key pointing at it, closed by the opposite arrow. Keep to one level.
-- `MenubarCheckboxItem`, `MenubarRadioGroup` + `MenubarRadioItem`, `MenubarGroup`, `MenubarLabel`, `MenubarSeparator` are Dropdown menu's items, renamed. Checkbox and radio items keep the menu open (`closeOnClick` to close it).
-- `orientation='vertical'` stacks the names in a column (↑ ↓ move between menus).
+- **Submenus**: `MenubarSub` + `MenubarSubTrigger` + `MenubarSubContent`. Opened by hover, Enter or the arrow key pointing at it, closed by the opposite arrow. Keep to one level.
+- **Other items**, as in Dropdown menu: `MenubarCheckboxItem`, `MenubarRadioGroup` + `MenubarRadioItem`, `MenubarGroup`, `MenubarLabel`, `MenubarSeparator`. Choosing a checkbox or radio item keeps the menu open; add `closeOnClick` to close it.
+- `orientation='vertical'`: stacks the names in a column, ↑ ↓ move between menus.
 
 Install: `npx shadcn add @vui/menubar`. See [React](/en/react/).
 

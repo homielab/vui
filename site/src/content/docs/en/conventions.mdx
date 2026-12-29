@@ -3,13 +3,13 @@ title: "Component conventions"
 description: "How every Vietnam UI component names its classes, variants, states and React props, so a new one fits the rest."
 ---
 
-Every component follows the same few rules. Learn them once and you can guess the markup of a component you have not used yet; follow them when you add your own.
+Every component follows the same few rules. Learn them and you can guess the markup of a component you have not used yet; follow them when you write your own.
 
 ## Classes
 
 - A block is `vui-<block>`: `vui-card`, `vui-dialog`, `vui-nav-menu`.
 - A part of it is `vui-<block>-<part>`: `vui-card-title`, `vui-dialog-actions`, `vui-nav-menu-item`.
-- No class for a variant or a state: those are attributes (below).
+- Variants and states have no class of their own: they are attributes (below).
 - All of it sits in `@layer vui.components`, so your own CSS wins without `!important`.
 
 ## Variants: `data-*`
@@ -19,19 +19,19 @@ Every component follows the same few rules. Learn them once and you can guess th
 | `data-size` | `sm`, `lg` | No attribute is the middle size (40px controls). On the control itself: `.vui-btn`, `.vui-input`, `.vui-select`, `.vui-checkbox`… |
 | `data-tone` | see [Tones](#tones) | No attribute is the component's default tone. |
 | `data-orientation` | `horizontal`, `vertical` | |
-| `data-status` | `done`, `current`, `danger` | Where a step or an item has got to. |
-| `data-variant` | a name per component (`primary`, `quiet`, `plain`, `inline`…) | A different look of the same thing. |
+| `data-status` | `done`, `danger` | A step or an event that is finished or has failed. The current one uses `aria-current`. |
+| `data-variant` | a name per component (`primary`, `quiet`, `plain`, `inline`…) | Another look of the same component. |
 | `data-icon` | no value | An icon-only button: square, `aria-label` required. |
 | `data-side`, `data-align` | `start`, `end`, `top`, `bottom`… | Where it sits. `start` / `end` follow the writing direction. |
 
 ## States: native attributes and ARIA
 
-A state is the attribute the browser and screen readers already know; the CSS reads that attribute, so the look and the meaning cannot drift apart.
+A state is an attribute the browser and screen readers already know; the CSS reads that same attribute.
 
 | State | Markup |
 | --- | --- |
 | Disabled | `disabled`; `aria-disabled="true"` on what cannot take `disabled` (a link) |
-| Invalid | `aria-invalid="true"` on the control (also `:user-invalid`); `data-invalid` on the `.vui-field` or `.vui-fieldset` around it, which turns its `.vui-hint` into the error |
+| Invalid | `aria-invalid="true"` on the control (also `:user-invalid`); `data-invalid` on the `.vui-field` or `.vui-fieldset` around it, to turn `.vui-hint` into the error |
 | Current page or step | `aria-current="page"` / `"step"` |
 | Chosen, pressed, checked | `aria-selected`, `aria-pressed`, `:checked` |
 | Open | `[open]` on `<details>` and `<dialog>`, `aria-expanded` on the button that opens something |
@@ -53,7 +53,9 @@ One set of names everywhere:
 | `highlight` | a special occasion (Tết, an anniversary); carries no state |
 | `danger` | an error, a delete |
 
-There is no `warning` (use `accent`) and no `error` (use `danger`). A component takes only the tones that make sense for it. Colour never carries the meaning alone: an icon or words go with it.
+- There is no `warning` (use `accent`) and no `error` (use `danger`).
+- A component takes only the tones that make sense for it.
+- Colour never carries the meaning alone: an icon or words go with it.
 
 ## Focus
 
@@ -65,7 +67,9 @@ Keyboard focus is always 2px of `--vui-color-focus`, in one of three shapes:
 | Double ring | `box-shadow: 0 0 0 2px var(--vui-focus-gap), 0 0 0 4px var(--vui-color-focus)` with `outline: 2px solid transparent` | controls with a filled surface: buttons, checkboxes, switches |
 | Inset outline | `outline-offset: -2px` | items inside a frame that clips: menu items, tabs, navigation links |
 
-Text boxes (Input, Select, Textarea) put the outline right on their border (`outline-offset: 0`). Set `--vui-focus-gap` to the surface a control sits on when it is not the page background. With forced colours (Windows high contrast) every ring is the system's `Highlight`.
+- **Text boxes** (Input, Select, Textarea): the outline sits right on the border (`outline-offset: 0`).
+- **A control that is not on the page background**: set `--vui-focus-gap` to the colour of the surface under it.
+- **Forced colours** (Windows high contrast): every ring is the system's `Highlight`.
 
 ## Every stylesheet
 
@@ -78,19 +82,24 @@ Text boxes (Input, Select, Textarea) put the outline right on their border (`out
 | Prop | Rule |
 | --- | --- |
 | `size`, `tone`, `orientation` | the same names and values as the `data-*` attributes |
-| `className` | merged with the component's classes; everything else and `ref` go to the root element |
-| `fieldClassName` | the class of the wrapper, when the component draws a label and a hint around its control (`.vui-field`). Any other wrapper's class prop is named after that wrapper: `wrapClassName` (Table, FAB), `anchorClassName` (Badge) |
+| `className` | merged with the component's classes. `className`, `ref` and the remaining props go to the root element; on a field with a label, to the control itself |
+| `fieldClassName` | the class of the `.vui-field` wrapper around the label, control and hint. Any other wrapper's class prop is named after that wrapper: `wrapClassName` (Table, FAB), `anchorClassName` (Badge) |
 | `render` | swaps the element for your own, such as your router's link: `<Link render={<NextLink href='/' />}>` |
-| `onChange` | on components that are one native input (Input, Textarea, Select, Checkbox, Switch): the native event |
-| `onValueChange` | on composed controls (RadioGroup, Rating, Calendar): the new value. RadioGroup, Rating and Slider also take `onChange`; Switch also has `onCheckedChange` |
+| `onChange` | the native event, on components that are one native input (Input, Textarea, Select, Checkbox, Switch) |
+| `onValueChange` | the new value, on composed controls (RadioGroup, Rating, Calendar). RadioGroup, Rating and Slider also take `onChange`; Switch also has `onCheckedChange` |
 | `label`, `hint`, `error` | the field's label, its note, and the error that replaces the note (read out when it appears) |
 | `label`, `labels`, `closeLabel`, `moreLabel`… | words read by screen readers that are not on screen |
 
-Parts are flat names (`DialogTitle`, `TabsList`), each file exports the props type of every component (`DialogTitleProps`), and ids come from `useId`.
+- Parts have flat names: `DialogTitle`, `TabsList`.
+- Each file exports the props type of every component, such as `DialogTitleProps`.
+- Ids come from `useId`.
 
 ## Vietnamese by default
 
-Words a component writes or reads out by itself ("Đóng", "Đang tải", "và 3 người khác") are Vietnamese by default. Each has a prop to change it: one `…Label` prop for one phrase, `labels` for several. For every component at once, wrap the app in [`VuiProvider`](/en/react/#language): every component has English words of its own.
+Words a component writes or reads out by itself ("Đóng", "Đang tải", "và 3 người khác") are Vietnamese by default.
+
+- **The whole app in English**: wrap it in [`VuiProvider`](/en/react/#language).
+- **One phrase at a time**: a `…Label` prop for one phrase, `labels` for several.
 
 ```tsx
 <DialogContent closeLabel='Close'>…</DialogContent>
@@ -100,7 +109,7 @@ Words a component writes or reads out by itself ("Đóng", "Đang tải", "và 3
 
 ## A component's docs page
 
-In this order, the same in Vietnamese and in English, with the same examples:
+The Vietnamese and English pages have the same examples, in the same order:
 
 1. One sentence: what it is for.
 2. A live `<Preview>` of the plain HTML.

@@ -7,7 +7,7 @@ import OriginPhoto from '../../../../components/OriginPhoto.astro'
 import Preview from '../../../../components/Preview.astro'
 import PropsTable from '../../../../components/PropsTable.astro'
 
-In many Vietnamese communal houses and pagodas, a merit board (bảng công đức) lists each family and what it gave towards the repairs, hung where the whole village can read it: everyone who comes to worship stops to see how much the village raised this year. Stat keeps that habit: a small label, a big figure, one line more beneath. The stylised part: real boards are red lacquered wood or stone tablets with gold letters, ruled into columns of names and amounts; Stat uses the theme's colours and sets the figures on a tray with the eave corners of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape), with dividers between them.
+In many Vietnamese communal houses and pagodas, a merit board (bảng công đức) lists each family and what it gave towards the repairs, hung where the whole village can read it: everyone who comes to worship stops to see how much the village raised this year. Stat keeps that habit: a small label, a big figure, one line more beneath. The stylised part: real boards are red lacquered wood or stone tablets with gold letters, ruled into columns; Stat uses the theme's colours and sets the figures on a tray with the eave corners of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape).
 
 <OriginPhoto
   src='/origins/bang-cong-duc.webp'
@@ -54,12 +54,19 @@ In many Vietnamese communal houses and pagodas, a merit board (bảng công đ�
 
 ## Guidelines
 
-- The group is `<dl class="vui-stats">`, each figure a `<div class="vui-stat">` holding a `<dt class="vui-stat-label">` and `<dd>`s: `vui-stat-value` (the figure) and `vui-stat-desc` (the line beneath). A figure on its own is `<dl class="vui-stat">`. Screen readers read the label with its value.
-- The group runs across and wraps when narrow (each figure at least 11rem wide); `data-orientation="vertical"` stacks it.
-- Trend: `<span class="vui-stat-trend" data-trend="up">` (green, arrow up), `"down"` (red, arrow down), `"flat"` (a dash). Always write "Up", "Down" or "No change" in it: the colour and the arrow only repeat the words, so people who can't tell the colours apart or use a screen reader still get it.
-- Up isn't always good (costs up, cancellations up): then leave out `data-trend` and just write the words, so the green doesn't say the wrong thing.
-- An icon (`<svg class="vui-stat-icon" aria-hidden="true">` inside the label) is decoration only; it sits at the top end of the figure.
-- Figures use even-width digits (`tabular-nums`); put the unit in the value ("186 million ₫").
+- **Structure**: the group is `<dl class="vui-stats">`, each figure a `<div class="vui-stat">` holding a `<dt class="vui-stat-label">` and then `<dd>`s: `vui-stat-value` (the figure) and `vui-stat-desc` (the line beneath). A figure on its own is `<dl class="vui-stat">`.
+- **Direction**: across, wrapping when narrow; `data-orientation="vertical"` stacks it.
+- **Unit**: put it in the value, such as "186 million ₫".
+- **Icon**: `<svg class="vui-stat-icon" aria-hidden="true">` inside the label, decoration only.
+- **Trend**: use `<span class="vui-stat-trend" data-trend="…">` as in the table below. Always write the word, because the colour and arrow only repeat it.
+
+| `data-trend` | Look | Word |
+| --- | --- | --- |
+| `up` | Green, arrow up | "Up" |
+| `down` | Red, arrow down | "Down" |
+| `flat` | A dash | "No change" |
+
+Up isn't always good, as with costs or cancellations. Then leave out `vui-stat-trend` and just write the words, so the colour doesn't say the wrong thing.
 
 ## React
 
@@ -72,8 +79,9 @@ import { Stat, Stats } from '@/components/ui/stat'
 </Stats>
 ```
 
-- `Stats`: `orientation` `'horizontal'` (default) or `'vertical'`; other props go on the `<dl>`.
-- `Stat`: `label`, `value`, `description`, `icon`, `trend` (`'up'`, `'down'`, `'flat'`), `change` (read after the trend word: "Up 8%"), `trendText` for the trend word ("Tăng", "Giảm", "Không đổi" by default; "Up", "Down", "No change" under an English [`VuiProvider`](/en/react/#language)). Outside `Stats` it is a `<dl>` itself.
+- `Stats`: `orientation` is `'horizontal'` (default) or `'vertical'`.
+- `Stat`: `change` is read after the trend word, such as "Up 8%". Outside `Stats` it is a `<dl>` itself.
+- `trendText`: changes the words "Tăng" / "Giảm" / "Không đổi" ("Up" / "Down" / "No change" under an English [`VuiProvider`](/en/react/#language)).
 
 Install: `npx shadcn add @vui/stat`. See [React](/en/react/).
 

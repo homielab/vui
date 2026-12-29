@@ -7,7 +7,7 @@ import OriginPhoto from '../../../components/OriginPhoto.astro'
 import Preview from '../../../components/Preview.astro'
 import PropsTable from '../../../components/PropsTable.astro'
 
-Ở nhiều đình chùa, bảng công đức ghi tên từng nhà và số tiền góp trùng tu, treo nơi cả làng đọc được: ai đi lễ cũng dừng lại xem năm nay làng góp được bao nhiêu. Stat giữ thói quen ấy: nhãn nhỏ, con số to, một dòng nói thêm ở dưới. Phần cách điệu: bảng thật là gỗ sơn đỏ hoặc bia đá, chữ vàng, kẻ thành cột tên, cột tiền; Stat dùng màu của theme, đặt các con số trên một khay có góc đầu đao của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component), vạch chia giữa các ô.
+Ở nhiều đình chùa, bảng công đức ghi tên từng nhà và số tiền góp trùng tu, treo nơi cả làng đọc được: ai đi lễ cũng dừng lại xem năm nay làng góp được bao nhiêu. Stat giữ thói quen ấy: nhãn nhỏ, con số to, một dòng nói thêm ở dưới. Phần cách điệu: bảng thật là gỗ sơn đỏ hoặc bia đá, chữ vàng, kẻ cột; Stat dùng màu của theme và đặt các con số trên một khay có góc đầu đao của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component).
 
 <OriginPhoto
   src='/origins/bang-cong-duc.webp'
@@ -54,12 +54,19 @@ import PropsTable from '../../../components/PropsTable.astro'
 
 ## Hướng dẫn
 
-- Nhóm là `<dl class="vui-stats">`, mỗi ô là `<div class="vui-stat">` chứa `<dt class="vui-stat-label">` và các `<dd>`: `vui-stat-value` (con số), `vui-stat-desc` (dòng dưới). Một ô đứng riêng thì dùng `<dl class="vui-stat">`. Trình đọc màn hình đọc nhãn đi liền giá trị.
-- Nhóm nằm ngang và tự xuống hàng khi hẹp (mỗi ô rộng ít nhất 11rem); `data-orientation="vertical"` xếp dọc.
-- Xu hướng: `<span class="vui-stat-trend" data-trend="up">` (xanh, mũi tên lên), `"down"` (đỏ, mũi tên xuống), `"flat"` (gạch ngang). Luôn viết chữ "Tăng", "Giảm", "Không đổi" trong đó: màu và mũi tên chỉ nhắc lại, người không phân biệt màu hay dùng trình đọc màn hình vẫn hiểu.
-- Tăng không phải lúc nào cũng tốt (chi phí tăng, khách huỷ tăng): khi đó đừng dùng `data-trend`, chỉ viết chữ, để màu xanh không nói sai.
-- Icon (`<svg class="vui-stat-icon" aria-hidden="true">` đặt trong nhãn) chỉ để trang trí, nằm ở góc trên cuối ô.
-- Con số dùng chữ số đều cột (`tabular-nums`); viết đơn vị ngay trong giá trị ("186 triệu ₫").
+- **Cấu trúc**: nhóm là `<dl class="vui-stats">`, mỗi ô là `<div class="vui-stat">` chứa `<dt class="vui-stat-label">` rồi các `<dd>`: `vui-stat-value` (con số) và `vui-stat-desc` (dòng dưới). Một ô đứng riêng thì dùng `<dl class="vui-stat">`.
+- **Hướng**: nằm ngang và tự xuống hàng khi hẹp; `data-orientation="vertical"` xếp dọc.
+- **Đơn vị**: viết ngay trong giá trị, như "186 triệu ₫".
+- **Icon**: `<svg class="vui-stat-icon" aria-hidden="true">` đặt trong nhãn, chỉ để trang trí.
+- **Xu hướng**: dùng `<span class="vui-stat-trend" data-trend="…">` theo bảng dưới. Luôn viết chữ, vì màu và mũi tên chỉ nhắc lại.
+
+| `data-trend` | Hiển thị | Chữ kèm theo |
+| --- | --- | --- |
+| `up` | Xanh, mũi tên lên | "Tăng" |
+| `down` | Đỏ, mũi tên xuống | "Giảm" |
+| `flat` | Gạch ngang | "Không đổi" |
+
+Tăng không phải lúc nào cũng tốt, như chi phí hay số khách huỷ. Khi đó bỏ `vui-stat-trend`, chỉ viết chữ, để màu không nói sai.
 
 ## React
 
@@ -72,8 +79,9 @@ import { Stat, Stats } from '@/components/ui/stat'
 </Stats>
 ```
 
-- `Stats`: `orientation` `'horizontal'` (mặc định) hoặc `'vertical'`; các props khác vào `<dl>`.
-- `Stat`: `label`, `value`, `description`, `icon`, `trend` (`'up'`, `'down'`, `'flat'`), `change` (đọc sau chữ xu hướng: "Tăng 8%"), `trendText` để đổi chữ "Tăng" / "Giảm" / "Không đổi" (trong [`VuiProvider`](/react/#ngôn-ngữ) tiếng Anh là "Up" / "Down" / "No change"). Ngoài `Stats` nó tự là một `<dl>`.
+- `Stats`: `orientation` là `'horizontal'` (mặc định) hoặc `'vertical'`.
+- `Stat`: `change` đọc sau chữ xu hướng, như "Tăng 8%". Đứng ngoài `Stats` thì nó tự là một `<dl>`.
+- `trendText`: đổi chữ "Tăng" / "Giảm" / "Không đổi" (trong [`VuiProvider`](/react/#ngôn-ngữ) tiếng Anh là "Up" / "Down" / "No change").
 
 Cài: `npx shadcn add @vui/stat`. Xem [React](/react/).
 

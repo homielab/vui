@@ -22,7 +22,7 @@ Nhà nào cũng từng có một cuốn lịch bloc treo trên tường: dày b�
   href='https://commons.wikimedia.org/wiki/File:L%E1%BB%8Bch_treo_t%C6%B0%E1%BB%9Dng_2019.JPG'
 />
 
-Lịch bloc giữ lại đúng những thứ ấy trên một tờ. Dải đỏ son ở mép trên là gáy lịch, mép dưới của nó lượn theo hàng lỗ xé; hai nét kẻ dưới chân tờ là những tờ còn lại của cuốn lịch. Phần cách điệu: tờ lịch thật còn in giờ hoàng đạo, ngày tốt xấu và một câu danh ngôn; ở đây không có, vì đó không phải thứ tính ra được từ thiên văn. Góc tờ là góc đầu đao của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component).
+Lịch bloc giữ lại đúng những thứ ấy trên một tờ. Dải đỏ son ở mép trên là gáy lịch với hàng lỗ xé; hai nét kẻ dưới chân tờ là những tờ còn lại. Phần cách điệu: tờ lịch thật còn in giờ hoàng đạo, ngày tốt xấu và một câu danh ngôn; ở đây không có, vì không tính ra được từ thiên văn. Góc tờ là góc đầu đao của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component).
 
 <ReactDemo name="lich-bloc">
   <LichBlocDemo client:visible />
@@ -47,12 +47,13 @@ ${lichBlocMarkup('2026-12-22')}
 
 ## Hướng dẫn
 
-- Cả tờ là một hình: `role="img"` với `aria-label` đọc đủ ngày dương, tên ngày lễ, ngày âm, can chi và tiết khí trong một câu. Chữ trên tờ không được đọc lại lần nữa.
-- `data-red` trên `.vui-lich-bloc` in số ngày màu son, cho Chủ nhật và ngày lễ. Màu không phải tín hiệu duy nhất: dòng thứ ghi "Chủ nhật", ngày lễ có tên ngay dưới.
-- Mọi cỡ chữ theo bề rộng của tờ (`cqi`); tờ rộng tối đa 15rem, đặt `max-inline-size` để đổi. Chữ nhỏ không xuống dưới 13px.
-- Ngày âm tính theo giờ Việt Nam (UTC+7; trước năm 1968 là UTC+8, như lịch thời đó). Tiết khí tính từ kinh độ biểu kiến của Mặt Trời, lệch không quá khoảng 15 phút so với giờ Đài Thiên văn Hồng Kông công bố (2019–2027, ngày nào cũng khớp): tiết bắt đầu sát nửa đêm vẫn có thể lệch một ngày so với lịch in.
-- Không có giờ hoàng đạo hay ngày tốt xấu, và đừng tự thêm: không có nguồn nào kiểm chứng được.
-- Cần cả tháng thì dùng [Calendar](/components/calendar/); đếm ngược tới một ngày thì dùng [Countdown](/components/countdown/).
+- **Trình đọc màn hình**: cả tờ là một hình, `role="img"` với `aria-label` ghi đủ ngày dương, tên ngày lễ, ngày âm, can chi và tiết khí trong một câu.
+- **Ngày đỏ**: `data-red` trên `.vui-lich-bloc` cho Chủ nhật và ngày lễ. Luôn kèm chữ: dòng thứ ghi "Chủ nhật", ngày lễ có tên ngay dưới.
+- **Cỡ**: tờ rộng tối đa 15rem, đổi bằng `max-inline-size`; chữ co giãn theo bề rộng của tờ, không nhỏ hơn 13px.
+- **Ngày âm**: tính theo giờ Việt Nam (UTC+7; trước năm 1968 là UTC+8, như lịch thời đó).
+- **Tiết khí**: sai số khoảng 15 phút, nên tiết bắt đầu sát nửa đêm có thể lệch một ngày so với lịch in.
+- **Giờ hoàng đạo, ngày tốt xấu**: không có, và đừng tự thêm, vì không có nguồn nào kiểm chứng được.
+- **Component khác**: cả tháng thì dùng [Calendar](/components/calendar/); đếm ngược tới một ngày thì dùng [Countdown](/components/countdown/).
 
 ## React
 
@@ -65,11 +66,11 @@ import { LichBloc } from '@/components/ui/lich-bloc'
 <LichBloc date={date} locale='en' />
 ```
 
-- `date` (controlled) hoặc `defaultDate`; bỏ cả hai thì là hôm nay. Dựng trên server thì truyền ngày vào, vì "hôm nay" của server và của người xem có thể khác nhau.
-- `holidays`: mặc định `true`, ngày lễ Việt Nam như [Calendar](/components/calendar/); một mảng `{ date, name }` cho ngày của riêng bạn (ngày giỗ, ngày họp họ); `false` để tắt.
-- `navigation` thêm ba nút dưới tờ: ngày trước, hôm nay, ngày sau. Nút dùng được bằng bàn phím; mỗi lần lật, ngày mới được đọc lên (`aria-live`). Bật giảm chuyển động thì tờ đổi tại chỗ.
-- `locale` cho thứ và ngày đầy đủ; khác `vi` thì chữ trên tờ là tiếng Anh, tên can chi và tiết khí vẫn giữ tiếng Việt. Bỏ trống thì theo [`VuiProvider`](/react/#ngôn-ngữ). `labels` đổi từng chữ.
-- Các hàm trong `@/lib/lunar`: `dayName(date)`, `lunarMonthCanChi(lunar)`, `lunarMonthDays(date)`, `solarTermOn(date)`.
+- `date` (controlled) hoặc `defaultDate`: bỏ cả hai thì là hôm nay. Dựng trên server thì truyền ngày vào, vì "hôm nay" của server và của người xem có thể khác nhau.
+- `holidays`: mặc định `true`, ngày lễ Việt Nam như [Calendar](/components/calendar/). Mảng `{ date, name }` cho ngày của riêng bạn (ngày giỗ, ngày họp họ); `false` để tắt.
+- `navigation`: thêm ba nút dưới tờ: ngày trước, hôm nay, ngày sau. Mỗi lần lật, ngày mới được đọc lên. Khi giảm chuyển động, tờ đổi tại chỗ.
+- `locale`: khác `vi` thì chữ trên tờ là tiếng Anh, tên can chi và tiết khí vẫn giữ tiếng Việt. Bỏ trống thì theo [`VuiProvider`](/react/#ngôn-ngữ). `labels` đổi từng chữ.
+- **Hàm trong `@/lib/lunar`**: `dayName(date)`, `lunarMonthCanChi(lunar)`, `lunarMonthDays(date)`, `solarTermOn(date)`.
 
 Cài: `npx shadcn add @vui/lich-bloc`. Xem [React](/react/).
 

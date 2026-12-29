@@ -6,7 +6,7 @@ description: "Các thao tác cho đúng một thứ, mở ngay trên nó: chuộ
 import Preview from '../../../components/Preview.astro'
 import PropsTable from '../../../components/PropsTable.astro'
 
-Context menu (menu ngữ cảnh) không có hiện vật riêng: tấm menu là tấm của [Dropdown menu](/components/dropdown-menu/). Khác ở chỗ mở: không có nút, menu mở ngay trên thứ cần thao tác (một người trong cây gia phả, một tấm ảnh) và hiện đúng chỗ con trỏ. Trong lúc menu mở, thứ ấy có viền đỏ son để rõ thao tác đang nhắm vào đâu.
+Context menu (menu ngữ cảnh) không có nút: menu mở ngay trên thứ cần thao tác (một người trong cây gia phả, một tấm ảnh), đúng chỗ con trỏ. Trong lúc menu mở, thứ ấy có viền đỏ son. Component không có hiện vật riêng: tấm menu là tấm của [Dropdown menu](/components/dropdown-menu/).
 
 HTML không có menu ngữ cảnh riêng, nên bản HTML thuần là một menu `popover` và một đoạn script ngắn mở nó ở chỗ con trỏ.
 
@@ -67,11 +67,11 @@ HTML không có menu ngữ cảnh riêng, nên bản HTML thuần là một menu
 
 ## Hướng dẫn
 
-- Menu ngữ cảnh là lối tắt: mọi thao tác trong đó phải có cách khác để tới (nút "…" mở [Dropdown menu](/components/dropdown-menu/), trang chi tiết). Trên điện thoại ít người biết nhấn giữ, bàn phím ít người biết phím menu.
-- Chỉ các thao tác cho đúng thứ được nhấn, việc hay làm lên đầu, việc xoá cuối cùng sau một đường kẻ, màu gạch nung, và mở [Dialog](/components/dialog/) hỏi lại.
-- Chữ bắt đầu bằng động từ: "Sửa thông tin", "Thêm con". Ghi tên thứ đang thao tác vào tên menu (`aria-label="Thao tác cho Vạn Văn Minh"`).
-- Vùng mở menu (`.vui-context-area`) phải focus được (`tabindex="0"` nếu không phải link hay nút) để phím menu / Shift+F10 mở được, và có gợi ý nối bằng `aria-describedby`. Nhấn giữ không bật khung chọn chữ của điện thoại.
-- HTML thuần: menu là nhóm nút trong `popover`, như Dropdown menu; script mở ở chỗ con trỏ (`--vui-context-x`, `--vui-context-y`), ↓ ↑ chuyển nút, Esc hoặc bấm ra ngoài đóng và focus về vùng. Muốn đủ mẫu menu của WAI-ARIA (gõ chữ để nhảy, menu con), dùng bản React.
+- **Chỉ là lối tắt**: mọi thao tác trong đó phải có cách khác để tới (nút "…" mở [Dropdown menu](/components/dropdown-menu/), trang chi tiết), vì ít người biết nhấn giữ hay phím menu.
+- **Nội dung**: chỉ các thao tác cho đúng thứ được nhấn, việc hay làm lên đầu. Việc xoá ở cuối, sau một đường kẻ, màu gạch nung, và mở [Dialog](/components/dialog/) hỏi lại.
+- **Chữ**: bắt đầu bằng động từ, như "Sửa thông tin", "Thêm con". Tên menu ghi thứ đang thao tác (`aria-label="Thao tác cho Vạn Văn Minh"`).
+- **Vùng mở menu** (`.vui-context-area`): phải focus được (`tabindex="0"` nếu không phải link hay nút) để phím menu / Shift+F10 mở được, và có gợi ý nối bằng `aria-describedby`.
+- **Bàn phím ở HTML thuần**: ↓ ↑ chuyển nút, Esc hoặc bấm ra ngoài đóng và focus về vùng. Cần gõ chữ để nhảy hay menu con thì dùng bản React.
 
 ## React
 
@@ -89,9 +89,9 @@ import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator,
 </ContextMenu>
 ```
 
-- Dựng trên ContextMenu của Base UI: chuột phải, nhấn giữ trên màn hình cảm ứng; ↓ ↑ đi trong menu, gõ chữ nhảy tới mục, Esc đóng.
-- Các mục là các mục của Dropdown menu, đổi tên: `ContextMenuItem` (`icon`, `shortcut`, `tone`), `ContextMenuCheckboxItem`, `ContextMenuRadioGroup` + `ContextMenuRadioItem`, `ContextMenuGroup`, `ContextMenuLabel`, `ContextMenuSeparator`.
-- `ContextMenuTrigger` vẽ một `<div class="vui-context-area">`; `render` để dùng thẻ của bạn.
+- **Thao tác**: mở bằng chuột phải hoặc nhấn giữ trên màn hình cảm ứng; ↓ ↑ đi trong menu, gõ chữ nhảy tới mục, Esc đóng.
+- **Các mục**, giống Dropdown menu: `ContextMenuItem` (`icon`, `shortcut`, `tone`), `ContextMenuCheckboxItem`, `ContextMenuRadioGroup` + `ContextMenuRadioItem`, `ContextMenuGroup`, `ContextMenuLabel`, `ContextMenuSeparator`.
+- `ContextMenuTrigger`: vẽ một `<div class="vui-context-area">`; `render` để dùng thẻ của bạn.
 
 Cài: `npx shadcn add @vui/context-menu`. Xem [React](/react/).
 

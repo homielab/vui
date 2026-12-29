@@ -5,32 +5,32 @@ description: "Thiết kế giao diện cho chữ tiếng Việt: dấu chồng, 
 
 import Preview from '../../components/Preview.astro'
 
-Tiếng Việt viết bằng chữ Latinh, nhưng gần như chữ nào cũng có dấu, và một chữ có thể mang hai dấu chồng lên nhau: â thêm sắc thành ấ, ô thêm nặng thành ộ. Giao diện làm cho tiếng Anh thường vỡ ở bốn chỗ: dấu bị cắt, dòng quá chật, font thiếu chữ, và chữ bị ngắt sai chỗ. Trang này đi qua từng chỗ, kèm cách Vietnam UI xử lý.
+Phần lớn chữ tiếng Việt có dấu, và một chữ có thể mang hai dấu chồng lên nhau: â thêm sắc thành ấ, ô thêm nặng thành ộ. Giao diện làm cho tiếng Anh thường vỡ ở bốn chỗ: dấu bị cắt, dòng quá chật, font thiếu chữ, và chữ bị ngắt sai chỗ.
 
 ## Dấu chồng cần chỗ
 
-Tiếng Việt có sáu thanh, năm thanh có dấu. Dấu thanh đặt trên hay dưới nguyên âm, kể cả nguyên âm đã có mũ hay móc (ă, â, ê, ô, ơ, ư). Khi viết hoa, dấu chồng như Ấ, Ầ, Ẩ, Ẫ vượt khỏi chiều cao chữ hoa, có khi vượt cả nét lên của chữ thường; dấu nặng (Ậ, Ộ) lại nằm dưới chân chữ.
+Dấu thanh đặt trên hay dưới nguyên âm, kể cả nguyên âm đã có mũ hay móc (ă, â, ê, ô, ơ, ư). Khi viết hoa, dấu chồng như Ấ, Ầ, Ẩ, Ẫ vượt khỏi chiều cao chữ hoa; dấu nặng (Ậ, Ộ) nằm dưới chân chữ.
 
-Vì vậy `line-height: 1` cộng `overflow: hidden` sẽ cắt mất dấu. Ở dòng trên, Ễ mất dấu ngã và dấu hỏi của Ả bị cắt còn như dấu sắc: "VIỄN CẢNH" đọc thành "VIÊN CÁNH". Dòng dưới đủ chỗ:
+Vì vậy `line-height: 1` cộng `overflow: hidden` sẽ cắt mất dấu. Ở dòng trên, "VIỄN CẢNH" đọc thành "VIÊN CÁNH". Dòng dưới đủ chỗ:
 
 <Preview stack code={`<p style="margin:0;font-family:var(--vui-font-family-display);font-size:var(--vui-font-size-display);font-weight:700;line-height:1;overflow:hidden">VIỄN CẢNH</p>
 <p style="margin:0;font-family:var(--vui-font-family-display);font-size:var(--vui-font-size-display);font-weight:700;line-height:var(--vui-font-line-height-tight)">VIỄN CẢNH</p>`} />
 
-- Tiêu đề: line-height từ 1.2 trở lên (`--vui-font-line-height-tight`).
-- Chữ thân: từ 1.5 trở lên; Vietnam UI dùng 1.6 (`normal`) và 1.7 (`relaxed`) cho bài đọc dài. Dấu nặng của dòng trên và dấu chồng của dòng dưới cần khoảng trống để không chạm nhau.
-- Nút và ô nhập: lấy chiều cao từ token kích thước (`--vui-size-control-md`) thay vì từ line-height, và đừng `overflow: hidden` sát chữ.
-- Tránh viết hoa cả câu: chữ hoa có dấu chồng cao, dày và khó đọc hơn chữ thường.
+- **Tiêu đề**: line-height từ 1.2 trở lên (`--vui-font-line-height-tight`).
+- **Chữ thân**: từ 1.5 trở lên, để dấu nặng của dòng trên không chạm dấu chồng của dòng dưới. Vietnam UI dùng 1.6 (`normal`), và 1.7 (`relaxed`) cho bài đọc dài.
+- **Nút và ô nhập**: lấy chiều cao từ token kích thước (`--vui-size-control-md`), không từ line-height. Đừng đặt `overflow: hidden` sát chữ.
+- **Viết hoa**: tránh viết hoa cả câu, vì chữ hoa có dấu chồng dày và khó đọc.
 
 ## Font phải có đủ dấu
 
-Font thiếu chữ tiếng Việt vẫn hiện được chữ, nhưng trình duyệt lấy riêng những chữ có dấu từ font dự phòng. Kết quả là một từ lẫn hai kiểu chữ, như "Vi" một font, "ệ" một font khác. Trước khi chọn font, gõ thử `Ặ Ễ Ở Ữ ặ ễ ở ữ Đ đ` ở cả chữ thường, chữ đậm và chữ nghiêng.
+Khi font thiếu chữ tiếng Việt, trình duyệt lấy riêng những chữ có dấu từ font dự phòng, nên một từ lẫn hai kiểu chữ: "Vi" một font, "ệ" một font khác. Trước khi chọn font, gõ thử `Ặ Ễ Ở Ữ ặ ễ ở ữ Đ đ` ở cả chữ thường, chữ đậm và chữ nghiêng.
 
 Trên Google Fonts và Fontsource, font hỗ trợ tiếng Việt có bộ ký tự (subset) `vietnamese`. Vietnam UI dùng:
 
-- **Vietnam UI Sans** cho chữ giao diện: phát triển từ Be Vietnam Pro do người Việt thiết kế, dấu chồng ngồi đúng chỗ cả khi viết hoa.
-- **Alegreya** cho tiêu đề, **JetBrains Mono** cho mã: cả hai có đủ subset `vietnamese`.
+- **[Vietnam UI Sans](/vietnam-ui-sans/)** cho chữ giao diện, phát triển từ Be Vietnam Pro do người Việt thiết kế.
+- **Alegreya** cho tiêu đề và **JetBrains Mono** cho mã, cả hai có subset `vietnamese`.
 
-Vietnam UI Sans là một file đủ mọi chữ, chỉ cần tải trước file đó. Font lấy từ Google Fonts hay Fontsource thì bộ `vietnamese` là một file riêng, khai báo bằng `unicode-range`. Trang tiếng Việt gần như luôn cần cả hai file `latin` và `vietnamese`, nên tải trước (preload) cả hai, nếu không dấu sẽ hiện chậm hơn chữ:
+Hãy tải trước (preload) font. Vietnam UI Sans là một file đủ mọi chữ, chỉ cần tải trước file đó. Font từ Google Fonts hay Fontsource để bộ `vietnamese` ở file riêng, khai báo bằng `unicode-range`; trang tiếng Việt nên tải trước cả file `latin` và `vietnamese`, nếu không dấu sẽ hiện chậm hơn chữ:
 
 ```css
 @font-face {
@@ -45,7 +45,7 @@ Vietnam UI Sans là một file đủ mọi chữ, chỉ cần tải trước fil
 
 ## Một chữ, hai cách lưu
 
-Cùng chữ "ế" có thể lưu thành một ký tự (dạng NFC) hoặc ba ký tự: e, dấu mũ, dấu sắc (dạng NFD). Chữ chép từ tên file trên macOS hay từ vài bộ gõ có thể là NFD. Mắt thấy giống nhau, nhưng tìm kiếm, so sánh và đếm độ dài thì khác, và vài font đặt dấu NFD lệch chỗ. Chuẩn hoá về NFC khi nhận dữ liệu, sắp xếp theo quy tắc tiếng Việt:
+Cùng chữ "ế" có thể lưu thành một ký tự (dạng NFC) hoặc ba ký tự: e, dấu mũ, dấu sắc (dạng NFD). Chữ chép từ tên file trên macOS hay từ vài bộ gõ có thể là NFD. Nhìn thì giống nhau, nhưng tìm kiếm, so sánh và đếm độ dài cho kết quả khác. Hãy chuẩn hoá về NFC khi nhận dữ liệu và sắp xếp theo quy tắc tiếng Việt:
 
 ```js
 const name = input.value.normalize('NFC')
@@ -57,24 +57,24 @@ const plain = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd
 
 ## Ngắt dòng và cắt chữ
 
-- Chữ Việt là các tiếng cách nhau bằng khoảng trắng, nên trình duyệt có thể ngắt dòng giữa một từ, như "Việt" một dòng và "Nam" dòng sau. Với tên ngắn và nhãn quan trọng, dùng khoảng trắng không ngắt (`Hà&nbsp;Nội`) hoặc `white-space: nowrap`.
-- Cắt một dòng bằng `text-overflow: ellipsis` cần `overflow: hidden`: để line-height từ 1.4 trở lên hoặc thêm `padding-block`, kẻo dấu bị cắt như ví dụ trên. `line-clamp` cho nhiều dòng cũng vậy.
-- Đừng đặt bề rộng cố định theo độ dài chữ tiếng Anh: "Sign out" thành "Đăng xuất", "Download" thành "Tải xuống".
-- Đặt `<html lang="vi">`: trình đọc màn hình đọc bằng giọng tiếng Việt, và trình duyệt chọn đúng quy tắc chữ hoa, dấu ngoặc kép.
+- **Ngắt dòng**: trình duyệt có thể ngắt giữa một từ, như "Việt" một dòng và "Nam" dòng sau. Với tên ngắn và nhãn quan trọng, dùng khoảng trắng không ngắt (`Hà&nbsp;Nội`) hoặc `white-space: nowrap`.
+- **Cắt chữ**: `text-overflow: ellipsis` và `line-clamp` cần `overflow: hidden`, nên để line-height từ 1.4 trở lên hoặc thêm `padding-block`, kẻo dấu bị cắt.
+- **Bề rộng**: không đặt cố định theo chữ tiếng Anh. "Sign out" thành "Đăng xuất", "Download" thành "Tải xuống".
+- **Ngôn ngữ**: đặt `<html lang="vi">` để trình đọc màn hình đọc bằng giọng tiếng Việt, và trình duyệt dùng đúng quy tắc chữ hoa, dấu ngoặc kép.
 
 <Preview code={`<p lang="vi" style="margin:0;max-width:16rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;line-height:var(--vui-font-line-height-normal)">Ủy ban nhân dân phường Hoàn Kiếm, thành phố Hà Nội</p>`} />
 
 ## Tìm kiếm, sắp xếp, ngày và số
 
-Mấy việc dưới đây app Việt nào cũng phải làm, và cách làm quen tay từ tiếng Anh thường cho kết quả sai.
+App Việt nào cũng cần những việc dưới đây, và cách làm quen tay từ tiếng Anh thường cho kết quả sai.
 
 | Việc | Cách hay gặp | Kết quả | Đúng |
 | --- | --- | --- | --- |
-| Bỏ dấu để tìm kiếm | `normalize('NFD')` rồi xoá dấu | "Đà Nẵng" thành "Đa Nang": gõ "da nang" không ra, vì đ là một chữ cái riêng, Unicode không tách được | `boDau('Đà Nẵng')` → "Da Nang" |
+| Bỏ dấu để tìm kiếm | `normalize('NFD')` rồi xoá dấu | "Đà Nẵng" thành "Đa Nang", gõ "da nang" không ra, vì Unicode không tách được chữ đ | `boDau('Đà Nẵng')` → "Da Nang" |
 | So chuỗi khi lọc | `includes()` trên chuỗi gốc | "Huế" lưu dạng tổ hợp không khớp "Huế" lưu dạng dựng sẵn | `timKhongDau('Thừa Thiên Huế', 'hue')` → `true` |
-| Sắp danh sách người | `sort()` theo cả họ tên | Cả lớp xếp theo họ: một nửa nằm dưới chữ N (Nguyễn) | `soSanhTen`: theo tên gọi rồi mới tới họ, "Lê Văn An" trước "Bùi Thị Bình" |
+| Sắp danh sách người | `sort()` theo cả họ tên | Xếp theo họ, một nửa nằm dưới chữ N (Nguyễn) | `soSanhTen`: theo tên gọi rồi mới tới họ, "Lê Văn An" trước "Bùi Thị Bình" |
 | Thứ tự chữ cái | `sort()` mặc định (theo mã Unicode) | "Ân" và "Đạt" rơi xuống cuối, sau cả "Vũ" | `soSanhTen` dùng bảng chữ cái Việt: a ă â, d đ, o ô ơ |
-| Chữ đầu cho avatar | Chữ đầu của từ đầu tiên | "Nguyễn Thị Minh Khai" ra "N", giống hàng triệu người họ Nguyễn | `chuDau(…)` → "K": người Việt gọi nhau bằng tên |
+| Chữ đầu cho avatar | Chữ đầu của từ đầu tiên | "Nguyễn Thị Minh Khai" ra "N", trùng với mọi người họ Nguyễn | `chuDau(…)` → "K": người Việt gọi nhau bằng tên |
 | Ngày | `toLocaleDateString()` | "12/21/2026" trên máy đặt tiếng Anh | `dinhDangNgay(date)` → "21/12/2026" |
 | Số | `toLocaleString()` | "1,234,567.5": ở Việt Nam dấu phẩy là phần thập phân | `dinhDangSo(1234567.5)` → "1.234.567,5" |
 | Thông báo lỗi biểu mẫu | Bong bóng mặc định của trình duyệt | "Please fill out this field" trên máy đặt tiếng Anh | `thongBaoLoi(el.validity, el)` → "Vui lòng điền ô này." |
@@ -107,15 +107,16 @@ tien(1234567) // "1.234.567 ₫"
 thongBaoLoi(input.validity, input) // "Vui lòng điền ô này."
 ```
 
-- **Chữ đầu là chữ của tên gọi.** Một chữ: chữ đầu của từ cuối. Hai chữ: họ rồi tên ("NK"). Tên một từ ra một chữ. [Avatar](/components/avatar/) dùng đúng hàm này qua prop `name`.
-- **Tên gọi là từ cuối cùng.** Đúng với gần hết tên người Việt; tên kép ("Minh Khai") vẫn sắp theo "Khai", như sổ điểm ở trường.
-- `cachDay` đếm ngày theo lịch: 23 giờ hôm qua vẫn là "hôm qua" suốt cả hôm nay. Tham số thứ hai là mốc "bây giờ", để test hay máy chủ cố định được. Ngày không hợp lệ (`NaN`) cho chuỗi rỗng.
-- `dinhDangNgay` lấy ngày giờ theo múi giờ của máy; số tiền bằng chữ nằm ở [Currency input](/components/currency-input/#đọc-số-thành-chữ).
-- `thongBaoLoi` đổi mọi cờ của `ValidityState` thành câu tiếng Việt (hoặc tiếng Anh khi `lang: 'en'`); các ô nhập React tự gọi sẵn — xem [Thông báo lỗi](/components/fieldset/#thông-báo-lỗi).
-- [Combobox](/components/combobox/), [Command](/components/command/), [Tree view](/components/tree/) và mẫu [bảng dữ liệu](/app-screens/) lọc và sắp bằng chính các hàm này.
+- **`tenGoi`**: lấy từ cuối cùng. Tên kép ("Minh Khai") vẫn tính là "Khai", như sổ điểm ở trường.
+- **`chuDau`**: một chữ là chữ đầu của tên gọi; hai chữ là họ rồi tên ("NK"). Tên một từ ra một chữ. [Avatar](/components/avatar/) dùng hàm này qua prop `name`.
+- **`cachDay`**: đếm ngày theo lịch, nên 23 giờ hôm qua vẫn là "hôm qua" suốt cả hôm nay. Tham số thứ hai là mốc "bây giờ", dùng khi test hay chạy trên máy chủ. Hàm chỉ trả lời bằng tiếng Việt; ngày không hợp lệ (`NaN`) cho chuỗi rỗng.
+- **`dinhDangNgay`**: dùng múi giờ của máy.
+- **`tien`**: chỉ ra chữ số. Số tiền bằng chữ nằm ở [Currency input](/components/currency-input/#đọc-số-thành-chữ).
+- **`thongBaoLoi`**: đổi mọi cờ của `ValidityState` thành câu tiếng Việt, hoặc tiếng Anh khi `lang: 'en'`. Các ô nhập React tự gọi sẵn; xem [Thông báo lỗi](/components/fieldset/#thông-báo-lỗi).
+- **Component dùng sẵn**: [Combobox](/components/combobox/), [Command](/components/command/), [Tree view](/components/tree/) và mẫu [bảng dữ liệu](/app-screens/) lọc và sắp bằng các hàm này.
 
 Dùng thử ngay: công cụ [Bỏ dấu tiếng Việt](/tools/remove-marks/), dán chữ có dấu rồi chép bản không dấu hoặc slug.
 
 ## Trong Vietnam UI
 
-Thang cỡ chữ, line-height và ba font nằm ở trang [Chữ](/typography/). Ô nhập và nút lấy chiều cao từ token kích thước; [Navbar](/components/navbar/) cắt tên dài bằng dấu ba chấm trong một dòng cao 40px, nên dấu không bị cắt.
+Thang cỡ chữ, line-height và ba font nằm ở trang [Chữ](/typography/). Các component đã theo những quy tắc trên: ô nhập và nút lấy chiều cao từ token kích thước, [Navbar](/components/navbar/) cắt tên dài mà không cắt dấu.

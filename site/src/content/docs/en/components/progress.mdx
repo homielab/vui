@@ -24,12 +24,18 @@ How far along a task is: an upload, an import, the steps of a form. Roofers lay 
 
 ## Guidelines
 
-- If the total is known, give a value; if not, leave out `value` and the bar shows activity.
-- Show a number people understand (12 / 40 photos), not only a percentage, and put the same words in `aria-valuetext` so screen readers say them too (React does).
-- With reduced motion, a bar without a value does not sweep; the whole track fills faintly.
-- `data-tone`: cinnabar by default; `success` when done, `info`, `accent` (a warning: nearly full) and `danger` (failed, over the limit). Say it in words too, never by colour alone.
-- Under about 2 seconds, no progress bar is needed.
-- Shape: a row of roof tiles: fish-scale tile lines on the filled part, small corners (`--vui-radius-sm`); 14px tall.
+| `data-tone` | Use |
+| --- | --- |
+| not set | In progress (cinnabar) |
+| `success` | Done |
+| `info` | Information |
+| `accent` | A warning: nearly full |
+| `danger` | Failed, over the limit |
+
+- **Colour**: say it in words too, never by colour alone.
+- **Value**: if the total is known, set `value`; if not, leave out `value` and the bar keeps moving (with reduced motion the whole track fills faintly instead).
+- **Number**: show one people understand (12 / 40 photos), not only a percentage, and put the same words in `aria-valuetext` (React does).
+- **Short tasks**: under about 2 seconds, no progress bar is needed.
 
 ## React
 
@@ -40,7 +46,9 @@ import { Progress } from '@/components/ui/progress'
 <Progress label='Reading the GEDCOM file' />
 ```
 
-- `tone`: `primary` (default), `success`, `info`, `accent`, `danger`. `format` writes the value; `wrapProps` go to the wrapper.
+- `tone`: `primary` (default), `success`, `info`, `accent`, `danger`.
+- `format`: a function that writes the value.
+- `wrapProps`: props of the wrapper.
 
 Install: `npx shadcn add @vui/progress`. See [React](/en/react/).
 

@@ -14,19 +14,18 @@ Bật tắt cho cài đặt có hiệu lực ngay.
 
 ### Cỡ lớn
 
-`data-size="lg"` trên switch: 52 × 28px, núm 22px, hoa thị lớn theo; cho màn hình cảm ứng.
+Đặt `data-size="lg"` trên switch: 52 × 28px. Dùng cho màn hình cảm ứng.
 
 <Preview code={`<label class="vui-switch-label"><input class="vui-switch" data-size="lg" type="checkbox" role="switch" checked /> Tự động cập nhật</label>
 <label class="vui-switch-label"><input class="vui-switch" data-size="lg" type="checkbox" role="switch" /> Nhắc ngày giỗ</label>`} />
 
 ## Hướng dẫn
 
-- Bật: rãnh xanh lúa. Tắt: rãnh `border-strong` (3:1).
-- Là checkbox native có `role="switch"`: bật tắt bằng phím cách, không cần script; trạng thái là `checked` (không dùng `aria-checked`). Nhãn bọc quanh nên bấm được.
-- Trong form, gửi `name=on` khi bật và không gửi gì khi tắt, như mọi checkbox.
-- Không cần nút Lưu. Nếu cần Lưu, dùng checkbox.
-- Có sẵn kiểu cho chế độ tương phản cao của Windows.
-- Khi bật, núm mở thành hoa thị. Chế độ tương phản cao giữ núm tròn.
+- **Khi nào dùng**: cài đặt có hiệu lực ngay, không cần nút Lưu. Nếu cần Lưu, dùng checkbox.
+- **HTML**: checkbox gốc có `role="switch"`, không cần script. Trạng thái là `checked`, không dùng `aria-checked`. Nhãn bọc quanh nên bấm được.
+- **Bàn phím**: phím cách để bật tắt.
+- **Trong form**: gửi `name=on` khi bật, không gửi gì khi tắt, như mọi checkbox.
+- **Hình dáng**: khi bật, rãnh xanh lúa và núm mở thành hoa thị. Chế độ tương phản cao giữ núm tròn.
 
 ## React
 
@@ -37,7 +36,7 @@ import { Switch } from '@/components/ui/switch'
 <Switch label='Tự động cập nhật' checked={auto} onCheckedChange={setAuto} />
 ```
 
-`size='lg'` cho switch 52 × 28px. `hint` thêm dòng mô tả dưới nhãn, `error` thay nó bằng lỗi được đọc lên (như Checkbox); `aria-invalid` vẽ viền lỗi quanh công tắc.
+`hint` thêm dòng mô tả dưới nhãn; `error` thay nó bằng lỗi được đọc lên. `aria-invalid` vẽ viền lỗi quanh công tắc.
 
 Cài: `npx shadcn add @vui/switch`. Xem [React](/react/).
 

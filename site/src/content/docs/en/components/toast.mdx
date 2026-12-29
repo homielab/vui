@@ -15,13 +15,12 @@ A short message after an action, that shows and then hides itself.
 
 ## Guidelines
 
-- Feedback on what the person just did: saved, deleted, sent. Anything that must stay on screen is an Alert.
-- Hides after 5 seconds; 10 with an action (Undo). Pauses on hover and focus.
-- At most one action. There is always a close button.
-- Bottom end corner on wide screens (bottom-right, bottom-left in right-to-left pages), bottom-centre on phones. Swipe towards the end to dismiss (React follows `<html dir>` by itself; `dir` on `Toaster` overrides it).
-- Without React: the `<div class="vui-toaster" role="status">` region must be on the page from the start; insert each `.vui-toast` into it. A toast inserted together with its region is not read.
-- Keyboard: F6 jumps to the notification region.
-- Shape: even corners (`--vui-radius-md`); the tone is on the starting edge.
+- **When to use**: feedback on what the person just did: saved, deleted, sent. Anything that must stay is an Alert.
+- **Time**: hides after 5 seconds, or 10 with an action (Undo). Pauses on hover and focus.
+- **Buttons**: at most one action, and always a close button.
+- **Position**: bottom end corner on wide screens, bottom centre on phones. Swipe towards the end to dismiss.
+- **Keyboard**: F6 jumps to the notification region.
+- **Without React**: keep a `<div class="vui-toaster" role="status">` region on the page from the start, and insert each `.vui-toast` into it. Screen readers don't read a toast inserted together with its region.
 
 ## React
 
@@ -44,9 +43,9 @@ toast({
 })
 ```
 
-- The labels are Vietnamese by default, English under [`VuiProvider`](/en/react/#language): `closeLabel` (default "Đóng") names the close button and `label` (default "Vùng thông báo (F6)") the region.
-- `limit` (default 3) is how many show at once; `className` goes to the region. `duration` per toast: 5 s by default, 10 s with an action.
-- The tone colours come with the toast styles: a page without Alert still shows them.
+- `duration` changes how long one toast stays (milliseconds), `limit` how many show at once (3 by default).
+- `dir`: the swipe direction, following `<html dir>` by default.
+- `closeLabel`, `label`: names of the close button and the region, Vietnamese by default, English under [`VuiProvider`](/en/react/#language).
 
 Install: `npx shadcn add @vui/toast`. See [React](/en/react/).
 

@@ -17,10 +17,9 @@ Hình dáng nội dung đang tải.
 
 ## Hướng dẫn
 
-- Vẽ gần đúng hình dạng nội dung thật để trang không nhảy khi dữ liệu về.
-- Ẩn với trình đọc màn hình (`aria-hidden`); vùng đang tải có `aria-busy="true"` và một dòng `vui-sr-only` nói đang tải gì.
-- Ánh sáng lướt qua chậm; tắt khi người dùng chọn giảm chuyển động.
-- Hình dáng: góc bo đều (`--vui-radius-sm`, dòng chữ `-xs`) để chỗ chờ giống component sẽ thay vào; `data-shape="circle"` vẫn tròn.
+- **Hình dáng**: vẽ gần đúng nội dung thật để trang không nhảy khi dữ liệu về.
+- **Trình đọc màn hình**: skeleton có `aria-hidden="true"`; vùng đang tải có `aria-busy="true"` và một dòng `vui-sr-only` nói đang tải gì.
+- **Chuyển động**: ánh sáng tắt khi người dùng chọn giảm chuyển động.
 
 ## React
 
@@ -33,8 +32,8 @@ import { Skeleton } from '@/components/ui/skeleton'
 </div>
 ```
 
-- `shape`: `block` (mặc định), `text`, `circle`. `lines` vẽ nhiều dòng chữ, dòng cuối ngắn hơn, trong một khối bọc có class `vui-skeleton-lines`; `className` và `style` gắn vào khối bọc đó.
-- Trang viết từ phải sang trái: vệt sáng chạy từ phải sang trái.
+- `shape`: `block` (mặc định), `text`, `circle`.
+- `lines`: vẽ nhiều dòng chữ, dòng cuối ngắn hơn, trong một khối bọc `vui-skeleton-lines`; `className` và `style` gắn vào khối bọc đó.
 
 Cài: `npx shadcn add @vui/skeleton`. Xem [React](/react/).
 

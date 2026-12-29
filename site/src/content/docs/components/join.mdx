@@ -6,7 +6,7 @@ description: "Ghép nút, ô nhập, select liền nhau thành một khối, nh�
 import Preview from '../../../components/Preview.astro'
 import PropsTable from '../../../components/PropsTable.astro'
 
-Bộ khung gỗ của đình làng dựng không cần đinh: cột, xà, kẻ, bẩy ăn vào nhau bằng **mộng**, đầu này đục lỗ, đầu kia làm chốt, khít đến mức nhìn như một khối. Join làm việc đó cho component: các nút, ô nhập, select đứng liền nhau, chung một đường viền ở chỗ nối. Phần cách điệu: chỉ hai đầu khối giữ góc bo, các góc ở chỗ nối được vuông lại, như hai thanh gỗ đã vào mộng.
+Bộ khung gỗ của đình làng dựng không cần đinh: cột, xà, kẻ, bẩy ăn vào nhau bằng **mộng**, đầu này đục lỗ, đầu kia làm chốt, khít đến mức nhìn như một khối. Join làm việc đó cho component: nút, ô nhập, select đứng liền nhau, chung một đường viền ở chỗ nối. Phần cách điệu: chỉ hai đầu khối giữ góc bo, các góc ở chỗ nối vuông lại.
 
 <Preview stack wide code={`<div class="vui-join" role="group" aria-label="Tìm trong gia phả">
   <input class="vui-input" type="search" aria-label="Tên người cần tìm" placeholder="Nguyễn Văn An">
@@ -31,14 +31,13 @@ Bộ khung gỗ của đình làng dựng không cần đinh: cột, xà, kẻ, 
 
 ## Hướng dẫn
 
-- Đặt thẳng các control của VUI vào `.vui-join`: `.vui-btn`, `.vui-input`, `.vui-select-wrap`. Class của chúng giữ nguyên.
-- Một `.vui-field` (nhãn + ô nhập hoặc select, thứ `<Input>` và `<Select>` của React tạo ra) cũng đặt thẳng vào được: nhãn không hiện nhưng trình đọc màn hình vẫn đọc, gợi ý hoặc lỗi nằm dưới ô nhập.
-- Ô nhập và select chiếm chỗ còn lại, nút giữ bề rộng của mình. Muốn khối dài hết hàng thì cho `.vui-join` `display: flex` hoặc một bề rộng.
-- `data-orientation="vertical"` xếp dọc: góc lớn còn ở trên cùng bên trái và dưới cùng bên phải.
-- Hai control cạnh nhau chung một đường viền. Control đang focus hoặc đang rê chuột nổi lên trên (token `--vui-layer-raised`), nên viền và vòng focus không bị control bên cạnh che.
-- Nút liên quan nhau: thêm `role="group"` và `aria-label`. Ô nhập trong khối vẫn cần tên (`<label>` hoặc `aria-label`).
-- Một khối chỉ một nút chính (`data-variant="primary"`); hai nút chính cạnh nhau không có viền ngăn.
-- Nhóm nút bật / tắt hay chọn một: dùng [Toggle group](/components/toggle-group/), nó dựng trên Join.
+- **Đặt thẳng vào `.vui-join`**: `.vui-btn`, `.vui-input`, `.vui-select-wrap`, giữ nguyên class của chúng.
+- **Có nhãn**: `.vui-field` (thứ `<Input>` và `<Select>` của React tạo ra) cũng đặt vào được. Nhãn ẩn đi nhưng vẫn được đọc, gợi ý hoặc lỗi nằm dưới ô nhập.
+- **Bề rộng**: ô nhập và select chiếm chỗ còn lại, nút giữ bề rộng của mình. Muốn khối dài hết hàng thì đặt `display: flex` hoặc một bề rộng cho `.vui-join`.
+- **Xếp dọc**: `data-orientation="vertical"`.
+- **Tên**: nhóm nút liên quan nhau cần `role="group"` và `aria-label`. Ô nhập trong khối vẫn cần `<label>` hoặc `aria-label`.
+- **Nút chính**: mỗi khối chỉ một `data-variant="primary"`, vì hai nút chính cạnh nhau không có viền ngăn.
+- **Nút bật / tắt hay chọn một**: dùng [Toggle group](/components/toggle-group/).
 
 ## React
 
@@ -53,8 +52,8 @@ import { Join } from '@/components/ui/join'
 ```
 
 - `orientation`: `'horizontal'` (mặc định) hoặc `'vertical'`.
-- `render`: đổi thẻ `<div>` sang thẻ khác (vd. `<fieldset />`).
-- `<Input>` và `<Select>` vẫn cần `label`: trong Join nó thành tên đọc cho trình đọc màn hình.
+- `render`: đổi thẻ `<div>` sang thẻ khác, như `<fieldset />`.
+- `<Input>` và `<Select>` vẫn cần `label`: trong Join nó thành tên cho trình đọc màn hình.
 
 Cài: `npx shadcn add @vui/join`. Xem [React](/react/).
 

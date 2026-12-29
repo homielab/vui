@@ -6,7 +6,7 @@ description: "Thanh điều hướng dưới cùng của màn hình điện tho�
 import Preview from '../../../components/Preview.astro'
 import PropsTable from '../../../components/PropsTable.astro'
 
-Dock không có hiện vật riêng: nó dùng lại câu chuyện của mái đình. Chỗ bạn đang đứng có icon đỏ son trên nền son nhạt, góc bo nhỏ. Nguồn gốc hình dáng: [Mái đình thành hình dáng component](/origins/#mái-đình-thành-hình-dáng-component).
+Dock không có hiện vật riêng: nó dùng lại câu chuyện của [mái đình](/origins/#mái-đình-thành-hình-dáng-component). Mục đang đứng có icon đỏ son trên nền son nhạt, góc bo nhỏ.
 
 <Preview code={`<div style="max-inline-size:360px;margin-inline:auto;overflow:auto;border:1px solid var(--vui-color-border-default);background:var(--vui-color-bg-canvas);block-size:240px" role="group" aria-label="Màn hình điện thoại" tabindex="0">
   <div style="display:grid;gap:12px;padding:16px">
@@ -27,13 +27,15 @@ Dock không có hiện vật riêng: nó dùng lại câu chuyện của mái đ
 
 ## Hướng dẫn
 
-- Cho 3 đến 5 nơi chính của app trên điện thoại, mỗi nơi một icon và một nhãn ngắn (một hai từ). Nhiều hơn thì đưa phần còn lại vào mục "Thêm" hoặc Drawer. Màn hình rộng dùng [Navbar](/components/navbar/) hoặc [Menu điều hướng](/components/nav-menu/): tự ẩn Dock bằng media query của trang.
-- `<nav class="vui-dock" aria-label="…">` chứa `<ul class="vui-dock-list">`; mỗi mục là `<a class="vui-dock-item">` (hoặc `<button>` khi nó mở thứ gì đó thay vì sang trang) gồm icon `aria-hidden="true"` và `<span class="vui-dock-label">`. Luôn có nhãn chữ: icon đứng một mình không đủ.
-- Nơi đang đứng: `aria-current="page"`. Nó khác các mục kia ở nền son nhạt sau icon, màu chữ và màu icon, không chỉ ở màu.
-- Dock là `position: sticky`, không phải `fixed`: đặt nó cuối trang (hoặc cuối vùng cuộn), trang cao ít nhất bằng màn hình (`min-block-size: 100dvh` và nội dung chính `flex: 1`). Nó ở lại đáy khi cuộn và nằm sau dòng cuối khi hết trang, nên không che nội dung.
-- Vùng an toàn của máy: Dock tự chừa `env(safe-area-inset-bottom)`; trang cần `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">` để giá trị ấy có hiệu lực.
-- Mỗi mục cao 56px, rộng ít nhất 44px. Bàn phím: Tab qua từng mục như mọi link.
-- Hình dáng: vòng focus và nền sau icon có góc bo nhỏ (`--vui-radius-sm`); chế độ tương phản cao thay nền bằng khung quanh icon.
+- **Khi nào dùng**: 3 đến 5 nơi chính của app trên điện thoại. Nhiều hơn thì đưa phần còn lại vào mục "Thêm" hoặc Drawer.
+- **Màn hình rộng**: dùng [Navbar](/components/navbar/) hoặc [Menu điều hướng](/components/nav-menu/), và tự ẩn Dock bằng media query của trang.
+- **Cấu trúc**: `<nav class="vui-dock" aria-label="…">` chứa `<ul class="vui-dock-list">`. Mỗi mục là `<a class="vui-dock-item">`, hoặc `<button>` khi nó mở thứ gì đó thay vì sang trang.
+- **Nhãn**: mỗi mục có icon `aria-hidden="true"` và `<span class="vui-dock-label">` một hai từ. Icon đứng một mình không đủ.
+- **Mục đang đứng**: đặt `aria-current="page"`.
+- **Vị trí**: Dock là `position: sticky`, không phải `fixed`, nên không che nội dung. Đặt nó cuối trang hoặc cuối vùng cuộn; trang cao ít nhất bằng màn hình (`min-block-size: 100dvh`, nội dung chính `flex: 1`).
+- **Vùng an toàn**: Dock tự chừa `env(safe-area-inset-bottom)`, nhưng trang cần `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">`.
+- **Kích thước**: mỗi mục cao 56px, rộng ít nhất 44px.
+- **Bàn phím**: Tab qua từng mục như mọi link.
 
 ## React
 
@@ -47,8 +49,9 @@ import { Dock, DockItem } from '@/components/ui/dock'
 </Dock>
 ```
 
-- `Dock`: `label` đặt tên vùng điều hướng (mặc định "Chính", trong [`VuiProvider`](/react/#ngôn-ngữ) tiếng Anh là "Main"); các props khác vào `<nav>`.
-- `DockItem`: `icon`, `current`, nhãn là children. Có `href` thì là link, không thì là nút. Link của router đặt trong `render`: `<DockItem render={<NextLink href='/' />} icon={<Home />}>Gia phả</DockItem>`.
+- **`Dock`**: `label` đặt tên vùng điều hướng (mặc định "Chính", trong [`VuiProvider`](/react/#ngôn-ngữ) tiếng Anh là "Main").
+- **`DockItem`**: có `href` thì là link, không thì là nút. Nhãn là children.
+- **Link của router**: đặt trong `render`, như `<DockItem render={<NextLink href='/' />} icon={<Home />}>Gia phả</DockItem>`.
 
 Cài: `npx shadcn add @vui/dock`. Xem [React](/react/).
 

@@ -10,21 +10,23 @@ import AddressSelectDemo from '../../../demos/address-select.tsx'
 import { addressScript } from '../../../address-example.ts'
 import { PROVINCES, sortByName } from '@/registry/vui/lib/vn-address'
 
-Sáng 1/7/2025, bản đồ hành chính Việt Nam đổi trong một đêm. Theo Nghị quyết 202/2025/QH15, 63 tỉnh thành còn 34 (28 tỉnh, 6 thành phố). Hiến pháp, sửa theo Nghị quyết 203/2025/QH15, bỏ cấp huyện: 696 quận, huyện, thị xã, thành phố thuộc tỉnh thôi hoạt động. Theo các nghị quyết của Ủy ban Thường vụ Quốc hội, 10.035 xã, phường, thị trấn được sắp xếp lại thành 3.321 đơn vị: 2.621 xã, 687 phường và 13 đặc khu như Côn Đảo, Phú Quốc, Hoàng Sa, Trường Sa. Địa chỉ từ ba cấp còn hai cấp: tỉnh, rồi xã.
+Ngày 1/7/2025, bản đồ hành chính Việt Nam đổi trong một đêm. 63 tỉnh thành còn 34 (28 tỉnh, 6 thành phố) theo Nghị quyết 202/2025/QH15. Cấp huyện với 696 đơn vị bị bỏ theo Nghị quyết 203/2025/QH15 sửa Hiến pháp. 10.035 xã, phường, thị trấn sắp xếp lại thành 3.321 đơn vị: 2.621 xã, 687 phường và 13 đặc khu như Côn Đảo, Phú Quốc, Hoàng Sa, Trường Sa.
 
-Cũng sáng hôm đó, mọi form địa chỉ có ba ô "Tỉnh → Quận, huyện → Phường, xã" thành sai: Bình Dương, Bà Rịa - Vũng Tàu không còn trong danh sách tỉnh (cả hai nhập vào Thành phố Hồ Chí Minh), ô quận huyện không còn gì để chọn. Address select là form địa chỉ viết cho bản đồ mới: hai ô nối nhau, chọn tỉnh, thành phố rồi mới tới phường, xã, đặc khu của nơi đó. Tên và mã lấy từ danh mục của Cục Thống kê, nằm sẵn trong thư viện, không gọi dịch vụ nào. Component không có hiện vật riêng: hai ô là hai [Combobox](/components/combobox/), thanh xà ở mép dưới lấy từ [Mái đình](/origins/#mái-đình-thành-hình-dáng-component), cả hai nằm trong một [Fieldset](/components/fieldset/).
+Form địa chỉ ba ô "Tỉnh → Quận, huyện → Phường, xã" vì thế không còn đúng. Address select có hai ô nối nhau: chọn tỉnh, thành phố, rồi chọn phường, xã, đặc khu của nơi đó. Tên và mã lấy từ danh mục của Cục Thống kê, có sẵn trong thư viện, không gọi dịch vụ nào. Component không có hiện vật riêng: nó gồm hai [Combobox](/components/combobox/), có thanh xà ở mép dưới lấy từ [Mái đình](/origins/#mái-đình-thành-hình-dáng-component), nằm trong một [Fieldset](/components/fieldset/).
 
 <ReactDemo name="address-select">
   <AddressSelectDemo client:visible />
 </ReactDemo>
 
-- Gõ không dấu ("ha noi"), viết tắt ("hcm", "hn", "tphcm", "brvt") hay tên tỉnh cũ đã nhập vào ("binh duong", "sai gon") đều ra tỉnh mới.
-- Danh sách xã chỉ được tải khi đã chọn tỉnh, mỗi tỉnh một file (Hà Nội 126 đơn vị, khoảng 5 KB): trang không phải tải cả 3.321 dòng.
-- Đổi tỉnh thì xã đã chọn bị xoá. Tải lỗi thì ô xã báo lỗi kèm nút "Thử lại".
+- **Tìm kiếm**: gõ không dấu ("ha noi"), viết tắt ("hcm", "hn", "tphcm", "brvt") hay tên tỉnh cũ đã nhập vào ("binh duong", "sai gon") đều ra tỉnh mới.
+- **Tải dữ liệu**: danh sách xã chỉ tải khi đã chọn tỉnh, mỗi tỉnh một file (Hà Nội khoảng 5 KB). Tải lỗi thì ô xã báo lỗi kèm nút "Thử lại".
+- **Đổi tỉnh**: xã đã chọn bị xoá.
 
 ## HTML thuần
 
-Hai `<select>` trong một `<fieldset>`, và một đoạn script ngắn nạp xã khi tỉnh đổi. Dữ liệu là JSON tĩnh: tải [`/address/provinces.json`](/address/provinces.json) và 34 file `/address/<mã tỉnh>.json` (ví dụ [`/address/01.json`](/address/01.json)) về đặt trong site của bạn, đừng trỏ thẳng về trang này. `<select>` của trình duyệt không tìm bỏ dấu được; cần gõ để tìm thì dùng bản React.
+Hai `<select>` trong một `<fieldset>`, và một đoạn script ngắn nạp xã khi tỉnh đổi. `<select>` của trình duyệt không tìm bỏ dấu được; cần gõ để tìm thì dùng bản React.
+
+Dữ liệu là JSON tĩnh: [`/address/provinces.json`](/address/provinces.json) và 34 file `/address/<mã tỉnh>.json` (ví dụ [`/address/01.json`](/address/01.json)). Tải về đặt trong site của bạn, đừng trỏ thẳng về trang này.
 
 export const options = sortByName(PROVINCES)
   .map((province) => `<option value="${province.code}">${province.name}</option>`)
@@ -91,18 +93,19 @@ Lỗi của một ô nằm ở ô đó: `data-invalid` trên `.vui-field`, `aria
 
 ## Hướng dẫn
 
-- Hai ô có nhãn riêng; `<legend>` nói đây là địa chỉ nào ("Địa chỉ thường trú", "Địa chỉ nhận hàng"). Số nhà, tên đường là một [Input](/components/input/) riêng, đặt sau hai ô này.
-- Ô xã bị tắt khi chưa có tỉnh, và dòng nhắn dưới ô nói lý do ("Chọn tỉnh, thành phố trước."); dòng đó là mô tả của ô (`aria-describedby`).
-- Gửi lên máy chủ **mã** đơn vị hành chính (tỉnh 2 chữ số: `01`, `79`; xã 5 chữ số: `00004`), lưu kèm tên để in ra. Tên có thể đổi sau một đợt sắp xếp, mã là thứ các hệ thống khác dùng chung. Máy chủ vẫn phải kiểm tra mã xã thuộc đúng tỉnh.
-- Địa chỉ cũ ba cấp đã lưu: giữ nguyên chữ đã nhập. Đừng tự đổi sang xã mới, vì một xã cũ có thể được chia cho nhiều xã mới; để người dùng chọn lại khi họ cập nhật.
-- Mã tỉnh ở đây khác mã tỉnh 3 chữ số trong số căn cước ([ID input](/components/id-input/)): số căn cước giữ mã của 63 tỉnh cũ.
+- **Nhãn**: mỗi ô có nhãn riêng; `<legend>` nói đây là địa chỉ nào ("Địa chỉ thường trú", "Địa chỉ nhận hàng").
+- **Số nhà, tên đường**: dùng một [Input](/components/input/) riêng, đặt sau hai ô này.
+- **Chưa chọn tỉnh**: ô xã bị tắt, dòng nhắn dưới ô nói lý do ("Chọn tỉnh, thành phố trước.") và nối với ô bằng `aria-describedby`.
+- **Lưu mã**: gửi lên máy chủ **mã** đơn vị (tỉnh 2 chữ số: `01`, `79`; xã 5 chữ số: `00004`), lưu kèm tên để in ra, vì tên có thể đổi sau một đợt sắp xếp. Máy chủ vẫn phải kiểm tra xã thuộc đúng tỉnh.
+- **Địa chỉ cũ ba cấp**: giữ nguyên chữ đã nhập. Đừng tự đổi sang xã mới, vì một xã cũ có thể được chia cho nhiều xã mới; để người dùng chọn lại khi cập nhật.
+- **Số căn cước**: mã tỉnh ở đây khác mã tỉnh 3 chữ số trong số căn cước ([ID input](/components/id-input/)), vốn giữ mã của 63 tỉnh cũ.
 
 ## Dữ liệu
 
-- **Nguồn:** "Bảng chuyển đổi đơn vị hành chính mới - cũ" của Cục Thống kê (Bộ Tài chính), tại [danhmuchanhchinh.nso.gov.vn](https://danhmuchanhchinh.nso.gov.vn/). Mã theo Bảng danh mục và mã số các đơn vị hành chính Việt Nam (Quyết định 19/2025/QĐ-TTg); danh sách tỉnh theo Nghị quyết 202/2025/QH15, danh sách xã theo các nghị quyết sắp xếp cấp xã năm 2025 của Ủy ban Thường vụ Quốc hội.
-- **Ngày dữ liệu:** bản của Cục Thống kê cập nhật ngày 23/10/2025, lấy về ngày 21/12/2026. Đủ 34 tỉnh, thành phố và 3.321 phường, xã, đặc khu; có test đếm lại mỗi lần chạy.
-- **Giấy phép:** danh mục đơn vị hành chính là văn bản hành chính của Nhà nước, không thuộc phạm vi bảo hộ quyền tác giả (Điều 15 Luật Sở hữu trí tuệ). Các file dữ liệu trong vui theo giấy phép MIT của vui.
-- **Cập nhật:** khi có đợt sắp xếp mới, tải bảng mới của Cục Thống kê rồi chạy `python3 scripts/tools/vn-address.py <file.xlsx>` trong repo vui; script chỉ dùng thư viện chuẩn và viết lại `vn-provinces.ts` cùng 34 file `vn-wards-<mã tỉnh>.ts`.
+- **Nguồn:** "Bảng chuyển đổi đơn vị hành chính mới - cũ" của Cục Thống kê (Bộ Tài chính), tại [danhmuchanhchinh.nso.gov.vn](https://danhmuchanhchinh.nso.gov.vn/). Mã theo Quyết định 19/2025/QĐ-TTg; danh sách tỉnh theo Nghị quyết 202/2025/QH15; danh sách xã theo các nghị quyết năm 2025 của Ủy ban Thường vụ Quốc hội.
+- **Ngày dữ liệu:** bản cập nhật ngày 23/10/2025, lấy về ngày 21/12/2026.
+- **Giấy phép:** danh mục đơn vị hành chính là văn bản hành chính của Nhà nước, không thuộc phạm vi bảo hộ quyền tác giả (Điều 15 Luật Sở hữu trí tuệ). Các file dữ liệu trong vui theo giấy phép MIT.
+- **Cập nhật:** khi có đợt sắp xếp mới, tải bảng mới của Cục Thống kê rồi chạy `python3 scripts/tools/vn-address.py <file.xlsx>` trong repo vui.
 
 ## React
 
@@ -113,16 +116,16 @@ import { AddressSelect } from '@/components/ui/address-select'
 <AddressSelect legend='Địa chỉ nhận hàng' value={diaChi} onValueChange={setDiaChi} error={loi} size='lg' />
 ```
 
-- `value` / `defaultValue`: `{ province, ward }`, hai mã hoặc `null`. `onValueChange(value, { province, ward })`: tham số thứ hai là chính tỉnh và xã đã chọn (`code`, `name`, `kind`).
-- `name='address'`: form nhận bốn trường `address.province`, `address.ward` (mã) và `address.provinceName`, `address.wardName` (tên chính thức: "Thành phố Hà Nội", "Phường Ba Đình").
-- Bàn phím và trình đọc màn hình như [Combobox](/components/combobox/): ↓ ↑ đi trong danh sách, Enter chọn, Esc đóng. Trong lúc tải, danh sách ghi "Đang tải…" và được đọc lên.
-- `required` đánh dấu cả hai ô; `error` là lỗi của cả địa chỉ (thay `hint`, được đọc lên khi xuất hiện); `provinceError`, `wardError` là lỗi của từng ô. `disabled`, `size='lg'` áp cho cả hai.
+- `value` / `defaultValue`: `{ province, ward }`, hai mã hoặc `null`. `onValueChange(value, { province, ward })`: tham số thứ hai là tỉnh và xã đã chọn (`code`, `name`, `kind`).
+- `name='address'`: form nhận `address.province`, `address.ward` (mã) và `address.provinceName`, `address.wardName` (tên chính thức: "Thành phố Hà Nội", "Phường Ba Đình").
+- `error` là lỗi của cả địa chỉ, thay `hint` và được đọc lên khi xuất hiện; `provinceError`, `wardError` là lỗi của từng ô. `required`, `disabled`, `size='lg'` áp cho cả hai ô.
 - `provinces`: giới hạn danh sách tỉnh, ví dụ chỉ những nơi có giao hàng: `provinces={PROVINCES.filter((p) => ['01', '79'].includes(p.code))}`.
-- `labels={{ province, ward, provincePlaceholder, wardPlaceholder, provinceFirst, loading, empty, loadError, retry, clear, open }}` để đổi chữ; mặc định tiếng Việt, tiếng Anh trong [`VuiProvider`](/react/#ngôn-ngữ).
+- `labels`: đổi chữ; mặc định tiếng Việt, tiếng Anh trong [`VuiProvider`](/react/#ngôn-ngữ).
+- **Bàn phím**: như [Combobox](/components/combobox/): ↓ ↑ đi trong danh sách, Enter chọn, Esc đóng.
 
 ### Tự cấp dữ liệu
 
-Mặc định, xã của một tỉnh được `import()` động từ file của tỉnh đó. Muốn lấy từ API của bạn (danh mục riêng, chỉ những xã có chi nhánh), đưa hàm vào `loadWards`: nhận mã tỉnh, trả `Promise` của mảng `{ code, name, kind }`. Hàm ném lỗi thì ô xã báo lỗi kèm nút "Thử lại", bấm là gọi lại hàm.
+Để lấy xã từ API của bạn (danh mục riêng, chỉ những xã có chi nhánh), đưa hàm vào `loadWards`: nhận mã tỉnh, trả `Promise` của mảng `{ code, name, kind }`. Hàm ném lỗi thì ô xã báo lỗi; bấm "Thử lại" sẽ gọi lại hàm.
 
 ```tsx
 import { AddressSelect } from '@/components/ui/address-select'

@@ -7,7 +7,7 @@ import OriginPhoto from '../../../components/OriginPhoto.astro'
 import Preview from '../../../components/Preview.astro'
 import PropsTable from '../../../components/PropsTable.astro'
 
-Cuốn lịch bloc treo tường xé mỗi ngày một tờ; cuối năm, nhiều nhà đếm số tờ còn lại tới Tết. Countdown xếp các con số như những tờ lịch ấy: mỗi đơn vị một tờ, mép trên có dải đỏ son như gáy lịch đóng ghim, và khi số đổi, số mới hạ xuống như tờ lịch kế tiếp vừa lộ ra. Phần cách điệu: lịch bloc chỉ đếm ngày; giờ, phút, giây là thêm vào.
+Cuốn lịch bloc treo tường xé mỗi ngày một tờ; cuối năm, nhiều nhà đếm số tờ còn lại tới Tết. Countdown xếp các con số như những tờ lịch ấy: mỗi đơn vị một tờ, mép trên có dải đỏ son như gáy lịch, và khi số đổi, số mới hạ xuống như tờ kế tiếp vừa lộ ra. Phần cách điệu: lịch bloc chỉ đếm ngày; giờ, phút, giây là thêm vào.
 
 <OriginPhoto
   src='/origins/lich-bloc.webp'
@@ -55,11 +55,11 @@ export const tick = `for (const timer of document.querySelectorAll('.vui-countdo
 
 ## Hướng dẫn
 
-- `<div class="vui-countdown" role="timer" aria-label="…">`, mỗi đơn vị một `vui-countdown-unit` gồm `vui-countdown-value` và `vui-countdown-label`. Nhãn nói đếm tới đâu ("Còn tới Giao thừa").
-- `role="timer"` không được đọc mỗi khi số đổi (nó ngầm có `aria-live="off"`); đừng thêm `aria-live`. Người dùng tự đọc tới khi cần. Mốc quan trọng (còn 5 phút, đã hết giờ) thì báo riêng bằng [Toast](/components/toast/).
-- Script cập nhật số; thay phần tử số bằng một bản mới để tờ lịch lật lại. Bật giảm chuyển động thì số đổi tại chỗ, không trượt.
-- Đơn vị đầu chứa hết phần lớn hơn: bỏ "ngày" thì giờ có thể quá 24. Các đơn vị sau có hai chữ số; chữ số cùng bề rộng (`tabular-nums`) nên hàng không nhảy.
-- `data-variant="inline"` để đặt trong câu, không có tờ.
+- **Cấu trúc**: `<div class="vui-countdown" role="timer" aria-label="…">`, mỗi đơn vị một `vui-countdown-unit` gồm `vui-countdown-value` và `vui-countdown-label`. `aria-label` nói đếm tới đâu ("Còn tới Giao thừa").
+- **Trình đọc màn hình**: không thêm `aria-live`, để số không bị đọc mỗi giây. Mốc quan trọng (còn 5 phút, đã hết giờ) thì báo riêng bằng [Toast](/components/toast/).
+- **Script ở HTML thuần**: cập nhật số bằng cách thay phần tử số bằng một bản mới, để tờ lịch lật lại. Khi giảm chuyển động, số đổi tại chỗ.
+- **Đơn vị**: đơn vị đầu chứa hết phần lớn hơn, nên bỏ "ngày" thì giờ có thể quá 24. Các đơn vị sau có hai chữ số.
+- **Trong câu**: `data-variant="inline"`, không có tờ.
 
 ## React
 
@@ -71,8 +71,10 @@ import { Countdown, useCountdown } from '@/components/ui/countdown'
 const { days, hours, minutes, seconds, done } = useCountdown(deadline)
 ```
 
-- `to` (Date hay mili giây), `label`, `units` (mặc định cả bốn), `labels` (đổi chữ "ngày", "giờ"…; trong [`VuiProvider`](/react/#ngôn-ngữ) tiếng Anh là "days", "hours"…), `variant` (`'sheets'`, `'inline'`), `onDone`.
-- `useCountdown(to)` trả về các phần còn lại, cập nhật mỗi giây tròn và dừng ở 0; dùng khi tự vẽ.
+- `to`: Date hay mili giây.
+- `units`: mặc định cả bốn.
+- `labels`: đổi chữ "ngày", "giờ"…; trong [`VuiProvider`](/react/#ngôn-ngữ) tiếng Anh, mặc định là "days", "hours"…
+- `useCountdown(to)`: trả về các phần còn lại, cập nhật mỗi giây và dừng ở 0; dùng khi tự vẽ.
 
 Cài: `npx shadcn add @vui/countdown`. Xem [React](/react/).
 

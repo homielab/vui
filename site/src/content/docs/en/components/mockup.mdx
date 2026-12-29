@@ -54,13 +54,13 @@ A line number is a prefix too:
 
 ## Guidelines
 
-- The bar on top is decoration: always give it `aria-hidden="true"`. When readers need the title or the address, write it in the text around the frame too.
-- What is inside `vui-mockup-body` is real content: readable text, pictures with `alt`. The frame adds no padding: set `padding` to suit your content.
-- Code: the body is `<pre class="vui-mockup-body" tabindex="0" role="group" aria-label="…">` holding a `<code>`. `tabindex="0"` lets the keyboard scroll sideways when a line is long; `aria-label` says what the block is.
-- Each line is a `vui-mockup-line`. The prefix (`$`, `>`, a line number) goes in `data-prefix`: it is not copied when people copy the command.
-- `data-highlight` is visual only: say in the text which line matters.
-- Code is not syntax coloured; wrap parts in `<span>` with your own colours if you need that.
-- The phone is 280px wide, 9:19; longer content scrolls inside.
+- **The bar on top**: decoration, always with `aria-hidden="true"`. When readers need the title or the address, write it in the text around the frame too.
+- **Content** in `vui-mockup-body`: real content, with readable text and pictures with `alt`. The frame has no padding; set your own `padding`.
+- **Code**: the body is `<pre class="vui-mockup-body" tabindex="0" role="group" aria-label="…">` holding a `<code>`. `tabindex="0"` lets the keyboard scroll sideways; `aria-label` says what the block is.
+- **Lines of code**: each is a `vui-mockup-line`. The prefix (`$`, `>`, a line number) goes in `data-prefix` and is not copied with the command.
+- **Highlighted line**: `data-highlight` is visual only, so say in the text which line matters.
+- **Syntax colours**: not included; wrap parts in `<span>` with your own colours if you need them.
+- **Phone**: 280px wide, 9:19; longer content scrolls inside.
 
 ## React
 
@@ -77,7 +77,8 @@ import { MockupBrowser, MockupCode, MockupLine, MockupPhone, MockupWindow } from
 <MockupPhone>…</MockupPhone>
 ```
 
-`MockupCode`: `title` (leave out for no bar), `label` (the screen-reader name, default "Mã nguồn"). `MockupLine`: `prefix`, `highlight`.
+- `MockupCode`: `title` (leave out for no bar), `label` (the screen-reader name, "Mã nguồn" by default, "Source code" under an English [`VuiProvider`](/en/react/#language)).
+- `MockupLine`: `prefix`, `highlight`.
 
 Install: `npx shadcn add @vui/mockup`. See [React](/en/react/).
 

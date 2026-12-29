@@ -8,31 +8,46 @@ head:
 
 import { Steps } from '@astrojs/starlight/components'
 
-Gói `@homielab/vui-admin` là phần khung mà trang quản trị nào cũng phải có: đăng nhập, sidebar, thanh trên, breadcrumb, đổi giao diện, trang lỗi, cùng các phần để dựng trang: bảng, hộp xác nhận, số liệu trực tiếp. Bạn khai báo menu và viết các trang bên trong. Khung dựng từ [component React](/react/) của Vietnam UI, cần React 19 trở lên.
+`@homielab/vui-admin` là khung dựng sẵn cho trang quản trị React: đăng nhập, sidebar, thanh trên, breadcrumb, trang lỗi, cùng bảng, hộp xác nhận và số liệu trực tiếp. Bạn khai báo menu và viết các trang. Cần React 19 trở lên.
 
-Gói còn mới, nên API có thể đổi giữa các bản 0.x; [Có gì mới](/changelog/) ghi lại mỗi lần đổi. Muốn giữ mã nguồn của khung để tự sửa, hãy chép block `app-shell` trong [Màn hình ứng dụng](/app-screens/).
+| Bạn muốn | Bắt đầu từ |
+| --- | --- |
+| Có ngay app chạy được để sửa dần | Dự án mẫu [Admin](/examples/#admin) |
+| Chuyển từ shadcn/ui | [Chuyển từng trang](/admin-shadcn/) |
+| Giữ mã nguồn của khung để tự sửa | Block `app-shell` trong [Màn hình ứng dụng](/app-screens/) |
 
-Muốn có sẵn một app chạy được để sửa dần, lấy dự án mẫu [Admin](/examples/#admin). Trang quản trị đang dùng shadcn/ui thì theo hướng dẫn [chuyển từng trang](/admin-shadcn/).
+Gói còn ở bản 0.x nên API có thể đổi: xem [Có gì mới](/changelog/) trước khi nâng phiên bản.
+
+Trang này dựng app theo thứ tự các file sau, dùng TanStack Router với route theo file. Dùng router khác thì xem [Router khác](#router-khác).
+
+| File | Nội dung |
+| --- | --- |
+| `src/admin.config.tsx` | [Khai báo](#khai-báo) tên app, menu |
+| `src/routes/__root.tsx` | [Khung](#khung) quanh mọi trang |
+| `src/main.tsx` | CSS, router, [trang lỗi](#trang-lỗi-không-tìm-thấy-mất-mạng) |
+| `src/auth.ts` | [Đăng nhập](#đăng-nhập), thêm sau cũng được |
+| `src/api.ts` | [Gọi API](#gọi-api) |
+| `src/routes/orders.tsx`… | [Các trang](#dựng-trang) của bạn |
 
 ## Cài đặt
 
 <Steps>
 
-1. Cài ba gói, cùng một phiên bản:
+1. Cài ba gói, cùng một phiên bản. Nếu app chưa có TanStack Router, cài thêm `@tanstack/react-router` và plugin Vite `@tanstack/router-plugin` ([hướng dẫn của TanStack](https://tanstack.com/router/latest/docs/framework/react/installation/with-vite)).
 
    ```sh
    npm install @homielab/vui-admin @homielab/vui-react @homielab/vui
    ```
 
-2. Nạp CSS một lần. File này gồm token, component, họa tiết và hai font Vietnam UI Sans, Alegreya:
+2. Nạp CSS một lần. File này gồm token, component, hoạ tiết và hai font:
 
    ```ts title="src/main.tsx"
    import '@homielab/vui-admin/styles.css'
    ```
 
-   Dùng Tailwind CSS thì nạp từng phần theo đúng thứ tự layer như ở [Cài đặt](/getting-started/), không dùng file này.
+   Nếu dùng Tailwind CSS, bỏ file này và nạp từng phần theo thứ tự ở [Cài đặt](/getting-started/), kèm hai font.
 
-3. Đặt đoạn script ở [Sáng và tối](/theming/) vào `<head>` của `index.html`, để trang không nháy sai màu khi tải.
+3. Đặt [script chống nháy](/theming/#nhớ-lựa-chọn-không-nháy) vào `<head>` của `index.html`.
 
 </Steps>
 
@@ -64,17 +79,17 @@ export const config: AdminConfig = {
 | Trường | Ý nghĩa |
 | --- | --- |
 | `name` | Tên ứng dụng, ở thanh trên và đầu drawer |
-| `logo` | Hình trước tên, chỉ để trang trí nên trình đọc màn hình bỏ qua |
+| `logo` | Hình trước tên. Trình đọc màn hình bỏ qua |
 | `homeHref` | Nơi tên ứng dụng dẫn tới, mặc định `/` |
-| `menu` | Các nhóm mục. Nhóm có thể có `label`; mục có `href`, `label`, `icon`, `badge` |
-| `commands` | Lệnh của riêng bạn trong ô [tìm nhanh](#tìm-nhanh) |
+| `menu` | Các nhóm mục. Nhóm có thể có `label`; mục có `href`, `label`, và có thể có `icon`, `badge` |
+| `commands` | Lệnh của bạn trong ô [tìm nhanh](#tìm-nhanh) |
 | `locale` | `vi` (mặc định) hoặc `en`, cho khung và mọi component bên trong. Đặt `lang` của thẻ `<html>` cho khớp |
-| `router` | Cách khung nói chuyện với router của bạn |
-| `auth` | Ai được vào, xem [Đăng nhập](#đăng-nhập). Không có thì ai cũng thấy khung |
+| `router` | Nối khung với router của bạn |
+| `auth` | Ai được vào, xem [Đăng nhập](#đăng-nhập). Không có thì ai cũng vào được |
 
-- `badge` cần `label`: trình đọc màn hình đọc câu này thay cho con số. Số 0 thì không hiện.
-- `href` là địa chỉ đầy đủ (`https://…`) thì mục đó là link thường, không qua router.
-- Config thay đổi được lúc chạy, ví dụ để cập nhật số trên menu: tạo object mới trong component rồi truyền vào `AdminProvider`.
+- **Số trên menu**: `badge` cần `label`, vì trình đọc màn hình đọc câu này thay cho con số. Số 0 thì không hiện.
+- **Link ra ngoài**: `href` là địa chỉ đầy đủ (`https://…`) thì mục đó không qua router.
+- **Đổi lúc app đang chạy**, ví dụ cập nhật `badge`: tạo object config mới trong component rồi truyền vào `AdminProvider`.
 
 ## Khung
 
@@ -97,17 +112,18 @@ export const Route = createRootRoute({
 })
 ```
 
-- **Mục đang mở**: menu đánh dấu mục khớp với đường dẫn. Ở `/orders/1042`, mục `/orders` được đánh dấu; nếu nhiều mục cùng khớp thì lấy mục dài nhất. Mục `/` chỉ khớp với chính nó.
-- **Sidebar** thu gọn thành cột icon và nhớ lựa chọn. Khi khung hẹp hơn 36rem, nút menu mở drawer thay cho sidebar.
-- **Giao diện**: sáng, tối hoặc theo hệ thống, có lưu lại.
-- **Bàn phím**: lần Tab đầu tiên hiện link "Tới nội dung chính" ([Skip link](/components/skip-link/)), bỏ qua thanh trên và menu. Khung có sẵn link này, bạn không thêm cái thứ hai.
-- **Mất mạng**: khung báo ở trên nội dung và giữ nguyên trang đang mở.
+- **Mục đang mở**: `/orders/1042` thuộc mục `/orders`. Nhiều mục cùng khớp thì lấy mục dài nhất. Mục `/` chỉ khớp với chính nó.
+- **Sidebar**: thu gọn được thành cột icon và nhớ lựa chọn. Khung hẹp hơn 36rem thì sidebar thành drawer.
+- **Giao diện**: sáng, tối hoặc theo hệ thống, có nhớ lựa chọn.
+- **Bàn phím**: đã có [Skip link](/components/skip-link/) "Tới nội dung chính", đừng thêm cái thứ hai.
+- **Mất mạng**: khung báo phía trên nội dung và giữ nguyên trang đang mở.
+- **Tiêu đề**: mỗi trang cần một thẻ `<h1>`; [`Page`](#dựng-trang) có sẵn thẻ này.
 
-`AdminShell` có hai chỗ để đặt phần của bạn trên thanh trên: `actions` (ví dụ link trợ giúp) và `userMenu`, thay cho menu người dùng có sẵn. Mỗi trang tự có một thẻ `<h1>`.
+Prop `actions` của `AdminShell` thêm phần của bạn lên thanh trên, ví dụ link trợ giúp; `userMenu` thay menu người dùng có sẵn.
 
 ### Tìm nhanh
 
-Ctrl+K (⌘K trên máy Mac) hoặc nút kính lúp ở thanh trên mở ô tìm nhanh: gõ vài chữ, không cần dấu, rồi nhấn Enter để tới một mục trong menu. Gõ tên nhóm thì ra mọi mục trong nhóm đó. Thêm lệnh của bạn bằng `commands` trong config:
+Ctrl+K (⌘K trên máy Mac) hoặc nút kính lúp mở ô tìm nhanh để tới một mục trong menu. Gõ không dấu hoặc gõ tên nhóm cũng ra. Thêm lệnh của bạn bằng `commands` trong config:
 
 ```tsx
 commands: [
@@ -116,11 +132,17 @@ commands: [
 ]
 ```
 
-Mỗi lệnh có `href` (đường dẫn trong app hoặc địa chỉ đầy đủ) hoặc `onSelect`. `keywords` là những từ khác cũng tìm ra lệnh, `group` là tên nhóm, mặc định "Lệnh". Ô tìm nhanh không mở khi đang có câu hỏi xác nhận trên màn hình.
+| Trường | Ý nghĩa |
+| --- | --- |
+| `href` hoặc `onSelect` | Nơi dẫn tới (đường dẫn trong app hoặc địa chỉ đầy đủ), hoặc việc cần làm |
+| `keywords` | Những từ khác cũng tìm ra lệnh |
+| `group` | Tên nhóm, mặc định "Lệnh" |
+
+Ô tìm nhanh không mở khi đang có hộp xác nhận.
 
 ### Breadcrumb
 
-Breadcrumb gồm nhóm, mục menu, rồi tới phần trang thêm vào:
+Khung tự hiện nhóm và mục menu. Trang con thêm phần của mình bằng `useBreadcrumb`:
 
 ```tsx
 import { useBreadcrumb } from '@homielab/vui-admin'
@@ -131,37 +153,49 @@ function OrderPage() {
 }
 ```
 
-Ở trang con không thêm gì, mục menu vẫn là link để quay về danh sách. Nếu chỉ có đúng trang đang mở thì breadcrumb không hiện, vì sẽ lặp lại tiêu đề trang.
+Trang con không thêm gì thì mục menu vẫn là link về danh sách. Breadcrumb ẩn khi chỉ có đúng trang đang mở.
 
 ## Trang lỗi, không tìm thấy, mất mạng
 
 ```tsx title="src/main.tsx"
+import '@homielab/vui-admin/styles.css'
+
+import { createRoot } from 'react-dom/client'
 import { NotFoundPage } from '@homielab/vui-admin'
 import { RouteErrorPage } from '@homielab/vui-admin/tanstack-router'
+import { createRouter, RouterProvider } from '@tanstack/react-router'
+
+import { routeTree } from './routeTree.gen'
 
 const router = createRouter({
   routeTree,
   defaultErrorComponent: RouteErrorPage,
   defaultNotFoundComponent: () => <NotFoundPage />
 })
+
+createRoot(document.getElementById('root')!).render(<RouterProvider router={router} />)
 ```
 
-- `RouteErrorPage` hiện lỗi của route; "Thử lại" chạy lại cả loader. Nếu lỗi xảy ra lúc mất mạng, trang báo mất mạng và tự thử lại khi có mạng.
-- `NotFoundPage` nhận `title`, `description`, `actions`, nên dùng được cả cho một bản ghi đã bị xoá.
-- Lỗi khi render một trang chỉ thay phần nội dung; menu vẫn dùng được.
-- `ErrorPage`, `OfflinePage`, `AdminErrorBoundary` là các phần rời, để dùng với router khác.
+- **`RouteErrorPage`**: hiện lỗi của route. "Thử lại" chạy lại cả loader. Nếu đang mất mạng, trang báo mất mạng và tự thử lại khi có mạng.
+- **`NotFoundPage`**: nhận `title`, `description`, `actions`, nên dùng được cả cho một bản ghi đã bị xoá.
+- **Lỗi khi render**: chỉ phần nội dung bị thay bằng trang lỗi, menu vẫn dùng được.
+- **Router khác**: dùng các phần rời `ErrorPage`, `OfflinePage`, `AdminErrorBoundary`.
+
+`routeTree.gen.ts` do plugin Vite `@tanstack/router-plugin` sinh ra từ thư mục `src/routes`.
 
 ## Đăng nhập
 
-Thêm `auth` vào config thì khung chỉ hiện khi đã có người đăng nhập, và thanh trên có menu người dùng: tên, email, đăng xuất. Tạo adapter một lần, ở ngoài component. Gói có sẵn hai adapter, đều dựa vào cookie do server đặt; gói không lưu token trong trình duyệt.
+Tạo một adapter trong `src/auth.ts`, ở ngoài component, rồi đặt vào trường `auth` của config. Từ đó khung chỉ hiện khi đã đăng nhập, và thanh trên có menu người dùng: tên, email, đăng xuất.
+
+Gói có sẵn `accessAuth` và `passwordAuth`, đều dựa vào cookie do server đặt, không lưu token trong trình duyệt.
 
 :::caution
-Khung chỉ ẩn giao diện. Server vẫn phải tự kiểm tra quyền ở mọi request.
+Khung chỉ ẩn giao diện. Server vẫn phải kiểm tra quyền ở mọi request.
 :::
 
 ### Cloudflare Access
 
-Access hiện trang đăng nhập của nó trước khi app tải, nên app chỉ cần biết ai đang vào:
+Access lo trang đăng nhập trước khi app tải. App chỉ cần hỏi server xem ai đang vào:
 
 ```ts title="src/auth.ts"
 import { accessAuth } from '@homielab/vui-admin'
@@ -169,7 +203,10 @@ import { accessAuth } from '@homielab/vui-admin'
 export const auth = accessAuth({ user: '/api/me' })
 ```
 
-`user` là địa chỉ trả về `{ name, email, picture }`, chỉ cần có `name` hoặc `email`. Câu trả lời có dạng khác thì đọc bằng `toUser`. Đăng xuất đi qua `/cdn-cgi/access/logout`, kết thúc phiên ở **mọi** ứng dụng dùng chung Access; `returnTo` là địa chỉ đầy đủ để quay về sau đó, phải thuộc cùng tài khoản Access.
+- **`user`**: địa chỉ trả về `{ name, email, picture }`, cần có ít nhất `name` hoặc `email`.
+- **`toUser`**: hàm đổi câu trả lời sang dạng trên, khi server trả dạng khác.
+- **`returnTo`**: địa chỉ đầy đủ để quay về sau khi đăng xuất, phải thuộc cùng tài khoản Access.
+- **Đăng xuất**: kết thúc phiên ở **mọi** ứng dụng dùng chung Access.
 
 ### Tên đăng nhập và mật khẩu
 
@@ -191,11 +228,17 @@ export const auth = passwordAuth({
 | `POST /api/login` | Nhận `{ username, password }`, đặt cookie phiên `HttpOnly; Secure; SameSite=Lax`. Sai thì trả 401, thử quá nhiều lần thì trả 429 |
 | `POST /api/logout` | Xoá phiên và cookie |
 
-Thêm `remember: true` để có ô "Ghi nhớ đăng nhập trên máy này" (server nhận thêm `remember`), `forgotHref` để có link "Quên mật khẩu?", `description` để đổi dòng chữ dưới tiêu đề (mặc định là tên ứng dụng). Đăng nhập hay đăng xuất xong, trang tải lại để không còn dữ liệu của người trước.
+| Tuỳ chọn | Tác dụng |
+| --- | --- |
+| `remember: true` | Có ô "Ghi nhớ đăng nhập trên máy này"; server nhận thêm `remember` |
+| `forgotHref` | Có link "Quên mật khẩu?" |
+| `description` | Dòng chữ dưới tiêu đề, mặc định là tên app |
+
+`toUser` dùng như ở trên. Đăng nhập hay đăng xuất xong, trang tự tải lại.
 
 ### Adapter của riêng bạn
 
-Adapter là một object: `getUser`, `logout`, có thể thêm `login` và `onExpired`. Ví dụ với OIDC, khi server của bạn lo việc chuyển hướng và giữ phiên bằng cookie:
+Ví dụ với OIDC, khi server lo việc chuyển hướng và giữ phiên bằng cookie:
 
 ```tsx title="src/auth.tsx"
 import { ApiError, createApi, SignInPage, type AdminAuth, type AdminUser } from '@homielab/vui-admin'
@@ -222,10 +265,14 @@ export const auth: AdminAuth = {
 }
 ```
 
-- `login` là màn hình hiện ra khi chưa ai đăng nhập. Không có thì khung mời tải lại trang.
-- `logout` kết thúc phiên rồi rời trang hoặc tải lại trang. Hãy để nó báo lỗi khi chưa đăng xuất được: khung sẽ nói cho người dùng biết.
-- `onExpired` được gọi một lần khi phiên hết hạn, để bạn xoá những gì còn giữ.
-- Trong component, `useUser()` cho biết ai đang đăng nhập. `AuthGuard` là phần chặn riêng, để dùng khi không có `AdminShell`.
+| Thành phần | Việc cần làm |
+| --- | --- |
+| `getUser` | Trả về người dùng, `null` khi chưa đăng nhập. Báo lỗi khi không biết được |
+| `logout` | Kết thúc phiên, rồi rời trang hoặc tải lại. Báo lỗi khi chưa đăng xuất được, để khung nói cho người dùng |
+| `login` (tuỳ chọn) | Màn hình khi chưa đăng nhập. Không có thì khung mời tải lại trang |
+| `onExpired` (tuỳ chọn) | Được gọi một lần khi phiên hết hạn, để bạn xoá dữ liệu còn giữ |
+
+Trong component, `useUser()` trả về người đang đăng nhập. Nếu không dùng `AdminShell`, bọc trang bằng `AuthGuard` để chặn người chưa đăng nhập.
 
 ## Gọi API
 
@@ -239,9 +286,10 @@ const orders = await api.get<Order[]>('/orders', { query: { status: 'new' } })
 await api.post('/orders', { item: 'Nón lá', quantity: 2 })
 ```
 
-- **Hết phiên**: khi đang đăng nhập mà API trả 401, khung báo phiên đã hết hạn và mời đăng nhập lại. Trang đang mở vẫn còn, để người dùng chép lại phần viết dở.
-- **CSRF**: `csrf.cookie` là cookie chứa token do server đặt. Token được gửi lại trong header `X-CSRF-Token` (đổi tên bằng `csrf.header`), chỉ với request thay đổi dữ liệu.
-- **Lỗi**: mọi lỗi đều là `ApiError`, dù server trả problem+json (RFC 9457), `{ error: '…' }` hay `{ error: { message, fields } }`:
+- **Hết phiên**: khi API trả 401, khung mời đăng nhập lại và giữ trang đang mở, để người dùng chép lại phần viết dở. Cần truyền `auth` như trên.
+- **CSRF**: `csrf.cookie` là cookie chứa token do server đặt. Request thay đổi dữ liệu gửi lại token trong header `X-CSRF-Token`; đổi tên bằng `csrf.header`.
+- **Tải file, đọc stream**: `api.raw(method, path)` trả về nguyên `Response`.
+- **Lỗi**: mọi lỗi đều là `ApiError`. Server có thể trả problem+json (RFC 9457), `{ error: '…' }` hoặc `{ error: { message, fields } }`:
 
 ```ts
 try {
@@ -255,18 +303,19 @@ try {
 }
 ```
 
-`api.raw(method, path)` trả về nguyên `Response`, để tải file hay đọc stream.
-
 ## Dựng trang
 
-Các phần dưới đây dùng riêng được, cần phần nào lấy phần đó. Chúng cần `AdminProvider` ở ngoài; toast cũng nằm sẵn trong đó, nên đừng thêm `<Toaster />` nữa.
+Cần phần nào lấy phần đó. Tất cả phải nằm trong `AdminProvider`. Toast đã có sẵn trong đó, đừng thêm `<Toaster />`.
 
 ### Danh sách dạng bảng
+
+Ví dụ gồm bốn phần: `offsetPages` tải dữ liệu, `useDataTable` giữ trạng thái, `DataTable` vẽ bảng, `RecordSheet` hiện chi tiết dòng đang mở.
 
 ```tsx title="src/routes/orders.tsx"
 import { useState } from 'react'
 import { DataTable, offsetPages, Page, RecordSheet, StatusBadge, useDataTable, useFormat, type StatusMap } from '@homielab/vui-admin'
 import { Button } from '@homielab/vui-react/button'
+import { createFileRoute } from '@tanstack/react-router'
 
 import { api } from '../api'
 
@@ -287,7 +336,9 @@ const pages = offsetPages<Order>(({ offset, limit, search, filters, sort, signal
   api.get('/orders', { query: { offset, limit, q: search, status: filters.status, sort: sort?.column, dir: sort?.direction }, signal })
 )
 
-export function OrdersPage() {
+export const Route = createFileRoute('/orders')({ component: OrdersPage })
+
+function OrdersPage() {
   const format = useFormat()
   const [open, setOpen] = useState<Order | null>(null)
   const table = useDataTable({
@@ -318,24 +369,28 @@ export function OrdersPage() {
 }
 ```
 
-- **Cột**: `value` là giá trị của cột, `cell` là phần hiện ra; có một trong hai là đủ. Cột đầu tiên là tên của dòng.
-- **Trạng thái**: đang tải, chưa có gì, không tìm thấy, và lỗi kèm nút "Thử lại" đều có sẵn và được trình đọc màn hình đọc lên. `empty` đổi câu chữ khi danh sách trống.
+- **Cột**: `value` là giá trị, `cell` là phần hiện ra; cần ít nhất một. Cột đầu tiên là tên của dòng.
+- **Trạng thái**: đang tải, trống, không tìm thấy, lỗi kèm nút "Thử lại" đều có sẵn. Đổi câu chữ khi danh sách trống bằng `empty`.
 - **Chọn dòng**: `bulkActions={(ids) => <Button>…</Button>}` thêm các ô chọn. Dòng đã chọn vẫn giữ khi sang trang khác, và bỏ chọn khi đổi từ khoá hay bộ lọc.
-- **Sau khi sửa dữ liệu**, gọi `table.reload()` để tải lại trang đang xem. Nếu các dòng đã chọn không còn nữa, ví dụ vừa bị xoá, gọi thêm `table.setSelected([])`.
-- `size` là số dòng mỗi trang, mặc định 20.
-- `resetKey` đổi thì bảng về lại trang đầu, ví dụ khi người dùng chọn cửa hàng khác.
+- **Sau khi sửa dữ liệu**: gọi `table.reload()`. Nếu vừa xoá các dòng đã chọn, gọi thêm `table.setSelected([])`.
+- **Số dòng mỗi trang**: `size`, mặc định 20.
+- **Về trang đầu**: đổi `resetKey`, ví dụ khi người dùng chọn cửa hàng khác.
 
 ### Dữ liệu của bảng
 
-| Adapter | Dùng khi | Nhận | Trả về |
+Chọn adapter theo cách API trả dữ liệu:
+
+| Adapter | Dùng khi | Hàm `load` nhận | Hàm `load` trả về |
 | --- | --- | --- | --- |
 | `clientPages(rows)` | App đã có đủ mọi dòng | | |
 | `offsetPages(load)` | API biết tổng số | `offset`, `limit` | `{ items, total }` |
 | `cursorPages(load)` | API dùng cursor | `cursor`, `limit` | `{ items, next_cursor }` |
 
-Hai adapter sau còn nhận `search`, `filters`, `sort` và `signal`; server lo việc tìm. `clientPages` tìm ngay trong trình duyệt: gõ không dấu vẫn ra (`duc` tìm thấy `Đức`), sắp xếp theo bảng chữ cái tiếng Việt, và cột có `compare: 'name'` thì xếp tên người theo tên gọi, không theo họ. Mỗi bộ lọc của nó cần có `match`.
+- **Server tìm và lọc**: với `offsetPages` và `cursorPages`, `load` còn nhận `search`, `filters`, `sort` và `signal` để gửi cho server.
+- **Trình duyệt tìm và lọc**: `clientPages` tìm không cần dấu (`duc` ra `Đức`) và sắp xếp theo bảng chữ cái tiếng Việt. Mỗi bộ lọc cần có `match`.
+- **Tên người**: với `clientPages`, đặt `compare: 'name'` ở cột để xếp theo tên gọi, không theo họ.
 
-Không cần thư viện tải dữ liệu nào. Nếu đang dùng TanStack Query:
+Không bắt buộc dùng thư viện tải dữ liệu. Ví dụ `clientPages` với TanStack Query:
 
 ```tsx
 const query = useQuery({ queryKey: ['customers'], queryFn: () => api.get<Customer[]>('/customers') })
@@ -347,7 +402,7 @@ const table = useDataTable({
 })
 ```
 
-API có dạng khác thì viết một adapter: object có hàm `load` trả về `rows`, kèm `total` hoặc `next`. Giá trị bạn đưa ở `next` sẽ quay lại thành `cursor` khi tải trang sau:
+API có dạng khác thì tự viết adapter: object có hàm `load` trả về `rows`, kèm `total` hoặc `next`. Giá trị của `next` sẽ thành `cursor` khi tải trang sau:
 
 ```ts
 import type { PagesAdapter } from '@homielab/vui-admin'
@@ -360,7 +415,7 @@ const pages: PagesAdapter<Order> = {
 }
 ```
 
-`Pager` là riêng hai nút trước, sau, để dùng với danh sách bạn tự dựng: `<Pager table={table} label='Đơn hàng' />`.
+Danh sách bạn tự dựng vẫn dùng được hai nút trước, sau: `<Pager table={table} label='Đơn hàng' />`.
 
 ### Hỏi lại trước việc quan trọng
 
@@ -384,7 +439,10 @@ async function cancelOrder(order: Order) {
 }
 ```
 
-Kết quả là `null` khi người dùng từ chối, `{ reason }` khi đồng ý. `reason` có thể là `'optional'`, hoặc bỏ hẳn. `ConfirmDialog` là riêng hộp thoại, khi bạn muốn tự giữ `open`.
+- **Kết quả**: `null` khi người dùng từ chối, `{ reason }` khi đồng ý.
+- **`reason`**: `'required'` bắt buộc nhập lý do, `'optional'` thì tuỳ. Bỏ đi thì không hỏi.
+- **`tone: 'danger'`**: cho việc xoá và việc không hoàn tác được.
+- **Tự giữ trạng thái mở**: dùng `ConfirmDialog` với `open`.
 
 ### Số liệu trực tiếp
 
@@ -407,11 +465,13 @@ function ServerPage() {
 }
 ```
 
-`useLive` chờ hết `interval` sau mỗi câu trả lời rồi mới hỏi tiếp. Nó nghỉ khi tab bị ẩn, hỏi ngay khi người dùng quay lại tab, và dừng khi phiên đăng nhập kết thúc. `refresh()` để hỏi ngay.
+- **Nhịp hỏi**: `useLive` chờ hết `interval` (mặc định 10 giây) sau mỗi câu trả lời rồi mới hỏi tiếp.
+- **Tự nghỉ**: dừng khi tab bị ẩn, hỏi ngay khi tab hiện lại. Hết phiên đăng nhập thì dừng hẳn.
+- **Hỏi ngay**: gọi `refresh()`.
 
 ### Số, ngày giờ và tiền
 
-`useFormat()` viết theo ngôn ngữ của app và múi giờ của máy. Giá trị trống thì hiện `–`.
+`useFormat()` viết theo ngôn ngữ của app và múi giờ của máy. Giá trị trống hiện `–`.
 
 | | Tiếng Anh | Tiếng Việt |
 | --- | --- | --- |
@@ -422,11 +482,11 @@ function ServerPage() {
 | `duration(3900000)` | 1 hr 5 min | 1 giờ 5 phút |
 | `relative(…)` | 5 minutes ago | 5 phút trước |
 
-`date` và `time` là hai nửa của `dateTime`. Cần múi giờ khác, hoặc dùng ngoài React: `createFormat('vi', { timeZone: 'Asia/Ho_Chi_Minh' })`.
+`date` và `time` là hai nửa của `dateTime`. Khi cần múi giờ khác hoặc dùng ngoài React: `createFormat('vi', { timeZone: 'Asia/Ho_Chi_Minh' })`.
 
 ## Cloudflare Worker trước API
 
-Khi app chạy trên Cloudflare Workers và API ở một server khác, `accessProxy` chuyển request sang server đó kèm JWT của Access. Trình duyệt chỉ nói chuyện với một tên miền, nên không cần CORS:
+Dùng khi app chạy trên Cloudflare Workers sau Cloudflare Access, còn API ở một server khác. `accessProxy` chuyển request sang server đó kèm JWT của Access. Trình duyệt chỉ gọi một tên miền nên không cần CORS:
 
 ```ts title="worker/index.ts"
 import { accessProxy } from '@homielab/vui-admin/worker'
@@ -465,19 +525,19 @@ export default {
 <Steps>
 
 1. Tạo một ứng dụng Access cho cả tên miền `admin.example.com`, không chỉ cho `/api`.
-2. Tắt `workers_dev` và `preview_urls` như trên. Hai loại địa chỉ đó không nằm trong ứng dụng Access vừa tạo.
+2. Tắt `workers_dev` và `preview_urls` như trên, vì hai loại địa chỉ đó không được Access bảo vệ.
 3. Ở server, kiểm tra JWT trong header `Cf-Access-Jwt-Assertion` ở mọi request: chữ ký, `iss`, `aud`, hạn dùng. Worker chỉ xem header có hay không. Làm theo [hướng dẫn của Cloudflare](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/).
 
 </Steps>
 
-- Đường dẫn của `upstream` thay cho `prefix`: `/api/orders` thành `https://api.example.com/v1/orders`. Đường dẫn ngoài `prefix` trả về `null`, để Worker xử lý tiếp.
-- Worker trả 401 khi thiếu JWT, 405 với method không cho phép, 403 với request thay đổi dữ liệu gửi từ trang khác.
-- Trình duyệt chỉ thấy các header thông dụng của câu trả lời. Muốn cho qua thêm, kể cả `Set-Cookie`, thì khai trong `exposeHeaders`.
-- `headers` là các header chỉ gửi tới server, ví dụ một khoá riêng để server từ chối request không đi qua Worker. Giữ giá trị trong secret.
+- **Đường dẫn**: phần đường dẫn của `upstream` thay cho `prefix`, nên `/api/orders` thành `https://api.example.com/v1/orders`. Ngoài `prefix`, `proxy` trả về `null` để Worker xử lý tiếp.
+- **Lỗi Worker tự trả**: 401 khi thiếu JWT, 405 với method không cho phép, 403 khi request thay đổi dữ liệu đến từ trang khác.
+- **`exposeHeaders`**: trình duyệt chỉ nhận các header thông dụng của câu trả lời. Khai ở đây những header cần cho qua thêm, kể cả `Set-Cookie`.
+- **`headers`**: header chỉ gửi tới server, ví dụ một khoá để server từ chối request không đi qua Worker. Giữ giá trị trong secret.
 
 ## Router khác
 
-Gói có sẵn adapter cho TanStack Router. Với router khác, viết một object ba thành phần, khai báo một lần ở ngoài component. Ví dụ với React Router:
+Gói có sẵn `tanstackRouter`. Với router khác, viết một object ba thành phần, ở ngoài component, rồi đặt vào trường `router` của config. Ví dụ với React Router:
 
 ```tsx
 import type { AdminRouter } from '@homielab/vui-admin'
@@ -493,4 +553,5 @@ export const reactRouter: AdminRouter = {
 }
 ```
 
-`Link` phải truyền các prop còn lại (cả `ref`) xuống thẻ `<a>`. `usePathname` trả đường dẫn không kèm query, hash hay base path.
+- **`Link`**: truyền mọi prop còn lại, kể cả `ref`, xuống thẻ `<a>`.
+- **`usePathname`**: trả đường dẫn không kèm query, hash hay base path.

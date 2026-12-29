@@ -49,14 +49,13 @@ for (const list of document.querySelectorAll('.vui-tablist[role=tablist]')) {
 
 ## Hướng dẫn
 
-- Các tab là ngang hàng, cùng một đối tượng. Các bước nối tiếp nhau thì không dùng tab.
-- Nhãn ngắn, danh từ. Có thể kèm Badge đếm.
-- Tab đang chọn: chữ đậm màu thường và vạch đỏ son bên dưới, không chỉ dựa vào màu.
-- Bàn phím theo mẫu tabs của WAI-ARIA: mũi tên trái/phải chuyển tab (nội dung đổi theo), Home/End về tab đầu/cuối, Tab đi vào nội dung. Chỉ tab đang chọn nằm trong thứ tự Tab (`tabindex="-1"` cho các tab khác). HTML thuần cần đoạn script ở trên; bản React (Base UI) có sẵn.
-- Mỗi tab trỏ tới panel của nó (`aria-controls`), panel ẩn bằng `hidden`; đặt tên cho `tablist` bằng `aria-label`.
-- Nhiều tab trên điện thoại: thanh tab cuộn ngang, có thanh cuộn mảnh để biết còn tab.
-- Tab chưa dùng được: `disabled` (React: Base UI đặt `aria-disabled`), chữ mờ, con trỏ `not-allowed`; nó vẫn nhận focus bằng mũi tên để người dùng biết là có.
-- Tab dọc: `data-orientation="vertical"` trên `.vui-tabs` và `aria-orientation="vertical"` trên `tablist`. Cột tab đứng ở đầu dòng, vạch đỏ son chuyển sang cạnh giáp nội dung; mũi tên lên / xuống chuyển tab (script ở trên đọc `aria-orientation` nên tự đổi phím). Dùng cho trang cài đặt rộng, không dùng trên điện thoại.
+- **Khi nào dùng**: các tab ngang hàng, cùng một đối tượng. Các bước nối tiếp nhau thì không dùng tab.
+- **Nhãn**: danh từ ngắn, có thể kèm Badge đếm.
+- **ARIA**: đặt tên cho `tablist` bằng `aria-label`. Mỗi tab trỏ tới panel của nó bằng `aria-controls`; panel không xem thì đặt `hidden`.
+- **Bàn phím**: mũi tên trái / phải chuyển tab, Home / End về tab đầu / cuối, Tab đi vào nội dung. Chỉ tab đang chọn nằm trong thứ tự Tab, các tab khác có `tabindex="-1"`. HTML thuần cần script ở trên; React có sẵn.
+- **Điện thoại**: nhiều tab thì thanh tab cuộn ngang.
+- **Tab chưa dùng được**: đặt `disabled`. Trong React, mũi tên vẫn tới được tab ấy, để người dùng biết là có.
+- **Tab dọc**: đặt `data-orientation="vertical"` trên `.vui-tabs` và `aria-orientation="vertical"` trên `tablist`; mũi tên lên / xuống chuyển tab. Dùng cho trang cài đặt rộng, không dùng trên điện thoại.
 
 ## React
 
@@ -73,8 +72,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 </Tabs>
 ```
 
-- `Tabs` có class `vui-tabs`; mọi phần nhận `className` và props của Base UI: `value` + `onValueChange` (controlled), `orientation='vertical'`, `disabled` trên `TabsTrigger`.
-- `TabsList` mặc định `activateOnFocus`: mũi tên chuyển luôn tab. `activateOnFocus={false}` khi nội dung tab nặng (phải tải): mũi tên chỉ dời focus, Enter hoặc Space mới chọn.
+- Mọi phần nhận `className` và props của Base UI, như `value` + `onValueChange` để tự điều khiển, `orientation='vertical'`.
+- `TabsList` mặc định `activateOnFocus`: mũi tên chuyển luôn tab. Nội dung nặng hoặc phải tải thì đặt `activateOnFocus={false}`: mũi tên chỉ dời focus, Enter hoặc Space mới chọn.
 
 Cài: `npx shadcn add @vui/tabs`. Xem [React](/react/).
 

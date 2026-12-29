@@ -18,7 +18,7 @@ Loading, ready in a moment.
 
 Besides the ring, the spinner has two shapes taken from Vietnamese objects, set with `data-variant`:
 
-- `trong-dong`: the fourteen-ray star at the centre of the Ngọc Lũ bronze drum. The star stays still and the light moves round it one ray at a time, like a drum beaten in a steady rhythm.
+- `trong-dong`: the fourteen-ray star at the centre of the Ngọc Lũ bronze drum. The star stays still and the light moves round it ray by ray, like a drum beaten in a steady rhythm.
 - `hoa-thi`: the four-petal flower of the hoa thị window, turning a quarter at each beat.
 
 <Preview code={`<span class="vui-spinner-wrap" role="status"><span class="vui-spinner" data-variant="trong-dong" data-size="sm" aria-hidden="true"></span><span class="vui-sr-only">Loading</span></span>
@@ -49,11 +49,11 @@ Besides the ring, the spinner has two shapes taken from Vietnamese objects, set 
 />
 </div>
 
-What is stylised: the drum face does not turn; the light moving round it stands for the beat. The star keeps its fourteen rays and the sun at the centre and drops the rings of patterns (see [Motifs › Bronze drum](/en/motifs/#bronze-drum)). The hoa thị is the same `--vui-mai-hoathi` mask as the radio and switch. Both shapes are symmetric about the centre, so they do not wobble as they move. Colour follows `color`, as the ring does.
+What is stylised: a real drum face does not turn; the light moving round it stands for the beat. The star keeps its fourteen rays and the sun at the centre and drops the rings of patterns (see [Motifs › Bronze drum](/en/motifs/#bronze-drum)). The hoa thị keeps its four petals, as in the radio and switch. Colour follows `color`, as the ring does.
 
 ## Đèn kéo quân and chong chóng
 
-On Mid-Autumn night children sit round a đèn kéo quân, the revolving lantern: light the candle, the heat rises through a paper pinwheel at the top and turns the lantern's shaft, and the paper-cut figures fixed to the shaft cast their shadows on the lantern's wall, following one another round and round like an army on the march. The pinwheel that turns the lantern is a toy of its own too, the chong chóng: a few vanes of coloured paper pinned to the end of a bamboo stick, a whole bundle of them stuck behind a seller's bicycle, all spinning when the wind blows.
+On Mid-Autumn night children sit round a đèn kéo quân, the revolving lantern. Light the candle and the heat turns a paper pinwheel at the top of the shaft; the paper-cut figures fixed to the shaft cast their shadows on the lantern's wall, following one another round like an army on the march. The pinwheel, chong chóng, is a toy of its own too: a few vanes of coloured paper pinned to the end of a bamboo stick, a whole bundle of them stuck behind a seller's bicycle, all spinning when the wind blows.
 
 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'start' }}>
 <OriginPhoto
@@ -86,17 +86,23 @@ On Mid-Autumn night children sit round a đèn kéo quân, the revolving lantern
 <span class="vui-spinner-wrap" role="status"><span class="vui-spinner" data-variant="chong-chong" aria-hidden="true"></span><span class="vui-sr-only">Loading</span></span>
 <span class="vui-spinner-wrap" role="status"><span class="vui-spinner" data-variant="chong-chong" data-size="lg" aria-hidden="true"></span><span class="vui-sr-only">Loading</span></span>`} />
 
-What is stylised: the lantern in the photo is a giant decoration on the Tết flower street; a Mid-Autumn lantern at home is far smaller but made the same way. vui draws the lantern as a frame with a roof and a base, reduces the shadows to a hat, a head and a robe, and moves them across instead of round. The pinwheels in the photo have eight vanes in two colours; vui keeps four vanes in one colour so the shape stays clear when small. The pinwheel looks the same after every quarter turn, so it does not wobble. Colour follows `color`, as the ring does.
+What is stylised:
+
+- **Lantern**: the one in the photo is a giant decoration on the Tết flower street; a Mid-Autumn lantern at home is far smaller but made the same way. vui draws it as a frame with a roof and a base, reduces the shadows to a hat, a head and a robe, and moves them across instead of round.
+- **Pinwheel**: those in the photo have eight vanes in two colours; vui keeps four vanes in one colour so the shape stays clear when small.
+
+Colour follows `color`, as the ring does.
 
 ## Guidelines
 
-- Always with words for screen readers (`vui-sr-only`) inside `<span class="vui-spinner-wrap" role="status">`.
-- A `role="status"` region is read when its text changes: put the region in place first, then fill in the words, rather than inserting both at once (React `Spinner` does this).
-- Waits over about 2 seconds: use Skeleton (when the content's shape is known) or Progress (when the amount is).
-- In a button that is busy: `aria-busy="true"` and `aria-disabled="true"`, not `disabled`, so the button keeps focus (see [Button](/en/components/button/)).
-- With reduced motion the ring does not turn; it fades in and out, and the figures in the đèn kéo quân stand still.
-- Shape: the ring is the default; `trong-dong`, `hoa-thi`, `den-keo-quan` and `chong-chong` suit screens with a Vietnamese feel (welcome, festivals, Mid-Autumn, family trees), one kind per screen. At size `sm` (in a button) the star's rays and the lantern's figures are very small: use the ring, `hoa-thi` or `chong-chong`. Do not draw your own lopsided shape: an asymmetric shape wobbles as it turns and no longer reads as loading.
-- In forced colours (high contrast) the shapes take the system `Highlight` colour.
+- **Words for screen readers**: always, in `vui-sr-only`, inside `<span class="vui-spinner-wrap" role="status">`.
+- **Order**: put the `role="status"` region in place first, then fill in the words; words inserted together with the region are not read. The React `Spinner` does this itself.
+- **Waits over about 2 seconds**: use Skeleton when the content's shape is known, Progress when the amount is.
+- **In a busy button**: set `aria-busy="true"` and `aria-disabled="true"`, not `disabled`, so the button keeps focus (see [Button](/en/components/button/)).
+- **Choosing a shape**: the ring is the default. The other four suit screens with a Vietnamese feel (welcome, festivals, Mid-Autumn, family trees), one kind per screen.
+- **Size `sm`**: use the ring, `hoa-thi` or `chong-chong`; the details of the other two are too small.
+- **Your own shape**: make it symmetric about the centre, because a lopsided shape wobbles as it turns.
+- **Reduced motion**: when the user asks for less motion, the spinner stands still and only fades in and out.
 
 ## React
 
@@ -108,7 +114,8 @@ import { Spinner } from '@/components/ui/spinner'
 <Spinner variant='trong-dong' label='Opening the festival' />
 ```
 
-- The default label is "Đang tải", or "Loading" under an English [`VuiProvider`](/en/react/#language); `label` changes it. `size`: `sm`, `md`, `lg`. `variant`: `ring` (default), `trong-dong`, `hoa-thi`, `den-keo-quan`, `chong-chong`.
+- `label`: "Đang tải" by default ("Loading" under an English [`VuiProvider`](/en/react/#language)).
+- `variant`: `ring` (default) or one of the four shapes above.
 
 Install: `npx shadcn add @vui/spinner`. See [React](/en/react/).
 

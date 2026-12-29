@@ -6,9 +6,9 @@ description: "The bar across the top of the page: name, main links, account; fol
 import Preview from '../../../../components/Preview.astro'
 import PropsTable from '../../../../components/PropsTable.astro'
 
-The roof is the first thing you see of a communal house (đình), and it covers every bay beneath it. The navbar is the roof of the page: on top, the same on every page under it. The bar doesn't draw a roof: it is a flat strip, and only the link of the open page has a cinnabar rule under it, the same mark as a chosen tab. The story of the roof: [The communal house roof becomes the component shape](/en/origins/#the-communal-house-roof-becomes-the-component-shape).
+The roof is the first thing you see of a communal house (đình), and it covers every bay beneath it. The navbar is the roof of the page: on top, the same on every page under it. The stylised part: the bar is a flat strip and doesn't draw a roof; the link of the open page has a cinnabar rule under it, the same mark as a chosen tab. The story of the roof: [The communal house roof becomes the component shape](/en/origins/#the-communal-house-roof-becomes-the-component-shape).
 
-When the bar is narrower than 36rem, the main links hide and a menu button shows; it opens a [Drawer](/en/components/drawer/) holding the same links. Try it below:
+When the bar is narrower than 36rem, the main links hide and a menu button shows, opening a [Drawer](/en/components/drawer/) with the same links:
 
 <Preview code={`<header class="vui-navbar">
   <div class="vui-navbar-start">
@@ -106,7 +106,10 @@ The navbar on top, a [Nav menu](/en/components/nav-menu/) on the left as the sid
 
 ## Long names
 
-In a narrow bar a long name shrinks and ends in "…" on one line; the buttons in `.vui-navbar-end` keep their size. Put the full name in `title` so it can still be read on hover. With a logo, wrap the name in a `<span>` after it: the logo keeps its size and only the name is cut.
+A long name shrinks and ends in "…" on one line; the buttons in `.vui-navbar-end` keep their size.
+
+- Put the full name in `title` so it can still be read on hover.
+- With a logo, wrap the name in a `<span>` after it, so only the name is cut.
 
 <Preview code={`<div style="inline-size:330px;max-inline-size:100%;border:1px solid var(--vui-color-border-default);border-radius:var(--vui-mai-radius-lg);overflow:hidden">
 <header class="vui-navbar">
@@ -126,13 +129,18 @@ In a narrow bar a long name shrinks and ends in "…" on one line; the buttons i
 
 ## Guidelines
 
-- Three areas: `.vui-navbar-start` (menu button, name), `.vui-navbar-center` (a `<nav aria-label>` with the list of main links), `.vui-navbar-end` (search, account, theme toggle).
-- The bar is a `<header class="vui-navbar">`, or a `<nav>` inside the page's `<header>`.
-- The open page's link has `aria-current="page"`: full-strength text (the other links are muted) and a cinnabar rule under it, not colour alone.
-- It folds by its own width (a container query), not the screen's: below 36rem, everything with `.vui-navbar-collapse` hides and `.vui-navbar-toggle` shows. The button opens a Drawer (`data-side="start"`) with the same links, usually a [Nav menu](/en/components/nav-menu/). Don't build a sliding menu of your own.
-- Five main links is plenty; the rest go in a sidebar or the account menu.
-- To keep it on top while scrolling: `position: sticky; top: 0` on the element around it.
-- Shape: links and the name have a focus ring with even corners (`--vui-radius-sm`); high-contrast mode keeps the rule under the open link.
+| Area | Holds |
+| --- | --- |
+| `.vui-navbar-start` | Menu button, name |
+| `.vui-navbar-center` | A `<nav aria-label>` with the list of main links |
+| `.vui-navbar-end` | Search, account, theme toggle |
+
+- **Element**: `<header class="vui-navbar">`, or a `<nav>` inside the page's `<header>`.
+- **Open page**: set `aria-current="page"` on its link.
+- **Number of links**: about five main links at most; the rest go in a sidebar or the account menu.
+- **Folding**: by the bar's own width, not the screen's. Below 36rem, `.vui-navbar-collapse` hides and `.vui-navbar-toggle` shows.
+- **Menu on a narrow bar**: the button opens a Drawer (`data-side="start"`) with the same links, usually a [Nav menu](/en/components/nav-menu/). Don't build a sliding menu of your own.
+- **Sticky**: set `position: sticky; top: 0` on the element around the bar.
 
 ## React
 
@@ -161,9 +169,9 @@ import { Drawer, DrawerContent, DrawerTitle, DrawerTrigger } from '@/components/
 </Navbar>
 ```
 
-- `NavbarLink`, `NavbarBrand`: `render` takes your router's link (e.g. Next.js `Link`); default `<a>`. `current` sets `aria-current="page"`.
-- `NavbarCenter` is a `<nav>`; `label` names it (default "Chính", or "Main" under an English [`VuiProvider`](/en/react/#language)). It wraps the links in a `<ul>` itself.
-- `NavbarToggle` is a button shown only when the bar is narrow; `label` renames it (default "Mở menu", or "Open menu").
+- `NavbarLink`, `NavbarBrand`: `render` takes your router's link (such as Next.js `Link`), `<a>` by default. `current` sets `aria-current="page"` on a `NavbarLink`.
+- `NavbarCenter`: a `<nav>` that wraps the links in a `<ul>` itself. `label` names it, "Chính" by default ("Main" under an English [`VuiProvider`](/en/react/#language)).
+- `NavbarToggle`: a button shown only when the bar is narrow. `label` is "Mở menu" by default ("Open menu" in English).
 
 Install: `npx shadcn add @vui/navbar`. See [React](/en/react/).
 

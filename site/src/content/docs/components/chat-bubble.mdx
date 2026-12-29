@@ -7,7 +7,7 @@ import OriginPhoto from '../../../components/OriginPhoto.astro'
 import Preview from '../../../components/Preview.astro'
 import PropsTable from '../../../components/PropsTable.astro'
 
-Dọc mép mái đình là một đường diềm đậm, chạy gần thẳng rồi mới cong vút lên ở góc. Chat bubble mượn đường diềm ấy: đáy là một đường thẳng đậm, hai góc dưới vuông, hai góc trên bo đều; bong bóng không có đuôi, avatar đứng ở chân bong bóng cho biết ai nói. Phần cách điệu: mái thật cong vút ở hai đầu, bong bóng chỉ giữ đường diềm. Chuyện mái đình và các góc của nó: [Mái đình](/origins/#mái-đình-thành-hình-dáng-component).
+Dọc mép mái đình là một đường diềm đậm, chạy gần thẳng rồi mới cong vút lên ở góc. Chat bubble mượn đường diềm ấy: đáy là một đường thẳng đậm, hai góc dưới vuông, hai góc trên bo đều. Bong bóng không có đuôi; avatar ở chân bong bóng cho biết ai nói. Phần cách điệu: mái thật cong vút ở hai đầu, bong bóng chỉ giữ đường diềm. Xem thêm [Mái đình](/origins/#mái-đình-thành-hình-dáng-component).
 
 <OriginPhoto
   src='/origins/dau-dao.webp'
@@ -56,12 +56,13 @@ Dọc mép mái đình là một đường diềm đậm, chạy gần thẳng r
 
 ## Hướng dẫn
 
-- `<div class="vui-chat">` gồm, theo thứ tự: avatar (`vui-chat-avatar` thêm vào [Avatar](/components/avatar/)), `vui-chat-header` (tên và `<time>`), `vui-chat-bubble`, `vui-chat-footer` (trạng thái gửi). Chỉ bong bóng là bắt buộc.
-- `data-side="end"` cho tin của chính người đang đọc: nằm bên cuối, nền son nhạt, đường đáy đỏ son. Hai bên là logic: trang viết từ phải sang trái thì tự đổi bên.
-- Ai nói không chỉ thể hiện bằng bên và màu: giữ tên trong `vui-chat-header` (tin của mình ghi "Bạn"), hoặc đặt trong `vui-sr-only` khi không muốn hiện. Tên đã viết thì avatar để `aria-hidden="true"`.
-- Trạng thái gửi viết bằng chữ ("Đang gửi…", "Đã xem", "Chưa gửi được"), không chỉ bằng dấu tích hay màu.
-- Cả cuộc trò chuyện là `<ol class="vui-chat-list" role="list">`, mỗi tin một `<li>`. Tin mới tới trong lúc đang mở: đặt danh sách trong vùng `role="log"` để trình đọc màn hình đọc tin mới, không đọc lại cả cuộc.
-- Bong bóng rộng tối đa 36rem và tự xuống dòng với chuỗi dài (link, mã).
+- **Cấu trúc**: `<div class="vui-chat">` chứa, theo thứ tự, avatar (thêm `vui-chat-avatar` vào [Avatar](/components/avatar/)), `vui-chat-header` (tên và `<time>`), `vui-chat-bubble`, `vui-chat-footer` (trạng thái gửi). Chỉ bong bóng là bắt buộc.
+- **Tin của người đang đọc**: `data-side="end"`, nằm bên cuối, nền son nhạt, đường đáy đỏ son. Trang viết từ phải sang trái thì tự đổi bên.
+- **Ai nói**: không chỉ dựa vào bên và màu. Giữ tên trong `vui-chat-header` (tin của mình ghi "Bạn"), hoặc trong `vui-sr-only` nếu không muốn hiện. Đã có tên thì avatar để `aria-hidden="true"`.
+- **Trạng thái gửi**: viết bằng chữ ("Đang gửi…", "Đã xem", "Chưa gửi được"), không chỉ bằng dấu tích hay màu.
+- **Cả cuộc trò chuyện**: `<ol class="vui-chat-list" role="list">`, mỗi tin một `<li>`.
+- **Tin mới tới khi đang mở**: đặt danh sách trong vùng `role="log"` để trình đọc màn hình chỉ đọc tin mới.
+- **Chiều rộng**: tối đa 36rem; chuỗi dài (link, mã) tự xuống dòng.
 
 ## React
 
@@ -83,7 +84,7 @@ import { ChatBubble, ChatList } from '@/components/ui/chat-bubble'
 </ChatList>
 ```
 
-- `ChatBubble`: `side` (`'start'` mặc định, `'end'`), `avatar`, `name`, `time`, `dateTime`, `status`; `children` là nội dung tin. `ChatList`: một `<ol>`.
+`ChatBubble` là một tin, `children` là nội dung; `ChatList` là `<ol>` bọc ngoài.
 
 Cài: `npx shadcn add @vui/chat-bubble`. Xem [React](/react/).
 

@@ -7,7 +7,7 @@ import OriginPhoto from '../../../../components/OriginPhoto.astro'
 import Preview from '../../../../components/Preview.astro'
 import PropsTable from '../../../../components/PropsTable.astro'
 
-Along the edge of a communal house roof runs one dark eave, almost straight until it curls up at the corner. Chat bubble borrows that eave: its bottom is one strong straight line with square corners, its top corners are evenly round; the bubble has no tail, and the avatar at its foot shows who speaks. What is stylised: a real roof curls up at both ends; the bubble keeps only the line of the eave. The roof and its corners: [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape).
+Along the edge of a communal house roof runs one dark eave, almost straight until it curls up at the corner. Chat bubble borrows that eave: its bottom is one strong straight line, with square corners below and evenly round corners above. The bubble has no tail; the avatar at its foot shows who speaks. What is stylised: a real roof curls up at both ends; the bubble keeps only the line of the eave. See also [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape).
 
 <OriginPhoto
   src='/origins/dau-dao.webp'
@@ -56,12 +56,13 @@ Along the edge of a communal house roof runs one dark eave, almost straight unti
 
 ## Guidelines
 
-- `<div class="vui-chat">` holds, in order: the avatar (`vui-chat-avatar` added to an [Avatar](/en/components/avatar/)), `vui-chat-header` (name and `<time>`), `vui-chat-bubble`, `vui-chat-footer` (delivery state). Only the bubble is required.
-- `data-side="end"` for the reader's own messages: on the end side, a pale cinnabar ground, a cinnabar bottom line. Sides are logical: in a right-to-left page they swap.
-- Who is speaking is never told by side and colour alone: keep the name in `vui-chat-header` ("You" for your own), or put it in `vui-sr-only` when it should not show. With the name written, the avatar takes `aria-hidden="true"`.
-- Write the delivery state in words ("Sending…", "Seen", "Not sent"), not only as ticks or colour.
-- A whole conversation is `<ol class="vui-chat-list" role="list">` with one `<li>` per message. When messages arrive while the page is open, put the list in a `role="log"` region so screen readers read the new one, not the whole thread.
-- A bubble is at most 36rem wide and wraps long strings (links, codes).
+- **Structure**: `<div class="vui-chat">` holds, in order, the avatar (add `vui-chat-avatar` to an [Avatar](/en/components/avatar/)), `vui-chat-header` (name and `<time>`), `vui-chat-bubble`, `vui-chat-footer` (delivery state). Only the bubble is required.
+- **The reader's own messages**: `data-side="end"`, on the end side, with a pale cinnabar ground and a cinnabar bottom line. Sides swap in a right-to-left page.
+- **Who is speaking**: never by side and colour alone. Keep the name in `vui-chat-header` ("You" for your own), or in `vui-sr-only` when it should not show. With the name written, the avatar takes `aria-hidden="true"`.
+- **Delivery state**: write it in words ("Sending…", "Seen", "Not sent"), not only as ticks or colour.
+- **A whole conversation**: `<ol class="vui-chat-list" role="list">` with one `<li>` per message.
+- **Messages arriving while the page is open**: put the list in a `role="log"` region, so screen readers read only the new one.
+- **Width**: at most 36rem; long strings (links, codes) wrap.
 
 ## React
 
@@ -83,7 +84,7 @@ import { ChatBubble, ChatList } from '@/components/ui/chat-bubble'
 </ChatList>
 ```
 
-- `ChatBubble`: `side` (`'start'` default, `'end'`), `avatar`, `name`, `time`, `dateTime`, `status`; `children` is the message. `ChatList`: an `<ol>`.
+`ChatBubble` is one message, with its content as `children`; `ChatList` is the `<ol>` around them.
 
 Install: `npx shadcn add @vui/chat-bubble`. See [React](/en/react/).
 

@@ -29,12 +29,17 @@ Bản chạy thật (sheet từ dưới lên):
 
 ## Hướng dẫn
 
-- `data-side`: `end` (mặc định, bên phải khi chữ viết trái sang phải) cho chi tiết và bộ lọc trên màn hình rộng; `start` ở mép đầu dòng; `bottom` (sheet) trên điện thoại. `right` và `left` giữ nguyên mép dù chiều chữ nào.
-- Rộng tối đa 26rem; nội dung dài cuộn bên trong.
-- Nút chốt (Áp dụng, Lưu) ở chân bảng (`.vui-drawer-actions`), luôn thấy.
-- Tiêu đề và nút đóng dùng chung class của Dialog: `.vui-dialog-title`, `.vui-dialog-close`.
-- Cùng cách hoạt động như Dialog: focus giữ bên trong, Esc đóng, `closedby="any"` để bấm ra nền cũng đóng, trang phía sau không cuộn. Trượt vào từ mép và trượt ra khi đóng.
-- Hình dáng: góc đầu đao ở mép tự do (góc lớn ở trên hoặc dưới phải, góc nhỏ đối diện), theo cạnh bảng gắn vào và hướng chữ.
+| `data-side` | Mép và công dụng |
+| --- | --- |
+| `end` (mặc định) | Mép cuối dòng, bên phải khi chữ viết từ trái sang phải. Cho chi tiết và bộ lọc trên màn hình rộng |
+| `start` | Mép đầu dòng |
+| `bottom` | Mép dưới (sheet), cho điện thoại |
+| `right`, `left` | Mép cố định, không theo chiều chữ |
+
+- **Nội dung**: rộng tối đa 26rem, dài thì cuộn bên trong.
+- **Nút chốt** (Áp dụng, Lưu): đặt trong `.vui-drawer-actions` ở chân bảng. Nội dung dài thì nút cuộn theo.
+- **Tiêu đề và nút đóng**: dùng class của Dialog, `.vui-dialog-title` và `.vui-dialog-close`.
+- **Hoạt động như Dialog**: focus giữ bên trong, Esc đóng, trang phía sau không cuộn. Thêm `closedby="any"` để bấm ra nền cũng đóng.
 
 ## React
 
@@ -51,9 +56,10 @@ import { Drawer, DrawerContent, DrawerActions, DrawerTitle, DrawerTrigger } from
 </Drawer>
 ```
 
-- `side`: `end` (mặc định), `start`, `bottom`, `right`, `left`. Bộ giá trị này khác `side` của Popover (`top`, `inline-start`…): drawer không có `top`, còn `end` / `start` đi theo chiều chữ. `DrawerDescription` không bắt buộc.
-- Không có vuốt để đóng: đóng bằng Esc, nút đóng hoặc bấm ra nền.
-- `closeLabel` đổi tên nút đóng (mặc định "Đóng", trong [`VuiProvider`](/react/#ngôn-ngữ) tiếng Anh là "Close"), `null` để bỏ. `DrawerActions` nhận mọi props của `<div>`.
+- `side`: cùng giá trị với `data-side` ở trên. Khác `side` của Popover: drawer không có `top`.
+- **Đóng**: bằng Esc, nút đóng hoặc bấm ra nền; không có vuốt để đóng.
+- `closeLabel`: tên nút đóng (mặc định "Đóng", trong [`VuiProvider`](/react/#ngôn-ngữ) tiếng Anh là "Close"); `null` để bỏ nút.
+- `DrawerDescription` không bắt buộc.
 
 Cài: `npx shadcn add @vui/drawer`. Xem [React](/react/).
 

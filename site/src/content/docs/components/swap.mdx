@@ -6,7 +6,7 @@ description: "Một nút hiện một trong hai mặt: menu và đóng, bật v�
 import Preview from '../../../components/Preview.astro'
 import PropsTable from '../../../components/PropsTable.astro'
 
-Swap không có hiện vật riêng: nó là một [Button](/components/button/) hay một ô chọn mang hình dáng [Mái đình](/origins/#mái-đình-thành-hình-dáng-component) sẵn có, chỉ thêm việc đổi mặt. Hai mặt mờ sang nhau; không xoay, không lật.
+Một [Button](/components/button/) hay ô chọn có hai mặt, đổi theo trạng thái. Swap không có hiện vật riêng; hình dáng theo [Mái đình](/origins/#mái-đình-thành-hình-dáng-component) như Button.
 
 export const toggle = `for (const button of document.querySelectorAll('button.vui-swap:not([data-wired])')) {
   button.dataset.wired = ''
@@ -42,12 +42,12 @@ Không cần script: trạng thái nằm trong ô chọn và gửi cùng form.
 
 ## Hướng dẫn
 
-- Nút: `<button class="vui-swap" aria-pressed="false">` với hai mặt `vui-swap-off` và `vui-swap-on`; thêm class và thuộc tính của [Button](/components/button/) (`class="vui-btn" data-variant="quiet" data-icon`) để có hình dáng và vòng focus. Script chỉ cần đổi `aria-pressed`.
-- Tên nút (`aria-label`) giữ nguyên ở cả hai trạng thái: "Tắt tiếng" + `aria-pressed`, không đổi qua lại "Tắt tiếng" / "Bật tiếng". Hai mặt là icon thì để `aria-hidden="true"`.
-- Nút mở menu hay ngăn kéo dùng `aria-expanded` thay cho `aria-pressed`; Swap theo cả hai, và `aria-checked`.
-- Ô chọn: `<label class="vui-swap">` chứa `<input type="checkbox" class="vui-sr-only">`, tên trong `vui-sr-only`, rồi hai mặt. Bàn phím: Tab tới, Space để đổi.
-- Hai mặt phải khác nhau về hình (loa có sóng / loa gạch chéo, sao rỗng / sao đặc), không chỉ khác màu.
-- Bật / tắt một thiết lập có nhãn chữ bên cạnh thì dùng [Switch](/components/switch/); chọn một trong vài kiểu xem thì dùng [Toggle group](/components/toggle-group/).
+- **Nút**: `<button class="vui-swap" aria-pressed="false">` với hai mặt `vui-swap-off` và `vui-swap-on`. Thêm class và thuộc tính của [Button](/components/button/) (`class="vui-btn" data-variant="quiet" data-icon`) để có hình dáng và vòng focus. Script chỉ cần đổi `aria-pressed`.
+- **Tên nút**: `aria-label` giữ nguyên ở cả hai trạng thái, như "Tắt tiếng"; không đổi qua lại "Tắt tiếng" / "Bật tiếng". Mặt là icon thì đặt `aria-hidden="true"`.
+- **Nút mở menu hay ngăn kéo**: dùng `aria-expanded` thay cho `aria-pressed`. Swap cũng nhận `aria-checked`.
+- **Ô chọn**: `<label class="vui-swap">` chứa `<input type="checkbox" class="vui-sr-only">`, tên trong `vui-sr-only`, rồi hai mặt. Space để đổi.
+- **Hai mặt**: phải khác nhau về hình (sao rỗng / sao đặc), không chỉ khác màu.
+- **Dùng component khác**: thiết lập có nhãn chữ bên cạnh thì dùng [Switch](/components/switch/); chọn một trong vài kiểu xem thì dùng [Toggle group](/components/toggle-group/).
 
 ## React
 
@@ -63,7 +63,8 @@ import { Swap } from '@/components/ui/swap'
 />
 ```
 
-- `on`, `off` (hai mặt), `label` (tên, không đổi), `pressed` / `defaultPressed` / `onPressedChange`; các props khác vào `<button>`.
+- `on`, `off`: hai mặt. `label`: tên nút, không đổi theo trạng thái.
+- `pressed` / `defaultPressed` / `onPressedChange`: trạng thái. Props khác vào `<button>`.
 
 Cài: `npx shadcn add @vui/swap`. Xem [React](/react/).
 

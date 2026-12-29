@@ -6,11 +6,11 @@ description: "A joined row of on / off buttons: one choice (a segmented filter) 
 import Preview from '../../../../components/Preview.astro'
 import PropsTable from '../../../../components/PropsTable.astro'
 
-The front of many communal houses (đình) is a row of **panel doors** (cửa bức bàn): wooden leaves standing close together across the whole bay, shut on ordinary days, opened one by one or all together for a festival. A toggle group is such a row: buttons side by side in a [Join](/en/components/join/), and the one that is on turns cinnabar, like a leaf opened onto the yard. The stylised part: the two ends of the row are rounded; real panel doors are square.
+The front of many communal houses (đình) is a row of **panel doors** (cửa bức bàn): wooden leaves standing close together across the whole bay, shut on ordinary days, opened one by one or all together for a festival. A toggle group is such a row: buttons side by side in a [Join](/en/components/join/), with the one that is on in cinnabar, like an open leaf. The stylised part: the two ends of the row are rounded; real panel doors are square.
 
 ### One choice
 
-Plain HTML uses radios sharing one `name`: arrow keys move and pick like any radio group, and the form sends the chosen value.
+Plain HTML uses radios sharing one `name`: arrow keys move and pick, and the form sends the chosen value.
 
 <Preview stack wide code={`<div class="vui-join vui-toggle-group" role="radiogroup" aria-label="Filter by generation">
   <label class="vui-toggle"><input type="radio" name="gen" value="all" checked> All</label>
@@ -39,12 +39,11 @@ Buttons with `aria-pressed`; a click flips it between `true` and `false`.
 
 ## Guidelines
 
-- The group is a `.vui-join` with `.vui-toggle-group`; each button is a `.vui-toggle`. `data-orientation="vertical"` stacks them, `data-size="sm"` makes them 32px tall.
-- One choice: `role="radiogroup"` and `aria-label` on the group, each item a `<label class="vui-toggle">` around an `<input type="radio">`. The radio covers the item but is see-through, so clicks, touch, screen readers and arrow keys all reach the real radio.
-- Several choices: `role="group"` and `aria-label`, each item a `<button aria-pressed>`. Don't change the button's words when it flips; `aria-pressed` already tells its state.
-- An item that is on turns cinnabar (`primary-on` text on `primary-default`): it differs from the others in fill and border, not only text colour.
-- Two to five short choices. More, or long words: use [Radio group](/en/components/radio-group/) or [Select](/en/components/select/). To switch between panels of content, use [Tabs](/en/components/tabs/).
-- High contrast mode: an item that is on takes the system Highlight colour.
+- **Structure**: the group is a `.vui-join` with `.vui-toggle-group`, each button a `.vui-toggle`. `data-orientation="vertical"` stacks them, `data-size="sm"` makes them 32px tall.
+- **One choice**: `role="radiogroup"` and `aria-label` on the group, each item a `<label class="vui-toggle">` around an `<input type="radio">`.
+- **Several choices**: `role="group"` and `aria-label` on the group, each item a `<button aria-pressed>`. Don't change the button's words when it flips.
+- **How many**: two to five short choices. For more, or long words, use [Radio group](/en/components/radio-group/) or [Select](/en/components/select/).
+- **Switching between panels of content**: use [Tabs](/en/components/tabs/).
 
 ## React
 
@@ -62,9 +61,10 @@ import { Toggle, ToggleGroup } from '@/components/ui/toggle-group'
 </ToggleGroup>
 ```
 
-- Built on Base UI ToggleGroup: each item tells its state with `aria-pressed`. Arrow keys move between items, Space or Enter presses one. When the form must send the value and arrow keys must pick at once, use the HTML version with radios above.
+- **Keyboard**: arrow keys move between items, Space or Enter presses one. Each item tells its state with `aria-pressed`.
+- **In a form**: to send the value with the form, or to pick with the arrow keys, use the HTML version with radios above.
 - `value` / `defaultValue` are always an array of the pressed items' values. `multiple` lets several stay pressed.
-- `size`: `'md'` (default) or `'sm'`. `orientation`: `'horizontal'` or `'vertical'`.
+- `size`: `'md'` (default) or `'sm'`. `orientation`: `'horizontal'` (default) or `'vertical'`.
 
 Install: `npx shadcn add @vui/toggle-group`. See [React](/en/react/).
 

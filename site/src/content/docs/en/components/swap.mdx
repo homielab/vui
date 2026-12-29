@@ -6,7 +6,7 @@ description: "One button that shows one of two faces: menu and close, sound on a
 import Preview from '../../../../components/Preview.astro'
 import PropsTable from '../../../../components/PropsTable.astro'
 
-Swap has no object of its own: it is a [Button](/en/components/button/) or a checkbox in the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape) shape they already have, with one more job: changing face. The two faces fade into each other; nothing turns or flips.
+A [Button](/en/components/button/) or a checkbox with two faces that change with its state. Swap has no object of its own; its shape follows the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape), as Button does.
 
 export const toggle = `for (const button of document.querySelectorAll('button.vui-swap:not([data-wired])')) {
   button.dataset.wired = ''
@@ -42,12 +42,12 @@ No script: the state lives in the checkbox and is sent with the form.
 
 ## Guidelines
 
-- Button: `<button class="vui-swap" aria-pressed="false">` with the two faces `vui-swap-off` and `vui-swap-on`; add the [Button](/en/components/button/) class and attributes (`class="vui-btn" data-variant="quiet" data-icon`) for the shape and the focus ring. A script only has to change `aria-pressed`.
-- The name (`aria-label`) stays the same in both states: "Mute" + `aria-pressed`, never "Mute" / "Unmute" back and forth. Faces that are icons take `aria-hidden="true"`.
-- A button that opens a menu or a drawer uses `aria-expanded` instead of `aria-pressed`; Swap follows both, and `aria-checked`.
-- Checkbox: `<label class="vui-swap">` holding `<input type="checkbox" class="vui-sr-only">`, the name in `vui-sr-only`, then the two faces. Keyboard: Tab to it, Space to change.
-- The two faces must differ in shape (speaker with waves / speaker crossed out, hollow star / filled star), not only in colour.
-- For a setting with a text label beside it, use [Switch](/en/components/switch/); to pick one of a few views, use [Toggle group](/en/components/toggle-group/).
+- **Button**: `<button class="vui-swap" aria-pressed="false">` with the two faces `vui-swap-off` and `vui-swap-on`. Add the [Button](/en/components/button/) class and attributes (`class="vui-btn" data-variant="quiet" data-icon`) for the shape and focus ring. A script only has to change `aria-pressed`.
+- **Name**: the `aria-label` stays the same in both states, such as "Mute"; never "Mute" / "Unmute" back and forth. Faces that are icons take `aria-hidden="true"`.
+- **Opening a menu or a drawer**: use `aria-expanded` instead of `aria-pressed`. Swap also follows `aria-checked`.
+- **Checkbox**: `<label class="vui-swap">` holding `<input type="checkbox" class="vui-sr-only">`, the name in `vui-sr-only`, then the two faces. Space changes it.
+- **Faces**: they must differ in shape (hollow star / filled star), not only in colour.
+- **Other components**: for a setting with a text label beside it, use [Switch](/en/components/switch/); to pick one of a few views, use [Toggle group](/en/components/toggle-group/).
 
 ## React
 
@@ -63,7 +63,8 @@ import { Swap } from '@/components/ui/swap'
 />
 ```
 
-- `on`, `off` (the two faces), `label` (the name, which does not change), `pressed` / `defaultPressed` / `onPressedChange`; other props go to the `<button>`.
+- `on`, `off`: the two faces. `label`: the button's name, the same in both states.
+- `pressed` / `defaultPressed` / `onPressedChange`: the state. Other props go to the `<button>`.
 
 Install: `npx shadcn add @vui/swap`. See [React](/en/react/).
 

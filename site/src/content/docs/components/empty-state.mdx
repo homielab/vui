@@ -25,10 +25,10 @@ Chưa có gì ở đây, và cách bắt đầu.
 
 ## Hướng dẫn
 
-- Nói rõ vì sao trống và việc đầu tiên nên làm. Một nút chính, tối đa thêm một nút phụ.
-- Hoa sen nhỏ (bản giản lược) làm hình mặc định; có thể thay bằng họa tiết hợp nội dung. Hình chỉ để trang trí: `.vui-empty-art` có `aria-hidden="true"`.
-- Ca dao, tục ngữ hợp ở đây (màn trống, màn chào), không hợp ở thông báo lỗi.
-- Kết quả tìm kiếm rỗng: nói đã tìm gì, gợi ý cách tìm khác.
+- **Nội dung**: nói vì sao trống và việc đầu tiên nên làm. Một nút chính, tối đa thêm một nút phụ.
+- **Hình**: mặc định là hoa sen nhỏ, thay được bằng họa tiết hợp nội dung. Hình chỉ để trang trí nên `.vui-empty-art` có `aria-hidden="true"`.
+- **Ca dao, tục ngữ**: hợp ở màn trống và màn chào, không hợp ở thông báo lỗi.
+- **Kết quả tìm kiếm rỗng**: nói đã tìm gì, gợi ý cách tìm khác.
 
 ## React
 
@@ -43,9 +43,8 @@ import { EmptyState } from '@/components/ui/empty-state'
 />
 ```
 
-- `headingLevel` (2, 3 hoặc 4; mặc định 3) đặt cấp tiêu đề cho khớp dàn ý của trang.
-- `art` thay bông sen nhỏ (trang trí, ẩn với trình đọc màn hình); `null` để không có hình.
-- Không có chữ sẵn nên không có nhãn cần đổi.
+- `headingLevel`: cấp tiêu đề (2, 3 hoặc 4; mặc định 3), đặt cho khớp dàn ý của trang.
+- `art`: hình thay bông sen, ẩn với trình đọc màn hình; `null` để không có hình.
 
 Cài: `npx shadcn add @vui/empty-state`. Xem [React](/react/).
 

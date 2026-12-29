@@ -6,7 +6,7 @@ description: "Một dải ảnh hay thẻ cuộn ngang, mỗi lần một tấm;
 import Preview from '../../../components/Preview.astro'
 import PropsTable from '../../../components/PropsTable.astro'
 
-Carousel không có hiện vật riêng: mỗi tấm mang góc mái của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component) như Card, các chấm vị trí là những ô nhỏ cùng góc ấy. Chấm của tấm đang xem đặc và dài hơn, nên không chỉ khác màu. Dải không tự chạy: người xem tự vuốt, cuộn hay bấm.
+Carousel không có hiện vật riêng: mỗi tấm mang góc mái của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component) như Card, các chấm vị trí là những viên ngói nhỏ. Chấm của tấm đang xem đặc và dài hơn. Dải không tự chạy: người xem tự vuốt, cuộn hay bấm.
 
 export const wire = `for (const carousel of document.querySelectorAll('.vui-carousel:not([data-wired])')) {
   carousel.dataset.wired = ''
@@ -62,7 +62,7 @@ export const wire = `for (const carousel of document.querySelectorAll('.vui-caro
 
 ### Tấm sau ló ra
 
-`--vui-carousel-size` là bề rộng một tấm. Dưới 100% thì tấm kế bên ló ra, báo rằng còn nữa. Không có script, dải vẫn cuộn được bằng vuốt, thanh cuộn và phím mũi tên.
+`--vui-carousel-size` là bề rộng một tấm. Dưới 100% thì tấm kế bên ló ra, báo rằng còn nữa. Ví dụ này không có script: dải vẫn cuộn được bằng vuốt, thanh cuộn và phím mũi tên.
 
 <Preview stack code={`<section class="vui-carousel" aria-roledescription="carousel" aria-label="Việc họ trong năm" style="--vui-carousel-size: 70%; max-inline-size: 26rem">
   <div class="vui-carousel-track" tabindex="0">
@@ -80,14 +80,15 @@ export const wire = `for (const carousel of document.querySelectorAll('.vui-caro
 
 ## Hướng dẫn
 
-- Vùng ngoài là `<section aria-roledescription="carousel" aria-label="…">`; mỗi tấm là `role="group" aria-roledescription="slide"` với tên "n trên tổng" (`aria-label="2 trên 3"`).
-- Dải `vui-carousel-track` có `tabindex="0"` để bàn phím cuộn được: Tab tới, rồi ← →. Nút trước / sau và các chấm là `<button>` thật.
-- Hàng nút `vui-carousel-controls` để `hidden` trong HTML; script bỏ `hidden` khi chạy, nên không có script thì không có nút chết. Khi hàng nút hiện, thanh cuộn ẩn đi.
-- Chấm của tấm đang xem mang `aria-current="true"`. Ở hai đầu, nút trước / sau mang `aria-disabled="true"` và vẫn giữ focus.
-- Không tự chuyển tấm. Nội dung ai cũng cần thấy thì đừng giấu trong tấm thứ hai trở đi: nhiều người không cuộn tới.
-- Chuyển động cuộn mượt tắt theo `prefers-reduced-motion`.
-- Ảnh từ tấm thứ hai dùng `loading="lazy"`; ghi nguồn ảnh trong `vui-carousel-caption`.
-- Vài ảnh của cùng một thứ trong khung nhỏ: [Hover gallery](/components/hover-gallery/). Danh sách dài: [Pagination](/components/pagination/).
+- **Vùng ngoài**: `<section aria-roledescription="carousel" aria-label="…">`.
+- **Mỗi tấm**: `role="group" aria-roledescription="slide"`, tên dạng `aria-label="2 trên 3"`.
+- **Bàn phím**: `vui-carousel-track` có `tabindex="0"` để Tab tới rồi cuộn bằng ← →. Nút trước / sau và các chấm là `<button>`.
+- **Hàng nút**: `vui-carousel-controls` để `hidden` trong HTML và do script mở ra, nên không có script thì không có nút chết. Khi hàng nút hiện, thanh cuộn ẩn đi.
+- **Trạng thái**: chấm của tấm đang xem mang `aria-current="true"`. Ở hai đầu, nút trước / sau mang `aria-disabled="true"` và vẫn giữ focus.
+- **Không tự chuyển tấm**, và đừng giấu nội dung ai cũng cần từ tấm thứ hai trở đi: nhiều người không cuộn tới.
+- **Giảm chuyển động**: cuộn mượt tắt theo `prefers-reduced-motion`.
+- **Ảnh**: từ tấm thứ hai dùng `loading="lazy"`; ghi nguồn ảnh trong `vui-carousel-caption`.
+- **Khi nào dùng thứ khác**: vài ảnh của cùng một thứ trong khung nhỏ thì dùng [Hover gallery](/components/hover-gallery/); danh sách dài: [Pagination](/components/pagination/).
 
 ## React
 
@@ -103,8 +104,8 @@ import { Carousel, CarouselCaption } from '@/components/ui/carousel'
 </Carousel>
 ```
 
-- `label` (tên vùng), mỗi con là một tấm; `slideSize` (ví dụ `'80%'`); `labels` để đổi chữ (mặc định tiếng Việt, tiếng Anh trong [`VuiProvider`](/react/#ngôn-ngữ)): `previous`, `next`, `pick`, `slide(n, total)`, `dot(n)`.
-- Nút và chấm tự hiện sau khi trang chạy script; chỉ một tấm thì không có.
+- **`labels`**: đổi chữ bằng `previous`, `next`, `pick`, `slide(n, total)`, `dot(n)`. Mặc định tiếng Việt, tiếng Anh trong [`VuiProvider`](/react/#ngôn-ngữ).
+- **Nút và chấm**: hiện sau khi trang chạy script; chỉ một tấm thì không có.
 
 Cài: `npx shadcn add @vui/carousel`. Xem [React](/react/).
 

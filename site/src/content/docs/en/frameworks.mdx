@@ -7,9 +7,9 @@ import { Tabs, TabItem } from '@astrojs/starlight/components'
 
 import ScriptedComponents from '../../../components/ScriptedComponents.astro'
 
-Only the React components of the `@vui` registry need React. The rest of Vietnam UI is plain CSS and JavaScript, so it works the same in Vue, Svelte, Astro or any other framework: you write HTML with the `vui-*` classes, and every component page has the HTML to copy.
+Vietnam UI is plain CSS and JavaScript, so it works with Vue, Svelte, Astro or any other framework. You write HTML with the `vui-*` classes; every component page has the HTML to copy. Only `@homielab/vui-react` and the `@vui` registry need React.
 
-To try it at once, take the [Vue](/en/examples/#vue), [Svelte](/en/examples/#svelte) or [Astro](/en/examples/#astro) starter project.
+Starter projects: [Vue](/en/examples/#vue), [Svelte](/en/examples/#svelte), [Astro](/en/examples/#astro).
 
 ## Install
 
@@ -56,11 +56,12 @@ import '@homielab/vui/patterns.css'
 </TabItem>
 </Tabs>
 
-A page that uses only a few components can import them one by one: see [Only the components you use](/en/getting-started/#only-the-components-you-use). With Tailwind CSS: see [Tailwind CSS](/en/tailwind/).
+- Only a few components: [import them one by one](/en/getting-started/#only-the-components-you-use).
+- With Tailwind CSS: see [Tailwind CSS](/en/tailwind/).
 
 ## Write the interface
 
-Classes and `data-*` attributes go straight into the template, with no wrapper component:
+Write classes and `data-*` attributes straight into the template:
 
 <Tabs syncKey="framework">
 <TabItem label="Vue">
@@ -108,7 +109,7 @@ const { saving = false } = Astro.props
 
 ## Switch themes
 
-Put the [no-flash script](/en/theming/#remember-the-choice-no-flash) in `<head>`, before the CSS. The file to edit:
+Put the [no-flash script](/en/theming/#remember-the-choice-no-flash) in `<head>`, before the CSS:
 
 | Project | Where the script goes |
 |---|---|
@@ -117,7 +118,7 @@ Put the [no-flash script](/en/theming/#remember-the-choice-no-flash) in `<head>`
 | Nuxt | `app.head.script` in `nuxt.config.ts`, with `innerHTML` |
 | Astro | `<script is:inline>` in the `<head>` of the layout |
 
-The toggle only changes `data-theme` on `<html>` and remembers the choice:
+The toggle changes `data-theme` on `<html>` and remembers the choice:
 
 <Tabs syncKey="framework">
 <TabItem label="Vue">
@@ -169,11 +170,11 @@ function toggle() {
 </TabItem>
 </Tabs>
 
-For a complete one, with moon and sun icons, a name that follows the theme, and the system setting until the user chooses, see `ThemeToggle` in the three starter projects.
+`ThemeToggle` in the three starter projects is the complete version: icons, a name that follows the theme, and the system setting until the user chooses.
 
 ## JavaScript helpers
 
-The lunar calendar, amounts in words, Vietnamese names and the other helpers need no React; import them in your component. The list is in [Utilities without React](/en/getting-started/#utilities-without-react).
+Import the lunar calendar, amounts in words, Vietnamese names and [the other helpers](/en/getting-started/#utilities-without-react) straight into your component:
 
 <Tabs syncKey="framework">
 <TabItem label="Vue">
@@ -230,10 +231,12 @@ const lunar = toLunar({ year: 2027, month: 2, day: 6 })
 
 ## Components that need a script
 
-Most components are only HTML and CSS. Dialog, Drawer, Popover and DropdownMenu use the browser's own `<dialog>` and `popover`, so they need no script either. The components below need a short one, printed under the HTML example on each page:
+Most components are only HTML and CSS, including Dialog, Drawer, Popover and DropdownMenu. The components below need a short script, printed under the HTML example on each page:
 
 <ScriptedComponents lang="en" />
 
-The scripts find their elements with `document.querySelectorAll`, so run them once the elements are on the page: in `onMounted` (Vue), `onMount` (Svelte) or the component's `<script>` (Astro). For an element that appears later, inside `v-if` or `{#if}`, run the script when it appears. When a script listens on `document` or `window`, remove the listener when the component goes away.
+- **When to run it**: once the elements are on the page, so in `onMounted` (Vue), `onMount` (Svelte) or the component's `<script>` (Astro).
+- **Elements that appear later**, inside `v-if` or `{#if}`: run the script when they appear.
+- **Clean up**: when a script listens on `document` or `window`, remove the listener when the component goes away.
 
-In Astro, to use the React components of `@vui` themselves, add the `@astrojs/react` integration and follow the [React](/en/react/) page.
+To use the React components of `@vui` in Astro, add the `@astrojs/react` integration and follow the [React](/en/react/) page.

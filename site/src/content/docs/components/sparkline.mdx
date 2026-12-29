@@ -7,17 +7,17 @@ import Preview from '../../../components/Preview.astro'
 import PropsTable from '../../../components/PropsTable.astro'
 import { pagesSparkline } from '../../../chart-examples.tsx'
 
-Một đường nhỏ cỡ một từ, đứng cạnh con số để thấy nó đang lên hay xuống. Không có trục: ai cần số chính xác thì đọc con số bên cạnh.
+Một đường nhỏ cỡ một từ, đứng cạnh con số để thấy nó đang lên hay xuống. Không có trục.
 
 <Preview wide code={pagesSparkline} />
 
 ## Hướng dẫn
 
-- Luôn đi cùng một con số viết ra. Điểm tròn ở cuối đường là giá trị mới nhất.
-- Mỗi đường tự co theo số nhỏ nhất và lớn nhất của nó: so được hình dáng, không so được độ cao giữa hai đường. Cần so độ lớn thì dùng [Biểu đồ đường](/components/line-chart/).
-- Một cột bảng dùng một màu cho mọi dòng; màu không nói tốt hay xấu.
-- `label` nói đường này là gì. Trình đọc màn hình đọc nhãn, số đầu, số cuối, thấp nhất, cao nhất rồi từng số. Các số ấy đã có ngay bên cạnh thì đặt `decorative` để khỏi đọc hai lần.
-- Bản HTML: `<span class="vui-sparkline">` chứa câu đọc (`vui-sr-only`) và một SVG `aria-hidden="true"`.
+- **Con số**: luôn viết ra bên cạnh. Điểm tròn ở cuối đường là giá trị mới nhất.
+- **So sánh**: mỗi đường tự co theo số nhỏ nhất và lớn nhất của nó, nên chỉ so được hình dáng. Cần so độ lớn thì dùng [Biểu đồ đường](/components/line-chart/).
+- **Màu**: một cột bảng dùng một màu cho mọi dòng; màu không nói tốt hay xấu.
+- **Trình đọc màn hình**: `label` nói đường này là gì, sau đó các số được đọc lên. Các số ấy đã có bên cạnh thì đặt `decorative` để khỏi đọc hai lần.
+- **HTML**: `<span class="vui-sparkline">` chứa câu đọc (`vui-sr-only`) và một SVG `aria-hidden="true"`.
 
 ## React
 

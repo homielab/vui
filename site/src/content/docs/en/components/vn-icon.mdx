@@ -9,7 +9,7 @@ import PropsTable from '../../../../components/PropsTable.astro'
 import Tool from '../../../../components/Tool.astro'
 import VnIconGrid from '../../../../tools/vn-icon-grid.tsx'
 
-A food app needs a bowl of phở, a calendar needs a bánh chưng, a travel app needs the One Pillar Pagoda. General icon sets have a hamburger and a church, but none of these. The icons here draw the things of Vietnam as they are.
+A food app needs a bowl of phở, a calendar needs a bánh chưng, a travel app needs the One Pillar Pagoda. General icon sets have a hamburger and a church, but none of these.
 
 <Tool>
   <VnIconGrid client:load lang="en" />
@@ -27,9 +27,9 @@ A food app needs a bowl of phở, a calendar needs a bánh chưng, a travel app 
   href='https://commons.wikimedia.org/wiki/File:Hanoi_-_Hanoi1638.jpg'
 />
 
-Everyone in Vietnam knows the shape of the One Pillar Pagoda, so the icon keeps what makes it: a curved roof wider than the hall, a square floor, one thick pillar, slanted braces and the water. What is stylised: it is seen from the front instead of the corner, the stairs are gone, and only two of the braces are left.
+Everyone in Vietnam knows the shape of the One Pillar Pagoda, so the icon keeps what makes it: a curved roof wider than the hall, a square floor, one thick pillar, two slanted braces and the water. What is stylised: it is seen from the front instead of the corner, the stairs are gone, and only two of the braces are left.
 
-The others keep a detail or two of their own: bánh chưng bulges between its strings, the star lantern sits inside a ring, the cyclo has its passenger in front under a hood. All were drawn for this set, none copied from another.
+The others keep a detail or two of their own: bánh chưng bulges between its strings, the star lantern sits inside a ring, the cyclo has its passenger in front under a hood.
 
 ## In an interface
 
@@ -40,11 +40,11 @@ The others keep a detail or two of their own: bánh chưng bulges between its st
 
 ## Guidelines
 
-- The colour is the text's `color`, the stroke 1.5 on a 24 × 24 grid. Don't paint parts of an icon in other colours.
-- 1.25em by default, following the text. It looks best at 16, 24 and 48px; under 16px the lines run together.
-- Words beside it say the same: the icon is decoration, `aria-hidden="true"` (the default in React). On its own: `role="img"` and an `aria-label` (React: `label`).
-- Use them for things and places. For arrows, menus, bins and other actions use the [interface icons](/en/components/icon/), on the same grid with the same stroke.
-- An icon carries meaning, it is not a pattern: to cover a background use [Motif](/en/components/motif/).
+- **Colour**: follows the text's `color`. Don't paint parts of an icon in other colours.
+- **Size**: 1.25em by default, following the text. Best at 16, 24 and 48px; under 16px the lines run together.
+- **Accessibility**: when words beside it say the same, `aria-hidden="true"` (the default in React). On its own, `role="img"` and an `aria-label` (React: `label`).
+- **When to use**: for things and places. For arrows, menus, bins and other actions use the [interface icons](/en/components/icon/), on the same grid with the same stroke.
+- **Covering a background**: use [Motif](/en/components/motif/), not icons.
 
 ## Without React
 

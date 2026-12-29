@@ -11,7 +11,10 @@ import AnniversaryCardDemo from '../../demos/anniversary-card.tsx'
 import LunarConverterDemo from '../../demos/lunar-converter.tsx'
 import { ageCard, anniversaryCard, anniversaryLeap, anniversaryShort, countdownScript, lunarConverter, lunarConverterLeap, lunarConverterShort } from '../../lunar-blocks-example.ts'
 
-Cuốn lịch bloc treo tường ghi một ngày theo hai cách: số dương lịch in to ở giữa, bên dưới là ngày, tháng âm lịch và tên năm can chi. Người Việt đọc giấy tờ theo dòng trên, còn tính tuổi, xem con giáp, làm giỗ theo dòng dưới. Các mẫu ở trang này làm việc của dòng dưới: nhận một ngày dương và trả lời bằng âm lịch, tính theo giờ Việt Nam (UTC+7) bằng [các hàm âm lịch](/components/calendar/) có sẵn. Mẫu nói tiếng Việt; bọc app trong [`VuiProvider`](/react/#ngôn-ngữ) với `locale='en'` thì nói tiếng Anh, tên năm can chi giữ nguyên.
+Cuốn lịch bloc treo tường ghi một ngày theo hai cách: số dương lịch in to ở giữa, bên dưới là ngày, tháng âm lịch và tên năm can chi. Người Việt đọc giấy tờ theo dòng trên, còn tính tuổi, xem con giáp, làm giỗ theo dòng dưới. Các mẫu ở trang này làm việc của dòng dưới.
+
+- **Cách tính**: theo giờ Việt Nam (UTC+7), bằng [các hàm âm lịch](/components/calendar/) có sẵn.
+- **Ngôn ngữ**: mặc định là tiếng Việt. Bọc app trong [`VuiProvider`](/react/#ngôn-ngữ) với `locale='en'` để dùng tiếng Anh; tên năm can chi giữ nguyên.
 
 <OriginPhoto
   src='/origins/lich-bloc.webp'
@@ -25,9 +28,9 @@ Cuốn lịch bloc treo tường ghi một ngày theo hai cách: số dương l�
 
 ## Thẻ Tuổi
 
-"Cháu tuổi con gì?" là câu người lớn hay hỏi, và câu trả lời không nằm trong giấy khai sinh. Năm âm lịch đổi ở Tết chứ không ở ngày 1 tháng 1, nên ai sinh trong tháng 1 hay đầu tháng 2 dương lịch thường thuộc năm trước: sinh ngày 20/1/1990 là tuổi Kỷ Tỵ (con rắn), vì Tết Canh Ngọ tới 27/1/1990 mới đến. Tuổi mụ cũng đếm theo Tết: lọt lòng là một tuổi, qua mỗi Tết thêm một tuổi.
+"Cháu tuổi con gì?" là câu người lớn hay hỏi, và câu trả lời không nằm trong giấy khai sinh. Năm âm lịch đổi ở Tết chứ không ở ngày 1 tháng 1, nên người sinh trong tháng 1 hay đầu tháng 2 thường thuộc năm trước: sinh ngày 20/1/1990 là tuổi Kỷ Tỵ (con rắn), vì ngày 27/1/1990 mới là Tết Canh Ngọ. Tuổi mụ cũng đếm theo Tết: lọt lòng là một tuổi, qua mỗi Tết thêm một tuổi.
 
-Thẻ xếp như một tờ lịch: ngày dương ở trên, phần âm lịch bên dưới. Tên năm can chi nằm trong [con triện](/components/seal/), điểm nhấn duy nhất của thẻ; khung là [Card](/components/card/) với góc đầu đao của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component). Phần cách điệu: tờ lịch thật không in tuổi của ai và không đóng triện; con triện mượn từ gia phả, còn tuổi mụ là thẻ tính thêm.
+Thẻ xếp như một tờ lịch: ngày dương ở trên, phần âm lịch bên dưới. Tên năm can chi nằm trong [con triện](/components/seal/), trên khung [Card](/components/card/) có góc đầu đao của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component). Phần cách điệu: tờ lịch thật không ghi tuổi và không đóng triện; con triện mượn từ gia phả.
 
 <ReactDemo name="age-card">
   <AgeCardDemo client:visible />
@@ -35,15 +38,15 @@ Thẻ xếp như một tờ lịch: ngày dương ở trên, phần âm lịch b
 
 ### Hướng dẫn
 
-- Hỏi ngày sinh dương lịch (ngày trong giấy khai sinh) và nói rõ điều đó trên nhãn; kết quả mới là âm lịch.
-- Kết quả nằm trong một vùng `role="status"`: đổi ngày sinh thì trình đọc màn hình đọc lại cả ngày âm, con giáp, tuổi mụ và lời giải thích.
-- Sinh trước Tết: luôn kèm lời giải thích có ngày Tết của năm đó. Không có nó, người dùng sẽ tưởng thẻ tính sai.
-- Con giáp theo cách gọi của người Việt: Sửu là trâu, Mão là mèo, Hợi là lợn.
-- Tuổi mụ tính tới hôm nay của người xem; không dùng thẻ này để xem tuổi hợp, ngày tốt.
+- **Nhãn**: nói rõ đây là ngày sinh dương lịch, như trong giấy khai sinh.
+- **Trợ năng**: kết quả nằm trong một vùng `role="status"`, để trình đọc màn hình đọc lại khi ngày sinh đổi.
+- **Sinh trước Tết**: luôn kèm lời giải thích có ngày Tết của năm đó, nếu không người dùng sẽ tưởng thẻ tính sai.
+- **Con giáp**: theo cách gọi của người Việt, Sửu là trâu, Mão là mèo, Hợi là lợn.
+- **Tuổi mụ**: tính tới hôm nay của người xem. Không dùng thẻ này để xem tuổi hợp hay ngày tốt.
 
 ### HTML thuần
 
-Không cần JavaScript: form gửi ngày sinh (`<input type="date">`, `max` là hôm nay), server hoặc template tính bằng `lunar.ts` rồi trả về thẻ với kết quả. Vùng kết quả vẫn là `role="status"` để khi trang cập nhật tại chỗ, kết quả được đọc lên.
+Không cần JavaScript. Form gửi ngày sinh (`<input type="date">`, `max` là hôm nay), server tính bằng `lunar.ts` rồi trả về thẻ có kết quả. Giữ `role="status"` ở vùng kết quả, để kết quả được đọc lên khi trang cập nhật tại chỗ.
 
 <Preview wide stack code={ageCard} />
 
@@ -55,10 +58,13 @@ import { AgeCard } from '@/components/age-card'
 <AgeCard defaultValue={new Date(1990, 0, 20)} onValueChange={(birth) => save(birth)} />
 ```
 
-- `defaultValue`: ngày sinh hiện lúc đầu (`null` để trống); `onValueChange(birth)` khi người dùng đổi ngày.
-- `today`: ngày dùng để tính tuổi mụ, mặc định là hôm nay của người xem (lấy trong trình duyệt, nên dòng tuổi mụ hiện sau khi trang chạy).
-- `title`, `description`, `headingLevel` (mặc định `h2`); prop khác đi vào `<article>`.
-- Ô ngày là [Date picker](/components/date-picker/) có lịch âm, không nhận ngày sau hôm nay.
+| Prop | Ý nghĩa |
+| --- | --- |
+| `defaultValue` | Ngày sinh hiện lúc đầu; `null` để trống |
+| `onValueChange(birth)` | Chạy khi ngày sinh đổi; `null` khi ô bị xoá trống |
+| `today` | Ngày dùng để tính tuổi mụ, mặc định là hôm nay của người xem |
+
+Có thêm `title`, `description`, `headingLevel` (mặc định `2`); prop khác đi vào `<article>`. Ô ngày là [Date picker](/components/date-picker/) có lịch âm, không nhận ngày sau hôm nay.
 
 Cài: `npx shadcn add @vui/age-card` (kèm `@vui/lunar`, Date picker, Stat, Seal, Alert). Xem [React](/react/).
 
@@ -66,7 +72,7 @@ Dùng thử ngay: công cụ [Tra can chi, con giáp và tuổi mụ](/tools/can
 
 ## Thẻ Ngày giỗ
 
-Gia phả ghi mỗi người một cột, và thường ghi cả ngày mất theo âm lịch (ngày kỵ) để con cháu biết ngày làm giỗ. Ngày ấy ai trong nhà cũng thuộc, "mười tháng Ba", nhưng mỗi năm nó rơi vào một ngày dương khác, nên năm nào cũng có người phải giở lịch ra dò. Thẻ này dò giúp: chọn ngày mất âm lịch, thẻ cho biết giỗ sắp tới là ngày dương nào, thứ mấy, lần sau đó là ngày nào, và đếm ngược tới hôm ấy.
+Gia phả ghi mỗi người một cột, thường kèm ngày mất theo âm lịch (ngày kỵ) để con cháu biết ngày làm giỗ. Ngày ấy ai trong nhà cũng thuộc, "mười tháng Ba", nhưng mỗi năm nó rơi vào một ngày dương khác, nên năm nào cũng có người phải giở lịch ra dò. Thẻ này dò giúp: chọn ngày mất âm lịch, thẻ cho biết hai lần giỗ sắp tới là ngày dương nào, thứ mấy, và đếm ngược tới lần gần nhất.
 
 <OriginPhoto
   src='/origins/gia-pha.webp'
@@ -78,7 +84,7 @@ Gia phả ghi mỗi người một cột, và thường ghi cả ngày mất the
   href='https://commons.wikimedia.org/wiki/File:GiaPhaNom.jpg'
 />
 
-Ngày và tháng mất nằm trong [con triện](/components/seal/) như dấu son trên trang gia phả; phần đếm ngược là những tờ lịch bloc của [Countdown](/components/countdown/). Phần cách điệu: gia phả không đếm ngược và không ghi ngày dương; con triện ở đây ghi bằng chữ số cho dễ đọc, không phải chữ Nôm như trong ảnh.
+Ngày và tháng mất nằm trong [con triện](/components/seal/) như dấu son trên trang gia phả; phần đếm ngược là những tờ lịch bloc của [Countdown](/components/countdown/). Phần cách điệu: gia phả không đếm ngược và không ghi ngày dương; con triện ở đây dùng chữ số cho dễ đọc, không phải chữ Nôm như trong ảnh.
 
 <ReactDemo name="anniversary-card">
   <AnniversaryCardDemo client:visible />
@@ -86,27 +92,27 @@ Ngày và tháng mất nằm trong [con triện](/components/seal/) như dấu s
 
 ### Tháng nhuận và tháng thiếu
 
-Ba trường hợp làm ngày giỗ lệch khỏi ngày mất, thẻ nói rõ từng trường hợp thay vì lặng lẽ đổi ngày (cách tính theo lệ nhiều nhà vẫn giữ, có ở hàm `nextAnniversary`):
+Có ba trường hợp đặc biệt, tính theo lệ nhiều nhà vẫn giữ (hàm `nextAnniversary`). Thẻ luôn nói rõ đang gặp trường hợp nào.
 
-- **Mất ngày 30, năm nay tháng ấy thiếu** (chỉ 29 ngày): giỗ làm ngày 29, ngày cuối tháng. Tháng Ba năm Đinh Mùi (2027) thiếu, nên người mất ngày 30 tháng Ba được giỗ vào 05/05/2027.
+- **Mất ngày 30, năm nay tháng ấy thiếu** (chỉ 29 ngày): giỗ làm ngày 29. Tháng Ba năm Đinh Mùi (2027) thiếu, nên người mất ngày 30 tháng Ba được giỗ vào 05/05/2027.
 
 <Preview wide stack code={anniversaryShort} />
 
-- **Mất vào tháng nhuận**: tháng nhuận nhiều năm mới lặp lại, nên giỗ giữ ở tháng thường cùng số.
-- **Năm có hai tháng trùng tên**: năm Mậu Thân (2028) nhuận tháng Năm; giỗ làm ở tháng Năm đầu, không làm ở tháng nhuận.
+- **Mất vào tháng nhuận**: giỗ làm ở tháng thường cùng số, vì tháng nhuận nhiều năm mới lặp lại.
+- **Năm có hai tháng trùng tên**: giỗ làm ở tháng đầu, không làm ở tháng nhuận. Ví dụ năm Mậu Thân (2028) nhuận tháng Năm.
 
 <Preview wide stack code={anniversaryLeap} />
 
 ### Hướng dẫn
 
-- Nhãn nói rõ đây là ngày âm lịch; kết quả luôn kèm cả ngày dương, thứ trong tuần và ngày âm để đối chiếu.
-- Kết quả nằm trong `role="status"` nên được đọc lại khi đổi ngày. Phần đếm ngược (`role="timer"`) nằm ngoài vùng đó: nó đổi liên tục, đặt trong vùng live thì trình đọc màn hình sẽ đọc không ngừng.
-- Đúng ngày giỗ, thẻ thay đếm ngược bằng câu "Hôm nay là ngày giỗ…".
-- Nhiều nhà cúng tiên thường vào hôm trước ngày giỗ; thẻ chỉ tính chính kỵ.
+- **Nhãn và kết quả**: nhãn nói rõ đây là ngày âm lịch. Kết quả ghi cả ngày dương, thứ trong tuần và ngày âm để đối chiếu.
+- **Trợ năng**: đặt kết quả trong `role="status"`, nhưng để phần đếm ngược (`role="timer"`) bên ngoài, nếu không trình đọc màn hình sẽ đọc không ngừng.
+- **Đúng ngày giỗ**: câu "Hôm nay là ngày giỗ…" thay cho đếm ngược.
+- **Tiên thường**: nhiều nhà cúng vào hôm trước ngày giỗ; thẻ chỉ tính chính kỵ.
 
 ### HTML thuần
 
-Form gửi ngày, tháng và ô "tháng nhuận"; server hoặc template tính bằng `nextAnniversary` trong `lunar.ts` rồi trả về thẻ. Đếm ngược là [Countdown](/components/countdown/) với `data-to` và đoạn script ngắn của nó.
+Form gửi ngày, tháng và ô "tháng nhuận"; server tính bằng `nextAnniversary` trong `lunar.ts` rồi trả về thẻ. Đếm ngược là [Countdown](/components/countdown/) với `data-to` và đoạn script ngắn của nó.
 
 <Preview wide stack code={anniversaryCard} script={countdownScript} />
 
@@ -118,16 +124,22 @@ import { AnniversaryCard } from '@/components/anniversary-card'
 <AnniversaryCard name='cụ Vạn Văn Phúc' defaultValue={{ month: 3, day: 10 }} onValueChange={(death) => save(death)} />
 ```
 
-- `name`: người được giỗ, như cách gia đình gọi; `defaultValue`: ngày mất âm lịch `{ month, day, leap? }`; `onValueChange(death)` khi đổi.
-- `today`: ngày bắt đầu tính, mặc định là hôm nay của người xem (lấy trong trình duyệt).
-- `anniversaryFacts(death, from)` trong cùng file trả về `{ date, lunarDay, lunarYear, shortMonth, leapYear }` để dùng riêng, ví dụ cho danh sách giỗ của cả họ.
-- `title`, `headingLevel` (mặc định `h2`); prop khác đi vào `<article>`.
+| Prop | Ý nghĩa |
+| --- | --- |
+| `name` | Người được giỗ, như cách gia đình gọi |
+| `defaultValue` | Ngày mất âm lịch: `{ month, day, leap? }` |
+| `onValueChange(death)` | Chạy khi ngày mất đổi |
+| `today` | Ngày bắt đầu tính, mặc định là hôm nay của người xem |
+
+Có thêm `title`, `headingLevel` (mặc định `2`); prop khác đi vào `<article>`. Để dùng riêng phép tính, ví dụ cho danh sách giỗ của cả họ, gọi `anniversaryFacts(death, from)` trong cùng file; hàm trả về `{ date, lunarDay, lunarYear, shortMonth, leapYear }`.
 
 Cài: `npx shadcn add @vui/anniversary-card` (kèm `@vui/lunar`, Countdown, Select, Checkbox, Fieldset, Stat, Seal, Alert). Xem [React](/react/).
 
 ## Đổi ngày dương, ngày âm
 
-Trước khi có lịch bloc, lịch là việc của triều đình: mỗi năm Tư Thiên Giám tính xong lịch năm sau, vua ban xuống cho dân dùng. Trang dưới đây là tờ tổng quát của cuốn Khâm thụ lịch năm Cảnh Hưng thứ 19 (Mậu Dần, 1758): mười hai tháng xếp thành mười hai cột, dưới tên mỗi tháng ghi một chữ 大 (đại, tháng đủ 30 ngày) hoặc 小 (tiểu, tháng thiếu 29 ngày), và cột ngoài cùng bên trái cộng lại: 凡三百五十五日, cả năm 355 ngày. Tháng nào đủ, tháng nào thiếu, năm nào nhuận tháng nào đều phải tính từng năm, không có quy luật để nhẩm. Vì vậy muốn đổi một ngày âm sang ngày dương thì phải tra, và có những ngày âm không tồn tại.
+Trước khi có lịch bloc, lịch là việc của triều đình: mỗi năm Tư Thiên Giám tính xong lịch năm sau, vua ban xuống cho dân dùng. Trang dưới đây là tờ tổng quát của cuốn Khâm thụ lịch năm Cảnh Hưng thứ 19 (Mậu Dần, 1758). Mười hai tháng xếp thành mười hai cột, dưới tên mỗi tháng ghi 大 (đại, tháng đủ 30 ngày) hoặc 小 (tiểu, tháng thiếu 29 ngày). Cột ngoài cùng bên trái cộng lại: 凡三百五十五日, cả năm 355 ngày.
+
+Tháng nào đủ, tháng nào thiếu, năm nào nhuận tháng nào đều phải tính từng năm, không có quy luật để nhẩm. Vì vậy muốn đổi ngày âm sang ngày dương thì phải tra, và có những ngày âm không tồn tại.
 
 <OriginPhoto
   src='/origins/lich-canh-hung.webp'
@@ -139,7 +151,7 @@ Trước khi có lịch bloc, lịch là việc của triều đình: mỗi năm
   href='https://commons.wikimedia.org/wiki/File:%C4%90%E1%BA%A1i_Vi%E1%BB%87t_C%E1%BA%A3nh_H%C6%B0ng_th%E1%BA%ADp_c%E1%BB%ADu_ni%C3%AAn_tu%E1%BA%BF_th%E1%BB%A9_M%E1%BA%ADu_D%E1%BA%A7n_Kh%C3%A2m_Th%E1%BB%A5_l%E1%BB%8Bch_%E5%A4%A7%E8%B6%8A%E6%99%AF%E8%88%88%E5%8D%81%E4%B9%9D%E5%B9%B4%E6%AD%B3%E6%AC%A1%E6%88%8A%E5%AF%85%E6%AC%BD%E6%8E%88%E6%9B%86.png'
 />
 
-Mẫu này là tờ tra ấy cho mọi năm từ 1900 đến 2100: hai ô ngày, dương và âm, đổi một bên thì bên kia đổi theo. Phần cách điệu: tờ lịch xưa chỉ ghi lịch âm của một năm và không có ngày dương; ở đây tháng đủ, tháng thiếu không in ra thành bảng mà nằm trong phép tính, và chỉ lộ ra khi bạn chọn một ngày không có. Hình [con giáp](/components/zodiac/) của năm âm lịch là nét của vui, tờ lịch không có.
+Mẫu này là tờ tra ấy cho mọi năm từ 1900 đến 2100: hai ô ngày, dương và âm, đổi một bên thì bên kia đổi theo. Phần cách điệu: tờ lịch xưa chỉ ghi lịch âm của một năm, không có ngày dương; ở đây không có bảng tháng đủ, tháng thiếu, và hình [con giáp](/components/zodiac/) là nét thêm vào.
 
 <ReactDemo name="lunar-converter">
   <LunarConverterDemo client:visible />
@@ -147,28 +159,28 @@ Mẫu này là tờ tra ấy cho mọi năm từ 1900 đến 2100: hai ô ngày,
 
 ### Ngày âm không tồn tại
 
-Ngày âm chọn bằng ba ô và một ô đánh dấu nên có thể ghép ra một ngày không có trong lịch. Mẫu báo lỗi ngay tại nhóm ô ngày âm, nói rõ vì sao và sửa thế nào, và **không hiện ngày dương nào**: nó không tự lùi về ngày 29 hay nhảy sang tháng sau.
+Các ô ngày âm có thể ghép ra một ngày không có trong lịch. Khi đó mẫu báo lỗi ngay tại nhóm ô, nói rõ vì sao và sửa thế nào, và **không hiện ngày dương nào**. Nó không tự lùi về ngày 29 hay nhảy sang tháng sau.
 
 - **Ngày 30 của tháng thiếu**: tháng Ba năm Đinh Mùi (2027) chỉ có 29 ngày.
 
 <Preview wide stack code={lunarConverterShort} />
 
-- **Tháng nhuận mà năm ấy không có**: năm Bính Ngọ (2026) không nhuận tháng nào. Lỗi nói luôn năm ấy nhuận tháng nào, nếu có.
+- **Tháng nhuận mà năm ấy không có**: năm Bính Ngọ (2026) không nhuận tháng nào. Nếu năm ấy nhuận một tháng khác, lỗi nói luôn đó là tháng nào.
 
 <Preview wide stack code={lunarConverterLeap} />
 
-(Thẻ Ngày giỗ ở trên thì khác: giỗ ngày 30 gặp tháng thiếu được làm vào ngày 29 theo lệ, và thẻ nói rõ điều đó. Ở đây người dùng hỏi về một ngày cụ thể, nên câu trả lời đúng là ngày ấy không có.)
+Thẻ Ngày giỗ thì khác: theo lệ, giỗ ngày 30 gặp tháng thiếu được làm vào ngày 29.
 
 ### Hướng dẫn
 
-- Ô ngày dương là [Date picker](/components/date-picker/) có lịch âm: mỗi ô trong lịch ghi sẵn ngày âm bên dưới, nên chọn bằng lịch cũng là một cách tra.
-- Ba ô ngày âm nằm trong một [Fieldset](/components/fieldset/) có chú thích "Ngày âm lịch"; lỗi gắn vào cả nhóm (`role="alert"`, `aria-describedby`), không gắn vào từng ô.
-- Kết quả nằm trong `role="status"`: cả ngày dương (kèm thứ trong tuần) và ngày âm (kèm năm can chi, con giáp) để đối chiếu.
-- Xoá trống ô ngày dương thì kết quả ẩn đi, các ô ngày âm giữ nguyên.
+- **Ô ngày dương**: [Date picker](/components/date-picker/) có lịch âm, mỗi ô ghi sẵn ngày âm bên dưới.
+- **Ô ngày âm**: ba ô nằm trong một [Fieldset](/components/fieldset/) có chú thích "Ngày âm lịch". Lỗi gắn vào cả nhóm (`role="alert"`, `aria-describedby`), không gắn vào từng ô.
+- **Kết quả**: nằm trong `role="status"`, ghi cả ngày dương (kèm thứ trong tuần) và ngày âm (kèm năm can chi, con giáp).
+- **Xoá trống ô ngày dương**: kết quả ẩn đi, các ô ngày âm giữ nguyên.
 
 ### HTML thuần
 
-Không có script thì hai ô không tự đồng bộ: form có hai nút gửi, mỗi nút đổi một chiều (`name="chieu"`), server tính bằng `toLunar` / `fromLunar` rồi trả về cả hai ô đã điền. Ngày âm không tồn tại thì trả về fieldset có `data-invalid` kèm lỗi, ô ngày dương để trống.
+Không có script thì hai bên không tự đồng bộ. Form có hai nút gửi, mỗi nút đổi một chiều (`name="chieu"`); server tính bằng `toLunar` / `fromLunar` rồi trả về cả hai bên đã điền. Nếu ngày âm không tồn tại, trả về fieldset có `data-invalid` kèm lỗi và để trống ô ngày dương.
 
 <Preview wide stack code={lunarConverter} />
 
@@ -180,9 +192,20 @@ import { LunarConverter } from '@/components/lunar-converter'
 <LunarConverter defaultValue={new Date(2027, 1, 6)} onValueChange={(date) => setDate(date)} />
 ```
 
-- `defaultValue`: ngày dương hiện lúc đầu; `onValueChange(date)` nhận ngày dương, hoặc `null` khi ngày âm không tồn tại hay ô ngày dương trống.
-- `solarOfLunar(lunar)` trong cùng file trả về `{ date }` hoặc `{ error }` để dùng riêng (câu lỗi tiếng Việt; `solarOfLunar(lunar, 'en')` cho câu tiếng Anh); `leapMonthOf(year)` trả về tháng nhuận của năm, `0` nếu không có. `fromLunar` trong `lunar.ts` trả về `null` cho ngày không có (ngày 30 của tháng thiếu, tháng nhuận năm ấy không có, tháng ngoài 1–12, ngày ngoài 1–30) mà không nói vì sao; cần câu lỗi thì dùng `solarOfLunar`.
-- `title`, `headingLevel` (mặc định `h2`); prop khác đi vào `<article>`.
+| Prop | Ý nghĩa |
+| --- | --- |
+| `defaultValue` | Ngày dương hiện lúc đầu |
+| `onValueChange(date)` | Nhận ngày dương, hoặc `null` khi ngày âm không tồn tại hay ô ngày dương trống |
+
+Có thêm `title`, `headingLevel` (mặc định `2`); prop khác đi vào `<article>`.
+
+Các hàm dùng riêng được:
+
+| Hàm | Trả về |
+| --- | --- |
+| `solarOfLunar(lunar)` | `{ date }` hoặc `{ error }`, câu lỗi tiếng Việt; thêm `'en'` làm tham số thứ hai để có câu tiếng Anh |
+| `leapMonthOf(year)` | Tháng nhuận của năm, `0` nếu không có |
+| `fromLunar(lunar)` trong `lunar.ts` | Ngày dương, hoặc `null` nếu ngày âm không tồn tại; không nói vì sao |
 
 Cài: `npx shadcn add @vui/lunar-converter` (kèm `@vui/lunar`, Date picker, Select, Input, Checkbox, Fieldset, Stat, Zodiac). Xem [React](/react/).
 

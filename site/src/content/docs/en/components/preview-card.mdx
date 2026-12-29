@@ -6,7 +6,7 @@ description: "A glance at what a link leads to, shown on hover or keyboard focus
 import Preview from '../../../../components/Preview.astro'
 import PropsTable from '../../../../components/PropsTable.astro'
 
-Preview card has no object of its own: it is the panel of [Popover](/en/components/popover/). Hover over a person's name in a paragraph and the card tells you who they are without opening the page. The card only repeats what that page has, so screen reader users lose nothing by following the link straight away.
+Preview card has no object of its own: it is the panel of [Popover](/en/components/popover/). Hover over a person's name in a paragraph, or reach it with the keyboard, and the card tells you who they are without opening the page.
 
 <Preview stack code={`<p style="margin:0;max-width:34rem">
   <span class="vui-preview-anchor">
@@ -29,11 +29,11 @@ for (const anchor of document.querySelectorAll('.vui-preview-anchor')) {
 
 ## Guidelines
 
-- Put only what the target page already has in the card (name, year of birth, relation), and no buttons or links: phones have no hover, and screen readers don't go into the card. Information or actions found only here: use [Popover](/en/components/popover/).
-- The link's words still say where it goes; the card only saves opening the page.
-- The card shows after about half a second, so moving the pointer past does not flash it; moving onto the card keeps it, Esc hides it (WCAG 1.4.13).
-- The card: a picture or [Avatar](/en/components/avatar/) on the left (`.vui-preview-card-media`), the name (`.vui-preview-card-title`), a line or two (`.vui-preview-card-text`); without a picture the words take the whole width.
-- Plain HTML: wrap the link and the card in `.vui-preview-anchor`, the card carries `aria-hidden="true"`; the short script above hides it on Esc, as for [Tooltip](/en/components/tooltip/).
+- **Content**: only what the target page already has (name, year of birth, relation), and no buttons or links. Phones have no hover, and screen readers don't go into the card. For information or actions found only here, use [Popover](/en/components/popover/).
+- **The link's words**: must still say where it goes.
+- **Showing and hiding**: it shows after about half a second, stays while the pointer is on it, and hides on Esc (WCAG 1.4.13).
+- **Card structure**: a picture or [Avatar](/en/components/avatar/) on the left (`.vui-preview-card-media`, optional), the name (`.vui-preview-card-title`), a line or two (`.vui-preview-card-text`).
+- **Plain HTML**: wrap the link and the card in `.vui-preview-anchor`; the card carries `aria-hidden="true"`. The short script above is needed for Esc to hide it.
 
 ## React
 
@@ -51,8 +51,8 @@ import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from '@/component
 </PreviewCard>
 ```
 
-- Built on Base UI PreviewCard. `PreviewCardTrigger` is an `<a class="vui-link">`; `delay` (600 ms) and `closeDelay` (300 ms) go on it; `render={<NextLink href=… />}` for a router's link.
-- `PreviewCardContent` takes `side`, `align`, `sideOffset` (8), `alignOffset`, `collisionPadding`.
+- **`PreviewCardTrigger`**: an `<a class="vui-link">` that takes `delay` (600 ms) and `closeDelay` (300 ms). A router's link goes in `render={<NextLink href=… />}`.
+- **`PreviewCardContent`**: takes `side`, `align`, `sideOffset` (8), `alignOffset`, `collisionPadding`.
 
 Install: `npx shadcn add @vui/preview-card`. See [React](/en/react/).
 

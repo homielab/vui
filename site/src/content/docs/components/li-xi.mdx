@@ -22,7 +22,7 @@ Sáng mùng 1, con cháu khoanh tay chúc ông bà, ông bà rút từ túi áo 
   href='https://commons.wikimedia.org/wiki/File:LiXi.jpg'
 />
 
-Component giữ lại dáng đứng của phong bao, giấy đỏ, đường viền in vàng và lời chúc ở mặt trước. Phần cách điệu: phong bao thật thường in kín hình (Thần Tài, con giáp, hoa mai), ở đây chỉ còn một điểm nhấn là bông sen hoặc con triện, đặt ở chỗ nắp gập xuống. Phong bao thật cũng giấu số tiền bên trong; dòng số tiền ở đây là để dùng khi giao diện cần nói ra, và mặc định không có. Góc phong bao là góc đầu đao của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component).
+Component giữ lại dáng đứng của phong bao, giấy đỏ, đường viền in vàng và lời chúc ở mặt trước. Phần cách điệu: phong bao thật thường in kín hình (Thần Tài, con giáp, hoa mai), ở đây chỉ còn bông sen hoặc con triện ở chỗ nắp gập xuống. Phong bao thật giấu số tiền bên trong, nên dòng số tiền mặc định không có. Góc phong bao là góc đầu đao của [Mái đình](/origins/#mái-đình-thành-hình-dáng-component).
 
 <ReactDemo name="li-xi">
   <LiXiDemo client:visible />
@@ -40,10 +40,10 @@ Với bông sen và số tiền:
 
 ## Hướng dẫn
 
-- `aria-label` của `<article>` gồm chữ "Bao lì xì" và lời chúc. Lời chúc, số tiền, tên người gửi vẫn là chữ thường, đọc và sao chép được. Bông sen và con triện chỉ để trang trí nên được ẩn với trình đọc màn hình.
-- Giấy đỏ và chữ vàng giống nhau ở cả hai theme, như phong bao thật. Đổi màu bằng `--vui-li-xi-ground`, `--vui-li-xi-flap`, `--vui-li-xi-ink`, `--vui-li-xi-gold`; giữ tương phản chữ trên nền từ 4,5:1.
-- Mọi cỡ theo bề rộng phong bao (`cqi`), rộng tối đa 15rem; đặt `max-inline-size` để đổi. Lời chúc dài thì phong bao cao thêm, không cắt chữ.
-- Dùng cho lời chúc và dịp Tết. Phiếu giảm giá hay số tiền phải trả thì dùng [Card](/components/card/) hoặc [Stat](/components/stat/).
+- **Khi nào dùng**: lời chúc và dịp Tết. Phiếu giảm giá hay số tiền phải trả thì dùng [Card](/components/card/) hoặc [Stat](/components/stat/).
+- **Trợ năng**: `aria-label` của `<article>` gồm chữ "Bao lì xì" và lời chúc. Bông sen và con triện là trang trí, ẩn với trình đọc màn hình.
+- **Màu**: giấy đỏ, chữ vàng ở cả hai theme. Đổi bằng `--vui-li-xi-ground`, `--vui-li-xi-flap`, `--vui-li-xi-ink`, `--vui-li-xi-gold`; giữ tương phản chữ trên nền từ 4,5:1.
+- **Cỡ**: rộng tối đa 15rem, đổi bằng `max-inline-size`; chữ co giãn theo bề rộng. Lời chúc dài thì phong bao cao thêm, không cắt chữ.
 
 ## React
 
@@ -55,7 +55,8 @@ import { LiXi } from '@/components/ui/li-xi'
 <LiXi greeting='Chúc mừng năm mới' amount={100000} />
 ```
 
-Số tiền viết bằng hàm `tien()` của [Chữ tiếng Việt](/vietnamese-text/): `100.000 ₫`. Tên can chi của năm lấy từ `lunarYearName(năm)` trong `@/lib/lunar`, đừng gõ tay.
+- **Số tiền** viết bằng hàm `tien()` của [Chữ tiếng Việt](/vietnamese-text/): `100.000 ₫`.
+- **Tên can chi của năm** lấy từ `lunarYearName(năm)` trong `@/lib/lunar`, đừng gõ tay.
 
 Cài: `npx shadcn add @vui/li-xi`. Xem [React](/react/).
 

@@ -7,41 +7,42 @@ import Preview from '../../../components/Preview.astro'
 import SemanticSwatches from '../../../components/SemanticSwatches.astro'
 import { feastChartEn, temperaturesChartEn, viewsChartEn } from '../../../chart-examples.tsx'
 
-Eight colours for data series, a sequential scale and a diverging scale, all drawn from the nine base hues and switching with the theme. Tests check both themes: every colour reaches 3:1 on every background, and neighbouring colours stay apart with red-green colour blindness. No charting library needed: the examples below are SVG you can copy, and React components.
+Eight colours for data series, a sequential scale and a diverging scale, all switching with the theme. Every colour reaches 3:1 contrast on every background, and neighbouring colours stay apart with red-green colour blindness. The charts below are SVG you can copy, and come as React components; no charting library needed.
 
 <SemanticSwatches group="chart" />
 
 ## Rules
 
-- Take them in order: `chart-1`, `chart-2`… The order puts the most different colours next to each other.
-- No more than eight series. Fold the small ones into "Other" and give it `chart-8`.
-- Don't rely on colour alone: label directly (at the end of a line, beside a slice), add dashes or dots to lines, keep the legend next to the chart.
-- Chart colours carry no state. When a bar means pass / fail, use `success` / `danger`.
-- `chart-seq-*` for one quantity from low to high (heat maps). `chart-div-*` when the midpoint means something (zero, the average, a target): `chart-div-3` is the midpoint.
-- Give every chart a name (`aria-labelledby`) and a data table, for screen readers and for anyone who needs the exact numbers.
-- In SVG, set colours with `style` (`fill: var(--vui-color-chart-1)`) so they follow the theme.
+- **Order**: take `chart-1`, `chart-2`… in turn, because neighbours are arranged to differ the most.
+- **How many series**: no more than eight. Fold the small ones into "Other" and give it `chart-8`.
+- **Not by colour alone**: label directly (at the end of a line, beside a slice), add dashes or dots to lines, keep the legend next to the chart.
+- **State**: chart colours carry none. When a bar means pass / fail, use `success` / `danger`.
+- **Sequential scale** `chart-seq-*`: one quantity from low to high, such as a heat map.
+- **Diverging scale** `chart-div-*`: when the midpoint means something (zero, the average, a target). `chart-div-3` is the midpoint.
+- **Accessibility**: every chart needs a name (`aria-labelledby`) and a data table, for screen readers and for anyone who needs the exact numbers.
+- **SVG**: set colours with `style` (`fill: var(--vui-color-chart-1)`) so they follow the theme.
 
 ## Column
 
-Three branches, four quarters; example data. Drawn with [Bar chart](/en/components/bar-chart/): each series also has a shape at the end of its columns.
+Drawn with [Bar chart](/en/components/bar-chart/): each series also has a shape at the end of its columns. Example data.
 
 <Preview stack code={viewsChartEn} />
 
 ## Line
 
-Each line has its own colour, dash pattern and a name at its end, so no legend is needed. Drawn with [Line chart](/en/components/line-chart/).
+Drawn with [Line chart](/en/components/line-chart/): each line has its own colour, dash pattern and a name at its end, so no legend is needed.
 
 <Preview stack code={temperaturesChartEn} />
 
 ## Donut
 
-Small parts are folded into "Other" (`chart-8`); shares sit beside the names. Example data. Drawn with [Donut chart](/en/components/donut-chart/).
+Drawn with [Donut chart](/en/components/donut-chart/): small parts are folded into "Other" (`chart-8`), and shares sit beside the names. Example data.
 
 <Preview stack code={feastChartEn} />
 
 ## Recharts and Chart.js
 
-Canvas libraries (Chart.js) can’t read CSS variables, and not every browser takes `var()` in an SVG attribute. Take the current theme’s colours from `@homielab/vui/tokens.js` (`colors.light.chart1` … `colors.dark.chart8`) and redraw when the theme changes.
+Chart.js draws on a canvas, so it can’t read CSS variables, and `var()` in an SVG attribute doesn't work in every browser. Take the current theme’s colours from `@homielab/vui/tokens.js` (`colors.light.chart1` … `colors.dark.chart8`) and redraw when the theme changes.
 
 Recharts:
 

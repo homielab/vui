@@ -7,7 +7,7 @@ import OriginPhoto from '../../../../components/OriginPhoto.astro'
 import Preview from '../../../../components/Preview.astro'
 import PropsTable from '../../../../components/PropsTable.astro'
 
-Tree view takes its shape from the Vietnamese family register (gia phả). The photo shows two hand-copied pages: one person to a column, each generation after the one before, every name ticked in vermilion (son). Many registers also have a phả đồ page that draws the whole clan as a tree: the founding ancestor at the top, each generation one step lower, joined to its parents by a straight line. Tree view has two shapes. The list (default) keeps that line as the thin rule running down under every open item; the [family chart](#family-chart-phả-đồ) draws the tree top to bottom.
+Tree view takes its shape from the Vietnamese family register (gia phả). The photo shows two hand-copied pages: one person to a column, each generation after the one before, every name ticked in vermilion (son). Many registers also have a phả đồ page that draws the clan as a tree: the founding ancestor at the top, each generation one step lower, joined to its parents by a straight line. The list shape (default) keeps that line as a thin rule under every open item; the [family chart](#family-chart-phả-đồ) draws the whole tree top to bottom.
 
 <OriginPhoto
   src='/origins/gia-pha.webp'
@@ -19,9 +19,9 @@ Tree view takes its shape from the Vietnamese family register (gia phả). The p
   href='https://commons.wikimedia.org/wiki/File:GiaPhaNom.jpg'
 />
 
-In both shapes, the selected item has a pale cinnabar wash and a hoa thị, like the current page in the [Nav menu](/en/components/nav-menu/). Use a tree for hierarchical data people open branch by branch: a family register, folders, deep categories.
+Use a tree for hierarchical data people open branch by branch: a family register, folders, deep categories. The selected item has a pale cinnabar wash and a hoa thị.
 
-The version without script is nested `<details>` elements: press a person to see their descendants.
+The version without script is nested `<details>` elements. Press a person to see their descendants:
 
 <Preview stack code={`<ul class="vui-tree" style="max-width:22rem">
   <li class="vui-tree-item">
@@ -57,7 +57,11 @@ The version without script is nested `<details>` elements: press a person to see
   </li>
 </ul>`} />
 
-The full keyboard version follows the WAI-ARIA tree pattern: `role="tree"`, each `<li>` is a `role="treeitem"` with `aria-expanded` (items with children) and `aria-selected`, nested lists are `role="group"`; a short script handles the keyboard and selection. The example is vui's own source folder.
+The full keyboard version follows the WAI-ARIA tree pattern and needs the short script printed with it:
+
+- **Outer list**: `role="tree"`.
+- **Each `<li>`**: `role="treeitem"`, `aria-selected`, and `aria-expanded` if it has children.
+- **Nested lists**: `role="group"`.
 
 <Preview stack code={`<div style="max-width:20rem">
   <ul class="vui-tree" role="tree" aria-label="Mã nguồn của vui">
@@ -152,9 +156,11 @@ for (const tree of document.querySelectorAll('.vui-tree[role="tree"]:not([data-v
 
 ## Family chart (phả đồ)
 
-Set `data-variant="pha-do"` (React `variant='pha-do'`) to draw the tree as a phả đồ page: the founding ancestor at the top, each generation one row lower, a line down from the parents, a bar joining the siblings, then a short line down to each person. The markup, keyboard and ARIA are the same as the list: ↓ ↑ move in reading order (a parent, then its children, one branch after another), → opens or goes to the first child, ← closes or goes to the parent.
+Set `data-variant="pha-do"` (React `variant='pha-do'`) to draw the tree top to bottom, like a phả đồ page. The markup, ARIA and keyboard are the same as the list; ↓ ↑ move from a parent to its children, one branch after another.
 
-The stylised part: the register in the photo is written in columns, read right to left; vui's chart runs across, the eldest first, in the page's direction (reversed with `dir="rtl"`). Each name sits on a small card, and the small vermilion tick before it comes from the son mark beside each name on the paper. The joins are square ruled lines in `--vui-color-border-strong`; change them with `--vui-tree-line`, and the space between generations with `--vui-tree-gap`.
+The stylised part: the register in the photo is written in columns, read right to left; this chart runs across, the eldest first, in the page's direction (reversed with `dir="rtl"`). The small vermilion tick before each name comes from the son mark beside the names on the paper.
+
+Change the colour of the joins with `--vui-tree-line`, and the space between generations with `--vui-tree-gap`.
 
 <Preview stack code={`<div style="overflow-x:auto">
   <ul class="vui-tree" role="tree" data-variant="pha-do" aria-label="Vạn family chart">
@@ -245,14 +251,25 @@ for (const tree of document.querySelectorAll('.vui-tree[role="tree"][data-varian
 
 ## Guidelines
 
-- Use a tree when items really nest and people need to open branches. One level: [List](/en/components/list/); a few titled sections: [Accordion](/en/components/accordion/); the pages of a site: [Nav menu](/en/components/nav-menu/).
-- Name the tree with `aria-label` or `aria-labelledby` ("Gia phả họ Vạn", "Mã nguồn của vui").
-- Keyboard: ↓ ↑ move between visible items, → opens an item or goes to its first child, ← closes it or goes to the parent, Home / End go to the first / last, `*` opens every item on the same level, typing jumps to the item starting with those letters (typing "d" finds "Đức"). Enter selects and opens / closes, Space selects. The whole tree is one Tab stop.
-- The selected item does not differ by colour alone: bold text and a hoa thị; with several selected, every row has a check box.
-- A count or note (`.vui-tree-count`: "đời 4", "12 files") is read with the item's name.
-- An item with `aria-disabled="true"` is still reached with the keyboard, so people know it is there, but it cannot be selected.
-- A chart is as wide as its largest generation: put it in a block with `overflow-x: auto` (or a [Scroll area](/en/components/scroll-area/)) so the page does not overflow; the focused item scrolls into view. For a large clan, open the nearest generations and leave distant branches closed.
-- Very large trees (thousands of items): put only the open branches in the page (the React version does), and load children when an item opens.
+- **When to use**: the items really nest. One level: [List](/en/components/list/); a few titled sections: [Accordion](/en/components/accordion/); the pages of a site: [Nav menu](/en/components/nav-menu/).
+- **Name**: set `aria-label` or `aria-labelledby`, such as "Gia phả họ Vạn".
+- **Counts and notes**: put them in `.vui-tree-count` ("đời 4", "12 files"); they are read with the item's name.
+- **Disabled item**: set `aria-disabled="true"`. The keyboard still reaches it, but it cannot be selected.
+- **Wide charts**: put them in a block with `overflow-x: auto` or a [Scroll area](/en/components/scroll-area/) so the page does not overflow; the focused item scrolls into view. For a large clan, open the nearest generations and leave distant branches closed.
+- **Thousands of items**: put only the open branches in the page (React does this itself) and load children when an item opens.
+
+The whole tree is one Tab stop. Inside it:
+
+| Key | Action |
+| --- | --- |
+| ↓ ↑ | Move between visible items |
+| → | Open the item, or go to its first child |
+| ← | Close the item, or go to its parent |
+| Home / End | Go to the first / last item |
+| `*` | Open every item on the same level |
+| Letters | Jump to the item starting with them; "d" finds "Đức" |
+| Enter | Select and open / close |
+| Space | Select |
 
 ## React
 
@@ -280,12 +297,15 @@ const [chon, setChon] = useState<string[]>([])
 <Tree aria-label='Mời dự giỗ' items={giaPha} selectionMode='multiple' selected={chon} onSelectedChange={setChon} />
 ```
 
-- `items` is an array of `TreeNode`: `id` (unique in the whole tree), `label`, `children`, and optionally `icon`, `count`, `disabled`, `textValue` (the text typed to jump when `label` is not a string).
-- `selectionMode`: `single` (default), `multiple` (check boxes, Space adds / removes, Shift + ↓ ↑ adds while moving, Ctrl / ⌘ + A selects all), `none` (only opens / closes).
-- `variant`: `list` (default, indented rows) or `pha-do` (a family chart, top to bottom).
-- Selection: `selected` + `onSelectedChange` (controlled) or `defaultSelected`. Open items: `expanded` + `onExpandedChange` or `defaultExpanded`. Both are arrays of `id`.
-- `onAction` runs on click or Enter on an enabled item: open the file, go to the person's page.
-- Not built on Base UI (Base UI has no tree yet); only the children of open items are rendered.
+- **`items`**: an array of `TreeNode` with `id` (unique in the whole tree), `label`, `children`, and optionally `icon`, `count`, `disabled`, `textValue` (the text typed to jump when `label` is not a string).
+- **Selected and open items**: `selected` + `onSelectedChange` or `defaultSelected`; `expanded` + `onExpandedChange` or `defaultExpanded`. All are arrays of `id`.
+- **`onAction`**: runs on click or Enter on an enabled item, to open a file or go to a page.
+
+| `selectionMode` | Selection |
+| --- | --- |
+| `single` (default) | One item |
+| `multiple` | Has check boxes. Space adds / removes, Shift + ↓ ↑ adds while moving, Ctrl / ⌘ + A selects all |
+| `none` | Only opens / closes |
 
 Install: `npx shadcn add @vui/tree`. See [React](/en/react/).
 

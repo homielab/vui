@@ -6,7 +6,7 @@ description: "Link \"Tới nội dung chính\" hiện ở lần Tab đầu tiên
 import Preview from '../../../components/Preview.astro'
 import PropsTable from '../../../components/PropsTable.astro'
 
-Người dùng bàn phím phải Tab qua cả thanh trên và menu ở mỗi trang mới tới nội dung. Skip link đưa họ tới đó trong một bước. Nó ẩn cho tới khi nhận focus, nên người dùng chuột không thấy.
+Đưa người dùng bàn phím tới thẳng nội dung, khỏi phải Tab qua thanh trên và menu ở mỗi trang. Link ẩn cho tới khi nhận focus.
 
 <Preview code={`<div style="contain:layout;inline-size:100%;border:1px solid var(--vui-color-border-default);border-radius:var(--vui-radius-md)">
   <a class="vui-skip-link" href="#noi-dung">Tới nội dung chính</a>
@@ -16,12 +16,11 @@ Người dùng bàn phím phải Tab qua cả thanh trên và menu ở mỗi tra
 
 ## Hướng dẫn
 
-- Đặt làm phần tử đầu tiên của trang, trước thanh trên. Mỗi trang một link.
-- Vùng đích là `<main>`, có `id` và `tabindex="-1"` để nhận được focus.
-- Đặt link ngoài các khung có `transform` hoặc `contain`, để nó bám góc màn hình chứ không bám góc khung.
-- Trang có thanh trên dính: thêm `scroll-margin-top` bằng chiều cao thanh cho vùng đích, để đầu nội dung không bị che.
-- Khi hiện, link nằm trên thanh dính, có viền focus rõ ở cả hai theme.
-- Đáp ứng WCAG 2.4.1 (bỏ qua phần lặp lại).
+- **Vị trí**: phần tử đầu tiên của trang, trước thanh trên. Mỗi trang một link.
+- **Vùng đích**: `<main>` có `id` và `tabindex="-1"` để nhận được focus.
+- **Khung bọc ngoài**: đặt link ngoài các khung có `transform` hoặc `contain`, để nó bám góc màn hình chứ không bám góc khung.
+- **Thanh trên dính**: thêm `scroll-margin-top` bằng chiều cao thanh cho vùng đích, để đầu nội dung không bị che.
+- **Tiêu chuẩn**: đáp ứng WCAG 2.4.1 (bỏ qua phần lặp lại).
 
 ## React
 
@@ -33,10 +32,9 @@ import { SkipLink } from '@/components/ui/skip-link'
 <main id='noi-dung'>…</main>
 ```
 
-- `href`: dấu `#` và id của vùng nội dung. Vùng đích chưa nhận được focus thì component tự thêm `tabindex="-1"`.
-- Chữ mặc định là "Tới nội dung chính", hoặc "Skip to main content" trong `<VuiProvider locale='en'>`. Truyền `children` để đổi.
-- Component chuyển focus mà không đổi địa chỉ trang, nên router không chuyển trang.
-- Nhận mọi props của `<a>` và `ref`.
+- **`href`**: dấu `#` và id của vùng nội dung. Vùng đích chưa nhận được focus thì component tự thêm `tabindex="-1"`.
+- **Chữ**: mặc định "Tới nội dung chính", hoặc "Skip to main content" trong `<VuiProvider locale='en'>`. Truyền `children` để đổi.
+- **Router**: component chuyển focus mà không đổi địa chỉ trang, nên router không chuyển trang.
 
 Cài: `npx shadcn add @vui/skip-link`. Xem [React](/react/).
 

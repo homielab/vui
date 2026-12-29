@@ -5151,7 +5151,7 @@
      "name": "size",
      "type": "'md' | 'lg'",
      "required": false,
-     "description": "lg: 48px tall, for touch screens and sign-in pages."
+     "description": "lg: at least 120px tall with larger text, for touch screens."
     },
     {
      "name": "fieldClassName",

@@ -20,13 +20,12 @@ Live, with the native `popover` attribute (no JavaScript):
 
 ## Guidelines
 
-- Does not block the page: a click outside or Esc closes it.
-- Keep it short. Decisions or longer forms belong in a Dialog.
-- For a short label on hover, use Tooltip.
-- Give it a name for screen readers: `role="dialog"` + `aria-labelledby` pointing at its title (or `aria-label`).
-- Native `popover`: the button has `popovertarget`; the browser reports open/closed and returns focus. With CSS anchor positioning it sits just below that button (the button is its anchor) and flips at the edges; without it, it shows in the centre. It fades in and out.
-- The React version (Base UI) places it next to its trigger and flips at the edges; opened inside a Dialog it still sits on top.
-- Shape: even corners (`--vui-radius-md`).
+- **When to use**: short content. Decisions or longer forms belong in a Dialog; for a short label on hover, use Tooltip.
+- **Closing**: a click outside or Esc. A popover does not block the page.
+- **Name for screen readers**: `role="dialog"` and `aria-labelledby` pointing at its title (or `aria-label`).
+- **Native HTML**: put `popovertarget` on the button; the browser reports open/closed and returns focus.
+- **Position**: just below its button, flipping at the edges. The HTML version needs a browser with CSS anchor positioning; without it, the popover shows in the centre.
+- **Inside a Dialog**: the React version still sits on top.
 
 ## React
 
@@ -42,9 +41,10 @@ import { Popover, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigg
 </Popover>
 ```
 
-- `PopoverTitle` is the popover's name for screen readers; with no title, pass `aria-label` to `PopoverContent`.
-- `anchor` on `PopoverContent` (an element or a ref) places it next to an element other than its trigger; `side`, `align`, `sideOffset` set where; `collisionPadding` keeps it off the edge of the window and `sticky` keeps it in view while its anchor scrolls away.
-- `PopoverDescription` is read after the name when the popover opens (`aria-describedby`); any other paragraph in the popover is a `<p className='vui-popover-text'>`.
+- **Name**: `PopoverTitle` is the popover's name for screen readers. With no title, pass `aria-label` to `PopoverContent`.
+- **Description**: `PopoverDescription` is read after the name when the popover opens. Use `<p className='vui-popover-text'>` for other paragraphs.
+- **Position**: `side`, `align`, `sideOffset` on `PopoverContent`. `anchor` (an element or a ref) places it next to an element other than its trigger.
+- **Window edges**: `collisionPadding` keeps it off the edge; `sticky` keeps it in view while its anchor scrolls away.
 
 Install: `npx shadcn add @vui/popover`. See [React](/en/react/).
 

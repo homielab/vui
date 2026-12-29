@@ -19,7 +19,7 @@ export interface TextareaProps extends ComponentProps<'textarea'> {
    * most). Default: "Còn 12 ký tự", "Đã hết số ký tự cho phép", "Vượt 3 ký tự".
    */
   remainingLabel?: (remaining: number) => string
-  /** lg: 48px tall, for touch screens and sign-in pages. */
+  /** lg: at least 120px tall with larger text, for touch screens. */
   size?: 'md' | 'lg'
   /** Classes for the wrapper; className goes on the <textarea>. */
   fieldClassName?: string

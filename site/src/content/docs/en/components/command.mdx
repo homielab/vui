@@ -6,7 +6,7 @@ description: "A command palette opened with ⌘K / Ctrl+K: type a few letters, m
 import Preview from '../../../../components/Preview.astro'
 import PropsTable from '../../../../components/PropsTable.astro'
 
-Command (the command palette) has no object of its own: it is a [Dialog](/en/components/dialog/); it stays plain, without the roof tiles, because it opens many times a day. It has the eave corners of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape) shape, a search field with the heavier beam along its bottom edge as on [Input](/en/components/input/), and rows from [Dropdown menu](/en/components/dropdown-menu/). Keyboard users open it with ⌘K (Mac) or Ctrl+K, type a few letters and press Enter instead of hunting for a button in a menu. Typing without Vietnamese marks still finds the command: "ha noi" finds "Hà Nội".
+Open it with ⌘K (Mac) or Ctrl+K, type a few letters and press Enter to run a command. Typing without Vietnamese marks works: "ha noi" finds "Hà Nội". Command has no object of its own: it is a [Dialog](/en/components/dialog/) with the eave corners of the [Mái đình](/en/origins/#the-communal-house-roof-becomes-the-component-shape), left plain without the roof tiles because it opens many times a day.
 
 <Preview stack code={`<div class="vui-command-demo">
   <button class="vui-btn" data-variant="secondary" type="button">Mở bảng lệnh</button>
@@ -84,7 +84,7 @@ for (const demo of document.querySelectorAll('.vui-command-demo')) {
   for (const o of options) o.addEventListener('click', () => run(o))
 }`} />
 
-This page does not open it with Ctrl+K because that key already opens the docs search. In your app, add to the script above:
+This page does not bind Ctrl+K because that key already opens the docs search. In your app, add to the script above:
 
 ```js
 addEventListener('keydown', (event) => {
@@ -98,12 +98,12 @@ addEventListener('keydown', (event) => {
 
 ## Guidelines
 
-- The keyboard follows the APG combobox + listbox pattern: focus stays in the search field, ↓ ↑ move the highlighted row (`aria-activedescendant`), Enter runs it, Esc closes and focus goes back where it was. The first row is highlighted from the start, so typing then Enter runs it.
-- Matching ignores case and Vietnamese marks, and reads the label and extra keywords (`data-keywords` in HTML, `keywords` in React): "co do" finds "Chi họ ở Huế".
-- The palette is a shortcut, not a replacement for menus: every command in it still needs a button or menu item somewhere for mouse and touch users. Add a visible button that opens it (as above) for people who don't know the shortcut.
-- Shortcuts printed at the end of a row (`.vui-menu-shortcut` with [Kbd](/en/components/kbd/)) only tell people about them; bind those keys in your app yourself.
-- Short group names, a few rows per group, commands written as verbs: "Add a person to the tree", not "New person".
-- Results loaded from a server: say "Đang tải…" (loading) while waiting and "Không thấy lệnh nào" (nothing found) when nothing matches; both are read out.
+- **Keyboard**: focus stays in the search field. ↓ ↑ move the highlighted row (`aria-activedescendant`), Enter runs it, Esc closes and returns focus to where it was. The first row is highlighted from the start.
+- **Matching**: ignores case and Vietnamese marks, and also searches extra keywords (`data-keywords` in HTML, `keywords` in React): "co do" finds "Chi họ ở Huế".
+- **Not a replacement for menus**: every command still needs a button or menu item for mouse and touch users. Add a button that opens the palette, for people who don't know the shortcut.
+- **Shortcuts at the end of a row**: `.vui-menu-shortcut` with [Kbd](/en/components/kbd/) only shows them; bind the keys in your app yourself.
+- **Words**: short group names, a few rows per group, commands that start with a verb: "Add a person to the tree", not "New person".
+- **Loading from a server**: say "Đang tải…" (loading) while waiting and "Không thấy lệnh nào" (nothing found) when nothing matches; both must be read out.
 
 ## React
 
@@ -123,10 +123,12 @@ const lenh = [
 </Command>
 ```
 
-- Built on Base UI Dialog and Autocomplete; ⌘K / Ctrl+K opens and closes it (`hotkey='k'`, `hotkey={null}` turns it off). `open` / `defaultOpen` / `onOpenChange` to control it.
-- `items`: an array of `{ value, label, group?, keywords?, shortcut?, icon?, disabled?, onSelect? }`. Grouped by `group`, in order of first appearance. Choosing a row runs the row's `onSelect`, then the palette's `onSelect`, then closes; opened again, the field is empty.
-- Results loaded as people type: `query` / `onQueryChange` for the text in the field, `loading` while waiting. `filter={(item, query) => …}` for your own matching; the default is `matchCommand` (exported too).
-- `placeholder`; `labels={{ title, input, empty, loading, hints }}` change the words, Vietnamese by default, English under [`VuiProvider`](/en/react/#language) (`hints: null` drops the key hints row); `className` for the box.
+- `hotkey`: the letter that opens and closes it with ⌘ / Ctrl, `'k'` by default; `hotkey={null}` turns it off.
+- `items`: an array of `{ value, label, group?, keywords?, shortcut?, icon?, disabled?, onSelect? }`. Groups keep their order of first appearance.
+- **On choosing**: runs the row's `onSelect`, then the palette's `onSelect`, then closes and clears the field.
+- **Loading as people type**: `query` + `onQueryChange` for the text in the field, `loading` while waiting.
+- `filter={(item, query) => …}`: your own matching; the default is `matchCommand` (also exported).
+- `labels={{ title, input, empty, loading, hints }}`: changes the words; `hints: null` drops the key hints row. Vietnamese by default, or as set by [`VuiProvider`](/en/react/#language).
 
 Install: `npx shadcn add @vui/command`. See [React](/en/react/).
 

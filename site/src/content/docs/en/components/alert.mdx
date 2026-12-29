@@ -15,12 +15,18 @@ A message that stays on the page: information, success, warning, error.
 
 ## Guidelines
 
-- `data-tone`: `info` (default), `success`, `accent` (the warning), `danger`. There is no `warning` value.
-- Four tones, each with its own icon: never colour alone. The icon has no words, so the title starts with hidden `vui-sr-only` text ("Error: ", "Warning: "…); React adds it, change it with `toneLabel`.
-- Only an alert that appears while the page is open (after saving, on an error) takes a role: `danger` uses `role="alert"` so screen readers announce it at once, the others `role="status"` (React: `live`). An alert that is there when the page loads gets no role: it would not be read, only add noise.
-- The title says what happened; the next line says what to do. Errors don't apologise and are never vague.
-- For a message that comes and goes, use Toast.
-- Shape: even corners (`--vui-radius-md`).
+| `data-tone` | Use |
+| --- | --- |
+| `info` | Information (default) |
+| `success` | Success |
+| `accent` | Warning (there is no `warning` value) |
+| `danger` | Error |
+
+- **Content**: the title says what happened, the next line says what to do. Errors don't apologise and are never vague.
+- **Words for the icon**: start the title with hidden `vui-sr-only` text ("Error: ", "Warning: "…), because screen readers don't read the icon. React adds it.
+- **Appears while the page is open** (after saving, on an error): `danger` uses `role="alert"`, the other tones `role="status"` (React: `live`).
+- **There when the page loads**: no role.
+- **A message that hides itself**: use Toast.
 
 ## React
 
@@ -32,8 +38,8 @@ import { Alert } from '@/components/ui/alert'
 </Alert>
 ```
 
-- `tone`: `info` (default), `success`, `accent`, `danger`. The warning tone is called `accent` (the gold of the palette), not `warning`.
-- The only words of its own are the hidden tone before the title: Vietnamese by default ("Lỗi"), English under [`VuiProvider`](/en/react/#language) ("Error"). The title and the text are yours.
+- `tone`: the same values as `data-tone`.
+- `toneLabel`: changes the hidden words before the title, Vietnamese by default ("Lỗi"), English under [`VuiProvider`](/en/react/#language) ("Error").
 
 Install: `npx shadcn add @vui/alert`. See [React](/en/react/).
 
