@@ -7,6 +7,7 @@
     "jsx": "react-jsx",
     "strict": true,
     "noEmit": true,
+    "allowImportingTsExtensions": true,
     "skipLibCheck": true,
     "types": [],
     "paths": { "@/components/ui/*": ["./vui/ui/*"], "@/components/*": ["./vui/blocks/*"], "@/lib/*": ["./vui/lib/*"], "@/*": ["../*"] }

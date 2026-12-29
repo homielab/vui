@@ -17,7 +17,7 @@ import { BatPho, Search, Trash2 } from '@homielab/vui-icons'
 <Search className='size-5 text-red-700' label='Search' />
 ```
 
-Your bundle gets only the icons you import.
+Your bundle gets only the icons you import. The package is ES modules only, for React 18 and later.
 
 ## Props
 
@@ -27,7 +27,8 @@ Any `<svg>` attribute, and:
 | --- | --- | --- |
 | `size` | `24` | Pixels, or any CSS length. A CSS class can set the size too. |
 | `color` | `currentColor` | |
-| `strokeWidth` | by size | 1.5 to 2: small icons get a heavier line. |
+| `strokeWidth` | by size | 1.5 from 19px up, heavier below (1.75 at 16px); 1.75 when no `size` is given. |
+| `absoluteStrokeWidth` | `false` | Keep the line at `strokeWidth` pixels whatever the `size`. |
 | `label` | | The name for screen readers. Without it the icon is hidden from them. |
 
 ## Vietnamese life icons
@@ -43,7 +44,7 @@ Change `'lucide-react'` to `'@homielab/vui-icons'`. Every icon has its Lucide na
 - The set is smaller: icons chosen for apps. An icon that is missing is a type error.
 - Near twins share one drawing: `UserRound` is `User`, `CircleCheckBig` is `CircleCheck`.
 - The line is lighter by default (Lucide: 2). Set `strokeWidth={2}` to keep it.
-- There is no `absoluteStrokeWidth` and no `lucide` class.
+- Not here: names that start with `Lucide` (`LucideSearch`), `Icon`, `icons`, `createLucideIcon` (use `createIcon`), `LucideProvider`, `lucide-react/dynamic` and the `lucide` class.
 
 All icons are our own drawings.
 

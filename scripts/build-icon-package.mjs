@@ -44,34 +44,38 @@ if (Object.keys(others).length) throw new Error(`ui-aliases.json names icons tha
 
 await writeFile(
   new URL('index.js', dist),
-  `import { createElement } from 'react'
+  `import { createElement, forwardRef } from 'react'
 
 export function createIcon(name, d) {
-  function Icon({ size, color = 'currentColor', strokeWidth, label, children, ...props }) {
+  const Icon = forwardRef(({ size, color = 'currentColor', strokeWidth, absoluteStrokeWidth, label, children, ...props }, ref) => {
+    // Small icons get a heavier line, so it does not fade. Without a size a class may set one: 1.75 suits 16 to 24px
+    const line = strokeWidth ?? (typeof size === 'number' ? Math.max(1.5, 28 / size) : 1.75)
     const named = label ?? props['aria-label'] ?? props['aria-labelledby']
+    // A role, a title, a child or any aria attribute says the icon means something: leave it to the caller
+    const plain = !named && !children && !('role' in props) && !('title' in props) && !Object.keys(props).some((key) => key.startsWith('aria-'))
     return createElement(
       'svg',
       {
+        ref,
         xmlns: 'http://www.w3.org/2000/svg',
         width: size ?? 24,
         height: size ?? 24,
         viewBox: '0 0 24 24',
         fill: 'none',
         stroke: color,
-        // Small icons get a heavier line, so it does not fade. Without a size a class may set one: 1.75 suits 16 to 24px
-        strokeWidth: strokeWidth ?? (typeof size === 'number' ? Math.max(1.5, 28 / size) : 1.75),
+        strokeWidth: absoluteStrokeWidth ? (Number(line) * 24) / (Number(size ?? 24) || 24) : line,
         strokeLinecap: 'round',
         strokeLinejoin: 'round',
         role: named ? 'img' : undefined,
         'aria-label': label,
-        'aria-hidden': named ? undefined : true,
+        'aria-hidden': plain ? true : undefined,
         focusable: 'false',
         ...props
       },
       createElement('path', { d }),
       children
     )
-  }
+  })
   Icon.displayName = name
   return Icon
 }
@@ -81,15 +85,17 @@ ${code.join('\n')}
 )
 await writeFile(
   new URL('index.d.ts', dist),
-  `import type { FunctionComponent, SVGProps } from 'react'
+  `import type { ForwardRefExoticComponent, RefAttributes, SVGProps } from 'react'
 
-export interface IconProps extends SVGProps<SVGSVGElement> {
+export interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>, RefAttributes<SVGSVGElement> {
   /** Width and height: a number is pixels, a string any CSS length. Default 24. */
   size?: number | string
   /** The accessible name. Without it the icon is decoration, hidden from screen readers. */
   label?: string
+  /** Keep the line at strokeWidth pixels whatever the size. Needs a size in pixels. */
+  absoluteStrokeWidth?: boolean
 }
-export type VuiIcon = FunctionComponent<IconProps>
+export type VuiIcon = ForwardRefExoticComponent<IconProps>
 /** The names lucide-react gives these types. */
 export type { IconProps as LucideProps, VuiIcon as LucideIcon }
 

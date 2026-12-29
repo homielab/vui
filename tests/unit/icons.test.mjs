@@ -7,6 +7,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 
 import { VN_ICON_PATHS } from '../../registry/vui/ui/vn-icon-paths.ts'
 import { UI_ICONS, iconComponent } from '../../site/src/data/ui-icons.ts'
+import { findIcons } from '../../site/src/tools/find-icons.ts'
 import { VN_ICON_STORIES } from '../../site/src/data/vn-icons.ts'
 
 const dir = new URL('../../dist/icons/', import.meta.url)
@@ -67,4 +68,15 @@ test('every interface icon has its words, and no two share a name or a drawing',
     assert.deepEqual(titles.filter((title, i) => titles.indexOf(title) !== i), [], `two icons share a ${lang} title`)
   }
   assert.equal(new Set(Object.values(drawings(uiDir).found)).size, uiNames.length)
+})
+
+test('icon search: marks or none, other names, spaces, and no match on the word Icon', () => {
+  const names = (query) => findIcons(query).map((icon) => icon.name)
+  assert.ok(names('cờ').includes('flag') && !names('cờ').includes('copy'), 'marks typed count')
+  assert.deepEqual(names('GIO  HANG'), names('giỏ hàng'))
+  assert.ok(names('giỏ hàng').includes('shopping-cart'))
+  assert.deepEqual(names('Trash2Icon'), ['trash-2'])
+  assert.ok(names('AlertCircle').includes('circle-alert') && names('UserRound').includes('user'))
+  assert.equal(names('  ').length, UI_ICONS.length)
+  assert.deepEqual(names('zzz'), [])
 })

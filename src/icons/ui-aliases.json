@@ -44,6 +44,8 @@
   "FileBraces": "file-json",
   "FileHeadphone": "file-audio",
   "FileLock2": "file-lock",
+  "FilePlus2": "file-plus",
+  "FilePlusCorner": "file-plus",
   "FileQuestionMark": "file-question",
   "FileSignature": "file-pen-line",
   "Filter": "funnel",

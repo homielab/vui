@@ -1,12 +1,12 @@
 // The icon grid of the Icon page: search by what an icon is for (Vietnamese marks or not) or by its name, press one to copy it.
 import { useState, type ComponentType, type MouseEvent } from 'react'
 
-import { khongDau } from '../../../registry/vui/lib/vi'
 import type { IconProps } from '../../../registry/vui/ui/icon'
 import * as icons from '../../../registry/vui/ui/icons'
 import { Input } from '../../../registry/vui/ui/input'
 import { Toggle, ToggleGroup } from '../../../registry/vui/ui/toggle-group'
-import { UI_ICONS, iconComponent } from '../data/ui-icons'
+import { iconComponent } from '../data/ui-icons'
+import { findIcons } from './find-icons'
 
 const TEXT = {
   vi: {
@@ -41,22 +41,6 @@ const all = icons as Record<string, ComponentType<IconProps>>
 
 const svgSource = (d: string) =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`
-
-/**
- * Icons with a word that starts as the query does. Typed with marks, "cờ" finds the flag and not
- * "công"; when nothing has those marks, or without any, the marks do not count.
- */
-function findIcons(query: string) {
-  // "Icon" ends every component name, so it says nothing
-  const wanted = query.normalize('NFC').toLowerCase().trim().replace(/icon$/, '')
-  if (!wanted) return UI_ICONS
-  const matches = (plain: (text: string) => string) =>
-    UI_ICONS.filter(({ vi, en, name }) =>
-      plain(` ${vi} ${en} ${name} ${name.replaceAll('-', ' ')} ${name.replaceAll('-', '')}`.normalize('NFC').toLowerCase().replaceAll(',', '')).includes(` ${plain(wanted)}`)
-    )
-  const exact = khongDau(wanted) === wanted ? [] : matches((text) => text)
-  return exact.length ? exact : matches(khongDau)
-}
 
 export default function UiIconGrid({ lang = 'vi' }: { lang?: 'vi' | 'en' }) {
   const t = TEXT[lang]
