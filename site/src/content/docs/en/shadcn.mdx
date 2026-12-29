@@ -41,6 +41,8 @@ When you want to bring in Vietnam UI components, add them from the `@vui` regist
 npx shadcn add @vui/button @vui/seal @vui/lotus @vui/theme-toggle
 ```
 
+For an admin app, see [Move from shadcn/ui to Vietnam UI Admin](/en/admin-shadcn/): what replaces each component, and in which order.
+
 ## Dark mode
 
 The bridge switches to Sơn mài with `.dark` (such as `next-themes` with `attribute="class"`) or `data-theme="dark"`. The operating system's dark setting alone does not switch a shadcn app: without `.dark` or `data-theme`, the app stays in Men ngọc. The `.dark` class has to be on `<html>` (shadcn's default): on an element further down it changes nothing.

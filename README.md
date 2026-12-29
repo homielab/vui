@@ -76,6 +76,14 @@ import { Button, Seal } from '@homielab/vui-react'
 
 Muốn giữ mã nguồn component để sửa thì chép về từ registry: `npx shadcn add @vui/button @vui/seal` ([nên chọn cách nào](https://vui.homielab.com/react/)).
 
+Làm trang quản trị thì thêm `@homielab/vui-admin`: menu, đăng nhập, bảng có tìm và lọc, trang lỗi, dựng từ các component trên:
+
+```sh
+npm install @homielab/vui-admin @homielab/vui-react @homielab/vui
+```
+
+Xem [hướng dẫn](https://vui.homielab.com/admin/), [dự án mẫu](examples/admin) và cách [chuyển từ shadcn/ui](https://vui.homielab.com/admin-shadcn/).
+
 Với ứng dụng shadcn/ui có sẵn, import `@homielab/vui/tokens.css` cùng `@homielab/vui/shadcn.css` để đổi màu sang Men ngọc / Sơn mài mà giữ nguyên component ([hướng dẫn](https://vui.homielab.com/shadcn/)).
 
 Lịch âm, đọc số tiền, tên người Việt, số điện thoại / CCCD, VietQR và địa chỉ dùng được không cần React: `import { toLunar } from '@homielab/vui/lunar'` (cùng `/vi`, `/vnd`, `/vn-id`, `/vietqr`, `/vn-address`; [hướng dẫn](https://vui.homielab.com/getting-started/#hàm-tiện-ích-không-cần-react)).

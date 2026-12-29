@@ -1,0 +1,268 @@
+---
+title: "Move from shadcn/ui to Vietnam UI Admin"
+description: "Move an admin app from shadcn/ui to @homielab/vui-admin page by page: what replaces each component, and how Radix and Base UI differ."
+---
+
+import { Steps } from '@astrojs/starlight/components'
+
+For an admin app built with shadcn/ui on Radix that wants the frame, tables and components of [Vietnam UI Admin](/en/admin/). Both sets of components run side by side, so you can move one page at a time and release in between.
+
+You need React 19 and Tailwind CSS v4. To start a new app instead, copy the [Admin](/en/examples/#admin) starter project.
+
+## Order of work
+
+<Steps>
+
+1. **Colours first.** Install the packages and change the main CSS file as [below](#css-while-both-are-in-use). Every shadcn page takes the Vietnam UI colours at once, with no change to its code.
+
+2. **The frame.** Replace the sidebar, the top bar, sign-in and the theme switch with `AdminProvider` and `AdminShell`. See [The frame, sign-in and data](#the-frame-sign-in-and-data).
+
+3. **Page by page.** Swap the components with the [table](#which-component-replaces-which), lists and forms first.
+
+4. **Clean up.** When nothing imports `components/ui` any more, delete it, remove the old packages and [change the class names](#clean-up).
+
+</Steps>
+
+## CSS while both are in use
+
+```sh
+npm install @homielab/vui-admin @homielab/vui-react @homielab/vui @homielab/vietnam-ui-sans @fontsource-variable/alegreya
+```
+
+In the main CSS file, delete shadcn's `:root { … }` and `.dark { … }` colour blocks and keep its `@theme inline` block:
+
+```css title="src/index.css"
+@layer theme, base, vui, components, utilities;
+@import 'tailwindcss';
+@import '@homielab/vui/vui.css';
+@import '@homielab/vui/patterns.css';
+@import '@homielab/vui/shadcn.css';
+@import '@homielab/vietnam-ui-sans/index.css';
+@import '@fontsource-variable/alegreya/index.css';
+
+/* In place of shadcn's (&:is(.dark *)) */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@theme inline {
+  /* keep shadcn's @theme inline block */
+}
+```
+
+- Leave out `@homielab/vui/tailwind.css` for now. It and shadcn both define `accent`, with different meanings: a hover background in shadcn, gold in Vietnam UI.
+- Leave out `@homielab/vui-admin/styles.css` too: the lines above already load what it holds.
+- The theme now lives in `data-theme` on `<html>`. Remove `next-themes` or your own `ThemeProvider`, and put the script from [Light and dark](/en/theming/) in the `<head>`.
+- shadcn's destructive button needs a [small fix](/en/shadcn/#destructive-button-note) to be readable in the dark theme.
+
+## The frame, sign-in and data
+
+| In the shadcn app | With Vietnam UI Admin |
+| --- | --- |
+| `SidebarProvider`, `Sidebar`, `SidebarMenu`…, `SidebarInset`, `SidebarTrigger` | `menu` in the [config](/en/admin/#config) and `AdminShell`. Folding, the drawer on phones and the current item are built in |
+| The breadcrumb in the top bar | Built in; a page adds its own entry with [`useBreadcrumb`](/en/admin/#breadcrumb) |
+| The theme switch, the user menu | Built in |
+| `CommandDialog` on Ctrl+K | The [quick search](/en/admin/#quick-search) and `commands` in the config |
+| The sign-in page, a guard around the routes | [`accessAuth`, `passwordAuth`](/en/admin/#signing-in) or an adapter of your own |
+| A `fetch` wrapper | [`createApi`](/en/admin/#calling-the-api): errors, CSRF, the end of a session |
+| A Worker that passes requests to the API | [`accessProxy`](/en/admin/#a-cloudflare-worker-in-front-of-the-api) |
+| `DataTable` with TanStack Table | [`useDataTable` and `DataTable`](/en/admin/#a-list-with-a-table): search, filters, sorting, pages, chosen rows |
+| An `AlertDialog` for each confirmation | [`useConfirm`](/en/admin/#asking-before-a-step-that-matters) |
+| A `Sheet` with the details of a row | `RecordSheet` |
+| A `Badge` for a status | `StatusBadge` |
+| `<Toaster />` | Built in; call `toast` from `@homielab/vui-admin` |
+| `error`, `not found` pages | [`RouteErrorPage`, `NotFoundPage`](/en/admin/#error-not-found-and-offline-pages) |
+
+`DataTable` has no resizable, pinned or hidden columns and no virtual rows. A table that needs them can keep TanStack Table for the logic and draw with `Table` of `vui-react`.
+
+## Radix and Base UI
+
+Where a component needs behaviour, `vui-react` uses [Base UI](https://base-ui.com), and shadcn usually uses Radix. If your copy of shadcn/ui is the Base UI one, most of this section already holds.
+
+| Radix | Base UI |
+| --- | --- |
+| `<DialogTrigger asChild><Button>Open</Button></DialogTrigger>` | `<DialogTrigger render={<Button>Open</Button>} />` |
+| `<Button asChild><Link to='/new'>…</Link></Button>` | `<Link to='/new' {...buttonProps()}>…</Link>`, with `buttonProps` from `@homielab/vui-react/vui` |
+| `onSelect` of a menu item | `onClick` |
+| `onSelect={(e) => e.preventDefault()}` to keep the menu open | `closeOnClick={false}` |
+| `onOpenAutoFocus`, `onCloseAutoFocus` | `initialFocus`, `finalFocus` on the `…Content` |
+| `onPointerDownOutside`, `onInteractOutside` with `preventDefault()` on a dialog | `disablePointerDismissal` on `Dialog` |
+| `onEscapeKeyDown` with `preventDefault()` | `onOpenChange={(open, details) => { if (details.reason === 'escape-key') details.cancel() }}` |
+| `forceMount` | `keepMounted` on `TabsContent`; dialogs and menus mount when they open |
+| `data-[state=open]:`, `data-[state=closed]:` | `data-open:`, `data-closed:`; on a trigger, `data-popup-open:` |
+| `data-[state=active]:` (tabs), `data-[state=on]:` (toggle) | `data-active:`, `data-pressed:` |
+| `--radix-…-trigger-width`, `--radix-…-content-available-height` | `--anchor-width`, `--available-height` |
+
+Menu items with a checkbox or a radio keep the menu open by default, unlike Radix; `closeOnClick` closes it.
+
+## Which component replaces which
+
+Import from `@homielab/vui-react/<name>`. The page of each component lists all its props.
+
+### Buttons and menus
+
+| shadcn/ui | vui-react | What changes |
+| --- | --- | --- |
+| `Button` | [`Button`](/en/components/button/) | `default` → `primary` (the default, one per screen), `outline` and `secondary` → `secondary`, `ghost` → `quiet`, `destructive` → `danger`, `link` → [`Link`](/en/components/link/). An icon goes in `icon`; `size='icon'` → `icon` and `aria-label` with no children. `loading` is built in. **`type` is `button` by default**: write `type='submit'` in forms |
+| `ButtonGroup` | [`Join`](/en/components/join/) | Add `role='group'` and `aria-label` |
+| `Toggle`, `ToggleGroup` | [`Toggle`, `ToggleGroup`](/en/components/toggle-group/) | `ToggleGroupItem` → `Toggle`. `type='multiple'` → `multiple`. The value is always an array, for a single choice too |
+| `DropdownMenu` | [`DropdownMenu`](/en/components/dropdown-menu/) | `DropdownMenuShortcut` → `shortcut`, an icon among the children → `icon`, `variant='destructive'` → `tone='danger'`. No submenus |
+| `ContextMenu` | [`ContextMenu`](/en/components/context-menu/) | As `DropdownMenu` |
+| `Menubar` | [`Menubar`](/en/components/menubar/) | `MenubarShortcut` → `shortcut`. Submenus stay |
+| `NavigationMenu` | [`Navbar`](/en/components/navbar/) and [`Megamenu`](/en/components/megamenu/) | Rebuild it from these parts |
+| `Command` | [`Command`](/en/components/command/) | An `items` array in place of `CommandGroup` and `CommandItem`. It is always a dialog |
+
+### Dialogs and overlays
+
+| shadcn/ui | vui-react | What changes |
+| --- | --- | --- |
+| `Dialog` | [`Dialog`](/en/components/dialog/) | Drop `DialogHeader`; `DialogFooter` → `DialogActions` |
+| `AlertDialog` | [`AlertDialog`](/en/components/dialog/), from `/dialog` | `AlertDialogCancel` and `AlertDialogAction` → `<AlertDialogClose render={<Button variant='secondary'>Keep</Button>} />`; the action has `onClick` on its `Button`. The safe answer comes first |
+| `Sheet` | [`Drawer`](/en/components/drawer/) | `side`: `right` → `end` (the default), `left` → `start`, `bottom`. There is no `top`. `SheetFooter` → `DrawerActions` |
+| `Drawer` (Vaul) | [`Drawer`](/en/components/drawer/) | `side='bottom'`. No swipe to close |
+| `Popover` | [`Popover`](/en/components/popover/) | `PopoverAnchor` → `anchor` on `PopoverContent` |
+| `Tooltip` | [`Tooltip`](/en/components/tooltip/) | One component: `<Tooltip content='Delete'><Button … /></Tooltip>` |
+| `HoverCard` | [`PreviewCard`](/en/components/preview-card/) | New name, same parts |
+| `Sonner`, `Toast` | [`toast`](/en/components/toast/) | `toast.success('Saved')` → `toast({ title: 'Saved', tone: 'success' })`, `toast.error` → `tone: 'danger'`, `toast.warning` → `tone: 'accent'`. An `action` also needs `altText`. No `toast.promise`, no `toast.loading` |
+
+### Forms
+
+Every field carries its own `label`, `hint` and `error`, so `Label`, `FormItem`, `FormMessage` and `Field` have nothing left to do.
+
+| shadcn/ui | vui-react | What changes |
+| --- | --- | --- |
+| `Form`, `Field`, `Label` | `label`, `hint`, `error` on the field | See [React Hook Form](#react-hook-form) |
+| `Input`, `Textarea` | [`Input`](/en/components/input/), [`Textarea`](/en/components/textarea/) | `label` is required |
+| `InputGroup` | [`Join`](/en/components/join/) | An input joined to a button. No icon inside the input |
+| `Select`, `NativeSelect` | [`Select`](/en/components/select/) | A native `<select>`: `SelectItem` → `<option>`, `SelectGroup` → `<optgroup label>`, `onValueChange(value)` → `onChange(event)`. For icons or long lists use `Combobox` |
+| `Combobox` | [`Combobox`](/en/components/combobox/) | An `items` array; the value is the whole item, not its `value` |
+| `Checkbox` | [`Checkbox`](/en/components/checkbox/) | A native input: `onCheckedChange(checked)` → `onChange(event)`, `checked='indeterminate'` → `indeterminate` |
+| `Switch` | [`Switch`](/en/components/switch/) | `label` is required; `onCheckedChange` stays |
+| `RadioGroup` | [`RadioGroup`](/en/components/radio-group/) | `legend` and an `options` array in place of `RadioGroupItem` |
+| `Slider` | [`Slider`](/en/components/slider/) | One number, not an array. One handle only |
+| `InputOTP` | [`OtpInput`](/en/components/otp/), from `/otp` | `maxLength` → `length`. No groups, no separator |
+| `Calendar` | [`Calendar`](/en/components/calendar/) | `selected` → `value`, `onSelect` → `onValueChange`, `disabled` → `isDateDisabled`, `min`, `max`. One day or a range, not several separate days |
+| Date picker (Popover with Calendar) | [`DatePicker`](/en/components/date-picker/) | One component, can be typed into |
+
+### Content and data
+
+| shadcn/ui | vui-react | What changes |
+| --- | --- | --- |
+| `Table` | [`Table`](/en/components/table/) | Plain `<thead>`, `<tbody>`, `<tr>`, `<th>`, `<td>` inside. `TableRow` is only for rows that can be chosen, with `rowId` |
+| `Chart` (Recharts) | [`BarChart`](/en/components/bar-chart/), [`LineChart`](/en/components/line-chart/), [`DonutChart`](/en/components/donut-chart/), [`Sparkline`](/en/components/sparkline/) | `labels` and `series` in place of `data` and `config`; `area` on `LineChart` for an area chart. A title and a table for screen readers are built in |
+| `Card` | [`Card`](/en/components/card/) | `CardTitle` → `title`; the rest are children |
+| `Tabs` | [`Tabs`](/en/components/tabs/) | Same parts and values |
+| `Accordion` | [`Accordion`](/en/components/accordion/) | `AccordionItem` with `title`. Items with the same `name` close each other, as with `type='single'` |
+| `Collapsible` | [`Collapsible`](/en/components/collapsible/) | `CollapsibleContent` → `CollapsiblePanel` |
+| **`Badge`** | [`Tag`](/en/components/tag/) for words, [`Badge`](/en/components/badge/) for a count | **The names cross**: a shadcn `Badge` with a word in it is a `Tag` here |
+| `Alert` | [`Alert`](/en/components/alert/) | `AlertTitle` → `title`, `variant='destructive'` → `tone='danger'`. The icon comes with the tone; `live` when it appears while the page is open |
+| `Avatar` | [`Avatar`](/en/components/avatar/) | `name` and `src`; the initial is drawn from the name |
+| `Breadcrumb` | [`Breadcrumb`](/en/components/breadcrumb/) | An `items` array, `render` for the router's link |
+| `Pagination` | [`Pagination`](/en/components/pagination/) | `page`, `total`, `href` |
+| `Empty` | [`EmptyState`](/en/components/empty-state/), from `/empty-state` | `title`, `description`, `actions`, `art` |
+| `Item` | [`List`, `ListItem`](/en/components/list/) | `title`, `subtitle`, `start`, `end` |
+| `Progress` | [`Progress`](/en/components/progress/) | `label` is required |
+| `Skeleton` | [`Skeleton`](/en/components/skeleton/) | `shape`, `width`, `height`, `lines` in place of classes |
+| `Spinner`, `Kbd` | [`Spinner`](/en/components/spinner/), [`Kbd`](/en/components/kbd/) | `KbdGroup` has no counterpart: put the keys side by side |
+| `Separator` | [`Divider`](/en/components/divider/) | Horizontal only |
+| `ScrollArea` | [`ScrollArea`](/en/components/scroll-area/) | `maxHeight` and `orientation`; no separate `ScrollBar` |
+| `Resizable` | [`Resizable`](/en/components/resizable/) | `ResizablePanelGroup` → `Resizable`; the handle is added for you |
+| `Carousel` | [`Carousel`](/en/components/carousel/) | Slides are the children, `label` is required. No Embla API, no plugins |
+| `Bubble`, `Message` | [`ChatBubble`](/en/components/chat-bubble/) | Rebuild it from this part |
+| `CodeBlock` | [`MockupCode`](/en/components/mockup/), from `/mockup` | A frame for a few lines, with no syntax colours |
+| Icons of `lucide-react` | [`@homielab/vui-react/icons`](/en/components/icon/) | Most names stay: change the import. The Icon page lists those that differ |
+
+### No counterpart
+
+| shadcn/ui | Instead |
+| --- | --- |
+| Submenus in `DropdownMenu` and `ContextMenu` | A flat menu with groups, or a dialog |
+| `AspectRatio` | `aspect-video`, `aspect-square` in Tailwind |
+| `DirectionProvider` | `dir` on `<html>` |
+| Vertical `Separator` | `border-s` on the next element |
+| `Slider` with two handles | Two `NumberField`s |
+| Radar, radial and stacked charts | Keep Recharts, with the colours `var(--vui-color-chart-1)` to `8` |
+| `Attachment`, `Marker`, `MessageScroller`, `Questionnaire`, `Trace` | Keep the shadcn component |
+
+Keeping a few shadcn components is fine: with `shadcn.css` they have the same colours. In that case, skip the CSS and class name steps of the clean-up.
+
+## React Hook Form
+
+The form library and the validation rules stay. `Input`, `Textarea`, `Select`, `Checkbox` and `Switch` are native elements, so `register` is enough:
+
+```tsx
+import { Button } from '@homielab/vui-react/button'
+import { Combobox } from '@homielab/vui-react/combobox'
+import { Input } from '@homielab/vui-react/input'
+import { Select } from '@homielab/vui-react/select'
+import { Controller, useForm } from 'react-hook-form'
+
+const towns = [
+  { value: 'hue', label: 'Huế' },
+  { value: 'hoi-an', label: 'Hội An' }
+]
+
+interface Customer {
+  name: string
+  kind: string
+  town: string
+}
+
+export function CustomerForm({ save }: { save: (values: Customer) => Promise<void> }) {
+  const { register, control, handleSubmit, formState } = useForm<Customer>({ defaultValues: { name: '', kind: 'retail', town: '' } })
+  const { errors, isSubmitting } = formState
+  return (
+    <form onSubmit={handleSubmit(save)}>
+      <Input label='Name' error={errors.name?.message} {...register('name', { required: 'Enter the name.' })} />
+      <Select label='Kind' {...register('kind')}>
+        <option value='retail'>Retail</option>
+        <option value='wholesale'>Wholesale</option>
+      </Select>
+      <Controller
+        control={control}
+        name='town'
+        render={({ field }) => (
+          <Combobox
+            label='Town'
+            items={towns}
+            value={towns.find((town) => town.value === field.value) ?? null}
+            onValueChange={(town) => field.onChange(town?.value ?? '')}
+          />
+        )}
+      />
+      <Button type='submit' loading={isSubmitting}>Save</Button>
+    </form>
+  )
+}
+```
+
+`Combobox`, `DatePicker`, `RadioGroup`, `NumberField` and `Slider` need `Controller`, as above.
+
+## Clean up
+
+When no page imports from `components/ui`:
+
+<Steps>
+
+1. Delete `components/ui` and `components.json`, then remove the packages only it used: `radix-ui` or `@radix-ui/*`, `class-variance-authority`, `sonner`, `vaul`, `cmdk`, `next-themes`, `lucide-react`, `recharts`, `@tanstack/react-table`.
+
+2. In the main CSS file, replace the line `@homielab/vui/shadcn.css` with `@homielab/vui/tailwind.css`, and delete the `@custom-variant dark` line and the `@theme inline` block.
+
+3. Change the colour classes in your own code:
+
+   | shadcn/ui | Vietnam UI |
+   | --- | --- |
+   | `bg-background` | `bg-canvas` |
+   | `bg-card`, `bg-popover` | `bg-raised` |
+   | `bg-muted`, `bg-secondary`, `bg-accent` | `bg-fill` |
+   | `text-foreground`, `text-card-foreground`, `text-accent-foreground` | `text-ink` |
+   | `text-muted-foreground` | `text-ink-muted` |
+   | `border-border`, or `border` alone | `border-line`, or `border border-line` |
+   | `border-input` | `border-line-strong` |
+   | `text-primary-foreground` | `text-on-primary` |
+   | `text-destructive` | `text-danger` |
+   | `ring-ring` | `ring-focus` |
+
+   `bg-primary` and `text-primary` keep their names. Look for `bg-accent` with care: it still exists, and is now gold.
+
+4. Open every page in the light and dark themes, and go through it once with the keyboard.
+
+</Steps>

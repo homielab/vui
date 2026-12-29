@@ -8,6 +8,7 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 - `@homielab/vui-admin`: the frame of an admin app, ready to import. Give it your menu and your router; it brings the sidebar, top bar, breadcrumb, light and dark themes, and error pages. Sign-in works with Cloudflare Access, a password or your own provider, and an API client and a Worker proxy come with it. So do the parts pages are made of: a data table with search, filters and pages from any API, a side sheet for one record, a question that can ask for a reason, status badges, live figures, and numbers and dates written in Vietnamese or English. Ctrl+K searches the menu and runs commands of your own.
 - An admin starter project, `examples/admin`: a small shop to copy and make yours, with sign-in, a chart, a list, a form and settings, in Vietnamese and English.
+- A guide for moving an admin app from shadcn/ui, with what replaces each component, and an admin chapter in the skill for AI agents.
 - `SkipLink`: "Skip to main content", the first stop of the Tab key, so keyboard users pass the menu in one step. The admin frame has it built in.
 - `Breadcrumb`: `current: false` keeps the last item a link, for a page that is not in the trail itself.
 - A page for Vietnam UI Sans: type in the font, switch its features, copy characters and download it. The docs now use version 1.1.

@@ -1,0 +1,271 @@
+---
+title: "Chuyển từ shadcn/ui sang Vietnam UI Admin"
+description: "Chuyển trang quản trị dùng shadcn/ui sang @homielab/vui-admin từng trang một: component nào thay component nào, Radix khác Base UI ra sao."
+head:
+  - tag: title
+    content: "Chuyển từ shadcn/ui sang Admin | Vietnam UI"
+---
+
+import { Steps } from '@astrojs/starlight/components'
+
+Trang này dành cho trang quản trị đang dùng shadcn/ui trên nền Radix và muốn chuyển sang khung, bảng và component của [Vietnam UI Admin](/admin/). Hai bộ component chạy được cạnh nhau, nên bạn có thể chuyển từng trang và vẫn phát hành đều.
+
+Cần có React 19 và Tailwind CSS v4. Nếu làm app mới, hãy chép dự án mẫu [Admin](/examples/#admin) thay vì theo trang này.
+
+## Thứ tự làm
+
+<Steps>
+
+1. **Đổi màu trước.** Cài các gói và sửa file CSS chính như [bên dưới](#css-khi-dùng-cả-hai). Mọi trang shadcn nhận màu Vietnam UI ngay, không phải sửa code.
+
+2. **Thay khung.** Đổi sidebar, thanh trên, đăng nhập và nút đổi giao diện sang `AdminProvider` và `AdminShell`. Xem [Khung, đăng nhập và dữ liệu](#khung-đăng-nhập-và-dữ-liệu).
+
+3. **Thay từng trang.** Đổi component theo [bảng đối chiếu](#component-nào-thay-component-nào), bắt đầu từ danh sách và form.
+
+4. **Dọn dẹp.** Khi không còn trang nào import `components/ui`, xoá thư mục đó, gỡ các gói cũ và [đổi tên class](#dọn-dẹp).
+
+</Steps>
+
+## CSS khi dùng cả hai
+
+```sh
+npm install @homielab/vui-admin @homielab/vui-react @homielab/vui @homielab/vietnam-ui-sans @fontsource-variable/alegreya
+```
+
+Trong file CSS chính, xoá hai khối màu `:root { … }` và `.dark { … }` của shadcn, giữ lại khối `@theme inline`:
+
+```css title="src/index.css"
+@layer theme, base, vui, components, utilities;
+@import 'tailwindcss';
+@import '@homielab/vui/vui.css';
+@import '@homielab/vui/patterns.css';
+@import '@homielab/vui/shadcn.css';
+@import '@homielab/vietnam-ui-sans/index.css';
+@import '@fontsource-variable/alegreya/index.css';
+
+/* Thay cho dòng (&:is(.dark *)) của shadcn */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@theme inline {
+  /* giữ nguyên khối @theme inline của shadcn */
+}
+```
+
+- Chưa nạp `@homielab/vui/tailwind.css` lúc này. File đó và shadcn cùng đặt tên `accent` cho hai thứ khác nhau: nền khi rê chuột ở shadcn, màu vàng ở Vietnam UI.
+- Cũng không nạp `@homielab/vui-admin/styles.css`: các dòng trên đã gồm đủ nội dung của file đó.
+- Giao diện sáng tối giờ nằm ở `data-theme` trên thẻ `<html>`. Gỡ `next-themes` hoặc `ThemeProvider` của bạn, rồi đặt đoạn script ở [Sáng và tối](/theming/) vào `<head>`.
+- Nút destructive của shadcn cần [sửa một chỗ nhỏ](/shadcn/#lưu-ý-với-nút-destructive) để dễ đọc ở giao diện tối.
+
+## Khung, đăng nhập và dữ liệu
+
+| Trong app shadcn | Với Vietnam UI Admin |
+| --- | --- |
+| `SidebarProvider`, `Sidebar`, `SidebarMenu`…, `SidebarInset`, `SidebarTrigger` | `menu` trong [config](/admin/#khai-báo) và `AdminShell`. Thu gọn, drawer trên điện thoại và mục đang mở đều có sẵn |
+| Breadcrumb ở thanh trên | Có sẵn; trang thêm phần của mình bằng [`useBreadcrumb`](/admin/#breadcrumb) |
+| Nút đổi giao diện, menu người dùng | Có sẵn |
+| `CommandDialog` mở bằng Ctrl+K | Ô [tìm nhanh](/admin/#tìm-nhanh) và `commands` trong config |
+| Trang đăng nhập, phần chặn quanh các route | [`accessAuth`, `passwordAuth`](/admin/#đăng-nhập) hoặc adapter của riêng bạn |
+| Hàm bọc `fetch` | [`createApi`](/admin/#gọi-api): lỗi, CSRF, hết phiên |
+| Worker chuyển request tới API | [`accessProxy`](/admin/#cloudflare-worker-trước-api) |
+| `DataTable` dùng TanStack Table | [`useDataTable` và `DataTable`](/admin/#danh-sách-dạng-bảng): tìm, lọc, sắp xếp, phân trang, chọn dòng |
+| Mỗi câu hỏi xác nhận một `AlertDialog` | [`useConfirm`](/admin/#hỏi-lại-trước-việc-quan-trọng) |
+| `Sheet` hiện chi tiết một dòng | `RecordSheet` |
+| `Badge` ghi trạng thái | `StatusBadge` |
+| `<Toaster />` | Có sẵn; gọi `toast` từ `@homielab/vui-admin` |
+| Trang lỗi, trang không tìm thấy | [`RouteErrorPage`, `NotFoundPage`](/admin/#trang-lỗi-không-tìm-thấy-mất-mạng) |
+
+`DataTable` chưa kéo rộng, ghim hay ẩn cột được, và chưa có cuộn ảo cho danh sách rất dài. Bảng nào cần những thứ đó thì giữ TanStack Table để xử lý dữ liệu và vẽ bằng `Table` của `vui-react`.
+
+## Radix và Base UI
+
+Những component có hành vi phức tạp của `vui-react` dựa trên [Base UI](https://base-ui.com), còn shadcn thường dùng Radix. Nếu app của bạn dùng bản shadcn/ui trên Base UI, phần lớn mục này bạn đã quen.
+
+| Radix | Base UI |
+| --- | --- |
+| `<DialogTrigger asChild><Button>Mở</Button></DialogTrigger>` | `<DialogTrigger render={<Button>Mở</Button>} />` |
+| `<Button asChild><Link to='/new'>…</Link></Button>` | `<Link to='/new' {...buttonProps()}>…</Link>`, với `buttonProps` từ `@homielab/vui-react/vui` |
+| `onSelect` của mục menu | `onClick` |
+| `onSelect={(e) => e.preventDefault()}` để menu không đóng | `closeOnClick={false}` |
+| `onOpenAutoFocus`, `onCloseAutoFocus` | `initialFocus`, `finalFocus` trên phần `…Content` |
+| `onPointerDownOutside`, `onInteractOutside` kèm `preventDefault()` ở dialog | `disablePointerDismissal` trên `Dialog` |
+| `onEscapeKeyDown` kèm `preventDefault()` | `onOpenChange={(open, details) => { if (details.reason === 'escape-key') details.cancel() }}` |
+| `forceMount` | `keepMounted` trên `TabsContent`; dialog và menu chỉ được dựng khi mở |
+| `data-[state=open]:`, `data-[state=closed]:` | `data-open:`, `data-closed:`; trên nút mở là `data-popup-open:` |
+| `data-[state=active]:` (tab), `data-[state=on]:` (toggle) | `data-active:`, `data-pressed:` |
+| `--radix-…-trigger-width`, `--radix-…-content-available-height` | `--anchor-width`, `--available-height` |
+
+Khác với Radix, mục menu có ô chọn hoặc nút radio mặc định giữ menu mở; thêm `closeOnClick` để đóng.
+
+## Component nào thay component nào
+
+Import từ `@homielab/vui-react/<tên>`. Trang của từng component liệt kê đủ các prop.
+
+### Nút và menu
+
+| shadcn/ui | vui-react | Khác gì |
+| --- | --- | --- |
+| `Button` | [`Button`](/components/button/) | `default` → `primary` (mặc định, mỗi màn hình một nút), `outline` và `secondary` → `secondary`, `ghost` → `quiet`, `destructive` → `danger`, `link` → [`Link`](/components/link/). Icon đặt ở `icon`; `size='icon'` → `icon` và `aria-label`, không có children. Có sẵn `loading`. **`type` mặc định là `button`**: trong form phải ghi `type='submit'` |
+| `ButtonGroup` | [`Join`](/components/join/) | Thêm `role='group'` và `aria-label` |
+| `Toggle`, `ToggleGroup` | [`Toggle`, `ToggleGroup`](/components/toggle-group/) | `ToggleGroupItem` → `Toggle`. `type='multiple'` → `multiple`. Giá trị luôn là mảng, kể cả khi chỉ chọn một |
+| `DropdownMenu` | [`DropdownMenu`](/components/dropdown-menu/) | `DropdownMenuShortcut` → `shortcut`, icon trong children → `icon`, `variant='destructive'` → `tone='danger'`. Không có menu con |
+| `ContextMenu` | [`ContextMenu`](/components/context-menu/) | Như `DropdownMenu` |
+| `Menubar` | [`Menubar`](/components/menubar/) | `MenubarShortcut` → `shortcut`. Vẫn có menu con |
+| `NavigationMenu` | [`Navbar`](/components/navbar/) và [`Megamenu`](/components/megamenu/) | Dựng lại từ các phần này |
+| `Command` | [`Command`](/components/command/) | Một mảng `items` thay cho `CommandGroup` và `CommandItem`. Luôn là hộp thoại |
+
+### Hộp thoại và lớp nổi
+
+| shadcn/ui | vui-react | Khác gì |
+| --- | --- | --- |
+| `Dialog` | [`Dialog`](/components/dialog/) | Bỏ `DialogHeader`; `DialogFooter` → `DialogActions` |
+| `AlertDialog` | [`AlertDialog`](/components/dialog/), từ `/dialog` | `AlertDialogCancel` và `AlertDialogAction` → `<AlertDialogClose render={<Button variant='secondary'>Giữ lại</Button>} />`; nút thực hiện có `onClick` trên `Button`. Đặt lựa chọn an toàn trước |
+| `Sheet` | [`Drawer`](/components/drawer/) | `side`: `right` → `end` (mặc định), `left` → `start`, `bottom`. Không có `top`. `SheetFooter` → `DrawerActions` |
+| `Drawer` (Vaul) | [`Drawer`](/components/drawer/) | `side='bottom'`. Không vuốt để đóng được |
+| `Popover` | [`Popover`](/components/popover/) | `PopoverAnchor` → `anchor` trên `PopoverContent` |
+| `Tooltip` | [`Tooltip`](/components/tooltip/) | Chỉ một component: `<Tooltip content='Xoá'><Button … /></Tooltip>` |
+| `HoverCard` | [`PreviewCard`](/components/preview-card/) | Đổi tên, các phần như cũ |
+| `Sonner`, `Toast` | [`toast`](/components/toast/) | `toast.success('Đã lưu')` → `toast({ title: 'Đã lưu', tone: 'success' })`, `toast.error` → `tone: 'danger'`, `toast.warning` → `tone: 'accent'`. `action` cần thêm `altText`. Không có `toast.promise`, `toast.loading` |
+
+### Form
+
+Mỗi ô nhập có sẵn `label`, `hint` và `error`, nên không còn cần `Label`, `FormItem`, `FormMessage` hay `Field`.
+
+| shadcn/ui | vui-react | Khác gì |
+| --- | --- | --- |
+| `Form`, `Field`, `Label` | `label`, `hint`, `error` của ô nhập | Xem [React Hook Form](#react-hook-form) |
+| `Input`, `Textarea` | [`Input`](/components/input/), [`Textarea`](/components/textarea/) | Bắt buộc có `label` |
+| `InputGroup` | [`Join`](/components/join/) | Ô nhập liền với nút. Không đặt được icon trong ô |
+| `Select`, `NativeSelect` | [`Select`](/components/select/) | Là thẻ `<select>` của trình duyệt: `SelectItem` → `<option>`, `SelectGroup` → `<optgroup label>`, `onValueChange(value)` → `onChange(event)`. Cần icon hoặc danh sách dài thì dùng `Combobox` |
+| `Combobox` | [`Combobox`](/components/combobox/) | Một mảng `items`; giá trị là cả item, không phải `value` của nó |
+| `Checkbox` | [`Checkbox`](/components/checkbox/) | Là input của trình duyệt: `onCheckedChange(checked)` → `onChange(event)`, `checked='indeterminate'` → `indeterminate` |
+| `Switch` | [`Switch`](/components/switch/) | Bắt buộc có `label`; vẫn dùng `onCheckedChange` |
+| `RadioGroup` | [`RadioGroup`](/components/radio-group/) | `legend` và mảng `options` thay cho `RadioGroupItem` |
+| `Slider` | [`Slider`](/components/slider/) | Một số, không phải mảng. Chỉ có một nút kéo |
+| `InputOTP` | [`OtpInput`](/components/otp/), từ `/otp` | `maxLength` → `length`. Không chia nhóm, không có dấu ngăn |
+| `Calendar` | [`Calendar`](/components/calendar/) | `selected` → `value`, `onSelect` → `onValueChange`, `disabled` → `isDateDisabled`, `min`, `max`. Chọn một ngày hoặc một khoảng, không chọn được nhiều ngày rời |
+| Ô chọn ngày (Popover và Calendar) | [`DatePicker`](/components/date-picker/) | Chỉ một component, gõ ngày vào được |
+
+### Nội dung và dữ liệu
+
+| shadcn/ui | vui-react | Khác gì |
+| --- | --- | --- |
+| `Table` | [`Table`](/components/table/) | Bên trong là thẻ `<thead>`, `<tbody>`, `<tr>`, `<th>`, `<td>` thường. `TableRow` chỉ dành cho dòng chọn được, cần `rowId` |
+| `Chart` (Recharts) | [`BarChart`](/components/bar-chart/), [`LineChart`](/components/line-chart/), [`DonutChart`](/components/donut-chart/), [`Sparkline`](/components/sparkline/) | `labels` và `series` thay cho `data` và `config`; biểu đồ vùng là `LineChart` có `area`. Có sẵn tiêu đề và bảng số cho trình đọc màn hình |
+| `Card` | [`Card`](/components/card/) | `CardTitle` → `title`; phần còn lại là children |
+| `Tabs` | [`Tabs`](/components/tabs/) | Các phần và giá trị như cũ |
+| `Accordion` | [`Accordion`](/components/accordion/) | `AccordionItem` có `title`. Các mục cùng `name` chỉ mở một mục mỗi lúc, như `type='single'` |
+| `Collapsible` | [`Collapsible`](/components/collapsible/) | `CollapsibleContent` → `CollapsiblePanel` |
+| **`Badge`** | [`Tag`](/components/tag/) cho chữ, [`Badge`](/components/badge/) cho con số | **Trùng tên, khác nghĩa**: `Badge` có chữ của shadcn ở đây là `Tag` |
+| `Alert` | [`Alert`](/components/alert/) | `AlertTitle` → `title`, `variant='destructive'` → `tone='danger'`. Icon đi theo `tone`; thêm `live` khi thông báo hiện ra lúc trang đang mở |
+| `Avatar` | [`Avatar`](/components/avatar/) | `name` và `src`; chữ cái đầu lấy từ tên |
+| `Breadcrumb` | [`Breadcrumb`](/components/breadcrumb/) | Một mảng `items`, `render` để dùng link của router |
+| `Pagination` | [`Pagination`](/components/pagination/) | `page`, `total`, `href` |
+| `Empty` | [`EmptyState`](/components/empty-state/), từ `/empty-state` | `title`, `description`, `actions`, `art` |
+| `Item` | [`List`, `ListItem`](/components/list/) | `title`, `subtitle`, `start`, `end` |
+| `Progress` | [`Progress`](/components/progress/) | Bắt buộc có `label` |
+| `Skeleton` | [`Skeleton`](/components/skeleton/) | `shape`, `width`, `height`, `lines` thay cho class |
+| `Spinner`, `Kbd` | [`Spinner`](/components/spinner/), [`Kbd`](/components/kbd/) | Không có `KbdGroup`: đặt các phím cạnh nhau |
+| `Separator` | [`Divider`](/components/divider/) | Chỉ có đường ngang |
+| `ScrollArea` | [`ScrollArea`](/components/scroll-area/) | `maxHeight` và `orientation`; không có `ScrollBar` riêng |
+| `Resizable` | [`Resizable`](/components/resizable/) | `ResizablePanelGroup` → `Resizable`; thanh kéo được thêm sẵn |
+| `Carousel` | [`Carousel`](/components/carousel/) | Mỗi children là một slide, bắt buộc có `label`. Không có API và plugin của Embla |
+| `Bubble`, `Message` | [`ChatBubble`](/components/chat-bubble/) | Dựng lại từ component này |
+| `CodeBlock` | [`MockupCode`](/components/mockup/), từ `/mockup` | Khung cho vài dòng code, không tô màu cú pháp |
+| Icon của `lucide-react` | [`@homielab/vui-react/icons`](/components/icon/) | Đa số giữ nguyên tên, chỉ đổi dòng import. Trang Icon liệt kê những tên khác |
+
+### Chưa có thay thế
+
+| shadcn/ui | Làm thế nào |
+| --- | --- |
+| Menu con trong `DropdownMenu` và `ContextMenu` | Menu một cấp có chia nhóm, hoặc hộp thoại |
+| `AspectRatio` | `aspect-video`, `aspect-square` của Tailwind |
+| `DirectionProvider` | `dir` trên thẻ `<html>` |
+| `Separator` dọc | `border-s` trên phần tử kế tiếp |
+| `Slider` hai nút kéo | Hai ô `NumberField` |
+| Biểu đồ radar, vòng tròn đồng tâm, cột chồng | Giữ Recharts, lấy màu từ `var(--vui-color-chart-1)` đến `8` |
+| `Attachment`, `Marker`, `MessageScroller`, `Questionnaire`, `Trace` | Giữ component của shadcn |
+
+Giữ lại vài component shadcn cũng không sao: có `shadcn.css` thì chúng cùng màu với phần còn lại. Khi đó, bỏ qua bước đổi CSS và class ở phần dọn dẹp.
+
+## React Hook Form
+
+Thư viện form và các luật kiểm tra giữ nguyên. `Input`, `Textarea`, `Select`, `Checkbox` và `Switch` là thẻ của trình duyệt nên chỉ cần `register`:
+
+```tsx
+import { Button } from '@homielab/vui-react/button'
+import { Combobox } from '@homielab/vui-react/combobox'
+import { Input } from '@homielab/vui-react/input'
+import { Select } from '@homielab/vui-react/select'
+import { Controller, useForm } from 'react-hook-form'
+
+const towns = [
+  { value: 'hue', label: 'Huế' },
+  { value: 'hoi-an', label: 'Hội An' }
+]
+
+interface Customer {
+  name: string
+  kind: string
+  town: string
+}
+
+export function CustomerForm({ save }: { save: (values: Customer) => Promise<void> }) {
+  const { register, control, handleSubmit, formState } = useForm<Customer>({ defaultValues: { name: '', kind: 'retail', town: '' } })
+  const { errors, isSubmitting } = formState
+  return (
+    <form onSubmit={handleSubmit(save)}>
+      <Input label='Họ tên' error={errors.name?.message} {...register('name', { required: 'Bạn chưa nhập họ tên.' })} />
+      <Select label='Loại khách' {...register('kind')}>
+        <option value='retail'>Khách lẻ</option>
+        <option value='wholesale'>Khách sỉ</option>
+      </Select>
+      <Controller
+        control={control}
+        name='town'
+        render={({ field }) => (
+          <Combobox
+            label='Tỉnh, thành'
+            items={towns}
+            value={towns.find((town) => town.value === field.value) ?? null}
+            onValueChange={(town) => field.onChange(town?.value ?? '')}
+          />
+        )}
+      />
+      <Button type='submit' loading={isSubmitting}>Lưu</Button>
+    </form>
+  )
+}
+```
+
+`Combobox`, `DatePicker`, `RadioGroup`, `NumberField` và `Slider` cần `Controller` như trên.
+
+## Dọn dẹp
+
+Khi không còn trang nào import từ `components/ui`:
+
+<Steps>
+
+1. Xoá `components/ui` và `components.json`, rồi gỡ những gói chỉ phần đó dùng: `radix-ui` hoặc `@radix-ui/*`, `class-variance-authority`, `sonner`, `vaul`, `cmdk`, `next-themes`, `lucide-react`, `recharts`, `@tanstack/react-table`.
+
+2. Trong file CSS chính, thay dòng `@homielab/vui/shadcn.css` bằng `@homielab/vui/tailwind.css`, xoá dòng `@custom-variant dark` và khối `@theme inline`.
+
+3. Đổi các class màu trong code của bạn:
+
+   | shadcn/ui | Vietnam UI |
+   | --- | --- |
+   | `bg-background` | `bg-canvas` |
+   | `bg-card`, `bg-popover` | `bg-raised` |
+   | `bg-muted`, `bg-secondary`, `bg-accent` | `bg-fill` |
+   | `text-foreground`, `text-card-foreground`, `text-accent-foreground` | `text-ink` |
+   | `text-muted-foreground` | `text-ink-muted` |
+   | `border-border`, hoặc chỉ `border` | `border-line`, hoặc `border border-line` |
+   | `border-input` | `border-line-strong` |
+   | `text-primary-foreground` | `text-on-primary` |
+   | `text-destructive` | `text-danger` |
+   | `ring-ring` | `ring-focus` |
+
+   `bg-primary` và `text-primary` giữ nguyên tên. Để ý `bg-accent`: class này vẫn còn, nhưng giờ là màu vàng.
+
+4. Mở từng trang ở cả giao diện sáng và tối, rồi đi qua một lượt bằng bàn phím.
+
+</Steps>

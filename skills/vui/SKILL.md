@@ -7,7 +7,7 @@ description: Design and build interfaces with Vietnam UI (vui), the HomieLab des
 
 Vietnam UI is a design system from Vietnamese nature, culture, architecture and symbols. Code name and slug: `vui`. Display name: **Vietnam UI**. Two themes from one set of tokens: **Men ngọc** (light, celadon) and **Sơn mài** (dark, black lacquer).
 
-Read this file before designing or writing UI with it. For exact token values read `references/tokens.md`; for component markup read `references/components.md`; for whole screens (sign in, account settings, a list, paying by bank transfer, a delivery address, an invoice) start from `references/blocks.md`; for the naming rules every component follows (classes, `data-*` variants, states, tones, focus, React props) read `references/conventions.md`.
+Read this file before designing or writing UI with it. For exact token values read `references/tokens.md`; for component markup read `references/components.md`; for whole screens (sign in, account settings, a list, paying by bank transfer, a delivery address, an invoice) start from `references/blocks.md`; for an admin app, console or back office read `references/admin.md`; for the naming rules every component follows (classes, `data-*` variants, states, tones, focus, React props) read `references/conventions.md`.
 
 Need one component only? Its page has the markup, the React version and the props: `https://vui.homielab.com/en/components/<name>.md` (`button`, `date-picker`…). All pages: https://vui.homielab.com/llms.txt.
 
@@ -17,6 +17,7 @@ Need one component only? Its page has the markup, the React version and the prop
 2. Pick one way in, then set it up as in section 1:
    - React 19 with Tailwind v4, or a new React app: components from `@homielab/vui-react`, or from the `@vui` registry to edit their source.
    - An app already on shadcn/ui: `shadcn.css` recolours it at once; then swap in `@vui` components where their shape matters.
+   - An admin app, new or on shadcn/ui: `@homielab/vui-admin` brings the frame, sign-in and tables (`references/admin.md`).
    - Vue, Svelte, Astro, plain HTML, older React: the CSS and the `vui-*` classes (https://vui.homielab.com/en/frameworks.md).
    - Native apps: the tokens (https://vui.homielab.com/en/native.md).
 3. Add the fonts and the theme script, so both themes work before any screen changes.
@@ -49,6 +50,7 @@ Check what the project already has before adding anything.
   ```
 
   Their built-in words are Vietnamese; for an English app wrap it in `<VuiProvider locale='en'>` (from `@homielab/vui-react`, or `@/lib/locale` with the registry).
+- Admin app: `npm install @homielab/vui-admin @homielab/vui-react @homielab/vui`, or copy the starter with `bunx degit homielab/vui/examples/admin my-app`; see `references/admin.md`.
 - Existing shadcn/ui app: import `@homielab/vui/tokens.css` and `@homielab/vui/shadcn.css` in `app/globals.css` in place of shadcn's `:root` / `.dark` colour blocks (keep `@theme inline`); `.dark` switches to Sơn mài and OS dark alone is ignored.
 - Components (88), by job; pick the plainest that fits:
   - Basics: Button, Icon (more than 500 interface icons named as in Lucide, `SearchIcon`, `Trash2Icon` from `@vui/icon`, or from the package `@homielab/vui-icons` in an app without vui; use them instead of another icon set), Swap (one button, two faces, `aria-pressed`; the name never changes), Tag (words), Badge (counts/dots), Card, Hover3D (a card that tilts toward the pointer with a gold glint; flat on touch and reduced motion), Stack (things laid one over the next, first on top), ScrollArea (thin token scrollbars, focusable only when overflowing), Resizable (panes with a draggable and keyboard-movable handle), Divider, Avatar (initial of the *given* name, the last word), Kbd, TextRotate (cycles words, pauses on focus/hover or with a stop button), Mockup (a browser, window, phone or code frame around real content; the bar is `aria-hidden`), ThemeToggle (switches light and dark; bronze-drum variant included).

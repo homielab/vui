@@ -41,6 +41,8 @@ Khi muốn thay dần từng phần bằng component của Vietnam UI, cài từ
 npx shadcn add @vui/button @vui/seal @vui/lotus @vui/theme-toggle
 ```
 
+Với trang quản trị, xem [Chuyển từ shadcn/ui sang Vietnam UI Admin](/admin-shadcn/): bảng đối chiếu từng component và thứ tự làm.
+
 ## Chế độ tối
 
 Cầu nối chuyển sang Sơn mài khi phần tử gốc có class `.dark` (ví dụ `next-themes` với `attribute="class"`) hoặc thuộc tính `data-theme="dark"`. Chỉ bật chế độ tối của hệ điều hành sẽ không tự đổi màu ứng dụng shadcn: không có `.dark` hay `data-theme`, ứng dụng vẫn giữ nền sáng Men ngọc. Class `.dark` phải nằm trên `<html>` (mặc định của shadcn): đặt trên một phần tử con thì không đổi màu.

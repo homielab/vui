@@ -76,6 +76,14 @@ import { Button, Seal } from '@homielab/vui-react'
 
 To own and edit their source, copy them from the registry instead: `npx shadcn add @vui/button @vui/seal` ([which to choose](https://vui.homielab.com/en/react/)).
 
+For an admin app, add `@homielab/vui-admin`: the menu, sign-in, tables with search and filters, and error pages, built from the same components:
+
+```sh
+npm install @homielab/vui-admin @homielab/vui-react @homielab/vui
+```
+
+See the [guide](https://vui.homielab.com/en/admin/), the [starter project](examples/admin) and how to [move from shadcn/ui](https://vui.homielab.com/en/admin-shadcn/).
+
 With an existing shadcn/ui app, import `@homielab/vui/tokens.css` and `@homielab/vui/shadcn.css` to apply the Men ngọc and Sơn mài palettes without replacing components ([guide](https://vui.homielab.com/en/shadcn/)).
 
 The lunar calendar, đồng in words, Vietnamese names, phone / CCCD numbers, VietQR and addresses work without React: `import { toLunar } from '@homielab/vui/lunar'` (also `/vi`, `/vnd`, `/vn-id`, `/vietqr`, `/vn-address`; [guide](https://vui.homielab.com/en/getting-started/#utilities-without-react)).
