@@ -4,6 +4,8 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
+## 0.16.1 - 2026-12-30
+
 ### Fixed
 
 - Drawer: the buttons in `.vui-drawer-actions` (`DrawerActions`) stay in view at the bottom while long content scrolls behind them, with a hairline above. A field reached with Tab is never hidden behind them. In very short windows they scroll with the content.
