@@ -4,6 +4,8 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
+## 0.14.0 - 2026-12-29
+
 ### Changed
 
 - Interface text uses [Vietnam UI Sans](https://github.com/homielab/vietnam-ui-fonts), our own font based on Be Vietnam Pro: digits line up in prices, calendars and tables. Install `@homielab/vietnam-ui-sans`; without it, Be Vietnam Pro shows as before.

@@ -1841,7 +1841,7 @@
       "title": "VUI helpers",
       "description": "cx() and the theme helpers: THEME_INIT_SCRIPT, getTheme, setTheme.",
       "dependencies": [
-        "@homielab/vui@^0.13.0"
+        "@homielab/vui@^0.14.0"
       ],
       "files": [
         {
