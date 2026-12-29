@@ -907,7 +907,7 @@
       "name": "icon",
       "type": "registry:ui",
       "title": "Interface icons",
-      "description": "More than 400 line icons for buttons, menus and navigation, named as in Lucide: one component per icon, one stroke width, in the text colour.",
+      "description": "More than 500 line icons for buttons, menus and navigation, named as in Lucide: one component per icon, one stroke width, in the text colour.",
       "files": [
         {
           "path": "registry/vui/ui/icon.tsx",

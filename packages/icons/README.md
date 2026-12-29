@@ -1,6 +1,6 @@
 # @homielab/vui-icons
 
-More than 400 line icons from [Vietnam UI](https://vui.homielab.com/en/), for React and as SVG files: for interfaces, and of Vietnamese life, which other sets do not have, such as the conical hat, a bowl of phở and the One Pillar Pagoda. One stroke, the colour of the text, no CSS to load. The rest of Vietnam UI is not needed.
+More than 500 line icons from [Vietnam UI](https://vui.homielab.com/en/), for React and as SVG files: for interfaces, and of Vietnamese life, which other sets do not have, such as the conical hat, a bowl of phở and the One Pillar Pagoda. One stroke, the colour of the text, no CSS to load. The rest of Vietnam UI is not needed.
 
 Browse and search: [interface icons](https://vui.homielab.com/en/components/icon/), [Vietnamese life icons](https://vui.homielab.com/en/components/vn-icon/)
 
