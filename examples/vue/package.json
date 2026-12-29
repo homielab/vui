@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "@fontsource-variable/alegreya": "^5.3.1",
-    "@fontsource/be-vietnam-pro": "^5.3.1",
+    "@homielab/vietnam-ui-sans": "^1.0.1",
     "@homielab/vui": "^0.13.0",
     "vue": "^3.5.48"
   },

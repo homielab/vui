@@ -52,7 +52,7 @@ export const CARD_WIDTH = 1080
 export const CARD_HEIGHT = 1350
 export const CARD_FONTS: Record<CardFont, { weight: number; family: string }> = {
   display: { weight: 700, family: "Alegreya, 'Alegreya Fallback', Georgia, serif" },
-  body: { weight: 600, family: "'Be Vietnam Pro', system-ui, sans-serif" }
+  body: { weight: 600, family: "'Vietnam UI Sans', 'Be Vietnam Pro', system-ui, sans-serif" }
 }
 
 /** Width of a text at a size, in card units. */

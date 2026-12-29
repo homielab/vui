@@ -29,7 +29,7 @@ Phần lớn các bộ thiết kế có thể là của bất kỳ nước nào.
 - **Hai chế độ, một bộ token.** _Men ngọc_ (sáng) lấy màu men gốm thời Lý; _Sơn mài_ (tối) lấy đen sơn then, đỏ son và vàng thếp. Đổi cả giao diện bằng một thuộc tính.
 - **Dấu ấn riêng.** Hoa sen nhìn từ trên là điểm nhấn, con triện đỏ son là dấu lặp lại, đường chỉ vàng khung tiêu đề, mười một họa tiết truyền thống mang ý nghĩa.
 - **Dễ đọc mặc định.** Mọi cặp chữ và nền đạt WCAG 2.2 AA ở cả hai chế độ, đỏ thương hiệu và đỏ báo lỗi vẫn phân biệt được với người mù màu, hỗ trợ tương phản cao và giảm chuyển động. Tất cả được kiểm tra tự động.
-- **Làm cho tiếng Việt.** Be Vietnam Pro và Alegreya hiển thị dấu chồng (Ặ, Ễ, Ở) gọn gàng; khoảng cách dòng đủ chỗ cho dấu.
+- **Làm cho tiếng Việt.** Vietnam UI Sans và Alegreya hiển thị dấu chồng (Ặ, Ễ, Ở) gọn gàng; khoảng cách dòng đủ chỗ cho dấu.
 - **Dùng ở mọi nơi.** CSS thuần, Tailwind CSS v4, React qua registry shadcn, token chuẩn W3C DTCG cho app native, theme VS Code, Zed và terminal, skill cho trợ lý AI.
 
 ## Bắt đầu nhanh
@@ -143,7 +143,7 @@ Mọi người tham gia theo [Quy tắc ứng xử](CODE_OF_CONDUCT.md).
 
 ## Ghi nhận
 
-Hoa sen được vẽ bằng hình học đơn giản. Họa tiết là hình vẽ mới, phỏng theo hoa văn truyền thống Việt Nam. Font: [Be Vietnam Pro](https://fonts.google.com/specimen/Be+Vietnam+Pro) và [Alegreya](https://fonts.google.com/specimen/Alegreya), giấy phép SIL Open Font License.
+Hoa sen được vẽ bằng hình học đơn giản. Họa tiết là hình vẽ mới, phỏng theo hoa văn truyền thống Việt Nam. Font: [Vietnam UI Sans](https://github.com/homielab/vietnam-ui-fonts) (phát triển từ [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro)) và [Alegreya](https://fonts.google.com/specimen/Alegreya), giấy phép SIL Open Font License.
 
 ## Giấy phép
 

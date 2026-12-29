@@ -101,7 +101,7 @@ In CSS every token is `--<name>`, for example `var(--vui-color-bg-canvas)`.
 | `vui-radius-pill` | `999px` |
 | `vui-radius-seal` | `3px` |
 | `vui-font-family-display` | `Alegreya, 'Alegreya Variable', 'Noto Serif', Georgia, serif` |
-| `vui-font-family-sans` | `'Be Vietnam Pro', system-ui, sans-serif` |
+| `vui-font-family-sans` | `'Vietnam UI Sans', 'Be Vietnam Pro', system-ui, sans-serif` |
 | `vui-font-family-mono` | `'JetBrains Mono', ui-monospace, monospace` |
 | `vui-font-weight-regular` | `400` |
 | `vui-font-weight-medium` | `500` |

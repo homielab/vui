@@ -42,17 +42,17 @@ Switch with `document.documentElement.dataset.theme = 'dark'` and save `localSto
 ## Next.js (App Router)
 
 ```tsx title="app/layout.tsx"
-import { Alegreya, Be_Vietnam_Pro } from 'next/font/google'
+import { Alegreya } from 'next/font/google'
 
 import { THEME_INIT_SCRIPT } from '@/lib/vui'
+import '@homielab/vietnam-ui-sans/index.css'
 import './globals.css'
 
-const sans = Be_Vietnam_Pro({ subsets: ['latin', 'vietnamese'], weight: ['400', '600'], variable: '--font-sans-vn' })
 const display = Alegreya({ subsets: ['latin', 'vietnamese'], variable: '--font-display-vn' })
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang='vi' className={`${sans.variable} ${display.variable}`} suppressHydrationWarning>
+    <html lang='vi' className={display.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
@@ -70,7 +70,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 @import '@homielab/vui/tailwind.css';
 
 :root {
-  --vui-font-family-sans: var(--font-sans-vn), system-ui, sans-serif;
   --vui-font-family-display: var(--font-display-vn), Georgia, serif;
 }
 ```

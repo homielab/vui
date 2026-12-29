@@ -68,10 +68,7 @@ export default defineConfig({
       // The releases feed (src/pages/changelog.xml.ts); preload the fonts the first screen needs (see scripts/fonts.mjs)
       head: [
         { tag: 'link', attrs: { rel: 'alternate', type: 'application/rss+xml', title: 'Vietnam UI releases', href: '/changelog.xml' } },
-        { tag: 'link', attrs: { rel: 'preload', href: '/fonts/be-vietnam-pro-latin-400-normal.woff2', as: 'font', type: 'font/woff2', crossorigin: '' } },
-        { tag: 'link', attrs: { rel: 'preload', href: '/fonts/be-vietnam-pro-vietnamese-400-normal.woff2', as: 'font', type: 'font/woff2', crossorigin: '' } },
-        { tag: 'link', attrs: { rel: 'preload', href: '/fonts/be-vietnam-pro-latin-600-normal.woff2', as: 'font', type: 'font/woff2', crossorigin: '' } },
-        { tag: 'link', attrs: { rel: 'preload', href: '/fonts/be-vietnam-pro-vietnamese-600-normal.woff2', as: 'font', type: 'font/woff2', crossorigin: '' } },
+        { tag: 'link', attrs: { rel: 'preload', href: '/fonts/vietnam-ui-sans.woff2', as: 'font', type: 'font/woff2', crossorigin: '' } },
         { tag: 'link', attrs: { rel: 'preload', href: '/fonts/alegreya-latin-700-normal.woff2', as: 'font', type: 'font/woff2', crossorigin: '' } },
         { tag: 'link', attrs: { rel: 'preload', href: '/fonts/alegreya-vietnamese-700-normal.woff2', as: 'font', type: 'font/woff2', crossorigin: '' } },
       ],

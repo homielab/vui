@@ -18,7 +18,6 @@ await mkdir(out, { recursive: true })
 // file for the letters (đ, ư, ơ) it shares with vietnamese.
 const SUBSETS = ['vietnamese', 'latin']
 const SOURCES = [
-  { pkg: '@fontsource/be-vietnam-pro', css: ['400.css', '600.css'] },
   { pkg: '@fontsource/alegreya', css: ['400.css', '700.css'] },
   { pkg: '@fontsource/jetbrains-mono', css: ['400.css'] }
 ]
@@ -37,12 +36,26 @@ for (const { pkg, css: files } of SOURCES) {
   }
 }
 
+// Vietnam UI Sans is one variable file per slope, with every letter.
+for (const [slope, style] of [['', 'normal'], ['-italic', 'italic']]) {
+  const file = `vietnam-ui-sans${slope}.woff2`
+  await copyFile(require.resolve(`@homielab/vietnam-ui-sans/files/${file}`), path.join(out, file))
+  css += `@font-face {
+  font-family: 'Vietnam UI Sans';
+  font-style: ${style};
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(/fonts/${file}) format('woff2');
+}
+`
+}
+
 // Fallback faces sized to the real fonts (measured with fontTools against
 // Liberation Sans, Gelasio and Liberation Mono, the metric twins of Arial,
 // Georgia and Courier New), so the swap does not move the text.
 css += `
 @font-face {
-  font-family: 'Be Vietnam Pro Fallback';
+  font-family: 'Vietnam UI Sans Fallback';
   src: local('Arial'), local('Helvetica'), local('Liberation Sans');
   size-adjust: 108.98%;
   ascent-override: 91.76%;
@@ -66,7 +79,7 @@ css += `
   line-gap-override: 0%;
 }
 :root:root {
-  --vui-font-family-sans: 'Be Vietnam Pro', 'Be Vietnam Pro Fallback', system-ui, sans-serif;
+  --vui-font-family-sans: 'Vietnam UI Sans', 'Vietnam UI Sans Fallback', system-ui, sans-serif;
   --vui-font-family-display: Alegreya, 'Alegreya Fallback', Georgia, serif;
   --vui-font-family-mono: 'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, monospace;
 }

@@ -27,8 +27,7 @@ const fontFace = (family, pkg, file, weight, style = 'normal') =>
     })
     .join('')
 const fonts =
-  fontFace('ui', 'be-vietnam-pro', '400-normal', 400) +
-  fontFace('ui', 'be-vietnam-pro', '500-normal', 500) +
+  `@font-face{font-family:ui;font-weight:100 900;src:url(data:font/woff2;base64,${readFileSync(path.join(root, 'site/node_modules/@homielab/vietnam-ui-sans/fonts/web/files/vietnam-ui-sans.woff2')).toString('base64')}) format('woff2')}` +
   fontFace('code', 'jetbrains-mono', '400-normal', 400) +
   fontFace('code', 'jetbrains-mono', '400-italic', 400, 'italic')
 

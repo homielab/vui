@@ -85,16 +85,15 @@ Each file imports what it needs (`dialog.css` brings `button.css`; files startin
 Vietnam UI names its fonts but does not download them, so it works offline and in extensions.
 
 ```sh
-npm install @fontsource/be-vietnam-pro @fontsource-variable/alegreya
+npm install @homielab/vietnam-ui-sans @fontsource-variable/alegreya
 ```
 
 ```js
-import '@fontsource/be-vietnam-pro/400.css'
-import '@fontsource/be-vietnam-pro/600.css'
+import '@homielab/vietnam-ui-sans/index.css'
 import '@fontsource-variable/alegreya'
 ```
 
-In Next.js use `next/font/google`: see [Light and dark](/en/theming/#nextjs-app-router).
+A project that already loads Be Vietnam Pro needs no change: it is next in the font stack. In Next.js take Alegreya from `next/font/google`: see [Light and dark](/en/theming/#nextjs-app-router).
 
 ## Light and dark
 

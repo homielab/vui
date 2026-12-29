@@ -15,14 +15,14 @@ import { lotusSvg } from '../../src/lotus/lotus.mjs'
 const require = createRequire(import.meta.url)
 const color = (name) => tokens.themes.light[`vui-color-${name}`]
 
-// Each face is two files: the Vietnamese subset holds the marked letters, latin the rest.
+// Alegreya is two files: the Vietnamese subset holds the marked letters, latin the rest.
 const face = (pkg, name) =>
   ['vietnamese', 'latin'].map((subset) =>
     create(readFileSync(path.join(path.dirname(require.resolve(`${pkg}/package.json`)), 'files', `${name.replace('*', subset)}.woff2`)))
   )
 const FACES = {
   display: face('@fontsource/alegreya', 'alegreya-*-700-normal'),
-  body: face('@fontsource/be-vietnam-pro', 'be-vietnam-pro-*-400-normal')
+  body: [create(readFileSync(require.resolve('@homielab/vietnam-ui-sans/files/vietnam-ui-sans.woff2')))]
 }
 
 const glyphs = (fonts, text) =>

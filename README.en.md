@@ -29,7 +29,7 @@ Most design systems could belong to any country. Vietnam UI starts from Vietname
 - **Two themes, one set of tokens.** _Men ngọc_ (light) takes the grey-green glaze of Lý dynasty celadon; _Sơn mài_ (dark) takes black lacquer, cinnabar and gold leaf. Everything switches with one attribute.
 - **A signature of its own.** A lotus seen from above is the bold element, the cinnabar seal (con triện) the repeated mark, gold inlay rules frame the headings, and eleven traditional motifs carry meaning.
 - **Accessible by default.** Every text and background pair meets WCAG 2.2 AA in both themes, brand red and danger stay apart under colour blindness, and high contrast and reduced motion are respected. All checked in CI.
-- **Made for Vietnamese.** Be Vietnam Pro and Alegreya render stacked marks (Ặ, Ễ, Ở) cleanly; line heights leave them room.
+- **Made for Vietnamese.** Vietnam UI Sans and Alegreya render stacked marks (Ặ, Ễ, Ở) cleanly; line heights leave them room.
 - **Use it anywhere.** Plain CSS, Tailwind CSS v4, React through a shadcn registry, tokens for SwiftUI, Android, React Native and Figma, VS Code, Zed and terminal themes, and a skill for AI assistants.
 
 ## Quick start
@@ -143,7 +143,7 @@ Everyone takes part under the [Code of conduct](CODE_OF_CONDUCT.md).
 
 ## Credits
 
-The lotus is drawn from simple geometry. The motifs are original drawings after traditional Vietnamese patterns. Typefaces: [Be Vietnam Pro](https://fonts.google.com/specimen/Be+Vietnam+Pro) and [Alegreya](https://fonts.google.com/specimen/Alegreya), under the SIL Open Font License.
+The lotus is drawn from simple geometry. The motifs are original drawings after traditional Vietnamese patterns. Typefaces: [Vietnam UI Sans](https://github.com/homielab/vietnam-ui-fonts) (based on [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro)) and [Alegreya](https://fonts.google.com/specimen/Alegreya), under the SIL Open Font License.
 
 ## License
 

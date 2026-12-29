@@ -1264,6 +1264,7 @@
       },
       "sans": {
         "$value": [
+          "Vietnam UI Sans",
           "Be Vietnam Pro",
           "system-ui",
           "sans-serif"
