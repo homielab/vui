@@ -4,6 +4,10 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
+### Fixed
+
+- The theme builder gives an accent of your own a soft tint that stands out from cards in the dark theme, like the default one.
+
 ## 0.13.0 - 2026-12-29
 
 ### Added

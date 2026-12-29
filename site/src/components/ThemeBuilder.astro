@@ -201,10 +201,11 @@ const radios = (name: string, items: [string, string][], checked: string, chips 
   const DEFAULTS: State = { primary: 'son', accent: 'vang', mai: '1', size: '15', view: 'both' }
   const THEMES: Theme[] = ['light', 'dark']
   // Steps to try for each role, darkest-enough first in light and lightest-enough first in dark;
-  // hover is one step further, on-colour and soft tint sit at the ends of the scale.
-  const PLAN: Record<Role, Record<Theme, { tries: number[]; hover: number; on: number; soft: number }>> = {
-    primary: { light: { tries: [600, 700, 800], hover: 100, on: 50, soft: 100 }, dark: { tries: [400, 300, 200], hover: -100, on: 950, soft: 900 } },
-    accent: { light: { tries: [700, 800], hover: 100, on: 50, soft: 100 }, dark: { tries: [300, 200], hover: -100, on: 950, soft: 900 } }
+  // hover is one step further, the on-colour sits at the end of the scale. The soft tint is the
+  // first of its steps that shows on a card.
+  const PLAN: Record<Role, Record<Theme, { tries: number[]; hover: number; on: number; soft: number[] }>> = {
+    primary: { light: { tries: [600, 700, 800], hover: 100, on: 50, soft: [100] }, dark: { tries: [400, 300, 200], hover: -100, on: 950, soft: [900] } },
+    accent: { light: { tries: [700, 800], hover: 100, on: 50, soft: [100] }, dark: { tries: [300, 200], hover: -100, on: 950, soft: [800, 700] } }
   }
   const SHIPPED: Record<Role, string> = { primary: 'son', accent: 'vang' }
 
@@ -231,8 +232,9 @@ const radios = (name: string, items: [string, string][], checked: string, chips 
       const p = PLAN[r][theme]
       const H = data.hex[hue]
       const B = data.base[theme]
+      const soft = p.soft.find((step) => contrast(H[step], B['bg-raised']) >= 1.25) ?? p.soft[0]
       const ok = (d: number) => {
-        const [D, Hv, On, Soft] = [d, d + p.hover, p.on, p.soft].map((s) => H[s])
+        const [D, Hv, On, Soft] = [d, d + p.hover, p.on, soft].map((s) => H[s])
         if (!D || !Hv) return false
         return (
           ['bg-canvas', 'bg-raised', 'bg-sunken', 'bg-fill'].every((bg) => contrast(D, B[bg]) >= 4.5) &&
@@ -241,7 +243,7 @@ const radios = (name: string, items: [string, string][], checked: string, chips 
         )
       }
       const d = p.tries.find(ok) ?? p.tries[p.tries.length - 1]
-      return { default: `${hue}-${d}`, hover: `${hue}-${d + p.hover}`, on: `${hue}-${p.on}`, soft: `${hue}-${p.soft}` }
+      return { default: `${hue}-${d}`, hover: `${hue}-${d + p.hover}`, on: `${hue}-${p.on}`, soft: `${hue}-${soft}` }
     }
 
     const stepHex = (ref: string) => {
