@@ -1,15 +1,31 @@
 ---
-// Landing hero: one lotus on two materials. The page's own theme lies under the
-// text, the other one starts at the seal, and dragging the seal moves the line.
+// Landing hero: a village on the last day of the lunar year. The page's own theme lies under the
+// text and the other one starts at the seal: day is Men ngọc, the night of Tết is Sơn mài. Dragging
+// the seal past the calendar tears its sheet off, and tearing the sheet sends the line across.
+import { holidays } from '../../../registry/vui/lib/lunar'
+import { lichBlocMarkup } from '../lich-bloc-example'
 import AgentPrompt from './AgentPrompt.astro'
-import LotusSvg from './LotusSvg.astro'
+import VillageScene from './VillageScene.astro'
 
 const { data } = Astro.locals.starlightRoute.entry
 const { title = data.title, tagline, actions = [] } = data.hero ?? {}
 const isEn = Astro.currentLocale === 'en'
+const lang = isEn ? 'en' : 'vi'
 const words = title.split(' ')
 // The showcase opens with its own scene (Showcase.astro)
 const isHome = !/(^|\/)showcase$/.test(Astro.locals.starlightRoute.entry.id)
+
+// The next Tết after the day the docs are built, and the day before it
+const now = new Date()
+const tetOf = (year: number) => {
+  const { year: y, month, day } = holidays(year).find((h) => h.name.startsWith('Tết Nguyên đán'))!.date
+  return new Date(Date.UTC(y, month - 1, day))
+}
+const tet = tetOf(now.getFullYear()) > now ? tetOf(now.getFullYear()) : tetOf(now.getFullYear() + 1)
+const sheet = (date: Date) => lichBlocMarkup(date.toISOString().slice(0, 10), lang)
+const t = isEn
+  ? { tear: 'Tear off today', back: 'Put the sheet back', range: 'Move from the last day of the year to the night of Tết' }
+  : { tear: 'Xé tờ hôm nay', back: 'Dán tờ lịch lại', range: 'Kéo từ ngày cuối năm sang đêm giao thừa' }
 ---
 
 {/* Before anything paints: scenes further down may wait for their turn (see HomeMotion) */}
@@ -18,37 +34,28 @@ const isHome = !/(^|\/)showcase$/.test(Astro.locals.starlightRoute.entry.id)
 </script>
 {isHome && <section class='vui-hero not-content'>
   <div class='vui-hero-stage'>
-    {
-      (['light', 'dark'] as const).map((theme) => (
-        <div class='vui-hero-half' data-theme={theme} aria-hidden='true'>
-          <div class='vui-hero-lotus'>
-            <LotusSvg />
-          </div>
-          <span class='vui-hero-name'>{theme === 'light' ? 'Men Ngọc' : 'Sơn Mài'}</span>
-        </div>
-      ))
-    }
+    <VillageScene />
     <div class='vui-hero-line' aria-hidden='true'></div>
-    <div class='vui-hero-petals' aria-hidden='true'>
-      {Array.from({ length: 9 }, (_, i) => <i style={`--i:${i};--x:${(i * 37 + 11) % 100}%;--drift:${((i * 53) % 13) - 6}rem;--spin:${200 + ((i * 97) % 300)}deg`} />)}
-    </div>
-    <input
-      class='vui-hero-range'
-      type='range'
-      min='0'
-      max='100'
-      value='50'
-      aria-label={isEn ? 'Move the line between the Men Ngọc and Sơn Mài themes' : 'Kéo đường chia giữa hai theme Men Ngọc và Sơn Mài'}
-    />
+    <input class='vui-hero-range' type='range' min='0' max='100' value='50' aria-label={t.range} />
     <span class='vui-hero-handle' aria-hidden='true'>
       <span class='vui-seal' data-size='lg'><span><span>Việt</span><span>Nam</span></span></span>
     </span>
+    <div class='vui-hero-bloc'>
+      {/* Paper stays white at night. The sheet under it is there to see once the top one is gone. */}
+      <div class='sheets' data-theme='light'>
+        <div class='under' aria-hidden='true' set:html={sheet(tet)} />
+        <div class='top' set:html={sheet(new Date(tet.getTime() - 864e5))} />
+      </div>
+      <button class='vui-btn' data-variant='secondary' data-size='sm' type='button' data-tear={t.tear} data-back={t.back} hidden>{t.tear}</button>
+    </div>
   </div>
   <div class='vui-hero-text'>
     <h1 id='_top'>
       {words.map((word, i) => <><span class='word' style={`--i:${i}`}>{word}</span>{' '}</>)}
     </h1>
     {tagline && <p class='vui-hero-tagline' set:html={tagline} />}
+    {/* Filled in by the script, from the reader's own date */}
+    <p class='vui-hero-today' data-lang={lang}></p>
     {
       actions.length > 0 && (
         <div class='vui-hero-actions'>
@@ -67,24 +74,52 @@ const isHome = !/(^|\/)showcase$/.test(Astro.locals.starlightRoute.entry.id)
 </section>}
 
 <script>
+  import { lunarToday } from '../lunar-today'
+
+  const root = document.documentElement
   for (const hero of document.querySelectorAll<HTMLElement>('.vui-hero')) {
     const range = hero.querySelector<HTMLInputElement>('.vui-hero-range')!
-    range.addEventListener('input', () => {
-      hero.style.animation = 'none'
-      hero.style.setProperty('--at', String(range.valueAsNumber / 100))
-    })
-    // The flower turns as the page scrolls
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const turn = () => {
-        if (scrollY < innerHeight * 1.2) hero.style.setProperty('--turn', `${(scrollY * 0.06).toFixed(2)}deg`)
-      }
-      addEventListener('scroll', () => requestAnimationFrame(turn), { passive: true })
+    const button = hero.querySelector<HTMLButtonElement>('.vui-hero-bloc button')!
+    const top = hero.querySelector('.top')!
+    const under = hero.querySelector('.under')!
+    const isDark = () => root.dataset.theme === 'dark'
+    // Where the line rests (as in the CSS): by the edge that leaves the calendar in daylight
+    const rest = () => (isDark() ? 0.04 : 0.84)
+
+    const show = (at: number) => {
+      const torn = isDark() ? at > 0.5 : at < 0.5
+      range.value = String(at * 100)
+      hero.toggleAttribute('data-torn', torn)
+      top.toggleAttribute('inert', torn)
+      top.setAttribute('aria-hidden', String(torn))
+      under.setAttribute('aria-hidden', String(!torn))
+      button.textContent = (torn ? button.dataset.back : button.dataset.tear)!
     }
+    const move = (at: number, glide: boolean) => {
+      hero.style.animation = 'none'
+      hero.toggleAttribute('data-glide', glide)
+      hero.style.setProperty('--at', String(at))
+      show(at)
+    }
+
+    range.addEventListener('input', () => move(range.valueAsNumber / 100, false))
+    button.addEventListener('click', () => move(hero.hasAttribute('data-torn') ? rest() : isDark() ? 0.96 : 0.06, true))
+    new MutationObserver(() => {
+      hero.removeAttribute('data-glide')
+      hero.style.removeProperty('--at')
+      show(rest())
+    }).observe(root, { attributeFilter: ['data-theme'] })
+    show(rest())
+    button.hidden = false
+
+    const today = hero.querySelector<HTMLElement>('.vui-hero-today')!
+    const now = new Date()
+    today.textContent = lunarToday({ year: now.getFullYear(), month: now.getMonth() + 1, day: now.getDate() }, today.dataset.lang === 'en' ? 'en' : 'vi')
   }
 </script>
 
 <style is:global>
-  /* Registered, so the opening can animate it */
+  /* Registered, so the opening and the tear can animate it */
   @property --at {
     syntax: '<number>';
     inherits: true;
@@ -94,45 +129,44 @@ const isHome = !/(^|\/)showcase$/.test(Astro.locals.starlightRoute.entry.id)
 
 <style>
   .vui-hero {
-    /* --zone: where the seal can go, from this x to the right edge */
+    /* --zone: where the seal can go, from this x to the right edge. --centre: the calendar */
     --zone: 47%;
+    --centre: 73.5%;
     --thumb: 4.5rem;
     --slant: 4.5rem;
-    --lotus: min(43vw, 42rem);
+    --at: 0.84;
     --line: calc(var(--zone) + var(--thumb) / 2 + var(--at) * (100% - var(--zone) - var(--thumb)));
     position: relative;
     display: flex;
     align-items: center;
     inline-size: 100vw;
-    min-block-size: clamp(36rem, calc(100svh - 7rem), 50rem);
+    min-block-size: clamp(42rem, calc(100svh - 7rem), 54rem);
     /* Up against the header: Starlight pads its content by 1.5rem */
     margin: -1.5rem calc(50% - 50vw) 0;
-    /* The one moment of motion: the second material is uncovered once, on load */
+    /* On load the other half comes in from its edge, once */
     animation: vui-hero-open 1.5s cubic-bezier(0.3, 0, 0.1, 1);
+  }
+  :global(:root[data-theme='dark']) .vui-hero {
+    --at: 0.04;
+    animation-name: vui-hero-open-dark;
+  }
+  .vui-hero[data-glide] {
+    transition: --at 1.4s cubic-bezier(0.45, 0, 0.15, 1);
   }
   @keyframes vui-hero-open {
     from {
       --at: 1.3;
     }
   }
-  .vui-hero-stage,
-  .vui-hero-half {
+  @keyframes vui-hero-open-dark {
+    from {
+      --at: 1;
+    }
+  }
+  .vui-hero-stage {
     position: absolute;
     inset: 0;
     overflow: clip;
-  }
-  .vui-hero-half {
-    background: var(--vui-color-bg-canvas);
-    color: var(--vui-color-text-default);
-  }
-  .vui-hero-half[data-theme='light'] {
-    background: var(--vui-color-bg-raised);
-  }
-  /* The page's own theme is whole and underneath; the other lies on top, cut at the line */
-  :global(:root[data-theme='light']) .vui-hero-half[data-theme='dark'],
-  :global(:root[data-theme='dark']) .vui-hero-half[data-theme='light'] {
-    z-index: 1;
-    clip-path: polygon(calc(var(--line) + var(--slant)) 0, 100% 0, 100% 100%, calc(var(--line) - var(--slant)) 100%);
   }
   .vui-hero-line {
     position: absolute;
@@ -146,38 +180,44 @@ const isHome = !/(^|\/)showcase$/.test(Astro.locals.starlightRoute.entry.id)
       calc(var(--line) - var(--slant) - 1.5px) 100%
     );
   }
-  .vui-hero-lotus {
+  .vui-hero-bloc {
     position: absolute;
-    top: 47%;
-    /* Centred on the middle of the zone */
-    left: calc(var(--zone) + (100% - var(--zone)) / 2);
-    inline-size: var(--lotus);
-    translate: -50% -50%;
+    inset-block-start: clamp(2rem, 6%, 3.5rem);
+    left: var(--centre);
+    z-index: 5;
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    translate: -50% 0;
+    /* The line can be dragged from behind the calendar too */
+    pointer-events: none;
   }
-  .vui-hero-lotus :global(.vui-lotus) {
-    inline-size: 100%;
-    /* Dragging the line and scrolling both turn the flower */
-    rotate: calc((var(--at) - 0.5) * 60deg + var(--turn, 0deg));
+  .vui-hero-bloc button {
+    pointer-events: auto;
   }
-  /* It opens ring by ring, from the pod outwards */
-  .vui-hero-lotus :global(.vui-lotus > *) {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: vui-hero-ring 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s both;
+  .sheets {
+    display: grid;
+    inline-size: 15rem;
+    background: none;
   }
-  .vui-hero-lotus :global(.vui-lotus > :nth-child(-n + 9)) {
-    animation-delay: 0.25s;
+  .sheets > * {
+    grid-area: 1 / 1;
   }
-  .vui-hero-lotus :global(.vui-lotus > :nth-child(-n + 6)) {
-    animation-delay: 0.4s;
+  .top {
+    transform-origin: 50% 0;
   }
-  .vui-hero-lotus :global(.vui-lotus > :nth-child(-n + 3)) {
-    animation-delay: 0.55s;
+  .vui-hero[data-torn] .top {
+    visibility: hidden;
+    transform: translate(-32vw, 80vh) rotate(-75deg);
   }
-  @keyframes vui-hero-ring {
-    from {
-      transform: scale(0.15) rotate(-60deg);
-      opacity: 0;
+  @media (prefers-reduced-motion: no-preference) {
+    .top {
+      transition:
+        transform 1.1s cubic-bezier(0.5, 0, 0.7, 0.6),
+        visibility 0s;
+    }
+    .vui-hero[data-torn] .top {
+      transition-delay: 0s, 1.1s;
     }
   }
   .word {
@@ -185,6 +225,7 @@ const isHome = !/(^|\/)showcase$/.test(Astro.locals.starlightRoute.entry.id)
     animation: vui-hero-word 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 70ms) both;
   }
   .vui-hero-tagline,
+  .vui-hero-today,
   .vui-hero-actions,
   .vui-hero-prompt {
     animation: vui-hero-word 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.45s both;
@@ -209,62 +250,6 @@ const isHome = !/(^|\/)showcase$/.test(Astro.locals.starlightRoute.entry.id)
       opacity: 0;
     }
   }
-  /* A few petals fall once, then it is still (under five seconds in all) */
-  .vui-hero-petals {
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    pointer-events: none;
-  }
-  .vui-hero-petals i {
-    position: absolute;
-    top: -2rem;
-    left: calc(var(--zone) + var(--x) * 0.5);
-    inline-size: 1.1rem;
-    block-size: 1.7rem;
-    border-radius: 100% 0 100% 0;
-    background: var(--vui-color-sen-400);
-    opacity: 0;
-    animation: vui-hero-petal 3.2s linear calc(0.6s + var(--i) * 130ms) both;
-  }
-  @keyframes vui-hero-petal {
-    0% {
-      opacity: 0;
-    }
-    12%,
-    75% {
-      opacity: 0.9;
-    }
-    100% {
-      opacity: 0;
-      transform: translate(var(--drift), 46rem) rotate(var(--spin)) rotateX(320deg);
-    }
-  }
-  /* Solid petals: cinnabar cut with pale lines, gold leaf cut with lacquer lines */
-  .vui-hero-half[data-theme='light'] :global(.vui-lotus) {
-    --vui-lotus-ground: var(--vui-color-son-600);
-    color: var(--vui-color-son-100);
-  }
-  .vui-hero-half[data-theme='dark'] :global(.vui-lotus) {
-    --vui-lotus-ground: var(--vui-color-vang-400);
-    color: var(--vui-color-then-900);
-  }
-  .vui-hero-name {
-    position: absolute;
-    inset-block-end: 1.5rem;
-    font-family: var(--vui-font-family-display);
-    font-size: 1.375rem;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-  :global(:root[data-theme='light']) .vui-hero-half[data-theme='light'] .vui-hero-name,
-  :global(:root[data-theme='dark']) .vui-hero-half[data-theme='dark'] .vui-hero-name {
-    right: calc(100% - var(--line) + var(--slant) * 0.86 + 3.25rem);
-  }
-  :global(:root[data-theme='light']) .vui-hero-half[data-theme='dark'] .vui-hero-name,
-  :global(:root[data-theme='dark']) .vui-hero-half[data-theme='light'] .vui-hero-name {
-    left: calc(var(--line) - var(--slant) * 0.86 + 3.25rem);
-  }
   .vui-hero-range {
     position: absolute;
     inset-block: 0;
@@ -281,16 +266,16 @@ const isHome = !/(^|\/)showcase$/.test(Astro.locals.starlightRoute.entry.id)
   .vui-hero-range::-webkit-slider-thumb {
     appearance: none;
     inline-size: var(--thumb);
-    block-size: 50rem;
+    block-size: 54rem;
   }
   .vui-hero-range::-moz-range-thumb {
     inline-size: var(--thumb);
-    block-size: 50rem;
+    block-size: 54rem;
     border: 0;
   }
   .vui-hero-handle {
     position: absolute;
-    inset-block-end: 1rem;
+    inset-block-end: 0.75rem;
     left: calc(var(--line) - var(--slant) * 0.86);
     z-index: 4;
     translate: -50% 0;
@@ -306,18 +291,19 @@ const isHome = !/(^|\/)showcase$/.test(Astro.locals.starlightRoute.entry.id)
     box-sizing: border-box;
     inline-size: 50%;
     padding-inline-start: max(1.5rem, calc(50vw - 38rem));
+    padding-block-end: 2.5rem;
     pointer-events: none;
   }
-  /* The words carry the page's own background, so nothing in the scene ever sits right behind them */
+  /* The words carry the colour of the sky, so nothing in the scene ever sits right behind them */
   .vui-hero-text > :is(h1, p) {
     inline-size: fit-content;
-    background: var(--sl-color-bg);
+    background: var(--vui-color-bg-canvas);
   }
   .vui-hero-text a {
     pointer-events: auto;
   }
   h1 {
-    margin: 0 0 1.5rem;
+    margin: 0 0 1.25rem;
     font-family: var(--vui-font-family-display);
     font-size: clamp(3rem, 6.1vw, 5.75rem);
     font-weight: 700;
@@ -328,10 +314,18 @@ const isHome = !/(^|\/)showcase$/.test(Astro.locals.starlightRoute.entry.id)
   }
   .vui-hero-tagline {
     max-inline-size: 29rem;
-    margin: 0 0 2rem;
+    margin: 0 0 1.25rem;
     font-size: 1.1875rem;
     line-height: 1.6;
     color: var(--vui-color-text-muted);
+  }
+  .vui-hero-today {
+    min-block-size: 1.6em;
+    margin: 0 0 1.75rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.6;
+    color: var(--vui-color-text-default);
   }
   .vui-hero-actions {
     display: flex;
@@ -343,13 +337,13 @@ const isHome = !/(^|\/)showcase$/.test(Astro.locals.starlightRoute.entry.id)
     margin-block-start: 1.75rem;
     pointer-events: auto;
   }
-  /* Small screens: the flower on top, the words under it */
+  /* Small screens: the village on top, the words under it */
   @media (max-width: 50rem) {
     .vui-hero {
       --zone: 0%;
+      --centre: 50%;
       --slant: 2.25rem;
       --thumb: 4rem;
-      --lotus: min(84vw, 25rem);
       flex-direction: column;
       align-items: stretch;
       min-block-size: 0;
@@ -357,14 +351,14 @@ const isHome = !/(^|\/)showcase$/.test(Astro.locals.starlightRoute.entry.id)
     .vui-hero-stage {
       position: relative;
       inset: auto;
-      block-size: calc(var(--lotus) + 4.5rem);
+      block-size: 29rem;
     }
-    .vui-hero-lotus {
-      top: calc(var(--lotus) / 2 + 0.5rem);
+    .vui-hero-bloc {
+      inset-block-start: 1rem;
+      gap: 0.625rem;
     }
-    .vui-hero-name {
-      inset-block-end: 0.9rem;
-      font-size: 1.125rem;
+    .sheets {
+      inline-size: 12.5rem;
     }
     .vui-hero-handle {
       inset-block-end: 0.5rem;
@@ -373,27 +367,33 @@ const isHome = !/(^|\/)showcase$/.test(Astro.locals.starlightRoute.entry.id)
       inline-size: 100%;
       padding: 1.5rem var(--sl-content-pad-x, 1rem) 0;
     }
+    .vui-hero-text > :is(h1, p) {
+      background: none;
+    }
     h1 {
       font-size: clamp(2.6rem, 12.4vw, 4rem);
       margin-block-end: 1rem;
     }
     .vui-hero-tagline {
-      margin-block-end: 1.5rem;
+      margin-block-end: 1rem;
       font-size: 1.0625rem;
+    }
+    .vui-hero-today {
+      margin-block-end: 1.5rem;
     }
   }
   @media (prefers-reduced-motion: reduce) {
     .vui-hero,
-    .vui-hero-lotus :global(.vui-lotus > *),
     .word,
     .vui-hero-tagline,
+    .vui-hero-today,
     .vui-hero-actions,
     .vui-hero-prompt,
     .vui-hero-handle > .vui-seal {
       animation: none;
     }
-    .vui-hero-petals {
-      display: none;
+    .vui-hero[data-glide] {
+      transition: none;
     }
   }
   @media (forced-colors: active) {

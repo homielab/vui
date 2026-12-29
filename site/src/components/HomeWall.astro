@@ -1,10 +1,10 @@
 ---
 // Home page: real components at work, each with a link to its page.
 import { docSoTienVND } from '../../../registry/vui/lib/vnd'
-import { holidays } from '../../../registry/vui/lib/lunar'
+import { holidays, lunarYearName } from '../../../registry/vui/lib/lunar'
 import { qrCode, vietQRPayload } from '../../../registry/vui/lib/vietqr'
 import { calendarMarkup, calendarScript } from '../calendar-example'
-import { lichBlocMarkup } from '../lich-bloc-example'
+import { liXiMarkup } from '../tet-example'
 
 const isEn = Astro.currentLocale === 'en'
 const locale = isEn ? 'en' : 'vi'
@@ -18,22 +18,16 @@ const iso = (d: { year: number; month: number; day: number }) => `${d.year}-${pa
 const thisYear = tetOf(now.getFullYear())
 const tet = iso(thisYear) >= iso({ year: now.getFullYear(), month: now.getMonth() + 1, day: now.getDate() }) ? thisYear : tetOf(now.getFullYear() + 1)
 
-// The last three sheets of the old year, torn off one by one
-const before = [1, 2, 3].map((n) => {
-  const d = new Date(Date.UTC(tet.year, tet.month - 1, tet.day - n))
-  return lichBlocMarkup(d.toISOString().slice(0, 10), locale)
-})
-
 const month = calendarMarkup({ id: 'home-tet', year: tet.year, month: tet.month, locale, lunar: true, selected: tet.day }).code
 const qr = qrCode(vietQRPayload({ bin: '970415', account: 'CT1111', amount: 200000, memo: 'Ủng hộ đồng bào' }))!
 const amount = 2_000_000
 const t = isEn
   ? {
-      bloc: 'Tear-off calendar', calendar: 'Lunar calendar', qr: 'VietQR', money: 'Amounts in words', zodiac: 'The twelve animals',
+      liXi: 'Lì xì', calendar: 'Lunar calendar', qr: 'VietQR', money: 'Amounts in words', zodiac: 'The twelve animals',
       amount: 'Contribution', bank: 'Bank', account: 'Account', sum: 'Amount', qrLabel: 'Transfer QR code: VietinBank, CT1111, 200,000 ₫, Ung ho dong bao'
     }
   : {
-      bloc: 'Lịch bloc', calendar: 'Lịch âm dương', qr: 'VietQR', money: 'Số tiền đọc bằng chữ', zodiac: 'Mười hai con giáp',
+      liXi: 'Lì xì', calendar: 'Lịch âm dương', qr: 'VietQR', money: 'Số tiền đọc bằng chữ', zodiac: 'Mười hai con giáp',
       amount: 'Số tiền công đức', bank: 'Ngân hàng', account: 'Số tài khoản', sum: 'Số tiền', qrLabel: 'Mã QR chuyển khoản: VietinBank, CT1111, 200.000 ₫, Ung ho dong bao'
     }
 const animals = ['chuot', 'trau', 'ho', 'meo', 'rong', 'ran', 'ngua', 'de', 'khi', 'ga', 'cho', 'lon']
@@ -41,12 +35,9 @@ const animals = ['chuot', 'trau', 'ho', 'meo', 'rong', 'ran', 'ngua', 'de', 'khi
 
 <div class='home-wall not-content'>
   <div class='col'>
-    <section class='piece bloc' data-scene>
-      <div class='block'>
-        <Fragment set:html={lichBlocMarkup(iso(tet), locale)} />
-        {before.map((sheet, i) => <div class='torn' style={`--i:${2 - i};z-index:${i + 1}`} aria-hidden='true' set:html={sheet} />)}
-      </div>
-      <a href={`${base}/lich-bloc/`}>{t.bloc}</a>
+    <section class='piece li-xi' data-scene>
+      <div class='envelope' lang='vi' set:html={liXiMarkup({ greeting: 'Hay ăn chóng lớn', mark: 'seal', seal: lunarYearName(tet.year).split(' '), from: 'Bà ngoại' })} />
+      <a href={`${base}/li-xi/`}>{t.liXi}</a>
     </section>
     <section class='piece money' data-scene>
       <div class='vui-field'>
@@ -150,14 +141,9 @@ const animals = ['chuot', 'trau', 'ho', 'meo', 'rong', 'ran', 'ngua', 'de', 'khi
     font-size: 1.6rem;
     color: var(--vui-color-primary-default);
   }
-  .block {
-    position: relative;
+  .envelope {
     inline-size: 100%;
-    max-inline-size: 15rem;
-  }
-  /* The old year's sheets only exist to be torn off */
-  .torn {
-    display: none;
+    max-inline-size: 13rem;
   }
   .animals .vui-zodiac {
     transition: scale var(--vui-duration-normal) cubic-bezier(0.3, 0, 0.3, 1.8), rotate var(--vui-duration-normal);
@@ -167,28 +153,17 @@ const animals = ['chuot', 'trau', 'ho', 'meo', 'rong', 'ran', 'ngua', 'de', 'khi
     rotate: -8deg;
   }
   @media screen and (prefers-reduced-motion: no-preference) {
-    :global([data-motion]) .torn {
-      display: block;
-      position: absolute;
-      inset: 0;
-      transform-origin: 20% 0;
-      pointer-events: none;
+    /* Handed over, a little askew at first */
+    :global([data-motion]) .li-xi:not(:global(.is-seen)) .envelope {
+      opacity: 0;
     }
-    .bloc:global(.is-seen) .torn {
-      animation: home-tear 0.75s cubic-bezier(0.5, 0, 0.8, 0.5) calc(0.5s + var(--i) * 0.55s) both;
+    .li-xi:global(.is-seen) .envelope {
+      animation: home-give 0.7s cubic-bezier(0.2, 0.8, 0.2, 1.2) both;
     }
-    @keyframes home-tear {
-      25% {
-        transform: rotate(3deg) translateY(0.5rem);
-        opacity: 1;
-      }
-      99% {
-        visibility: visible;
-      }
-      100% {
-        transform: rotate(24deg) translate(5rem, 22rem);
+    @keyframes home-give {
+      from {
+        transform: translateY(3rem) rotate(-8deg);
         opacity: 0;
-        visibility: hidden;
       }
     }
     /* The month fills in, day by day */

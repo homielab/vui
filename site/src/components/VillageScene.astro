@@ -1,0 +1,276 @@
+---
+// A village on the last day of the lunar year, for the home page's hero. Drawn once by day (Men ngọc)
+// and once by night (Sơn mài): the same shapes, coloured by the theme of the panel around them.
+// The sun is the 14-pointed star of the Ngọc Lũ bronze drum.
+const r = (n: number) => +n.toFixed(1)
+const star = Array.from({ length: 28 }, (_, i) => {
+  const a = (i / 28) * Math.PI * 2
+  const out = i % 2 ? 17 : 42
+  return `${i ? 'L' : 'M'}${r(Math.sin(a) * out)} ${r(-Math.cos(a) * out)}`
+}).join('')
+
+// The same picture at every build
+let seed = 7
+const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+const bamboo = [660, 1390, 1590].flatMap((x) =>
+  Array.from({ length: 17 }, (_, i) => {
+    const lean = (i - 8) * 6.5
+    const top = 526 - 90 - random() * 50
+    return `M${r(x + lean * 0.5)} 526Q${r(x + lean * 0.6)} ${r(top + 20)} ${r(x + lean * 2.1)} ${r(top)}q${r(lean * 0.3)} 4 ${r(lean * 0.5)} 20`
+  })
+).join('')
+// Stars stay out of the left half, where the words are
+const stars = Array.from({ length: 48 }, () => ({ x: r(50 + random() * 50), y: r(random() * 55), r: r(0.7 + random() * 1.2) }))
+
+const RINGS: [reach: number, petals: number, size: number][] = [[70, 14, 1], [42, 14, 0.7], [18, 7, 0.5]]
+const petals = RINGS.flatMap(([reach, count, size], ring) =>
+  Array.from({ length: count }, (_, i) => ({ cx: reach, rx: r(11 * size), ry: r(3.4 * size), turn: r(((i + (ring % 2) / 2) / count) * 360) }))
+)
+const bursts = [
+  { x: 1500, y: -60, scale: 1, hue: 'vang-300', delay: 0.9 },
+  { x: 890, y: 60, scale: 0.75, hue: 'son-400', delay: 1.3 },
+  { x: 1560, y: 130, scale: 0.55, hue: 'sen-300', delay: 1.6 }
+]
+const lamp = ([x, y]: number[]) => `M${x} ${y - 8}V${y}M${x - 6} ${y}H${x + 6}L${x + 11} ${y + 11}L${x + 6} ${y + 22}H${x - 6}L${x - 11} ${y + 11}Z`
+---
+
+{
+  (['light', 'dark'] as const).map((theme) => (
+    <div class='half' data-theme={theme} aria-hidden='true'>
+      {theme === 'light' ? (
+        <svg class='sun' viewBox='-100 -100 200 200'>
+          <circle r='58' />
+          {[68, 74, 90].map((ring) => <circle class='ring' r={ring} />)}
+          <path class='star' d={`${star}Z`} />
+        </svg>
+      ) : (
+        <svg class='stars' width='100%' height='100%'>
+          {stars.map((s) => <circle cx={`${s.x}%`} cy={`${s.y}%`} r={s.r} />)}
+        </svg>
+      )}
+      <svg class='land' viewBox='0 0 1600 620'>
+        {theme === 'dark' &&
+          bursts.map((b) => (
+            <g class='burst' style={`--x:${b.x}px;--y:${b.y}px;--scale:${b.scale};--delay:${b.delay}s;fill:var(--vui-color-${b.hue})`}>
+              {petals.map((p) => <ellipse cx={p.cx} rx={p.rx} ry={p.ry} transform={`rotate(${p.turn})`} />)}
+            </g>
+          ))}
+        {theme === 'light' && (
+          <path class='storks' d='M880 150q16-14 30-2q14-14 32-4q-18-2-30 14q-14-14-32-8ZM950 188q12-10 22-1q10-10 24-3q-14-1-22 10q-10-10-24-6ZM846 206q10-9 19-1q9-9 21-3q-12 0-19 9q-9-9-21-5Z' />
+        )}
+        {/* Limestone hills, low on the left to leave the words their sky */}
+        <path class='far' d='M0 620V492C90 488 120 474 170 474C240 474 270 490 340 488C410 486 430 470 490 470C560 470 610 462 650 440C690 420 694 330 726 316C764 302 776 372 800 384C824 392 826 250 868 232C914 216 926 330 950 344C976 354 990 300 1020 292C1056 286 1066 350 1100 352C1150 352 1190 340 1230 330C1262 318 1262 226 1304 208C1350 192 1358 300 1384 312C1410 320 1416 262 1446 254C1484 248 1492 332 1516 338C1544 342 1560 300 1600 292V620Z' />
+        <path class='near' d='M0 620V506C120 494 220 506 340 502C480 496 560 500 660 480C716 466 722 398 756 390C792 384 804 446 840 452C900 460 960 462 1060 460C1180 460 1280 456 1350 440C1390 428 1392 356 1428 344C1468 334 1482 420 1510 424C1540 426 1552 392 1600 384V620Z' />
+        <path class='bamboo' d={bamboo} />
+        <g class='village'>
+          {/* Areca palms */}
+          {[[905, 524, 1], [938, 526, 0.8], [1500, 524, 1], [1466, 526, 0.78]].map(([x, y, scale]) => (
+            <path transform={`translate(${x} ${y}) scale(${scale})`} d='M-3 0C-2 -60 0 -120 2 -176H7C6 -120 5 -60 5 0ZM4 -174C-10 -196 -34 -198 -50 -178C-32 -186 -14 -182 4 -172C-14 -178 -36 -166 -38 -146C-28 -162 -10 -168 5 -170C20 -168 38 -162 48 -146C46 -166 24 -178 5 -172C24 -182 42 -186 60 -178C44 -198 18 -196 4 -174C2 -190 6 -204 16 -214C2 -208 -4 -192 4 -174Z' />
+          ))}
+          {/* Three-bay houses under straight roofs */}
+          {[[712, 424, 1], [1482, 432, 0.92], [500, 452, 0.72]].map(([x, y, scale]) => (
+            <path transform={`translate(${x} ${y}) scale(${scale})`} d='M22 0H178L204 50H192V102H8V50H-4Z' />
+          ))}
+          {/* A haystack */}
+          <path d='M690 526C684 490 694 462 712 452L714 436H718L720 452C738 462 748 490 742 526Z' />
+          {/* The communal house: a roof two thirds of its height, eaves turned up at the corners */}
+          <g transform='translate(984 330)'>
+            <path class='wall' d='M54 120H346V186H54Z' />
+            <path d='M108 30C110 42 116 46 126 46H274C284 46 290 42 292 30C298 66 330 92 362 98C378 100 392 96 402 84C396 114 378 126 356 126H44C22 126 4 114 -2 84C8 96 22 100 38 98C70 92 102 66 108 30Z' />
+            <path d='M40 124H54V186H40ZM346 124H360V186H346ZM20 184H380V200H20Z' />
+          </g>
+          {/* Cây nêu, the bamboo pole put up for Tết */}
+          <path class='pole' d='M1424 526C1421 380 1423 200 1434 96C1438 62 1456 44 1476 60' />
+          <path class='pole thin' d='M1476 60V84M1459 90a17 5 0 1 0 34 0a17 5 0 1 0 -34 0' />
+          <path class='streamers' d='M1461 92C1455 124 1466 142 1458 176L1465 170L1470 178C1476 146 1466 124 1470 94ZM1482 94C1480 120 1489 136 1483 160L1488 155L1493 161C1498 134 1488 118 1491 92Z' />
+          {theme === 'dark' && (
+            <>
+              <path class='windows' d='M742 480H764V506H742ZM802 476H826V524H802ZM864 480H886V506H864ZM1510 484H1530V508H1510ZM1566 480H1588V524H1566ZM522 492H538V510H522ZM564 490H580V524H564ZM608 492H624V510H608ZM1044 462H1074V512H1044ZM1100 462H1130V512H1100ZM1154 462H1214V512H1154ZM1238 462H1268V512H1238ZM1294 462H1324V512H1294Z' />
+              <path class='lamps' d={[[1036, 466], [1142, 466], [1226, 466], [1332, 466]].map(lamp).join('')} />
+            </>
+          )}
+        </g>
+        <path class='field' d='M0 620V520C240 506 420 528 660 524C900 520 1240 532 1600 520V620Z' />
+        <path class='rice' d='M0 548C400 536 900 556 1600 544M0 580C400 566 900 590 1600 574' />
+        <g class='people'>
+          {/* Carrying the Tết shopping home on a shoulder pole */}
+          <g transform='translate(800 520)'>
+            <path d='M-16 -46L0 -60L16 -46Q0 -41 -16 -46ZM-6 -44H6L10 -16H-9ZM-7 -17H-1L-4 6H-10ZM2 -17H8L13 5H7ZM-58 -9H-30L-35 3H-53ZM30 -9H58L53 3H35Z' />
+            <path class='line' d='M-44 -30Q0 -46 44 -30M-44 -30L-54 -8M-44 -30L-34 -8M44 -30L34 -8M44 -30L54 -8' />
+            <path class='kumquats' d='M-54 -12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M-45 -13a5 5 0 1 0 10 0a5 5 0 1 0 -10 0' />
+            <path class='leaves' d='M36 -9V-20H52V-9Z' />
+          </g>
+          {/* A child on a water buffalo */}
+          <g transform='translate(1205 548)'>
+            <path d='M-46 -26C-40 -38 20 -40 32 -32C40 -40 52 -40 58 -32L68 -20C68 -14 60 -12 54 -16L44 -18C40 -10 36 -8 32 -8V12H24V-6H-24V12H-32V-6C-42 -8 -48 -16 -46 -26ZM-12 -36L-9 -56H4L8 -36ZM-16 -57L-3 -69L11 -57Q-3 -52 -16 -57Z' />
+            <path class='line' d='M-45 -24C-54 -16 -52 -6 -54 2M50 -36C40 -46 34 -50 24 -48M55 -35C58 -46 54 -52 46 -56' />
+          </g>
+        </g>
+      </svg>
+    </div>
+  ))
+}
+
+<style>
+  /* --centre, --line and --slant come from the hero */
+  .half {
+    position: absolute;
+    inset: 0;
+    overflow: clip;
+    background: var(--vui-color-bg-canvas);
+  }
+  .half[data-theme='light'] {
+    --far: var(--vui-color-sen-200);
+    --near: var(--vui-color-lua-200);
+    --village: var(--vui-color-ngoc-600);
+    --wall: var(--vui-color-ngoc-500);
+    --bamboo: var(--vui-color-lua-500);
+    --field: var(--vui-color-lua-300);
+    --rice: var(--vui-color-lua-400);
+    --people: var(--vui-color-ngoc-900);
+    --pole: var(--vui-color-ngoc-600);
+    --streamers: var(--vui-color-son-600);
+  }
+  .half[data-theme='dark'] {
+    --far: var(--vui-color-then-800);
+    --near: var(--vui-color-son-900);
+    --village: var(--vui-color-then-950);
+    --wall: var(--vui-color-then-950);
+    --bamboo: var(--vui-color-then-900);
+    --field: var(--vui-color-then-900);
+    --rice: var(--vui-color-then-800);
+    --people: var(--vui-color-then-500);
+    --pole: var(--vui-color-then-600);
+    --streamers: var(--vui-color-son-400);
+  }
+  /* The page's own theme is whole and underneath; the other lies on top, cut at the line */
+  :global(:root[data-theme='light']) .half[data-theme='dark'],
+  :global(:root[data-theme='dark']) .half[data-theme='light'] {
+    z-index: 1;
+    clip-path: polygon(calc(var(--line) + var(--slant)) 0, 100% 0, 100% 100%, calc(var(--line) - var(--slant)) 100%);
+  }
+  .sun {
+    --size: min(17rem, 21vw);
+    position: absolute;
+    inset-block-start: 4%;
+    left: calc(var(--centre) - var(--size));
+    inline-size: var(--size);
+    fill: var(--vui-color-vang-300);
+  }
+  .ring {
+    fill: none;
+    stroke: var(--vui-color-vang-400);
+    stroke-width: 1.2;
+  }
+  .star {
+    fill: var(--vui-color-vang-50);
+  }
+  .stars {
+    position: absolute;
+    inset: 0;
+    fill: var(--vui-color-vang-200);
+    opacity: 0.8;
+  }
+  /* The communal house stands under the calendar at every width */
+  .land {
+    --width: max(100%, 70rem);
+    position: absolute;
+    inset-block-end: 0;
+    left: calc(var(--centre) - var(--width) * 0.735);
+    inline-size: var(--width);
+    overflow: visible;
+  }
+  .far {
+    fill: var(--far);
+  }
+  .near {
+    fill: var(--near);
+  }
+  .village {
+    fill: var(--village);
+  }
+  .wall {
+    fill: var(--wall);
+  }
+  .bamboo,
+  .pole,
+  .rice,
+  .line {
+    fill: none;
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+  .bamboo {
+    stroke: var(--bamboo);
+  }
+  .pole {
+    stroke: var(--pole);
+    stroke-width: 5;
+  }
+  .pole.thin {
+    stroke-width: 2.5;
+  }
+  .streamers {
+    fill: var(--streamers);
+  }
+  .field {
+    fill: var(--field);
+  }
+  .rice {
+    stroke: var(--rice);
+    stroke-width: 5;
+    stroke-dasharray: 3 11;
+  }
+  .people {
+    fill: var(--people);
+  }
+  .line {
+    stroke: var(--people);
+  }
+  .kumquats,
+  .windows {
+    fill: var(--vui-color-vang-400);
+  }
+  .leaves {
+    fill: var(--vui-color-lua-600);
+  }
+  .storks {
+    fill: var(--vui-color-bg-raised);
+  }
+  .lamps {
+    fill: var(--vui-color-son-400);
+    stroke: var(--vui-color-son-400);
+    stroke-width: 2;
+  }
+  .burst {
+    transform: translate(var(--x), var(--y)) scale(var(--scale));
+  }
+  @media (max-width: 50rem) {
+    .sun {
+      --size: 9.5rem;
+      left: calc(var(--centre) - 11.5rem);
+    }
+    .land {
+      --width: 46rem;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .burst {
+      animation: village-burst 1.1s cubic-bezier(0.1, 0.7, 0.2, 1) var(--delay) both;
+    }
+    /* The new year begins: they go up again */
+    :global([data-torn]) .burst {
+      animation-name: village-burst-again;
+    }
+  }
+  @keyframes village-burst {
+    from {
+      transform: translate(var(--x), calc(var(--y) + 160px)) scale(0);
+    }
+  }
+  @keyframes village-burst-again {
+    from {
+      transform: translate(var(--x), calc(var(--y) + 160px)) scale(0);
+    }
+  }
+</style>

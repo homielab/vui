@@ -29,19 +29,38 @@ for (const theme of ['light', 'dark'] as const) {
   })
 }
 
-test('the landing page shows the lotus and the seal', async ({ page }) => {
+test('the landing page shows the village by day and by night, and the seal', async ({ page }) => {
   await page.goto('/')
-  await expect(page.locator('.vui-hero .vui-lotus')).toHaveCount(2)
+  await expect(page.locator('.vui-hero .land')).toHaveCount(2)
   await expect(page.locator('.vui-hero .vui-seal')).toBeVisible()
+  await expect(page.locator('.vui-hero-today')).not.toBeEmpty()
 })
 
-test('the seal moves the line between the two themes', async ({ page }) => {
-  await page.goto('/')
-  const cut = () => page.locator('.vui-hero-line').evaluate((el) => getComputedStyle(el).clipPath)
-  const before = await cut()
-  await page.locator('.vui-hero-range').press('End')
-  expect(await cut()).not.toEqual(before)
-})
+// The line and the calendar say the same thing: daylight is the last day of the year, night is Tết
+for (const theme of ['light', 'dark'] as const) {
+  test(`the seal and the calendar sheet move together (${theme})`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: theme })
+    await page.goto('/')
+    const cut = () => page.locator('.vui-hero-line').evaluate((el) => getComputedStyle(el).clipPath)
+    const sheet = page.locator('.vui-hero-bloc .top')
+    const button = page.locator('.vui-hero-bloc button')
+    const range = page.locator('.vui-hero-range')
+    const before = await cut()
+    await expect(sheet).toBeVisible()
+
+    await button.click()
+    await expect(sheet).toBeHidden()
+    await expect.poll(cut).not.toEqual(before)
+    await button.click()
+    await expect(sheet).toBeVisible()
+    await expect.poll(cut).toEqual(before)
+
+    await range.press(theme === 'light' ? 'Home' : 'End')
+    await expect(sheet).toBeHidden()
+    await range.press(theme === 'light' ? 'End' : 'Home')
+    await expect(sheet).toBeVisible()
+  })
+}
 
 // Scenes start hidden and play when scrolled to: every one must end up shown,
 // and with reduced motion nothing may be hidden in the first place.
@@ -83,41 +102,39 @@ test('motifs render as masks', async ({ page }) => {
   expect(mask).toContain('data:image/svg+xml')
 })
 
-// The lotus is decoration: no line of hero text may sit on top of it, at any
-// width, in either theme. Measures each rendered line of text against the
-// lotus's disc.
+// No line of hero text runs under the calendar or into the other theme's half, at any width.
 for (const theme of ['light', 'dark'] as const) {
-  for (const width of [360, 390, 768, 1024, 1440]) {
-    test(`hero text clears the lotus at ${width}px (${theme})`, async ({ page }) => {
+  for (const width of [360, 390, 768, 820, 1024, 1440, 2200]) {
+    test(`hero text clears the calendar and the line at ${width}px (${theme})`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: theme })
       await page.setViewportSize({ width, height: 900 })
       await page.goto('/')
       const hits = await page.evaluate(() => {
-        const disc = document.querySelector('.vui-hero-lotus svg')!.getBoundingClientRect()
-        const cx = disc.x + disc.width / 2
-        const cy = disc.y + disc.height / 2
-        const r = disc.width / 2
         const out: string[] = []
-        for (const el of document.querySelectorAll('.vui-hero h1, .vui-hero-tagline, .vui-hero-actions a')) {
+        const hero = document.querySelector('.vui-hero')!.getBoundingClientRect()
+        const bloc = document.querySelector('.vui-hero-bloc')!.getBoundingClientRect()
+        const stacked = document.querySelector('.vui-hero-stage')!.getBoundingClientRect().bottom < hero.bottom - 1
+        // Where the line crosses the hero's top and bottom edge
+        const corners = getComputedStyle(document.querySelector('.vui-hero-line')!).clipPath.slice('polygon('.length, -1).split(', ')
+        const [top, bottom] = [corners[0], corners[2]].map((corner) => corner.slice(0, corner.lastIndexOf(' ')))
+        const probe = document.createElement('i')
+        probe.style.position = 'absolute'
+        document.querySelector('.vui-hero-stage')!.append(probe)
+        const x = (left: string) => ((probe.style.left = left), probe.getBoundingClientRect().left)
+        const [x0, x1] = [x(top), x(bottom)]
+        for (const el of document.querySelectorAll('.vui-hero h1, .vui-hero-text > p, .vui-hero-actions a')) {
           const range = document.createRange()
           range.selectNodeContents(el)
-          for (const rect of range.getClientRects()) {
-            const nx = Math.max(rect.left, Math.min(cx, rect.right))
-            const ny = Math.max(rect.top, Math.min(cy, rect.bottom))
-            if (rect.width > 0 && Math.hypot(nx - cx, ny - cy) < r) out.push(el.textContent!.trim().slice(0, 24))
+          for (const r of range.getClientRects()) {
+            if (!r.width) continue
+            const name = el.textContent!.trim().slice(0, 24)
+            if (r.right > bloc.left && r.left < bloc.right && r.bottom > bloc.top && r.top < bloc.bottom) out.push(`calendar: ${name}`)
+            if (!stacked && r.right > x0 + ((x1 - x0) * (r.bottom - hero.top)) / hero.height) out.push(`line: ${name}`)
           }
         }
         return out
       })
       expect(hits).toEqual([])
-      // ...and on wide screens the flower stays inside the hero, clear of the cards below
-      if (width >= 1024) {
-        const [hero, flower] = await page.evaluate(() => [
-          document.querySelector('.vui-hero')!.getBoundingClientRect().bottom,
-          document.querySelector('.vui-hero-lotus svg')!.getBoundingClientRect().bottom
-        ])
-        expect(flower).toBeLessThanOrEqual(hero + 1)
-      }
     })
   }
 }
@@ -165,10 +182,10 @@ for (const width of [360, 1280]) {
         const W = document.documentElement.clientWidth
         if (window.scrollX !== 0 || (window.scrollTo(400, 0), window.scrollX) !== 0) out.push('page scrolls sideways')
         // Every element in the content stays inside the viewport, unless an
-        // ancestor scrolls or clips it on purpose (tables, code, the lotus).
+        // ancestor scrolls or clips it on purpose (tables, code, the hero).
         for (const el of document.querySelectorAll('main *')) {
           const r = el.getBoundingClientRect()
-          if (!r.width || el.closest('.vui-hero-lotus')) continue
+          if (!r.width) continue
           let a = el.parentElement, held = false
           while (a && a !== document.body) { if (getComputedStyle(a).overflowX !== 'visible') { held = true; break } a = a.parentElement }
           if (!held && (r.right > W + 1 || r.left < -1)) out.push(`overflows: ${el.tagName} ${el.className}`)

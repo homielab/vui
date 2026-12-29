@@ -54,7 +54,7 @@ export default defineConfig({
     react(),
     starlight({
       title: 'Vietnam UI',
-      description: 'Hồn Việt trong từng điểm ảnh. Hệ thiết kế từ gốm men ngọc, sơn mài và hoa sen.',
+      description: 'Từ mái đình tới màn hình. Hệ thiết kế từ gốm men ngọc, sơn mài và mái đình làng.',
       logo: { src: './src/assets/seal.svg', alt: 'Vietnam UI' },
       favicon: '/favicon.svg',
       defaultLocale: 'root',
