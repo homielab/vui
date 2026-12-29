@@ -184,6 +184,30 @@ test('the breadcrumb goes from the menu to what the page adds, and forgets it wi
   expect(crumbs()).toEqual(['Sales', 'Orders'])
 })
 
+test('the breadcrumb: the menu item is the current page only on its own page', async () => {
+  function Return() {
+    useBreadcrumb([{ label: 'Return 7' }])
+    return <h1>Return 7</h1>
+  }
+  const Page = () => (router.usePathname() === '/orders/returns/7' ? <Return /> : <h1>Page</h1>)
+  const own = { menu: [...config.menu, { items: [{ href: '/staff', label: 'Staff' }] }] }
+  const host = await app(<Page />, own)
+  const trail = () =>
+    [...host.querySelectorAll('.vui-breadcrumb li')].map((li) => [li.textContent, li.querySelector('a')?.getAttribute('href') ?? null, li.querySelector('[aria-current]')?.getAttribute('aria-current') ?? null])
+  const at = async (href: string) => {
+    await act(async () => go(href))
+    return trail()
+  }
+  expect(await at('/orders')).toEqual([['Sales', null, null], ['Orders', null, 'page']])
+  expect(await at('/orders/1042')).toEqual([['Sales', null, null], ['Orders', '/orders', null]])
+  expect(await at('/orders/returns/7')).toEqual([['Sales', null, null], ['Returns', '/orders/returns', null], ['Return 7', null, 'page']])
+  // An item without a group: nothing on its own page, the way back from a page under it
+  expect(await at('/staff')).toEqual([])
+  expect(await at('/staff/lan')).toEqual([['Staff', '/staff', null]])
+  await click(host.querySelector('.vui-breadcrumb a')!)
+  expect(path).toBe('/staff')
+})
+
 test('a page that throws leaves the frame standing; another page, or trying again, clears the error', async () => {
   let broken = true
   const Page = () => {

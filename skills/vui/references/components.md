@@ -2290,6 +2290,7 @@ import { Breadcrumb } from '@/components/ui/breadcrumb'
 ```
 
 - `render`: your router's link (e.g. Next.js `Link`) for every item, like `render` elsewhere: a function given `href` and `children`, or an element. Default `<a>`.
+- The last item is the current page. On a page that is not in `items` itself, give the last item `current: false`: it stays a link to the page above.
 - Takes the `<nav>` props and `ref`; `label` names the navigation (default "Đường dẫn").
 
 ## Pagination

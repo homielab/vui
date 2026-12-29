@@ -41,6 +41,7 @@ import { Breadcrumb } from '@/components/ui/breadcrumb'
 ```
 
 - `render`: link của router (vd. `Link` của Next.js) cho mọi mục, như `render` ở các component khác: một hàm nhận `href` và `children`, hoặc một phần tử. Mặc định là `<a>`.
+- Mục cuối là trang hiện tại. Khi trang đang mở không có trong `items`, đặt `current: false` cho mục cuối: nó vẫn là link về trang cấp trên.
 - Nhận props của `<nav>` và `ref`; `label` đặt tên cho vùng điều hướng (mặc định "Đường dẫn", trong [`VuiProvider`](/react/#ngôn-ngữ) tiếng Anh là "Breadcrumb").
 
 Cài: `npx shadcn add @vui/breadcrumb`. Xem [React](/react/).

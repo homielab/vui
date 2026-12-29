@@ -11,6 +11,8 @@ export interface BreadcrumbItem {
   label: ReactNode
   /** Leave out on the last item: it is the current page. */
   href?: string
+  /** false on the last item: the page is somewhere under it, so it stays a link. */
+  current?: boolean
 }
 
 /** What a link of the trail is given. */
@@ -38,11 +40,11 @@ export function Breadcrumb({ items, label, className, render, ...props }: Breadc
     <nav aria-label={label ?? words.label} className={cx('vui-breadcrumb', className)} {...props}>
       <ol>
         {items.map((item, i) => {
-          const last = i === items.length - 1
+          const current = i === items.length - 1 && item.current !== false
           return (
             <li key={i}>
-              {last || !item.href ? (
-                <span aria-current={last ? 'page' : undefined}>{item.label}</span>
+              {current || !item.href ? (
+                <span aria-current={current ? 'page' : undefined}>{item.label}</span>
               ) : (
                 <Crumb render={render} href={item.href}>
                   {item.label}

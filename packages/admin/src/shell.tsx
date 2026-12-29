@@ -71,15 +71,17 @@ function Menu({ match, collapsed = false, onSelect }: { match: MenuMatch | null;
   )
 }
 
-/** Group / menu item / what the page adds. One crumb alone would only repeat the page's title. */
+/** Group / menu item / what the page adds. The page itself alone would only repeat its title. */
 function Trail({ match }: { match: MenuMatch | null }) {
   const crumbs = useCrumbs()
   const items = [
     ...(match?.group.label ? [{ label: match.group.label }] : []),
-    ...(match ? [{ label: match.item.label, href: match.item.href }] : []),
+    ...(match ? [{ label: match.item.label, href: match.item.href, current: match.exact }] : []),
     ...crumbs
   ]
-  if (items.length < 2) return null
+  // On a page under the item that adds nothing, the item is the way back to the list
+  const way = match && !match.exact
+  if (items.length < (way ? 1 : 2)) return null
   return <Breadcrumb items={items} render={(props) => <AppLink {...props} />} />
 }
 
