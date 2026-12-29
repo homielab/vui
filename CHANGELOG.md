@@ -11,6 +11,10 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 - `co-viet-nam`, the flag of Vietnam as a line icon, among the Vietnamese life icons.
 - 293 more interface icons, over 500 in all: files and folders, text formatting, sorting, charts, media, devices, shopping and money, food, health, weather, travel, animals, developer tools. The Icon page lists the Lucide names that differ here.
 
+### Changed
+
+- Some icons are redrawn so they read right away: `settings` is a gear with teeth, `download` and `upload` have a straight tray, and the arrows of `clipboard-copy` and `clipboard-paste`, which were the wrong way round, point in and out of the board.
+
 ### Fixed
 
 - In shadcn/ui apps coloured with `shadcn.css`, the chosen and hovered items of the sidebar show in the light theme.
