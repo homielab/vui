@@ -1,0 +1,8 @@
+  /* Interface icons: inline SVG lines in the text colour, sized like the text */
+  .vui-icon {
+    display: inline-block;
+    flex: none;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    vertical-align: -0.25em;
+  }

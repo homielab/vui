@@ -4,6 +4,14 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
+### Added
+
+- 96 interface icons for buttons, menus and navigation, so you need no other icon set: `SearchIcon`, `Trash2Icon` and the rest in React (named as in Lucide), or SVG files in `@homielab/vui/icons/ui/`. The docs page finds them by English or Vietnamese words.
+
+### Changed
+
+- The pictures in ThemeToggle, the phone and ID card inputs and the ready-made screens use the new icons.
+
 ## 0.12.0 - 2026-12-29
 
 ### Changed

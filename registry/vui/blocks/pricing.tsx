@@ -3,6 +3,7 @@ import { useId, type ComponentProps, type ReactNode } from 'react'
 import { buttonProps } from '@/registry/vui/lib/vui'
 import { Table } from '@/registry/vui/ui/table'
 import { Tag } from '@/registry/vui/ui/tag'
+import { CheckIcon, MinusIcon } from '@/registry/vui/ui/icons'
 
 export interface PricingPlan {
   name: string
@@ -72,9 +73,7 @@ function Mark({ value, labels }: { value: boolean | string; labels: Required<Pri
   if (typeof value === 'string') return <>{value}</>
   return (
     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--vui-space-1)', color: value ? 'var(--vui-color-text-default)' : 'var(--vui-color-text-muted)' }}>
-      <svg width='16' height='16' viewBox='0 0 16 16' aria-hidden='true'>
-        <path d={value ? 'M3 8.5l3.2 3L13 4.5' : 'M4 8h8'} fill='none' stroke='currentColor' strokeWidth='1.8' strokeLinecap='round' strokeLinejoin='round' />
-      </svg>
+      {value ? <CheckIcon size={16} /> : <MinusIcon size={16} />}
       {value ? labels.yes : labels.no}
     </span>
   )

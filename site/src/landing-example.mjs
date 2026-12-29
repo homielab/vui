@@ -84,7 +84,7 @@ const rows = [
 const mark = (v) =>
   typeof v === 'string'
     ? v
-    : `<span style="display:inline-flex;align-items:center;gap:var(--vui-space-1);color:var(--vui-color-text-${v ? 'default' : 'muted'})"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="${v ? 'M3 8.5l3.2 3L13 4.5' : 'M4 8h8'}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>${v ? 'Có' : 'Không'}</span>`
+    : `<span style="display:inline-flex;align-items:center;gap:var(--vui-space-1);color:var(--vui-color-text-${v ? 'default' : 'muted'})"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${v ? 'M3 12.25c2.5 1 4.3 2.9 5.5 5.75C11 12.6 15 8.4 21 5.75' : 'M5 12h14'}"/></svg>${v ? 'Có' : 'Không'}</span>`
 
 const pricingHtml = (id, attrs = '') => `<section aria-labelledby="${id}"${attrs} style="${section}">
   <div style="display:grid;gap:var(--vui-space-2);max-width:40rem">
@@ -149,7 +149,7 @@ const footerGroups = [
 const landingHtml = (main, lotusHtml) => `<div style="display:flex;flex-direction:column;width:100%;background:var(--vui-color-bg-canvas)">
   <header class="vui-navbar" style="position:sticky;top:0;z-index:var(--vui-layer-raised)">
     <div class="vui-navbar-start">
-      <button class="vui-btn vui-navbar-toggle" data-variant="quiet" data-icon type="button" aria-label="Mở menu" onclick="this.closest('.vui-navbar').nextElementSibling.showModal()"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <button class="vui-btn vui-navbar-toggle" data-variant="quiet" data-icon type="button" aria-label="Mở menu" onclick="this.closest('.vui-navbar').nextElementSibling.showModal()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></button>
       <a class="vui-navbar-brand" href="#">Gia phả họ Vạn</a>
     </div>
     <nav class="vui-navbar-center vui-navbar-collapse" aria-label="Chính">

@@ -178,6 +178,17 @@ React: `<Lotus animate className='absolute -right-48 top-1/2 w-[640px] -translat
 
 The flag as the 2013 Constitution (Art. 13) and TCVN 2242:1977 draw it: 2:3, five-pointed yellow star centred, tips 1/5 of the length from the centre, one tip up. Colours `#da251d` / `#ff0` are fixed, not tokens, in both themes and in high contrast; never reshape it (no Mái đình corners, tilt, border or gradient), never put it on cinnabar. Default 1.5em wide; resize with `inline-size`. Beside text that names the language or `+84`: `aria-hidden="true"`. React: `<VnFlag size={48} />` (`label` default 'Cờ Việt Nam'), `<Button variant='secondary'><VnFlag decorative /> Tiếng Việt</Button>`. Use it for a language picker or a country code, never as a decorative red-and-gold theme.
 
+## Interface icons
+
+```html
+<!-- the content of @homielab/vui/icons/ui/search.svg, inline, plus the class -->
+<svg class="vui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="…"/></svg>
+```
+
+`archive`, `arrow-down`, `arrow-left`, `arrow-right`, `arrow-up`, `bell`, `book-open`, `bookmark`, `calendar-days`, `calendar`, `camera`, `check`, `chevron-down`, `chevron-left`, `chevron-right`, `chevron-up`, `chevrons-up-down`, `circle-alert`, `circle-check`, `circle-question-mark`, `circle-x`, `clock`, `copy`, `credit-card`, `download`, `ellipsis-vertical`, `ellipsis`, `external-link`, `eye-off`, `eye`, `file-text`, `file`, `flag`, `folder`, `gift`, `globe`, `headphones`, `heart`, `history`, `house`, `id-card`, `image`, `info`, `key-round`, `layout-grid`, `link`, `list`, `loader-circle`, `lock`, `log-in`, `log-out`, `mail`, `map-pin`, `menu`, `message-square`, `mic`, `minus`, `moon`, `network`, `panel-left`, `pause`, `pencil`, `phone`, `play`, `plus`, `printer`, `qr-code`, `refresh-cw`, `repeat`, `rotate-ccw`, `search`, `send`, `settings`, `share-2`, `shield-check`, `shopping-cart`, `skip-back`, `skip-forward`, `sliders-horizontal`, `smartphone`, `sparkles`, `star`, `sun`, `trash-2`, `trending-up`, `triangle-alert`, `truck`, `upload`, `user-plus`, `user`, `users`, `volume-2`, `volume-x`, `wallet`, `wifi`, `x`.
+
+Use these instead of another icon set. Names follow Lucide. `currentColor`, 1.25em by default, stroke 1.5 (1.75 at 16px). Beside words: `aria-hidden="true"`; in an icon-only button the `aria-label` goes on the button. React: one component per icon, `import { SearchIcon, Trash2Icon } from '@/components/ui/icons'`, `<SearchIcon size={16} />`, `label` → `role="img"`; `createIcon(name, d)` from `@/components/ui/icon` for one of your own; install `@vui/icon`.
+
 ## Vietnamese life icons
 
 ```html
@@ -187,7 +198,7 @@ The flag as the 2013 Constitution (Art. 13) and TCVN 2242:1977 draw it: 2:3, fiv
 
 `am-tra`, `banh-chung`, `banh-mi`, `bat-pho`, `ca-phe-phin`, `cau-tre`, `chua-mot-cot`, `cong-lang`, `den-long`, `den-ong-sao`, `ganh-hang-rong`, `ghe`, `gieng-lang`, `hoa-dao`, `hoa-mai`, `li-xi`, `mai-dinh`, `mam-ngu-qua`, `non-la`, `phao-giay`, `quat-giay`, `ruong-bac-thang`, `xe-may`, `xich-lo`.
 
-One stroke width, `currentColor`, no colours of their own; 1.25em by default, never under 16px. Inline the SVG so it follows the text colour (in an `<img>` it stays black, also in the dark theme). Beside words that say the same it is decoration (`aria-hidden="true"`); on its own: `role="img"` and `aria-label`. React: `<VnIcon name='bat-pho' />` (`size={24}`, `label='Phở'` → `role="img"`), `VN_ICONS` lists the names, `VnIconName` types them; install `@vui/vn-icon`. For arrows, menus and other interface actions keep using a general icon set.
+One stroke width, `currentColor`, no colours of their own; 1.25em by default, never under 16px. Inline the SVG so it follows the text colour (in an `<img>` it stays black, also in the dark theme). Beside words that say the same it is decoration (`aria-hidden="true"`); on its own: `role="img"` and `aria-label`. React: `<VnIcon name='bat-pho' />` (`size={24}`, `label='Phở'` → `role="img"`), `VN_ICONS` lists the names, `VnIconName` types them; install `@vui/vn-icon`. For arrows, menus and other interface actions use the interface icons above.
 
 ## Zodiac
 

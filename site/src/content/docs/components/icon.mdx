@@ -1,0 +1,70 @@
+---
+title: "Icon giao diện"
+description: "96 icon SVG cho nút, menu và điều hướng: tên theo Lucide, một độ dày nét, màu theo chữ, tìm bằng tiếng Việt có dấu hay không dấu."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+import Tool from '../../../components/Tool.astro'
+import UiIconGrid from '../../../tools/ui-icon-grid.tsx'
+
+Một giao diện cần nhiều icon cho những việc rất thường: tìm, sửa, xoá, tải về. Bộ này vẽ chúng cùng một nét với phần còn lại của Vietnam UI, để không phải cài thêm bộ icon nào khác.
+
+<Tool>
+  <UiIconGrid client:load lang="vi" />
+</Tool>
+
+## Nét Việt nằm ở đâu
+
+Ở những chỗ hình vốn cong. Mái nhà võng xuống rồi hất lên ở hai đầu như mái đình. Chuông là chuông chùa, có quai và đai ngang, không phải chuông tay. Mũi tên và dấu tích cong nhẹ như nét bút lông.
+
+Kính lúp, thùng rác, lịch hay bút chì thì vẽ như ngoài đời: cán thẳng, nắp phẳng. Bẻ cong chúng cho "có nét Việt" chỉ làm người dùng khó nhận ra.
+
+## Trong giao diện
+
+<Preview code={`<div style="display:flex;flex-wrap:wrap;gap:var(--vui-space-4);align-items:center">
+  <button class="vui-btn" data-variant="primary"><svg class="vui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.25V15M7 10c2.6.8 4.2 2.4 5 5 .8-2.6 2.4-4.2 5-5M2 14.75c.6 3.7 3 5.75 6.5 5.75h7c3.5 0 5.9-2.05 6.5-5.75"/></svg> Tải về</button>
+  <button class="vui-btn"><svg class="vui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.25-5L16 4.25A2.65 2.65 0 0 1 19.75 8L8.5 19.25ZM13.5 6.75l3.75 3.75"/></svg> Sửa</button>
+  <button class="vui-btn" data-variant="quiet" data-icon aria-label="Thông báo"><svg class="vui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.25 5.25V4.5a1.75 1.75 0 0 1 3.5 0v.75M4.5 17.5c1.2-1.2 1.75-2.7 1.75-4.5v-2.25a5.75 5.75 0 0 1 11.5 0V13c0 1.8.55 3.3 1.75 4.5ZM6.25 12.5h11.5M10 20.75h4"/></svg></button>
+</div>`} />
+
+## Hướng dẫn
+
+- Chữ bên cạnh đã nói cùng ý: icon là trang trí, `aria-hidden="true"` (mặc định trong React). Nút chỉ có icon thì đặt `aria-label` trên nút.
+- Màu lấy từ `color` của chữ. Cỡ mặc định 1.25em, đi theo chữ.
+- Nét 1.5 trên lưới 24 × 24. Ở 16px dùng nét 1.75 để không bị mờ; React tự tăng nét khi `size` là số nhỏ.
+- Mũi tên và chevron trái, phải không tự lật trong giao diện viết từ phải sang trái.
+- Đồ vật và nơi chốn Việt Nam, như nón lá hay bát phở, nằm ở [Icon đời sống Việt](/components/vn-icon/), cùng lưới và cùng nét.
+
+## Không cần React
+
+Mỗi icon là một file trong gói `@homielab/vui`: `@homielab/vui/icons/ui/search.svg`. Chèn nội dung file vào trang và thêm class `vui-icon` để icon đổi màu và cỡ theo chữ.
+
+## React
+
+```tsx
+import { DownloadIcon, SearchIcon } from '@/components/ui/icons'
+
+<Button><DownloadIcon /> Tải về</Button>
+<SearchIcon size={16} label='Tìm kiếm' />
+```
+
+Mỗi icon là một component riêng, nên trang chỉ tải những icon nó import.
+
+Đang dùng `lucide-react`? Tên giống nhau, chỉ cần đổi nơi import. Nếu code dùng tên không có đuôi `Icon` thì thêm `as`:
+
+```tsx
+import { SearchIcon as Search, Trash2Icon as Trash2 } from '@/components/ui/icons'
+```
+
+Cần thêm một icon của riêng mình thì vẽ một path trên lưới 24 × 24 rồi gọi `createIcon`:
+
+```tsx
+import { createIcon } from '@/components/ui/icon'
+
+export const SquareIcon = createIcon('SquareIcon', 'M5 5h14v14H5Z')
+```
+
+Cài: `npx shadcn add @vui/icon`. Xem [React](/react/).
+
+<PropsTable name="icon" />

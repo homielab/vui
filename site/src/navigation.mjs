@@ -3,7 +3,7 @@
 // title is used. A page appears once its .mdx exists, so the list can lead
 // the work.
 const COMPONENT_GROUPS = [
-  [['Cơ bản', 'Basics'], ['button', 'swap', 'tag', 'badge', 'card', 'hover-3d', 'stack', 'scroll-area', 'resizable', 'divider', 'avatar', 'kbd', 'text-rotate', 'mockup', 'theme-toggle']],
+  [['Cơ bản', 'Basics'], ['button', 'icon', 'swap', 'tag', 'badge', 'card', 'hover-3d', 'stack', 'scroll-area', 'resizable', 'divider', 'avatar', 'kbd', 'text-rotate', 'mockup', 'theme-toggle']],
   [['Form', 'Forms'], ['input', 'number-field', 'currency-input', 'id-input', 'textarea', 'select', 'combobox', 'address-select', 'checkbox', 'radio-group', 'switch', 'slider', 'fieldset', 'join', 'toggle-group', 'otp', 'file-input', 'rating', 'calendar', 'date-picker']],
   [['Phản hồi', 'Feedback'], ['alert', 'toast', 'progress', 'radial-progress', 'spinner', 'skeleton', 'status', 'indicator', 'countdown', 'empty-state']],
   [['Lớp phủ', 'Overlays'], ['dialog', 'drawer', 'popover', 'tooltip', 'dropdown-menu', 'context-menu', 'command', 'preview-card']],
@@ -185,7 +185,8 @@ export const RELATED = {
   aura: ['lotus', 'hover-3d', 'text-rotate'],
   motif: ['mask', 'card', 'divider'],
   mask: ['motif', 'hover-gallery', 'avatar'],
-  'vn-icon': ['zodiac', 'motif', 'vn-flag'],
+  icon: ['vn-icon', 'button', 'nav-menu'],
+  'vn-icon': ['icon', 'zodiac', 'motif'],
   'vn-flag': ['select', 'id-input', 'seal']
 }
 

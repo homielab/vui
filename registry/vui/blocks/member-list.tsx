@@ -11,6 +11,7 @@ import {
   DropdownMenuTrigger
 } from '@/registry/vui/ui/dropdown-menu'
 import { EmptyState } from '@/registry/vui/ui/empty-state'
+import { EllipsisIcon } from '@/registry/vui/ui/icons'
 import { Pagination } from '@/registry/vui/ui/pagination'
 import { Table } from '@/registry/vui/ui/table'
 import { Tag } from '@/registry/vui/ui/tag'
@@ -115,7 +116,7 @@ export function MemberList({
                   <td data-align='end'>
                     <DropdownMenu>
                       <DropdownMenuTrigger
-                        render={<Button variant='quiet' size='sm' icon={<MoreIcon />} aria-label={`Thao tác cho ${m.name}`} />}
+                        render={<Button variant='quiet' size='sm' icon={<EllipsisIcon size={16} />} aria-label={`Thao tác cho ${m.name}`} />}
                       />
                       <DropdownMenuContent align='end'>
                         <DropdownMenuItem onClick={() => onEdit?.(m)}>Sửa thông tin</DropdownMenuItem>
@@ -134,15 +135,5 @@ export function MemberList({
         </>
       )}
     </section>
-  )
-}
-
-function MoreIcon() {
-  return (
-    <svg width='16' height='16' viewBox='0 0 24 24' fill='currentColor' aria-hidden='true'>
-      <circle cx='5' cy='12' r='2' />
-      <circle cx='12' cy='12' r='2' />
-      <circle cx='19' cy='12' r='2' />
-    </svg>
   )
 }

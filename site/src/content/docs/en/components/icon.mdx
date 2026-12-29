@@ -1,0 +1,70 @@
+---
+title: "Interface icons"
+description: "96 SVG icons for buttons, menus and navigation: named as in Lucide, one stroke width, in the text colour, searchable in English and Vietnamese."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+import Tool from '../../../../components/Tool.astro'
+import UiIconGrid from '../../../../tools/ui-icon-grid.tsx'
+
+An interface needs many icons for very ordinary things: search, edit, delete, download. This set draws them with the same hand as the rest of Vietnam UI, so there is no other icon set to install.
+
+<Tool>
+  <UiIconGrid client:load lang="en" />
+</Tool>
+
+## Where Vietnam shows
+
+Where the shape curves anyway. The roof of the house sags and turns up at both ends like that of a village communal house. The bell is a temple bell, with a loop and a band across it, not a hand bell. Arrows and ticks bend slightly, like a brush stroke.
+
+A magnifying glass, a bin, a calendar and a pencil are drawn as they are: a straight handle, a flat lid. Bending them to look Vietnamese would only make them harder to recognise.
+
+## In an interface
+
+<Preview code={`<div style="display:flex;flex-wrap:wrap;gap:var(--vui-space-4);align-items:center">
+  <button class="vui-btn" data-variant="primary"><svg class="vui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.25V15M7 10c2.6.8 4.2 2.4 5 5 .8-2.6 2.4-4.2 5-5M2 14.75c.6 3.7 3 5.75 6.5 5.75h7c3.5 0 5.9-2.05 6.5-5.75"/></svg> Download</button>
+  <button class="vui-btn"><svg class="vui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.25-5L16 4.25A2.65 2.65 0 0 1 19.75 8L8.5 19.25ZM13.5 6.75l3.75 3.75"/></svg> Edit</button>
+  <button class="vui-btn" data-variant="quiet" data-icon aria-label="Notifications"><svg class="vui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.25 5.25V4.5a1.75 1.75 0 0 1 3.5 0v.75M4.5 17.5c1.2-1.2 1.75-2.7 1.75-4.5v-2.25a5.75 5.75 0 0 1 11.5 0V13c0 1.8.55 3.3 1.75 4.5ZM6.25 12.5h11.5M10 20.75h4"/></svg></button>
+</div>`} />
+
+## Guidelines
+
+- Words beside it say the same: the icon is decoration, `aria-hidden="true"` (the default in React). A button with only an icon takes an `aria-label` on the button.
+- The colour is the text's `color`. 1.25em by default, following the text.
+- The stroke is 1.5 on a 24 × 24 grid. At 16px use 1.75 so it does not fade; React does it by itself when `size` is a small number.
+- Left and right arrows and chevrons do not flip by themselves in a right-to-left interface.
+- Things and places of Vietnam, such as the conical hat or a bowl of phở, are in [Vietnamese life icons](/en/components/vn-icon/), on the same grid with the same stroke.
+
+## Without React
+
+Each icon is a file in the `@homielab/vui` package: `@homielab/vui/icons/ui/search.svg`. Paste its content into the page and add the class `vui-icon`, so it follows the colour and size of the text.
+
+## React
+
+```tsx
+import { DownloadIcon, SearchIcon } from '@/components/ui/icons'
+
+<Button><DownloadIcon /> Download</Button>
+<SearchIcon size={16} label='Search' />
+```
+
+Each icon is a component of its own, so a page loads only the icons it imports.
+
+Coming from `lucide-react`? The names are the same, so only the import changes. If your code uses the names without `Icon`, add `as`:
+
+```tsx
+import { SearchIcon as Search, Trash2Icon as Trash2 } from '@/components/ui/icons'
+```
+
+For an icon of your own, draw one path on the 24 × 24 grid and call `createIcon`:
+
+```tsx
+import { createIcon } from '@/components/ui/icon'
+
+export const SquareIcon = createIcon('SquareIcon', 'M5 5h14v14H5Z')
+```
+
+Install: `npx shadcn add @vui/icon`. See [React](/en/react/).
+
+<PropsTable name="icon" lang="en" />

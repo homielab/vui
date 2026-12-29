@@ -2351,6 +2351,34 @@
    ]
   }
  ],
+ "icon": [
+  {
+   "name": "Icon",
+   "props": [
+    {
+     "name": "size",
+     "type": "number | string",
+     "required": false,
+     "description": "Width and height: a number is pixels, a string any CSS length. Default 1.25em."
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "The accessible name. Without it the icon is decoration, hidden from screen readers."
+    },
+    {
+     "name": "d",
+     "type": "string",
+     "required": true,
+     "description": "The drawing: one path on a 24 × 24 grid."
+    }
+   ],
+   "inherits": [
+    "`<svg>`"
+   ]
+  }
+ ],
  "id-input": [
   {
    "name": "PhoneInput",

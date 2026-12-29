@@ -6,7 +6,7 @@ const h1 = 'margin:0;font-family:var(--vui-font-family-display);font-size:var(--
 const h2 = 'margin:0;font-family:var(--vui-font-family-display);font-size:var(--vui-font-size-title);line-height:var(--vui-font-line-height-tight)'
 const muted = 'margin:0;color:var(--vui-color-text-muted)'
 const icon = (d) =>
-  `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+  `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`
 
 const stats = [
   ['Quỹ hiện có', '128,4 triệu ₫', '<span class="vui-stat-trend" data-trend="up">Tăng 8%</span> so với cuối năm ngoái'],
@@ -73,10 +73,10 @@ ${activity.map(([status, time, date, title, text]) => `        <li class="vui-ti
 </section>`
 
 const links = [
-  ['Tổng quan', 'M2.5 7.5 8 3l5.5 4.5V13h-3.5v-3h-4v3H2.5z', true],
-  ['Khoản thu', 'M3 3h10v10H3zM5.5 6h5M5.5 8.5h5M5.5 11h3'],
-  ['Hội viên', 'M8 2.5v4M4 11V8.5h8V11M8 6.5v4.5M4 11v2.5M8 11v2.5M12 11v2.5'],
-  ['Lịch lễ', 'M2.5 4h11v9.5h-11zM2.5 7h11M5.5 2.5v3M10.5 2.5v3']
+  ['Tổng quan', 'M1.75 9.25c1 1.1 2.2 1.3 3.4.75C8.4 8.5 10.8 6.3 12 3.25c1.2 3.05 3.6 5.25 6.85 6.75 1.2.55 2.4.35 3.4-.75M5 10.25V18a2.5 2.5 0 0 0 2.5 2.5h9A2.5 2.5 0 0 0 19 18v-7.75M9.75 20.5V15h4.5v5.5', true],
+  ['Khoản thu', 'M13.5 2.75H7.25A2.25 2.25 0 0 0 5 5v14a2.25 2.25 0 0 0 2.25 2.25h9.5A2.25 2.25 0 0 0 19 19V8.25ZM13.5 2.75v5.5H19M8.75 12.5h6.5M8.75 16.5h6.5'],
+  ['Hội viên', 'M10.25 3h3.5a1.25 1.25 0 0 1 1.25 1.25v2.5a1.25 1.25 0 0 1-1.25 1.25h-3.5a1.25 1.25 0 0 1-1.25-1.25v-2.5a1.25 1.25 0 0 1 1.25-1.25ZM4 16h3.5a1.25 1.25 0 0 1 1.25 1.25v2.5a1.25 1.25 0 0 1-1.25 1.25h-3.5a1.25 1.25 0 0 1-1.25-1.25v-2.5a1.25 1.25 0 0 1 1.25-1.25ZM16.5 16h3.5a1.25 1.25 0 0 1 1.25 1.25v2.5a1.25 1.25 0 0 1-1.25 1.25h-3.5a1.25 1.25 0 0 1-1.25-1.25v-2.5a1.25 1.25 0 0 1 1.25-1.25ZM12 8v4M5.75 16v-1.5A2.5 2.5 0 0 1 8.25 12h7.5a2.5 2.5 0 0 1 2.5 2.5V16'],
+  ['Lịch lễ', 'M6.25 5h11.5a2.75 2.75 0 0 1 2.75 2.75v10a2.75 2.75 0 0 1-2.75 2.75h-11.5a2.75 2.75 0 0 1-2.75-2.75v-10a2.75 2.75 0 0 1 2.75-2.75ZM8 2.75V7M16 2.75V7M3.5 10.5h17']
 ]
 const menu = (indent) =>
   links
@@ -87,7 +87,7 @@ const menu = (indent) =>
 const shell = (main) => `<div style="container:vui-navbar / inline-size;display:flex;flex-direction:column;width:100%;min-height:26rem;border:1px solid var(--vui-color-border-default);background:var(--vui-color-bg-canvas)">
   <header class="vui-navbar">
     <div class="vui-navbar-start">
-      <button class="vui-btn vui-navbar-toggle" data-variant="quiet" data-icon type="button" aria-label="Mục lục" onclick="this.closest('.vui-navbar').nextElementSibling.showModal()"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <button class="vui-btn vui-navbar-toggle" data-variant="quiet" data-icon type="button" aria-label="Mục lục" onclick="this.closest('.vui-navbar').nextElementSibling.showModal()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></button>
       <a class="vui-navbar-brand" href="#">Đình Phú Mỹ</a>
     </div>
     <div class="vui-navbar-end"><span class="vui-avatar" data-size="sm" data-hue="ngoc" role="img" aria-label="Nguyễn Văn Bình">B</span></div>
@@ -110,7 +110,7 @@ ${menu('        ')}
 ${menu('            ')}
           </ul>
         </nav>
-        <button class="vui-btn" data-variant="quiet" data-size="sm" data-icon type="button" aria-label="Thu gọn mục lục" aria-pressed="false" style="justify-self:start">${icon('M2.5 3h11v10h-11zM6.5 3v10')}</button>
+        <button class="vui-btn" data-variant="quiet" data-size="sm" data-icon type="button" aria-label="Thu gọn mục lục" aria-pressed="false" style="justify-self:start">${icon('M6.25 3.5h11.5a2.75 2.75 0 0 1 2.75 2.75v11.5a2.75 2.75 0 0 1-2.75 2.75h-11.5a2.75 2.75 0 0 1-2.75-2.75v-11.5a2.75 2.75 0 0 1 2.75-2.75ZM9.5 3.5v17')}</button>
       </div>
     </div>
     ${main('style="flex:1;min-width:0;padding:var(--vui-space-5)"', `

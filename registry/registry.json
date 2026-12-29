@@ -904,6 +904,25 @@
       ]
     },
     {
+      "name": "icon",
+      "type": "registry:ui",
+      "title": "Interface icons",
+      "description": "96 line icons for buttons, menus and navigation, named as in Lucide: one component per icon, one stroke width, in the text colour.",
+      "files": [
+        {
+          "path": "registry/vui/ui/icon.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/vui/ui/icons.ts",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
       "name": "vn-icon",
       "type": "registry:ui",
       "title": "Vietnamese life icons",
@@ -1904,6 +1923,7 @@
         "@vui/pagination",
         "@vui/empty-state",
         "@vui/dropdown-menu",
+        "@vui/icon",
         "@vui/button"
       ]
     },
@@ -1975,6 +1995,7 @@
         "@vui/avatar",
         "@vui/button",
         "@vui/drawer",
+        "@vui/icon",
         "@vui/nav-menu",
         "@vui/navbar"
       ]
@@ -2028,6 +2049,7 @@
         }
       ],
       "registryDependencies": [
+        "@vui/icon",
         "@vui/vui-lib",
         "@vui/table",
         "@vui/tag"

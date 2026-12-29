@@ -185,7 +185,7 @@ function IdField<T>({
   )
 }
 
-const svg = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' } as const
+const svg = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.75, strokeLinecap: 'round', strokeLinejoin: 'round' } as const
 
 const phone: Kind<PhoneVN> = {
   format: formatPhoneVN,
@@ -200,7 +200,7 @@ const phone: Kind<PhoneVN> = {
   },
   plate: (
     <svg {...svg}>
-      <path d='M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2' />
+      <path d='M7.9 3.5H5.5a2 2 0 0 0-2 2.15C4.1 13.6 10.4 19.9 18.35 20.5a2 2 0 0 0 2.15-2v-2.4a2 2 0 0 0-1.4-1.9l-2.4-.75a2 2 0 0 0-2 .5l-.9.9a13 13 0 0 1-4.65-4.65l.9-.9a2 2 0 0 0 .5-2L9.8 4.9a2 2 0 0 0-1.9-1.4Z' />
     </svg>
   ),
   input: { type: 'tel', inputMode: 'tel', autoComplete: 'tel' }
@@ -213,9 +213,7 @@ const cccd: Kind<CccdVN> = {
   fits: (text) => text.replace(/\D/g, '').length <= 12,
   plate: (
     <svg {...svg}>
-      <rect x='3' y='5' width='18' height='14' rx='2' />
-      <circle cx='9' cy='11' r='2' />
-      <path d='M6 16c.5-1.5 1.6-2 3-2s2.5.5 3 2M15 10h3M15 14h3' />
+      <path d='M5.25 4.5h13.5a2.75 2.75 0 0 1 2.75 2.75v9.5a2.75 2.75 0 0 1-2.75 2.75h-13.5a2.75 2.75 0 0 1-2.75-2.75v-9.5a2.75 2.75 0 0 1 2.75-2.75ZM10.5 10a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM5.25 15.75c.45-1.5 1.6-2.25 3.25-2.25s2.8.75 3.25 2.25M15 10h3.25M15 14h3.25' />
     </svg>
   ),
   input: { type: 'text', inputMode: 'numeric', autoComplete: 'off' }

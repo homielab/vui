@@ -35,5 +35,5 @@ jobs:
       - name: Generated files are committed
         # status, not diff: a new generated file that was never committed is caught too
         run: |
-          changed=$(git status --porcelain -- themes site/public/r registry/vui/ui/lotus-paths.ts registry/vui/ui/vn-icon-paths.ts skills/vui/references/tokens.md site/src/props.json examples)
+          changed=$(git status --porcelain -- themes site/public/r registry/vui/ui/lotus-paths.ts registry/vui/ui/vn-icon-paths.ts registry/vui/ui/icons.ts skills/vui/references/tokens.md site/src/props.json examples)
           if [ -n "$changed" ]; then echo "$changed"; exit 1; fi

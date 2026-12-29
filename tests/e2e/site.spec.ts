@@ -8,7 +8,7 @@ import { expect, test } from '@playwright/test'
 const unfoldCode = (page: import('@playwright/test').Page) =>
   page.evaluate(() => document.querySelectorAll('.vui-preview-code[data-folded]').forEach((el) => el.removeAttribute('data-folded')))
 
-const PAGES = ['/', '/colors/', '/chart-colors/', '/components/button/', '/components/input/', '/components/vn-icon/', '/en/components/vn-icon/', '/motifs/', '/editor-themes/', '/customize/', '/en/']
+const PAGES = ['/', '/colors/', '/chart-colors/', '/components/button/', '/components/input/', '/components/icon/', '/en/components/icon/', '/components/vn-icon/', '/en/components/vn-icon/', '/motifs/', '/editor-themes/', '/customize/', '/en/']
 
 for (const theme of ['light', 'dark'] as const) {
   test.describe(`${theme} theme`, () => {

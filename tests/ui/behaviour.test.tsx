@@ -19,6 +19,7 @@ import { Divider } from '../../registry/vui/ui/divider'
 import { Seal } from '../../registry/vui/ui/seal'
 import { Tag } from '../../registry/vui/ui/tag'
 import { VnFlag } from '../../registry/vui/ui/vn-flag'
+import { SearchIcon } from '../../registry/vui/ui/icons'
 import { VN_ICONS, VnIcon } from '../../registry/vui/ui/vn-icon'
 import { LunarYear, ZODIAC_ANIMALS, ZodiacIcon } from '../../registry/vui/ui/zodiac'
 import { HoaGiap, HoaGiapPicker, hoaGiapStart } from '../../registry/vui/ui/hoa-giap'
@@ -110,6 +111,36 @@ test('VnIcon: decoration by default, an image when it has a label', async () => 
   expect([alone.getAttribute('role'), alone.getAttribute('aria-label'), alone.getAttribute('aria-hidden')]).toEqual(['img', 'Phở', null])
   expect(alone.style.blockSize).toBe('32px')
   expect(alone.querySelector('path')!.getAttribute('d')).not.toBe(beside.querySelector('path')!.getAttribute('d'))
+})
+
+test('interface icons: decoration by default, an image when labelled, a heavier line when small', async () => {
+  const host = await mount(
+    <>
+      <SearchIcon id='text' />
+      <SearchIcon id='small' size={16} label='Tìm' />
+      <SearchIcon id='own' size={16} strokeWidth={1} />
+    </>
+  )
+  const at = (id: string, name: string) => host.querySelector(`#${id}`)!.getAttribute(name)
+  expect([at('text', 'role'), at('text', 'aria-hidden')]).toEqual([null, 'true'])
+  expect([at('small', 'role'), at('small', 'aria-label'), at('small', 'aria-hidden')]).toEqual(['img', 'Tìm', null])
+  expect(Number(at('small', 'stroke-width'))).toBeGreaterThan(Number(at('text', 'stroke-width')))
+  expect(at('own', 'stroke-width')).toBe('1')
+})
+
+test('importing one interface icon leaves the others out of the bundle', async () => {
+  const root = new URL('../../', import.meta.url).pathname
+  const entry = `${root}registry/vui/one-icon.tsx`
+  const built = await Bun.build({
+    entrypoints: [entry],
+    files: { [entry]: "import { SearchIcon } from '@/registry/vui/ui/icons'\nconsole.log(SearchIcon)" },
+    external: ['react', 'react/*'],
+    tsconfig: `${root}registry/tsconfig.json`,
+    minify: { syntax: true }
+  })
+  const code = await built.outputs[0].text()
+  expect(code).toContain('SearchIcon')
+  expect(code).not.toContain('Trash2Icon')
 })
 
 test('VnFlag: named on its own, hidden beside text, sized by width', async () => {

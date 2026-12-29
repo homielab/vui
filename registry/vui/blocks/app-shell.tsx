@@ -5,6 +5,7 @@ import { useState, type ComponentProps, type ReactNode } from 'react'
 import { Avatar } from '@/registry/vui/ui/avatar'
 import { Button } from '@/registry/vui/ui/button'
 import { Drawer, DrawerContent, DrawerTitle, DrawerTrigger } from '@/registry/vui/ui/drawer'
+import { CalendarIcon, FileTextIcon, HouseIcon, NetworkIcon, PanelLeftIcon } from '@/registry/vui/ui/icons'
 import { NavMenu, NavMenuItem } from '@/registry/vui/ui/nav-menu'
 import { Navbar, NavbarBrand, NavbarEnd, NavbarStart, NavbarToggle } from '@/registry/vui/ui/navbar'
 
@@ -17,17 +18,11 @@ export interface AppShellLink {
   current?: boolean
 }
 
-const icon = (d: string) => (
-  <svg width='16' height='16' viewBox='0 0 16 16' aria-hidden='true'>
-    <path d={d} fill='none' stroke='currentColor' strokeWidth='1.5' strokeLinecap='round' strokeLinejoin='round' />
-  </svg>
-)
-
 const LINKS: AppShellLink[] = [
-  { href: '#tong-quan', label: 'Tổng quan', icon: icon('M2.5 7.5 8 3l5.5 4.5V13h-3.5v-3h-4v3H2.5z'), current: true },
-  { href: '#khoan-thu', label: 'Khoản thu', icon: icon('M3 3h10v10H3zM5.5 6h5M5.5 8.5h5M5.5 11h3') },
-  { href: '#hoi-vien', label: 'Hội viên', icon: icon('M8 2.5v4M4 11V8.5h8V11M8 6.5v4.5M4 11v2.5M8 11v2.5M12 11v2.5') },
-  { href: '#lich-le', label: 'Lịch lễ', icon: icon('M2.5 4h11v9.5h-11zM2.5 7h11M5.5 2.5v3M10.5 2.5v3') }
+  { href: '#tong-quan', label: 'Tổng quan', icon: <HouseIcon size={16} />, current: true },
+  { href: '#khoan-thu', label: 'Khoản thu', icon: <FileTextIcon size={16} /> },
+  { href: '#hoi-vien', label: 'Hội viên', icon: <NetworkIcon size={16} /> },
+  { href: '#lich-le', label: 'Lịch lễ', icon: <CalendarIcon size={16} /> }
 ]
 
 export interface AppShellProps extends ComponentProps<'div'> {
@@ -103,7 +98,7 @@ export function AppShell({
             <Button
               variant='quiet'
               size='sm'
-              icon={icon('M2.5 3h11v10h-11zM6.5 3v10')}
+              icon={<PanelLeftIcon size={16} />}
               aria-label='Thu gọn mục lục'
               aria-pressed={collapsed}
               onClick={() => setCollapsed(!collapsed)}

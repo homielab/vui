@@ -112,6 +112,9 @@ const { note } = Astro.props
     padding: 0;
     list-style: none;
   }
+  .vui-icon-grid[data-compact] {
+    grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+  }
   .vui-icon-grid li {
     display: grid;
     align-content: start;
