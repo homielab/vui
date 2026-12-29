@@ -1,6 +1,6 @@
 ---
 title: "Interface icons"
-description: "96 SVG icons for buttons, menus and navigation: named as in Lucide, one stroke width, in the text colour, searchable in English and Vietnamese."
+description: "219 SVG icons for buttons, menus and navigation: named as in Lucide, one stroke width, in the text colour, searchable in English and Vietnamese."
 ---
 
 import Preview from '../../../../components/Preview.astro'
@@ -56,6 +56,8 @@ Coming from `lucide-react`? The names are the same, so only the import changes. 
 ```tsx
 import { SearchIcon as Search, Trash2Icon as Trash2 } from '@/components/ui/icons'
 ```
+
+A few old Lucide names go by their current ones: `Loader2` is `LoaderCircleIcon`, `AlertCircle` is `CircleAlertIcon`, `AlertTriangle` is `TriangleAlertIcon`, `CheckCircle2` is `CircleCheckIcon`, `MoreHorizontal` is `EllipsisIcon`, `MoreVertical` is `EllipsisVerticalIcon`. Near twins share one drawing: for `UserRound` take `UserIcon`, for `UsersRound` `UsersIcon`, for `LockKeyhole` `LockIcon`, for `CircleCheckBig` `CircleCheckIcon`.
 
 For an icon of your own, draw one path on the 24 × 24 grid and call `createIcon`:
 
