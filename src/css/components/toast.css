@@ -40,12 +40,18 @@
     color: var(--vui-color-text-default);
     box-shadow: var(--vui-shadow-md);
   }
+  /* Base UI renders the title as an <h2> and the text as a <p> */
   .vui-toast-title {
+    margin: 0;
+    font-family: inherit;
+    font-size: var(--vui-font-size-body);
     font-weight: var(--vui-font-weight-semibold);
+    line-height: var(--vui-font-line-height-tight);
     padding-block-start: 2px;
   }
   .vui-toast-text {
     grid-column: 2;
+    margin: 0;
     font-size: var(--vui-font-size-small);
     color: var(--vui-color-text-muted);
   }
@@ -58,6 +64,13 @@
     grid-column: 2;
     justify-self: start;
     margin-block-start: var(--vui-space-1);
+  }
+  /* A title alone: it and the icon centre on the taller close button */
+  .vui-toast:has(> .vui-toast-title + .vui-toast-close) > .vui-toast-title {
+    padding-block: calc((var(--vui-size-control-sm) - 1em * var(--vui-font-line-height-tight)) / 2);
+  }
+  .vui-toast:has(> .vui-toast-title + .vui-toast-close)::before {
+    margin-block: calc((var(--vui-size-control-sm) - 20px) / 2) 0;
   }
   /* Base UI: transitions in from data-starting-style and out to data-ending-style
      (it waits for them before removing the toast); a swipe drags it sideways */

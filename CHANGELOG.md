@@ -14,7 +14,8 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ### Fixed
 
-- Menu items stay inside their menu in apps without a CSS reset.
+- Menu items stay inside their menu, and toast titles keep their size, in apps without a CSS reset.
+- Alerts and toasts no longer have extra space at the bottom, and toast titles use the interface font.
 
 ## 0.15.0 - 2026-12-29
 

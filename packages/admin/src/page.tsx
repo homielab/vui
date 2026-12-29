@@ -11,7 +11,7 @@ function Heading({ level: Level, id, title, description, actions }: { level: 'h1
           style={{
             margin: 0,
             fontFamily: 'var(--vui-font-family-display)',
-            fontSize: Level === 'h1' ? 'var(--vui-font-size-heading)' : 'var(--vui-font-size-title)',
+            fontSize: Level === 'h1' ? 'var(--vui-font-size-title)' : 'var(--vui-font-size-heading)',
             lineHeight: 'var(--vui-font-line-height-tight)',
             overflowWrap: 'anywhere'
           }}>

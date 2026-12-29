@@ -23,13 +23,17 @@
     --vui-tone-soft: var(--vui-color-danger-soft);
     --vui-tone-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-.75 3.5h1.5v5h-1.5zm0 6.25h1.5v1.5h-1.5z'/%3E%3C/svg%3E");
   }
+  /* The icon stays in row 1: spanning more would add empty rows, and their gaps */
+  :where(.vui-alert, .vui-toast) > * {
+    grid-column: 2;
+  }
   .vui-alert::before,
   .vui-toast::before {
     content: '';
-    grid-row: span 3;
+    grid-area: 1 / 1;
     inline-size: 20px;
     block-size: 20px;
-    margin-block-start: 1px;
+    margin-block: 1px -1px;
     background: var(--vui-tone, var(--vui-color-info-default));
     -webkit-mask: var(--vui-tone-icon, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-.75 6h1.5v5h-1.5zm0-2.75h1.5v1.5h-1.5z'/%3E%3C/svg%3E")) center / contain no-repeat;
     mask: var(--vui-tone-icon, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-.75 6h1.5v5h-1.5zm0-2.75h1.5v1.5h-1.5z'/%3E%3C/svg%3E")) center / contain no-repeat;
