@@ -97,6 +97,7 @@ export const Route = createRootRoute({
 - **Mục đang mở**: menu đánh dấu mục khớp với đường dẫn. Ở `/orders/1042`, mục `/orders` được đánh dấu; nếu nhiều mục cùng khớp thì lấy mục dài nhất. Mục `/` chỉ khớp với chính nó.
 - **Sidebar** thu gọn thành cột icon và nhớ lựa chọn. Khi khung hẹp hơn 36rem, nút menu mở drawer thay cho sidebar.
 - **Giao diện**: sáng, tối hoặc theo hệ thống, có lưu lại.
+- **Bàn phím**: lần Tab đầu tiên hiện link "Tới nội dung chính" ([Skip link](/components/skip-link/)), bỏ qua thanh trên và menu. Khung có sẵn link này, bạn không thêm cái thứ hai.
 - **Mất mạng**: khung báo ở trên nội dung và giữ nguyên trang đang mở.
 
 `AdminShell` có hai chỗ để đặt phần của bạn trên thanh trên: `actions` (tìm kiếm, link trợ giúp) và `userMenu`, thay cho menu người dùng có sẵn. Mỗi trang tự có một thẻ `<h1>`.

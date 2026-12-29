@@ -1,0 +1,44 @@
+  /* Skip link: the first link of the page, to its main content. Out of sight until the
+     keyboard reaches it, then at the top corner, over a sticky bar. Clipped rather than
+     display: none, which would take it out of the Tab order. */
+  .vui-skip-link {
+    position: fixed;
+    inset-block-start: var(--vui-space-2);
+    inset-inline-start: var(--vui-space-2);
+    z-index: var(--vui-layer-overlay);
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--vui-size-control-md);
+    max-inline-size: calc(100% - 2 * var(--vui-space-2));
+    padding: var(--vui-space-2) var(--vui-space-4);
+    border: 1px solid var(--vui-color-border-strong);
+    border-radius: var(--vui-radius-md);
+    background: var(--vui-color-bg-raised);
+    color: var(--vui-color-text-default);
+    font-family: var(--vui-font-family-sans);
+    font-size: var(--vui-font-size-body);
+    font-weight: var(--vui-font-weight-semibold);
+    line-height: var(--vui-font-line-height-tight);
+    text-decoration: none;
+    box-shadow: var(--vui-shadow-md);
+  }
+  .vui-skip-link:not(:focus) {
+    inline-size: 1px;
+    min-block-size: 0;
+    block-size: 1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .vui-skip-link:focus {
+    outline: 2px solid var(--vui-color-focus);
+    outline-offset: 2px;
+  }
+  @media (forced-colors: active) {
+    .vui-skip-link {
+      color: LinkText;
+    }
+  }

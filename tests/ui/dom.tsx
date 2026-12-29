@@ -43,8 +43,8 @@ export async function click(el: Element) {
 
 /**
  * A key pressed on the focused element. The DOM used here has no default actions, so the two
- * the tests need are done as the browser does them: Enter and Space click a button, Space
- * clicks a checkbox or radio.
+ * the tests need are done as the browser does them: Enter and Space click a button, Enter
+ * follows a link, Space clicks a checkbox or radio.
  */
 export async function press(key: string) {
   const el = document.activeElement as HTMLElement
@@ -53,7 +53,8 @@ export async function press(key: string) {
     const down = el.dispatchEvent(new KeyboardEvent('keydown', init))
     const input = el instanceof HTMLInputElement && (el.type === 'checkbox' || el.type === 'radio')
     const button = el instanceof HTMLButtonElement
-    if (down && ((key === ' ' && (input || button)) || (key === 'Enter' && button))) el.click()
+    const link = el instanceof HTMLAnchorElement && el.hasAttribute('href')
+    if (down && ((key === ' ' && (input || button)) || (key === 'Enter' && (button || link)))) el.click()
     el.dispatchEvent(new KeyboardEvent('keyup', init))
   })
 }

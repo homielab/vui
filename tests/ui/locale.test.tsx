@@ -39,6 +39,7 @@ import { OtpInput } from '../../registry/vui/ui/otp'
 import { Pagination } from '../../registry/vui/ui/pagination'
 import { Rating, RatingDisplay } from '../../registry/vui/ui/rating'
 import { Resizable, ResizablePanel } from '../../registry/vui/ui/resizable'
+import { SkipLink } from '../../registry/vui/ui/skip-link'
 import { Spinner } from '../../registry/vui/ui/spinner'
 import { Stat } from '../../registry/vui/ui/stat'
 import { Step, Steps } from '../../registry/vui/ui/steps'
@@ -122,6 +123,7 @@ const CASES: Case[] = [
   ['Combobox, loading', <Combobox key='x' label='City' items={[]} loading />, () => opened('.vui-combobox-trigger')],
   ['Combobox, one chosen', <Combobox key='x' label='City' items={[]} defaultValue={{ value: 'a', label: 'A' }} />],
   ['Combobox, several chosen', <Combobox key='x' label='City' items={[]} multiple defaultValue={[{ value: 'a', label: 'A' }]} />],
+  ['SkipLink', <SkipLink key='x' href='#content' />],
   ['NumberField', <NumberField key='x' label='Guests' defaultValue={2} />],
   ['Rating', <Rating key='x' legend='Score' />],
   ['RatingDisplay', <RatingDisplay key='x' value={4} />],

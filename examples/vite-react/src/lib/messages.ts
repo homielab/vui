@@ -255,6 +255,11 @@ export const resizableText = {
   en: { resize: 'Resize panel' }
 }
 
+export const skipLinkText = {
+  vi: { label: 'Tới nội dung chính' },
+  en: { label: 'Skip to main content' }
+}
+
 export const spinnerText = {
   vi: { label: 'Đang tải' },
   en: { label: 'Loading' }

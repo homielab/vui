@@ -10,6 +10,7 @@ import { Drawer, DrawerContent, DrawerTitle, DrawerTrigger } from '@homielab/vui
 import { PanelLeftIcon } from '@homielab/vui-react/icons'
 import { NavMenu, NavMenuGroup, NavMenuItem } from '@homielab/vui-react/nav-menu'
 import { Navbar, NavbarBrand, NavbarEnd, NavbarStart, NavbarToggle } from '@homielab/vui-react/navbar'
+import { SkipLink } from '@homielab/vui-react/skip-link'
 
 import { useCollapsed, useOnline } from './browser.js'
 import { AuthGuard, SessionNotices, UserMenu } from './guard.js'
@@ -21,6 +22,8 @@ import { ThemeMenu } from './theme-menu.js'
 
 /** The height of a Navbar: the sidebar sticks under it. */
 const BAR = '56px'
+/** The id of <main>, where the skip link leads. */
+const CONTENT = 'vui-admin-content'
 
 function MenuItem({ item, match, collapsed, onSelect }: { item: AdminMenuItem; match: MenuMatch | null; collapsed: boolean; onSelect?: () => void }) {
   const { label, icon, badge } = item
@@ -97,6 +100,7 @@ export interface AdminShellProps {
 export function AdminShell(props: AdminShellProps) {
   return (
     <AuthGuard>
+      <SkipLink href={`#${CONTENT}`} />
       <Frame {...props} />
     </AuthGuard>
   )
@@ -192,7 +196,12 @@ function Frame({ userMenu = <UserMenu />, actions, children }: AdminShellProps) 
           )}
           <SessionNotices />
           <Trail match={match} />
-          <main aria-label={words.content} style={{ flex: 1, minInlineSize: 0 }}>
+          <main
+            id={CONTENT}
+            tabIndex={-1}
+            aria-label={words.content}
+            // Scrolled to, it stops under the sticky bar
+            style={{ flex: 1, minInlineSize: 0, scrollMarginBlockStart: `calc(${BAR} + var(--vui-space-5))` }}>
             <AdminErrorBoundary resetKey={pathname}>{children}</AdminErrorBoundary>
           </main>
         </div>

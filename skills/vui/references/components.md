@@ -1992,6 +1992,38 @@ import { Link } from '@/components/ui/link'
 - `render`: swaps the `<a>` for your router's link (e.g. Next.js `Link`); the class and props are merged in.
 - Takes every `<a>` prop and `ref`.
 
+## Skip link
+
+The first link of the page, seen only on keyboard focus: past the top bar and the menu, to the main content.
+
+```html
+<a class="vui-skip-link" href="#content">Skip to main content</a>
+<header class="vui-navbar">…</header>
+<main id="content" tabindex="-1">…</main>
+```
+
+- Make it the first element of the page, before the top bar. One per page.
+- It leads to `<main>`, which has an `id` and `tabindex="-1"` so that it can take the focus.
+- Keep it outside any box with `transform` or `contain`, so it sits in the corner of the screen, not of the box.
+- With a sticky top bar, give the target a `scroll-margin-top` of the bar's height, so the bar does not cover the start of the content.
+- Once shown, it sits over a sticky bar, with a clear focus ring in both themes.
+- Meets WCAG 2.4.1 (Bypass Blocks).
+
+React (`npx shadcn add @vui/skip-link`):
+
+```tsx
+import { SkipLink } from '@/components/ui/skip-link'
+
+<SkipLink href='#content' />
+<Header />
+<main id='content'>…</main>
+```
+
+- `href`: `#` and the id of the content. If the target cannot take the focus yet, the component adds `tabindex="-1"` to it.
+- It says "Tới nội dung chính", or "Skip to main content" inside `<VuiProvider locale='en'>`. Pass `children` to change the words.
+- It moves the focus and leaves the address alone, so your router does not navigate.
+- Takes every `<a>` prop and `ref`.
+
 ## Tabs
 
 Views of the same thing, one at a time.

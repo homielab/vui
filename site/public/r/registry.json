@@ -1550,6 +1550,22 @@
       ]
     },
     {
+      "name": "skip-link",
+      "type": "registry:ui",
+      "title": "Skip link",
+      "description": "The first link of the page, seen on keyboard focus: past the menu to the main content.",
+      "files": [
+        {
+          "path": "registry/vui/ui/skip-link.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib",
+        "@vui/locale"
+      ]
+    },
+    {
       "name": "link",
       "type": "registry:ui",
       "title": "Link",

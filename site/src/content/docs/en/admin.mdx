@@ -94,6 +94,7 @@ export const Route = createRootRoute({
 - **Where you are**: the menu marks the item that matches the path. On `/orders/1042` it marks `/orders`; when several match, the longest wins. The item `/` matches only itself.
 - **The sidebar** folds to a column of icons and remembers it. When the frame is narrower than 36rem, the menu button opens a drawer instead.
 - **Theme**: light, dark or as the system, remembered.
+- **Keyboard**: the first Tab shows the link "Skip to main content" ([Skip link](/en/components/skip-link/)), past the top bar and the menu. It is built in, so don't add a second one.
 - **Offline**: the frame says so above the content and leaves the open page as it is.
 
 `AdminShell` has two places for your own parts in the top bar: `actions` (search, a help link) and `userMenu`, in place of the built-in user menu. Each page has its own `<h1>`.

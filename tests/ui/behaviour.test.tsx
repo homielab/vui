@@ -60,6 +60,7 @@ import { Pagination } from '../../registry/vui/ui/pagination'
 import { Popover, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from '../../registry/vui/ui/popover'
 import { RadioGroup } from '../../registry/vui/ui/radio-group'
 import { Rating, RatingDisplay } from '../../registry/vui/ui/rating'
+import { SkipLink } from '../../registry/vui/ui/skip-link'
 import { Slider } from '../../registry/vui/ui/slider'
 import { Switch } from '../../registry/vui/ui/switch'
 import { Textarea } from '../../registry/vui/ui/textarea'
@@ -2128,4 +2129,29 @@ test('Command: a key event without a key is ignored; closed by the parent, it op
   await act(async () => setOpen(true))
   const again = await until(() => document.querySelector<HTMLInputElement>('.vui-command input'), 'the search field again')
   expect(again.value).toBe('')
+})
+
+test('SkipLink shows only while it has the focus; Enter takes the focus to the content, not the address', async () => {
+  const css = await Bun.file(new URL('../../src/css/components/skip-link.css', import.meta.url)).text()
+  const host = await mount(
+    <>
+      <style>{css}</style>
+      <SkipLink href='#content' />
+      <main id='content'>Page</main>
+    </>
+  )
+  const link = host.querySelector('a')!
+  const hidden = () => {
+    // happy-dom keeps the computed style over a change of focus; a changed attribute renews it
+    link.toggleAttribute('data-renew')
+    return getComputedStyle(link).clipPath === 'inset(50%)'
+  }
+  expect(hidden()).toBe(true)
+  await focus(link)
+  expect(hidden()).toBe(false)
+  const before = location.href
+  await press('Enter')
+  expect(document.activeElement).toBe(host.querySelector('main'))
+  expect(location.href).toBe(before)
+  expect(hidden()).toBe(true)
 })

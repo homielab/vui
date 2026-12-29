@@ -1,0 +1,43 @@
+---
+title: "Skip link"
+description: "The link \"Skip to main content\", shown on the first Tab, takes keyboard users past the top bar and the menu."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+On every page, keyboard users have to Tab through the top bar and the menu before they reach the content. A skip link takes them there in one step. It stays out of sight until it has the focus, so mouse users never see it.
+
+<Preview code={`<div style="contain:layout;inline-size:100%;border:1px solid var(--vui-color-border-default);border-radius:var(--vui-radius-md)">
+  <a class="vui-skip-link" href="#content">Skip to main content</a>
+  <header class="vui-navbar"><div class="vui-navbar-start"><a class="vui-navbar-brand" href="#">Vạn family</a></div><nav class="vui-navbar-end" aria-label="Sample page"><ul class="vui-navbar-links"><li><a class="vui-navbar-link" href="#">Family tree</a></li></ul></nav></header>
+  <div id="content" tabindex="-1" style="padding:var(--vui-space-5)">Click in this box, then press Shift + Tab until the link shows in the top corner.</div>
+</div>`} />
+
+## Guidelines
+
+- Make it the first element of the page, before the top bar. One per page.
+- It leads to `<main>`, which has an `id` and `tabindex="-1"` so that it can take the focus.
+- Keep it outside any box with `transform` or `contain`, so it sits in the corner of the screen, not of the box.
+- With a sticky top bar, give the target a `scroll-margin-top` of the bar's height, so the bar does not cover the start of the content.
+- Once shown, it sits over a sticky bar, with a clear focus ring in both themes.
+- Meets WCAG 2.4.1 (Bypass Blocks).
+
+## React
+
+```tsx
+import { SkipLink } from '@/components/ui/skip-link'
+
+<SkipLink href='#content' />
+<Header />
+<main id='content'>…</main>
+```
+
+- `href`: `#` and the id of the content. If the target cannot take the focus yet, the component adds `tabindex="-1"` to it.
+- It says "Tới nội dung chính", or "Skip to main content" inside `<VuiProvider locale='en'>`. Pass `children` to change the words.
+- It moves the focus and leaves the address alone, so your router does not navigate.
+- Takes every `<a>` prop and `ref`.
+
+Install: `npx shadcn add @vui/skip-link`. See [React](/en/react/).
+
+<PropsTable name="skip-link" lang="en" />

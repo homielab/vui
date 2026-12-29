@@ -34,7 +34,7 @@ const printed = markup + (script ? `\n\n<script>\n${await pretty(script, 'babel'
 // point at the light copy.
 const dark = html.replace(/\b(id|for|name|list|popovertarget|aria-describedby|aria-labelledby|aria-controls)="([^"]+)"/g, (_, attr, value) =>
   `${attr}="${value.split(' ').map((v: string) => `${v}-dark`).join(' ')}"`
-)
+).replace(/\bhref="#([^"]+)"/g, (link, id) => (html.includes(`id="${id}"`) ? `href="#${id}-dark"` : link))
 ---
 
 <figure class='vui-preview not-content'>

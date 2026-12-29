@@ -4326,6 +4326,22 @@
    ]
   }
  ],
+ "skip-link": [
+  {
+   "name": "SkipLink",
+   "props": [
+    {
+     "name": "href",
+     "type": "`#${string}`",
+     "required": true,
+     "description": "'#' and the id of the main content, e.g. '#content'."
+    }
+   ],
+   "inherits": [
+    "`<a>`"
+   ]
+  }
+ ],
  "slider": [
   {
    "name": "Slider",

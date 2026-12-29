@@ -107,6 +107,18 @@ test('the menu follows the router, and the landmarks have names', async () => {
   expect(host.querySelectorAll('main')).toHaveLength(1)
 })
 
+test('the first stop of the Tab key skips to <main>, and the page stays', async () => {
+  path = '/orders'
+  const host = await app()
+  const first = host.querySelector<HTMLElement>('a[href], button, input, [tabindex="0"]')!
+  expect(first.className).toBe('vui-skip-link')
+  const before = location.href
+  await focus(first)
+  await press('Enter')
+  expect(document.activeElement).toBe(host.querySelector('main'))
+  expect([path, location.href]).toEqual(['/orders', before])
+})
+
 test('the collapsed sidebar survives a reload; its items keep their names and counts', async () => {
   let host = await app()
   await focus(named(/^Collapse/, host))
