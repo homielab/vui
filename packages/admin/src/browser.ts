@@ -3,6 +3,8 @@ import { useSyncExternalStore } from 'react'
 
 import { THEME_STORAGE_KEY, type Theme } from '@homielab/vui-react/vui'
 
+export const reload = () => location.reload()
+
 const SIDEBAR_KEY = 'vui-admin-sidebar'
 const sidebarListeners = new Set<() => void>()
 /** Holds the choice for this page only, when storage is off (private mode). */

@@ -1,7 +1,7 @@
 {
   "name": "@homielab/vui-admin",
   "version": "0.15.0",
-  "description": "The frame of an admin app in Vietnam UI (vui): sidebar, top bar, breadcrumb, light and dark themes, error and offline pages. You write the menu and the pages.",
+  "description": "The frame of an admin app in Vietnam UI (vui): sign-in, sidebar, top bar, breadcrumb, light and dark themes, error and offline pages. You write the menu and the pages.",
   "license": "MIT",
   "author": "HomieLab (https://homielab.com)",
   "homepage": "https://vui.homielab.com/en/admin/",
@@ -38,6 +38,10 @@
     "./tanstack-router": {
       "types": "./dist/tanstack-router.d.ts",
       "default": "./dist/tanstack-router.js"
+    },
+    "./worker": {
+      "types": "./dist/worker.d.ts",
+      "default": "./dist/worker.js"
     },
     "./styles.css": "./styles.css",
     "./package.json": "./package.json"

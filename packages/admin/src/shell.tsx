@@ -12,6 +12,7 @@ import { NavMenu, NavMenuGroup, NavMenuItem } from '@homielab/vui-react/nav-menu
 import { Navbar, NavbarBrand, NavbarEnd, NavbarStart, NavbarToggle } from '@homielab/vui-react/navbar'
 
 import { useCollapsed, useOnline } from './browser.js'
+import { AuthGuard, SessionNotices, UserMenu } from './guard.js'
 import { matchMenu, type AdminMenuItem, type MenuMatch } from './menu.js'
 import { useWords } from './messages.js'
 import { AdminErrorBoundary } from './pages.js'
@@ -80,7 +81,7 @@ function Trail({ match }: { match: MenuMatch | null }) {
 }
 
 export interface AdminShellProps {
-  /** The end of the top bar: who is signed in, and signing out. */
+  /** The end of the top bar. Default: UserMenu, when the config has auth. */
   userMenu?: ReactNode
   /** Before the theme and user menus: search, a link to the help. */
   actions?: ReactNode
@@ -90,9 +91,18 @@ export interface AdminShellProps {
 
 /**
  * The frame of the admin app: a top bar, a sidebar that folds to icons, the breadcrumb and the
- * page in <main>. Narrower than 36rem, the sidebar gives way to a drawer.
+ * page in <main>. Narrower than 36rem, the sidebar gives way to a drawer. With auth in the
+ * config, nothing of it shows until someone is signed in.
  */
-export function AdminShell({ userMenu, actions, children }: AdminShellProps) {
+export function AdminShell(props: AdminShellProps) {
+  return (
+    <AuthGuard>
+      <Frame {...props} />
+    </AuthGuard>
+  )
+}
+
+function Frame({ userMenu = <UserMenu />, actions, children }: AdminShellProps) {
   const { config } = useAdmin()
   const words = useWords()
   const pathname = config.router.usePathname()
@@ -180,6 +190,7 @@ export function AdminShell({ userMenu, actions, children }: AdminShellProps) {
               {words.offlineNotice}
             </Alert>
           )}
+          <SessionNotices />
           <Trail match={match} />
           <main aria-label={words.content} style={{ flex: 1, minInlineSize: 0 }}>
             <AdminErrorBoundary resetKey={pathname}>{children}</AdminErrorBoundary>

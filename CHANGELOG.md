@@ -6,8 +6,12 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ### Added
 
-- `@homielab/vui-admin`: the frame of an admin app, ready to import. Give it your menu and your router; it brings the sidebar, top bar, breadcrumb, light and dark themes, and error pages.
+- `@homielab/vui-admin`: the frame of an admin app, ready to import. Give it your menu and your router; it brings the sidebar, top bar, breadcrumb, light and dark themes, and error pages. Sign-in works with Cloudflare Access, a password or your own provider, and an API client and a Worker proxy come with it.
 - A page for Vietnam UI Sans: type in the font, switch its features, copy characters and download it. The docs now use version 1.1.
+
+### Fixed
+
+- Menu items stay inside their menu in apps without a CSS reset.
 
 ## 0.15.0 - 2026-12-29
 

@@ -8,11 +8,9 @@ import { EmptyState } from '@homielab/vui-react/empty-state'
 import { TriangleAlertIcon, WifiOffIcon } from '@homielab/vui-react/icons'
 import { buttonProps } from '@homielab/vui-react/vui'
 
-import { useOnline } from './browser.js'
+import { reload, useOnline } from './browser.js'
 import { useWords } from './messages.js'
 import { AppLink, useMaybeAdmin } from './provider.js'
-
-const reload = () => location.reload()
 
 function HomeLink({ variant }: { variant: 'primary' | 'secondary' }) {
   const words = useWords()

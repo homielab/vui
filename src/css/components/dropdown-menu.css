@@ -8,6 +8,7 @@
     display: flex;
     align-items: center;
     gap: var(--vui-space-2);
+    box-sizing: border-box;
     inline-size: 100%;
     min-block-size: var(--vui-size-control-md);
     padding-block: 0;

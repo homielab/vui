@@ -49,11 +49,16 @@ test('an app of two pages on TanStack Router type-checks and bundles', async () 
   await writeFile(
     path.join(dir, 'app.tsx'),
     `import { createRootRoute, createRoute, createRouter, Outlet, RouterProvider } from '@tanstack/react-router'
-import { AdminProvider, AdminShell, NotFoundPage, useBreadcrumb, type AdminConfig } from '@homielab/vui-admin'
+import { accessAuth, AdminProvider, AdminShell, createApi, NotFoundPage, passwordAuth, useBreadcrumb, type AdminAuth, type AdminConfig } from '@homielab/vui-admin'
 import { RouteErrorPage, tanstackRouter } from '@homielab/vui-admin/tanstack-router'
 import { HouseIcon } from '@homielab/vui-react/icons'
 
+const auth = passwordAuth({ baseUrl: '/api', user: '/me', login: '/login', logout: '/logout' })
+export const others: AdminAuth[] = [accessAuth({ user: '/api/me' }), { getUser: async () => null, logout: () => {} }]
+export const api = createApi({ baseUrl: '/api', auth })
+
 const config: AdminConfig = {
+  auth,
   name: 'Shop',
   locale: 'en',
   router: tanstackRouter,
@@ -88,6 +93,26 @@ export const App = () => <RouterProvider router={router} />
     bundle('app.tsx')
   ])
   assert.match(code, /vui-nav-menu/)
+})
+
+test('the Worker part type-checks in a Worker and brings in no React', async () => {
+  await writeFile(
+    path.join(dir, 'worker.ts'),
+    `import { accessProxy } from '@homielab/vui-admin/worker'
+export default {
+  fetch(request: Request, env: { API: string; ASSETS: { fetch: typeof fetch } }) {
+    return accessProxy({ upstream: env.API, prefix: '/api', methods: ['GET', 'POST'] })(request) ?? env.ASSETS.fetch(request)
+  }
+}
+`
+  )
+  const compiler = { target: 'ES2022', lib: ['ES2022', 'WebWorker'], module: 'ESNext', moduleResolution: 'Bundler', strict: true, noEmit: true, types: [] }
+  await mkdir(path.join(dir, 'worker'), { recursive: true })
+  await writeFile(path.join(dir, 'worker/tsconfig.json'), JSON.stringify({ compilerOptions: compiler, files: ['../worker.ts'] }))
+  await run(path.join(root, 'node_modules/.bin/tsc'), ['-p', path.join(dir, 'worker')]).catch((error) => assert.fail(error.stdout || error.message))
+  const code = await bundle('worker.ts')
+  assert.match(code, /cf-access-jwt-assertion/)
+  assert.doesNotMatch(code, /react/i)
 })
 
 test('the frame itself brings in no router', async () => {

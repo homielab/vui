@@ -1,6 +1,6 @@
 # @homielab/vui-admin
 
-The frame of an admin app in [Vietnam UI](https://vui.homielab.com/en/): a sidebar that folds to icons, a drawer on phones, the top bar, a breadcrumb, light and dark themes, error, not-found and offline pages. You write the menu and the pages.
+The frame of an admin app in [Vietnam UI](https://vui.homielab.com/en/): sign-in, a sidebar that folds to icons, a drawer on phones, the top bar, a breadcrumb, light and dark themes, error, not-found and offline pages. You write the menu and the pages.
 
 Guide: [vui.homielab.com/en/admin](https://vui.homielab.com/en/admin/)
 
@@ -48,6 +48,17 @@ export const Route = createRootRoute({
 ```
 
 Another router needs an object of three members: see the guide.
+
+## Sign-in and API
+
+```ts
+import { createApi, passwordAuth } from '@homielab/vui-admin'
+
+export const auth = passwordAuth({ baseUrl: '/api', user: '/me', login: '/login', logout: '/logout' })
+export const api = createApi({ baseUrl: '/api', auth })
+```
+
+Pass `auth` in the config: the frame shows only to someone signed in, with a user menu in the top bar. `accessAuth()` does the same behind Cloudflare Access; for anything else, write an adapter. `accessProxy()` from `@homielab/vui-admin/worker` passes API requests on from a Cloudflare Worker.
 
 Keep `@homielab/vui-admin`, `@homielab/vui-react` and `@homielab/vui` at the same version. While they are 0.x, a minor version may change the API.
 

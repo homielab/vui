@@ -18,7 +18,25 @@ const messages = {
     notFoundText: 'Địa chỉ này không có trang nào. Có thể trang đã được chuyển đi hoặc xoá.',
     offlineTitle: 'Mất kết nối mạng',
     offlineText: 'Chưa tải được trang này. Kiểm tra mạng rồi thử lại.',
-    offlineNotice: 'Trang đang mở vẫn còn đây. Đợi có mạng lại rồi hãy lưu.'
+    offlineNotice: 'Trang đang mở vẫn còn đây. Đợi có mạng lại rồi hãy lưu.',
+    checking: 'Đang kiểm tra đăng nhập',
+    signIn: 'Đăng nhập',
+    username: 'Tên đăng nhập hoặc email',
+    password: 'Mật khẩu',
+    remember: 'Ghi nhớ đăng nhập trên máy này',
+    forgot: 'Quên mật khẩu?',
+    wrongPassword: 'Tên đăng nhập hoặc mật khẩu chưa đúng. Kiểm tra rồi nhập lại.',
+    tooManyTries: 'Bạn đã thử quá nhiều lần. Đợi vài phút rồi thử lại.',
+    signInFailed: 'Chưa đăng nhập được vì máy chủ không phản hồi đúng. Thử lại sau ít phút.',
+    account: 'Tài khoản',
+    signOut: 'Đăng xuất',
+    signOutFailedTitle: 'Chưa đăng xuất được',
+    signOutFailedText: 'Bạn vẫn đang đăng nhập trên máy này. Kiểm tra mạng rồi đăng xuất lại.',
+    signedOutTitle: 'Bạn chưa đăng nhập',
+    signedOutText: 'Tải lại trang để đăng nhập.',
+    signInAgain: 'Đăng nhập lại',
+    expiredTitle: 'Phiên đăng nhập đã hết hạn',
+    expiredText: 'Trang đang mở vẫn còn đây nhưng không lưu được nữa. Chép lại phần đang viết dở trước khi đăng nhập lại.'
   },
   en: {
     menu: 'Main menu',
@@ -36,7 +54,25 @@ const messages = {
     notFoundText: 'There is no page at this address. It may have moved or been deleted.',
     offlineTitle: 'You are offline',
     offlineText: 'This page could not load. Check your connection and try again.',
-    offlineNotice: 'The page you have open is still here. Wait for the connection before you save.'
+    offlineNotice: 'The page you have open is still here. Wait for the connection before you save.',
+    checking: 'Checking who is signed in',
+    signIn: 'Sign in',
+    username: 'Username or email',
+    password: 'Password',
+    remember: 'Keep me signed in on this device',
+    forgot: 'Forgot your password?',
+    wrongPassword: 'The username or password is not right. Check them and try again.',
+    tooManyTries: 'Too many tries. Wait a few minutes, then try again.',
+    signInFailed: 'Could not sign you in: the server did not answer as it should. Try again in a few minutes.',
+    account: 'Account',
+    signOut: 'Sign out',
+    signOutFailedTitle: 'You are not signed out',
+    signOutFailedText: 'You are still signed in on this device. Check your connection, then sign out again.',
+    signedOutTitle: 'You are not signed in',
+    signedOutText: 'Reload the page to sign in.',
+    signInAgain: 'Sign in again',
+    expiredTitle: 'Your session has ended',
+    expiredText: 'The page you have open is still here, but it can no longer save. Copy what you were writing before you sign in again.'
   }
 }
 

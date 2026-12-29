@@ -7,6 +7,7 @@ import { followSystemTheme } from '@homielab/vui-react/vui'
 
 import type { AdminMenuGroup } from './menu.js'
 import { isExternal, type AdminLinkProps, type AdminRouter } from './router.js'
+import type { AdminAuth } from './session.js'
 
 export interface AdminConfig {
   /** The app's name, in the top bar. */
@@ -20,6 +21,8 @@ export interface AdminConfig {
   locale?: VuiLocale
   /** Your router: `tanstackRouter` from '@homielab/vui-admin/tanstack-router', or your own. */
   router: AdminRouter
+  /** Who may come in: `accessAuth()`, `passwordAuth()`, or your own. Without it, the frame shows to everyone. */
+  auth?: AdminAuth
 }
 
 export interface AdminCrumb {

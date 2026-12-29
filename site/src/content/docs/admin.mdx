@@ -1,6 +1,6 @@
 ---
 title: "Admin"
-description: "Khung trang quản trị dựng sẵn cho React: sidebar, thanh trên, breadcrumb, giao diện sáng tối, trang lỗi. Bạn chỉ viết menu và các trang."
+description: "Khung trang quản trị dựng sẵn cho React: đăng nhập, sidebar, thanh trên, breadcrumb, giao diện sáng tối, trang lỗi. Bạn chỉ viết menu và các trang."
 head:
   - tag: title
     content: "Admin: khung trang quản trị cho React | Vietnam UI"
@@ -8,7 +8,7 @@ head:
 
 import { Steps } from '@astrojs/starlight/components'
 
-Gói `@homielab/vui-admin` là phần khung mà trang quản trị nào cũng phải có: sidebar, thanh trên, breadcrumb, đổi giao diện, trang lỗi. Bạn khai báo menu và viết các trang bên trong. Khung dựng từ [component React](/react/) của Vietnam UI, cần React 19 trở lên.
+Gói `@homielab/vui-admin` là phần khung mà trang quản trị nào cũng phải có: đăng nhập, sidebar, thanh trên, breadcrumb, đổi giao diện, trang lỗi. Bạn khai báo menu và viết các trang bên trong. Khung dựng từ [component React](/react/) của Vietnam UI, cần React 19 trở lên.
 
 Gói còn mới, nên API có thể đổi giữa các bản 0.x; [Có gì mới](/changelog/) ghi lại mỗi lần đổi. Muốn giữ mã nguồn của khung để tự sửa, hãy chép block `app-shell` trong [Màn hình ứng dụng](/app-screens/).
 
@@ -67,6 +67,7 @@ export const config: AdminConfig = {
 | `menu` | Các nhóm mục. Nhóm có thể có `label`; mục có `href`, `label`, `icon`, `badge` |
 | `locale` | `vi` (mặc định) hoặc `en`, cho khung và mọi component bên trong. Đặt `lang` của thẻ `<html>` cho khớp |
 | `router` | Cách khung nói chuyện với router của bạn |
+| `auth` | Ai được vào, xem [Đăng nhập](#đăng-nhập). Không có thì ai cũng thấy khung |
 
 - `badge` cần `label`: trình đọc màn hình đọc câu này thay cho con số. Số 0 thì không hiện.
 - `href` là địa chỉ đầy đủ (`https://…`) thì mục đó là link thường, không qua router.
@@ -98,7 +99,7 @@ export const Route = createRootRoute({
 - **Giao diện**: sáng, tối hoặc theo hệ thống, có lưu lại.
 - **Mất mạng**: khung báo ở trên nội dung và giữ nguyên trang đang mở.
 
-`AdminShell` có hai chỗ để đặt phần của bạn trên thanh trên: `userMenu` (người đang đăng nhập, đăng xuất) và `actions` (tìm kiếm, link trợ giúp). Mỗi trang tự có một thẻ `<h1>`.
+`AdminShell` có hai chỗ để đặt phần của bạn trên thanh trên: `actions` (tìm kiếm, link trợ giúp) và `userMenu`, thay cho menu người dùng có sẵn. Mỗi trang tự có một thẻ `<h1>`.
 
 ### Breadcrumb
 
@@ -132,6 +133,163 @@ const router = createRouter({
 - `NotFoundPage` nhận `title`, `description`, `actions`, nên dùng được cả cho một bản ghi đã bị xoá.
 - Lỗi khi render một trang chỉ thay phần nội dung; menu vẫn dùng được.
 - `ErrorPage`, `OfflinePage`, `AdminErrorBoundary` là các phần rời, để dùng với router khác.
+
+## Đăng nhập
+
+Thêm `auth` vào config thì khung chỉ hiện khi đã có người đăng nhập, và thanh trên có menu người dùng: tên, email, đăng xuất. Tạo adapter một lần, ở ngoài component. Gói có sẵn hai adapter, đều dựa vào cookie do server đặt; gói không lưu token trong trình duyệt.
+
+:::caution
+Khung chỉ ẩn giao diện. Server vẫn phải tự kiểm tra quyền ở mọi request.
+:::
+
+### Cloudflare Access
+
+Access hiện trang đăng nhập của nó trước khi app tải, nên app chỉ cần biết ai đang vào:
+
+```ts title="src/auth.ts"
+import { accessAuth } from '@homielab/vui-admin'
+
+export const auth = accessAuth({ user: '/api/me' })
+```
+
+`user` là địa chỉ trả về `{ name, email, picture }`, chỉ cần có `name` hoặc `email`. Câu trả lời có dạng khác thì đọc bằng `toUser`. Đăng xuất đi qua `/cdn-cgi/access/logout`, kết thúc phiên ở **mọi** ứng dụng dùng chung Access; `returnTo` là địa chỉ đầy đủ để quay về sau đó, phải thuộc cùng tài khoản Access.
+
+### Tên đăng nhập và mật khẩu
+
+```ts title="src/auth.ts"
+import { passwordAuth } from '@homielab/vui-admin'
+
+export const auth = passwordAuth({
+  baseUrl: '/api',
+  user: '/me',
+  login: '/login',
+  logout: '/logout',
+  csrf: { cookie: 'csrf_token' }
+})
+```
+
+| Request | Server làm gì |
+| --- | --- |
+| `GET /api/me` | Trả về người dùng, hoặc 401 khi chưa đăng nhập |
+| `POST /api/login` | Nhận `{ username, password }`, đặt cookie phiên `HttpOnly; Secure; SameSite=Lax`. Sai thì trả 401, thử quá nhiều lần thì trả 429 |
+| `POST /api/logout` | Xoá phiên và cookie |
+
+Thêm `remember: true` để có ô "Ghi nhớ đăng nhập trên máy này" (server nhận thêm `remember`), `forgotHref` để có link "Quên mật khẩu?". Đăng nhập hay đăng xuất xong, trang tải lại để không còn dữ liệu của người trước.
+
+### Adapter của riêng bạn
+
+Adapter là một object: `getUser`, `logout`, có thể thêm `login` và `onExpired`. Ví dụ với OIDC, khi server của bạn lo việc chuyển hướng và giữ phiên bằng cookie:
+
+```tsx title="src/auth.tsx"
+import { ApiError, createApi, SignInPage, type AdminAuth, type AdminUser } from '@homielab/vui-admin'
+import { Button } from '@homielab/vui-react/button'
+
+const server = createApi({ baseUrl: '/auth' })
+
+export const auth: AdminAuth = {
+  // null: chưa đăng nhập. Lỗi khác thì để nguyên cho khung báo.
+  getUser: () =>
+    server.get<AdminUser>('/me').catch((error) => {
+      if (error instanceof ApiError && error.status === 401) return null
+      throw error
+    }),
+  login: () => (
+    <SignInPage>
+      <Button onClick={() => location.assign('/auth/login')}>Đăng nhập bằng tài khoản công ty</Button>
+    </SignInPage>
+  ),
+  logout: async () => {
+    await server.post('/logout')
+    location.reload()
+  }
+}
+```
+
+- `login` là màn hình hiện ra khi chưa ai đăng nhập. Không có thì khung mời tải lại trang.
+- `logout` kết thúc phiên rồi rời trang hoặc tải lại trang. Hãy để nó báo lỗi khi chưa đăng xuất được: khung sẽ nói cho người dùng biết.
+- `onExpired` được gọi một lần khi phiên hết hạn, để bạn xoá những gì còn giữ.
+- Trong component, `useUser()` cho biết ai đang đăng nhập. `AuthGuard` là phần chặn riêng, để dùng khi không có `AdminShell`.
+
+## Gọi API
+
+```ts title="src/api.ts"
+import { createApi } from '@homielab/vui-admin'
+import { auth } from './auth'
+
+export const api = createApi({ baseUrl: '/api', auth, csrf: { cookie: 'csrf_token' } })
+
+const orders = await api.get<Order[]>('/orders', { query: { status: 'new' } })
+await api.post('/orders', { item: 'Nón lá', quantity: 2 })
+```
+
+- **Hết phiên**: khi đang đăng nhập mà API trả 401, khung báo phiên đã hết hạn và mời đăng nhập lại. Trang đang mở vẫn còn, để người dùng chép lại phần viết dở.
+- **CSRF**: `csrf.cookie` là cookie chứa token do server đặt. Token được gửi lại trong header `X-CSRF-Token` (đổi tên bằng `csrf.header`), chỉ với request thay đổi dữ liệu.
+- **Lỗi**: mọi lỗi đều là `ApiError`, dù server trả problem+json (RFC 9457), `{ error: '…' }` hay `{ error: { message, fields } }`:
+
+```ts
+try {
+  await api.post('/users', values)
+} catch (error) {
+  if (error instanceof ApiError) {
+    error.status // 422; 0 khi không có mạng
+    error.message // 'Email này đã có người dùng'
+    error.fields // { email: 'Email này đã có người dùng' }
+  }
+}
+```
+
+`api.raw(method, path)` trả về nguyên `Response`, để tải file hay đọc stream.
+
+## Cloudflare Worker trước API
+
+Khi app chạy trên Cloudflare Workers và API ở một server khác, `accessProxy` chuyển request sang server đó kèm JWT của Access. Trình duyệt chỉ nói chuyện với một tên miền, nên không cần CORS:
+
+```ts title="worker/index.ts"
+import { accessProxy } from '@homielab/vui-admin/worker'
+
+interface Env {
+  API_URL: string
+  ASSETS: Fetcher
+}
+
+export default {
+  fetch(request, env) {
+    const proxy = accessProxy({ upstream: env.API_URL, prefix: '/api', methods: ['GET', 'POST', 'PATCH', 'DELETE'] })
+    return proxy(request) ?? env.ASSETS.fetch(request)
+  }
+} satisfies ExportedHandler<Env>
+```
+
+```jsonc title="wrangler.jsonc"
+{
+  "name": "admin",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "admin.example.com", "custom_domain": true }],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": { "API_URL": "https://api.example.com/v1" }
+}
+```
+
+<Steps>
+
+1. Tạo một ứng dụng Access cho cả tên miền `admin.example.com`, không chỉ cho `/api`.
+2. Tắt `workers_dev` và `preview_urls` như trên. Hai loại địa chỉ đó không nằm trong ứng dụng Access vừa tạo.
+3. Ở server, kiểm tra JWT trong header `Cf-Access-Jwt-Assertion` ở mọi request: chữ ký, `iss`, `aud`, hạn dùng. Worker chỉ xem header có hay không. Làm theo [hướng dẫn của Cloudflare](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/).
+
+</Steps>
+
+- Đường dẫn của `upstream` thay cho `prefix`: `/api/orders` thành `https://api.example.com/v1/orders`. Đường dẫn ngoài `prefix` trả về `null`, để Worker xử lý tiếp.
+- Worker trả 401 khi thiếu JWT, 405 với method không cho phép, 403 với request thay đổi dữ liệu gửi từ trang khác.
+- Trình duyệt chỉ thấy các header thông dụng của câu trả lời. Muốn cho qua thêm, kể cả `Set-Cookie`, thì khai trong `exposeHeaders`.
+- `headers` là các header chỉ gửi tới server, ví dụ một khoá riêng để server từ chối request không đi qua Worker. Giữ giá trị trong secret.
 
 ## Router khác
 

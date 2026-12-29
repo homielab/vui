@@ -1,0 +1,8 @@
+{
+  // For bun only, when the UI tests import dist/: the libs of @homielab/vui are read from its build.
+  // The package itself is compiled by scripts/build-react-package.mjs, which does not read this file.
+  "compilerOptions": {
+    "paths": { "@homielab/vui/*": ["../../dist/lib/*"] }
+  },
+  "files": []
+}

@@ -1,11 +1,11 @@
 ---
 title: "Admin"
-description: "A ready-made frame for React admin apps: sidebar, top bar, breadcrumb, light and dark themes, error pages. You write the menu and the pages."
+description: "A ready-made frame for React admin apps: sign-in, sidebar, top bar, breadcrumb, light and dark themes, error pages. You write the menu and the pages."
 ---
 
 import { Steps } from '@astrojs/starlight/components'
 
-The package `@homielab/vui-admin` is the part every admin app needs: the sidebar, the top bar, the breadcrumb, the theme switch, the error pages. You describe the menu and write the pages inside. The frame is built from the Vietnam UI [React components](/en/react/) and needs React 19 or later.
+The package `@homielab/vui-admin` is the part every admin app needs: signing in, the sidebar, the top bar, the breadcrumb, the theme switch, the error pages. You describe the menu and write the pages inside. The frame is built from the Vietnam UI [React components](/en/react/) and needs React 19 or later.
 
 The package is new, so its API may change between 0.x versions; [What's new](/en/changelog/) lists each change. To own and edit the source of a frame, copy the `app-shell` block from [App screens](/en/app-screens/).
 
@@ -64,6 +64,7 @@ export const config: AdminConfig = {
 | `menu` | Groups of items. A group may have a `label`; an item has `href`, `label`, `icon`, `badge` |
 | `locale` | `vi` (default) or `en`, for the frame and every component inside. Set the `lang` of `<html>` to match |
 | `router` | How the frame talks to your router |
+| `auth` | Who may come in, see [Signing in](#signing-in). Without it, the frame shows to everyone |
 
 - `badge` needs a `label`: screen readers read it in place of the number. Nothing shows at 0.
 - An item whose `href` is a full address (`https://…`) is a plain link, outside the router.
@@ -95,7 +96,7 @@ export const Route = createRootRoute({
 - **Theme**: light, dark or as the system, remembered.
 - **Offline**: the frame says so above the content and leaves the open page as it is.
 
-`AdminShell` has two places for your own parts in the top bar: `userMenu` (who is signed in, signing out) and `actions` (search, a help link). Each page has its own `<h1>`.
+`AdminShell` has two places for your own parts in the top bar: `actions` (search, a help link) and `userMenu`, in place of the built-in user menu. Each page has its own `<h1>`.
 
 ### Breadcrumb
 
@@ -129,6 +130,163 @@ const router = createRouter({
 - `NotFoundPage` takes `title`, `description` and `actions`, so it also serves for a record that was deleted.
 - An error while rendering a page replaces only the content; the menu keeps working.
 - `ErrorPage`, `OfflinePage` and `AdminErrorBoundary` are the separate parts, for use with another router.
+
+## Signing in
+
+With `auth` in the config, the frame shows only once someone is signed in, and the top bar has a user menu: name, email, signing out. Create the adapter once, outside any component. Two come with the package, both relying on a cookie your server sets; the package keeps no token in the browser.
+
+:::caution
+The frame only hides the screen. Your server must still check every request.
+:::
+
+### Cloudflare Access
+
+Access shows its own sign-in page before the app loads, so the app only needs to know who came in:
+
+```ts title="src/auth.ts"
+import { accessAuth } from '@homielab/vui-admin'
+
+export const auth = accessAuth({ user: '/api/me' })
+```
+
+`user` is the address that answers `{ name, email, picture }`; `name` or `email` is enough. For an answer of another shape, read it with `toUser`. Signing out goes through `/cdn-cgi/access/logout`, which ends the session in **every** app behind the same Access; `returnTo` is the full address to come back to, in the same Access account.
+
+### Username and password
+
+```ts title="src/auth.ts"
+import { passwordAuth } from '@homielab/vui-admin'
+
+export const auth = passwordAuth({
+  baseUrl: '/api',
+  user: '/me',
+  login: '/login',
+  logout: '/logout',
+  csrf: { cookie: 'csrf_token' }
+})
+```
+
+| Request | What the server does |
+| --- | --- |
+| `GET /api/me` | Answers the user, or 401 when nobody is signed in |
+| `POST /api/login` | Gets `{ username, password }` and sets the session cookie, `HttpOnly; Secure; SameSite=Lax`. Answers 401 when they are wrong, 429 after too many tries |
+| `POST /api/logout` | Clears the session and the cookie |
+
+Add `remember: true` for a "Keep me signed in on this device" checkbox (the server also gets `remember`), and `forgotHref` for a "Forgot your password?" link. After signing in or out the page loads again, so nothing of the previous user is left.
+
+### An adapter of your own
+
+An adapter is an object: `getUser`, `logout`, and optionally `login` and `onExpired`. With OIDC, for example, when your server does the redirects and keeps the session in a cookie:
+
+```tsx title="src/auth.tsx"
+import { ApiError, createApi, SignInPage, type AdminAuth, type AdminUser } from '@homielab/vui-admin'
+import { Button } from '@homielab/vui-react/button'
+
+const server = createApi({ baseUrl: '/auth' })
+
+export const auth: AdminAuth = {
+  // null: nobody is signed in. Leave other errors for the frame to show.
+  getUser: () =>
+    server.get<AdminUser>('/me').catch((error) => {
+      if (error instanceof ApiError && error.status === 401) return null
+      throw error
+    }),
+  login: () => (
+    <SignInPage>
+      <Button onClick={() => location.assign('/auth/login')}>Sign in with your work account</Button>
+    </SignInPage>
+  ),
+  logout: async () => {
+    await server.post('/logout')
+    location.reload()
+  }
+}
+```
+
+- `login` is the screen shown while nobody is signed in. Without one, the frame offers to reload the page.
+- `logout` ends the session, then leaves the page or reloads it. Let it throw when signing out failed: the frame tells the user.
+- `onExpired` is called once when the session ends, for you to clear what you keep.
+- In a component, `useUser()` tells who is signed in. `AuthGuard` is the guard alone, for use without `AdminShell`.
+
+## Calling the API
+
+```ts title="src/api.ts"
+import { createApi } from '@homielab/vui-admin'
+import { auth } from './auth'
+
+export const api = createApi({ baseUrl: '/api', auth, csrf: { cookie: 'csrf_token' } })
+
+const orders = await api.get<Order[]>('/orders', { query: { status: 'new' } })
+await api.post('/orders', { item: 'Conical hat', quantity: 2 })
+```
+
+- **The session ends**: when the API answers 401 to someone signed in, the frame says so and offers to sign in again. The open page stays, so the user can copy what they were writing.
+- **CSRF**: `csrf.cookie` is the cookie in which your server puts the token. It goes back in the `X-CSRF-Token` header (rename it with `csrf.header`), only with requests that change something.
+- **Errors**: every failure is an `ApiError`, whether the server sends problem+json (RFC 9457), `{ error: '…' }` or `{ error: { message, fields } }`:
+
+```ts
+try {
+  await api.post('/users', values)
+} catch (error) {
+  if (error instanceof ApiError) {
+    error.status // 422; 0 without a connection
+    error.message // 'This email is already in use'
+    error.fields // { email: 'This email is already in use' }
+  }
+}
+```
+
+`api.raw(method, path)` gives the `Response` itself, for a file or a stream.
+
+## A Cloudflare Worker in front of the API
+
+When the app runs on Cloudflare Workers and the API on another server, `accessProxy` passes requests on to that server with the JWT of Access. The browser talks to one domain only, so there is no CORS to set up:
+
+```ts title="worker/index.ts"
+import { accessProxy } from '@homielab/vui-admin/worker'
+
+interface Env {
+  API_URL: string
+  ASSETS: Fetcher
+}
+
+export default {
+  fetch(request, env) {
+    const proxy = accessProxy({ upstream: env.API_URL, prefix: '/api', methods: ['GET', 'POST', 'PATCH', 'DELETE'] })
+    return proxy(request) ?? env.ASSETS.fetch(request)
+  }
+} satisfies ExportedHandler<Env>
+```
+
+```jsonc title="wrangler.jsonc"
+{
+  "name": "admin",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "admin.example.com", "custom_domain": true }],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": { "API_URL": "https://api.example.com/v1" }
+}
+```
+
+<Steps>
+
+1. Create an Access application for the whole domain `admin.example.com`, not only for `/api`.
+2. Turn off `workers_dev` and `preview_urls` as above. Those addresses are not covered by the Access application you just made.
+3. On the server, check the JWT in the `Cf-Access-Jwt-Assertion` header on every request: signature, `iss`, `aud`, expiry. The Worker only looks whether the header is there. Follow [Cloudflare's guide](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/).
+
+</Steps>
+
+- The path of `upstream` takes the place of `prefix`: `/api/orders` becomes `https://api.example.com/v1/orders`. A path outside `prefix` gives `null`, so the Worker goes on.
+- The Worker answers 401 without a JWT, 405 to a method you did not allow, and 403 to a request that changes something and comes from another site.
+- The browser sees only the common headers of the answer. To let others through, `Set-Cookie` included, list them in `exposeHeaders`.
+- `headers` go to the server only, for example a key by which it refuses requests that did not come through the Worker. Keep the value in a secret.
 
 ## Another router
 
