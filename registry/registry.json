@@ -907,7 +907,7 @@
       "name": "icon",
       "type": "registry:ui",
       "title": "Interface icons",
-      "description": "398 line icons for buttons, menus and navigation, named as in Lucide: one component per icon, one stroke width, in the text colour.",
+      "description": "More than 400 line icons for buttons, menus and navigation, named as in Lucide: one component per icon, one stroke width, in the text colour.",
       "files": [
         {
           "path": "registry/vui/ui/icon.tsx",
@@ -926,7 +926,7 @@
       "name": "vn-icon",
       "type": "registry:ui",
       "title": "Vietnamese life icons",
-      "description": "24 line icons from Vietnamese life (nón lá, lanterns, bánh chưng, motorbike, One Pillar Pagoda), one stroke width, in the text colour.",
+      "description": "Line icons from Vietnamese life (nón lá, lanterns, bánh chưng, motorbike, One Pillar Pagoda), one stroke width, in the text colour.",
       "files": [
         {
           "path": "registry/vui/ui/vn-icon.tsx",

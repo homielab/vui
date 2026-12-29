@@ -151,5 +151,11 @@ export const VN_ICON_STORIES: VnIconStory[] = [
     group: 'place',
     vi: ['Giếng làng', 'Nơi cả làng gánh nước và gặp nhau; cùng cây đa và sân đình, nó làm nên hình ảnh một làng Bắc Bộ.'],
     en: ['Village well', 'Where the whole village drew water and met; with the banyan tree and the communal yard, it is the picture of a northern village.']
+  },
+  {
+    name: 'co-viet-nam',
+    group: 'place',
+    vi: ['Cờ Việt Nam', 'Cờ đỏ sao vàng treo trước mỗi nhà ngày Quốc khánh 2/9 và dịp Tết. Icon chỉ có một màu; cần đúng màu cờ thì dùng component VnFlag.'],
+    en: ['Flag of Vietnam', 'The gold star on red hangs outside every home on National Day, 2 September, and at Tết. The icon has one colour; for the real ones use the VnFlag component.']
   }
 ]

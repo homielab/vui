@@ -105,7 +105,7 @@ vui/
 │   ├── tokens/        nguồn DTCG: primitive, semantic.light, semantic.dark
 │   ├── css/           base, components/*.css, tailwind.css
 │   ├── patterns/      mười một họa tiết (SVG)
-│   ├── icons/         24 icon đời sống Việt (SVG)
+│   ├── icons/         icon giao diện và icon đời sống Việt (SVG)
 │   ├── lotus/         hình học hoa sen
 │   └── themes/        ánh xạ màu cho editor và terminal
 ├── registry/          component React (nguồn registry shadcn)

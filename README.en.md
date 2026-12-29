@@ -105,7 +105,7 @@ vui/
 │   ├── tokens/        W3C DTCG source: primitive, semantic.light, semantic.dark
 │   ├── css/           base, components/*.css, tailwind.css
 │   ├── patterns/      the eleven motifs (SVG)
-│   ├── icons/         the 24 Vietnamese life icons (SVG)
+│   ├── icons/         interface icons and Vietnamese life icons (SVG)
 │   ├── lotus/         geometry of the lotus
 │   └── themes/        editor and terminal colour mapping
 ├── registry/          React components (shadcn registry source)
