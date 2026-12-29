@@ -240,7 +240,9 @@ test('values are written the way each language does', () => {
   expect([vi.bytes(1536), en.bytes(1536), en.bytes(1048575), en.bytes(0)]).toEqual(['1,5 KB', '1.5 KB', '1 MB', '0 B'])
   expect(vi.dateTime('2026-12-29T02:05:00Z')).toBe('29/12/2026 09:05')
   expect(en.dateTime('2026-12-29T02:05:00Z')).toBe('Dec 29, 2026 02:05')
-  expect([vi.duration(3_900_000), en.duration(59_900), en.duration(0)].map(plain)).toEqual(['1 giờ 5 phút', '1 min', '0 ms'])
+  // The word for hour comes from the system's language data: giờ or tiếng
+  expect(plain(vi.duration(3_900_000))).toMatch(/^1 (giờ|tiếng) 5 phút$/)
+  expect([en.duration(59_900), en.duration(0)].map(plain)).toEqual(['1 min', '0 ms'])
   expect([en.duration(3_599_900), en.duration(90_061_000), en.duration(250)].map(plain)).toEqual(['1 hr', '1 day 1 hr', '250 ms'])
   expect(vi.relative(0, 300_000)).toBe('5 phút trước')
   expect([vi.number(null), vi.date('not a date'), vi.bytes(undefined)]).toEqual(['–', '–', '–'])
