@@ -56,7 +56,7 @@
     font-size: var(--vui-font-size-small);
     color: var(--vui-color-text-muted);
   }
-  .vui-toast-close {
+  .vui-toast-close.vui-toast-close {
     grid-column: 3;
     grid-row: 1;
     color: var(--vui-color-text-muted);

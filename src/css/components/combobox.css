@@ -63,7 +63,7 @@
     min-inline-size: 0;
     padding-block: var(--vui-space-1);
   }
-  .vui-combobox-chip {
+  .vui-combobox-chip.vui-combobox-chip {
     gap: var(--vui-space-1);
     min-block-size: 24px;
     padding-inline-end: 0;
@@ -146,7 +146,7 @@
   }
 
   /* The list: a menu as wide as the frame that scrolls when long */
-  .vui-combobox-popup {
+  .vui-combobox-popup.vui-combobox-popup {
     inline-size: var(--anchor-width);
     max-inline-size: var(--available-width);
     padding: 0;

@@ -127,7 +127,7 @@
       outline: 2px solid Highlight;
       outline-offset: -2px;
     }
-    .vui-command-item[aria-selected='true'] {
+    .vui-command-item.vui-command-item.vui-command-item[aria-selected='true'] {
       background: Highlight;
       color: HighlightText;
     }

@@ -82,7 +82,7 @@
     gap: var(--vui-space-2);
     margin-block-start: var(--vui-space-5);
   }
-  .vui-dialog-close {
+  .vui-dialog-close.vui-dialog-close {
     position: absolute;
     inset-block-start: calc(var(--vui-space-3) + var(--vui-dialog-tiles));
     inset-inline-end: var(--vui-space-3);

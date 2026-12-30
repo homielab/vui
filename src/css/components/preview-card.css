@@ -8,7 +8,7 @@
        <a class="vui-link" href="…">Vạn Văn Minh</a>
        <span class="vui-popover vui-preview-card" aria-hidden="true">…</span>
      </span> */
-  .vui-preview-card {
+  .vui-preview-card.vui-preview-card {
     display: grid;
     grid-template-columns: auto 1fr;
     gap: var(--vui-space-1) var(--vui-space-3);
@@ -38,7 +38,7 @@
     position: relative;
     display: inline;
   }
-  .vui-preview-anchor > .vui-preview-card {
+  .vui-preview-anchor > .vui-preview-card.vui-preview-card {
     position: absolute;
     z-index: var(--vui-layer-popover);
     inset-block-start: calc(100% + 8px);

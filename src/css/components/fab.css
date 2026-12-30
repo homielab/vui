@@ -31,16 +31,18 @@
     /* 1px: the Dock's top border */
     inset-block-end: calc(var(--vui-dock-size, 56px) + 1px + var(--vui-fab-gap) + env(safe-area-inset-bottom, 0px));
   }
-  .vui-fab-trigger {
+  .vui-fab-trigger.vui-fab-trigger {
     min-block-size: var(--vui-fab-size);
     min-inline-size: var(--vui-fab-size);
     border-radius: var(--vui-mai-radius-md);
-    /* the beam of the button, and a shadow that lifts it off the page */
+  }
+  /* The beam of the button, and a shadow that lifts it off the page; the focus ring takes its place */
+  .vui-fab-trigger.vui-fab-trigger:not(:focus-visible) {
     box-shadow:
       var(--vui-btn-beam, 0 0 transparent),
       var(--vui-shadow-md);
   }
-  .vui-fab-trigger[data-icon] {
+  .vui-fab-trigger.vui-fab-trigger[data-icon] {
     inline-size: var(--vui-fab-size);
   }
   .vui-fab-trigger > svg {

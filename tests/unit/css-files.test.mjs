@@ -67,9 +67,23 @@ const OVERRIDES = [
   'popover > date-picker',
   // :not(dialog, [data-open], [data-closed]) and dialog / [data-open] / [data-closed] never meet
   'dialog > drawer',
+  // a close button is never disabled
+  'button > dialog',
+  'button > toast',
+  // a floating button is never part of a join
+  'fab > join',
   // the lotus on an envelope is decoration, never role="img"
   'lotus > li-xi'
 ]
+
+// The classes that React components write on one element: 'vui-btn vui-navbar-toggle'
+const sources = ['registry/vui/ui', 'packages/admin/src'].flatMap((dir) => {
+  const at = new URL(`../../${dir}/`, import.meta.url)
+  return readdirSync(at).map((file) => readFileSync(new URL(file, at), 'utf8'))
+})
+const together = sources
+  .flatMap((code) => [...code.matchAll(/['"`]([^'"`\n]*\bvui-[^'"`\n]*)['"`]/g)].map((m) => m[1].match(/(?<![\w-])vui-[a-z0-9-]*[a-z0-9]/g) ?? []))
+  .filter((classes) => classes.length > 1)
 
 test('rules whose order matters come from one file, or a reviewed file and one it imports', () => {
   const owner = new Map()
@@ -77,12 +91,13 @@ test('rules whose order matters come from one file, or a reviewed file and one i
     for (const { key } of files[name].entries) owner.set(key, owner.has(key) ? null : name)
   }
   const problems = []
-  for (const [i, j] of orderedPairs(vui.entries)) {
+  for (const [i, j] of orderedPairs(vui.entries, together)) {
     const [a, b] = [owner.get(vui.entries[i].key), owner.get(vui.entries[j].key)]
     if (!a || !b || a === b) continue
     const pair = `${a} > ${b}`
+    if (OVERRIDES.includes(pair)) continue
     if (!closure(b).has(a)) problems.push(`${pair}: ${b}.css must @requires ${a}.css (${vui.entries[j].sel})`)
-    else if (!OVERRIDES.includes(pair)) problems.push(`${pair}: ${vui.entries[j].sel} overrides ${vui.entries[i].sel}`)
+    else problems.push(`${pair}: ${vui.entries[j].sel} overrides ${vui.entries[i].sel}`)
   }
   assert.deepEqual(problems, [])
 })

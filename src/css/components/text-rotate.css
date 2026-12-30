@@ -107,7 +107,7 @@
     .vui-text-rotate-words {
       display: inline;
     }
-    .vui-text-rotate-pause {
+    .vui-text-rotate-pause.vui-text-rotate-pause {
       display: none;
     }
     .vui-text-rotate-words > :not(:first-child) {

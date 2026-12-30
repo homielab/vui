@@ -190,8 +190,11 @@ const within = (long, short) => long.startsWith(`${short}-`) && !(short === 'bor
 const related = (p, q) => p === q || (!p.startsWith('--') && (within(p, q) || within(q, p)))
 const declared = (decls) => decls.map((d) => [prop(d), d])
 
-/** Indexes [i, j] (i < j) of entries whose relative order decides a property */
-export function orderedPairs(entries) {
+/**
+ * Indexes [i, j] (i < j) of entries whose relative order decides a property. `together`: lists of
+ * classes that components put on one element, so rules of different classes can meet there.
+ */
+export function orderedPairs(entries, together = []) {
   const info = entries.map((e) => ({
     ...subject(e.sel),
     // Rules in @media / @supports still cascade with the rest of their layer
@@ -206,6 +209,10 @@ export function orderedPairs(entries) {
   info.forEach((x, i) => {
     for (const c of x.classes) byClass.set(c, [...(byClass.get(c) ?? []), i])
   })
+  for (const classes of together) {
+    const on = info.flatMap((x, i) => (x.classes.size && [...x.classes].every((c) => classes.includes(c)) ? [i] : []))
+    byClass.set(classes.join(' '), on)
+  }
   const pairs = new Set()
   for (const list of byClass.values()) {
     for (let p = 0; p < list.length; p++) {

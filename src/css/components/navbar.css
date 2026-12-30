@@ -109,14 +109,15 @@
     outline: 2px solid var(--vui-color-focus);
     outline-offset: -2px;
   }
-  .vui-navbar-toggle {
+  /* The class twice: it wins over .vui-btn wherever button.css is loaded (again) */
+  .vui-navbar-toggle.vui-navbar-toggle {
     display: none;
   }
   @container vui-navbar (width < 36rem) {
     .vui-navbar-collapse {
       display: none;
     }
-    .vui-navbar-toggle {
+    .vui-navbar-toggle.vui-navbar-toggle {
       display: inline-flex;
     }
   }
