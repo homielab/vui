@@ -9,7 +9,7 @@
   "dependencies": {
     "@base-ui/react": "^1.10.0",
     "@homielab/vietnam-ui-sans": "^1.0.1",
-    "@homielab/vui": "^0.16.1",
+    "@homielab/vui": "^0.17.0",
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

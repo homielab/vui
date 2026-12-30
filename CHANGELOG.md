@@ -4,6 +4,8 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
+## 0.17.0 - 2026-12-30
+
 ### Added
 
 - Themes: import the one you want. `@homielab/vui/themes/mai-dinh.css` is the look so far, and stays the default; `@homielab/vui/themes/dam-sen.css` is new: lotus-leaf green on young green rice, with a pink lotus, đỏ son seals, flat buttons and leaf corners. Each has a light and a dark mode. Use a theme with `@homielab/vui/core.css`, or in place of `tokens.css`. `vui.css` and `tokens.css` work as before.
