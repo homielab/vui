@@ -11,7 +11,7 @@
     "@base-ui/react": "^1.10.0",
     "@fontsource-variable/alegreya": "^5.3.1",
     "@homielab/vietnam-ui-sans": "^1.0.1",
-    "@homielab/vui": "^0.17.0",
+    "@homielab/vui": "^0.17.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

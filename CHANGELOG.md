@@ -4,6 +4,8 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
+## 0.17.1 - 2026-12-30
+
 ### Fixed
 
 - Loading component files one by one with Tailwind CSS, or with `@homielab/vui-admin/frame.css`: the menu button of a navbar no longer shows on wide screens, and the close buttons of dialogs and toasts, floating buttons, chips and preview cards keep their own look. Tailwind writes a shared file again for every import, which undid them.
