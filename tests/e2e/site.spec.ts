@@ -268,7 +268,7 @@ test('the lotus takes the colour of its own theme panel, not the page', async ({
 const COMPONENT_PAGES = readdirSync(new URL('../../site/src/content/docs/components/', import.meta.url))
   .filter((f) => f.endsWith('.mdx'))
   .map((f) => `/components/${f.replace('.mdx', '')}/`)
-  .concat('/vietnam-ui-sans/', '/en/vietnam-ui-sans/', '/blocks/', '/en/blocks/', '/app-screens/', '/en/app-screens/', '/landing/', '/en/landing/', '/commerce/', '/en/commerce/', '/lunar-blocks/', '/en/lunar-blocks/')
+  .concat('/themes/', '/en/themes/', '/vietnam-ui-sans/', '/en/vietnam-ui-sans/', '/blocks/', '/en/blocks/', '/app-screens/', '/en/app-screens/', '/landing/', '/en/landing/', '/commerce/', '/en/commerce/', '/lunar-blocks/', '/en/lunar-blocks/')
   .concat(['lunar-converter', 'money-to-words', 'vietqr', 'can-chi', 'tet-countdown', 'tet-card', 'remove-marks', 'old-provinces', 'cccd', 'lich-am-2027', 'lich-am-2028'].flatMap((tool) => [`/tools/${tool}/`, `/en/tools/${tool}/`]))
 
 for (const theme of ['light', 'dark'] as const) {

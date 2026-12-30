@@ -42,7 +42,7 @@
       },
       "muted": {
         "$type": "color",
-        "$value": "#b3c9b9",
+        "$value": "#c0d4c5",
         "$description": "Secondary text, placeholders, on every bg."
       }
     },
@@ -251,7 +251,7 @@
     },
     "scrim": {
       "$type": "color",
-      "$value": "{color.paper.scrim}",
+      "$value": "#081c18",
       "$description": "Modal backdrop, used with opacity; stays dark."
     }
   },

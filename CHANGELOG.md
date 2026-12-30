@@ -6,7 +6,7 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ### Added
 
-- Themes: import the one you want. `@homielab/vui/themes/mai-dinh.css` is the look so far, and stays the default; `@homielab/vui/themes/dam-sen.css` is new: lotus-leaf green on young green rice, with pink petals for accents, flat buttons and leaf corners. Each has a light and a dark mode. Use a theme with `@homielab/vui/core.css`, or in place of `tokens.css`. `vui.css` and `tokens.css` work as before.
+- Themes: import the one you want. `@homielab/vui/themes/mai-dinh.css` is the look so far, and stays the default; `@homielab/vui/themes/dam-sen.css` is new: lotus-leaf green on young green rice, with a pink lotus, đỏ son seals, flat buttons and leaf corners. Each has a light and a dark mode. Use a theme with `@homielab/vui/core.css`, or in place of `tokens.css`. `vui.css` and `tokens.css` work as before.
 - `@homielab/vui/core.css`: every component without a theme.
 - Every theme has its own shadcn/ui bridge, resolved tokens, SwiftUI, Android, React Native and Figma files in `@homielab/vui/themes/<name>/`.
 - Tokens for what a theme can change in shape: `--vui-font-family-title` (titles inside components, `font-title` in Tailwind), `--vui-mai-beam-action`, `--vui-mai-beam-control`, `--vui-mai-beam-field` and `--vui-mai-tiles`.
@@ -14,6 +14,7 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 ### Changed
 
 - The token sources moved to `src/tokens/themes/<name>/light.json` and `dark.json`. The imports `@homielab/vui/tokens/semantic.light.json` and `semantic.dark.json` still work.
+- The title of a VietQR card uses `--vui-font-family-title`, like other titles inside components. It looks the same in the default theme.
 
 ## 0.16.1 - 2026-12-30
 

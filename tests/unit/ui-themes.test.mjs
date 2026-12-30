@@ -34,8 +34,9 @@ test('core.css carries no theme', () => {
 })
 
 test('every theme sets the same tokens, so it can replace another', () => {
-  const want = names(read('dist/themes/mai-dinh.css'))
-  for (const { slug } of themes) assert.deepEqual(names(read(`dist/themes/${slug}.css`)), want, slug)
+  // Tokens only: a theme's own rules may also set a component's property (--vui-lotus-ink)
+  const tokens = (slug) => names(read(`dist/themes/${slug}.css`).split('@layer vui.theme {')[0])
+  for (const { slug } of themes) assert.deepEqual(tokens(slug), tokens('mai-dinh'), slug)
 })
 
 test("a theme's own rules sit in @layer vui.theme, above the components", () => {

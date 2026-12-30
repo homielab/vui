@@ -52,7 +52,7 @@
   }
   .vui-vietqr-title {
     margin: 0 0 var(--vui-space-2);
-    font-family: var(--vui-font-family-display);
+    font-family: var(--vui-font-family-title);
     font-weight: var(--vui-font-weight-semibold);
     text-align: center;
   }

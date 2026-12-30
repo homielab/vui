@@ -251,7 +251,7 @@
     },
     "scrim": {
       "$type": "color",
-      "$value": "{color.paper.scrim}",
+      "$value": "#081c18",
       "$description": "Modal backdrop, used with opacity; stays dark."
     }
   },

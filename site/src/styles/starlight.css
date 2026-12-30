@@ -73,7 +73,7 @@
 }
 
 /* Headings in Alegreya; content headings get a gold inlay rule */
-.sl-markdown-content :is(h1, h2, h3):where(:not(.vui-card-title, .vui-dialog-title, .vui-empty-title)) {
+.sl-markdown-content :is(h1, h2, h3):where(:not(.vui-card-title, .vui-dialog-title, .vui-empty-title, summary > *)) {
   font-family: var(--vui-font-family-display);
   font-weight: 700;
 }

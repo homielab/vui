@@ -237,7 +237,7 @@ export function lunarConverterMarkup(lunar: LunarDate, locale: VuiLocale = 'vi',
           <label class="vui-label" for="${id}-duong">${words.solarDate}</label>
           <input class="vui-input" type="date" id="${id}-duong" name="duong" value="${check.date ? iso(check.date) : ''}" min="1900-01-31" max="2101-01-28">
         </div>
-        <button class="vui-btn" type="submit" name="chieu" value="am">${FORM[locale].toLunar}</button>
+        <button class="vui-btn" data-variant="secondary" type="submit" name="chieu" value="am">${FORM[locale].toLunar}</button>
       </div>
       <fieldset class="vui-fieldset"${check.error ? ` data-invalid aria-describedby="${id}-loi"` : ''}>
         <legend class="vui-legend">${words.lunarDate}</legend>
@@ -259,7 +259,7 @@ export function lunarConverterMarkup(lunar: LunarDate, locale: VuiLocale = 'vi',
           check.error ? `\n        <div class="vui-hint" id="${id}-loi" role="alert">${check.error}</div>` : ''
         }
       </fieldset>
-      <div><button class="vui-btn" type="submit" name="chieu" value="duong">${FORM[locale].toSolar}</button></div>
+      <div><button class="vui-btn" data-variant="secondary" type="submit" name="chieu" value="duong">${FORM[locale].toSolar}</button></div>
     </form>
     <div role="status">${result}</div>
   </div>

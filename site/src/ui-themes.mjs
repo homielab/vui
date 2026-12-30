@@ -19,7 +19,7 @@ export function uiTheme(slug) {
       .join(';')
   const file = path.join(root, 'src/tokens/themes', slug, 'theme.css')
   const rules = existsSync(file)
-    ? `@layer vui.base, vui.components;@layer vui.theme;@layer vui.theme{[data-ui-theme='${slug}']{${readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')}}}`
+    ? `@layer vui.base, vui.components;@layer vui.theme;@layer vui.theme{[data-ui-theme='${slug}']{${readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replaceAll(':root', '&')}}}`
     : ''
   return { names: { light: info.light.name, dark: info.dark.name }, light: style('light'), dark: style('dark'), rules }
 }

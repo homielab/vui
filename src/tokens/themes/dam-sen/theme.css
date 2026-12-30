@@ -12,3 +12,16 @@
       background: var(--vui-color-primary-default);
     }
   }
+  /* The lotus is pink, whichever theme is nearest */
+  :root,
+  [data-theme] {
+    --vui-lotus-ink: var(--vui-color-highlight-default);
+  }
+  .vui-lotus:where(:not(.vui-li-xi *)) {
+    --vui-lotus-ground: var(--vui-color-highlight-soft);
+  }
+  /* A seal is stamped in đỏ son, not in the primary colour; on a lì xì it stays gold */
+  .vui-seal:where(:not(.vui-li-xi *)) {
+    --vui-color-primary-default: var(--vui-color-son-600);
+    --vui-color-primary-on: var(--vui-color-son-50);
+  }
