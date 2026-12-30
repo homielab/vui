@@ -87,7 +87,7 @@ export function ConfirmDialog({ open, onConfirm, onCancel, title, description, c
     <AlertDialog open={open} onOpenChange={(next) => !next && cancel()}>
       <AlertDialogContent>
         <AlertDialogTitle>{title}</AlertDialogTitle>
-        <AlertDialogDescription>{description}</AlertDialogDescription>
+        <AlertDialogDescription render={<div />}>{description}</AlertDialogDescription>
         <form id={form} onSubmit={submit} style={{ marginBlockStart: reason && 'var(--vui-space-3)' }}>
           {reason && (
             <Textarea label={reasonLabel ?? words.reason} hint={reasonHint ?? words.reasonHint} name='reason' rows={3} required={reason === 'required'} defaultValue={defaultReason} maxLength={maxReason} showCount={maxReason !== undefined} />

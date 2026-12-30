@@ -37,11 +37,11 @@ Adding it to an app that exists: `npm install @homielab/vui-admin @homielab/vui-
 | A list someone can link to and come back to | `view` and `onViewChange` of `useDataTable`, with the router's search params |
 | A long form | `FieldGrid` for the fields, `SaveBar` last inside the `<form>` |
 | Confirm a step that matters | `useConfirm`, with `reason` when the server records why, and the request in `onConfirm` so a failure keeps the dialog |
-| Figures | `Stats` with `Stat` (`href` makes it a link, `tone` marks one that needs a look); `useLive` when they change while you look |
+| Figures | `Stats` with `Stat` (`href` makes it a link, `tone` marks one that needs a look, `goodTrend='down'` for costs and errors); `useLive` when they change while you look |
 | Numbers, dates, money | `useFormat()`: never `toLocaleString` |
 | Requests | `createApi`; every failure is an `ApiError` with `status`, `message`, `fields` |
 | After an action | `toast.success('Saved')`, `toast.error('Not saved', { description })` from `@homielab/vui-admin` |
-| Charts | `BarChart`, `LineChart`, `DonutChart` from `@homielab/vui-react` |
+| Charts | `BarChart` (`stacked` for parts of a total), `LineChart`, `DonutChart`, `SegmentBar` (one total by state) from `@homielab/vui-react` |
 
 ## A list page
 
@@ -82,7 +82,7 @@ export function OrdersPage() {
 }
 ```
 
-`offsetPages` expects `{ items, total }`, `cursorPages` `{ items, next_cursor }`; map another shape in the function. Loading, empty, not found and failed states are built in. `sizes: [10, 25, 50]` lets people choose the rows per page; `hideBelow: 'md'` on a column leaves it out on narrow screens. After a change call `table.reload()`.
+`offsetPages` expects `{ items, total }`, `cursorPages` `{ items, next_cursor }`; map another shape in the function. Loading, empty, not found and failed states are built in. `sizes: [10, 25, 50]` lets people choose the rows per page; `hideBelow: 'md'` on a column leaves it out on narrow screens; `sortFirst: 'descending'` for figures; `hint` explains a column; `selectable` on `DataTable` limits which rows can be chosen. After a change call `table.reload()`.
 
 ## An action
 
@@ -110,7 +110,7 @@ In a form, put `error.fields?.email` in the `error` of its field, and write `typ
 
 ## Signing in
 
-- Behind Cloudflare Access: `accessAuth({ user: '/api/me' })`. The API on another server: `accessProxy` from `@homielab/vui-admin/worker`; it refuses bodies over 1 MB unless `maxBody` says more, so set it for uploads.
+- Behind Cloudflare Access: `accessAuth({ user: '/api/me' })`. The API on another server: `accessProxy` from `@homielab/vui-admin/worker`; it refuses bodies over 1 MB unless `maxBody` says more, so set it for uploads. `forwardHeaders` limits what is passed on.
 - Username and password: `passwordAuth({ baseUrl: '/api', user: '/me', login: '/login', logout: '/logout', csrf: { cookie: 'csrf_token' } })`. The server sets an `HttpOnly` session cookie; never keep a token in `localStorage`.
 - An API client of your own (openapi-fetch…): `expireSession(auth)` on a 401, `checkSession(auth)` when no answer comes.
 - Another provider: an `AdminAuth` object with `getUser` (`null` when signed out), `logout`, and `login` for the screen.

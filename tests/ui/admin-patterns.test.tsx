@@ -5,7 +5,7 @@ import { act, useEffect, useState } from 'react'
 
 import {
   AdminProvider, ApiError, clientPages, createFormat, cursorPages, DataTable, offsetPages, Page, RecordSheet, SaveBar, Section, useConfirm, useDataTable, useFormat, useLive,
-  type AdminConfig, type AdminRouter, type ConfirmAnswer, type ConfirmOptions, type DataColumn, type DataFilter, type DataTableModel, type DataTableOptions, type PagesAdapter, type TableView
+  type AdminConfig, type AdminRouter, type ConfirmAnswer, type ConfirmOptions, type DataColumn, type DataFilter, type DataTableModel, type DataTableOptions, type Live, type PagesAdapter, type TableView
 } from '../../packages/admin/src/index'
 import { cleanup, click, mount, type, until } from './dom'
 
@@ -530,4 +530,84 @@ test('a confirmed action runs once, also when its question is replaced while it 
 test('titles say their own weight, which a CSS reset takes off headings', async () => {
   const host = await show(<Page title='Orders'><Section title='Today' /></Page>)
   for (const name of ['h1', 'h2']) expect(host.querySelector<HTMLElement>(name)!.style.fontWeight).toContain('--vui-font-weight-bold')
+})
+
+test('useLive: refresh settles with the new answer, says it is refreshing, and can keep the data of the key before', async () => {
+  const waiting: ((value: string) => void)[] = []
+  const fetcher = () => new Promise<string>((resolve) => waiting.push(resolve))
+  let live!: Live<string>
+  let setKey!: (key: string) => void
+  function Figures() {
+    const [resetKey, set] = useState('week')
+    const now = useLive(fetcher, { interval: 60_000, resetKey, keepPrevious: true })
+    useEffect(() => {
+      live = now
+      setKey = set
+    })
+    return null
+  }
+  await show(<Figures />)
+  expect([live.loading, live.refreshing]).toEqual([true, true])
+  await act(async () => waiting[0]!('one'))
+  expect([live.data, live.loading, live.refreshing]).toEqual(['one', false, false])
+
+  let settled = 0
+  let first!: Promise<void>
+  await act(async () => {
+    first = live.refresh().then(() => void settled++)
+    void live.refresh().then(() => void settled++)
+  })
+  expect(live.refreshing).toBe(true)
+  // The question that gave way: its answer is dropped, and its caller waits for the newer one
+  await act(async () => waiting[1]!('old'))
+  expect([live.data, settled]).toEqual(['one', 0])
+  await act(async () => {
+    waiting[2]!('two')
+    await first
+  })
+  expect([live.data, settled, live.refreshing]).toEqual(['two', 2, false])
+
+  await act(async () => setKey('month'))
+  expect([live.data, live.loading, live.refreshing]).toEqual(['two', false, true])
+  await act(async () => waiting[3]!('three'))
+  expect([live.data, live.refreshing]).toEqual(['three', false])
+})
+
+test('a list by cursor can say its total, and the last cursor ends it whatever the total says', async () => {
+  const pages = cursorPages<Person>(async ({ cursor }) => (cursor ? { items: five.slice(2, 4), next_cursor: null, total: 9 } : { items: five.slice(0, 2), next_cursor: 'x', total: 9 }))
+  const host = await show(<People pages={pages} size={2} />)
+  await until(() => names(host).length === 2, 'the first page')
+  expect(host.textContent).toContain('9 results')
+  await click(button('Next', host))
+  await until(() => names(host)[0] === 'c', 'the last page')
+  expect(off(button('Next', host))).toBe(true)
+})
+
+test('only some rows can be chosen, and a header explains its column', async () => {
+  const own: DataColumn<Person>[] = [columns[0]!, { ...columns[2]!, hint: 'Paid orders only', sortFirst: 'descending' }]
+  function Some() {
+    const table = useDataTable({ pages: clientPages(people), columns: own, rowId: (row: Person) => row.id })
+    return <DataTable table={table} label='People' bulkActions={(ids) => <b>{ids.join()}</b>} selectable={(row) => row.orders !== null} />
+  }
+  const host = await show(<Some />)
+  const boxes = [...host.querySelectorAll<HTMLInputElement>('tbody input[type=checkbox]')]
+  expect(boxes.map((box) => box.disabled)).toEqual([false, false, true, false])
+  await click(host.querySelector('thead input')!)
+  expect(host.querySelector('b')!.textContent).toBe('1,2,4')
+  await click(host.querySelector('[aria-label="About Orders"]')!)
+  await until(() => document.querySelector('.vui-popover')?.textContent === 'Paid orders only', 'the hint')
+  await click(button('Orders', host))
+  expect(names(host)[0]).toBe('Phạm Bình')
+})
+
+test('the text of a question may hold a list', async () => {
+  function Ask() {
+    const confirm = useConfirm()
+    return <button type='button' onClick={() => void confirm({ title: 'Delete?', description: <ul><li>3 orders</li></ul> })}>Ask</button>
+  }
+  const host = await show(<Ask />)
+  await click(button('Ask', host))
+  const dialog = await until(() => document.querySelector('[role="alertdialog"]'), 'the question')
+  expect(dialog.querySelector('p ul')).toBeNull()
+  expect(document.getElementById(dialog.getAttribute('aria-describedby')!)!.textContent).toBe('3 orders')
 })

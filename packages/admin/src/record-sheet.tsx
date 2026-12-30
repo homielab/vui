@@ -13,6 +13,8 @@ export interface RecordSheetProps<T> {
   /** The record on show; null closes the sheet. */
   record: T | null
   onClose: () => void
+  /** lg: wider, for a form or a table inside. */
+  size?: 'md' | 'lg'
   title: (record: T) => ReactNode
   description?: (record: T) => ReactNode
   /** Its details, a name and a value on each line. */
@@ -24,7 +26,7 @@ export interface RecordSheetProps<T> {
 }
 
 /** The details of one row in a panel at the side, with the list still behind it. */
-export function RecordSheet<T>({ record, onClose, title, description, fields, actions, children }: RecordSheetProps<T>) {
+export function RecordSheet<T>({ record, onClose, size, title, description, fields, actions, children }: RecordSheetProps<T>) {
   // Keeps the last record while the panel slides away
   const [shown, setShown] = useState(record)
   if (record !== null && record !== shown) setShown(record)
@@ -32,7 +34,7 @@ export function RecordSheet<T>({ record, onClose, title, description, fields, ac
   return (
     <Drawer open={record !== null} onOpenChange={(open) => !open && onClose()}>
       {current !== null && (
-        <DrawerContent>
+        <DrawerContent size={size}>
           <DrawerTitle>{title(current)}</DrawerTitle>
           {description && <DrawerDescription>{description(current)}</DrawerDescription>}
           {fields && (

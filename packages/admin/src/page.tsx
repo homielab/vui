@@ -5,7 +5,8 @@ import { useId, type ReactNode } from 'react'
 function Heading({ level: Level, id, title, description, actions }: { level: 'h1' | 'h2'; id?: string; title: ReactNode; description?: ReactNode; actions?: ReactNode }) {
   return (
     <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'end', justifyContent: 'space-between', gap: 'var(--vui-space-3)' }}>
-      <div style={{ display: 'grid', gap: 'var(--vui-space-1)', minInlineSize: 0 }}>
+      {/* The words give way down to 12rem before the buttons go to a line of their own */}
+      <div style={{ flex: '1 1 12rem', display: 'grid', gap: 'var(--vui-space-1)', minInlineSize: 0 }}>
         <Level
           id={id}
           style={{

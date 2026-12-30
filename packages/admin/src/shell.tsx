@@ -6,6 +6,7 @@ import { Alert } from '@homielab/vui-react/alert'
 import { Badge } from '@homielab/vui-react/badge'
 import { Breadcrumb } from '@homielab/vui-react/breadcrumb'
 import { Button } from '@homielab/vui-react/button'
+import { ContextMenu, ContextMenuContent, ContextMenuTrigger } from '@homielab/vui-react/context-menu'
 import { Drawer, DrawerContent, DrawerTitle, DrawerTrigger } from '@homielab/vui-react/drawer'
 import { PanelLeftIcon } from '@homielab/vui-react/icons'
 import { NavMenu, NavMenuGroup, NavMenuItem } from '@homielab/vui-react/nav-menu'
@@ -27,12 +28,13 @@ const BAR = '56px'
 const CONTENT = 'vui-admin-content'
 
 function MenuItem({ item, match, collapsed, onSelect }: { item: AdminMenuItem; match: MenuMatch | null; collapsed: boolean; onSelect?: () => void }) {
-  const { label, icon, badge } = item
+  const { label, icon, badge, contextMenu } = item
   const current = match?.item === item
   const count = badge && badge.count > 0 ? badge : null
-  return (
+  const link = <AppLink href={item.href} />
+  const entry = (
     <NavMenuItem
-      render={<AppLink href={item.href} />}
+      render={contextMenu ? <ContextMenuTrigger render={link} /> : link}
       current={current && match.exact}
       // On a page under the item: marked, but it is not the page itself
       {...(current && !match.exact && { 'aria-current': 'true' as const })}
@@ -53,6 +55,13 @@ function MenuItem({ item, match, collapsed, onSelect }: { item: AdminMenuItem; m
         </span>
       )}
     </NavMenuItem>
+  )
+  if (!contextMenu) return entry
+  return (
+    <ContextMenu>
+      {entry}
+      <ContextMenuContent>{contextMenu}</ContextMenuContent>
+    </ContextMenu>
   )
 }
 

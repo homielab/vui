@@ -6,6 +6,7 @@ import { createMemoryHistory, createRootRoute, createRoute, createRouter, Outlet
 import { act, useSyncExternalStore, type ReactNode } from 'react'
 
 import { AdminProvider, AdminShell, NotFoundPage, useBreadcrumb, useConfirm, type AdminConfig, type AdminRouter } from '../../packages/admin/src/index'
+import { ContextMenuItem } from '../../packages/react/dist/ui/context-menu.js'
 import { matchMenu } from '../../packages/admin/src/menu'
 import { RouteErrorPage, tanstackRouter } from '../../packages/admin/src/tanstack-router'
 import { cleanup, click, focus, mount, press, type, until } from './dom'
@@ -383,4 +384,20 @@ test('TanStack Router: one marked item, client navigation, not-found, and a retr
   } finally {
     Object.assign(console, { error, warn })
   }
+})
+
+test('a menu item can have a context menu of its own; the others keep that of the browser', async () => {
+  const pinned: string[] = []
+  const menu = [{ items: [{ href: '/', label: 'Overview' }, { href: '/orders', label: 'Orders', contextMenu: <ContextMenuItem onClick={() => pinned.push('/orders')}>Pin</ContextMenuItem> }] }]
+  const host = await app(undefined, { menu })
+  const right = async (href: string) => {
+    const event = new MouseEvent('contextmenu', { bubbles: true, cancelable: true, button: 2 })
+    await act(async () => void sidebar(host).querySelector(`a[href="${href}"]`)!.dispatchEvent(event))
+    return event.defaultPrevented
+  }
+  expect(await right('/')).toBe(false)
+  expect(await right('/orders')).toBe(true)
+  await click(await until(() => document.querySelector('[role="menuitem"]'), 'the menu'))
+  expect(pinned).toEqual(['/orders'])
+  expect(path).not.toBe('/orders')
 })

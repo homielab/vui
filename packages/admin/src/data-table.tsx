@@ -4,8 +4,9 @@ import type { ReactNode } from 'react'
 
 import { Button } from '@homielab/vui-react/button'
 import { EmptyState } from '@homielab/vui-react/empty-state'
-import { ChevronLeftIcon, ChevronRightIcon, TriangleAlertIcon } from '@homielab/vui-react/icons'
+import { ChevronLeftIcon, ChevronRightIcon, CircleQuestionMarkIcon, TriangleAlertIcon } from '@homielab/vui-react/icons'
 import { Input } from '@homielab/vui-react/input'
+import { Popover, PopoverContent, PopoverTrigger } from '@homielab/vui-react/popover'
 import { Select } from '@homielab/vui-react/select'
 import { Table, TableEmpty, TableLoadingRows, TableRow, TableSelectAll, TableSelectCell, TableSortHeader } from '@homielab/vui-react/table'
 
@@ -46,7 +47,7 @@ export function Pager({ table, label }: PagerProps) {
         <label style={{ ...row, gap: 'var(--vui-space-2)', marginInlineEnd: 'auto' }}>
           <span style={muted}>{words.perPage}</span>
           <span className='vui-select-wrap'>
-            <select className='vui-select' value={size} onChange={(event) => setSize(Number(event.target.value))}>
+            <select className='vui-select' data-size='sm' value={size} onChange={(event) => setSize(Number(event.target.value))}>
               {[...new Set([...sizes, size])].sort((a, b) => a - b).map((one) => (
                 <option key={one} value={one}>
                   {format.number(one)}
@@ -81,6 +82,10 @@ export interface DataTableProps<T> {
   onOpen?: (row: T) => void
   /** Shown while rows are chosen; giving it adds the checkboxes. */
   bulkActions?: (ids: string[]) => ReactNode
+  /** Which rows can be chosen, with bulkActions. Default: all of them. */
+  selectable?: (row: T) => boolean
+  /** A third press on a header takes the order off, back to that of the server. */
+  clearableSort?: boolean
   /** What to say when there are no rows at all. */
   empty?: { title?: ReactNode; description?: ReactNode; actions?: ReactNode; /** In place of the lotus; null for none. */ art?: ReactNode }
   /** false: no "42 results" over the table. */
@@ -89,7 +94,7 @@ export interface DataTableProps<T> {
 }
 
 /** A table with search, filters, sorting, pages, rows to choose, and words for loading, empty and failed. */
-export function DataTable<T>({ table, label, search, onOpen, bulkActions, empty, count: counts = true, density }: DataTableProps<T>) {
+export function DataTable<T>({ table, label, search, onOpen, bulkActions, selectable, clearableSort, empty, count: counts = true, density }: DataTableProps<T>) {
   const words = useWords()
   const format = useFormat()
   const { columns, filterList, rows, rowId, loading, error, total, selected } = table
@@ -145,18 +150,27 @@ export function DataTable<T>({ table, label, search, onOpen, bulkActions, empty,
         onSortChange={table.setSort}
         selected={selected}
         onSelectedChange={table.setSelected}
-        rowIds={rows.map(rowId)}>
+        rowIds={(selectable ? rows.filter(selectable) : rows).map(rowId)}>
         <thead>
           <tr>
             {bulkActions && <TableSelectAll />}
-            {columns.map(({ id, header, sortable, align, hideBelow }, i) =>
+            {columns.map(({ id, header, sortable, sortFirst, hint, align, hideBelow }, i) =>
               sortable ? (
-                <TableSortHeader key={id} column={id} data-align={align} data-hide-below={i > 0 ? hideBelow : undefined}>
+                <TableSortHeader
+                  key={id}
+                  column={id}
+                  first={sortFirst}
+                  clearable={clearableSort}
+                  abbr={hint ? header : undefined}
+                  after={hint && <ColumnHint header={header}>{hint}</ColumnHint>}
+                  data-align={align}
+                  data-hide-below={i > 0 ? hideBelow : undefined}>
                   {header}
                 </TableSortHeader>
               ) : (
-                <th key={id} scope='col' data-align={align} data-hide-below={i > 0 ? hideBelow : undefined}>
+                <th key={id} scope='col' abbr={hint ? header : undefined} data-align={align} data-hide-below={i > 0 ? hideBelow : undefined}>
                   {header}
+                  {hint && <ColumnHint header={header}>{hint}</ColumnHint>}
                 </th>
               )
             )}
@@ -190,7 +204,7 @@ export function DataTable<T>({ table, label, search, onOpen, bulkActions, empty,
               const id = rowId(item)
               return (
                 <TableRow key={id} rowId={id}>
-                  {bulkActions && <TableSelectCell label={words.select(nameOf(item))} />}
+                  {bulkActions && <TableSelectCell label={words.select(nameOf(item))} disabled={selectable && !selectable(item)} />}
                   {columns.map((column, i) => {
                     const Cell = i === 0 ? 'th' : 'td'
                     return (
@@ -236,6 +250,28 @@ export function DataTable<T>({ table, label, search, onOpen, bulkActions, empty,
       </Table>
       <Pager table={table} label={label} />
     </div>
+  )
+}
+
+/** What a column means. A popover, not a tooltip: it opens by touch too. */
+function ColumnHint({ header, children }: { header: string; children: ReactNode }) {
+  const words = useWords()
+  return (
+    <Popover>
+      <PopoverTrigger
+        className='vui-btn'
+        data-variant='quiet'
+        data-size='sm'
+        data-icon=''
+        aria-label={words.about(header)}
+        // 24px: the smallest target that is easy to hit, in a row of words
+        style={{ inlineSize: 24, minBlockSize: 24, marginInlineStart: 'var(--vui-space-1)' }}>
+        <CircleQuestionMarkIcon size={14} />
+      </PopoverTrigger>
+      <PopoverContent aria-label={header} style={{ maxInlineSize: '20rem', fontWeight: 'var(--vui-font-weight-regular)', textAlign: 'start', whiteSpace: 'normal' }}>
+        {children}
+      </PopoverContent>
+    </Popover>
   )
 }
 

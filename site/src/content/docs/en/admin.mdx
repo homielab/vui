@@ -102,6 +102,7 @@ export const config: AdminConfig = {
 | `auth` | Who may come in, see [Signing in](#signing-in). Without it, anyone can |
 
 - **Counts in the menu**: `badge` needs a `label`, which screen readers read in place of the number. Nothing shows at 0.
+- **A right-click menu on an item**: `contextMenu: <ContextMenuItem onClick={…}>Pin</ContextMenuItem>` (from `@homielab/vui-react/context-menu`). It takes the place of the browser's own menu and few people find it, so everything in it needs another way too.
 - **Links to other sites**: an item whose `href` is a full address (`https://…`) does not go through the router.
 - **Changing it while the app runs**, for example to update a `badge`: build a new config object in a component and pass it to `AdminProvider`.
 
@@ -389,9 +390,12 @@ function OrdersPage() {
 
 - **Columns**: `value` is what the column holds, `cell` what it shows; at least one is needed. The first column names the row.
 - **States**: loading, empty, nothing found, and failed with "Try again" are built in. Change the words of an empty list with `empty`.
-- **Narrow screens**: `hideBelow: 'sm'`, `'md'` or `'lg'` hides a column while the table is narrower than 32, 44 or 60rem. The first column always shows.
+- **Narrow screens**: `hideBelow: 'sm'`, `'md'`, `'lg'` or `'xl'` hides a column while the table is narrower than 32, 44, 60 or 76rem. The first column always shows.
+- **Sorting**: `sortFirst: 'descending'` for figures, so the first press puts the largest on top. `clearableSort` on `DataTable` lets a third press take the order off.
+- **Explaining a column**: `hint` puts a question mark button in its header.
 - **When it fails**: the table shows the message, with the request ID if your server sends an `X-Request-Id` header.
 - **Choosing rows**: `bulkActions={(ids) => <Button>…</Button>}` adds the checkboxes. Chosen rows stay from page to page, and are cleared when the search or a filter changes.
+- **Only some rows can be chosen**: `selectable={(row) => row.status === 'new'}`.
 - **After a change**: call `table.reload()`. If you have just deleted the chosen rows, also call `table.setSelected([])`.
 - **Rows per page**: `size`, 20 by default. Let the user choose with `sizes: [10, 25, 50]`.
 - **The "42 results" line**: hide it with `count={false}`.
@@ -432,9 +436,10 @@ Pick an adapter by how your API answers:
 | --- | --- | --- | --- |
 | `clientPages(rows)` | Rows the app holds, all of them | | |
 | `offsetPages(load)` | An API that counts | `offset`, `limit` | `{ items, total }` |
-| `cursorPages(load)` | An API with a cursor | `cursor`, `limit` | `{ items, next_cursor }` |
+| `cursorPages(load)` | An API with a cursor | `cursor`, `limit` | `{ items, next_cursor }`, with `total` if it has one |
 
 - **The server searches and filters**: with `offsetPages` and `cursorPages`, `load` also gets `search`, `filters`, `sort` and `signal` to pass on.
+- **With TanStack Query**: for all rows, `clientPages(query.data, { error: query.error, retry: query.refetch })`; page by page, call `queryClient.fetchQuery({ queryKey: ['orders', cursor, limit], queryFn })` inside `load`, and a page in the cache shows at once.
 - **The browser searches and filters**: `clientPages` ignores Vietnamese marks (`duc` finds `Đức`) and sorts by the Vietnamese alphabet. Each filter needs a `match`.
 - **People's names**: with `clientPages`, set `compare: 'name'` on a column to sort by given name, not family name.
 
@@ -551,7 +556,8 @@ function ServerPage() {
 - **A figure that needs a look**: `tone='accent'` or `'danger'` colours the number; the label must still say why. `href` makes the whole stat a link.
 - **Pace**: `useLive` waits `interval` (10 seconds by default) after each answer before it asks again.
 - **Rest**: it pauses while the tab is hidden and asks at once when the tab is back. When the session ends, it stops for good.
-- **Ask now**: call `refresh()`.
+- **Ask now**: `await refresh()` settles once the answer is there; `refreshing` is true while a question is on its way.
+- **Another period or server**: change `resetKey`. With `keepPrevious`, the figures of the one before stay until the new ones arrive.
 
 ### Numbers, dates and money
 
@@ -620,6 +626,7 @@ export default {
 - **`timeout`**: how long the server has to start its answer, 60 seconds by default, not counting the upload from the browser. An answer that has started, such as a large file or an event stream, is not cut.
 - **Protective headers**: every answer has `X-Content-Type-Options: nosniff` and `X-Robots-Tag: noindex, nofollow`.
 - **`exposeHeaders`**: the browser gets only the common headers of the answer. List here the others to let through, `Set-Cookie` included.
+- **`forwardHeaders`**: pass on only these headers of the browser, e.g. `['Accept', 'Content-Type', 'X-Requested-With']`. The JWT of Access and the `X-Forwarded-*` headers always go. Without it, all are passed on except the cookies of Access.
 - **`headers`**: sent to the server only, for example a key by which it refuses requests that did not come through the Worker. Keep the value in a secret.
 
 ## Another router

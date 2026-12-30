@@ -183,3 +183,14 @@ test('a slow upload does not use up the time the server has to answer', async ()
   const answered = await ask('/api/files', { method: 'POST', body, duplex: 'half', headers: { 'Content-Length': '4' } }, { timeout: 20 })
   assert.equal(await answered.text(), 'abcd')
 })
+
+test('forwardHeaders: only the headers named go on, with the token and where the request came from', async () => {
+  const headers = { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest', Cookie: 'CF_Authorization=secret; theme=dark', Authorization: 'Bearer x', 'X-Odd': '1', 'CF-Connecting-IP': '203.0.113.7' }
+  await ask('/api/orders', { headers }, { forwardHeaders: ['accept', 'X-Requested-With'], headers: { 'X-Service': 'admin' } })
+  assert.deepEqual([...sent[0].headers.keys()].sort(), [
+    'accept', 'cf-access-jwt-assertion', 'x-forwarded-for', 'x-forwarded-host', 'x-forwarded-proto', 'x-requested-with', 'x-service'
+  ])
+  // A site of its own is still refused, though what tells it apart is not passed on
+  const foreign = await ask('/api/orders', { method: 'POST', headers: { Origin: 'https://evil.example' } }, { forwardHeaders: ['accept'] })
+  assert.equal(foreign.status, 403)
+})

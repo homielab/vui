@@ -25,8 +25,12 @@ export interface DataColumn<T> {
   align?: 'end'
   /** Long text may run over several lines. */
   wrap?: boolean
-  /** Leaves the column out while the table is narrower than 32rem (sm), 44rem (md) or 60rem (lg). Not for the first column. */
-  hideBelow?: 'sm' | 'md' | 'lg'
+  /** The order of the first press on its header. 'descending' for figures, where the largest matter. Default 'ascending'. */
+  sortFirst?: 'ascending' | 'descending'
+  /** What the column means, behind a small button in its header. */
+  hint?: ReactNode
+  /** Leaves the column out while the table is narrower than 32rem (sm), 44rem (md), 60rem (lg) or 76rem (xl). Not for the first column. */
+  hideBelow?: 'sm' | 'md' | 'lg' | 'xl'
 }
 
 export interface DataFilter<T> {
@@ -272,7 +276,7 @@ export function useDataTable<T>(options: DataTableOptions<T>): DataTableModel<T>
   const index = held ? (held.index ?? view.index) : result ? settled!.view.index : view.index
   const size = result && !held ? settled!.view.size : view.size
   const total = result?.total
-  const hasNext = total === undefined ? result?.next != null : (index + 1) * size < total
+  const hasNext = total === undefined || result?.next !== undefined ? result?.next != null : (index + 1) * size < total
 
   const ask = (query: Partial<PageQuery>, delay = 0) => {
     change({ ...current.current, ...FIRST, ...query, delay })

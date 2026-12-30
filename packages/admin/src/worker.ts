@@ -17,6 +17,12 @@ export interface AccessProxyOptions {
   methods?: readonly string[]
   /** Sent to the upstream only, e.g. an Access service token. Keep the values in secrets. */
   headers?: Record<string, string>
+  /**
+   * The only headers of the browser to pass on, e.g. ['Accept', 'Content-Type', 'X-Requested-With'].
+   * The Access token and the X-Forwarded headers always go. Default: all of them, without the cookies and
+   * claims of Access.
+   */
+  forwardHeaders?: readonly string[]
   /** More headers of the upstream to let through, e.g. ['Set-Cookie', 'X-Total-Count']. */
   exposeHeaders?: readonly string[]
   /**
@@ -90,7 +96,7 @@ async function bodyWithin(request: Request, limit: number): Promise<{ body: Blob
   }
 }
 
-function headersFor(request: Request, url: URL, own: Record<string, string>) {
+function headersFor(request: Request, url: URL, own: Record<string, string>, passed: ReadonlySet<string> | null) {
   const headers = new Headers(request.headers)
   for (const name of [...headers.keys()]) {
     // Of what Access says, only the token can be checked; the rest anyone could have written
@@ -102,6 +108,9 @@ function headersFor(request: Request, url: URL, own: Record<string, string>) {
   const ip = headers.get('CF-Connecting-IP')
   if (ip) headers.set('X-Forwarded-For', ip)
   else headers.delete('X-Forwarded-For')
+  if (passed) {
+    for (const name of [...headers.keys()]) if (name !== TOKEN && name !== 'x-forwarded-for' && !passed.has(name)) headers.delete(name)
+  }
   headers.set('X-Forwarded-Host', url.host)
   headers.set('X-Forwarded-Proto', url.protocol.slice(0, -1))
   for (const [name, value] of Object.entries(own)) headers.set(name, value)
@@ -121,6 +130,7 @@ export function accessProxy({
   prefix,
   methods = ['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE'],
   headers: own = {},
+  forwardHeaders,
   exposeHeaders = [],
   maxBody = 1 << 20,
   timeout = 60_000
@@ -132,6 +142,7 @@ export function accessProxy({
   const to = target.pathname.replace(/\/+$/, '')
   const allowed = methods.map((method) => method.toUpperCase())
   const shown = new Set([...ANSWER_HEADERS, ...exposeHeaders.map((name) => name.toLowerCase())])
+  const passed = forwardHeaders ? new Set(forwardHeaders.map((name) => name.toLowerCase())) : null
   const isUnder = (path: string, base: string) => path === base || path.startsWith(`${base}/`)
 
   /** A redirect inside the upstream, as the browser must see it; null when it leaves its path. */
@@ -163,7 +174,7 @@ export function accessProxy({
       answer = await fetch(
         new Request(asked, {
           method: request.method,
-          headers: headersFor(request, url, own),
+          headers: headersFor(request, url, own, passed),
           body: within.body,
           redirect: 'manual',
           signal: AbortSignal.any([request.signal, late.signal])

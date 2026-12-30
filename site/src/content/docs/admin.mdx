@@ -105,6 +105,7 @@ export const config: AdminConfig = {
 | `auth` | Ai được vào, xem [Đăng nhập](#đăng-nhập). Không có thì ai cũng vào được |
 
 - **Số trên menu**: `badge` cần `label`, vì trình đọc màn hình đọc câu này thay cho con số. Số 0 thì không hiện.
+- **Menu chuột phải cho một mục**: `contextMenu: <ContextMenuItem onClick={…}>Ghim</ContextMenuItem>` (từ `@homielab/vui-react/context-menu`). Nó thay menu của trình duyệt và ít người tìm ra, nên mọi việc trong đó cần thêm một lối khác.
 - **Link ra ngoài**: `href` là địa chỉ đầy đủ (`https://…`) thì mục đó không qua router.
 - **Đổi lúc app đang chạy**, ví dụ cập nhật `badge`: tạo object config mới trong component rồi truyền vào `AdminProvider`.
 
@@ -392,9 +393,12 @@ function OrdersPage() {
 
 - **Cột**: `value` là giá trị, `cell` là phần hiện ra; cần ít nhất một. Cột đầu tiên là tên của dòng.
 - **Trạng thái**: đang tải, trống, không tìm thấy, lỗi kèm nút "Thử lại" đều có sẵn. Đổi câu chữ khi danh sách trống bằng `empty`.
-- **Màn hình hẹp**: `hideBelow: 'sm'`, `'md'` hoặc `'lg'` ẩn cột khi bảng hẹp hơn 32, 44 hoặc 60rem. Cột đầu luôn hiện.
+- **Màn hình hẹp**: `hideBelow: 'sm'`, `'md'`, `'lg'` hoặc `'xl'` ẩn cột khi bảng hẹp hơn 32, 44, 60 hoặc 76rem. Cột đầu luôn hiện.
+- **Sắp xếp**: `sortFirst: 'descending'` cho cột số, để lần bấm đầu đưa số lớn lên trên. `clearableSort` của `DataTable` cho phép bấm lần ba để bỏ sắp xếp.
+- **Giải thích cột**: `hint` thêm nút dấu hỏi ở đầu cột.
 - **Khi lỗi**: bảng hiện câu lỗi kèm mã yêu cầu, nếu server có gửi header `X-Request-Id`.
 - **Chọn dòng**: `bulkActions={(ids) => <Button>…</Button>}` thêm các ô chọn. Dòng đã chọn vẫn giữ khi sang trang khác, và bỏ chọn khi đổi từ khoá hay bộ lọc.
+- **Chỉ cho chọn một số dòng**: `selectable={(row) => row.status === 'new'}`.
 - **Sau khi sửa dữ liệu**: gọi `table.reload()`. Nếu vừa xoá các dòng đã chọn, gọi thêm `table.setSelected([])`.
 - **Số dòng mỗi trang**: `size`, mặc định 20. Cho người dùng chọn bằng `sizes: [10, 25, 50]`.
 - **Dòng "42 kết quả"**: ẩn bằng `count={false}`.
@@ -435,9 +439,10 @@ Chọn adapter theo cách API trả dữ liệu:
 | --- | --- | --- | --- |
 | `clientPages(rows)` | App đã có đủ mọi dòng | | |
 | `offsetPages(load)` | API biết tổng số | `offset`, `limit` | `{ items, total }` |
-| `cursorPages(load)` | API dùng cursor | `cursor`, `limit` | `{ items, next_cursor }` |
+| `cursorPages(load)` | API dùng cursor | `cursor`, `limit` | `{ items, next_cursor }`, thêm `total` nếu có |
 
 - **Server tìm và lọc**: với `offsetPages` và `cursorPages`, `load` còn nhận `search`, `filters`, `sort` và `signal` để gửi cho server.
+- **Dùng TanStack Query**: toàn bộ dòng thì `clientPages(query.data, { error: query.error, retry: query.refetch })`; từng trang thì gọi `queryClient.fetchQuery({ queryKey: ['orders', cursor, limit], queryFn })` trong `load`, trang đã có trong cache sẽ hiện ngay.
 - **Trình duyệt tìm và lọc**: `clientPages` tìm không cần dấu (`duc` ra `Đức`) và sắp xếp theo bảng chữ cái tiếng Việt. Mỗi bộ lọc cần có `match`.
 - **Tên người**: với `clientPages`, đặt `compare: 'name'` ở cột để xếp theo tên gọi, không theo họ.
 
@@ -554,7 +559,8 @@ function ServerPage() {
 - **Ô cần chú ý**: `tone='accent'` hoặc `'danger'` tô màu con số; nhãn vẫn phải nói rõ. `href` biến cả ô thành link.
 - **Nhịp hỏi**: `useLive` chờ hết `interval` (mặc định 10 giây) sau mỗi câu trả lời rồi mới hỏi tiếp.
 - **Tự nghỉ**: dừng khi tab bị ẩn, hỏi ngay khi tab hiện lại. Hết phiên đăng nhập thì dừng hẳn.
-- **Hỏi ngay**: gọi `refresh()`.
+- **Hỏi ngay**: `await refresh()` xong khi đã có câu trả lời; `refreshing` là true trong lúc đang hỏi.
+- **Đổi khoảng thời gian hay máy chủ**: đổi `resetKey`. Thêm `keepPrevious` thì số liệu cũ ở lại tới khi có số mới.
 
 ### Số, ngày giờ và tiền
 
@@ -623,6 +629,7 @@ export default {
 - **`timeout`**: thời gian chờ server bắt đầu trả lời, mặc định 60 giây, không tính lúc trình duyệt tải file lên. Câu trả lời đã bắt đầu, như file lớn hay luồng sự kiện, không bị cắt.
 - **Header bảo vệ**: mọi câu trả lời đều có `X-Content-Type-Options: nosniff` và `X-Robots-Tag: noindex, nofollow`.
 - **`exposeHeaders`**: trình duyệt chỉ nhận các header thông dụng của câu trả lời. Khai ở đây những header cần cho qua thêm, kể cả `Set-Cookie`.
+- **`forwardHeaders`**: chỉ chuyển những header này của trình duyệt, ví dụ `['Accept', 'Content-Type', 'X-Requested-With']`. JWT của Access và các header `X-Forwarded-*` luôn được gửi. Không khai thì chuyển hết, trừ cookie của Access.
 - **`headers`**: header chỉ gửi tới server, ví dụ một khoá để server từ chối request không đi qua Worker. Giữ giá trị trong secret.
 
 ## Router khác

@@ -28,7 +28,7 @@ export interface PageResult<T> {
   rows: readonly T[]
   /** How many rows there are on all pages, when that is known. */
   total?: number
-  /** Leads to the next page, for an API without a total. Null or undefined on the last page. */
+  /** Leads to the next page. Null on the last one; left out, the total says whether there is one. */
   next?: unknown
 }
 
@@ -117,15 +117,15 @@ export function offsetPages<T>(
   }
 }
 
-/** A server that hands out a cursor: it gets { cursor, limit } and answers { items, next_cursor }. */
+/** A server that hands out a cursor: it gets { cursor, limit } and answers { items, next_cursor }, with the total when it knows it. */
 export function cursorPages<T>(
-  load: (request: PageQuery & { cursor: string | undefined; limit: number; signal: AbortSignal }) => Promise<{ items: readonly T[]; next_cursor?: string | null }>
+  load: (request: PageQuery & { cursor: string | undefined; limit: number; signal: AbortSignal }) => Promise<{ items: readonly T[]; next_cursor?: string | null; total?: number }>
 ): LoadedPages<T> {
   return {
     sequential: true,
     load: async ({ cursor, size, search, filters, sort }, signal) => {
-      const { items, next_cursor } = await load({ cursor: cursor as string | undefined, limit: size, search, filters, sort, signal })
-      return { rows: items, next: next_cursor || undefined }
+      const { items, next_cursor, total } = await load({ cursor: cursor as string | undefined, limit: size, search, filters, sort, signal })
+      return { rows: items, total, next: next_cursor || null }
     }
   }
 }

@@ -3,6 +3,7 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 
 import { Button } from '@homielab/vui-react/button'
+import { keepToastsAbove } from '@homielab/vui-react/vui'
 
 import { useWords } from './messages.js'
 
@@ -64,28 +65,17 @@ export function SaveBar({
 
   useEffect(() => {
     const root = document.documentElement.style
+    const letGo = keepToastsAbove(bar.current)
     const place = () => {
-      const { top, height } = bar.current!.getBoundingClientRect()
-      const room = window.innerHeight - top
-      // Toasts go above the bar while it is where they would show: in the lower half of the window
-      root.setProperty(
-        '--vui-toaster-inset',
-        `${room > 0 && room < window.innerHeight / 2 ? room : 0}px`
-      )
+      const { height } = bar.current!.getBoundingClientRect()
       // A field reached with Tab scrolls to above the bar, not behind it
       root.setProperty('scroll-padding-block-end', `${height}px`)
     }
     const observer = new ResizeObserver(place)
     observer.observe(bar.current!)
-    // The page growing moves the bar too
-    observer.observe(document.body)
-    window.addEventListener('scroll', place, { passive: true })
-    window.addEventListener('resize', place)
     return () => {
+      letGo?.()
       observer.disconnect()
-      window.removeEventListener('scroll', place)
-      window.removeEventListener('resize', place)
-      root.removeProperty('--vui-toaster-inset')
       root.removeProperty('scroll-padding-block-end')
     }
   }, [])

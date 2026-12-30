@@ -16,6 +16,12 @@ export interface AdminMenuItem {
   /** Shown alone while the sidebar is collapsed; without one, the first letter of the label is. */
   icon?: ReactNode
   badge?: AdminMenuBadge
+  /**
+   * What a right click, a long press or Shift+F10 on the item opens: ContextMenuItem and its kin from
+   * `@homielab/vui-react/context-menu`. It takes the place of the browser's own menu ("Open in a new tab"),
+   * and few people find it: everything in it needs another way too.
+   */
+  contextMenu?: ReactNode
 }
 
 export interface AdminMenuGroup {
