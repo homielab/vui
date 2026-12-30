@@ -8,6 +8,7 @@ import { EmptyState } from '@homielab/vui-react/empty-state'
 import { TriangleAlertIcon, WifiOffIcon } from '@homielab/vui-react/icons'
 import { buttonProps } from '@homielab/vui-react/vui'
 
+import { ApiError } from './api.js'
 import { reload, useOnline } from './browser.js'
 import { useWords } from './messages.js'
 import { AppLink, useMaybeAdmin } from './provider.js'
@@ -63,6 +64,17 @@ export function OfflinePage({ onRetry = reload }: OfflinePageProps) {
 /** What an error says, or nothing when it is not one. */
 export const messageOf = (error: unknown) => (error instanceof Error ? error.message : typeof error === 'string' ? error : '')
 
+/** The request id of a failed call, which finds it in the server's log. */
+export function RequestId({ error }: { error: unknown }) {
+  const words = useWords()
+  if (!(error instanceof ApiError) || !error.requestId) return null
+  return (
+    <>
+      {words.requestId}: <code style={{ overflowWrap: 'anywhere' }}>{error.requestId}</code>
+    </>
+  )
+}
+
 export interface ErrorPageProps {
   /** Its message shows under "Error details", closed at first. */
   error?: unknown
@@ -100,6 +112,9 @@ export function ErrorPage({ error, reset = reload }: ErrorPageProps) {
           <CollapsibleTrigger>{words.errorDetails}</CollapsibleTrigger>
           <CollapsiblePanel>
             <code style={{ overflowWrap: 'anywhere' }}>{message}</code>
+            <div>
+              <RequestId error={error} />
+            </div>
           </CollapsiblePanel>
         </Collapsible>
       )}

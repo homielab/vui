@@ -72,10 +72,11 @@ In the main CSS file:
 | An `AlertDialog` for each confirmation | [`useConfirm`](/en/admin/#asking-before-a-step-that-matters) |
 | A `Sheet` with the details of a row | `RecordSheet` |
 | A `Badge` for a status | `StatusBadge` |
-| `<Toaster />` | Built in; call `toast` from `@homielab/vui-admin` |
+| `<Toaster />`, `toast.success(…)` of sonner | Built in; call `toast`, `toast.success`, `toast.error` from `@homielab/vui-admin` |
+| A save bar under a form, a two-column grid | `SaveBar`, `FieldGrid` |
 | Error and not-found pages | [`RouteErrorPage`, `NotFoundPage`](/en/admin/#error-not-found-and-offline-pages) |
 
-`DataTable` has no resizable, pinned or hidden columns and no virtual rows. For a table that needs them, keep TanStack Table for the logic and draw with `Table` of `vui-react`.
+`DataTable` can leave out columns on narrow screens, but has no resizable, pinned or user-chosen columns and no virtual rows. For a table that needs them, keep TanStack Table for the logic and draw with `Table` of `vui-react`.
 
 ## Radix and Base UI
 

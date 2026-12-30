@@ -35,6 +35,8 @@ export interface PageResult<T> {
 /** Rows that come from a server, one page at a time. */
 export interface LoadedPages<T> {
   load: (request: PageRequest<T>, signal: AbortSignal) => Promise<PageResult<T>>
+  /** Each page needs the `next` of the one before, so a page number from outside starts at the first. */
+  sequential?: boolean
 }
 
 /** Rows the app already holds. */
@@ -120,6 +122,7 @@ export function cursorPages<T>(
   load: (request: PageQuery & { cursor: string | undefined; limit: number; signal: AbortSignal }) => Promise<{ items: readonly T[]; next_cursor?: string | null }>
 ): LoadedPages<T> {
   return {
+    sequential: true,
     load: async ({ cursor, size, search, filters, sort }, signal) => {
       const { items, next_cursor } = await load({ cursor: cursor as string | undefined, limit: size, search, filters, sort, signal })
       return { rows: items, next: next_cursor || undefined }

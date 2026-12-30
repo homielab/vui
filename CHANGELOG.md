@@ -9,12 +9,30 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 - Themes: import the one you want. `@homielab/vui/themes/mai-dinh.css` is the look so far, and stays the default; `@homielab/vui/themes/dam-sen.css` is new: lotus-leaf green on young green rice, with a pink lotus, đỏ son seals, flat buttons and leaf corners. Each has a light and a dark mode. Use a theme with `@homielab/vui/core.css`, or in place of `tokens.css`. `vui.css` and `tokens.css` work as before.
 - `@homielab/vui/core.css`: every component without a theme.
 - Every theme has its own shadcn/ui bridge, resolved tokens, SwiftUI, Android, React Native and Figma files in `@homielab/vui/themes/<name>/`.
+- `@homielab/vui-admin`, for lists: `useDataTable` keeps search, filters, order and page in the address through `view` and `onViewChange`; `sizes` lets people choose the rows per page; `hideBelow` leaves a column out on narrow screens. `Pager` says which rows are on screen, and a failed list shows the request ID.
+- `@homielab/vui-admin`, for forms: `FieldGrid` (two columns, one when narrow) and `SaveBar`, which stays in view, says what is not saved and asks before the page is closed.
+- `useConfirm`: `onConfirm` does the work while the question is open, and keeps the reason when it fails. Also `defaultReason`, `reasonHint` and `maxReason`.
+- `accessProxy`: `maxBody`, `timeout`, and headers against type guessing and search engines on every answer.
+- `ApiError.requestId`; `expireSession` and `checkSession` for an API client of your own; `timeZone` in the admin config; `AppLink`.
+- `@homielab/vui-admin/frame.css`: only the styles the admin frame uses, less than half of `styles.css`.
+- `toast.success`, `toast.error`, `toast.info`; a toast with an `id` replaces the one on screen, and `duration: Infinity` keeps it until it is closed.
+- `Input` and `Textarea`: `maxCount` counts characters without stopping the typing. `Input` also has `showCount`.
+- `Stat`: `tone` and `href`. `DialogContent`: `size='lg'`. `Card`: `size='sm'`. Table: `data-hide-below`.
 - Tokens for what a theme can change in shape: `--vui-font-family-title` (titles inside components, `font-title` in Tailwind), `--vui-mai-beam-action`, `--vui-mai-beam-control`, `--vui-mai-beam-field` and `--vui-mai-tiles`.
 
 ### Changed
 
 - The token sources moved to `src/tokens/themes/<name>/light.json` and `dark.json`. The imports `@homielab/vui/tokens/semantic.light.json` and `semantic.dark.json` still work.
+- `accessProxy` refuses request bodies over 1 MB unless `maxBody` allows more. Set it if your app uploads files.
+- `Pager` shows "1–10 of 42 · Page 1 of 5" instead of the page alone.
 - The title of a VietQR card uses `--vui-font-family-title`, like other titles inside components. It looks the same in the default theme.
+
+### Fixed
+
+- Admin: two changes to a table in one handler (two filters, or a filter and a search) no longer lose the first.
+- Admin: when Cloudflare Access redirects a request to its sign-in page, the frame now says that the session has ended. It used to look like a network error.
+- Admin: an answer cut off midway is an `ApiError` like every other failure.
+- Admin: the breadcrumb no longer says a name twice when a menu group and its item share it.
 
 ## 0.16.1 - 2026-12-30
 

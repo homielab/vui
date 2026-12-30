@@ -126,3 +126,60 @@ test('a redirect does not name the server behind, and a server that is down give
   assert.equal(down.status, 502)
   assert.doesNotMatch(await down.text(), /10\.0\.0\.5/)
 })
+
+test('a body over the limit is refused before anything is sent, also when it does not say its length', async () => {
+  const limits = { maxBody: (path) => (path === '/api/photos' ? 8 : 4) }
+  const post = (path, body, headers) => ask(path, { method: 'POST', body, headers, duplex: 'half' }, limits)
+  const unmeasured = (text) => new Blob([text]).stream()
+  assert.equal((await post('/api/orders', '12345', { 'Content-Length': '5' })).status, 413)
+  assert.equal((await post('/api/orders', unmeasured('12345'))).status, 413)
+  assert.equal(sent.length, 0)
+  assert.equal((await post('/api/photos', unmeasured('12345'))).status, 200)
+  assert.equal(await sent[0].text(), '12345')
+  assert.equal((await post('/api/orders', '1234', { 'Content-Length': '4' })).status, 200)
+  assert.equal(await sent[1].text(), '1234')
+  // The limit when none is given
+  assert.equal((await ask('/api/orders', { method: 'POST', body: 'x'.repeat((1 << 20) + 1) })).status, 413)
+})
+
+test('a server that does not start its answer in time is given up; one that has started is not cut', async () => {
+  globalThis.fetch = (request) => new Promise((_, fail) => request.signal.addEventListener('abort', () => fail(request.signal.reason)))
+  assert.equal((await ask('/api/orders', {}, { timeout: 5 })).status, 504)
+  let signal
+  let feed
+  globalThis.fetch = async (request) => {
+    signal = request.signal
+    return new Response(new ReadableStream({ start: (stream) => void (feed = stream) }), { headers: { 'Content-Type': 'text/event-stream' } })
+  }
+  const events = await ask('/api/events', {}, { timeout: 5 })
+  await new Promise((resolve) => setTimeout(resolve, 20))
+  assert.equal(signal.aborted, false)
+  feed.enqueue(new TextEncoder().encode('data: 1'))
+  feed.close()
+  assert.equal(await events.text(), 'data: 1')
+})
+
+test('every answer, its own too, is kept from type guessing and from search engines', async () => {
+  for (const answered of [await ask('/api/orders'), await ask('/api/orders', { method: 'PUT' }, { methods: ['GET'] })]) {
+    assert.equal(answered.headers.get('X-Content-Type-Options'), 'nosniff')
+    assert.equal(answered.headers.get('X-Robots-Tag'), 'noindex, nofollow')
+  }
+})
+
+test('a slow upload does not use up the time the server has to answer', async () => {
+  const body = new ReadableStream({
+    async start(stream) {
+      for (const part of ['ab', 'cd']) {
+        await new Promise((resolve) => setTimeout(resolve, 30))
+        stream.enqueue(new TextEncoder().encode(part))
+      }
+      stream.close()
+    }
+  })
+  globalThis.fetch = async (request) => {
+    request.signal.throwIfAborted()
+    return new Response(await request.text())
+  }
+  const answered = await ask('/api/files', { method: 'POST', body, duplex: 'half', headers: { 'Content-Length': '4' } }, { timeout: 20 })
+  assert.equal(await answered.text(), 'abcd')
+})

@@ -34,6 +34,7 @@ export interface ApiErrorOptions {
   code?: string
   fields?: Record<string, string>
   body?: unknown
+  requestId?: string
   cause?: unknown
 }
 
@@ -47,19 +48,25 @@ export class ApiError extends Error {
   readonly fields: Record<string, string>
   /** The answer as it came. */
   readonly body: unknown
+  /** The X-Request-Id of the answer, to find it in the server's log. */
+  readonly requestId?: string
 
-  constructor(message: string, { status, code, fields = {}, body, cause }: ApiErrorOptions) {
+  constructor(message: string, { status, code, fields = {}, body, requestId, cause }: ApiErrorOptions) {
     super(message, { cause })
     this.name = 'ApiError'
     this.status = status
     this.code = code
     this.fields = fields
     this.body = body
+    this.requestId = requestId
   }
 }
 
+const requestIdOf = (headers: Headers) => headers.get('X-Request-Id') ?? undefined
+
 /** problem+json (RFC 9457), { error: 'message' }, { error: { message, code, fields } } or plain text. */
-function toError(status: number, raw: string, type: string) {
+function toError({ status, headers }: Response, raw: string) {
+  const type = headers.get('Content-Type') ?? ''
   let body: unknown = raw
   try {
     body = JSON.parse(raw)
@@ -74,7 +81,8 @@ function toError(status: number, raw: string, type: string) {
     status,
     code: text(inner.code, inner.type),
     fields: { ...fieldErrors(inner.errors), ...fieldErrors(inner.fields) },
-    body
+    body,
+    requestId: requestIdOf(headers)
   })
 }
 
@@ -93,7 +101,10 @@ export interface ApiOptions {
 }
 
 export interface CreateApiOptions extends ApiOptions {
-  /** The adapter in your config. A 401 then tells the frame that the session has ended. */
+  /**
+   * The adapter in your config. A 401 then tells the frame that the session has ended. When no
+   * answer comes at all, getUser() is asked once whether that is why.
+   */
   auth?: AdminAuth
 }
 
@@ -140,6 +151,14 @@ const isEncoded = (body: unknown): body is FormData | URLSearchParams | Blob | A
   [FormData, URLSearchParams, Blob, ArrayBuffer].some((kind) => body instanceof kind)
 
 export function createApi({ baseUrl = '', csrf, headers: more, credentials, auth }: CreateApiOptions = {}): Api {
+  /** Why no answer came. Cancelled by the app itself: not a failure of the API. */
+  const lost = (error: unknown, signal: AbortSignal | undefined) => {
+    if (signal?.aborted) return error
+    // A redirect to a sign-in page on another site looks like a network error
+    if (auth && navigator.onLine) void sessionOf(auth).check()
+    return new ApiError(error instanceof Error ? error.message : 'No answer', { status: 0, code: 'network', cause: error })
+  }
+
   const raw: Api['raw'] = async (method, path, body, { query, headers: own, signal } = {}) => {
     const url = address(baseUrl, path, query)
     const headers = new Headers({ Accept: 'application/json' })
@@ -161,25 +180,32 @@ export function createApi({ baseUrl = '', csrf, headers: more, credentials, auth
         signal
       })
     } catch (error) {
-      // Cancelled by the app itself: not a failure of the API
-      if (signal?.aborted) throw error
-      throw new ApiError(error instanceof Error ? error.message : 'No answer', { status: 0, code: 'network', cause: error })
+      throw lost(error, signal)
     }
     if (response.ok) return response
     if (response.status === 401 && auth) sessionOf(auth).expire()
-    throw toError(response.status, await response.text().catch(() => ''), response.headers.get('Content-Type') ?? '')
+    throw toError(response, await response.text().catch(() => ''))
   }
 
   const send = async <T>(method: string, path: string, body?: unknown, options?: ApiRequest) => {
     const response = await raw(method, path, body, options)
-    const answer = await response.text()
+    let answer: string
+    try {
+      answer = await response.text()
+    } catch (error) {
+      throw lost(error, options?.signal)
+    }
     if (!answer) return undefined as T
     try {
       return JSON.parse(answer) as T
     } catch (cause) {
       // Often the app's own index.html, for an address the server does not know
       const type = response.headers.get('Content-Type') ?? 'no Content-Type'
-      throw new ApiError(`${method} ${path}: expected JSON, got ${type}`, { status: response.status, code: 'not-json', body: answer, cause })
+      // Or a sign-in page the request was led to
+      if (auth && response.redirected) void sessionOf(auth).check()
+      throw new ApiError(`${method} ${path}: expected JSON, got ${type}`, {
+        status: response.status, code: 'not-json', body: answer, requestId: requestIdOf(response.headers), cause
+      })
     }
   }
 

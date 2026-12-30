@@ -37,10 +37,17 @@ const LOADING: SessionState = { status: 'loading', user: null }
 function createSession(auth: AdminAuth) {
   let state = LOADING
   let asked = false
+  let checking = false
   const listeners = new Set<() => void>()
   const set = (next: SessionState) => {
     state = next
     for (const listener of listeners) listener()
+  }
+  /** Several requests may fail together: only the first counts. */
+  const expire = () => {
+    if (state.status !== 'in') return
+    set({ status: 'expired', user: state.user })
+    auth.onExpired?.()
   }
   return {
     get: () => state,
@@ -59,11 +66,18 @@ function createSession(auth: AdminAuth) {
         set({ status: 'failed', user: null, error })
       }
     },
-    /** Several requests may fail together: only the first counts. */
-    expire: () => {
-      if (state.status !== 'in') return
-      set({ status: 'expired', user: state.user })
-      auth.onExpired?.()
+    expire,
+    /** Asks again who is there, for a failure that does not say; one question at a time. */
+    check: async () => {
+      if (checking || state.status !== 'in') return
+      checking = true
+      try {
+        if (!(await auth.getUser())) expire()
+      } catch {
+        // Still not known: the session stays as it is
+      } finally {
+        checking = false
+      }
     },
     signOut: async () => {
       set({ ...state, signOutFailed: false })
@@ -87,6 +101,19 @@ export function sessionOf(auth: AdminAuth): Session {
   sessions.set(auth, session)
   return session
 }
+
+/**
+ * Tells the frame that the session has ended, from an API client of your own: call it on a 401.
+ * createApi() does it by itself.
+ */
+export const expireSession = (auth: AdminAuth) => sessionOf(auth).expire()
+
+/**
+ * Asks getUser() again and ends the session when nobody is signed in: for an API client of your
+ * own, on a failure without an answer. Cloudflare Access may redirect a request to its sign-in
+ * page, which the browser reports as a network error. createApi() does it by itself.
+ */
+export const checkSession = (auth: AdminAuth) => sessionOf(auth).check()
 
 const OPEN: SessionState = { status: 'in', user: null }
 const never = () => () => {}

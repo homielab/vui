@@ -23,7 +23,7 @@ It runs at once on a pretend server; any name and password sign you in. Then, in
 6. When the real server answers, delete `src/fake-api.ts` **and** its import in `src/main.tsx`. Until then, make the pretend server answer your new requests.
 7. `bun run build` type-checks and builds. Open every page in both themes and at phone width.
 
-Adding it to an app that exists: `npm install @homielab/vui-admin @homielab/vui-react @homielab/vui` at one version, then `import '@homielab/vui-admin/styles.css'` once. With Tailwind, import the parts in layer order (section 1 of `SKILL.md`) instead of that file.
+Adding it to an app that exists: `npm install @homielab/vui-admin @homielab/vui-react @homielab/vui` at one version, then `import '@homielab/vui-admin/styles.css'` once. With Tailwind, import the parts in layer order (section 1 of `SKILL.md`) instead of that file. For less CSS: `@homielab/vui/tokens.css`, `@homielab/vui-admin/frame.css`, then `@homielab/vui/components/<name>.css` for each component of your own pages.
 
 ## What to use for what
 
@@ -34,11 +34,13 @@ Adding it to an app that exists: `npm install @homielab/vui-admin @homielab/vui-
 | A list | `useDataTable` with `DataTable`; rows from `clientPages`, `offsetPages` or `cursorPages` |
 | One record beside its list | `RecordSheet`; a route of its own when it has a form or needs a link |
 | A status | `StatusBadge` with one `StatusMap` shared by all pages |
-| Confirm a step that matters | `useConfirm`, with `reason` when the server records why |
-| Figures | `Stats` with `Stat`; `useLive` when they change while you look |
+| A list someone can link to and come back to | `view` and `onViewChange` of `useDataTable`, with the router's search params |
+| A long form | `FieldGrid` for the fields, `SaveBar` last inside the `<form>` |
+| Confirm a step that matters | `useConfirm`, with `reason` when the server records why, and the request in `onConfirm` so a failure keeps the dialog |
+| Figures | `Stats` with `Stat` (`href` makes it a link, `tone` marks one that needs a look); `useLive` when they change while you look |
 | Numbers, dates, money | `useFormat()`: never `toLocaleString` |
 | Requests | `createApi`; every failure is an `ApiError` with `status`, `message`, `fields` |
-| After an action | `toast({ title, tone })` from `@homielab/vui-admin` |
+| After an action | `toast.success('Saved')`, `toast.error('Not saved', { description })` from `@homielab/vui-admin` |
 | Charts | `BarChart`, `LineChart`, `DonutChart` from `@homielab/vui-react` |
 
 ## A list page
@@ -80,7 +82,7 @@ export function OrdersPage() {
 }
 ```
 
-`offsetPages` expects `{ items, total }`, `cursorPages` `{ items, next_cursor }`; map another shape in the function. Loading, empty, not found and failed states are built in. After a change call `table.reload()`.
+`offsetPages` expects `{ items, total }`, `cursorPages` `{ items, next_cursor }`; map another shape in the function. Loading, empty, not found and failed states are built in. `sizes: [10, 25, 50]` lets people choose the rows per page; `hideBelow: 'md'` on a column leaves it out on narrow screens. After a change call `table.reload()`.
 
 ## An action
 
@@ -94,16 +96,13 @@ async function cancel(order: Order) {
     confirmLabel: 'Cancel the order',
     cancelLabel: 'Keep it',
     tone: 'danger',
-    reason: 'required'
+    reason: 'required',
+    // The dialog waits for it; when it fails, it says why and keeps the reason
+    onConfirm: (reason) => api.post(`/orders/${order.id}/cancel`, { reason })
   })
   if (!answer) return
-  try {
-    await api.post(`/orders/${order.id}/cancel`, { reason: answer.reason })
-    toast({ title: 'Order cancelled', tone: 'success' })
-    table.reload()
-  } catch (error) {
-    toast({ title: 'The order was not cancelled', description: error instanceof ApiError ? error.message : undefined, tone: 'danger' })
-  }
+  toast.success('Order cancelled')
+  table.reload()
 }
 ```
 
@@ -111,8 +110,9 @@ In a form, put `error.fields?.email` in the `error` of its field, and write `typ
 
 ## Signing in
 
-- Behind Cloudflare Access: `accessAuth({ user: '/api/me' })`. The API on another server: `accessProxy` from `@homielab/vui-admin/worker`.
+- Behind Cloudflare Access: `accessAuth({ user: '/api/me' })`. The API on another server: `accessProxy` from `@homielab/vui-admin/worker`; it refuses bodies over 1 MB unless `maxBody` says more, so set it for uploads.
 - Username and password: `passwordAuth({ baseUrl: '/api', user: '/me', login: '/login', logout: '/logout', csrf: { cookie: 'csrf_token' } })`. The server sets an `HttpOnly` session cookie; never keep a token in `localStorage`.
+- An API client of your own (openapi-fetch…): `expireSession(auth)` on a 401, `checkSession(auth)` when no answer comes.
 - Another provider: an `AdminAuth` object with `getUser` (`null` when signed out), `logout`, and `login` for the screen.
 - The frame only hides the interface. The server checks who is asking, and what they may do, on every request.
 

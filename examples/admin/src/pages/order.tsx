@@ -1,5 +1,5 @@
-import { useState, type SubmitEvent } from 'react'
-import { ApiError, Page, StatusBadge, toast, useBreadcrumb, useConfirm, useFormat } from '@homielab/vui-admin'
+import { useRef, useState, type SubmitEvent } from 'react'
+import { ApiError, FieldGrid, Page, SaveBar, StatusBadge, toast, useBreadcrumb, useConfirm, useFormat } from '@homielab/vui-admin'
 import { Alert } from '@homielab/vui-react/alert'
 import { Button } from '@homielab/vui-react/button'
 import { Input } from '@homielab/vui-react/input'
@@ -16,31 +16,33 @@ export function OrderPage({ order }: { order: Order }) {
   const format = useFormat()
   const confirm = useConfirm()
   const navigate = useNavigate()
+  const [dirty, setDirty] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<ApiError | null>(null)
+  const form = useRef<HTMLFormElement>(null)
   useBreadcrumb([{ label: t.order(id) }])
 
-  /** Sends a change, then goes back to the list; what the server refuses shows in the form. */
-  async function send(request: () => Promise<unknown>, done: string) {
-    setBusy(true)
-    setError(null)
-    try {
-      await request()
-      toast({ title: done, tone: 'success' })
-      await navigate({ to: '/orders' })
-    } catch (problem) {
-      if (!(problem instanceof ApiError)) throw problem
-      setError(problem)
-    } finally {
-      setBusy(false)
-    }
+  function leave(done: string) {
+    toast.success(done)
+    return navigate({ to: '/orders' })
   }
 
   async function save(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
     const values = Object.fromEntries(new FormData(event.currentTarget))
-    if (await confirm({ title: t.saveQuestion(id), description: t.saveText, confirmLabel: t.save })) {
-      await send(() => api.patch(`/orders/${id}`, values), t.saved)
+    if (!(await confirm({ title: t.saveQuestion(id), description: t.saveText, confirmLabel: t.save }))) return
+    setBusy(true)
+    setError(null)
+    try {
+      await api.patch(`/orders/${id}`, values)
+      setDirty(false)
+      await leave(t.saved)
+    } catch (problem) {
+      // What the server refuses shows in the form
+      if (!(problem instanceof ApiError)) throw problem
+      setError(problem)
+    } finally {
+      setBusy(false)
     }
   }
 
@@ -52,9 +54,12 @@ export function OrderPage({ order }: { order: Order }) {
       cancelLabel: t.keepOrder,
       tone: 'danger',
       reason: 'required',
-      reasonLabel: t.reason
+      reasonLabel: t.reason,
+      maxReason: 200,
+      // The question stays open until this is done, and says why when it fails
+      onConfirm: (reason) => api.post(`/orders/${id}/cancel`, { reason })
     })
-    if (answer) await send(() => api.post(`/orders/${id}/cancel`, answer), t.cancelled)
+    if (answer) await leave(t.cancelled)
   }
 
   const closed = order.status === 'cancelled'
@@ -69,10 +74,12 @@ export function OrderPage({ order }: { order: Order }) {
           {error.message}
         </Alert>
       )}
-      <form onSubmit={save} style={{ maxInlineSize: '36rem' }}>
+      <form ref={form} onSubmit={save} onInput={() => setDirty(true)} onReset={() => setDirty(false)} style={{ maxInlineSize: '48rem' }}>
         <fieldset disabled={closed} style={{ display: 'grid', gap: 'var(--vui-space-4)', minInlineSize: 0, margin: 0, padding: 0, border: 0 }}>
-          <Input label={t.buyer} name='buyer' defaultValue={order.buyer} required />
-          <Input label={t.phone} name='phone' type='tel' defaultValue={order.phone} error={error?.fields.phone} required />
+          <FieldGrid>
+            <Input label={t.buyer} name='buyer' defaultValue={order.buyer} required />
+            <Input label={t.phone} name='phone' type='tel' defaultValue={order.phone} error={error?.fields.phone} required />
+          </FieldGrid>
           <Input label={t.address} name='address' defaultValue={order.address} required />
           {!closed && (
             <Select label={t.status} name='status' defaultValue={order.status}>
@@ -83,14 +90,11 @@ export function OrderPage({ order }: { order: Order }) {
           )}
           <Textarea label={t.note} name='note' defaultValue={order.note} rows={3} />
           {!closed && (
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--vui-space-3)' }}>
-              <Button type='submit' loading={busy}>
-                {t.save}
-              </Button>
-              <Button variant='secondary' onClick={cancel} disabled={busy}>
+            <SaveBar dirty={dirty} saving={busy} saveLabel={t.save} onDiscard={() => form.current?.reset()}>
+              <Button variant='quiet' onClick={cancel} disabled={busy}>
                 {t.cancelOrder}
               </Button>
-            </div>
+            </SaveBar>
           )}
         </fieldset>
       </form>

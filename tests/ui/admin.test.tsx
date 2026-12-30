@@ -190,7 +190,7 @@ test('the breadcrumb: the menu item is the current page only on its own page', a
     return <h1>Return 7</h1>
   }
   const Page = () => (router.usePathname() === '/orders/returns/7' ? <Return /> : <h1>Page</h1>)
-  const own = { menu: [...config.menu, { items: [{ href: '/staff', label: 'Staff' }] }] }
+  const own = { menu: [...config.menu, { items: [{ href: '/staff', label: 'Staff' }] }, { label: 'News', items: [{ href: '/news', label: 'News' }] }] }
   const host = await app(<Page />, own)
   const trail = () =>
     [...host.querySelectorAll('.vui-breadcrumb li')].map((li) => [li.textContent, li.querySelector('a')?.getAttribute('href') ?? null, li.querySelector('[aria-current]')?.getAttribute('aria-current') ?? null])
@@ -201,6 +201,8 @@ test('the breadcrumb: the menu item is the current page only on its own page', a
   expect(await at('/orders')).toEqual([['Sales', null, null], ['Orders', null, 'page']])
   expect(await at('/orders/1042')).toEqual([['Sales', null, null], ['Orders', '/orders', null]])
   expect(await at('/orders/returns/7')).toEqual([['Sales', null, null], ['Returns', '/orders/returns', null], ['Return 7', null, 'page']])
+  // A group and its item of one name are said once
+  expect(await at('/news/7')).toEqual([['News', '/news', null]])
   // An item without a group: nothing on its own page, the way back from a page under it
   expect(await at('/staff')).toEqual([])
   expect(await at('/staff/lan')).toEqual([['Staff', '/staff', null]])

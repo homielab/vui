@@ -44,9 +44,25 @@ This page builds the app in the order of these files, using TanStack Router with
 
    With Tailwind CSS, leave this file out and load the parts in the order shown in [Installation](/en/getting-started/), with the two fonts. For [another theme](/en/themes/), import it right after this file.
 
+   For less CSS, see [Only the CSS you use](#only-the-css-you-use).
+
 3. Put the [no-flash script](/en/theming/#remember-the-choice-no-flash) in the `<head>` of `index.html`.
 
 </Steps>
+
+### Only the CSS you use
+
+`styles.css` has the CSS of every component. `frame.css` has only the frame and the components this package uses, less than half of it. You pick the theme, then add the CSS of each component your own pages use:
+
+```css title="src/app.css"
+@import '@homielab/vui/tokens.css';
+@import '@homielab/vui-admin/frame.css';
+@import '@homielab/vui/components/bar-chart.css';
+@import '@homielab/vietnam-ui-sans/index.css';
+@import '@fontsource-variable/alegreya/index.css';
+```
+
+Pages with a motif (`motif` on Card, the Motif component, Zodiac) also need `@homielab/vui/patterns.css`.
 
 ## Config
 
@@ -81,6 +97,7 @@ export const config: AdminConfig = {
 | `menu` | Groups of items. A group may have a `label`; an item has `href` and `label`, and may have `icon` and `badge` |
 | `commands` | Your own commands in the [quick search](#quick-search) |
 | `locale` | `vi` (default) or `en`, for the frame and every component inside. Set the `lang` of `<html>` to match |
+| `timeZone` | The time zone dates are written in, such as `Asia/Ho_Chi_Minh`. That of the device by default |
 | `router` | Connects the frame to your router |
 | `auth` | Who may come in, see [Signing in](#signing-in). Without it, anyone can |
 
@@ -284,6 +301,7 @@ await api.post('/orders', { item: 'Conical hat', quantity: 2 })
 ```
 
 - **The session ends**: when the API answers 401, the frame offers to sign in again and keeps the open page, so the user can copy what they were writing. This needs `auth`, as above.
+- **Access redirects to its sign-in page**: the browser only sees a network error. `createApi` then asks `getUser()` once more whether the session has ended.
 - **CSRF**: `csrf.cookie` is the cookie in which your server puts the token. Requests that change something send it back in the `X-CSRF-Token` header; rename it with `csrf.header`.
 - **Files and streams**: `api.raw(method, path)` returns the `Response` itself.
 - **Errors**: every failure is an `ApiError`. The server may send problem+json (RFC 9457), `{ error: '…' }` or `{ error: { message, fields } }`:
@@ -296,9 +314,12 @@ try {
     error.status // 422; 0 without a connection
     error.message // 'This email is already in use'
     error.fields // { email: 'This email is already in use' }
+    error.requestId // The X-Request-Id header of the answer, to find it in the log
   }
 }
 ```
+
+With an API client of your own, tell the frame: `expireSession(auth)` on a 401, `checkSession(auth)` when a request gets no answer.
 
 ## Building pages
 
@@ -368,10 +389,40 @@ function OrdersPage() {
 
 - **Columns**: `value` is what the column holds, `cell` what it shows; at least one is needed. The first column names the row.
 - **States**: loading, empty, nothing found, and failed with "Try again" are built in. Change the words of an empty list with `empty`.
+- **Narrow screens**: `hideBelow: 'sm'`, `'md'` or `'lg'` hides a column while the table is narrower than 32, 44 or 60rem. The first column always shows.
+- **When it fails**: the table shows the message, with the request ID if your server sends an `X-Request-Id` header.
 - **Choosing rows**: `bulkActions={(ids) => <Button>…</Button>}` adds the checkboxes. Chosen rows stay from page to page, and are cleared when the search or a filter changes.
 - **After a change**: call `table.reload()`. If you have just deleted the chosen rows, also call `table.setSelected([])`.
-- **Rows per page**: `size`, 20 by default.
+- **Rows per page**: `size`, 20 by default. Let the user choose with `sizes: [10, 25, 50]`.
+- **The "42 results" line**: hide it with `count={false}`.
 - **Back to the first page**: change `resetKey`, for example when the user picks another shop.
+
+### Keeping the table in the address
+
+To send someone a link to the same results, and for Back to return to them, pass the state in `view` and write it back in `onViewChange`:
+
+```tsx title="src/routes/orders.tsx"
+export const Route = createFileRoute('/orders')({
+  validateSearch: (search: Record<string, unknown>): { q?: string; page?: number } => ({
+    q: search.q === undefined ? undefined : String(search.q),
+    page: Number(search.page) > 1 ? Number(search.page) : undefined
+  }),
+  component: OrdersPage
+})
+
+function OrdersPage() {
+  const { q, page } = Route.useSearch()
+  const navigate = Route.useNavigate()
+  const table = useDataTable({
+    // pages, columns, rowId
+    view: { search: q, page },
+    onViewChange: (view) => navigate({ replace: true, search: { q: view.search || undefined, page: view.page } })
+  })
+```
+
+- **`view`**: takes `search`, `filters`, `sort`, `page`, `size`. A part that is `undefined` is at its default; a part you leave out stays with the table.
+- **`replace: true`**: keeps each letter typed in the search from becoming a step of Back.
+- **`cursorPages`**: cannot jump to a page in the middle, so it always opens on the first.
 
 ### Where the rows come from
 
@@ -399,7 +450,7 @@ const table = useDataTable({
 })
 ```
 
-For an API of another shape, write your own adapter: an object whose `load` returns `rows`, with `total` or `next`. The value of `next` comes back as `cursor` for the next page:
+For an API of another shape, write your own adapter: an object whose `load` returns `rows`, with `total` or `next`. The value of `next` comes back as `cursor` for the next page; an adapter of that kind also sets `sequential: true`:
 
 ```ts
 import type { PagesAdapter } from '@homielab/vui-admin'
@@ -413,6 +464,27 @@ const pages: PagesAdapter<Order> = {
 ```
 
 A list of your own can still use the previous and next buttons: `<Pager table={table} label='Orders' />`.
+
+### Long forms
+
+```tsx
+import { FieldGrid, SaveBar } from '@homielab/vui-admin'
+
+<form onSubmit={save} onInput={() => setDirty(true)}>
+  <FieldGrid>
+    <Input label='Name' name='name' maxCount={60} />
+    <Input label='Price' name='price' />
+    <div style={{ gridColumn: '1 / -1' }}>
+      <Textarea label='Description' name='description' />
+    </div>
+  </FieldGrid>
+  <SaveBar dirty={dirty} saving={saving} onDiscard={discard} />
+</form>
+```
+
+- **`FieldGrid`**: two columns, one when it is narrow.
+- **`SaveBar`**: always in view at the end of the form. While `dirty`, it says there are unsaved changes and the browser asks before the page is closed. Toasts stay clear of it. For moves inside the app, block them with your router, such as `useBlocker` of TanStack Router.
+- **`maxCount`**: counts characters without stopping the typing, so a long text can be pasted and then cut.
 
 ### Asking before a step that matters
 
@@ -441,6 +513,20 @@ async function cancelOrder(order: Order) {
 - **`tone: 'danger'`**: for deleting and for what cannot be undone.
 - **To hold the open state yourself**: use `ConfirmDialog` with `open`.
 
+Put a step that can fail in `onConfirm`. The dialog closes only once it is done; when it fails, it says why and keeps what was typed:
+
+```tsx
+await confirm({
+  title: `Cancel order ${order.id}?`,
+  description: 'The buyer gets a message.',
+  reason: 'required',
+  maxReason: 200,
+  onConfirm: (reason) => api.post(`/orders/${order.id}/cancel`, { reason })
+})
+```
+
+`defaultReason` fills in a reason, `reasonHint` changes the line under it.
+
 ### Live figures
 
 ```tsx
@@ -462,13 +548,14 @@ function ServerPage() {
 }
 ```
 
+- **A figure that needs a look**: `tone='accent'` or `'danger'` colours the number; the label must still say why. `href` makes the whole stat a link.
 - **Pace**: `useLive` waits `interval` (10 seconds by default) after each answer before it asks again.
 - **Rest**: it pauses while the tab is hidden and asks at once when the tab is back. When the session ends, it stops for good.
 - **Ask now**: call `refresh()`.
 
 ### Numbers, dates and money
 
-`useFormat()` writes in the language of the app and the time zone of the device. A missing value shows as `–`.
+`useFormat()` writes in the language of the app and the `timeZone` of the config (that of the device by default). A missing value shows as `–`.
 
 | | English | Vietnamese |
 | --- | --- | --- |
@@ -528,7 +615,10 @@ export default {
 </Steps>
 
 - **Paths**: the path of `upstream` takes the place of `prefix`, so `/api/orders` becomes `https://api.example.com/v1/orders`. Outside `prefix`, `proxy` returns `null` and the Worker goes on.
-- **Errors from the Worker itself**: 401 without a JWT, 405 for a method you did not allow, 403 when a request that changes something comes from another site.
+- **Errors from the Worker itself**: 401 without a JWT, 405 for a method you did not allow, 403 when a request that changes something comes from another site, 413 when the body is too large, 502 when the server does not answer, 504 past the `timeout`.
+- **`maxBody`**: the largest body, 1 MB by default. The Worker holds it in memory, 128 MB in all. For larger files on one path: `maxBody: (path) => (path === '/api/photos' ? 10 << 20 : 1 << 20)`.
+- **`timeout`**: how long the server has to start its answer, 60 seconds by default, not counting the upload from the browser. An answer that has started, such as a large file or an event stream, is not cut.
+- **Protective headers**: every answer has `X-Content-Type-Options: nosniff` and `X-Robots-Tag: noindex, nofollow`.
 - **`exposeHeaders`**: the browser gets only the common headers of the answer. List here the others to let through, `Set-Cookie` included.
 - **`headers`**: sent to the server only, for example a key by which it refuses requests that did not come through the Worker. Keep the value in a secret.
 
@@ -552,3 +642,38 @@ export const reactRouter: AdminRouter = {
 
 - **`Link`**: passes every other prop, `ref` included, to the `<a>`.
 - **`usePathname`**: returns the path without the query, the hash or the base path.
+
+A small app without a router library needs only the History API:
+
+```tsx
+import { useSyncExternalStore } from 'react'
+import type { AdminRouter } from '@homielab/vui-admin'
+
+function go(href: string) {
+  history.pushState(null, '', href)
+  dispatchEvent(new PopStateEvent('popstate'))
+}
+function watch(changed: () => void) {
+  addEventListener('popstate', changed)
+  return () => removeEventListener('popstate', changed)
+}
+
+export const plainRouter: AdminRouter = {
+  Link: ({ href, onClick, ...props }) => (
+    <a
+      href={href}
+      onClick={(event) => {
+        onClick?.(event)
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+        event.preventDefault()
+        go(href)
+      }}
+      {...props}
+    />
+  ),
+  usePathname: () => useSyncExternalStore(watch, () => location.pathname),
+  useNavigate: () => go
+}
+```
+
+For links in your own pages, use `AppLink` from this package: it goes through the same router.

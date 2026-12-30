@@ -25,6 +25,8 @@ export interface DataColumn<T> {
   align?: 'end'
   /** Long text may run over several lines. */
   wrap?: boolean
+  /** Leaves the column out while the table is narrower than 32rem (sm), 44rem (md) or 60rem (lg). Not for the first column. */
+  hideBelow?: 'sm' | 'md' | 'lg'
 }
 
 export interface DataFilter<T> {
@@ -33,6 +35,14 @@ export interface DataFilter<T> {
   options: readonly { value: string; label: string }[]
   /** For clientPages(): whether a row belongs to the chosen option. A server filters by itself. */
   match?: (row: T, value: string) => boolean
+}
+
+/** Where someone is in a table: enough to write in the address and come back to. */
+export interface TableView extends PageQuery {
+  /** From 1. */
+  page: number
+  /** Rows per page. */
+  size: number
 }
 
 export interface DataTableOptions<T> {
@@ -45,6 +55,16 @@ export interface DataTableOptions<T> {
   rowId: (row: T) => string
   /** Rows per page. Default 20. Another number starts again from the first page. */
   size?: number
+  /** What Pager offers as rows per page, e.g. [10, 25, 50, 100]. Without it, there is no choice. */
+  sizes?: readonly number[]
+  /**
+   * The parts of the view kept outside the table, usually in the address: the table starts there
+   * and follows when they change, e.g. on Back. A part given as undefined is at its default; a part
+   * left out stays with the table.
+   */
+  view?: Partial<TableView>
+  /** Told of every change the user makes, to write it where `view` comes from. */
+  onViewChange?: (view: TableView) => void
   /** The order at first. */
   sort?: TableSort
   /** Starts again from the first page when it changes, e.g. the shop whose orders these are. */
@@ -62,9 +82,16 @@ export interface DataTableModel<T> extends PageQuery {
   error: unknown
   /** The page on screen, from 1. */
   page: number
+  /** The number of the first row on screen among all of them, from 1. */
+  from: number
   /** How many pages and rows there are, when the adapter knows. */
   pages: number | undefined
   total: number | undefined
+  /** Rows per page, and the sizes to choose from. */
+  size: number
+  sizes: readonly number[]
+  /** Starts again from the first page. */
+  setSize: (size: number) => void
   hasPrevious: boolean
   hasNext: boolean
   previous: () => void
@@ -83,6 +110,7 @@ export interface DataTableModel<T> extends PageQuery {
 
 interface View extends PageQuery {
   index: number
+  size: number
   /** The cursor of each page up to this one. */
   cursors: unknown[]
   /** Milliseconds to wait before loading, while someone is typing. */
@@ -98,30 +126,120 @@ interface Settled<T> {
 
 const FIRST = { index: 0, cursors: [undefined], delay: 0 }
 const TYPING = 250
+/** Milliseconds an address may take to follow the table. */
+const ECHO = 1000
+
+const NO_SIZES: readonly number[] = []
+
+const publicView = ({ search, filters, sort, size, index }: View): TableView => ({ search, filters, sort, size, page: index + 1 })
+
+/** One text for one state, whatever the order of the filters. */
+const written = (value: unknown) =>
+  JSON.stringify(value, (_, part: unknown) =>
+    typeof part === 'object' && part !== null && !Array.isArray(part) ? Object.fromEntries(Object.entries(part).sort(([a], [b]) => (a < b ? -1 : 1))) : part
+  )
+
+/** The parts of the view that come from outside, with the default for each one that is undefined. */
+function partsOf(view: Partial<TableView>, defaults: TableView): Partial<TableView> {
+  const parts = Object.keys(defaults)
+    .filter((name) => name in view)
+    .map((name) => [name, view[name as keyof TableView] ?? defaults[name as keyof TableView]] as const)
+  const known: Partial<TableView> = Object.fromEntries(parts)
+  if (known.filters) known.filters = Object.fromEntries(Object.entries(known.filters).filter(([, value]) => value))
+  return known
+}
+
+/** Whether a view has the given parts. */
+const has = (view: TableView, parts: Partial<TableView>) => written({ ...view, ...parts }) === written(view)
+
+/** The view as the given parts make it. The page stays only when it is one of them or nothing else changes. */
+function moved(view: View, parts: Partial<TableView>, sequential: boolean): View {
+  const { page, ...query } = parts
+  const next = { ...view, ...query, delay: 0 }
+  const same = written(publicView(next)) === written(publicView(view))
+  const cursors = same ? view.cursors : FIRST.cursors
+  const index = page === undefined ? (same ? view.index : 0) : Math.max(0, Math.trunc(page) - 1 || 0)
+  return { ...next, cursors, index: sequential && index > 0 && cursors[index] === undefined ? 0 : index }
+}
 
 /** The state of a DataTable: search, filters, order, page, chosen rows, and the rows themselves. */
 export function useDataTable<T>(options: DataTableOptions<T>): DataTableModel<T> {
-  const { pages, columns, rowId, filters: filterList = [], size = 20, sort = null, resetKey } = options
-  const [view, setView] = useState<View>({ ...FIRST, search: '', filters: {}, sort })
+  const { pages, columns, rowId, filters: filterList = [], size: ownSize = 20, sizes = NO_SIZES, sort = null, resetKey, onViewChange } = options
+  const sequential = 'load' in pages && pages.sequential === true
+  const parts = options.view && partsOf(options.view, { search: '', filters: {}, sort, page: 1, size: ownSize })
+  const given = written(parts ?? null)
+  const [view, setView] = useState<View>(() => moved({ ...FIRST, search: '', filters: {}, sort, size: ownSize }, parts ?? {}, sequential))
   const [settled, setSettled] = useState<Settled<T> | null>(null)
   const [selected, setSelected] = useState<string[]>([])
-  const [shown, setShown] = useState({ resetKey, size })
-  if (shown.resetKey !== resetKey || shown.size !== size) {
-    setShown({ resetKey, size })
-    setView({ ...view, ...FIRST })
+  const [shown, setShown] = useState({ resetKey, ownSize })
+  const [seen, setSeen] = useState(given)
+  // Views told to onViewChange, which come back as `view` a little later
+  const [told, setTold] = useState<TableView[]>([])
+  // Both may change in one render: the new address applies to the list as it starts again
+  let base = view
+  if (shown.resetKey !== resetKey || shown.ownSize !== ownSize) {
+    setShown({ resetKey, ownSize })
+    base = { ...view, ...FIRST, ...(shown.ownSize !== ownSize && { size: ownSize }) }
+    setView(base)
     setSettled(null)
     setSelected([])
   }
+  if (parts && seen !== given) {
+    setSeen(given)
+    const echo = told.findIndex((one) => has(one, parts))
+    if (has(publicView(base), parts)) setTold([])
+    // The answer to an earlier key press: the table is already further on
+    else if (echo >= 0) setTold(told.slice(echo + 1))
+    else {
+      setTold([])
+      setView(moved(base, parts, sequential))
+      if ('search' in parts || 'filters' in parts) {
+        if (!has(publicView(view), { search: parts.search ?? view.search, filters: parts.filters ?? view.filters })) setSelected([])
+      }
+    }
+  }
 
-  const request = ({ index, cursors, search, filters, sort: order }: View): PageRequest<T> => ({
+  const request = ({ index, size, cursors, search, filters, sort: order }: View): PageRequest<T> => ({
     index, size, cursor: cursors[index], search: search.trim(), filters, sort: order, table: { columns, filters: filterList }
   })
 
+  // Written by the handlers too, so two changes in one of them add up
+  const current = useRef(view)
+  const tell = (now: TableView) => {
+    if (parts) setTold((all) => [...all, now].slice(-50))
+    onViewChange?.(now)
+  }
+  const change = (next: View) => {
+    const before = written(publicView(current.current))
+    current.current = next
+    setView(next)
+    const now = publicView(next)
+    if (written(now) !== before) tell(now)
+  }
+  // The list started again by itself: the address still has the page of the one before
+  const restarted = () => {
+    if (parts && !has(publicView(view), parts)) tell(publicView(view))
+  }
+
   // The adapter may be written anew on every render: only a new view loads
-  const latest = useRef({ pages, request })
+  const latest = useRef({ pages, request, change, restarted })
   useEffect(() => {
-    latest.current = { pages, request }
+    latest.current = { pages, request, change, restarted }
+    current.current = view
   })
+  const started = useRef(shown)
+  useEffect(() => {
+    if (started.current === shown) return
+    started.current = shown
+    latest.current.restarted()
+  }, [shown])
+  // Two changes that cancel out may never reach the address: what was told is then forgotten,
+  // or a later visit to it would pass for its echo
+  useEffect(() => {
+    if (told.length === 0) return
+    const timer = setTimeout(() => setTold([]), ECHO)
+    return () => clearTimeout(timer)
+  }, [told])
   useEffect(() => {
     const { pages: source, request: ask } = latest.current
     if (!('load' in source)) return
@@ -130,9 +248,12 @@ export function useDataTable<T>(options: DataTableOptions<T>): DataTableModel<T>
       try {
         const result = await source.load(ask(view), stop.signal)
         if (stop.signal.aborted) return
-        // The last rows of the last page are gone: show the page before
-        if (result.rows.length === 0 && view.index > 0) setView({ ...view, index: view.index - 1, delay: 0 })
-        else setSettled({ view, result })
+        if (result.rows.length === 0 && view.index > 0) {
+          // The last rows of the last page are gone, or the address asks for a page past the end
+          const last = result.total === undefined ? view.index - 1 : Math.min(view.index, Math.ceil(result.total / view.size)) - 1
+          const index = source.sequential && view.cursors[last] === undefined ? 0 : Math.max(0, last)
+          latest.current.change({ ...view, index, delay: 0 })
+        } else setSettled({ view, result })
       } catch (error) {
         if (!stop.signal.aborted) setSettled({ view, error })
       }
@@ -149,12 +270,13 @@ export function useDataTable<T>(options: DataTableOptions<T>): DataTableModel<T>
   const error = held ? held.error : loading ? undefined : settled?.error
   // While the next page loads, the rows and their number stay those of the page before
   const index = held ? (held.index ?? view.index) : result ? settled!.view.index : view.index
+  const size = result && !held ? settled!.view.size : view.size
   const total = result?.total
   const hasNext = total === undefined ? result?.next != null : (index + 1) * size < total
 
-  const ask = (change: Partial<PageQuery>, delay = 0) => {
-    setView({ ...view, ...FIRST, ...change, delay })
-    if (!('sort' in change)) setSelected([])
+  const ask = (query: Partial<PageQuery>, delay = 0) => {
+    change({ ...current.current, ...FIRST, ...query, delay })
+    if (!('sort' in query)) setSelected([])
   }
   return {
     search: view.search,
@@ -167,29 +289,33 @@ export function useDataTable<T>(options: DataTableOptions<T>): DataTableModel<T>
     loading,
     error,
     page: index + 1,
+    from: index * size + 1,
     pages: total === undefined ? undefined : Math.max(1, Math.ceil(total / size)),
     total,
+    size: view.size,
+    sizes,
+    setSize: (rows) => change({ ...current.current, ...FIRST, size: rows }),
     hasPrevious: index > 0,
     hasNext,
     previous: () => {
-      if (!loading && index > 0) setView({ ...view, index: index - 1, delay: 0 })
+      if (!loading && index > 0) change({ ...current.current, index: index - 1, delay: 0 })
     },
     next: () => {
       if (loading || !hasNext) return
       const cursors = view.cursors.slice(0, index + 1)
       cursors[index + 1] = result?.next
-      setView({ ...view, index: index + 1, cursors, delay: 0 })
+      change({ ...current.current, index: index + 1, cursors, delay: 0 })
     },
     setSearch: (search) => ask({ search }, TYPING),
     setFilter: (id, value) => {
-      const { [id]: _, ...others } = view.filters
+      const { [id]: _, ...others } = current.current.filters
       ask({ filters: value ? { ...others, [id]: value } : others })
     },
     setSort: (order) => ask({ sort: order }),
     clear: () => ask({ search: '', filters: {} }),
     reload: () => {
       if (held) held.retry?.()
-      else setView({ ...view, delay: 0 })
+      else change({ ...current.current, delay: 0 })
     },
     selected,
     setSelected

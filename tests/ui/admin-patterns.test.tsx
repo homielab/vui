@@ -1,11 +1,11 @@
 // The page patterns of @homielab/vui-admin, from the source: the table on each paging adapter,
 // questions with a reason, polling that rests, and values written for people.
 import { afterEach, expect, mock, test } from 'bun:test'
-import { act, useState } from 'react'
+import { act, useEffect, useState } from 'react'
 
 import {
-  AdminProvider, clientPages, createFormat, cursorPages, DataTable, offsetPages, RecordSheet, useConfirm, useDataTable, useLive,
-  type AdminConfig, type AdminRouter, type ConfirmAnswer, type ConfirmOptions, type DataColumn, type DataFilter, type DataTableOptions, type PagesAdapter
+  AdminProvider, ApiError, clientPages, createFormat, cursorPages, DataTable, offsetPages, RecordSheet, SaveBar, useConfirm, useDataTable, useFormat, useLive,
+  type AdminConfig, type AdminRouter, type ConfirmAnswer, type ConfirmOptions, type DataColumn, type DataFilter, type DataTableModel, type DataTableOptions, type PagesAdapter, type TableView
 } from '../../packages/admin/src/index'
 import { cleanup, click, mount, type, until } from './dom'
 
@@ -63,7 +63,7 @@ for (const [name, make] of Object.entries(adapters)) {
       if (first === 'e') await until(() => off(button('Next', host)), 'no page after the last')
     }
     expect(seen).toEqual([['a', 'b'], ['c', 'd'], ['e'], ['c', 'd'], ['a', 'b']])
-    expect(pager(host).querySelector('[role="status"]')!.textContent).toStartWith('Page 1')
+    expect(pager(host).querySelector('[role="status"]')!.textContent).toContain('Page 1')
   })
 }
 
@@ -246,4 +246,283 @@ test('values are written the way each language does', () => {
   expect([en.duration(3_599_900), en.duration(90_061_000), en.duration(250)].map(plain)).toEqual(['1 hr', '1 day 1 hr', '250 ms'])
   expect(vi.relative(0, 300_000)).toBe('5 phút trước')
   expect([vi.number(null), vi.date('not a date'), vi.bytes(undefined)]).toEqual(['–', '–', '–'])
+})
+
+// ---- Views kept outside the table, rows per page, narrow columns
+
+const many = Array.from({ length: 42 }, (_, i) => person(String(i + 1), `p${String(i + 1).padStart(2, '0')}`))
+type Asked = { offset: number; limit: number; search: string; filters: Record<string, string> }
+const server = (log: Asked[] = [], rows = many) =>
+  offsetPages<Person>(async ({ offset, limit, search, filters }) => {
+    log.push({ offset, limit, search, filters })
+    const found = rows.filter(({ name }) => name.includes(search))
+    return { items: found.slice(offset, offset + limit), total: found.length }
+  })
+
+/** A page that keeps the view of its table in an address, which can also change by itself (Back). */
+function Addressed({ start = {}, log, model, slow = 0 }: { start?: Partial<TableView>; log?: Asked[]; model: { table?: DataTableModel<Person>; go?: (view: Partial<TableView>) => void }; slow?: number }) {
+  const [address, setAddress] = useState(start)
+  const [pages] = useState(() => server(log))
+  const table = useDataTable({
+    pages, columns, rowId: (row: Person) => row.id, size: 10,
+    view: { search: address.search, page: address.page },
+    onViewChange: ({ search, page }) => setTimeout(() => act(() => setAddress({ search, page })), slow)
+  })
+  useEffect(() => {
+    model.table = table
+    model.go = setAddress
+  })
+  return <DataTable table={table} label='People' />
+}
+
+test('two changes in one handler add up', async () => {
+  const model: { table?: DataTableModel<Person> } = {}
+  await show(<Addressed model={model} />)
+  await act(async () => {
+    model.table!.setFilter('town', 'hue')
+    model.table!.setFilter('state', 'new')
+    model.table!.setSearch('p1')
+  })
+  expect(model.table!.filters).toEqual({ town: 'hue', state: 'new' })
+  expect(model.table!.search).toBe('p1')
+})
+
+test('the table starts where the address says, follows it, and never loses a letter to a slow address', async () => {
+  const model: { table?: DataTableModel<Person>; go?: (view: Partial<TableView>) => void } = {}
+  const log: Asked[] = []
+  const host = await show(<Addressed start={{ page: 3 }} log={log} model={model} slow={20} />)
+  await until(() => names(host)[0] === 'p21', 'page three')
+  expect(log.map(({ offset }) => offset)).toEqual([20])
+
+  // Each letter reaches the address late, while the next one is typed
+  for (const search of ['p', 'p0', 'p04']) await act(async () => model.table!.setSearch(search))
+  const heard: string[] = []
+  await until(() => {
+    heard.push(model.table!.search)
+    return names(host).join() === 'p04'
+  }, 'the one result')
+  expect(new Set(heard)).toEqual(new Set(['p04']))
+
+  // Back: nothing in the address stands for no search, first page
+  await act(async () => model.go!({}))
+  await until(() => names(host)[0] === 'p01', 'the whole list again')
+  expect(model.table!.search).toBe('')
+})
+
+test('a page past the end leads to the last one in one step', async () => {
+  const model = {}
+  const log: Asked[] = []
+  const host = await show(<Addressed start={{ page: 900 }} log={log} model={model} />)
+  await until(() => names(host)[0] === 'p41', 'the last page')
+  expect(log.map(({ offset }) => offset)).toEqual([8990, 40])
+})
+
+test('a list by cursor starts at its first page, whatever the address says', async () => {
+  const host = await show(<People pages={adapters.cursorPages!()} size={2} view={{ page: 3 }} />)
+  await until(() => names(host).length === 2, 'rows')
+  expect(names(host)).toEqual(['a', 'b'])
+  expect(pager(host).textContent).toContain('Page 1')
+})
+
+test('rows per page: another size starts again from the first page, and says which rows are on screen', async () => {
+  const told: TableView[] = []
+  const pages = server()
+  const host = await show(<People pages={pages} size={10} sizes={[10, 25]} onViewChange={(view) => told.push(view)} />)
+  await until(() => names(host).length === 10, 'ten rows')
+  await click(button('Next', host))
+  await until(() => pager(host).textContent!.includes('11–20 of 42'), 'the second page')
+  const select = pager(host).querySelector('select')!
+  await act(async () => {
+    select.value = '25'
+    select.dispatchEvent(new Event('change', { bubbles: true }))
+  })
+  await until(() => names(host).length === 25, 'twenty-five rows')
+  expect(pager(host).textContent).toContain('1–25 of 42')
+  expect(told.map(({ page, size }) => [page, size])).toEqual([[2, 10], [1, 25]])
+})
+
+test('a failed list names the request, and a column can wait for more room', async () => {
+  const failing: PagesAdapter<Person> = {
+    load: async () => {
+      throw new ApiError('Down', { status: 503, requestId: 'req-7' })
+    }
+  }
+  const host = await show(<People pages={failing} columns={columns.map((column) => ({ ...column, hideBelow: 'sm' as const }))} />)
+  await until(() => host.textContent!.includes('req-7'), 'the request id')
+  // The first column names the row: it stays
+  expect([...host.querySelectorAll('thead th')].map((th) => th.getAttribute('data-hide-below'))).toEqual([null, 'sm', 'sm'])
+})
+
+// ---- Questions that do the thing, forms
+
+test('useConfirm with onConfirm stays open while it works, and keeps the reason when it fails', async () => {
+  let ask!: (options: ConfirmOptions) => Promise<ConfirmAnswer>
+  function Asker() {
+    const confirm = useConfirm()
+    useEffect(() => {
+      ask = confirm
+    })
+    return null
+  }
+  await show(<Asker />)
+  const tries: { reason: string; finish: () => void; fail: (error: Error) => void }[] = []
+  let answer: ConfirmAnswer | undefined
+  await act(async () => {
+    void ask({
+      title: 'Reject?', description: 'They will be told.', confirmLabel: 'Reject', reason: 'required', defaultReason: 'Spam', maxReason: 40,
+      onConfirm: (reason) => new Promise<void>((finish, fail) => tries.push({ reason, finish, fail }))
+    }).then((given) => (answer = given))
+  })
+  const dialog = () => document.querySelector('[role="alertdialog"]')
+  await until(dialog, 'the question')
+  const box = () => dialog()!.querySelector('textarea')!
+  expect(box().value).toBe('Spam')
+  expect(box().maxLength).toBe(40)
+
+  await click(button('Reject'))
+  await until(() => tries.length === 1, 'the first try')
+  // Under way: neither a second click nor "Cancel" does anything
+  await click(button('Cancel'))
+  expect(answer).toBeUndefined()
+  await act(async () => tries[0]!.fail(new ApiError('Mail is down', { status: 502, requestId: 'req-9' })))
+  await until(() => dialog()?.querySelector('[role="alert"]'), 'why it failed')
+  expect(dialog()!.textContent).toContain('Mail is down')
+  expect(dialog()!.textContent).toContain('req-9')
+  expect(box().value).toBe('Spam')
+
+  await click(button('Reject'))
+  await until(() => tries.length === 2, 'the second try')
+  await act(async () => tries[1]!.finish())
+  await until(() => answer, 'the answer')
+  expect(answer).toEqual({ reason: 'Spam' })
+})
+
+test('SaveBar says what is not saved, guards the page, and lets go of both', async () => {
+  const leave = () => !window.dispatchEvent(new Event('beforeunload', { cancelable: true }))
+  let discarded = 0
+  let change!: (dirty: boolean) => void
+  function Form() {
+    const [dirty, setDirty] = useState(false)
+    useEffect(() => {
+      change = setDirty
+    })
+    return <SaveBar dirty={dirty} onDiscard={() => discarded++} />
+  }
+  const host = await show(<Form />)
+  expect(leave()).toBe(false)
+  expect(button('Discard', host)).toBeUndefined()
+  await act(async () => change(true))
+  expect(host.querySelector('[role="status"]')!.textContent).toBe('Unsaved changes')
+  expect(leave()).toBe(true)
+  await click(button('Discard', host))
+  expect(discarded).toBe(1)
+  expect(button('Save', host).type).toBe('submit')
+  await cleanup()
+  expect(leave()).toBe(false)
+  expect(document.documentElement.style.getPropertyValue('--vui-toaster-inset')).toBe('')
+})
+
+test('dates follow the time zone of the config', async () => {
+  function Time() {
+    return <b>{useFormat().dateTime('2026-12-29T20:00:00Z')}</b>
+  }
+  const at = async (timeZone: string) => (await mount(<AdminProvider config={{ ...config, timeZone }}><Time /></AdminProvider>)).textContent
+  expect(await at('Asia/Ho_Chi_Minh')).toContain('03:00')
+  expect(await at('UTC')).toContain('20:00')
+})
+
+test('changes that cancel out before the address follows do not hide a later visit', async () => {
+  const model: { table?: DataTableModel<Person>; go?: (view: Partial<TableView>) => void } = {}
+  let write = () => {}
+  function Merging() {
+    const [address, setAddress] = useState<Partial<TableView>>({})
+    const [pages] = useState(() => server())
+    const table = useDataTable({
+      pages, columns, rowId: (row: Person) => row.id, size: 10, view: { search: address.search },
+      // A router that only writes the last of several changes
+      onViewChange: ({ search }) => (write = () => setAddress({ search }))
+    })
+    useEffect(() => {
+      model.table = table
+      model.go = setAddress
+    })
+    return <DataTable table={table} label='People' />
+  }
+  const host = await show(<Merging />)
+  await until(() => names(host).length === 10, 'rows')
+  await act(async () => model.table!.setSearch('p4'))
+  await act(async () => model.table!.setSearch(''))
+  await act(async () => write())
+  // Longer than an address takes to follow
+  await act(async () => new Promise((resolve) => setTimeout(resolve, 1050)))
+  await act(async () => model.go!({ search: 'p4' }))
+  await until(() => names(host)[0] === 'p40', 'the results of the link')
+})
+
+test('another list starts from its own first page, in the address too, and never with a cursor of the last one', async () => {
+  const cursors: unknown[] = []
+  const told: number[] = []
+  let open!: (shop: string, page: number) => void
+  function Shops() {
+    const [{ shop, page }, setPlace] = useState({ shop: 'b', page: 1 })
+    open = (next, at) => setPlace({ shop: next, page: at })
+    const table = useDataTable({
+      columns, rowId: (row: Person) => row.id, size: 2, resetKey: shop, view: { page },
+      onViewChange: (view) => {
+        told.push(view.page)
+        setPlace((place) => ({ ...place, page: view.page }))
+      },
+      pages: cursorPages<Person>(async ({ cursor }) => {
+        cursors.push(cursor)
+        return cursor ? { items: five.slice(2, 4), next_cursor: `${shop}3` } : { items: five.slice(0, 2), next_cursor: `${shop}2` }
+      })
+    })
+    return <DataTable table={table} label='People' />
+  }
+  const host = await show(<Shops />)
+  await until(() => names(host)[0] === 'a', 'the first page')
+  await click(button('Next', host))
+  await until(() => names(host)[0] === 'c', 'the second page')
+  // The shop alone changes: the address must let go of page 2
+  await act(async () => open('a', 2))
+  await until(() => names(host)[0] === 'a', 'the first page of the other shop')
+  expect(told).toEqual([2, 1])
+  await click(button('Next', host))
+  await until(() => names(host)[0] === 'c', 'its second page')
+  await click(button('Previous', host))
+  await until(() => names(host)[0] === 'a', 'its first page')
+  // The shop and the page change together
+  await act(async () => open('b', 2))
+  await until(() => cursors.length === 6, 'shop b')
+  expect(cursors).toEqual([undefined, 'b2', undefined, 'a2', undefined, undefined])
+})
+
+test('a confirmed action runs once, also when its question is replaced while it is under way', async () => {
+  let ask!: (options: ConfirmOptions) => Promise<ConfirmAnswer>
+  function Asker() {
+    const confirm = useConfirm()
+    useEffect(() => {
+      ask = confirm
+    })
+    return null
+  }
+  await show(<Asker />)
+  let runs = 0
+  let finish!: () => void
+  let first: ConfirmAnswer | undefined
+  const work = () => {
+    runs++
+    return new Promise<void>((resolve) => (finish = resolve))
+  }
+  await act(async () => void ask({ title: 'One?', description: 'd', confirmLabel: 'Go', onConfirm: work }).then((answer) => (first = answer)))
+  const go = await until(() => button('Go'), 'the question')
+  await click(go)
+  await click(go)
+  expect(runs).toBe(1)
+  await act(async () => void ask({ title: 'Two?', description: 'd' }))
+  expect(first).toBeUndefined()
+  await act(async () => finish())
+  await until(() => first, 'the answer to the first')
+  expect(first).toEqual({ reason: '' })
+  expect(document.querySelector('[role="alertdialog"]')!.textContent).toContain('Two?')
 })

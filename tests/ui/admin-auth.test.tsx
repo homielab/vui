@@ -3,7 +3,7 @@
 import { afterEach, beforeEach, expect, mock, spyOn, test } from 'bun:test'
 import { act } from 'react'
 
-import { accessAuth, AdminProvider, AdminShell, ApiError, createApi, passwordAuth, useUser, type AdminAuth, type AdminConfig, type AdminRouter } from '../../packages/admin/src/index'
+import { accessAuth, AdminProvider, AdminShell, ApiError, checkSession, createApi, expireSession, passwordAuth, useUser, type AdminAuth, type AdminConfig, type AdminRouter } from '../../packages/admin/src/index'
 import { cleanup, click, mount, type, until } from './dom'
 
 const router: AdminRouter = { Link: (props) => <a {...props} />, usePathname: () => '/', useNavigate: () => () => {} }
@@ -208,4 +208,51 @@ test('createApi: the CSRF token goes with changes only, and to no other site', a
     expect(await failure(createApi({ csrf: { cookie: 'csrf' } }).post(path))).toBeInstanceOf(TypeError)
   }
   expect(asked).toHaveLength(3)
+})
+
+test('a request led to a sign-in page elsewhere looks like no answer: the frame asks once who is there', async () => {
+  serve({ 'GET /api/orders': new TypeError('Failed to fetch') })
+  let user: typeof LAN | null = LAN
+  const getUser = mock(async () => user)
+  const auth: AdminAuth = { getUser, logout: () => {} }
+  const api = createApi({ baseUrl: '/api', auth, headers: () => ({ 'X-Requested-With': 'my-console' }) })
+  const host = await app(auth)
+  // The network alone: still signed in
+  await act(async () => void (await failure(api.get('/orders'))))
+  expect(getUser).toHaveBeenCalledTimes(2)
+  expect(host.textContent).not.toContain('Your session has ended')
+  user = null
+  await act(async () => void (await Promise.all([failure(api.get('/orders')), failure(api.get('/orders'))])))
+  await until(() => host.textContent!.includes('Your session has ended'), 'the notice')
+  expect(getUser).toHaveBeenCalledTimes(3)
+})
+
+test('an API client of your own can end the session, or ask about it', async () => {
+  let user: typeof LAN | null = LAN
+  const auth: AdminAuth = { getUser: async () => user, logout: () => {} }
+  const host = await app(auth)
+  await act(async () => checkSession(auth))
+  expect(host.textContent).not.toContain('Your session has ended')
+  user = null
+  await act(async () => checkSession(auth))
+  expect(host.textContent).toContain('Your session has ended')
+  const other: AdminAuth = { getUser: async () => LAN, logout: () => {} }
+  await cleanup()
+  const again = await app(other)
+  await act(async () => expireSession(other))
+  expect(again.textContent).toContain('Your session has ended')
+})
+
+test('accessAuth asks Access in its own words, whatever header the API wants', async () => {
+  serve({ 'GET /api/me': json(LAN) })
+  await accessAuth({ user: '/api/me', headers: () => ({ 'X-Requested-With': 'my-console', 'X-App': '1' }) }).getUser()
+  expect(asked[0].headers.get('X-Requested-With')).toBe('XMLHttpRequest')
+  expect(asked[0].headers.get('X-App')).toBe('1')
+})
+
+test('createApi: a failure keeps the request id, and an answer cut off midway is an ApiError too', async () => {
+  serve({ 'GET /users': new Response('{"title":"Down"}', { status: 503, headers: { 'X-Request-Id': 'req-7' } }) })
+  expect(await failure(createApi().get('/users'))).toMatchObject({ status: 503, message: 'Down', requestId: 'req-7' })
+  serve({ 'GET /users': () => new Response(new ReadableStream({ start: (stream) => stream.error(new TypeError('terminated')) })) })
+  expect(await failure(createApi().get('/users'))).toMatchObject({ name: 'ApiError', status: 0, code: 'network' })
 })

@@ -75,10 +75,11 @@ Trong file CSS chính:
 | Mỗi câu hỏi xác nhận một `AlertDialog` | [`useConfirm`](/admin/#hỏi-lại-trước-việc-quan-trọng) |
 | `Sheet` hiện chi tiết một dòng | `RecordSheet` |
 | `Badge` ghi trạng thái | `StatusBadge` |
-| `<Toaster />` | Có sẵn; gọi `toast` từ `@homielab/vui-admin` |
+| `<Toaster />`, `toast.success(…)` của sonner | Có sẵn; gọi `toast`, `toast.success`, `toast.error` từ `@homielab/vui-admin` |
+| Thanh lưu ở cuối form, lưới hai cột | `SaveBar`, `FieldGrid` |
 | Trang lỗi, trang không tìm thấy | [`RouteErrorPage`, `NotFoundPage`](/admin/#trang-lỗi-không-tìm-thấy-mất-mạng) |
 
-`DataTable` chưa có kéo rộng, ghim, ẩn cột và cuộn ảo. Bảng nào cần thì giữ TanStack Table để xử lý dữ liệu và vẽ bằng `Table` của `vui-react`.
+`DataTable` ẩn được cột khi màn hình hẹp, nhưng chưa có kéo rộng, ghim, tự chọn cột và cuộn ảo. Bảng nào cần thì giữ TanStack Table để xử lý dữ liệu và vẽ bằng `Table` của `vui-react`.
 
 ## Radix và Base UI
 

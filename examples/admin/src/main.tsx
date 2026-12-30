@@ -10,7 +10,7 @@ import { createRootRoute, createRoute, createRouter, notFound, Outlet, RouterPro
 import { config } from './admin.config'
 import { api, type Order, type Overview, type Settings } from './api'
 import { OrderPage } from './pages/order'
-import { OrdersPage } from './pages/orders'
+import { OrdersPage, ordersSearch } from './pages/orders'
 import { OverviewPage } from './pages/overview'
 import { SettingsPage } from './pages/settings'
 import { locale, t } from './text'
@@ -32,7 +32,7 @@ const overview = createRoute({
   component: () => <OverviewPage overview={overview.useLoaderData()} />
 })
 
-const orders = createRoute({ getParentRoute: () => root, path: '/orders', component: OrdersPage })
+const orders = createRoute({ getParentRoute: () => root, path: '/orders', validateSearch: ordersSearch, component: OrdersPage })
 
 const order = createRoute({
   getParentRoute: () => root,

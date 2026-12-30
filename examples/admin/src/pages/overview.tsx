@@ -29,7 +29,7 @@ export function OverviewPage({ overview: { week, week_before, waiting, days } }:
           <Stat label={t.revenue} value={format.vnd(week.revenue)} {...change(week.revenue, week_before.revenue)} />
           <Stat label={t.orderCount} value={format.number(week.orders)} {...change(week.orders, week_before.orders)} />
           <Stat label={t.average} value={format.vnd(average(week))} {...change(average(week), average(week_before))} />
-          <Stat label={t.waiting} value={format.number(waiting)} />
+          <Stat label={t.waiting} value={format.number(waiting)} tone={waiting > 0 ? 'accent' : undefined} href='/orders?status=new' />
         </Stats>
       </Section>
       <BarChart

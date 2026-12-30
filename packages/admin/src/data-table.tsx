@@ -11,7 +11,7 @@ import { Table, TableEmpty, TableLoadingRows, TableRow, TableSelectAll, TableSel
 
 import { useFormat } from './format.js'
 import { useWords } from './messages.js'
-import { messageOf } from './pages.js'
+import { messageOf, RequestId } from './pages.js'
 import type { DataColumn, DataTableModel } from './use-data-table.js'
 
 const muted = { margin: 0, color: 'var(--vui-color-text-muted)' }
@@ -19,24 +19,47 @@ const row = { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var
 
 export interface PagerProps {
   /** From useDataTable(). */
-  table: Pick<DataTableModel<never>, 'page' | 'pages' | 'hasPrevious' | 'hasNext' | 'previous' | 'next' | 'loading'>
+  table: Pick<DataTableModel<unknown>, 'rows' | 'from' | 'page' | 'pages' | 'total' | 'size' | 'sizes' | 'setSize' | 'hasPrevious' | 'hasNext' | 'previous' | 'next' | 'loading'>
   /** The name of what it turns the pages of. */
   label: string
 }
 
-/** Previous, next and where you are, the same for every paging adapter. Nothing shows when there is one page. */
+/**
+ * Previous, next, where you are and the rows per page, the same for every paging adapter. Nothing
+ * shows when all rows fit on the smallest page.
+ */
 export function Pager({ table, label }: PagerProps) {
   const words = useWords()
   const format = useFormat()
-  const { page, pages, hasPrevious, hasNext, previous, next, loading } = table
-  if (!hasPrevious && !hasNext) return null
+  const { rows, from, page, pages, total, size, sizes, setSize, hasPrevious, hasNext, previous, next, loading } = table
+  const onePage = !hasPrevious && !hasNext
+  if (rows.length === 0 && !hasPrevious) return null
+  if (onePage && rows.length <= Math.min(size, ...sizes)) return null
+  const place = [
+    rows.length > 0 && words.range(format.number(from), format.number(from + rows.length - 1), total === undefined ? undefined : format.number(total)),
+    words.page(format.number(page), pages === undefined ? undefined : format.number(pages))
+  ]
   // aria-disabled, not disabled: the button just pressed keeps the focus
   return (
     <nav aria-label={words.pagerOf(label)} style={{ ...row, justifyContent: 'end' }}>
+      {sizes.length > 0 && (
+        <label style={{ ...row, gap: 'var(--vui-space-2)', marginInlineEnd: 'auto' }}>
+          <span style={muted}>{words.perPage}</span>
+          <span className='vui-select-wrap'>
+            <select className='vui-select' value={size} onChange={(event) => setSize(Number(event.target.value))}>
+              {[...new Set([...sizes, size])].sort((a, b) => a - b).map((one) => (
+                <option key={one} value={one}>
+                  {format.number(one)}
+                </option>
+              ))}
+            </select>
+          </span>
+        </label>
+      )}
       <Button variant='secondary' size='sm' icon={<ChevronLeftIcon size={16} />} aria-disabled={!hasPrevious || loading || undefined} onClick={previous}>
         {words.previous}
       </Button>
-      <span role='status'>{words.page(format.number(page), pages === undefined ? undefined : format.number(pages))}</span>
+      <span role='status'>{place.filter(Boolean).join(' · ')}</span>
       <Button variant='secondary' size='sm' aria-disabled={!hasNext || loading || undefined} onClick={next}>
         {words.next}
         <ChevronRightIcon size={16} />
@@ -59,12 +82,14 @@ export interface DataTableProps<T> {
   /** Shown while rows are chosen; giving it adds the checkboxes. */
   bulkActions?: (ids: string[]) => ReactNode
   /** What to say when there are no rows at all. */
-  empty?: { title?: ReactNode; description?: ReactNode; actions?: ReactNode }
+  empty?: { title?: ReactNode; description?: ReactNode; actions?: ReactNode; /** In place of the lotus; null for none. */ art?: ReactNode }
+  /** false: no "42 results" over the table. */
+  count?: boolean
   density?: 'normal' | 'compact'
 }
 
 /** A table with search, filters, sorting, pages, rows to choose, and words for loading, empty and failed. */
-export function DataTable<T>({ table, label, search, onOpen, bulkActions, empty, density }: DataTableProps<T>) {
+export function DataTable<T>({ table, label, search, onOpen, bulkActions, empty, count: counts = true, density }: DataTableProps<T>) {
   const words = useWords()
   const format = useFormat()
   const { columns, filterList, rows, rowId, loading, error, total, selected } = table
@@ -104,12 +129,14 @@ export function DataTable<T>({ table, label, search, onOpen, bulkActions, empty,
           ))}
         </div>
       )}
-      <div style={{ ...row, minBlockSize: 32 }}>
-        <p role='status' style={muted}>
-          {selected.length > 0 ? words.selected(format.number(selected.length)) : count}
-        </p>
-        {selected.length > 0 && bulkActions?.(selected)}
-      </div>
+      {(counts || bulkActions) && (
+        <div style={{ ...row, minBlockSize: 32 }}>
+          <p role='status' style={muted}>
+            {selected.length > 0 ? words.selected(format.number(selected.length)) : counts && count}
+          </p>
+          {selected.length > 0 && bulkActions?.(selected)}
+        </div>
+      )}
       <Table
         label={label}
         density={density}
@@ -122,13 +149,13 @@ export function DataTable<T>({ table, label, search, onOpen, bulkActions, empty,
         <thead>
           <tr>
             {bulkActions && <TableSelectAll />}
-            {columns.map(({ id, header, sortable, align }) =>
+            {columns.map(({ id, header, sortable, align, hideBelow }, i) =>
               sortable ? (
-                <TableSortHeader key={id} column={id} data-align={align}>
+                <TableSortHeader key={id} column={id} data-align={align} data-hide-below={i > 0 ? hideBelow : undefined}>
                   {header}
                 </TableSortHeader>
               ) : (
-                <th key={id} scope='col' data-align={align}>
+                <th key={id} scope='col' data-align={align} data-hide-below={i > 0 ? hideBelow : undefined}>
                   {header}
                 </th>
               )
@@ -143,7 +170,14 @@ export function DataTable<T>({ table, label, search, onOpen, bulkActions, empty,
                 headingLevel={2}
                 art={<TriangleAlertIcon size={48} />}
                 title={words.loadFailed}
-                description={messageOf(error)}
+                description={
+                  <>
+                    {messageOf(error)}
+                    <span style={{ display: 'block' }}>
+                      <RequestId error={error} />
+                    </span>
+                  </>
+                }
                 actions={
                   <Button variant='secondary' onClick={table.reload}>
                     {words.retry}
@@ -160,7 +194,7 @@ export function DataTable<T>({ table, label, search, onOpen, bulkActions, empty,
                   {columns.map((column, i) => {
                     const Cell = i === 0 ? 'th' : 'td'
                     return (
-                      <Cell key={column.id} scope={i === 0 ? 'row' : undefined} data-align={column.align} data-wrap={column.wrap ? '' : undefined}>
+                      <Cell key={column.id} scope={i === 0 ? 'row' : undefined} data-align={column.align} data-wrap={column.wrap ? '' : undefined} data-hide-below={i > 0 ? column.hideBelow : undefined}>
                         {i === 0 && onOpen ? (
                           <button type='button' className='vui-link' style={OPEN} onClick={() => onOpen(item)}>
                             {content(column, item)}
@@ -175,7 +209,11 @@ export function DataTable<T>({ table, label, search, onOpen, bulkActions, empty,
               )
             })
           ) : loading ? (
-            <TableLoadingRows rows={5} columns={span} />
+            <TableLoadingRows
+              rows={5}
+              columns={span}
+              hideBelow={[...(bulkActions ? [undefined] : []), ...columns.map(({ hideBelow }, i) => (i > 0 ? hideBelow : undefined))]}
+            />
           ) : (
             <TableEmpty colSpan={span}>
               {narrowed ? (
@@ -190,7 +228,7 @@ export function DataTable<T>({ table, label, search, onOpen, bulkActions, empty,
                   }
                 />
               ) : (
-                <EmptyState headingLevel={2} title={empty?.title ?? words.emptyTitle} description={empty?.description} actions={empty?.actions} />
+                <EmptyState headingLevel={2} title={empty?.title ?? words.emptyTitle} description={empty?.description} actions={empty?.actions} art={empty?.art} />
               )}
             </TableEmpty>
           )}

@@ -3,6 +3,8 @@
 import { formatVND } from '@homielab/vui/vnd'
 import { useVuiLocale, type VuiLocale } from '@homielab/vui-react/locale'
 
+import { useMaybeAdmin } from './provider.js'
+
 /** A Date, milliseconds, or the text an API gives: '2026-12-29T09:05:00Z'. */
 type When = Date | number | string | null | undefined
 type Amount = number | null | undefined
@@ -101,7 +103,14 @@ export function createFormat(locale: VuiLocale, { timeZone }: FormatOptions = {}
   }
 }
 
-const formats = { vi: createFormat('vi'), en: createFormat('en') }
+const formats = new Map<string, Format>()
 
-/** createFormat() in the language of the app and the time zone of the device. */
-export const useFormat = (): Format => formats[useVuiLocale() ?? 'vi']
+/** createFormat() in the language and the time zone of the config. */
+export function useFormat(): Format {
+  const locale = useVuiLocale() ?? 'vi'
+  const timeZone = useMaybeAdmin()?.config.timeZone
+  const key = `${locale} ${timeZone ?? ''}`
+  const known = formats.get(key) ?? createFormat(locale, { timeZone })
+  formats.set(key, known)
+  return known
+}

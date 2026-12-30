@@ -76,7 +76,8 @@ function Menu({ match, collapsed = false, onSelect }: { match: MenuMatch | null;
 function Trail({ match }: { match: MenuMatch | null }) {
   const crumbs = useCrumbs()
   const items = [
-    ...(match?.group.label ? [{ label: match.group.label }] : []),
+    // A group of the same name as its item would only say it twice
+    ...(match?.group.label && match.group.label !== match.item.label ? [{ label: match.group.label }] : []),
     ...(match ? [{ label: match.item.label, href: match.item.href, current: match.exact }] : []),
     ...crumbs
   ]

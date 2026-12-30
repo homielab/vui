@@ -140,3 +140,37 @@ test('the frame itself brings in no router', async () => {
   assert.match(code, /vui-nav-menu/)
   assert.doesNotMatch(code, /tanstack/)
 })
+
+test('what it exports changes only on purpose: another name or a missing one is news for every app', async () => {
+  const names = async (file) => {
+    const code = await readFile(path.join(root, 'packages/admin/dist', `${file}.js`), 'utf8')
+    return [...code.matchAll(/export (?:const|function|class) (\w+)|export \{([^}]+)\}/g)].flatMap(([, one, list]) => one ?? list.split(',').map((name) => name.trim())).sort()
+  }
+  assert.deepEqual(await names('index'), [
+    'AdminErrorBoundary', 'AdminProvider', 'AdminShell', 'ApiError', 'AppLink', 'AuthGuard', 'ConfirmDialog', 'DataTable', 'ErrorPage', 'FieldGrid',
+    'NotFoundPage', 'OfflinePage', 'Page', 'Pager', 'RecordSheet', 'SaveBar', 'Section', 'SignInPage', 'Stat', 'Stats', 'StatusBadge', 'UserMenu',
+    'accessAuth', 'checkSession', 'clientPages', 'createApi', 'createFormat', 'cursorPages', 'expireSession', 'offsetPages', 'passwordAuth', 'toast',
+    'useBreadcrumb', 'useConfirm', 'useDataTable', 'useFormat', 'useLive', 'useUser'
+  ])
+  assert.deepEqual(await names('worker'), ['accessProxy'])
+  assert.deepEqual(await names('tanstack-router'), ['RouteErrorPage', 'tanstackRouter'])
+})
+
+test('frame.css has the style of every class the package can write, and is much smaller than vui.css', async () => {
+  const css = async (file, seen = new Set()) => {
+    if (seen.has(file)) return ''
+    seen.add(file)
+    const text = await readFile(file, 'utf8')
+    const parts = await Promise.all(
+      [...text.matchAll(/@import '([^']+)'/g)].map(([, name]) => css(name.startsWith('.') ? path.join(path.dirname(file), name) : path.join(root, 'dist', name.replace('@homielab/vui/', '')), seen))
+    )
+    return parts.join('') + text.replace(/\/\*[^]*?\*\//g, '')
+  }
+  const frame = await css(path.join(root, 'packages/admin/dist/frame.css'))
+  const whole = await css(path.join(root, 'dist/vui.css'))
+  await writeFile(path.join(dir, 'frame.ts'), `export * from '@homielab/vui-admin'\n`)
+  const written = new Set((await bundle('frame.ts')).match(/\bvui-[a-z0-9-]+/g))
+  const styled = (text, name) => new RegExp(`\\.${name}(?![\\w-])`).test(text)
+  assert.deepEqual([...written].filter((name) => styled(whole, name) && !styled(frame, name)), [])
+  assert.ok(frame.length < whole.length * 0.6, `${frame.length} of ${whole.length}`)
+})

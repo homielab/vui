@@ -16,6 +16,8 @@ bun add @homielab/vui-admin @homielab/vui-react @homielab/vui
 import '@homielab/vui-admin/styles.css'
 ```
 
+That file has every component. For less than half the CSS, load a theme, `@homielab/vui-admin/frame.css` and the components of your own pages: see the guide.
+
 ## Use
 
 With TanStack Router, in the root route:
@@ -64,7 +66,7 @@ Pass `auth` in the config: the frame shows only to someone signed in, with a use
 
 ## Pages
 
-`Page`, `Section`, `DataTable`, `RecordSheet`, `StatusBadge`, `Stat`, `useConfirm()`, `toast()`, `useLive()` and `useFormat()` are the parts of a list or an overview. `useDataTable()` takes rows you hold (`clientPages`), an API with a total (`offsetPages`), an API with a cursor (`cursorPages`) or an adapter of your own. No data-fetching library is needed, and any works.
+`Page`, `Section`, `DataTable`, `RecordSheet`, `FieldGrid`, `SaveBar`, `StatusBadge`, `Stat`, `useConfirm()`, `toast()`, `useLive()` and `useFormat()` are the parts of a list or an overview. `useDataTable()` takes rows you hold (`clientPages`), an API with a total (`offsetPages`), an API with a cursor (`cursorPages`) or an adapter of your own, and can keep its search, filters and page in the address. No data-fetching library is needed, and any works.
 
 Keep `@homielab/vui-admin`, `@homielab/vui-react` and `@homielab/vui` at the same version. While they are 0.x, a minor version may change the API.
 

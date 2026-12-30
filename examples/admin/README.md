@@ -1,6 +1,6 @@
 # Vietnam UI starter: Admin
 
-An admin app on `@homielab/vui-admin`, Vite, React and TanStack Router: sign-in, an overview with figures and a chart, a list with pages, a form that asks before it saves, settings, and a quick search on Ctrl+K. In Vietnamese and English.
+An admin app on `@homielab/vui-admin`, Vite, React and TanStack Router: sign-in, an overview with figures and a chart, a list whose search and page are in the address, a form that says what is not saved and asks before it saves, settings, and a quick search on Ctrl+K. In Vietnamese and English.
 
 ```sh
 bunx degit homielab/vui/examples/admin my-app

@@ -47,9 +47,25 @@ Trang này dựng app theo thứ tự các file sau, dùng TanStack Router với
 
    Nếu dùng Tailwind CSS, bỏ file này và nạp từng phần theo thứ tự ở [Cài đặt](/getting-started/), kèm hai font. Muốn dùng [theme khác](/themes/), import theme ngay sau file này.
 
+   Muốn CSS nhẹ hơn: xem [Chỉ nạp CSS cần dùng](#chỉ-nạp-css-cần-dùng).
+
 3. Đặt [script chống nháy](/theming/#nhớ-lựa-chọn-không-nháy) vào `<head>` của `index.html`.
 
 </Steps>
+
+### Chỉ nạp CSS cần dùng
+
+`styles.css` mang CSS của mọi component. `frame.css` chỉ có phần khung và các component của gói này dùng, nhẹ hơn một nửa. Bạn chọn theme, rồi thêm CSS của từng component dùng trong trang của mình:
+
+```css title="src/app.css"
+@import '@homielab/vui/tokens.css';
+@import '@homielab/vui-admin/frame.css';
+@import '@homielab/vui/components/bar-chart.css';
+@import '@homielab/vietnam-ui-sans/index.css';
+@import '@fontsource-variable/alegreya/index.css';
+```
+
+Trang có hoạ tiết (`motif` của Card, component Motif, Zodiac) thì nạp thêm `@homielab/vui/patterns.css`.
 
 ## Khai báo
 
@@ -84,6 +100,7 @@ export const config: AdminConfig = {
 | `menu` | Các nhóm mục. Nhóm có thể có `label`; mục có `href`, `label`, và có thể có `icon`, `badge` |
 | `commands` | Lệnh của bạn trong ô [tìm nhanh](#tìm-nhanh) |
 | `locale` | `vi` (mặc định) hoặc `en`, cho khung và mọi component bên trong. Đặt `lang` của thẻ `<html>` cho khớp |
+| `timeZone` | Múi giờ khi viết ngày giờ, ví dụ `Asia/Ho_Chi_Minh`. Mặc định theo máy |
 | `router` | Nối khung với router của bạn |
 | `auth` | Ai được vào, xem [Đăng nhập](#đăng-nhập). Không có thì ai cũng vào được |
 
@@ -287,6 +304,7 @@ await api.post('/orders', { item: 'Nón lá', quantity: 2 })
 ```
 
 - **Hết phiên**: khi API trả 401, khung mời đăng nhập lại và giữ trang đang mở, để người dùng chép lại phần viết dở. Cần truyền `auth` như trên.
+- **Access chuyển hướng sang trang đăng nhập**: trình duyệt chỉ thấy lỗi mạng. Khi đó `createApi` hỏi lại `getUser()` một lần để biết có phải hết phiên không.
 - **CSRF**: `csrf.cookie` là cookie chứa token do server đặt. Request thay đổi dữ liệu gửi lại token trong header `X-CSRF-Token`; đổi tên bằng `csrf.header`.
 - **Tải file, đọc stream**: `api.raw(method, path)` trả về nguyên `Response`.
 - **Lỗi**: mọi lỗi đều là `ApiError`. Server có thể trả problem+json (RFC 9457), `{ error: '…' }` hoặc `{ error: { message, fields } }`:
@@ -299,9 +317,12 @@ try {
     error.status // 422; 0 khi không có mạng
     error.message // 'Email này đã có người dùng'
     error.fields // { email: 'Email này đã có người dùng' }
+    error.requestId // Header X-Request-Id của câu trả lời, để tra log
   }
 }
 ```
+
+Dùng client API của riêng bạn thì báo cho khung bằng `expireSession(auth)` khi gặp 401, và `checkSession(auth)` khi request không có câu trả lời.
 
 ## Dựng trang
 
@@ -371,10 +392,40 @@ function OrdersPage() {
 
 - **Cột**: `value` là giá trị, `cell` là phần hiện ra; cần ít nhất một. Cột đầu tiên là tên của dòng.
 - **Trạng thái**: đang tải, trống, không tìm thấy, lỗi kèm nút "Thử lại" đều có sẵn. Đổi câu chữ khi danh sách trống bằng `empty`.
+- **Màn hình hẹp**: `hideBelow: 'sm'`, `'md'` hoặc `'lg'` ẩn cột khi bảng hẹp hơn 32, 44 hoặc 60rem. Cột đầu luôn hiện.
+- **Khi lỗi**: bảng hiện câu lỗi kèm mã yêu cầu, nếu server có gửi header `X-Request-Id`.
 - **Chọn dòng**: `bulkActions={(ids) => <Button>…</Button>}` thêm các ô chọn. Dòng đã chọn vẫn giữ khi sang trang khác, và bỏ chọn khi đổi từ khoá hay bộ lọc.
 - **Sau khi sửa dữ liệu**: gọi `table.reload()`. Nếu vừa xoá các dòng đã chọn, gọi thêm `table.setSelected([])`.
-- **Số dòng mỗi trang**: `size`, mặc định 20.
+- **Số dòng mỗi trang**: `size`, mặc định 20. Cho người dùng chọn bằng `sizes: [10, 25, 50]`.
+- **Dòng "42 kết quả"**: ẩn bằng `count={false}`.
 - **Về trang đầu**: đổi `resetKey`, ví dụ khi người dùng chọn cửa hàng khác.
+
+### Giữ trạng thái bảng trên địa chỉ
+
+Để gửi được link tới đúng kết quả và nút Back quay về đúng chỗ, đưa trạng thái vào `view` và ghi lại trong `onViewChange`:
+
+```tsx title="src/routes/orders.tsx"
+export const Route = createFileRoute('/orders')({
+  validateSearch: (search: Record<string, unknown>): { q?: string; page?: number } => ({
+    q: search.q === undefined ? undefined : String(search.q),
+    page: Number(search.page) > 1 ? Number(search.page) : undefined
+  }),
+  component: OrdersPage
+})
+
+function OrdersPage() {
+  const { q, page } = Route.useSearch()
+  const navigate = Route.useNavigate()
+  const table = useDataTable({
+    // pages, columns, rowId
+    view: { search: q, page },
+    onViewChange: (view) => navigate({ replace: true, search: { q: view.search || undefined, page: view.page } })
+  })
+```
+
+- **`view`**: nhận `search`, `filters`, `sort`, `page`, `size`. Phần bằng `undefined` về mặc định; phần không ghi thì bảng tự giữ.
+- **`replace: true`**: để mỗi chữ gõ vào ô tìm không thành một bước Back.
+- **`cursorPages`**: không nhảy thẳng tới trang giữa được, nên luôn mở ở trang đầu.
 
 ### Dữ liệu của bảng
 
@@ -402,7 +453,7 @@ const table = useDataTable({
 })
 ```
 
-API có dạng khác thì tự viết adapter: object có hàm `load` trả về `rows`, kèm `total` hoặc `next`. Giá trị của `next` sẽ thành `cursor` khi tải trang sau:
+API có dạng khác thì tự viết adapter: object có hàm `load` trả về `rows`, kèm `total` hoặc `next`. Giá trị của `next` sẽ thành `cursor` khi tải trang sau; adapter loại này đặt thêm `sequential: true`:
 
 ```ts
 import type { PagesAdapter } from '@homielab/vui-admin'
@@ -416,6 +467,27 @@ const pages: PagesAdapter<Order> = {
 ```
 
 Danh sách bạn tự dựng vẫn dùng được hai nút trước, sau: `<Pager table={table} label='Đơn hàng' />`.
+
+### Form dài
+
+```tsx
+import { FieldGrid, SaveBar } from '@homielab/vui-admin'
+
+<form onSubmit={save} onInput={() => setDirty(true)}>
+  <FieldGrid>
+    <Input label='Tên hàng' name='name' maxCount={60} />
+    <Input label='Giá' name='price' />
+    <div style={{ gridColumn: '1 / -1' }}>
+      <Textarea label='Mô tả' name='description' />
+    </div>
+  </FieldGrid>
+  <SaveBar dirty={dirty} saving={saving} onDiscard={discard} />
+</form>
+```
+
+- **`FieldGrid`**: hai cột, còn một cột khi hẹp.
+- **`SaveBar`**: luôn trong tầm nhìn ở cuối form. Khi `dirty`, thanh báo có thay đổi chưa lưu và trình duyệt hỏi lại trước khi đóng trang. Toast tự né thanh này. Chuyển trang trong app thì chặn bằng router của bạn, ví dụ `useBlocker` của TanStack Router.
+- **`maxCount`**: đếm ký tự nhưng không chặn gõ, để dán được đoạn dài rồi cắt bớt.
 
 ### Hỏi lại trước việc quan trọng
 
@@ -444,6 +516,20 @@ async function cancelOrder(order: Order) {
 - **`tone: 'danger'`**: cho việc xoá và việc không hoàn tác được.
 - **Tự giữ trạng thái mở**: dùng `ConfirmDialog` với `open`.
 
+Việc có thể thất bại thì đặt vào `onConfirm`. Hộp thoại chờ làm xong mới đóng; nếu lỗi thì nói lý do và giữ nguyên phần đã nhập:
+
+```tsx
+await confirm({
+  title: `Huỷ đơn ${order.id}?`,
+  description: 'Người mua sẽ nhận được thông báo.',
+  reason: 'required',
+  maxReason: 200,
+  onConfirm: (reason) => api.post(`/orders/${order.id}/cancel`, { reason })
+})
+```
+
+`defaultReason` điền sẵn lý do, `reasonHint` đổi dòng gợi ý.
+
 ### Số liệu trực tiếp
 
 ```tsx
@@ -465,13 +551,14 @@ function ServerPage() {
 }
 ```
 
+- **Ô cần chú ý**: `tone='accent'` hoặc `'danger'` tô màu con số; nhãn vẫn phải nói rõ. `href` biến cả ô thành link.
 - **Nhịp hỏi**: `useLive` chờ hết `interval` (mặc định 10 giây) sau mỗi câu trả lời rồi mới hỏi tiếp.
 - **Tự nghỉ**: dừng khi tab bị ẩn, hỏi ngay khi tab hiện lại. Hết phiên đăng nhập thì dừng hẳn.
 - **Hỏi ngay**: gọi `refresh()`.
 
 ### Số, ngày giờ và tiền
 
-`useFormat()` viết theo ngôn ngữ của app và múi giờ của máy. Giá trị trống hiện `–`.
+`useFormat()` viết theo ngôn ngữ của app và `timeZone` trong config (mặc định là múi giờ của máy). Giá trị trống hiện `–`.
 
 | | Tiếng Anh | Tiếng Việt |
 | --- | --- | --- |
@@ -531,7 +618,10 @@ export default {
 </Steps>
 
 - **Đường dẫn**: phần đường dẫn của `upstream` thay cho `prefix`, nên `/api/orders` thành `https://api.example.com/v1/orders`. Ngoài `prefix`, `proxy` trả về `null` để Worker xử lý tiếp.
-- **Lỗi Worker tự trả**: 401 khi thiếu JWT, 405 với method không cho phép, 403 khi request thay đổi dữ liệu đến từ trang khác.
+- **Lỗi Worker tự trả**: 401 khi thiếu JWT, 405 với method không cho phép, 403 khi request thay đổi dữ liệu đến từ trang khác, 413 khi body quá lớn, 502 khi server không trả lời, 504 khi quá `timeout`.
+- **`maxBody`**: cỡ body tối đa, mặc định 1 MB. Worker giữ body trong bộ nhớ (tổng cộng 128 MB). Cho phép file lớn ở một đường dẫn: `maxBody: (path) => (path === '/api/photos' ? 10 << 20 : 1 << 20)`.
+- **`timeout`**: thời gian chờ server bắt đầu trả lời, mặc định 60 giây, không tính lúc trình duyệt tải file lên. Câu trả lời đã bắt đầu, như file lớn hay luồng sự kiện, không bị cắt.
+- **Header bảo vệ**: mọi câu trả lời đều có `X-Content-Type-Options: nosniff` và `X-Robots-Tag: noindex, nofollow`.
 - **`exposeHeaders`**: trình duyệt chỉ nhận các header thông dụng của câu trả lời. Khai ở đây những header cần cho qua thêm, kể cả `Set-Cookie`.
 - **`headers`**: header chỉ gửi tới server, ví dụ một khoá để server từ chối request không đi qua Worker. Giữ giá trị trong secret.
 
@@ -555,3 +645,38 @@ export const reactRouter: AdminRouter = {
 
 - **`Link`**: truyền mọi prop còn lại, kể cả `ref`, xuống thẻ `<a>`.
 - **`usePathname`**: trả đường dẫn không kèm query, hash hay base path.
+
+App nhỏ không dùng thư viện router thì chỉ cần History API:
+
+```tsx
+import { useSyncExternalStore } from 'react'
+import type { AdminRouter } from '@homielab/vui-admin'
+
+function go(href: string) {
+  history.pushState(null, '', href)
+  dispatchEvent(new PopStateEvent('popstate'))
+}
+function watch(changed: () => void) {
+  addEventListener('popstate', changed)
+  return () => removeEventListener('popstate', changed)
+}
+
+export const plainRouter: AdminRouter = {
+  Link: ({ href, onClick, ...props }) => (
+    <a
+      href={href}
+      onClick={(event) => {
+        onClick?.(event)
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+        event.preventDefault()
+        go(href)
+      }}
+      {...props}
+    />
+  ),
+  usePathname: () => useSyncExternalStore(watch, () => location.pathname),
+  useNavigate: () => go
+}
+```
+
+Link trong trang của bạn dùng `AppLink` của gói, để đi qua cùng router.

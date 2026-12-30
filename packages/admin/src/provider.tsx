@@ -24,6 +24,8 @@ export interface AdminConfig {
   commands?: AdminCommand[]
   /** The language of the frame and of every Vietnam UI component inside. Default 'vi'. */
   locale?: VuiLocale
+  /** The time zone useFormat() and DataTable write dates in: 'Asia/Ho_Chi_Minh'. Default: that of the device. */
+  timeZone?: string
   /** Your router: `tanstackRouter` from '@homielab/vui-admin/tanstack-router', or your own. */
   router: AdminRouter
   /** Who may come in: `accessAuth()`, `passwordAuth()`, or your own. Without it, the frame shows to everyone. */
