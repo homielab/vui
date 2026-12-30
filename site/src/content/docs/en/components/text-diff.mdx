@@ -1,0 +1,67 @@
+---
+title: "Text diff"
+description: "Old text against new, by line or by word: what was removed and what was added, without relying on colour."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+A text diff shows what an edit changed before someone approves it: the old words struck through, the new ones underlined, as a teacher corrects an essay.
+
+<Preview stack code={`<div class="vui-text-diff" style="inline-size: 100%; max-inline-size: 32rem">
+  <div class="vui-text-diff-header">
+    <span class="vui-text-diff-label">Notice of the communal house</span>
+    <span class="vui-text-diff-summary">1 line added, 1 line removed</span>
+  </div>
+  <ol class="vui-text-diff-lines">
+    <li>Dong Village communal house</li>
+    <li data-op="del"><span class="vui-sr-only">Removed: </span>Opens at <del>7:00</del>, closes at 17:00</li>
+    <li data-op="add"><span class="vui-sr-only">Added: </span>Opens at <ins>6:30</ins>, closes at 17:00</li>
+    <li>Open every day</li>
+    <li data-op="skip">12 unchanged lines</li>
+  </ol>
+</div>`} />
+
+### One sentence
+
+For a sentence or a paragraph, the changes stand in the running text.
+
+<Preview stack code={`<div class="vui-text-diff" style="inline-size: 100%; max-inline-size: 32rem">
+  <div class="vui-text-diff-header">
+    <span class="vui-text-diff-label">Invitation</span>
+    <span class="vui-text-diff-summary">2 changes</span>
+  </div>
+  <div class="vui-text-diff-text">The ceremony starts at <del><span class="vui-sr-only">Removed: </span>8:00</del> <ins><span class="vui-sr-only">Added: </span>7:30</ins> in the <del><span class="vui-sr-only">Removed: </span>front yard</del> <ins><span class="vui-sr-only">Added: </span>main hall</ins> of the communal house.</div>
+</div>`} />
+
+## Guidelines
+
+- **By line** (`vui-text-diff-lines`): long or structured text, such as a page, a list, settings.
+- **By word** (`vui-text-diff-text`): a sentence or a paragraph.
+- **Changed line**: `data-op="del"` or `"add"` on the `<li>`, the removed line first. Mark the words that differ with `<del>` and `<ins>`.
+- **Screen readers**: most say nothing for `<del>` and `<ins>`, so keep the hidden "Removed: " and "Added: ".
+- **Unchanged lines**: leave out the long runs and say how many (`data-op="skip"`).
+- **Label**: name what is compared, and say how much changed.
+- **When to use something else**: two pictures are a [Diff](/en/components/diff/); a history of who changed what, a [Timeline](/en/components/timeline/).
+
+## React
+
+```tsx
+import { TextDiff } from '@/components/ui/text-diff'
+
+<TextDiff
+  label='Notice of the communal house'
+  before={'Opens at 7:00\nClosed on Mondays'}
+  after={'Opens at 6:30\nClosed on Mondays'}
+/>
+```
+
+- `view='words'`: the changes in the running text.
+- `context` (default 2): how many unchanged lines stay around each change. `Infinity` shows them all.
+- `rows`: lines already compared on the server, in place of `before` and `after`. `diffLines(before, after, context)` makes them.
+- **What counts as the same**: spaces at the end of a line, and a Vietnamese letter typed as one character or as a letter with its marks. By word, all spaces and line breaks.
+- **Very long texts** (over about 2,000 changed lines on each side) show the changed part as removed and added whole.
+
+Install: `npx shadcn add @vui/text-diff`. See [React](/en/react/).
+
+<PropsTable name="text-diff" lang="en" />

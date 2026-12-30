@@ -2798,6 +2798,37 @@ import { Diff } from '@/components/ui/diff'
 <Diff label='Drag to compare before and after' before={<img src='…' alt='…' />} after={<img src='…' alt='…' />} beforeLabel='Before' afterLabel='After' />
 ```
 
+## TextDiff
+
+Old text against new: what was removed and what was added, by line or by word. For approving an edit.
+
+```html
+<div class="vui-text-diff">
+  <div class="vui-text-diff-header"><span class="vui-text-diff-label">Notice</span><span class="vui-text-diff-summary">1 line added, 1 line removed</span></div>
+  <ol class="vui-text-diff-lines">
+    <li>Dong Village communal house</li>
+    <li data-op="del"><span class="vui-sr-only">Removed: </span>Opens at <del>7:00</del></li>
+    <li data-op="add"><span class="vui-sr-only">Added: </span>Opens at <ins>6:30</ins></li>
+    <li data-op="skip">12 unchanged lines</li>
+  </ol>
+</div>
+```
+
+- A sentence or a paragraph: `<div class="vui-text-diff-text">` with `<del>` and `<ins>` in the running text, in place of the list.
+- Keep the hidden "Removed: " / "Added: ": most screen readers say nothing for `<del>` and `<ins>`.
+- Two pictures → Diff.
+
+React (`npx shadcn add @vui/text-diff`) compares by itself:
+
+```tsx
+import { TextDiff } from '@/components/ui/text-diff'
+
+<TextDiff label='Notice' before={saved.body} after={draft.body} />
+<TextDiff label='Title' view='words' before={saved.title} after={draft.title} />
+```
+
+- `context`: unchanged lines kept around a change (default 2). `rows`: lines already compared on the server; `diffLines()` makes them.
+
 ## Hover gallery
 
 One frame, two to six pictures: the picture follows the pointer across the frame. Each picture has a radio, so a tap or the arrow keys choose one too. No script.

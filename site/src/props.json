@@ -5214,6 +5214,63 @@
    ]
   }
  ],
+ "text-diff": [
+  {
+   "name": "TextDiff",
+   "props": [
+    {
+     "name": "label",
+     "type": "ReactNode",
+     "required": true,
+     "description": "What is compared: 'Giờ mở cửa'. Shown over the text."
+    },
+    {
+     "name": "before",
+     "type": "string",
+     "required": false,
+     "description": "The old text.",
+     "default": "''"
+    },
+    {
+     "name": "after",
+     "type": "string",
+     "required": false,
+     "description": "The new text.",
+     "default": "''"
+    },
+    {
+     "name": "view",
+     "type": "'lines' | 'words'",
+     "required": false,
+     "description": "'lines' (default): one row per line, for long or structured text. 'words': one running text with the changes in place, for a sentence or a paragraph.",
+     "default": "'lines'"
+    },
+    {
+     "name": "context",
+     "type": "number",
+     "required": false,
+     "description": "How many unchanged lines stay around each change; the rest become one row with their number. Infinity shows every line.",
+     "default": "2"
+    },
+    {
+     "name": "rows",
+     "type": "readonly TextDiffRow[]",
+     "required": false,
+     "description": "Rows compared elsewhere, such as on the server, instead of `before` and `after`. Shown as lines."
+    },
+    {
+     "name": "hideLabel",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    }
+   ],
+   "inherits": [
+    "`<div>`"
+   ]
+  }
+ ],
  "text-rotate": [
   {
    "name": "TextRotate",

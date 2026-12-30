@@ -1131,6 +1131,22 @@
       ]
     },
     {
+      "name": "text-diff",
+      "type": "registry:ui",
+      "title": "Text diff",
+      "description": "Old text against new, by line or by word: what was removed and what was added, with signs and words as well as colour.",
+      "files": [
+        {
+          "path": "registry/vui/ui/text-diff.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib",
+        "@vui/locale"
+      ]
+    },
+    {
       "name": "hover-gallery",
       "type": "registry:ui",
       "title": "Hover gallery",

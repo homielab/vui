@@ -1,0 +1,67 @@
+---
+title: "Text diff"
+description: "So chữ cũ với chữ mới, theo dòng hoặc theo chữ: bỏ gì, thêm gì, không chỉ dựa vào màu."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Text diff cho thấy một lần sửa đã đổi những gì, trước khi có người duyệt: chữ cũ bị gạch ngang, chữ mới gạch chân, như thầy cô chữa bài.
+
+<Preview stack code={`<div class="vui-text-diff" style="inline-size: 100%; max-inline-size: 32rem">
+  <div class="vui-text-diff-header">
+    <span class="vui-text-diff-label">Bảng thông báo ở đình</span>
+    <span class="vui-text-diff-summary">Thêm 1 dòng, bỏ 1 dòng</span>
+  </div>
+  <ol class="vui-text-diff-lines">
+    <li>Đình làng Đông</li>
+    <li data-op="del"><span class="vui-sr-only">Bỏ: </span>Mở cửa từ <del>7:00</del>, đóng cửa lúc 17:00</li>
+    <li data-op="add"><span class="vui-sr-only">Thêm: </span>Mở cửa từ <ins>6:30</ins>, đóng cửa lúc 17:00</li>
+    <li>Mở cửa cả tuần</li>
+    <li data-op="skip">12 dòng không đổi</li>
+  </ol>
+</div>`} />
+
+### Một câu
+
+Với một câu hay một đoạn văn, chỗ sửa nằm ngay trong dòng chữ.
+
+<Preview stack code={`<div class="vui-text-diff" style="inline-size: 100%; max-inline-size: 32rem">
+  <div class="vui-text-diff-header">
+    <span class="vui-text-diff-label">Thư mời</span>
+    <span class="vui-text-diff-summary">Khác 2 chỗ</span>
+  </div>
+  <div class="vui-text-diff-text">Lễ tế bắt đầu lúc <del><span class="vui-sr-only">Bỏ: </span>8:00</del> <ins><span class="vui-sr-only">Thêm: </span>7:30</ins> tại <del><span class="vui-sr-only">Bỏ: </span>sân trước</del> <ins><span class="vui-sr-only">Thêm: </span>gian giữa</ins> đình làng.</div>
+</div>`} />
+
+## Hướng dẫn
+
+- **Theo dòng** (`vui-text-diff-lines`): chữ dài hoặc có cấu trúc, như một trang, danh sách, cấu hình.
+- **Theo chữ** (`vui-text-diff-text`): một câu hay một đoạn văn.
+- **Dòng bị sửa**: `data-op="del"` hoặc `"add"` trên `<li>`, dòng bỏ đứng trước. Đánh dấu chữ khác nhau bằng `<del>` và `<ins>`.
+- **Trình đọc màn hình**: phần lớn không đọc gì ở `<del>` và `<ins>`, nên giữ chữ ẩn "Bỏ: " và "Thêm: ".
+- **Dòng không đổi**: đoạn dài thì lược đi và ghi số dòng (`data-op="skip"`).
+- **Nhãn**: nói rõ đang so cái gì, và khác bao nhiêu.
+- **Khi nào dùng thứ khác**: so hai ảnh thì dùng [Diff](/components/diff/); lịch sử ai sửa gì thì dùng [Timeline](/components/timeline/).
+
+## React
+
+```tsx
+import { TextDiff } from '@/components/ui/text-diff'
+
+<TextDiff
+  label='Bảng thông báo ở đình'
+  before={'Mở cửa từ 7:00\nNghỉ thứ Hai'}
+  after={'Mở cửa từ 6:30\nNghỉ thứ Hai'}
+/>
+```
+
+- `view='words'`: chỗ sửa nằm ngay trong dòng chữ.
+- `context` (mặc định 2): số dòng không đổi giữ lại quanh mỗi chỗ sửa. `Infinity` hiện hết.
+- `rows`: các dòng đã so sẵn ở máy chủ, thay cho `before` và `after`. `diffLines(before, after, context)` tạo ra chúng.
+- **Được coi là giống nhau**: khoảng trắng cuối dòng, và chữ có dấu gõ kiểu dựng sẵn hay tổ hợp. Khi xem theo chữ: mọi khoảng trắng và chỗ xuống dòng.
+- **Chữ rất dài** (hơn khoảng 2.000 dòng bị sửa ở mỗi bên): phần bị sửa hiện là bỏ hết và thêm hết.
+
+Cài: `npx shadcn add @vui/text-diff`. Xem [React](/react/).
+
+<PropsTable name="text-diff" />

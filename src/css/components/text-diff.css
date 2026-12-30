@@ -1,0 +1,92 @@
+/* Text diff: old text against new. Signs and hidden words say what the colour says.
+     <div class="vui-text-diff">
+       <div class="vui-text-diff-header"><span class="vui-text-diff-label">…</span><span class="vui-text-diff-summary">…</span></div>
+       <ol class="vui-text-diff-lines">
+         <li data-op="del"><span class="vui-sr-only">Bỏ: </span>Mở cửa <del>7:00</del></li>
+       </ol>
+     </div>
+     data-op: del, add, skip. In a paragraph: <div class="vui-text-diff-text"> in place of the list. */
+.vui-text-diff {
+  min-inline-size: 0;
+  overflow: hidden;
+  border: 1px solid var(--vui-color-border-default);
+  border-radius: var(--vui-radius-md);
+  background: var(--vui-color-bg-raised);
+  color: var(--vui-color-text-default);
+  overflow-wrap: anywhere;
+}
+.vui-text-diff-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--vui-space-1) var(--vui-space-4);
+  padding: var(--vui-space-2) var(--vui-space-3);
+  font-size: var(--vui-font-size-small);
+}
+.vui-text-diff-header:not(:last-child) {
+  border-block-end: 1px solid var(--vui-color-border-default);
+}
+.vui-text-diff-label {
+  font-weight: var(--vui-font-weight-semibold);
+}
+.vui-text-diff-summary {
+  color: var(--vui-color-text-muted);
+}
+.vui-text-diff-text {
+  padding: var(--vui-space-3);
+  white-space: pre-wrap;
+}
+.vui-text-diff-lines {
+  margin: 0;
+  padding: var(--vui-space-1) 0;
+  list-style: none;
+}
+.vui-text-diff-lines > li {
+  position: relative;
+  box-sizing: content-box;
+  min-block-size: 1lh;
+  margin: 0;
+  padding-block: 2px;
+  padding-inline: var(--vui-space-6) var(--vui-space-3);
+  white-space: pre-wrap;
+}
+.vui-text-diff-lines > li::before {
+  position: absolute;
+  inset-inline-start: var(--vui-space-2);
+  font-weight: var(--vui-font-weight-semibold);
+}
+.vui-text-diff-lines > [data-op='del'] {
+  background: var(--vui-color-danger-soft);
+}
+.vui-text-diff-lines > [data-op='add'] {
+  background: var(--vui-color-success-soft);
+}
+.vui-text-diff-lines > [data-op='del']::before {
+  content: '−';
+}
+.vui-text-diff-lines > [data-op='add']::before {
+  content: '+';
+}
+.vui-text-diff-lines > [data-op='skip']::before {
+  content: '⋯';
+}
+.vui-text-diff-lines > [data-op='skip'] {
+  color: var(--vui-color-text-muted);
+  font-size: var(--vui-font-size-small);
+}
+.vui-text-diff :is(del, ins) {
+  font-weight: var(--vui-font-weight-semibold);
+}
+.vui-text-diff del {
+  color: var(--vui-color-danger-default);
+}
+.vui-text-diff ins {
+  color: var(--vui-color-success-default);
+  text-underline-offset: 0.2em;
+}
+/* Copying takes the text, not the words for screen readers */
+.vui-text-diff .vui-sr-only {
+  -webkit-user-select: none;
+  user-select: none;
+}

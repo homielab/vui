@@ -472,3 +472,24 @@ export const lunarConverterText = {
       `${yearName} (${year}) has no leap ${month} month: ${has ? `its leap month is the ${has}` : 'it has no leap month at all'}. Untick Leap month, or change the month or the year.`
   }
 }
+
+export const textDiffText = {
+  vi: {
+    add: 'Thêm',
+    del: 'Bỏ',
+    lines: (added: number, removed: number) =>
+      [added && `Thêm ${added} dòng`, removed && `${added ? 'bỏ' : 'Bỏ'} ${removed} dòng`].filter(Boolean).join(', ') || 'Không có gì khác',
+    places: (n: number) => (n ? `Khác ${n} chỗ` : 'Không có gì khác'),
+    skipped: (n: number) => `${n} dòng không đổi`
+  },
+  en: {
+    add: 'Added',
+    del: 'Removed',
+    lines: (added: number, removed: number) => {
+      const line = (n: number) => `${n} ${n === 1 ? 'line' : 'lines'}`
+      return [added && `${line(added)} added`, removed && `${line(removed)} removed`].filter(Boolean).join(', ') || 'No changes'
+    },
+    places: (n: number) => (n ? `${n} ${n === 1 ? 'change' : 'changes'}` : 'No changes'),
+    skipped: (n: number) => `${n} unchanged ${n === 1 ? 'line' : 'lines'}`
+  }
+}

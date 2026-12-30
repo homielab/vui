@@ -7,7 +7,7 @@ const COMPONENT_GROUPS = [
   [['Form', 'Forms'], ['input', 'number-field', 'currency-input', 'id-input', 'textarea', 'select', 'combobox', 'address-select', 'checkbox', 'radio-group', 'switch', 'slider', 'fieldset', 'join', 'toggle-group', 'otp', 'file-input', 'rating', 'calendar', 'date-picker']],
   [['Phản hồi', 'Feedback'], ['alert', 'toast', 'progress', 'radial-progress', 'spinner', 'skeleton', 'status', 'indicator', 'countdown', 'empty-state']],
   [['Lớp phủ', 'Overlays'], ['dialog', 'drawer', 'popover', 'tooltip', 'dropdown-menu', 'context-menu', 'command', 'preview-card']],
-  [['Điều hướng và dữ liệu', 'Navigation and data'], ['navbar', 'megamenu', 'nav-menu', 'menubar', 'dock', 'fab', 'link', 'skip-link', 'tabs', 'accordion', 'collapsible', 'steps', 'breadcrumb', 'pagination', 'table', 'tree', 'stat', 'segment-bar', 'bar-chart', 'line-chart', 'donut-chart', 'sparkline', 'vietqr', 'list', 'timeline', 'chat-bubble', 'carousel', 'diff', 'hover-gallery']],
+  [['Điều hướng và dữ liệu', 'Navigation and data'], ['navbar', 'megamenu', 'nav-menu', 'menubar', 'dock', 'fab', 'link', 'skip-link', 'tabs', 'accordion', 'collapsible', 'steps', 'breadcrumb', 'pagination', 'table', 'tree', 'stat', 'segment-bar', 'bar-chart', 'line-chart', 'donut-chart', 'sparkline', 'vietqr', 'list', 'timeline', 'chat-bubble', 'carousel', 'diff', 'text-diff', 'hover-gallery']],
   [['Bản sắc', 'Signature'], ['seal', 'merit-card', 'lich-bloc', 'li-xi', 'cau-doi', 'lotus', 'zodiac', 'hoa-giap', 'vn-icon', 'aura', 'motif', 'mask', 'vn-flag']]
 ]
 
@@ -177,7 +177,8 @@ export const RELATED = {
   timeline: ['steps', 'list', 'chat-bubble'],
   'chat-bubble': ['avatar', 'timeline', 'list'],
   carousel: ['hover-gallery', 'stack', 'mask'],
-  diff: ['mockup', 'table', 'carousel'],
+  diff: ['text-diff', 'mockup', 'carousel'],
+  'text-diff': ['diff', 'table', 'timeline'],
   'hover-gallery': ['carousel', 'hover-3d', 'mask'],
   seal: ['lotus', 'motif', 'avatar'],
   'merit-card': ['card', 'seal', 'lotus'],

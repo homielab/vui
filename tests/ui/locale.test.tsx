@@ -38,6 +38,7 @@ import { NumberField } from '../../registry/vui/ui/number-field'
 import { OtpInput } from '../../registry/vui/ui/otp'
 import { Pagination } from '../../registry/vui/ui/pagination'
 import { Rating, RatingDisplay } from '../../registry/vui/ui/rating'
+import { TextDiff } from '../../registry/vui/ui/text-diff'
 import { Resizable, ResizablePanel } from '../../registry/vui/ui/resizable'
 import { SkipLink } from '../../registry/vui/ui/skip-link'
 import { Spinner } from '../../registry/vui/ui/spinner'
@@ -127,6 +128,8 @@ const CASES: Case[] = [
   ['NumberField', <NumberField key='x' label='Guests' defaultValue={2} />],
   ['Rating', <Rating key='x' legend='Score' />],
   ['RatingDisplay', <RatingDisplay key='x' value={4} />],
+  ['TextDiff', <TextDiff key='x' label='Hours' before={'a\nb\nc\nd'} after={'a\nb\nc\ne'} context={0} />],
+  ['TextDiff, words', <TextDiff key='x' label='Hours' view='words' before='a b' after='a c' />],
   ['AddressSelect', <AddressSelect key='x' legend='Address' />],
   [
     'AddressSelect, wards not loaded',
