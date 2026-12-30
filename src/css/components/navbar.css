@@ -43,7 +43,7 @@
     gap: var(--vui-space-2);
     min-block-size: 40px;
     color: inherit;
-    font-family: var(--vui-font-family-display);
+    font-family: var(--vui-font-family-title);
     font-size: var(--vui-font-size-heading);
     font-weight: var(--vui-font-weight-semibold);
     text-decoration: none;

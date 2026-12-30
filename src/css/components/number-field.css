@@ -19,7 +19,7 @@
     overflow: hidden;
     border: 1px solid var(--vui-color-border-strong);
     /* The beam (xà), as on Input */
-    border-block-end-width: 2px;
+    border-block-end-width: var(--vui-mai-beam-field);
     border-radius: var(--vui-radius-md);
     background: var(--vui-color-bg-raised);
     color: var(--vui-color-text-default);

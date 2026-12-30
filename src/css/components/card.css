@@ -57,7 +57,7 @@
   }
   .vui-card-title {
     margin: 0;
-    font-family: var(--vui-font-family-display);
+    font-family: var(--vui-font-family-title);
     font-size: var(--vui-font-size-heading);
     font-weight: var(--vui-font-weight-bold);
     line-height: var(--vui-font-line-height-tight);

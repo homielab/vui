@@ -1,0 +1,94 @@
+---
+title: "Bộ theme"
+description: "Chọn Mái đình hoặc Đầm sen cho Vietnam UI: import đúng một file theme, component và tên token giữ nguyên."
+---
+
+import Preview from '../../components/Preview.astro'
+
+Mỗi theme là một file CSS chứa màu, góc bo và kiểu nút. Bạn chọn theme nào thì import file đó. Theme nào cũng có đủ chế độ sáng và tối.
+
+| Theme | Sáng | Tối | Màu chính | Import |
+| --- | --- | --- | --- | --- |
+| **Mái đình** (mặc định) | Men ngọc | Sơn mài | Đỏ son | `@homielab/vui/themes/mai-dinh.css` |
+| **Đầm sen** | Sớm mai | Trước rạng đông | Lá sen, bản tối là cốm non | `@homielab/vui/themes/dam-sen.css` |
+
+## Cách import
+
+```css
+@import '@homielab/vui/core.css';
+@import '@homielab/vui/themes/dam-sen.css';
+@import '@homielab/vui/patterns.css';
+```
+
+- **`core.css`** là mọi component, không kèm màu.
+- **`themes/<tên>.css`** là theme. Đổi theme thì đổi đúng dòng này.
+- **`vui.css`** vẫn dùng như cũ: bằng `core.css` cộng Mái đình. App đang chạy không phải sửa gì.
+
+Chỉ nạp một theme. Nếu nạp hai, file đứng sau thắng.
+
+## Mái đình
+
+Màu men ngọc, sơn mài và đỏ son. Góc cong như đầu đao, nút có gờ như xà nhà.
+
+<Preview stack theme="mai-dinh" code={`<div class="vui-card">
+  <div class="vui-card-body">
+    <span class="vui-tag" data-tone="highlight" style="align-self:flex-start">Đúng mùa</span>
+    <h3 class="vui-card-title">Trà sen Tây Hồ</h3>
+    <p class="vui-card-text">Trà nằm một đêm trong bông sen.</p>
+    <label class="vui-label" for="q-mai">Số gói</label>
+    <input class="vui-input" id="q-mai" value="2" inputmode="numeric" />
+    <label class="vui-switch-label"><input class="vui-switch" type="checkbox" role="switch" checked /> Nhắc tôi khi vào mùa</label>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <button class="vui-btn" data-variant="primary" type="button">Đặt trà</button>
+      <button class="vui-btn" data-variant="secondary" type="button">Lưu lại</button>
+    </div>
+  </div>
+</div>
+<div class="vui-alert" data-tone="success"><p class="vui-alert-text">Đã nhận 380.000 ₫.</p></div>
+<div class="vui-alert" data-tone="danger"><p class="vui-alert-text">Chưa gửi được đơn. Kiểm tra mạng rồi thử lại.</p></div>`} />
+
+## Đầm sen
+
+Nền cốm non, màu chính lá sen, điểm hồng cánh sen. Góc bo như chiếc lá, nút phẳng. Đỏ son chỉ còn một nghĩa: lỗi và xoá. Bản tối là mặt đầm trước rạng đông, giờ người Tây Hồ đi hái sen.
+
+<Preview stack theme="dam-sen" code={`<div class="vui-card">
+  <div class="vui-card-body">
+    <span class="vui-tag" data-tone="highlight" style="align-self:flex-start">Đúng mùa</span>
+    <h3 class="vui-card-title">Trà sen Tây Hồ</h3>
+    <p class="vui-card-text">Trà nằm một đêm trong bông sen.</p>
+    <label class="vui-label" for="q-sen">Số gói</label>
+    <input class="vui-input" id="q-sen" value="2" inputmode="numeric" />
+    <label class="vui-switch-label"><input class="vui-switch" type="checkbox" role="switch" checked /> Nhắc tôi khi vào mùa</label>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <button class="vui-btn" data-variant="primary" type="button">Đặt trà</button>
+      <button class="vui-btn" data-variant="secondary" type="button">Lưu lại</button>
+    </div>
+  </div>
+</div>
+<div class="vui-alert" data-tone="success"><p class="vui-alert-text">Đã nhận 380.000 ₫.</p></div>
+<div class="vui-alert" data-tone="danger"><p class="vui-alert-text">Chưa gửi được đơn. Kiểm tra mạng rồi thử lại.</p></div>`} />
+
+## Với từng cách cài
+
+| Bạn đang dùng | Viết |
+| --- | --- |
+| Từng component lẻ | Thay `tokens.css` bằng `themes/dam-sen.css` |
+| Tailwind CSS v4 | Thay `vui.css` bằng `core.css` và `themes/dam-sen.css`; giữ `tailwind.css` |
+| App shadcn/ui có sẵn | `themes/dam-sen.css`, rồi `themes/dam-sen/shadcn.css` |
+| Vietnam UI Admin | Import `themes/dam-sen.css` ngay sau `@homielab/vui-admin/styles.css` |
+| SwiftUI, Android, React Native, Figma | Lấy tệp trong `dist/themes/dam-sen/`, tên tệp như ở [App native và Figma](/native/) |
+
+Với Tailwind CSS, thứ tự đầy đủ là:
+
+```css
+@layer theme, base, vui, components, utilities;
+@import 'tailwindcss';
+@import '@homielab/vui/core.css';
+@import '@homielab/vui/themes/dam-sen.css';
+@import '@homielab/vui/patterns.css';
+@import '@homielab/vui/tailwind.css';
+```
+
+Đầm sen viết tiêu đề trang bằng Alegreya nét thường, nên hãy nạp độ đậm 400 của font này. Gói `@fontsource-variable/alegreya` có sẵn.
+
+Xem thêm: [Sáng và tối](/theming/), [Tuỳ biến](/customize/), [Token](/tokens/).

@@ -2,6 +2,7 @@
 // A live example in both themes side by side, with its markup below.
 import PreviewCode from './PreviewCode.astro'
 import { scopedScript } from '../demo-script.mjs'
+import { uiTheme } from '../ui-themes.mjs'
 import { format } from 'prettier'
 
 interface Props {
@@ -14,8 +15,11 @@ interface Props {
   /** One theme above the other, each the full width of the page (for whole screens). */
   wide?: boolean
   lang?: string
+  /** A UI theme (folder in src/tokens/themes/); the default one when absent. */
+  theme?: string
 }
-const { code, shown, script, stack = false, wide = false, lang = 'html' } = Astro.props
+const { code, shown, script, stack = false, wide = false, lang = 'html', theme } = Astro.props
+const ui = theme ? uiTheme(theme) : undefined
 const isEn = Astro.currentLocale === 'en'
 const html = code.trim()
 // The printed copy is formatted at 70 columns (the width of the code panel), so it
@@ -39,15 +43,16 @@ const dark = html.replace(/\b(id|for|name|list|popovertarget|aria-describedby|ar
 
 <figure class='vui-preview not-content'>
   <div class:list={['vui-preview-stage', { wide }]}>
-    <div class:list={['vui-preview-pane', { stack }]} data-theme='light'>
-      <span class='vui-preview-label'>Men ngọc</span>
+    <div class:list={['vui-preview-pane', { stack }]} data-theme='light' data-ui-theme={theme} style={ui?.light}>
+      <span class='vui-preview-label'>{ui?.names.light ?? 'Men ngọc'}</span>
       <Fragment set:html={html} />
     </div>
-    <div class:list={['vui-preview-pane', { stack }]} data-theme='dark'>
-      <span class='vui-preview-label'>Sơn mài</span>
+    <div class:list={['vui-preview-pane', { stack }]} data-theme='dark' data-ui-theme={theme} style={ui?.dark}>
+      <span class='vui-preview-label'>{ui?.names.dark ?? 'Sơn mài'}</span>
       <Fragment set:html={dark} />
     </div>
   </div>
   <PreviewCode code={printed} lang={lang} title={isEn ? 'Markup' : 'Mã HTML'} />
 </figure>
+{ui?.rules && <style is:inline set:html={ui.rules} />}
 {script && <script is:inline set:html={scopedScript(script)} />}

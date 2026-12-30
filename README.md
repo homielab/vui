@@ -22,7 +22,8 @@ Dùng được với CSS thuần, Tailwind CSS, React và app native.
 ## Điểm chính
 
 - **95 thành phần**, từ nút, form, bảng, biểu đồ tới lịch âm, VietQR, địa chỉ 34 tỉnh thành và ô nhập số tiền đọc thành chữ.
-- **Hai chế độ màu**: Men ngọc (sáng) và Sơn mài (tối), đổi bằng một thuộc tính `data-theme`.
+- **Hai theme**: [Mái đình và Đầm sen](https://vui.homielab.com/themes/), chọn theme nào thì import theme đó.
+- **Sáng và tối** ở mọi theme, đổi bằng một thuộc tính `data-theme`.
 - **Dễ đọc**: mọi cặp chữ và nền đạt WCAG 2.2 AA ở cả hai chế độ, có kiểm thử tự động.
 - **Làm cho tiếng Việt**: font và khoảng cách dòng đủ chỗ cho dấu chồng (Ặ, Ễ, Ở).
 
@@ -70,6 +71,7 @@ Dán prompt này cho Claude Code, Codex, Cursor…
 | Bạn cần | Xem |
 | --- | --- |
 | Font, chế độ tối, chỉ lấy vài thành phần | [Cài đặt](https://vui.homielab.com/getting-started/) |
+| Chọn theme | [Bộ theme](https://vui.homielab.com/themes/) |
 | Tailwind CSS v4 | [Tailwind CSS](https://vui.homielab.com/tailwind/) |
 | Chép mã nguồn component về để sửa | [React](https://vui.homielab.com/react/) |
 | Đổi màu một app shadcn/ui có sẵn | [Dùng với shadcn/ui](https://vui.homielab.com/shadcn/) |

@@ -47,7 +47,7 @@
   /* The main action alone wears the eave corners (đầu đao) */
   .vui-btn:where([data-variant='primary']) {
     border-radius: var(--vui-mai-radius-md);
-    --vui-btn-beam: inset 0 -3px 0 var(--vui-color-primary-hover);
+    --vui-btn-beam: inset 0 calc(-1 * var(--vui-mai-beam-action)) 0 var(--vui-color-primary-hover);
     background: var(--vui-color-primary-default);
     color: var(--vui-color-primary-on);
   }
@@ -56,11 +56,11 @@
   }
   .vui-btn:where([data-variant='primary']):hover,
   .vui-btn:where([data-variant='primary']):active {
-    --vui-btn-beam: inset 0 -3px 0 color-mix(in oklab, var(--vui-color-primary-hover) 70%, black);
+    --vui-btn-beam: inset 0 calc(-1 * var(--vui-mai-beam-action)) 0 color-mix(in oklab, var(--vui-color-primary-hover) 70%, black);
     background: var(--vui-color-primary-hover);
   }
   .vui-btn:where([data-variant='secondary']) {
-    --vui-btn-beam: inset 0 -2px 0 var(--vui-color-border-strong);
+    --vui-btn-beam: inset 0 calc(-1 * var(--vui-mai-beam-control)) 0 var(--vui-color-border-strong);
     background: var(--vui-color-bg-raised);
     border-color: var(--vui-color-border-strong);
     color: var(--vui-color-text-default);
@@ -78,17 +78,17 @@
     background: var(--vui-color-primary-soft);
   }
   .vui-btn:where([data-variant='accent']) {
-    --vui-btn-beam: inset 0 -3px 0 color-mix(in oklab, var(--vui-color-accent-default) 70%, black);
+    --vui-btn-beam: inset 0 calc(-1 * var(--vui-mai-beam-action)) 0 color-mix(in oklab, var(--vui-color-accent-default) 70%, black);
     background: var(--vui-color-accent-default);
     color: var(--vui-color-accent-on);
   }
   .vui-btn:where([data-variant='accent']):hover,
   .vui-btn:where([data-variant='accent']):active {
-    --vui-btn-beam: inset 0 -3px 0 color-mix(in oklab, var(--vui-color-accent-hover) 70%, black);
+    --vui-btn-beam: inset 0 calc(-1 * var(--vui-mai-beam-action)) 0 color-mix(in oklab, var(--vui-color-accent-hover) 70%, black);
     background: var(--vui-color-accent-hover);
   }
   .vui-btn:where([data-variant='danger']) {
-    --vui-btn-beam: inset 0 -2px 0 var(--vui-color-danger-default);
+    --vui-btn-beam: inset 0 calc(-1 * var(--vui-mai-beam-control)) 0 var(--vui-color-danger-default);
     background: transparent;
     border-color: var(--vui-color-danger-default);
     color: var(--vui-color-danger-default);

@@ -6,8 +6,8 @@
 //   dist/android/values/vui_dimens.xml          @dimen/vui_space_4 (dp), @dimen/vui_font_size_body (sp)
 //   dist/android/VuiTokens.kt                   Jetpack Compose: VuiLightColors / VuiDarkColors, Vui.space4, …
 //   dist/tokens.js + tokens.d.ts                JavaScript / React Native: colors.light.bgCanvas, space[4], …
-//   dist/figma/men-ngoc.tokens.json             Figma variables (W3C DTCG), mode Men ngọc
-//   dist/figma/son-mai.tokens.json              the same variables, mode Sơn mài
+//   dist/figma/<light mode>.tokens.json         Figma variables (W3C DTCG), e.g. men-ngoc
+//   dist/figma/<dark mode>.tokens.json          the same variables, e.g. son-mai
 //
 // Colours (semantic per theme, primitive hues the same in both), spacing, radius, font size.
 // Names are the CSS names without "vui-color-" / "vui-", in each platform's case.
@@ -44,7 +44,7 @@ const header = (comment, version) => `${comment} Vietnam UI (vui) ${version} | M
 ${comment} Generated from src/tokens/ by scripts/build.mjs. Do not edit.
 `
 
-function swift({ set, light, dark, version }) {
+function swift({ set, light, dark, modes, version }) {
   const colour = (name) =>
     light[name] === dark[name]
       ? `Color(vuiHex: 0x${hex6(light[name])})`
@@ -129,7 +129,7 @@ ${lines('fontSize', 'font_size', 'sp')}
 `
 }
 
-function compose({ set, light, dark, version }) {
+function compose({ set, light, dark, modes, version }) {
   const argb = (v) => `Color(0xFF${hex6(v).toUpperCase()})`
   const field = (name) => camel(colourKey(name))
   const scheme = (values) => set.semantic.map((name) => `    ${field(name)} = ${argb(values[name])},`).join('\n')
@@ -150,12 +150,12 @@ data class VuiColors(
 ${set.semantic.map((name) => `    val ${field(name)}: Color,`).join('\n')}
 )
 
-/** Men ngọc. */
+/** ${modes.light.name}. */
 val VuiLightColors = VuiColors(
 ${scheme(light)}
 )
 
-/** Sơn mài. */
+/** ${modes.dark.name}. */
 val VuiDarkColors = VuiColors(
 ${scheme(dark)}
 )
@@ -180,12 +180,12 @@ ${dims('fontSize', 'font-size', 'sp')}
 `
 }
 
-function javascript({ set, light, dark, version }) {
+function javascript({ set, light, dark, modes, version }) {
   const obj = (entries, indent = '  ') => `{\n${entries.map(([k, v]) => `${indent}  ${/^[a-z]\w*$/i.test(k) ? k : `'${k}'`}: ${JSON.stringify(v)}`).join(',\n')}\n${indent}}`
   const colours = (values, names) => names.map((name) => [camel(colourKey(name)), values[name]])
   const nums = (group) => set[group].map(([k, v]) => [camel(k), v])
   const js = `${header('//', version)}
-/** Semantic colours per theme: light = Men ngọc, dark = Sơn mài. */
+/** Semantic colours per theme: light = ${modes.light.name}, dark = ${modes.dark.name}. */
 export const colors = {
   light: ${obj(colours(light, set.semantic))},
   dark: ${obj(colours(dark, set.semantic))}
@@ -208,7 +208,7 @@ export const fontSize = ${obj(nums('fontSize'), '')}
 export type VuiColorName = ${union(set.semantic.map((n) => camel(colourKey(n))))}
 export type VuiPaletteName = ${union(set.palette.map((n) => camel(colourKey(n))))}
 
-/** Semantic colours per theme: light = Men ngọc, dark = Sơn mài. */
+/** Semantic colours per theme: light = ${modes.light.name}, dark = ${modes.dark.name}. */
 export declare const colors: { readonly light: Readonly<Record<VuiColorName, string>>; readonly dark: Readonly<Record<VuiColorName, string>> }
 /** Primitive hues, the same in both themes. */
 export declare const palette: Readonly<Record<VuiPaletteName, string>>
@@ -245,18 +245,18 @@ function figma({ set, values }) {
 }
 
 /** Every file, by its path under dist/. */
-export function nativeOutputs({ allTokens, isPrimitive, light, dark, version }) {
+export function nativeOutputs({ allTokens, isPrimitive, light, dark, modes, version }) {
   const set = nativeSet(allTokens, isPrimitive)
-  const { js, dts } = javascript({ set, light, dark, version })
+  const { js, dts } = javascript({ set, light, dark, modes, version })
   return {
-    'swift/VuiTokens.swift': swift({ set, light, dark, version }),
+    'swift/VuiTokens.swift': swift({ set, light, dark, modes, version }),
     'android/values/vui_colors.xml': androidColours({ names: [...set.semantic, ...set.palette], values: light, version }),
     'android/values-night/vui_colors.xml': androidColours({ names: set.semantic, values: dark, version }),
     'android/values/vui_dimens.xml': androidDimens({ set, version }),
-    'android/VuiTokens.kt': compose({ set, light, dark, version }),
+    'android/VuiTokens.kt': compose({ set, light, dark, modes, version }),
     'tokens.js': js,
     'tokens.d.ts': dts,
-    'figma/men-ngoc.tokens.json': figma({ set, values: light }),
-    'figma/son-mai.tokens.json': figma({ set, values: dark })
+    [`figma/${modes.light.slug}.tokens.json`]: figma({ set, values: light }),
+    [`figma/${modes.dark.slug}.tokens.json`]: figma({ set, values: dark })
   }
 }

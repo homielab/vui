@@ -22,7 +22,8 @@ For plain CSS, Tailwind CSS, React and native apps.
 ## Highlights
 
 - **95 components**, from buttons, forms, tables and charts to the lunar calendar, VietQR, Vietnamese addresses and amounts in words.
-- **Two themes**: Men ngọc (light, celadon) and Sơn mài (dark, lacquer), switched with one `data-theme` attribute.
+- **Two themes**: [Mái đình and Đầm sen](https://vui.homielab.com/en/themes/); import the one you want.
+- **Light and dark** in every theme, switched with one `data-theme` attribute.
 - **Accessible**: every text and background pair meets WCAG 2.2 AA in both themes, checked by automated tests.
 - **Made for Vietnamese text**: fonts and line heights leave room for stacked marks (Ặ, Ễ, Ở).
 
@@ -70,6 +71,7 @@ Read https://vui.homielab.com/skill.md and follow it to apply Vietnam UI (style 
 | You need | See |
 | --- | --- |
 | Fonts, dark mode, only a few components | [Installation](https://vui.homielab.com/en/getting-started/) |
+| To choose a theme | [Themes](https://vui.homielab.com/en/themes/) |
 | Tailwind CSS v4 | [Tailwind CSS](https://vui.homielab.com/en/tailwind/) |
 | To own and edit the component source | [React](https://vui.homielab.com/en/react/) |
 | To recolour an existing shadcn/ui app | [Use with shadcn/ui](https://vui.homielab.com/en/shadcn/) |

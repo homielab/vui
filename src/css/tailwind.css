@@ -75,6 +75,7 @@
 
   --font-sans: var(--vui-font-family-sans);
   --font-display: var(--vui-font-family-display);
+  --font-title: var(--vui-font-family-title);
   --font-mono: var(--vui-font-family-mono);
 
   --font-weight-regular: var(--vui-font-weight-regular);

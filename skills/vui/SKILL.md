@@ -31,6 +31,7 @@ Check what the project already has before adding anything.
 
 - Package: `@homielab/vui` (`npm install @homielab/vui`).
 - CSS: `@homielab/vui/vui.css` (tokens + base + components) and `@homielab/vui/patterns.css` (motifs). On a site with its own base styles (Starlight, Docusaurus, an existing app) use `@homielab/vui/components.css` instead: no element styles for body, links or headings.
+- UI theme: `vui.css` carries the default, Mái đình (cinnabar on celadon). For Đầm sen (lotus-leaf green, flat buttons, leaf corners) import `@homielab/vui/core.css` and `@homielab/vui/themes/dam-sen.css` in place of `vui.css`, or the theme file in place of `tokens.css`; with shadcn/ui also `@homielab/vui/themes/dam-sen/shadcn.css`. Load one theme. Ask the user which one only if they mention themes; otherwise keep the default. Class and token names are the same in both, so never write a colour name into the code.
 - Tailwind v4: in the main CSS file, in this order. The first line keeps Tailwind utilities above Vietnam UI:
 
   ```css

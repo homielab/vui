@@ -1,0 +1,321 @@
+{
+  "color": {
+    "bg": {
+      "canvas": {
+        "$type": "color",
+        "$value": "#ebf1dc",
+        "$description": "Page background: young green rice (light), the pond before sunrise (dark)."
+      },
+      "raised": {
+        "$type": "color",
+        "$value": "#fdfefa",
+        "$description": "Cards, inputs, menus."
+      },
+      "sunken": {
+        "$type": "color",
+        "$value": "#dce7c5",
+        "$description": "Page-level areas: sidebars, code blocks. Not inside cards: use fill there."
+      },
+      "fill": {
+        "$type": "color",
+        "$value": "#e0eacb",
+        "$description": "Nested fills inside cards: neutral tags, disabled and read-only fields, table headers, hover rows."
+      }
+    },
+    "border": {
+      "default": {
+        "$type": "color",
+        "$value": "#a6b795",
+        "$description": "Hairlines, card borders. Decorative, not for controls."
+      },
+      "strong": {
+        "$type": "color",
+        "$value": "#6f8568",
+        "$description": "Input borders, switch track: 3:1 on canvas, raised and sunken."
+      }
+    },
+    "text": {
+      "default": {
+        "$type": "color",
+        "$value": "#14291f",
+        "$description": "Body and heading text on every bg."
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "#45594b",
+        "$description": "Secondary text, placeholders, on every bg."
+      }
+    },
+    "primary": {
+      "default": {
+        "$type": "color",
+        "$value": "#17573f",
+        "$description": "Lotus leaf (light), young green rice (dark). Primary call to action, links, seals. Readable as text on every bg."
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "#0f4331",
+        "$description": "Hover and pressed state of primary."
+      },
+      "on": {
+        "$type": "color",
+        "$value": "#f6fbea",
+        "$description": "Text and icons on primary and primary.hover."
+      },
+      "soft": {
+        "$type": "color",
+        "$value": "#d3e6c6",
+        "$description": "Tinted background; text on it uses primary."
+      }
+    },
+    "accent": {
+      "default": {
+        "$type": "color",
+        "$value": "#735000",
+        "$description": "Lotus stamen. Precious things and warnings; readable as text."
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "#5a3e00",
+        "$description": "Hover and pressed state of accent."
+      },
+      "on": {
+        "$type": "color",
+        "$value": "#fffaea",
+        "$description": "Text on accent and accent.hover."
+      },
+      "soft": {
+        "$type": "color",
+        "$value": "#fae7ae",
+        "$description": "Tinted background; text on it uses accent."
+      }
+    },
+    "gold": {
+      "$type": "color",
+      "$value": "#e3ac2c",
+      "$description": "Lotus stamen. Hairlines, the lotus, ornament only: never text or control borders."
+    },
+    "success": {
+      "default": {
+        "$type": "color",
+        "$value": "#3f6112",
+        "$description": "Done, on, synced. Always with words or an icon."
+      },
+      "soft": {
+        "$type": "color",
+        "$value": "#d6e8a9",
+        "$description": "Tinted background for success."
+      }
+    },
+    "info": {
+      "default": {
+        "$type": "color",
+        "$value": "#1f4a78",
+        "$description": "Neutral information."
+      },
+      "soft": {
+        "$type": "color",
+        "$value": "#d2e2f2",
+        "$description": "Tinted background for info."
+      }
+    },
+    "highlight": {
+      "default": {
+        "$type": "color",
+        "$value": "#a3265b",
+        "$description": "Lotus petal. Soft accent for special occasions (Tết, anniversaries). Carries no state."
+      },
+      "soft": {
+        "$type": "color",
+        "$value": "#fbdae5",
+        "$description": "Tinted background for highlight."
+      }
+    },
+    "danger": {
+      "default": {
+        "$type": "color",
+        "$value": "#a5231a",
+        "$description": "Đỏ son. Errors and delete, free for this meaning because the primary colour is green. Always with an icon and words."
+      },
+      "soft": {
+        "$type": "color",
+        "$value": "#fbdcd4",
+        "$description": "Tinted background for errors."
+      }
+    },
+    "chart": {
+      "1": {
+        "$type": "color",
+        "$value": "{color.cham.600}",
+        "$description": "Series 1 of a categorical chart (indigo). Take series in order: neighbours stay apart with red-green colour blindness; 3:1 on every bg. Carries no state."
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{color.son.600}",
+        "$description": "Series 2 of a categorical chart (cinnabar)."
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{color.bich.600}",
+        "$description": "Series 3 of a categorical chart (jade)."
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{color.vang.600}",
+        "$description": "Series 4 of a categorical chart (gold leaf)."
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{color.gach.700}",
+        "$description": "Series 5 of a categorical chart (fired brick)."
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{color.sen.600}",
+        "$description": "Series 6 of a categorical chart (lotus pink)."
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{color.lua.600}",
+        "$description": "Series 7 of a categorical chart (rice green)."
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{color.then.600}",
+        "$description": "Series 8 of a categorical chart (black lacquer). Also for \"other\"."
+      },
+      "seq": {
+        "1": {
+          "$type": "color",
+          "$value": "{color.cham.100}",
+          "$description": "Sequential scale (indigo), step 1 of 5, low to high: heat maps, choropleths."
+        },
+        "2": {
+          "$type": "color",
+          "$value": "{color.cham.300}",
+          "$description": "Sequential scale, step 2 of 5."
+        },
+        "3": {
+          "$type": "color",
+          "$value": "{color.cham.500}",
+          "$description": "Sequential scale, step 3 of 5."
+        },
+        "4": {
+          "$type": "color",
+          "$value": "{color.cham.700}",
+          "$description": "Sequential scale, step 4 of 5."
+        },
+        "5": {
+          "$type": "color",
+          "$value": "{color.cham.900}",
+          "$description": "Sequential scale, step 5 of 5."
+        }
+      },
+      "div": {
+        "1": {
+          "$type": "color",
+          "$value": "{color.gach.700}",
+          "$description": "Diverging scale, step 1 of 5: furthest below the midpoint (fired brick)."
+        },
+        "2": {
+          "$type": "color",
+          "$value": "{color.gach.400}",
+          "$description": "Diverging scale, step 2 of 5: below the midpoint."
+        },
+        "3": {
+          "$type": "color",
+          "$value": "{color.ngoc.200}",
+          "$description": "Diverging scale, step 3 of 5: the midpoint (zero, average), neutral."
+        },
+        "4": {
+          "$type": "color",
+          "$value": "{color.cham.400}",
+          "$description": "Diverging scale, step 4 of 5: above the midpoint."
+        },
+        "5": {
+          "$type": "color",
+          "$value": "{color.cham.700}",
+          "$description": "Diverging scale, step 5 of 5: furthest above the midpoint (indigo)."
+        }
+      }
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "#1f4a78",
+      "$description": "Keyboard focus ring: 2px gap in bg, then 2px focus. 3:1 on every bg."
+    },
+    "snow": {
+      "$type": "color",
+      "$value": "{color.paper.snow}",
+      "$description": "White that stays white: text on photos and coloured avatars."
+    },
+    "scrim": {
+      "$type": "color",
+      "$value": "{color.paper.scrim}",
+      "$description": "Modal backdrop, used with opacity; stays dark."
+    }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "sm": {
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0784,
+            0.1608,
+            0.1216
+          ],
+          "alpha": 0.06
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 1,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 2,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Raised cards."
+    },
+    "md": {
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0784,
+            0.1608,
+            0.1216
+          ],
+          "alpha": 0.22
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 12,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 32,
+          "unit": "px"
+        },
+        "spread": {
+          "value": -8,
+          "unit": "px"
+        }
+      },
+      "$description": "Menus, dialogs."
+    }
+  }
+}

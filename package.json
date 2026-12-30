@@ -41,6 +41,10 @@
     "./base.css": "./dist/base.css",
     "./components/*": "./dist/components/*",
     "./tokens.css": "./dist/tokens.css",
+    "./core.css": "./dist/core.css",
+    "./themes/*": "./dist/themes/*",
+    "./tokens/semantic.light.json": "./src/tokens/themes/mai-dinh/light.json",
+    "./tokens/semantic.dark.json": "./src/tokens/themes/mai-dinh/dark.json",
     "./tokens/*.json": "./src/tokens/*.json",
     "./tokens.json": "./dist/tokens.json",
     "./tokens.js": {

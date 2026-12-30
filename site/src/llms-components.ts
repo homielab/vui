@@ -2,7 +2,7 @@
 import tokens from '@homielab/vui/tokens.json'
 import { getCollection } from 'astro:content'
 
-import light from '../../src/tokens/semantic.light.json'
+import light from '../../src/tokens/themes/mai-dinh/light.json'
 import * as appScreens from './app-screens-example.mjs'
 import * as address from './address-example.ts'
 import * as charts from './chart-examples.tsx'

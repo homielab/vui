@@ -11,8 +11,14 @@ Mọi màu, khoảng cách và cỡ chữ đều là token, viết theo chuẩn 
 <FileTree>
 - src/tokens/
   - primitive.json sắc gốc, khoảng cách, bo góc, chữ, chuyển động
-  - semantic.light.json Men ngọc
-  - semantic.dark.json Sơn mài
+  - themes/
+    - mai-dinh/ mặc định
+      - light.json Men ngọc
+      - dark.json Sơn mài
+    - dam-sen/
+      - light.json Sớm mai
+      - dark.json Trước rạng đông
+      - shape.json góc, gờ, font tiêu đề
 </FileTree>
 
 ## Hai tầng
@@ -27,8 +33,9 @@ Trong CSS: `var(--vui-color-bg-canvas)`, `var(--vui-space-4)`, `var(--vui-radius
 | Tệp | Dành cho |
 | --- | --- |
 | `dist/tokens.css` | mọi CSS: biến `--vui-*`, chế độ sáng, tối, theo hệ thống, tương phản cao |
+| `dist/themes/<tên>.css` | như `tokens.css`, cho từng [theme](/themes/); thư mục `dist/themes/<tên>/` có đủ các tệp còn lại |
 | `dist/tokens.json` | công cụ và app native: giá trị đã tính cho từng theme |
-| `@homielab/vui/tokens/primitive.json`, `semantic.light.json`, `semantic.dark.json` | nguồn DTCG ở trên, cho Style Dictionary hay công cụ token khác |
+| `@homielab/vui/tokens/primitive.json`, `tokens/themes/dam-sen/light.json`… | nguồn DTCG ở trên, cho Style Dictionary hay công cụ token khác |
 | `dist/tailwind.css` | Tailwind v4 |
 | `dist/swift/`, `dist/android/` | SwiftUI, Android XML và Compose ([App native và Figma](/native/)) |
 | `dist/tokens.js` | React Native, JavaScript, có kiểu TypeScript |

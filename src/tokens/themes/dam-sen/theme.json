@@ -1,0 +1,15 @@
+{
+  "name": "Đầm sen",
+  "description": {
+    "vi": "Lá sen, cốm non và cánh sen hồng, với góc bo như chiếc lá.",
+    "en": "Lotus leaf, young green rice and pink petals, with corners rounded like a leaf."
+  },
+  "light": {
+    "slug": "som-mai",
+    "name": "Sớm mai"
+  },
+  "dark": {
+    "slug": "rang-dong",
+    "name": "Trước rạng đông"
+  }
+}

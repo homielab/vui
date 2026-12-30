@@ -11,8 +11,14 @@ Every colour, space and size is a token, written to [Design Tokens (DTCG) 2025.1
 <FileTree>
 - src/tokens/
   - primitive.json hues, space, radius, type, motion
-  - semantic.light.json Men ngọc
-  - semantic.dark.json Sơn mài
+  - themes/
+    - mai-dinh/ the default
+      - light.json Men ngọc
+      - dark.json Sơn mài
+    - dam-sen/
+      - light.json Sớm mai
+      - dark.json Trước rạng đông
+      - shape.json corners, beam, title font
 </FileTree>
 
 ## Two tiers
@@ -27,8 +33,9 @@ In CSS: `var(--vui-color-bg-canvas)`, `var(--vui-space-4)`, `var(--vui-radius-lg
 | File | For |
 | --- | --- |
 | `dist/tokens.css` | any CSS: `--vui-*` variables, light, dark, system and high-contrast |
+| `dist/themes/<name>.css` | the same as `tokens.css`, for each [theme](/en/themes/); `dist/themes/<name>/` holds the other files below |
 | `dist/tokens.json` | tools and native apps: resolved values per theme |
-| `@homielab/vui/tokens/primitive.json`, `semantic.light.json`, `semantic.dark.json` | the DTCG source above, for Style Dictionary or another token tool |
+| `@homielab/vui/tokens/primitive.json`, `tokens/themes/dam-sen/light.json`… | the DTCG source above, for Style Dictionary or another token tool |
 | `dist/tailwind.css` | Tailwind v4 |
 | `dist/swift/`, `dist/android/` | SwiftUI, Android XML and Compose ([Native apps and Figma](/en/native/)) |
 | `dist/tokens.js` | React Native, JavaScript, with TypeScript types |

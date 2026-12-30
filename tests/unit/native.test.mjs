@@ -16,7 +16,7 @@ const semantic = []
       if ((value.$type ?? node.$type) === 'color') semantic.push(path.concat(key))
     } else if (value && typeof value === 'object') walk(value, path.concat(key))
   }
-})(JSON.parse(await read('src/tokens/semantic.light.json')).color, [])
+})(JSON.parse(await read('src/tokens/themes/mai-dinh/light.json')).color, [])
 
 const cases = semantic.map((parts) => {
   const css = `vui-color-${parts.join('-')}`

@@ -36,7 +36,7 @@
      card. They scroll away with the title. An alert dialog stays plain, because decoration would
      soften its warning; so does the command palette, a tool opened many times a day. */
   .vui-dialog:where(:not([role='alertdialog'], .vui-command)) {
-    --vui-dialog-tiles: 24px;
+    --vui-dialog-tiles: var(--vui-mai-tiles);
   }
   .vui-dialog:where(:not([role='alertdialog'], .vui-command))::before {
     content: '';
@@ -59,7 +59,7 @@
     margin: 0;
     margin-block-end: var(--vui-space-2);
     margin-inline-end: var(--vui-space-6);
-    font-family: var(--vui-font-family-display);
+    font-family: var(--vui-font-family-title);
     font-size: var(--vui-font-size-heading);
     font-weight: var(--vui-font-weight-bold);
     line-height: var(--vui-font-line-height-tight);

@@ -6,6 +6,13 @@ import { test } from 'node:test'
 
 const tokens = JSON.parse(await readFile(new URL('../../dist/tokens.json', import.meta.url), 'utf8'))
 const { light, dark } = tokens.themes
+// Every theme (dist/themes/) in both modes: [test name, values, mode, the theme's light values]
+const slugs = JSON.parse(await readFile(new URL('../../dist/themes/index.json', import.meta.url), 'utf8')).map((t) => t.slug)
+const MODES = []
+for (const slug of slugs) {
+  const { themes } = JSON.parse(await readFile(new URL(`../../dist/themes/${slug}/tokens.json`, import.meta.url), 'utf8'))
+  for (const mode of ['light', 'dark']) MODES.push([`${slug} ${mode}`, themes[mode], mode])
+}
 
 function luminance(hex) {
   const n = hex.replace('#', '')
@@ -45,11 +52,8 @@ const ON_FILLS = [
 ]
 const TINTS = ['primary', 'accent', 'success', 'info', 'highlight', 'danger']
 
-for (const [name, theme] of [
-  ['light', light],
-  ['dark', dark]
-]) {
-  test(`${name}: same token names as the other theme`, () => {
+for (const [name, theme, mode] of MODES) {
+  test(`${name}: same token names as the default theme`, () => {
     assert.deepEqual(Object.keys(light).sort(), Object.keys(theme).sort())
   })
 
@@ -139,14 +143,14 @@ for (const [name, theme] of [
   test(`${name}: soft tints and the nested fill stand apart from the card they sit on`, () => {
     // Non-text: a chip, icon tile or selected row has to show as a shape on raised and canvas.
     // primary-soft stays at the 900 step in dark: lighter, cinnabar text on it would drop below 4.5:1.
-    const min = name === 'dark' ? 1.25 : 1.15
-    for (const tone of TINTS.filter((t) => !(name === 'dark' && t === 'primary'))) {
+    const min = mode === 'dark' ? 1.25 : 1.15
+    for (const tone of TINTS.filter((t) => !(mode === 'dark' && t === 'primary'))) {
       const ratio = contrast(c(theme, `${tone}-soft`), c(theme, 'bg-raised'))
       assert.ok(ratio >= min, `${tone}-soft on bg-raised: ${ratio.toFixed(2)}`)
     }
     const fill = contrast(c(theme, 'bg-fill'), c(theme, 'bg-raised'))
     assert.ok(fill >= 1.2, `bg-fill on bg-raised: ${fill.toFixed(2)}`)
-    if (name === 'dark') {
+    if (mode === 'dark') {
       // the nested fill is lighter than the card, never a dark hole in it
       assert.ok(luminance(c(theme, 'bg-fill')) > luminance(c(theme, 'bg-raised')), 'bg-fill lighter than bg-raised')
     }
@@ -179,9 +183,8 @@ for (const [name, theme] of [
   })
 }
 
-test('danger is not the brand red', () => {
-  assert.notEqual(c(light, 'danger-default'), c(light, 'primary-default'))
-  assert.notEqual(c(dark, 'danger-default'), c(dark, 'primary-default'))
+test('danger is not the primary colour', () => {
+  for (const [name, theme] of MODES) assert.notEqual(c(theme, 'danger-default'), c(theme, 'primary-default'), name)
 })
 
 // Machado et al. (2009) simulation, severity 1, on linear RGB; distance in CIELAB.
@@ -207,10 +210,7 @@ const simulate = (hex, m) => {
 }
 const distance = (a, b) => Math.hypot(...lab(a).map((x, i) => x - lab(b)[i]))
 
-for (const [name, theme] of [
-  ['light', light],
-  ['dark', dark]
-]) {
+for (const [name, theme, mode] of MODES) {
   test(`${name}: primary and danger stay apart with red-green colour blindness`, () => {
     for (const [kind, m] of Object.entries(CVD)) {
       const d = distance(simulate(c(theme, 'primary-default'), m), simulate(c(theme, 'danger-default'), m))
@@ -223,10 +223,7 @@ for (const [name, theme] of [
 // their neighbour for everyone; the scales change lightness steadily.
 const NORMAL = [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
 const lightness = (hex) => lab(toLinear(hex))[0]
-for (const [name, theme] of [
-  ['light', light],
-  ['dark', dark]
-]) {
+for (const [name, theme, mode] of MODES) {
   const series = Array.from({ length: 8 }, (_, i) => c(theme, `chart-${i + 1}`))
   const seq = Array.from({ length: 5 }, (_, i) => c(theme, `chart-seq-${i + 1}`))
   const div = Array.from({ length: 5 }, (_, i) => c(theme, `chart-div-${i + 1}`))
@@ -251,7 +248,7 @@ for (const [name, theme] of [
 
   test(`${name}: the sequential scale gets stronger at every step`, () => {
     // stronger = further from the page: darker on light, lighter on dark
-    const sign = name === 'light' ? -1 : 1
+    const sign = mode === 'light' ? -1 : 1
     for (let i = 0; i < seq.length - 1; i++) {
       const step = sign * (lightness(seq[i + 1]) - lightness(seq[i]))
       assert.ok(step >= 8, `chart-seq-${i + 1} → ${i + 2}: ΔL ${step.toFixed(1)}`)
@@ -259,7 +256,7 @@ for (const [name, theme] of [
   })
 
   test(`${name}: the diverging scale meets at a neutral midpoint and its two sides stay apart`, () => {
-    const sign = name === 'light' ? 1 : -1
+    const sign = mode === 'light' ? 1 : -1
     for (const [a, b] of [[0, 1], [1, 2], [4, 3], [3, 2]]) {
       const step = sign * (lightness(div[b]) - lightness(div[a]))
       assert.ok(step >= 8, `chart-div-${a + 1} → ${b + 1}: ΔL ${step.toFixed(1)}`)
@@ -275,7 +272,7 @@ for (const [name, theme] of [
 
 test('every semantic colour has a Vietnamese description for the docs', async () => {
   const { readFile } = await import('node:fs/promises')
-  const light = JSON.parse(await readFile(new URL('../../src/tokens/semantic.light.json', import.meta.url)))
+  const light = JSON.parse(await readFile(new URL('../../src/tokens/themes/mai-dinh/light.json', import.meta.url)))
   const vi = JSON.parse(await readFile(new URL('../../site/src/data/token-descriptions.vi.json', import.meta.url)))
   const names = []
   const walk = (n, p) => { for (const [k, v] of Object.entries(n)) { if (k.startsWith('$') || typeof v !== 'object') continue; if ('$value' in v) names.push(`vui-${[...p, k].join('-')}`); else walk(v, [...p, k]) } }
@@ -372,7 +369,7 @@ test('alert: links and quiet buttons reach 4.5:1 on every alert tint, in both th
   const tone = await readFile(new URL('_tone.css', dir), 'utf8')
   const softs = [...tone.matchAll(/--vui-tone-soft:\s*var\(--vui-color-([\w-]+)\)/g)].map((m) => m[1])
   assert.ok(softs.length >= 4, 'every tone has a tint')
-  for (const [name, theme] of [['light', light], ['dark', dark]]) {
+  for (const [name, theme] of MODES) {
     for (const soft of softs) {
       const ratio = contrast(c(theme, fg), c(theme, soft))
       assert.ok(ratio >= 4.5, `${name}: ${fg} on ${soft}: ${ratio.toFixed(2)}`)

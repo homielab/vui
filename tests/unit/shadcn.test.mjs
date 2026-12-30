@@ -99,9 +99,12 @@ const fgBgPairs = [
     .map((k) => [k, k.slice(0, -'-foreground'.length)])
 ]
 
+const damSen = JSON.parse(await readFile(new URL('../../dist/themes/dam-sen/tokens.json', import.meta.url), 'utf8')).themes
 for (const [themeName, theme] of [
   ['light', light],
-  ['dark', dark]
+  ['dark', dark],
+  ['dam-sen light', damSen.light],
+  ['dam-sen dark', damSen.dark]
 ]) {
   test(`${themeName}: every X / X-foreground pair reaches 4.5:1`, () => {
     for (const [fg, bg] of fgBgPairs) {

@@ -1,0 +1,94 @@
+---
+title: "Themes"
+description: "Choose Mái đình or Đầm sen for Vietnam UI: import one theme file; the components and the token names stay the same."
+---
+
+import Preview from '../../../components/Preview.astro'
+
+A theme is one CSS file with colours, corners and button style. Import the one you want. Every theme has a light and a dark mode.
+
+| Theme | Light | Dark | Primary | Import |
+| --- | --- | --- | --- | --- |
+| **Mái đình** (default) | Men ngọc | Sơn mài | Cinnabar | `@homielab/vui/themes/mai-dinh.css` |
+| **Đầm sen** | Sớm mai | Trước rạng đông | Lotus leaf; young green rice in the dark | `@homielab/vui/themes/dam-sen.css` |
+
+## Import
+
+```css
+@import '@homielab/vui/core.css';
+@import '@homielab/vui/themes/dam-sen.css';
+@import '@homielab/vui/patterns.css';
+```
+
+- **`core.css`** holds every component, without colours.
+- **`themes/<name>.css`** is the theme. To change theme, change this line.
+- **`vui.css`** works as before: it is `core.css` plus Mái đình. Existing apps need no change.
+
+Load one theme. If you load two, the later one wins.
+
+## Mái đình
+
+Celadon, black lacquer and cinnabar. Corners turn up like eaves, and buttons have a beam under them.
+
+<Preview stack theme="mai-dinh" code={`<div class="vui-card">
+  <div class="vui-card-body">
+    <span class="vui-tag" data-tone="highlight" style="align-self:flex-start">In season</span>
+    <h3 class="vui-card-title">West Lake lotus tea</h3>
+    <p class="vui-card-text">The tea rests one night inside a lotus flower.</p>
+    <label class="vui-label" for="q-mai">Packs</label>
+    <input class="vui-input" id="q-mai" value="2" inputmode="numeric" />
+    <label class="vui-switch-label"><input class="vui-switch" type="checkbox" role="switch" checked /> Remind me next season</label>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <button class="vui-btn" data-variant="primary" type="button">Order tea</button>
+      <button class="vui-btn" data-variant="secondary" type="button">Save for later</button>
+    </div>
+  </div>
+</div>
+<div class="vui-alert" data-tone="success"><p class="vui-alert-text">380,000 ₫ received.</p></div>
+<div class="vui-alert" data-tone="danger"><p class="vui-alert-text">The order was not sent. Check your connection and try again.</p></div>`} />
+
+## Đầm sen
+
+Young green rice for the page, lotus leaf for the main action, petal pink for accents. Corners are rounded like a leaf and buttons are flat. Red has one meaning: errors and delete. The dark mode is the pond before sunrise, when West Lake growers pick lotus.
+
+<Preview stack theme="dam-sen" code={`<div class="vui-card">
+  <div class="vui-card-body">
+    <span class="vui-tag" data-tone="highlight" style="align-self:flex-start">In season</span>
+    <h3 class="vui-card-title">West Lake lotus tea</h3>
+    <p class="vui-card-text">The tea rests one night inside a lotus flower.</p>
+    <label class="vui-label" for="q-sen">Packs</label>
+    <input class="vui-input" id="q-sen" value="2" inputmode="numeric" />
+    <label class="vui-switch-label"><input class="vui-switch" type="checkbox" role="switch" checked /> Remind me next season</label>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <button class="vui-btn" data-variant="primary" type="button">Order tea</button>
+      <button class="vui-btn" data-variant="secondary" type="button">Save for later</button>
+    </div>
+  </div>
+</div>
+<div class="vui-alert" data-tone="success"><p class="vui-alert-text">380,000 ₫ received.</p></div>
+<div class="vui-alert" data-tone="danger"><p class="vui-alert-text">The order was not sent. Check your connection and try again.</p></div>`} />
+
+## With your setup
+
+| You use | Write |
+| --- | --- |
+| Single components | `themes/dam-sen.css` in place of `tokens.css` |
+| Tailwind CSS v4 | `core.css` and `themes/dam-sen.css` in place of `vui.css`; keep `tailwind.css` |
+| An existing shadcn/ui app | `themes/dam-sen.css`, then `themes/dam-sen/shadcn.css` |
+| Vietnam UI Admin | Import `themes/dam-sen.css` right after `@homielab/vui-admin/styles.css` |
+| SwiftUI, Android, React Native, Figma | The files in `dist/themes/dam-sen/`, named as on [Native apps and Figma](/en/native/) |
+
+With Tailwind CSS, the full order is:
+
+```css
+@layer theme, base, vui, components, utilities;
+@import 'tailwindcss';
+@import '@homielab/vui/core.css';
+@import '@homielab/vui/themes/dam-sen.css';
+@import '@homielab/vui/patterns.css';
+@import '@homielab/vui/tailwind.css';
+```
+
+Đầm sen sets page headings in regular Alegreya, so load its 400 weight. `@fontsource-variable/alegreya` includes it.
+
+See also: [Light and dark](/en/theming/), [Customise](/en/customize/), [Tokens](/en/tokens/).

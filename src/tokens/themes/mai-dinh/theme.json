@@ -1,0 +1,15 @@
+{
+  "name": "Mái đình",
+  "description": {
+    "vi": "Men ngọc, sơn mài và đỏ son, với góc đầu đao của mái đình làng.",
+    "en": "Celadon, black lacquer and cinnabar, with the upturned eaves of a village communal house."
+  },
+  "light": {
+    "slug": "men-ngoc",
+    "name": "Men ngọc"
+  },
+  "dark": {
+    "slug": "son-mai",
+    "name": "Sơn mài"
+  }
+}

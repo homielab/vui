@@ -1,0 +1,14 @@
+  /* What tokens cannot say. These rules sit in @layer vui.theme, above the components. */
+  /* Page headings in the regular weight; a class of Vietnam UI keeps its own */
+  :where(h1, h2):where(:not([class*='vui-'])) {
+    font-weight: var(--vui-font-weight-regular);
+  }
+  .vui-btn:where([data-variant='secondary']:not(:disabled, [aria-disabled='true'])) {
+    border-color: var(--vui-color-border-default);
+  }
+  /* On is the primary colour, as on a ticked checkbox */
+  @media (forced-colors: none) {
+    .vui-switch:checked {
+      background: var(--vui-color-primary-default);
+    }
+  }

@@ -1,5 +1,8 @@
 // Builds dist/ from src/tokens/ (W3C DTCG 2025.10), src/css/, src/patterns/, src/zodiac/ and src/icons/.
 //
+//   dist/themes/<slug>.css  a theme: every token as --vui-*, light + dark. The default theme's
+//                      is also dist/tokens.css; themes/<slug>/ has its shadcn.css, tokens.json, native files
+//   dist/core.css      base + components, no theme
 //   dist/tokens.css    every token as a --vui-* custom property, light + dark
 //   dist/tokens.json   resolved values per theme, for tools and native apps
 //   dist/vui.css       tokens + base + components, in @layer vui.*
@@ -13,8 +16,9 @@
 //   dist/swift/, dist/android/, dist/tokens.js, dist/figma/  native apps and Figma (scripts/native-tokens.mjs)
 //   dist/lib/*.js, *.d.ts  the helpers that need no React (scripts/build-lib.mjs)
 //
-// Themes: <html data-theme="light|dark">; with no attribute, the system
+// Light and dark: <html data-theme="light|dark">; with no attribute, the system
 // setting decides (prefers-color-scheme).
+import { existsSync } from 'node:fs'
 import { mkdir, readdir, readFile, rm, writeFile, copyFile } from 'node:fs/promises'
 import { gzipSync } from 'node:zlib'
 import path from 'node:path'
@@ -33,13 +37,27 @@ const dist = path.join(root, 'dist')
 const pkg = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'))
 const banner = `/*! Vietnam UI (vui) ${pkg.version} | MIT | github.com/homielab/vui */\n`
 
-const isPrimitive = (token) => token.filePath.endsWith('primitive.json')
+// UI themes: one folder each in src/tokens/themes/, the first one listed is the default.
+//   theme.json  names; light.json, dark.json  the semantic tokens
+//   shape.json  (optional) primitive tokens the theme changes: corners, beam, title font
+//   theme.css   (optional) rules tokens cannot express, in @layer vui.theme
+const DEFAULT_THEME = 'mai-dinh'
+const themeDir = path.join(root, 'src/tokens/themes')
+const themeSlugs = (await readdir(themeDir, { withFileTypes: true }))
+  .filter((e) => e.isDirectory())
+  .map((e) => e.name)
+  .sort((a, b) => (b === DEFAULT_THEME) - (a === DEFAULT_THEME) || a.localeCompare(b))
+const optional = (file) => (existsSync(file) ? readFile(file, 'utf8') : '')
 
-async function themeTokens(theme) {
+// Everything but a theme's light.json and dark.json is the same in both modes
+const isPrimitive = (token) => !/\/(light|dark)\.json$/.test(token.filePath.replaceAll('\\', '/'))
+
+async function modeTokens(slug, mode) {
   const sd = new StyleDictionary({
     source: [
       path.join(root, 'src/tokens/primitive.json'),
-      path.join(root, `src/tokens/semantic.${theme}.json`)
+      ...[path.join(themeDir, slug, 'shape.json')].filter((f) => existsSync(f)),
+      path.join(themeDir, slug, `${mode}.json`)
     ],
     log: { verbosity: 'silent' },
     platforms: {
@@ -51,7 +69,12 @@ async function themeTokens(theme) {
             destination: 'primitive.css',
             format: 'css/variables',
             filter: isPrimitive,
-            options: { selector: ':root', showFileHeader: false }
+            // The title font stays a reference, so an app that sets the display font changes both
+            options: {
+              selector: ':root',
+              outputReferences: (token) => token.name === 'vui-font-family-title',
+              showFileHeader: false
+            }
           },
           {
             destination: 'semantic.css',
@@ -75,23 +98,29 @@ async function themeTokens(theme) {
   return { css: byFile, allTokens }
 }
 
-const light = await themeTokens('light')
-const dark = await themeTokens('dark')
-
 const body = (css) => css.slice(css.indexOf('{') + 1, css.lastIndexOf('}'))
-const lightVars = body(light.css['semantic.css'])
-const darkVars = body(dark.css['semantic.css'])
-const lightBlock = lightVars.replaceAll('\n  ', '\n    ')
-const darkBlock = darkVars.replaceAll('\n  ', '\n    ')
+const flat = (tokens) => Object.fromEntries(tokens.map((t) => [t.name, t.$value ?? t.value]))
+const layerOrder = '@layer vui.base, vui.components;\n'
 
-// Font sizes in CSS use rem (16px base) so browser text-size settings scale them;
-// tokens.json and native outputs (SwiftUI pt, Android sp, JS, Figma) keep px numbers.
-const primitiveCss = light.css['primitive.css'].replace(
-  /(--vui-font-size-[a-z0-9-]+:\s*)(\d+(?:\.\d+)?)px;/g,
-  (_, prop, n) => `${prop}${Number(n) / 16}rem;`
-)
+/** Everything built from one theme's tokens. */
+async function buildTheme(slug) {
+  const info = JSON.parse(await readFile(path.join(themeDir, slug, 'theme.json'), 'utf8'))
+  const light = await modeTokens(slug, 'light')
+  const dark = await modeTokens(slug, 'dark')
+  const extra = await optional(path.join(themeDir, slug, 'theme.css'))
+  const lightVars = body(light.css['semantic.css'])
+  const darkVars = body(dark.css['semantic.css'])
+  const lightBlock = lightVars.replaceAll('\n  ', '\n    ')
+  const darkBlock = darkVars.replaceAll('\n  ', '\n    ')
 
-const tokensCss = `${banner}/* Generated from src/tokens/ by scripts/build.mjs. Do not edit. */
+  // Font sizes in CSS use rem (16px base) so browser text-size settings scale them;
+  // tokens.json and native outputs (SwiftUI pt, Android sp, JS, Figma) keep px numbers.
+  const primitiveCss = light.css['primitive.css'].replace(
+    /(--vui-font-size-[a-z0-9-]+:\s*)(\d+(?:\.\d+)?)px;/g,
+    (_, prop, n) => `${prop}${Number(n) / 16}rem;`
+  )
+
+  const tokensCss = `${banner}/* Generated from src/tokens/ by scripts/build.mjs. Do not edit. */
 
 ${primitiveCss}
 
@@ -99,7 +128,7 @@ ${primitiveCss}
 [data-theme='light'] {
   color-scheme: light;${lightVars}}
 
-/* Sơn mài on screens only: paper is white, so every theme prints as Men ngọc (dark text) */
+/* ${info.dark.name} on screens only: paper is white, so every page prints as ${info.light.name} (dark text) */
 @media screen {
   [data-theme='dark'] {
     color-scheme: dark;${darkBlock}  }
@@ -127,17 +156,27 @@ ${primitiveCss}
     --vui-color-focus: Highlight;
   }
 }
-`
+${extra ? `
+${layerOrder}@layer vui.theme;
 
-// Resolved values, flat by CSS name: { light: { 'vui-color-bg-canvas': '#e4e9df', … }, dark: … }
-const flat = (tokens) =>
-  Object.fromEntries(tokens.map((t) => [t.name, t.$value ?? t.value]))
-const tokensJson = {
-  name: 'Vietnam UI',
-  slug: 'vui',
-  version: pkg.version,
-  themes: { light: flat(light.allTokens), dark: flat(dark.allTokens) }
+@layer vui.theme {
+${extra}}
+` : ''}`
+
+  // Resolved values: { light: { 'vui-color-bg-canvas': '#e4e9df', … }, dark: … }
+  const tokensJson = {
+    name: 'Vietnam UI',
+    slug: 'vui',
+    theme: slug,
+    version: pkg.version,
+    themes: { light: flat(light.allTokens), dark: flat(dark.allTokens) }
+  }
+  return { slug, info, light, dark, lightBlock, darkBlock, tokensCss, tokensJson }
 }
+
+const themes = []
+for (const slug of themeSlugs) themes.push(await buildTheme(slug))
+const { light, tokensCss, tokensJson } = themes[0]
 
 // Components: one file per component in src/css/components/; files starting
 // with _ hold parts several components share. A first line
@@ -168,7 +207,8 @@ for (const name of Object.keys(sources)) visit(name)
 const components = order.map((name) => sources[name].css).join('\n')
 const baseCss = await read('src/css/base.css')
 
-const vuiCss = `${tokensCss}
+// No theme inside: an app adds one of dist/themes/*.css. vui.css is the default theme + this.
+const coreRules = `
 @layer vui.base, vui.components;
 
 @layer vui.base {
@@ -177,12 +217,13 @@ ${baseCss}}
 @layer vui.components {
 ${components}}
 `
+const coreCss = `${banner}${coreRules}`
+const vuiCss = `${tokensCss}${coreRules}`
 
 // One file per component for importing only what a page uses, after
 // tokens.css (and base.css): each imports what it needs, so a bundler that
 // skips repeated imports (Vite, Lightning CSS, postcss-import) takes the
 // shared parts once; Tailwind CSS v4 writes them again for every import.
-const layerOrder = '@layer vui.base, vui.components;\n'
 const componentCss = (name) => {
   const imports = sources[name].requires.map((dep) => `@import './${dep}.css';\n`).join('')
   return `${banner}${layerOrder}${imports}
@@ -198,6 +239,8 @@ const closure = (name, seen = new Set()) => {
 const size = (css) => ({ bytes: Buffer.byteLength(css), gzip: gzipSync(css).length })
 const sizes = {
   'vui.css': size(vuiCss),
+  'core.css': size(coreCss),
+  themes: Object.fromEntries(themes.map((t) => [t.slug, size(t.tokensCss)])),
   'tokens.css': size(tokensCss),
   'base.css': size(baseCss),
   // A component with everything it imports
@@ -258,8 +301,8 @@ await mkdir(path.join(dist, 'patterns'), { recursive: true })
 await mkdir(path.join(dist, 'icons/ui'), { recursive: true })
 await mkdir(path.join(dist, 'components'), { recursive: true })
 await writeFile(path.join(dist, 'tokens.css'), tokensCss)
-await writeFile(path.join(dist, 'tokens.json'), JSON.stringify(tokensJson, null, 2) + '\n')
 await writeFile(path.join(dist, 'vui.css'), vuiCss)
+await writeFile(path.join(dist, 'core.css'), coreCss)
 await writeFile(path.join(dist, 'base.css'), `${banner}${layerOrder}\n@layer vui.base {\n${baseCss}}\n`)
 for (const name of order) {
   await writeFile(path.join(dist, 'components', `${name}.css`), componentCss(name))
@@ -356,15 +399,14 @@ const SHADCN = {
 const shadcnVars = Object.entries(SHADCN)
   .map(([k, v]) => `  --${k}: var(--${v});`)
   .join('\n')
-const shadcnCss = `${banner}/* Bridge for existing shadcn/ui apps: import after @homielab/vui/tokens.css
-   (or @homielab/vui/vui.css) in place of the :root and .dark colour blocks of
+const shadcnCss = ({ slug, info, lightBlock, darkBlock }) => `${banner}/* Bridge for existing shadcn/ui apps: import after ${slug === DEFAULT_THEME ? '@homielab/vui/tokens.css\n   (or @homielab/vui/vui.css)' : `@homielab/vui/themes/${slug}.css`} in place of the :root and .dark colour blocks of
    shadcn's globals.css; shadcn's @theme inline stays. */
 
 :root {
 ${shadcnVars}
 }
 
-/* Sơn mài on screens when shadcn switches dark with .dark */
+/* ${info.dark.name} on screens when shadcn switches dark with .dark */
 @media screen {
   .dark:not([data-theme='light']) {
     color-scheme: dark;${darkBlock}  }
@@ -392,7 +434,6 @@ ${shadcnVars}
   }
 }
 `
-await writeFile(path.join(dist, 'shadcn.css'), shadcnCss)
 await writeFile(path.join(dist, 'patterns.css'), patternsCss)
 // Standalone lotus. Inline it to theme it: --vui-lotus-ink and
 // --vui-lotus-ground fall back to đỏ son on men ngọc when used as <img>.
@@ -408,20 +449,37 @@ for (const file of patternFiles) {
 for (const file of (await readdir(path.join(root, 'src/icons'), { recursive: true })).filter((f) => f.endsWith('.svg'))) {
   await copyFile(path.join(root, 'src/icons', file), path.join(dist, 'icons', file))
 }
-const native = nativeOutputs({
-  allTokens: light.allTokens,
-  isPrimitive,
-  light: tokensJson.themes.light,
-  dark: tokensJson.themes.dark,
-  version: pkg.version
-})
-for (const [file, content] of Object.entries(native)) {
-  await mkdir(path.dirname(path.join(dist, file)), { recursive: true })
-  await writeFile(path.join(dist, file), content)
+// Each theme: themes/<slug>.css takes the place of tokens.css; themes/<slug>/ holds what the
+// top of dist/ holds for the default theme.
+for (const theme of themes) {
+  const files = {
+    'shadcn.css': shadcnCss(theme),
+    'tokens.json': JSON.stringify(theme.tokensJson, null, 2) + '\n',
+    ...nativeOutputs({
+      allTokens: theme.light.allTokens,
+      isPrimitive,
+      light: theme.tokensJson.themes.light,
+      dark: theme.tokensJson.themes.dark,
+      modes: theme.info,
+      version: pkg.version
+    })
+  }
+  const homes = [path.join(dist, 'themes', theme.slug), ...(theme.slug === DEFAULT_THEME ? [dist] : [])]
+  for (const home of homes) {
+    for (const [file, content] of Object.entries(files)) {
+      await mkdir(path.dirname(path.join(home, file)), { recursive: true })
+      await writeFile(path.join(home, file), content)
+    }
+  }
+  await writeFile(path.join(dist, 'themes', `${theme.slug}.css`), theme.tokensCss)
 }
+await writeFile(
+  path.join(dist, 'themes/index.json'),
+  JSON.stringify(themes.map(({ slug, info }) => ({ slug, ...info })), null, 2) + '\n'
+)
 
 buildLib(root, path.join(dist, 'lib'))
 
 console.log(
-  `Vietnam UI ${pkg.version}: ${light.allTokens.length} tokens, ${order.filter((n) => !n.startsWith('_')).length} component styles, ${patternFiles.length} motifs, ${LIB_ENTRIES.length} lib modules → dist/`
+  `Vietnam UI ${pkg.version}: ${themes.length} themes, ${light.allTokens.length} tokens, ${order.filter((n) => !n.startsWith('_')).length} component styles, ${patternFiles.length} motifs, ${LIB_ENTRIES.length} lib modules → dist/`
 )

@@ -40,7 +40,10 @@ bun run site:deploy  # astro build, then cf deploy ./dist
 
 | To change | Edit | Then |
 | --- | --- | --- |
-| A colour, size or other token | `src/tokens/*.json` (DTCG 2025.10); full hue scales: `scripts/tools/scales.py` | `bun run check` |
+| A theme's colours | `src/tokens/themes/<name>/light.json`, `dark.json` (the same tokens in every theme) | `bun run check` |
+| A theme's corners, beam or title font | `src/tokens/themes/<name>/shape.json`: only the primitive tokens it changes. What tokens cannot say goes in `theme.css` | `bun run check` |
+| A new theme | a folder in `src/tokens/themes/` with `theme.json`, `light.json`, `dark.json`; the build and the contrast tests pick it up. Add it to `site/src/content/docs/themes.mdx` and `en/themes.mdx` | `bun run check` |
+| A size, hue or other shared token | `src/tokens/primitive.json` (DTCG 2025.10); full hue scales: `scripts/tools/scales.py` | `bun run check` |
 | How a component looks | `src/css/components/<name>.css`, named like its docs page; `_*.css` are parts several share | `bun run check`, then look at its docs page in both themes |
 | A React component | `registry/vui/**`, `registry/registry.json` | `bun run typecheck && bun run lint && bun run build:registry && bun run test:ui` |
 | A motif | `src/patterns/*.svg` | `bun run build` |

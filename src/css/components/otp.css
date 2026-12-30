@@ -31,7 +31,7 @@
     inline-size: var(--vui-otp-cell);
     block-size: var(--vui-size-control-lg);
     border: 1px solid var(--vui-color-border-strong);
-    border-block-end-width: 2px;
+    border-block-end-width: var(--vui-mai-beam-field);
     border-radius: var(--vui-radius-md);
     background: var(--vui-color-bg-raised);
   }

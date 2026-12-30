@@ -1,0 +1,47 @@
+{
+  "$description": "What Đầm sen changes in primitive.json. The same in light and dark.",
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "title": {
+        "$value": "{font.family.sans}",
+        "$description": "Titles inside components: the interface font reads better at 20px."
+      }
+    }
+  },
+  "mai": {
+    "radius": {
+      "$description": "Leaf corners: top-left and bottom-right open, the other two small.",
+      "sm": {
+        "$value": "10px 4px 10px 4px",
+        "$description": "The small primary button."
+      },
+      "md": {
+        "$value": "16px 6px 16px 6px",
+        "$description": "The primary button and the FAB."
+      },
+      "lg": {
+        "$value": "28px 8px 28px 8px",
+        "$description": "Large blocks: cards, dialogs, drawers, calendar sheets."
+      }
+    },
+    "beam": {
+      "action": {
+        "$value": "0px",
+        "$description": "No beam: buttons are flat."
+      },
+      "control": {
+        "$value": "0px",
+        "$description": "No beam: buttons are flat."
+      },
+      "field": {
+        "$value": "1px",
+        "$description": "The same hairline on all four sides."
+      }
+    },
+    "tiles": {
+      "$value": "0px",
+      "$description": "Dialogs stay plain."
+    }
+  }
+}
