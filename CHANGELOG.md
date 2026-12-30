@@ -4,6 +4,14 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
+### Changed
+
+- The HTML starter project loads an exact version from the CDN, with an `integrity` hash for each file.
+
+### Fixed
+
+- Docs for AI agents (`llms-full.txt` and the `.md` copy of a page): texts of photos are no longer cut off at a quotation mark.
+
 ## 0.19.0 - 2026-12-30
 
 ### Added

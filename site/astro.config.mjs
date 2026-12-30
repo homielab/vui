@@ -16,8 +16,8 @@ const { exports } = JSON.parse(readFileSync(new URL('package.json', root), 'utf8
 const vuiAlias = Object.entries(exports)
   .filter(([key]) => key.startsWith('./'))
   .map(([key, target]) => ({
-    find: new RegExp(`^@homielab/vui/${key.slice(2).replaceAll('.', '\\.').replace('*', '(.+)')}$`),
-    replacement: fileURLToPath(new URL(target, root)).replace('*', '$1')
+    find: new RegExp(`^@homielab/vui/${key.slice(2).replaceAll('.', '\\.').replaceAll('*', '(.+)')}$`),
+    replacement: fileURLToPath(new URL(target, root)).replaceAll('*', '$1')
   }))
 
 const BUILD = process.argv.includes('build')

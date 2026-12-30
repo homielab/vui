@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
-import { pageMarkdown, skillMarkdown, toMarkdown } from '../../site/src/llms.mjs'
+import { originPhoto, pageMarkdown, skillMarkdown, toMarkdown } from '../../site/src/llms.mjs'
 
 test('drops MDX export blocks and keeps fenced export examples', () => {
   const mdx = [
@@ -87,4 +87,9 @@ test('a page as Markdown links to the Markdown copies of other pages', () => {
 test('the skill on the web names its reference files by full address', () => {
   const out = skillMarkdown('read `references/tokens.md`, [Lotus](components.md#lotus)', new URL('https://vui.test'))
   assert.equal(out, 'read https://vui.test/skill/references/tokens.md, [Lotus](https://vui.test/skill/references/components.md#lotus)')
+})
+
+test('a photo keeps the quotes in its text, and reads each attribute by its whole name', () => {
+  const out = originPhoto(`src="/a.webp" data-alt="no" alt='A sign: "Chợ quê", by day' credit="Lan's photo"`)
+  assert.equal(out, `![A sign: "Chợ quê", by day](/a.webp)\n\nLan's photo`)
 })

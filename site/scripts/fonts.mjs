@@ -16,7 +16,7 @@ await mkdir(out, { recursive: true })
 
 // Vietnamese needs only these two subsets; latin-ext would load a third
 // file for the letters (đ, ư, ơ) it shares with vietnamese.
-const SUBSETS = ['vietnamese', 'latin']
+const SUBSETS = /-(vietnamese|latin)-(\d|wght)/
 const SOURCES = [
   { pkg: '@fontsource/alegreya', css: ['400.css', '700.css'] },
   { pkg: '@fontsource/jetbrains-mono', css: ['400.css'] }
@@ -29,7 +29,7 @@ for (const { pkg, css: files } of SOURCES) {
     const text = await readFile(path.join(dir, file), 'utf8')
     for (const block of text.match(/@font-face\s*{[^}]*}/g) ?? []) {
       const woff2 = block.match(/url\(\.\/files\/([^)]+\.woff2)\)/)?.[1]
-      if (!woff2 || !SUBSETS.some((s) => new RegExp(`-${s}-(\\d|wght)`).test(woff2))) continue
+      if (!woff2 || !SUBSETS.test(woff2)) continue
       await copyFile(path.join(dir, 'files', woff2), path.join(out, woff2))
       css += `${block.replace(/src:[^;]+;/, `src: url(/fonts/${woff2}) format('woff2');`)}\n`
     }

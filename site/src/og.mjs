@@ -18,7 +18,7 @@ const color = (name) => tokens.themes.light[`vui-color-${name}`]
 // Alegreya is two files: the Vietnamese subset holds the marked letters, latin the rest.
 const face = (pkg, name) =>
   ['vietnamese', 'latin'].map((subset) =>
-    create(readFileSync(path.join(path.dirname(require.resolve(`${pkg}/package.json`)), 'files', `${name.replace('*', subset)}.woff2`)))
+    create(readFileSync(path.join(path.dirname(require.resolve(`${pkg}/package.json`)), 'files', `${name.replaceAll('*', subset)}.woff2`)))
   )
 const FACES = {
   display: face('@fontsource/alegreya', 'alegreya-*-700-normal'),

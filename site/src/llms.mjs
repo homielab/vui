@@ -67,7 +67,10 @@ export function llmsFullTxt(entries, site, components = {}, vars = {}) {
 }
 
 const FENCE = /^\s*(```|~~~)/
-const attr = (tag, name) => tag.match(new RegExp(`${name}=["']([^"']*)["']`))?.[1]
+const attr = (tag, name) => {
+  const found = [...tag.matchAll(/([\w-]+)=(?:"([^"]*)"|'([^']*)')/g)].find((one) => one[1] === name)
+  return found?.[2] ?? found?.[3]
+}
 
 /** Finds the last line index of a top-level JS `export ...` statement starting at `start`. */
 function exportEnd(lines, start) {
@@ -248,7 +251,7 @@ export function toMarkdown(body, components = {}, site, vars = {}) {
       if (tag[1] === 'Card') dedent = trimmed.startsWith('</') ? 0 : line.search(/\S/) + 2
       continue
     }
-    const text = dedent ? line.replace(new RegExp(`^ {0,${dedent}}`), '') : line
+    const text = dedent ? line.slice(Math.min(dedent, line.match(/^ */)[0].length)) : line
     out.push(site ? text.replace(/\]\(\//g, `](${new URL('/', site).href}`) : text)
   }
   return out.join('\n').replace(/\n{3,}/g, '\n\n').trim()
