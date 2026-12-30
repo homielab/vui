@@ -188,8 +188,11 @@ test('forwardHeaders: only the headers named go on, with the token and where the
   const headers = { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest', Cookie: 'CF_Authorization=secret; theme=dark', Authorization: 'Bearer x', 'X-Odd': '1', 'CF-Connecting-IP': '203.0.113.7' }
   await ask('/api/orders', { headers }, { forwardHeaders: ['accept', 'X-Requested-With'], headers: { 'X-Service': 'admin' } })
   assert.deepEqual([...sent[0].headers.keys()].sort(), [
-    'accept', 'cf-access-jwt-assertion', 'x-forwarded-for', 'x-forwarded-host', 'x-forwarded-proto', 'x-requested-with', 'x-service'
+    'accept', 'cf-access-jwt-assertion', 'x-forwarded-host', 'x-forwarded-proto', 'x-requested-with', 'x-service'
   ])
+  // The visitor's address goes only when asked for
+  await ask('/api/orders', { headers }, { forwardHeaders: ['X-Forwarded-For'] })
+  assert.equal(sent[1].headers.get('x-forwarded-for'), '203.0.113.7')
   // A site of its own is still refused, though what tells it apart is not passed on
   const foreign = await ask('/api/orders', { method: 'POST', headers: { Origin: 'https://evil.example' } }, { forwardHeaders: ['accept'] })
   assert.equal(foreign.status, 403)

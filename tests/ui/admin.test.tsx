@@ -5,7 +5,7 @@ import { afterEach, beforeEach, expect, test } from 'bun:test'
 import { createMemoryHistory, createRootRoute, createRoute, createRouter, Outlet, RouterProvider } from '@tanstack/react-router'
 import { act, useSyncExternalStore, type ReactNode } from 'react'
 
-import { AdminProvider, AdminShell, NotFoundPage, useBreadcrumb, useConfirm, type AdminConfig, type AdminRouter } from '../../packages/admin/src/index'
+import { AdminProvider, AdminShell, NotFoundPage, toast, useBreadcrumb, useConfirm, type AdminConfig, type AdminRouter } from '../../packages/admin/src/index'
 import { ContextMenuItem } from '../../packages/react/dist/ui/context-menu.js'
 import { matchMenu } from '../../packages/admin/src/menu'
 import { RouteErrorPage, tanstackRouter } from '../../packages/admin/src/tanstack-router'
@@ -400,4 +400,12 @@ test('a menu item can have a context menu of its own; the others keep that of th
   await click(await until(() => document.querySelector('[role="menuitem"]'), 'the menu'))
   expect(pinned).toEqual(['/orders'])
   expect(path).not.toBe('/orders')
+})
+
+test('an error toast does not keep the quick search from opening', async () => {
+  await app()
+  await act(async () => void toast.error('Not saved', { duration: Infinity }))
+  await until(() => document.querySelector('.vui-toast'), 'the toast')
+  await act(async () => void window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, metaKey: true, bubbles: true, cancelable: true })))
+  await until(() => document.querySelector('.vui-command'), 'the quick search')
 })

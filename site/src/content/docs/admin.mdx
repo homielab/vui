@@ -629,7 +629,7 @@ export default {
 - **`timeout`**: thời gian chờ server bắt đầu trả lời, mặc định 60 giây, không tính lúc trình duyệt tải file lên. Câu trả lời đã bắt đầu, như file lớn hay luồng sự kiện, không bị cắt.
 - **Header bảo vệ**: mọi câu trả lời đều có `X-Content-Type-Options: nosniff` và `X-Robots-Tag: noindex, nofollow`.
 - **`exposeHeaders`**: trình duyệt chỉ nhận các header thông dụng của câu trả lời. Khai ở đây những header cần cho qua thêm, kể cả `Set-Cookie`.
-- **`forwardHeaders`**: chỉ chuyển những header này của trình duyệt, ví dụ `['Accept', 'Content-Type', 'X-Requested-With']`. JWT của Access và các header `X-Forwarded-*` luôn được gửi. Không khai thì chuyển hết, trừ cookie của Access.
+- **`forwardHeaders`**: chỉ chuyển những header này của trình duyệt, ví dụ `['Accept', 'Content-Type', 'X-Requested-With']`. JWT của Access, `X-Forwarded-Host` và `X-Forwarded-Proto` luôn được gửi; IP của người dùng chỉ gửi khi có `X-Forwarded-For` trong danh sách. Không khai thì chuyển hết, trừ cookie của Access.
 - **`headers`**: header chỉ gửi tới server, ví dụ một khoá để server từ chối request không đi qua Worker. Giữ giá trị trong secret.
 
 ## Router khác

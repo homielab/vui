@@ -626,7 +626,7 @@ export default {
 - **`timeout`**: how long the server has to start its answer, 60 seconds by default, not counting the upload from the browser. An answer that has started, such as a large file or an event stream, is not cut.
 - **Protective headers**: every answer has `X-Content-Type-Options: nosniff` and `X-Robots-Tag: noindex, nofollow`.
 - **`exposeHeaders`**: the browser gets only the common headers of the answer. List here the others to let through, `Set-Cookie` included.
-- **`forwardHeaders`**: pass on only these headers of the browser, e.g. `['Accept', 'Content-Type', 'X-Requested-With']`. The JWT of Access and the `X-Forwarded-*` headers always go. Without it, all are passed on except the cookies of Access.
+- **`forwardHeaders`**: pass on only these headers of the browser, e.g. `['Accept', 'Content-Type', 'X-Requested-With']`. The JWT of Access, `X-Forwarded-Host` and `X-Forwarded-Proto` always go; the visitor's IP address only with `X-Forwarded-For` in the list. Without it, all are passed on except the cookies of Access.
 - **`headers`**: sent to the server only, for example a key by which it refuses requests that did not come through the Worker. Keep the value in a secret.
 
 ## Another router

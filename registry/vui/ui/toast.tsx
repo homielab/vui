@@ -113,6 +113,8 @@ function Toasts({ closeLabel, swipe }: { closeLabel: string; swipe: 'left' | 'ri
         // Base UI hides an error from screen readers until focus is in the region, buttons included.
         // Its words are read out from a copy; the toast itself stays reachable.
         aria-hidden={undefined}
+        // Not an alertdialog, which is a question waiting for its answer
+        role='dialog'
       >
         <Toast.Title className='vui-toast-title' />
         {textId && <Toast.Description id={textId} className='vui-toast-text' />}

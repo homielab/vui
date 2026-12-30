@@ -19,8 +19,8 @@ export interface AccessProxyOptions {
   headers?: Record<string, string>
   /**
    * The only headers of the browser to pass on, e.g. ['Accept', 'Content-Type', 'X-Requested-With'].
-   * The Access token and the X-Forwarded headers always go. Default: all of them, without the cookies and
-   * claims of Access.
+   * The Access token, X-Forwarded-Host and X-Forwarded-Proto always go; the visitor's address only with
+   * 'X-Forwarded-For' in the list. Default: all of them, without the cookies and claims of Access.
    */
   forwardHeaders?: readonly string[]
   /** More headers of the upstream to let through, e.g. ['Set-Cookie', 'X-Total-Count']. */
@@ -109,7 +109,7 @@ function headersFor(request: Request, url: URL, own: Record<string, string>, pas
   if (ip) headers.set('X-Forwarded-For', ip)
   else headers.delete('X-Forwarded-For')
   if (passed) {
-    for (const name of [...headers.keys()]) if (name !== TOKEN && name !== 'x-forwarded-for' && !passed.has(name)) headers.delete(name)
+    for (const name of [...headers.keys()]) if (name !== TOKEN && !passed.has(name)) headers.delete(name)
   }
   headers.set('X-Forwarded-Host', url.host)
   headers.set('X-Forwarded-Proto', url.protocol.slice(0, -1))

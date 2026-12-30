@@ -41,8 +41,8 @@
   }
   /* On the first and last page: shown so the row keeps its place, hidden from screen readers */
   .vui-page:is([data-disabled], [aria-disabled='true']) {
+    /* Quieter, but words to read: never faded under 4.5:1 */
     color: var(--vui-color-text-muted);
-    opacity: 0.6;
     pointer-events: none;
   }
   .vui-page-gap {
