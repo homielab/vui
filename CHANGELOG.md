@@ -31,6 +31,7 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 - Admin: two changes to a table in one handler (two filters, or a filter and a search) no longer lose the first.
 - Admin: when Cloudflare Access redirects a request to its sign-in page, the frame now says that the session has ended. It used to look like a network error.
+- Admin: titles of `Page` and `Section` stay bold in apps with Tailwind CSS.
 - Admin: an answer cut off midway is an `ApiError` like every other failure.
 - Admin: the breadcrumb no longer says a name twice when a menu group and its item share it.
 

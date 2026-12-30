@@ -4,7 +4,7 @@ import { afterEach, expect, mock, test } from 'bun:test'
 import { act, useEffect, useState } from 'react'
 
 import {
-  AdminProvider, ApiError, clientPages, createFormat, cursorPages, DataTable, offsetPages, RecordSheet, SaveBar, useConfirm, useDataTable, useFormat, useLive,
+  AdminProvider, ApiError, clientPages, createFormat, cursorPages, DataTable, offsetPages, Page, RecordSheet, SaveBar, Section, useConfirm, useDataTable, useFormat, useLive,
   type AdminConfig, type AdminRouter, type ConfirmAnswer, type ConfirmOptions, type DataColumn, type DataFilter, type DataTableModel, type DataTableOptions, type PagesAdapter, type TableView
 } from '../../packages/admin/src/index'
 import { cleanup, click, mount, type, until } from './dom'
@@ -525,4 +525,9 @@ test('a confirmed action runs once, also when its question is replaced while it 
   await until(() => first, 'the answer to the first')
   expect(first).toEqual({ reason: '' })
   expect(document.querySelector('[role="alertdialog"]')!.textContent).toContain('Two?')
+})
+
+test('titles say their own weight, which a CSS reset takes off headings', async () => {
+  const host = await show(<Page title='Orders'><Section title='Today' /></Page>)
+  for (const name of ['h1', 'h2']) expect(host.querySelector<HTMLElement>(name)!.style.fontWeight).toContain('--vui-font-weight-bold')
 })
