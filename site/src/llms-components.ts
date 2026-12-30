@@ -33,6 +33,7 @@ const demo = (props: string) => {
 const releases = (await getCollection('releases')).sort((a, b) => a.data.order - b.data.order)
 
 export const components = {
+  Banner: (props: string, site?: URL) => originPhoto(props.replace(/name="([^"]+)"/, (_, name) => `src="/banners/${name}-${/lang="en"/.test(props) ? 'en' : 'vi'}.webp"`), site),
   // Old versions name classes that are gone: only the list, with links
   Changelog: () => releases.map(({ data }) => `- ${data.version} (${data.date})${data.url ? `: ${data.url}` : ''}`).join('\n'),
   HueGallery: () => hueTable(tokens.themes),

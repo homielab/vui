@@ -1,6 +1,6 @@
-// Smaller copies of the photos in public/origins, so phones don't download
+// Smaller copies of the pictures in public/origins and public/banners, so phones don't download
 // the full-size file. scripts/images.mjs writes them before dev and build
-// (public/origins/<width>/<name>.webp, gitignored); components ask for a
+// (public/<folder>/<width>/<name>.webp, gitignored); components ask for a
 // srcset here.
 import { existsSync } from 'node:fs'
 import path from 'node:path'

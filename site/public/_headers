@@ -9,6 +9,8 @@
 # change with each release: cache for a day, then refresh in the background.
 /origins/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/banners/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /og/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /wallpapers/*

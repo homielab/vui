@@ -1,0 +1,25 @@
+---
+// The picture that sums up a section at a glance: public/banners/<name>-<lang>.webp, 16:9.
+interface Props {
+  name: 'dam-sen' | 'font' | 'icon' | 'admin'
+  lang?: 'vi' | 'en'
+  alt: string
+}
+import { responsive } from '../images.mjs'
+
+const { name, lang = 'vi', alt } = Astro.props
+const src = `/banners/${name}-${lang}.webp`
+const { width, height, srcset } = await responsive(src)
+---
+
+<img class='banner not-content' src={src} srcset={srcset} sizes='min(45rem, 100vw)' width={width} height={height} alt={alt} decoding='async' />
+
+<style>
+  .banner {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    margin-block: 1.5rem;
+    border-radius: var(--vui-mai-radius-lg);
+  }
+</style>

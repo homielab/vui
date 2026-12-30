@@ -3,12 +3,15 @@ title: "Icon giao diện"
 description: "Hơn 500 icon SVG cho nút, menu và điều hướng: tên theo Lucide, một độ dày nét, màu theo chữ, tìm bằng tiếng Việt có dấu hay không dấu."
 ---
 
+import Banner from '../../../components/Banner.astro'
 import Preview from '../../../components/Preview.astro'
 import PropsTable from '../../../components/PropsTable.astro'
 import Tool from '../../../components/Tool.astro'
 import UiIconGrid from '../../../tools/ui-icon-grid.tsx'
 
 Icon cho những việc thường gặp như tìm, sửa, xoá, tải về, vẽ cùng một nét với phần còn lại của Vietnam UI.
+
+<Banner name="icon" alt="Icon Vietnam UI: bát phở, nón lá, đèn lồng, xe máy và nhiều icon giao diện cùng một nét" />
 
 <Tool>
   <UiIconGrid client:load lang="vi" />
