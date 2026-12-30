@@ -101,7 +101,7 @@
     "sync:examples": "node scripts/sync-examples.mjs",
     "build:all": "bun run build && bun run build:lotus && bun run build:icons && bun run build:icon-package && bun run build:react-package && bun run build:admin-package && bun run build:themes && bun run build:skill && bun run build:registry && bun run build:props",
     "test": "node --test tests/unit/*.test.mjs && bun run test:ui",
-    "test:ui": "bun test --preload ./tests/ui/setup.ts tests/ui",
+    "test:ui": "bun test --parallel --preload ./tests/ui/setup.ts tests/ui",
     "typecheck": "tsc --noEmit -p registry && tsc --noEmit -p packages/admin",
     "lint": "bun lint registry packages/admin/src",
     "check": "bun run build:all && bun run test && bun run typecheck && bun run lint && node scripts/sync-examples.mjs --check",
