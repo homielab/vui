@@ -134,6 +134,13 @@
   .vui-stat-trend[data-trend='down'] {
     color: var(--vui-color-danger-default);
   }
+  /* data-good="down": less is better, as with costs or errors */
+  .vui-stat-trend[data-good='down'][data-trend='up'] {
+    color: var(--vui-color-danger-default);
+  }
+  .vui-stat-trend[data-good='down'][data-trend='down'] {
+    color: var(--vui-color-success-default);
+  }
   .vui-stat-trend::before {
     content: '';
     flex: none;

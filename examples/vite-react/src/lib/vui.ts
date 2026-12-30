@@ -60,6 +60,47 @@ export function onFormReset(el: HTMLElement | null, onReset: () => void) {
 }
 
 /** Base UI props with a plain string className, so the vui-* classes can be merged in. */
+const bars = new Set<HTMLElement>()
+
+function placeToasts() {
+  const root = document.documentElement
+  const toaster = document.querySelector('.vui-toaster')?.getBoundingClientRect()
+  let room = 0
+  for (const bar of bars) {
+    const { top, left, right, height } = bar.getBoundingClientRect()
+    const beside = toaster && (right <= toaster.left || left >= toaster.right)
+    const above = window.innerHeight - top
+    // Only a bar where toasts would show: in the lower half of the window, on their side
+    if (height && !beside && above > 0 && above < window.innerHeight / 2) room = Math.max(room, above)
+  }
+  root.style.setProperty('--vui-toaster-inset', `${room}px`)
+}
+
+let watcher: ResizeObserver | undefined
+const MOVES = ['scroll', 'resize', 'animationend', 'transitionend']
+
+/** A ref for a bar at the bottom of the window: toasts show above it while it is on screen. */
+export function keepToastsAbove(bar: HTMLElement | null) {
+  if (!bar) return
+  if (!watcher) {
+    watcher = new ResizeObserver(placeToasts)
+    // The page growing moves a bar too
+    watcher.observe(document.body)
+    for (const name of MOVES) window.addEventListener(name, placeToasts, { passive: true, capture: true })
+  }
+  bars.add(bar)
+  watcher.observe(bar)
+  return () => {
+    bars.delete(bar)
+    watcher?.unobserve(bar)
+    if (bars.size) return placeToasts()
+    watcher?.disconnect()
+    watcher = undefined
+    for (const name of MOVES) window.removeEventListener(name, placeToasts, { capture: true })
+    document.documentElement.style.removeProperty('--vui-toaster-inset')
+  }
+}
+
 export type WithClassName<P> = Omit<P, 'className'> & { className?: string }
 
 export type Theme = 'light' | 'dark'

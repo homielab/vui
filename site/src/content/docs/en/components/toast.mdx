@@ -46,6 +46,7 @@ toast({
 - `duration` changes how long one toast stays (milliseconds), `limit` how many show at once (3 by default).
 - **In short**: `toast.success('Saved')`, `toast.error('Not saved', { description })`, `toast.info('Syncing')`.
 - `id`: a toast with the same `id` takes the place of the one on screen, so the same news never shows twice. `duration: Infinity` keeps a toast until the user closes it.
+- `onClose(how)`: called when the toast closes; `how` is `'action'` when its button was pressed, `'closed'` for the rest. For Undo: do the thing on `'closed'`. Leaving the page does not call it, so send what must not be lost at once and undo it with a second request.
 - **A bar stuck to the bottom of the page**: set `--vui-toaster-inset` on `:root` to its height, and toasts show above it.
 - `dir`: the swipe direction, following `<html dir>` by default.
 - `closeLabel`, `label`: names of the close button and the region, Vietnamese by default, English under [`VuiProvider`](/en/react/#language).

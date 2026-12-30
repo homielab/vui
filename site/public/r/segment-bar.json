@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "segment-bar",
+  "title": "Segment bar",
+  "description": "One bar in parts by state, with the names and numbers under it.",
+  "registryDependencies": [
+    "@vui/vui-lib"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/segment-bar.tsx",
+      "content": "import { useId, type ComponentProps, type ReactNode } from 'react'\n\nimport { cx } from '@/registry/vui/lib/vui'\n\nexport interface Segment {\n  /** What this part is: 'Đang làm'. */\n  name: string\n  /** Its size next to the others. 0 or less leaves it out of the bar. */\n  value: number\n  /** neutral (default), info, success, accent (warning), danger, primary. */\n  tone?: 'neutral' | 'primary' | 'info' | 'success' | 'accent' | 'danger'\n}\n\nexport interface SegmentBarProps extends Omit<\n  ComponentProps<'div'>,\n  'children'\n> {\n  /** What the parts make up together: 'Việc tháng này'. Shown over the bar. */\n  label: ReactNode\n  segments: readonly Segment[]\n  /** How a value is written. Default: as it is. */\n  format?: (value: number) => ReactNode\n  /** Keeps the names and values for screen readers only, when the page already says them beside the bar. */\n  hideLegend?: boolean\n  hideLabel?: boolean\n}\n\n/** One bar in parts that differ by state: how many are waiting, under way, done. The names and values stand under it, so it never relies on colour. */\nexport function SegmentBar({\n  label,\n  segments,\n  format = String,\n  hideLegend = false,\n  hideLabel = false,\n  className,\n  ...props\n}: SegmentBarProps) {\n  const id = useId()\n  const tone = (one: Segment) => (one.tone === 'neutral' ? undefined : one.tone)\n  return (\n    <div className={cx('vui-segment-bar', className)} {...props}>\n      <div\n        id={id}\n        className={hideLabel ? 'vui-sr-only' : 'vui-segment-bar-label'}>\n        {label}\n      </div>\n      <div className='vui-segment-bar-track' aria-hidden='true'>\n        {segments.map(\n          (one, i) =>\n            one.value > 0 && (\n              <span\n                key={i}\n                className='vui-segment-bar-part'\n                data-tone={tone(one)}\n                title={one.name}\n                style={{ flexGrow: one.value }}\n              />\n            )\n        )}\n      </div>\n      <ul\n        aria-labelledby={id}\n        className={hideLegend ? 'vui-sr-only' : 'vui-segment-bar-legend'}>\n        {segments.map((one, i) => (\n          <li key={i} data-tone={tone(one)}>\n            {one.name} <strong>{format(one.value)}</strong>\n          </li>\n        ))}\n      </ul>\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

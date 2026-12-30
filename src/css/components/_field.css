@@ -87,6 +87,13 @@
     -webkit-mask: var(--vui-hint-mark) center / contain no-repeat;
     mask: var(--vui-hint-mark) center / contain no-repeat;
   }
+  /* Touch screens: iOS zooms the page into a field whose text is under 16px. Larger sizes keep theirs. */
+  @media (pointer: coarse) {
+    .vui-field :is(input, select, textarea):not([data-size='lg'], .vui-otp-input),
+    :is(input, select, textarea):is(.vui-input, .vui-select):not([data-size='lg']) {
+      font-size: max(1rem, 1em);
+    }
+  }
   /* Forced colours drop backgrounds, and with them the masked warning mark: paint it
      with a system colour */
   @media (forced-colors: active) {

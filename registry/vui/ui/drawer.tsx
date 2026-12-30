@@ -1,11 +1,11 @@
 'use client'
 
 import { Dialog as BaseDialog } from '@base-ui/react/dialog'
-import type { ComponentProps } from 'react'
+import { useMemo, type ComponentProps } from 'react'
 
 import { useVuiLocale } from '@/registry/vui/lib/locale'
 import { dialogText } from '@/registry/vui/lib/messages'
-import { cx, type WithClassName } from '@/registry/vui/lib/vui'
+import { cx, keepToastsAbove, mergeRefs, type WithClassName } from '@/registry/vui/lib/vui'
 
 // A side panel without swipe gestures is a dialog placed at an edge (Base UI's advice),
 // so Drawer is built on Base UI Dialog.
@@ -36,6 +36,8 @@ export interface DrawerContentProps extends WithClassName<ComponentProps<typeof 
    * direction; right and left stay put; bottom is a sheet, the usual choice on phones.
    */
   side?: 'end' | 'start' | 'bottom' | 'right' | 'left'
+  /** lg: 42rem wide instead of 26rem, for a form or a table. A sheet at the bottom is as wide as the window. */
+  size?: 'md' | 'lg'
   /** Screen-reader name of the corner close button. Pass null to leave it out. Default 'Đóng' ('Close' in English). */
   closeLabel?: string | null
 }
@@ -44,12 +46,12 @@ export interface DrawerContentProps extends WithClassName<ComponentProps<typeof 
  * A panel from an edge: filters, details of a row, settings on a phone. Focus is trapped inside;
  * Esc and a click outside close it. A DrawerDescription is linked when there is one.
  */
-export function DrawerContent({ side = 'end', closeLabel, className, children, ...props }: DrawerContentProps) {
+export function DrawerContent({ side = 'end', size, closeLabel, className, children, ...props }: DrawerContentProps) {
   const words = dialogText[useVuiLocale() ?? 'vi']
   return (
     <BaseDialog.Portal>
       <BaseDialog.Backdrop className='vui-overlay' />
-      <BaseDialog.Popup data-side={side} className={cx('vui-drawer', className)} {...props}>
+      <BaseDialog.Popup data-side={side} data-size={size === 'lg' ? 'lg' : undefined} className={cx('vui-drawer', className)} {...props}>
         {children}
         {closeLabel !== null && (
           <BaseDialog.Close className='vui-btn vui-dialog-close' data-variant='quiet' data-size='sm' data-icon aria-label={closeLabel ?? words.close}>
@@ -65,7 +67,8 @@ export function DrawerContent({ side = 'end', closeLabel, className, children, .
 
 export type DrawerActionsProps = ComponentProps<'div'>
 
-/** Buttons kept in view at the bottom. */
-export function DrawerActions({ className, ...props }: DrawerActionsProps) {
-  return <div className={cx('vui-drawer-actions', className)} {...props} />
+/** Buttons kept in view at the bottom. Toasts stay above them. */
+export function DrawerActions({ className, ref, ...props }: DrawerActionsProps) {
+  const refs = useMemo(() => mergeRefs(keepToastsAbove, ref), [ref])
+  return <div ref={refs} className={cx('vui-drawer-actions', className)} {...props} />
 }

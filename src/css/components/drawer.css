@@ -51,6 +51,9 @@
     block-size: 100dvh;
     border-inline-start: 1px solid var(--vui-color-border-default);
   }
+  :is(dialog.vui-drawer, .vui-drawer[data-open], .vui-drawer[data-closed])[data-size='lg'] {
+    inline-size: min(42rem, 100%);
+  }
   :is(dialog.vui-drawer, .vui-drawer[data-open], .vui-drawer[data-closed])[data-side='start'] {
     inset-inline: 0 auto;
     border-inline-start: 0;

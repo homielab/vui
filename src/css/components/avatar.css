@@ -4,6 +4,8 @@
     position: relative;
     display: inline-grid;
     place-items: center;
+    /* A photo, letters and an icon have different baselines: in a row they still line up */
+    vertical-align: middle;
     flex: none;
     --vui-avatar-size: 40px;
     inline-size: var(--vui-avatar-size);
@@ -38,6 +40,11 @@
     inline-size: 100%;
     block-size: 100%;
     object-fit: cover;
+  }
+  /* An icon in place of the initials */
+  .vui-avatar > svg {
+    inline-size: 60%;
+    block-size: 60%;
   }
   .vui-avatar[data-hue='cham'] {
     background: var(--vui-color-cham-700);

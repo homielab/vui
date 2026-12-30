@@ -102,7 +102,7 @@ const provinces = [
 <Combobox label='Nơi ở hiện nay' items={results} loading={isLoading} onInputValueChange={search} error={error} />
 ```
 
-- **Keyboard**: ↓ ↑ move in the list, Enter chooses, Esc closes. Only items of the list can be chosen.
+- **Keyboard**: ↓ ↑ move in the list, Enter chooses, Esc closes the list. Focus selects the name of the chosen item, so typing replaces it. Only items of the list can be chosen.
 - **Matching**: ignores case and Vietnamese marks: "ha noi" finds "Hà Nội", "da" finds "Đà Nẵng". Replace it with `filter={(item, query) => …}`; the mark-stripping `foldVietnamese` is exported too (it is `khongDau` of [`vi.ts`](/en/vietnamese-text/#search-sorting-dates-and-numbers)).
 - `items`: an array of `{ value, label, disabled? }`. The form gets the `value` of the chosen item.
 - `value` / `defaultValue` / `onValueChange`: one item (or `null`), or an array with `multiple`.

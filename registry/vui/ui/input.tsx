@@ -19,10 +19,14 @@ export interface InputProps extends Omit<ComponentProps<'input'>, 'size'> {
   showCount?: boolean
   /** Counts to this number without stopping the typing: for a limit your own validation checks. Use it in place of `showCount` and `maxLength`. */
   maxCount?: number
+  /** How long a text is, for a limit that is not in characters: (text) => new TextEncoder().encode(text).length for bytes. Goes with `maxCount`. */
+  countBy?: (text: string) => number
   /** What screen readers hear as the limit comes close. Default: "Còn 12 ký tự", "Đã hết số ký tự cho phép", "Vượt 3 ký tự". */
   remainingLabel?: (remaining: number) => string
   /** lg: 48px tall, for touch screens and sign-in pages. */
   size?: 'md' | 'lg'
+  /** Beside the box, on its line: a Button that acts on what is typed ("Check", "Copy", show the password). */
+  action?: ReactNode
   /** Classes for the wrapper; className goes on the <input>. */
   fieldClassName?: string
 }
@@ -33,8 +37,10 @@ export function Input({
   error,
   showCount,
   maxCount,
+  countBy,
   remainingLabel,
   size,
+  action,
   className,
   fieldClassName,
   id,
@@ -58,7 +64,7 @@ export function Input({
   // The field looks invalid whether the error came as `error` or as the caller's aria-invalid
   const isInvalid = Boolean(shownError) || (invalid !== undefined && invalid !== false && invalid !== 'false')
 
-  const { ref: refs, onChange: countTyped, shown } = useCount({ limit: maxCount ?? (showCount ? maxLength : undefined), value, defaultValue, remainingLabel, ref })
+  const { ref: refs, onChange: countTyped, shown } = useCount({ limit: maxCount ?? (showCount ? maxLength : undefined), countBy, value, defaultValue, remainingLabel, ref })
   const countId = shown ? `${inputId}-count` : undefined
   const note = shownError ? (
     // role="alert": read out when the error appears, not only when the field is focused
@@ -73,6 +79,35 @@ export function Input({
     )
   )
 
+  const box = (
+    <input
+      ref={refs}
+      id={inputId}
+      className={cx('vui-input', className)}
+      data-size={size === 'lg' ? 'lg' : undefined}
+      required={required}
+      maxLength={maxLength}
+      value={value}
+      defaultValue={defaultValue}
+      {...props}
+      aria-invalid={shownError ? true : invalid}
+      aria-describedby={cx(describedBy, noteId, countId) || undefined}
+      onInvalid={(event) => {
+        native.onInvalid(event)
+        onInvalid?.(event)
+      }}
+      onChange={(event) => {
+        countTyped(event)
+        native.onChange(event)
+        onChange?.(event)
+      }}
+      onInput={(event) => {
+        native.onInput(event)
+        onInput?.(event)
+      }}
+    />
+  )
+
   return (
     <div ref={quietChecks} className={cx('vui-field', fieldClassName)} data-invalid={isInvalid ? '' : undefined}>
       <label className='vui-label' htmlFor={inputId}>
@@ -83,32 +118,14 @@ export function Input({
           </span>
         )}
       </label>
-      <input
-        ref={refs}
-        id={inputId}
-        className={cx('vui-input', className)}
-        data-size={size === 'lg' ? 'lg' : undefined}
-        required={required}
-        maxLength={maxLength}
-        value={value}
-        defaultValue={defaultValue}
-        {...props}
-        aria-invalid={shownError ? true : invalid}
-        aria-describedby={cx(describedBy, noteId, countId) || undefined}
-        onInvalid={(event) => {
-          native.onInvalid(event)
-          onInvalid?.(event)
-        }}
-        onChange={(event) => {
-          countTyped(event)
-          native.onChange(event)
-          onChange?.(event)
-        }}
-        onInput={(event) => {
-          native.onInput(event)
-          onInput?.(event)
-        }}
-      />
+      {action ? (
+        <div className='vui-input-row'>
+          {box}
+          {action}
+        </div>
+      ) : (
+        box
+      )}
       {shown ? (
         <>
           <div className='vui-field-foot'>

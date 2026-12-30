@@ -1049,6 +1049,33 @@ import { Status } from '@/components/ui/status'
 <Status tone='danger' hideLabel>Disconnected</Status>
 ```
 
+## SegmentBar
+
+One bar in parts by state: how much is done, under way, waiting. The list under it says the same in words and numbers.
+
+```html
+<div class="vui-segment-bar">
+  <div class="vui-segment-bar-label" id="repairs">Repairs</div>
+  <div class="vui-segment-bar-track" aria-hidden="true">
+    <span class="vui-segment-bar-part" data-tone="success" style="flex-grow: 12"></span>
+    <span class="vui-segment-bar-part" style="flex-grow: 6"></span>
+  </div>
+  <ul class="vui-segment-bar-legend" aria-labelledby="repairs"><li data-tone="success">Done <strong>12</strong></li><li>Not started <strong>6</strong></li></ul>
+</div>
+```
+
+- `data-tone` as in Status, plus `primary`, the same on the part and its line. Five parts at most, in the order of the process.
+- The numbers are already beside it? Put `vui-sr-only` on the list instead of leaving it out (React `hideLegend`).
+- One job on its way to 100% → Progress.
+
+React (`npx shadcn add @vui/segment-bar`):
+
+```tsx
+import { SegmentBar } from '@/components/ui/segment-bar'
+
+<SegmentBar label='Repairs' segments={[{ name: 'Done', value: 12, tone: 'success' }, { name: 'Not started', value: 6 }]} />
+```
+
 ## Indicator
 
 Puts a Badge, Status or Tag on a corner or edge of another element.
@@ -2495,7 +2522,7 @@ import { Sparkline } from '@/components/ui/sparkline'
 <Sparkline label='Lượt xem 8 tuần qua' values={[31, 34, 30, 38]} />
 ```
 
-- Compare amounts → BarChart (horizontal for long names); change over time → LineChart (1 to 4 series); parts of one total → DonutChart (2 to 6 parts); the trend beside a written figure → Sparkline.
+- Compare amounts → BarChart (horizontal for long names; `stacked` when the series are parts of one total, the most important first); one total by state → SegmentBar; change over time → LineChart (1 to 4 series); parts of one total → DonutChart (2 to 6 parts); the trend beside a written figure → Sparkline.
 - `format`: `'number'` (1.234,5), `'vnd'` (1.234.500 ₫; "1,2 tr" on the axis) or a function. `null` in `values` is a gap. `summary` says what to notice.
 - Colours follow the order of the series; set `color` (1 to 8, or `'seq-1'` to `'seq-5'`) on a series to keep its colour when others hide. Never two axes in one chart.
 - Plain HTML: `<figure class="vui-chart">` with `<figcaption><span class="vui-chart-title">`, an SVG `role="img"` whose groups carry `data-color="1"` (marks `.vui-chart-bar`, `.vui-chart-line[data-dash]`, `.vui-chart-slice`), and a table in `.vui-sr-only`. Copy a full sample from the docs page.

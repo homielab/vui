@@ -38,6 +38,8 @@ A text field with a visible label, hint and error.
 - **Read-only and off**: a `readonly` input can still be focused and copied; a `disabled` one has a dashed border and cannot be focused.
 - **Long text**: use `textarea.vui-input`.
 - **Counting characters**: React `maxCount={60}` counts without stopping the typing; `maxLength` with `showCount` stops it. See [Textarea](/en/components/textarea/).
+- **A button beside the box** ("Check", "Copy"): React `action={<Button variant='secondary'>…</Button>}`; in HTML wrap the box and the button in `.vui-input-row`.
+- **Touch screens**: the text in a field is at least 16px, because an iPhone zooms the page into anything smaller.
 
 ## React
 

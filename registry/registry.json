@@ -1025,6 +1025,21 @@
       ]
     },
     {
+      "name": "segment-bar",
+      "type": "registry:ui",
+      "title": "Segment bar",
+      "description": "One bar in parts by state, with the names and numbers under it.",
+      "files": [
+        {
+          "path": "registry/vui/ui/segment-bar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
       "name": "indicator",
       "type": "registry:ui",
       "title": "Indicator",

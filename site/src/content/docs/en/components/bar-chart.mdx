@@ -7,7 +7,7 @@ import Preview from '../../../../components/Preview.astro'
 import PropsTable from '../../../../components/PropsTable.astro'
 import ReactDemo from '../../../../components/ReactDemo.astro'
 import BarChartDemo from '../../../../demos/en/bar-chart.tsx'
-import { hamletsChartEn, viewsChartEn } from '../../../../chart-examples.tsx'
+import { hamletsChartEn, trafficChartEn, viewsChartEn } from '../../../../chart-examples.tsx'
 
 Compare amounts side by side: quarters, hamlets, family branches. Bars are always measured from zero, so a bar twice as tall means twice as many.
 
@@ -21,6 +21,10 @@ A group of three series:
 
 <Preview stack code={viewsChartEn} />
 
+Three parts of one total, `stacked`:
+
+<Preview stack code={trafficChartEn} />
+
 Long names go horizontal, with the value at the end of each bar:
 
 <Preview stack code={hamletsChartEn} />
@@ -28,6 +32,7 @@ Long names go horizontal, with the value at the end of each bar:
 ## Guidelines
 
 - **Direction**: for many items or long names use `orientation='horizontal'`. With upright bars, long names wrap; when it is too narrow some names are skipped, and the data table still has them all.
+- **Stacked**: `stacked` when the series are parts of one total. Put the part that matters most first: only the one on the zero line is easy to compare from bar to bar. The data table gets a Total column, and `showValues` writes the totals.
 - **Order**: keep time as it is, put the rest from largest to smallest.
 - **Groups**: four series at most; split more into several charts. Each series has its own colour and its own shape at the end of the bar, so it reads without telling colours apart.
 - **Negative values** go to the other side of the zero line. A `null` leaves its place empty.

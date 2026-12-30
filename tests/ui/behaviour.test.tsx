@@ -14,7 +14,9 @@ import { Hero } from '../../registry/vui/blocks/hero'
 import { Landing } from '../../registry/vui/blocks/landing'
 import { Pricing } from '../../registry/vui/blocks/pricing'
 import { Breadcrumb } from '../../registry/vui/ui/breadcrumb'
+import { Avatar } from '../../registry/vui/ui/avatar'
 import { Button } from '../../registry/vui/ui/button'
+import { SegmentBar } from '../../registry/vui/ui/segment-bar'
 import { Divider } from '../../registry/vui/ui/divider'
 import { Seal } from '../../registry/vui/ui/seal'
 import { Tag } from '../../registry/vui/ui/tag'
@@ -54,7 +56,7 @@ import type { Ward } from '../../registry/vui/lib/vn-address'
 import { Command, CommandTrigger } from '../../registry/vui/ui/command'
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from '../../registry/vui/ui/collapsible'
 import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuTrigger } from '../../registry/vui/ui/context-menu'
-import { Drawer, DrawerContent, DrawerTitle, DrawerTrigger } from '../../registry/vui/ui/drawer'
+import { Drawer, DrawerActions, DrawerContent, DrawerTitle, DrawerTrigger } from '../../registry/vui/ui/drawer'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '../../registry/vui/ui/dropdown-menu'
 import { Pagination } from '../../registry/vui/ui/pagination'
 import { Popover, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from '../../registry/vui/ui/popover'
@@ -2182,4 +2184,137 @@ test('Stat with href: the label is the link of the whole tile, also through a ro
   expect(links.map((link) => [link.textContent, link.getAttribute('href')])).toEqual([['To review', '/review'], ['Orders', '/orders']])
   expect(links[1]!.hasAttribute('data-router')).toBe(true)
   expect(host.querySelector('.vui-stat')!.getAttribute('data-tone')).toBe('danger')
+})
+
+test('toast: onClose says whether the action was pressed, once', async () => {
+  await mount(<Toaster />)
+  const closed: string[] = []
+  const show = (title: string, duration?: number) =>
+    act(async () => void toast({ title, duration, action: { label: 'Undo', altText: 'or press Z', onClick: () => closed.push('undo') }, onClose: (how) => closed.push(`${title}: ${how}`) }))
+  await show('first')
+  await click(await until(() => $('.vui-toast-action'), 'the action'))
+  await until(() => !$('.vui-toast'), 'it to close')
+  await show('second')
+  await click(await until(() => $('.vui-toast-close'), 'the close button'))
+  await until(() => !$('.vui-toast'), 'it to close')
+  await show('third', 1)
+  await until(() => closed.length === 4, 'its time to be up')
+  expect(closed).toEqual(['undo', 'first: action', 'second: closed', 'third: closed'])
+})
+
+test('toast: an error on screen is not hidden from screen readers while its buttons take focus', async () => {
+  await mount(<Toaster />)
+  await act(async () => void toast.error('Not saved', { duration: Infinity }))
+  const shown = await until(() => $('.vui-toast'), 'the toast')
+  expect(shown.closest('[aria-hidden="true"]')).toBeNull()
+  expect($('.vui-toast-close')!.hasAttribute('aria-hidden')).toBe(false)
+  expect($('[role="alert"]')!.textContent).toContain('Not saved')
+  await click($('.vui-toast-close')!)
+  await until(() => !$('.vui-toast'), 'it to close')
+})
+
+test('Combobox: Esc on a closed list keeps the chosen item, and focus selects its name', async () => {
+  const provinces = [{ value: 'HN', label: 'Hà Nội' }, { value: 'HUE', label: 'Huế' }]
+  const host = await mount(<Combobox label='Quê quán' items={provinces} defaultValue={provinces[0]} />)
+  const input = host.querySelector('input')!
+  await focus(input)
+  expect([input.selectionStart, input.selectionEnd]).toEqual([0, 'Hà Nội'.length])
+  await press('Escape')
+  expect(input.value).toBe('Hà Nội')
+  // Esc still closes an open list
+  await click(host.querySelector('.vui-combobox-trigger')!)
+  await until(() => $('[role="option"]'), 'the list')
+  await focus(input)
+  await press('Escape')
+  await until(() => !$('[role="option"]'), 'the list to close')
+})
+
+test('Command: on a Mac Ctrl+K opens it too, but not from a text field', async () => {
+  const own = Object.getOwnPropertyDescriptor(navigator, 'platform')
+  Object.defineProperty(navigator, 'platform', { configurable: true, get: () => 'MacIntel' })
+  try {
+    const host = await mount(<><input id='note' /><Command items={commands} /></>)
+    const send = (target: EventTarget, init: KeyboardEventInit) => act(async () => void target.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', bubbles: true, cancelable: true, ...init })))
+    await send(host.querySelector('#note')!, { ctrlKey: true })
+    expect($('[role="dialog"]')).toBeNull()
+    await send(document.body, { ctrlKey: true })
+    await until(() => $('[role="dialog"]'), 'the palette')
+  } finally {
+    if (own) Object.defineProperty(navigator, 'platform', own)
+    else delete (navigator as { platform?: string }).platform
+  }
+})
+
+test('TableSortHeader: figures start from the largest, and a third press takes the order off', async () => {
+  const told: TableSort[] = []
+  function Sorted() {
+    const [sort, setSort] = useState<TableSort>(null)
+    return (
+      <Table label='Costs' sort={sort} onSortChange={(next) => (told.push(next), setSort(next))}>
+        <thead><tr><TableSortHeader column='cost' first='descending' clearable>Cost</TableSortHeader></tr></thead>
+      </Table>
+    )
+  }
+  const host = await mount(<Sorted />)
+  for (let i = 0; i < 4; i++) await click(host.querySelector('th button')!)
+  expect(told.map((one) => one?.direction ?? null)).toEqual(['descending', 'ascending', null, 'descending'])
+})
+
+test('Input: countBy measures the text its own way; action stands beside the box', async () => {
+  const bytes = (text: string) => new TextEncoder().encode(text).length
+  const host = await mount(<Input label='Name' maxCount={5} countBy={bytes} defaultValue='Huế' action={<Button>Check</Button>} />)
+  const count = () => host.querySelector('.vui-field-count')!
+  expect(count().textContent).toBe('5 / 5')
+  await type(host.querySelector('input')!, 'Huế1')
+  expect(count().textContent).toBe('6 / 5')
+  expect(count().hasAttribute('data-over')).toBe(true)
+  expect(host.querySelector('.vui-input-row > input + button')!.textContent).toBe('Check')
+})
+
+test('Avatar with an icon keeps its name; Button pressed says so; Stat can say that less is better', async () => {
+  const host = await mount(
+    <>
+      <Avatar name='Review team' icon='🐢' />
+      <Button pressed>Only mine</Button>
+      <Button pressed={false}>Only open</Button>
+      <Button>Plain</Button>
+      <Stat label='Errors' value={3} trend='down' goodTrend='down' />
+    </>
+  )
+  const avatar = host.querySelector('.vui-avatar')!
+  expect([avatar.textContent, avatar.getAttribute('aria-label')]).toEqual(['🐢', 'Review team'])
+  expect([...host.querySelectorAll('button')].map((el) => el.getAttribute('aria-pressed'))).toEqual(['true', 'false', null])
+  expect(host.querySelector('.vui-stat-trend')!.getAttribute('data-good')).toBe('down')
+})
+
+test('SegmentBar: the list says every part, the bar leaves out the empty ones', async () => {
+  const host = await mount(<SegmentBar label='Tasks' hideLegend segments={[{ name: 'Done', value: 3, tone: 'success' }, { name: 'Blocked', value: 0, tone: 'danger' }, { name: 'To do', value: 1 }]} />)
+  const list = host.querySelector('ul')!
+  expect([...list.children].map((el) => el.textContent)).toEqual(['Done 3', 'Blocked 0', 'To do 1'])
+  expect(referenced(list, 'aria-labelledby')).toEqual(['Tasks'])
+  expect(host.querySelectorAll('.vui-segment-bar-part')).toHaveLength(2)
+})
+
+test('DrawerActions: toasts get room above the buttons while the drawer is open', async () => {
+  const room = () => document.documentElement.style.getPropertyValue('--vui-toaster-inset')
+  const box = HTMLElement.prototype.getBoundingClientRect
+  HTMLElement.prototype.getBoundingClientRect = function (this: HTMLElement) {
+    return this.className === 'vui-drawer-actions' ? new DOMRect(0, window.innerHeight - 70, 400, 70) : box.call(this)
+  }
+  try {
+    await mount(
+      <Drawer defaultOpen>
+        <DrawerContent>
+          <DrawerTitle>Order</DrawerTitle>
+          <DrawerActions><Button>Save</Button></DrawerActions>
+        </DrawerContent>
+      </Drawer>
+    )
+    await act(async () => void window.dispatchEvent(new Event('resize')))
+    expect(room()).toBe('70px')
+    await cleanup()
+    expect(room()).toBe('')
+  } finally {
+    HTMLElement.prototype.getBoundingClientRect = box
+  }
 })

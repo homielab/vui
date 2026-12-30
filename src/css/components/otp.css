@@ -85,6 +85,12 @@
   .vui-otp[data-size='sm'] > .vui-otp-input {
     font-size: var(--vui-font-size-body);
   }
+  /* Touch screens: iOS zooms into a field whose text is under 16px */
+  @media (pointer: coarse) {
+    .vui-otp[data-size='sm'] > .vui-otp-input {
+      font-size: 1rem;
+    }
+  }
 
   @media (forced-colors: active) {
     .vui-otp:has(> .vui-otp-input:focus-visible) > .vui-otp-cells > * {

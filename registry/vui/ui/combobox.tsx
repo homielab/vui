@@ -102,6 +102,12 @@ export function Combobox<Multiple extends boolean | undefined = false>({
       id={inputId}
       className={cx('vui-combobox-input', className)}
       placeholder={placeholder}
+      onKeyDown={(event) => {
+        // With the list closed, Esc is for the dialog around it, not for the chosen item
+        if (event.key === 'Escape' && event.currentTarget.getAttribute('aria-expanded') !== 'true') event.preventBaseUIHandler()
+      }}
+      // Typing replaces the chosen item instead of adding to its name
+      onFocus={multiple ? undefined : (event) => event.currentTarget.select()}
       aria-invalid={error ? true : undefined}
       aria-describedby={cx(describedBy, noteId) || undefined}
     />

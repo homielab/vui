@@ -97,6 +97,13 @@
   .vui-btn:where([data-variant='danger']):active {
     background: var(--vui-color-danger-soft);
   }
+  /* On: aria-pressed="true", for a button that stays on until pressed again */
+  .vui-btn:where([aria-pressed='true'], [aria-pressed='true']:hover, [aria-pressed='true']:active) {
+    --vui-btn-beam: 0 0 transparent;
+    background: var(--vui-color-primary-soft);
+    border-color: var(--vui-color-primary-default);
+    color: var(--vui-color-primary-default);
+  }
   /* Icon-only: data-icon, square; give it an aria-label */
   .vui-btn:where([data-icon]) {
     inline-size: var(--vui-size-control-md);
@@ -151,6 +158,12 @@
   @media (forced-colors: active) {
     .vui-btn:focus-visible {
       outline-color: Highlight;
+    }
+    .vui-btn[aria-pressed='true'] {
+      forced-color-adjust: none;
+      border-color: Highlight;
+      background: Highlight;
+      color: HighlightText;
     }
     .vui-btn[aria-disabled='true'] {
       border-color: GrayText;

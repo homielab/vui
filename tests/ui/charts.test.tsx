@@ -148,3 +148,43 @@ test('labels break between words and keep every word; đồng is short on the ax
   expect(value(12_500_000)).toBe(tien(12_500_000))
   expect(tick(12_500_000).length).toBeLessThan(value(12_500_000).length)
 })
+
+for (const orientation of ['vertical', 'horizontal'] as const) {
+  test(`BarChart stacked, ${orientation}: parts add up from the zero line, and the table has the total`, async () => {
+    const stack = [
+      { name: 'A', values: [10, 30, null] },
+      { name: 'B', values: [20, -10, null] },
+      { name: 'C', values: [0.1, 0, 0.2] }
+    ]
+    const host = await mount(<BarChart title='Chi phí' orientation={orientation} stacked showValues labels={labels} series={stack} />)
+    drawn(host)
+    expect(cells(host)).toEqual([
+      [chartText.vi.heading, 'A', 'B', 'C', chartText.vi.total],
+      ['Quý một', '10', '20', '0,1', '30,1'],
+      ['Quý hai', '30', '-10', '0', '20'],
+      ['Quý ba', '–', '–', '0,2', '0,2']
+    ])
+    expect([...host.querySelectorAll('.vui-chart-value')].map((el) => el.textContent)).toEqual(['30,1', '20', '0,2'])
+    const [start, length] = orientation === 'vertical' ? ['y', 'height'] : ['x', 'width']
+    const bars = (i: number) =>
+      [...host.querySelectorAll('.vui-chart-hit')[i]!.querySelectorAll('.vui-chart-bar')].map((el) => {
+        const at = Number(el.getAttribute(start))
+        return [at, at + Number(el.getAttribute(length))] as const
+      })
+    // One label: no part covers another, and twice the value is about twice as long
+    const [a, b] = bars(0)
+    expect(orientation === 'vertical' ? b![1] <= a![0] : a![1] <= b![0]).toBe(true)
+    expect((b![1] - b![0]) / (a![1] - a![0])).toBeCloseTo(2, 0)
+    // A value under zero goes to the other side of the line
+    const [up, down] = bars(1)
+    expect(orientation === 'vertical' ? up![1] <= down![0] + 0.2 : down![1] <= up![0] + 0.2).toBe(true)
+  })
+}
+
+test('BarChart stacked: one series, and none, draw as without it', async () => {
+  const one = await mount(<BarChart title='A' stacked labels={labels} series={[{ name: 'A', values: [1, 2, 3] }]} />)
+  expect(cells(one)[0]).toEqual([chartText.vi.heading, 'A'])
+  await cleanup()
+  const none = await mount(<BarChart title='A' stacked labels={labels} series={[{ name: 'A', values: [null] }, { name: 'B', values: [] }]} />)
+  expect(none.textContent).toContain(chartText.vi.empty)
+})

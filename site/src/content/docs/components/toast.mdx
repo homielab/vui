@@ -46,6 +46,7 @@ toast({
 - `duration` đổi thời gian hiện của từng toast (mili giây), `limit` đổi số toast hiện cùng lúc (mặc định 3).
 - **Viết ngắn**: `toast.success('Đã lưu')`, `toast.error('Chưa lưu được', { description })`, `toast.info('Đang đồng bộ')`.
 - `id`: toast cùng `id` thay cho cái đang hiện, nên một tin không hiện hai lần. `duration: Infinity` giữ toast tới khi người dùng đóng.
+- `onClose(how)`: gọi khi toast đóng, `how` là `'action'` nếu người dùng bấm nút của toast, còn lại là `'closed'`. Dùng cho Hoàn tác: làm thật khi nhận `'closed'`. Rời trang thì không gọi, nên việc không được phép mất thì gửi ngay rồi cho hoàn tác bằng một request khác.
 - **Thanh dính đáy trang**: đặt `--vui-toaster-inset` trên `:root` bằng chiều cao của thanh để toast nằm phía trên.
 - `dir`: hướng vuốt, mặc định theo `<html dir>`.
 - `closeLabel`, `label`: tên nút đóng và tên vùng, mặc định tiếng Việt, tiếng Anh trong [`VuiProvider`](/react/#ngôn-ngữ).

@@ -16,6 +16,8 @@ type ButtonBase = Omit<ComponentProps<'button'>, 'children'> & {
    * `aria-disabled` alone also ignores clicks and keeps the button focusable.
    */
   loading?: boolean
+  /** A button that stays on until pressed again (aria-pressed): bold, mute, "only mine". Its words stay the same in both states. */
+  pressed?: boolean
 }
 
 /** Icon-only buttons must have an aria-label. */
@@ -27,6 +29,7 @@ export function Button({
   size = 'md',
   icon,
   loading = false,
+  pressed,
   className,
   children,
   type = 'button',
@@ -41,6 +44,7 @@ export function Button({
       type={type}
       {...buttonProps({ variant, size, iconOnly })}
       className={cx('vui-btn', className)}
+      aria-pressed={pressed}
       {...props}
       aria-disabled={off || ariaDisabled}
       aria-busy={loading || undefined}

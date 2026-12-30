@@ -55,6 +55,7 @@ import { Textarea } from '@/components/ui/textarea'
 
 - **Bộ đếm**: `showCount` cần `maxLength`, chạy với cả `value` lẫn `defaultValue`. Đây là client component.
 - **`maxCount={500}`**: đếm mà không chặn gõ, dùng thay `showCount` và `maxLength` khi form tự kiểm tra độ dài. Vượt giới hạn thì số đếm đổi màu.
+- **`countBy`**: cách đo riêng cho `maxCount`, khi giới hạn tính bằng byte: `countBy={(text) => new TextEncoder().encode(text).length}`. `Input` cũng có.
 - **`remainingLabel={(n) => …}`**: đổi câu báo cho trình đọc màn hình (`n` âm khi vượt giới hạn). Mặc định tiếng Việt, tiếng Anh trong [`VuiProvider`](/react/#ngôn-ngữ).
 
 Cài: `npx shadcn add @vui/textarea`. Xem [React](/react/).

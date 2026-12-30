@@ -19,6 +19,19 @@
     padding-inline: var(--vui-space-4);
     font-size: var(--vui-font-size-body-lg);
   }
+  /* A button beside the box: <div class="vui-input-row"><input class="vui-input"><button class="vui-btn">…</button></div> */
+  .vui-input-row {
+    display: flex;
+    align-items: center;
+    gap: var(--vui-space-2);
+  }
+  .vui-input-row > .vui-input {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+  .vui-input-row > .vui-btn {
+    flex: none;
+  }
   .vui-input::placeholder {
     color: var(--vui-color-text-muted);
   }

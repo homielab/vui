@@ -12,8 +12,8 @@ export interface SelectProps extends Omit<ComponentProps<'select'>, 'size'> {
   error?: ReactNode
   /** Shown while nothing is chosen, and not in the list, e.g. "Chọn tỉnh". */
   placeholder?: string
-  /** lg: 48px tall, for touch screens and sign-in pages. */
-  size?: 'md' | 'lg'
+  /** sm: 32px tall, beside small buttons. lg: 48px tall, for touch screens and sign-in pages. */
+  size?: 'sm' | 'md' | 'lg'
   /** Classes for the wrapper; className goes on the <select>. */
   fieldClassName?: string
 }
@@ -61,7 +61,7 @@ export function Select({
         <select
           id={selectId}
           className={cx('vui-select', className)}
-          data-size={size === 'lg' ? 'lg' : undefined}
+          data-size={size === 'md' ? undefined : size}
           required={required}
           value={value}
           defaultValue={value === undefined ? initial : undefined}

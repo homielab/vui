@@ -34,6 +34,8 @@ export interface StatProps extends Omit<ComponentProps<'div'>, 'title'> {
   /** A line under the value; it follows the trend when there is one. */
   description?: ReactNode
   trend?: StatTrend
+  /** Which way is good news, for the colour of the trend. 'down': costs, errors, waiting time. Default 'up'. */
+  goodTrend?: 'up' | 'down'
   /** How much it changed, read after the trend word: '8%' → "Tăng 8%". */
   change?: ReactNode
   /** The word for the trend; defaults to "Tăng", "Giảm", "Không đổi" ("Up", "Down", "No change" in English). */
@@ -54,6 +56,7 @@ export function Stat({
   value,
   description,
   trend,
+  goodTrend = 'up',
   change,
   trendText,
   icon,
@@ -80,7 +83,7 @@ export function Stat({
       {(trend || description) && (
         <dd className='vui-stat-desc'>
           {trend && (
-            <span className='vui-stat-trend' data-trend={trend}>
+            <span className='vui-stat-trend' data-trend={trend} data-good={goodTrend === 'down' ? 'down' : undefined}>
               {trendText ?? words[trend]}
               {change != null && <> {change}</>}
             </span>

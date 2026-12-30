@@ -38,6 +38,8 @@ import PropsTable from '../../../components/PropsTable.astro'
 - **Chỉ đọc và tắt**: ô `readonly` vẫn focus và sao chép được; ô `disabled` có viền đứt nét và không focus được.
 - **Đoạn dài**: dùng `textarea.vui-input`.
 - **Đếm ký tự**: React `maxCount={60}` đếm mà không chặn gõ; `maxLength` với `showCount` thì chặn. Xem [Textarea](/components/textarea/).
+- **Nút cạnh ô** ("Kiểm tra", "Sao chép"): React `action={<Button variant='secondary'>…</Button>}`; HTML bọc ô và nút trong `.vui-input-row`.
+- **Màn hình cảm ứng**: chữ trong ô tối thiểu 16px, vì nhỏ hơn thì iPhone tự phóng to trang khi chạm vào ô.
 
 ## React
 

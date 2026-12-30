@@ -53,6 +53,7 @@ import { buttonProps } from '@/lib/vui'
 <Button variant='danger' size='sm'>Xoá thành viên</Button>
 <Button variant='secondary' icon={<Plus />} aria-label='Thêm' />
 <Button loading>Đang lưu</Button>
+<Button variant='secondary' pressed={mine} onClick={() => setMine(!mine)}>Của tôi</Button>
 <Link href='/gia-pha' {...buttonProps({ variant: 'quiet' })}>Xem gia phả</Link>
 ```
 

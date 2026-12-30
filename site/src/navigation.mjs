@@ -7,7 +7,7 @@ const COMPONENT_GROUPS = [
   [['Form', 'Forms'], ['input', 'number-field', 'currency-input', 'id-input', 'textarea', 'select', 'combobox', 'address-select', 'checkbox', 'radio-group', 'switch', 'slider', 'fieldset', 'join', 'toggle-group', 'otp', 'file-input', 'rating', 'calendar', 'date-picker']],
   [['Phản hồi', 'Feedback'], ['alert', 'toast', 'progress', 'radial-progress', 'spinner', 'skeleton', 'status', 'indicator', 'countdown', 'empty-state']],
   [['Lớp phủ', 'Overlays'], ['dialog', 'drawer', 'popover', 'tooltip', 'dropdown-menu', 'context-menu', 'command', 'preview-card']],
-  [['Điều hướng và dữ liệu', 'Navigation and data'], ['navbar', 'megamenu', 'nav-menu', 'menubar', 'dock', 'fab', 'link', 'skip-link', 'tabs', 'accordion', 'collapsible', 'steps', 'breadcrumb', 'pagination', 'table', 'tree', 'stat', 'bar-chart', 'line-chart', 'donut-chart', 'sparkline', 'vietqr', 'list', 'timeline', 'chat-bubble', 'carousel', 'diff', 'hover-gallery']],
+  [['Điều hướng và dữ liệu', 'Navigation and data'], ['navbar', 'megamenu', 'nav-menu', 'menubar', 'dock', 'fab', 'link', 'skip-link', 'tabs', 'accordion', 'collapsible', 'steps', 'breadcrumb', 'pagination', 'table', 'tree', 'stat', 'segment-bar', 'bar-chart', 'line-chart', 'donut-chart', 'sparkline', 'vietqr', 'list', 'timeline', 'chat-bubble', 'carousel', 'diff', 'hover-gallery']],
   [['Bản sắc', 'Signature'], ['seal', 'merit-card', 'lich-bloc', 'li-xi', 'cau-doi', 'lotus', 'zodiac', 'hoa-giap', 'vn-icon', 'aura', 'motif', 'mask', 'vn-flag']]
 ]
 
@@ -139,7 +139,7 @@ export const RELATED = {
   'radial-progress': ['progress', 'stat', 'countdown'],
   spinner: ['skeleton', 'progress', 'button'],
   skeleton: ['spinner', 'card', 'list'],
-  status: ['indicator', 'tag', 'badge'],
+  status: ['indicator', 'segment-bar', 'tag'],
   indicator: ['badge', 'status', 'avatar'],
   countdown: ['radial-progress', 'calendar', 'stat'],
   'empty-state': ['alert', 'skeleton', 'list'],
@@ -168,6 +168,7 @@ export const RELATED = {
   table: ['pagination', 'list', 'diff'],
   tree: ['nav-menu', 'collapsible', 'list'],
   stat: ['card', 'sparkline', 'table'],
+  'segment-bar': ['status', 'bar-chart', 'progress'],
   'bar-chart': ['line-chart', 'donut-chart', 'table'],
   'line-chart': ['bar-chart', 'sparkline', 'stat'],
   'donut-chart': ['bar-chart', 'radial-progress', 'stat'],

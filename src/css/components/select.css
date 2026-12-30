@@ -41,6 +41,12 @@
     appearance: none;
     padding-inline-end: calc(var(--vui-space-3) + 20px);
   }
+  /* Small: data-size="sm" on the select, beside small buttons */
+  .vui-select[data-size='sm'] {
+    min-block-size: var(--vui-size-control-sm);
+    border-radius: var(--vui-radius-sm);
+    font-size: var(--vui-font-size-small);
+  }
   /* Large: data-size="lg" on the select; the chevron moves in with the padding */
   .vui-select[data-size='lg'] {
     min-block-size: var(--vui-size-control-lg);

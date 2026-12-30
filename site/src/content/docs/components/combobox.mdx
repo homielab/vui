@@ -100,7 +100,7 @@ const tinhThanh = [
 <Combobox label='Nơi ở hiện nay' items={ketQua} loading={dangTai} onInputValueChange={timTinh} error={loi} />
 ```
 
-- **Bàn phím**: ↓ ↑ đi trong danh sách, Enter chọn, Esc đóng. Chỉ chọn được mục có trong danh sách.
+- **Bàn phím**: ↓ ↑ đi trong danh sách, Enter chọn, Esc đóng danh sách. Focus vào ô thì tên đang chọn được bôi sẵn, gõ là thay. Chỉ chọn được mục có trong danh sách.
 - **Lọc**: bỏ qua hoa thường và dấu tiếng Việt: "ha noi" ra "Hà Nội", "da" ra "Đà Nẵng". Tự lọc bằng `filter={(item, query) => …}`; hàm bỏ dấu `foldVietnamese` được xuất kèm (chính là `khongDau` trong [`vi.ts`](/vietnamese-text/#tìm-kiếm-sắp-xếp-ngày-và-số)).
 - `items`: mảng `{ value, label, disabled? }`. Form nhận `value` của mục đã chọn.
 - `value` / `defaultValue` / `onValueChange`: một mục (hoặc `null`), hay một mảng khi có `multiple`.

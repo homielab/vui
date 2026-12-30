@@ -1,8 +1,12 @@
 /* @requires _chart */
   /* Bar chart: amounts side by side from a zero line. The markup is a .vui-chart figure around one
-     SVG; in a group each bar carries the shape of its series past its end, as in the legend. */
+     SVG; in a group each bar carries the shape of its series past its end, as in the legend; in a
+     stack each part carries it inside (data-inside), where there is room. */
   .vui-chart-bar {
     fill: var(--vui-chart-color);
+  }
+  [data-inside] > .vui-chart-symbol {
+    fill: var(--vui-color-bg-raised);
   }
   .vui-chart-value {
     fill: var(--vui-color-text-default);
@@ -20,6 +24,9 @@
   @media (forced-colors: active) {
     .vui-chart-bar {
       fill: CanvasText;
+    }
+    [data-inside] > .vui-chart-symbol {
+      fill: Canvas;
     }
     .vui-chart-hit:hover > .vui-chart-band {
       fill: transparent;

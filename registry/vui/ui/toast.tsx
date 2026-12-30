@@ -17,16 +17,24 @@ export interface ToastOptions {
   action?: { label: string; altText: string; onClick: () => void }
   /** Milliseconds; default 5000. Toasts with an action stay 10000. Infinity: until the user closes it. */
   duration?: number
+  /**
+   * Once it is on its way out: 'action' when its action was pressed, 'closed' for the rest (time is up,
+   * the close button, a swipe). For Undo: do the thing on 'closed'. Leaving the page does not call it.
+   */
+  onClose?: (how: 'action' | 'closed') => void
 }
 
 type ToastData = Pick<ToastOptions, 'tone' | 'action'>
+
+/** Toasts whose action was pressed, until they are gone. */
+const acted = new Set<string>()
 
 // One manager for the page, so toast() can be called from anywhere in the browser.
 // Only the browser adds toasts, so nothing is shared between server requests.
 const manager = Toast.createToastManager<ToastData>()
 
-function show({ id: own, title, description, tone, action, duration = action ? 10000 : 5000 }: ToastOptions) {
-  const id = manager.add({
+function show({ id: own, title, description, tone, action, duration = action ? 10000 : 5000, onClose }: ToastOptions) {
+  const id: string = manager.add({
     id: own,
     title,
     description,
@@ -34,7 +42,8 @@ function show({ id: own, title, description, tone, action, duration = action ? 1
     timeout: Number.isFinite(duration) ? duration : 0,
     // Errors are read out at once; the rest wait for the screen reader to finish
     priority: tone === 'danger' ? 'high' : 'low',
-    data: { tone, action }
+    data: { tone, action },
+    onClose: () => onClose?.(acted.delete(id) ? 'action' : 'closed')
   })
   return () => manager.close(id)
 }
@@ -101,6 +110,9 @@ function Toasts({ closeLabel, swipe }: { closeLabel: string; swipe: 'left' | 'ri
         data-tone={t.data?.tone ?? 'info'}
         className='vui-toast'
         aria-describedby={describedBy}
+        // Base UI hides an error from screen readers until focus is in the region, buttons included.
+        // Its words are read out from a copy; the toast itself stays reachable.
+        aria-hidden={undefined}
       >
         <Toast.Title className='vui-toast-title' />
         {textId && <Toast.Description id={textId} className='vui-toast-text' />}
@@ -109,6 +121,7 @@ function Toasts({ closeLabel, swipe }: { closeLabel: string; swipe: 'left' | 'ri
             <Toast.Action
               className='vui-btn vui-toast-action' data-variant='secondary' data-size='sm'
               onClick={() => {
+                acted.add(t.id)
                 t.data?.action?.onClick()
                 manager.close(t.id)
               }}
@@ -120,7 +133,7 @@ function Toasts({ closeLabel, swipe }: { closeLabel: string; swipe: 'left' | 'ri
             </span>
           </>
         )}
-        <Toast.Close className='vui-btn vui-toast-close' data-variant='quiet' data-size='sm' data-icon aria-label={closeLabel}>
+        <Toast.Close className='vui-btn vui-toast-close' data-variant='quiet' data-size='sm' data-icon aria-label={closeLabel} aria-hidden={undefined}>
           <svg width='14' height='14' viewBox='0 0 16 16' aria-hidden='true'>
             <path d='M4 4l8 8M12 4l-8 8' stroke='currentColor' strokeWidth='1.8' strokeLinecap='round' />
           </svg>

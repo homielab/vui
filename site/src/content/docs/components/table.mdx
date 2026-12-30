@@ -208,6 +208,7 @@ const rows = sortBy(guests, sort) // bạn tự sắp
 ```
 
 - **Sắp xếp**: `sort` + `onSortChange` (`{ column, direction }` hoặc `null`) và `TableSortHeader column="..."`. Bấm lần đầu sắp tăng dần, lần nữa giảm dần. Bảng không tự sắp dữ liệu.
+  `first='descending'` cho cột số, để lần bấm đầu đưa số lớn lên trên; `clearable` để lần bấm thứ ba bỏ sắp xếp (`null`).
 - **Chọn dòng**: `selected` + `onSelectedChange` (mảng id), `rowIds` là id các dòng đang hiện. Đặt `TableSelectAll` ở đầu bảng, `TableRow rowId` và `TableSelectCell label` ở mỗi dòng.
 - **Dính**: `sticky="header" | "column" | "both"`, `maxHeight` (mặc định 24rem).
 - **Đang tải**: `loading` báo cho trình đọc màn hình; bạn tự hiện `TableLoadingRows columns={n}`.

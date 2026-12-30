@@ -1,0 +1,54 @@
+---
+title: "Segment bar"
+description: "Một thanh chia phần theo trạng thái: bao nhiêu việc xong, đang làm, còn chờ; tên và số ghi ngay bên dưới."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Segment bar cho thấy một tổng đang chia ra các trạng thái thế nào: việc xong, đang làm, còn chờ. Tên và số đứng dưới thanh, nên không cần phân biệt màu vẫn đọc được.
+
+<Preview stack code={`<div class="vui-segment-bar" style="inline-size: 100%; max-inline-size: 28rem">
+  <div class="vui-segment-bar-label" id="viec">Việc sửa đình</div>
+  <div class="vui-segment-bar-track" aria-hidden="true">
+    <span class="vui-segment-bar-part" data-tone="success" style="flex-grow: 12"></span>
+    <span class="vui-segment-bar-part" data-tone="info" style="flex-grow: 5"></span>
+    <span class="vui-segment-bar-part" data-tone="accent" style="flex-grow: 2"></span>
+    <span class="vui-segment-bar-part" style="flex-grow: 6"></span>
+  </div>
+  <ul class="vui-segment-bar-legend" aria-labelledby="viec">
+    <li data-tone="success">Đã xong <strong>12</strong></li>
+    <li data-tone="info">Đang làm <strong>5</strong></li>
+    <li data-tone="accent">Chờ gỗ <strong>2</strong></li>
+    <li>Chưa làm <strong>6</strong></li>
+  </ul>
+</div>`} />
+
+## Hướng dẫn
+
+- **Thứ tự**: theo quy trình (xong, đang làm, chờ), và giữ nguyên ở mọi thanh trên trang.
+- **Màu** (`data-tone`): như [Status](/components/status/), thêm `primary`. Không đặt là trung tính.
+- **Số phần**: tối đa năm. Phần bằng 0 không vẽ nhưng vẫn có trong danh sách.
+- **Đã ghi số ở chỗ khác**, như một thẻ có sẵn các con số: ẩn danh sách bằng `vui-sr-only`, đừng bỏ hẳn.
+- **Khi nào dùng thứ khác**: một việc chạy tới 100% thì dùng [Progress](/components/progress/); so nhiều mục thì dùng [Bar chart](/components/bar-chart/) với `stacked`; các phần không phải trạng thái thì dùng [Donut chart](/components/donut-chart/).
+
+## React
+
+```tsx
+import { SegmentBar } from '@/components/ui/segment-bar'
+
+<SegmentBar
+  label='Việc sửa đình'
+  segments={[
+    { name: 'Đã xong', value: 12, tone: 'success' },
+    { name: 'Đang làm', value: 5, tone: 'info' },
+    { name: 'Chưa làm', value: 6 }
+  ]}
+/>
+```
+
+- `format`: cách viết số. `hideLegend`, `hideLabel`: chỉ để lại cho trình đọc màn hình.
+
+Cài: `npx shadcn add @vui/segment-bar`. Xem [React](/react/).
+
+<PropsTable name="segment-bar" />

@@ -1,0 +1,85 @@
+/* Segment bar: one bar in parts by state. The list under it says the same in words and numbers.
+     <div class="vui-segment-bar">
+       <div class="vui-segment-bar-label">Việc sửa đình</div>
+       <div class="vui-segment-bar-track" aria-hidden="true">
+         <span class="vui-segment-bar-part" data-tone="success" style="flex-grow: 12"></span>
+         <span class="vui-segment-bar-part" style="flex-grow: 5"></span>
+       </div>
+       <ul class="vui-segment-bar-legend"><li data-tone="success">Đã xong <strong>12</strong></li><li>Chưa làm <strong>5</strong></li></ul>
+     </div>
+     data-tone as in Status, and primary. */
+.vui-segment-bar {
+  display: grid;
+  gap: var(--vui-space-2);
+  min-inline-size: 0;
+}
+.vui-segment-bar-label {
+  font-size: var(--vui-font-size-small);
+  font-weight: var(--vui-font-weight-semibold);
+}
+.vui-segment-bar :where([data-tone='primary']) {
+  --vui-segment: var(--vui-color-primary-default);
+}
+.vui-segment-bar :where([data-tone='info']) {
+  --vui-segment: var(--vui-color-info-default);
+}
+.vui-segment-bar :where([data-tone='success']) {
+  --vui-segment: var(--vui-color-success-default);
+}
+.vui-segment-bar :where([data-tone='accent']) {
+  --vui-segment: var(--vui-color-accent-default);
+}
+.vui-segment-bar :where([data-tone='danger']) {
+  --vui-segment: var(--vui-color-danger-default);
+}
+.vui-segment-bar-track {
+  display: flex;
+  gap: 2px;
+  block-size: 10px;
+  overflow: hidden;
+  border-radius: var(--vui-radius-sm);
+  background: var(--vui-color-bg-fill);
+}
+/* A small part stays visible beside large ones */
+.vui-segment-bar-part {
+  flex: 0 1 0%;
+  min-inline-size: 4px;
+  background: var(--vui-segment, var(--vui-color-border-strong));
+}
+/* The gap between parts is the ground of the page, not of the track */
+.vui-segment-bar-track:has(> .vui-segment-bar-part) {
+  background: none;
+}
+.vui-segment-bar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--vui-space-1) var(--vui-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--vui-font-size-small);
+}
+.vui-segment-bar-legend > li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--vui-space-1);
+  margin: 0;
+}
+.vui-segment-bar-legend > li::before {
+  content: '';
+  flex: none;
+  inline-size: 10px;
+  block-size: 10px;
+  margin-inline-end: var(--vui-space-1);
+  border-radius: var(--vui-radius-xs);
+  background: var(--vui-segment, var(--vui-color-border-strong));
+}
+
+/* One system colour for all: the gaps part them, the list names them in the same order */
+@media (forced-colors: active) {
+  .vui-segment-bar-part,
+  .vui-segment-bar-legend > li::before {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}

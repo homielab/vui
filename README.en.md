@@ -21,7 +21,7 @@ For plain CSS, Tailwind CSS, React and native apps.
 
 ## Highlights
 
-- **95 components**, from buttons, forms, tables and charts to the lunar calendar, VietQR, Vietnamese addresses and amounts in words.
+- **96 components**, from buttons, forms, tables and charts to the lunar calendar, VietQR, Vietnamese addresses and amounts in words.
 - **Two themes**: [Mái đình and Đầm sen](https://vui.homielab.com/en/themes/); import the one you want.
 - **Light and dark** in every theme, switched with one `data-theme` attribute.
 - **Accessible**: every text and background pair meets WCAG 2.2 AA in both themes, checked by automated tests.

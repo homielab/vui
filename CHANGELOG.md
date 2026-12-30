@@ -4,6 +4,33 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
+### Added
+
+- `BarChart`: `stacked` puts the series of a label on top of each other, with the total in the data table and at the end of the bar.
+- `SegmentBar`: one bar in parts by state, with the names and numbers under it.
+- `@homielab/vui-admin`, for lists: `sortFirst`, `hint` and `hideBelow: 'xl'` on a column; `selectable` and `clearableSort` on `DataTable`; `cursorPages` can give the `total`.
+- `useLive`: `refreshing`, `keepPrevious`, and `refresh()` returns a promise.
+- `accessProxy`: `forwardHeaders`, the only headers of the browser to pass on.
+- `RecordSheet` and `DrawerContent`: `size='lg'`. A menu item can have a `contextMenu`.
+- `toast`: `onClose` says whether the action was pressed, for Undo.
+- `Button`: `pressed`. `Avatar`: `icon`. `Select`: `size='sm'`. `Input`: `action`, a button beside the box. `Input` and `Textarea`: `countBy`, for limits in bytes. `Stat`: `goodTrend='down'`, when less is better. `TableSortHeader`: `first`, `clearable` and `after`.
+- `keepToastsAbove` in `@homielab/vui-react/vui`: a ref for a bar at the bottom of the window.
+
+### Changed
+
+- Text fields are at least 16px on touch screens, so an iPhone no longer zooms the page into them.
+- Buttons with `aria-pressed="true"` look pressed.
+- `Avatar` is centred on its line (`vertical-align: middle`).
+- An adapter of your own for `useDataTable` that gives both `total` and `next`: `next` now decides whether there is another page.
+
+### Fixed
+
+- `Combobox`: Esc on a closed list no longer empties the field, and focus selects the name of the chosen item, so typing replaces it.
+- Toasts stay clear of the buttons of a `Drawer`. The buttons of an error toast can be reached by screen readers.
+- `Command`: Ctrl+K also opens it on a Mac, outside text fields.
+- `Page`: a short button stays beside the title on phones.
+- `useConfirm`: the description may hold lists and paragraphs.
+
 ## 0.17.1 - 2026-12-30
 
 ### Fixed

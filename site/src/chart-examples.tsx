@@ -51,6 +51,25 @@ const hamlets = (locale: VuiLocale) =>
     />
   )
 
+const traffic = (locale: VuiLocale) =>
+  markup(
+    'traffic',
+    locale,
+    <BarChart
+      width={340}
+      stacked
+      showValues
+      title={pick(locale, 'Khách dự hội làng theo ngày', 'Visitors to the village festival, by day')}
+      labelHeading={pick(locale, 'Ngày', 'Day')}
+      labels={[pick(locale, 'Mồng 8', '8th'), pick(locale, 'Mồng 9', '9th'), pick(locale, 'Mồng 10', '10th'), pick(locale, 'Mồng 11', '11th')]}
+      series={[
+        { name: pick(locale, 'Người làng', 'Villagers'), values: [320, 410, 560, 280] },
+        { name: pick(locale, 'Làng bên', 'Next villages'), values: [90, 180, 340, 120] },
+        { name: pick(locale, 'Khách xa', 'From afar'), values: [40, 110, 260, 70] }
+      ]}
+    />
+  )
+
 const temperatures = (locale: VuiLocale) =>
   markup(
     'temperatures',
@@ -123,6 +142,8 @@ export const viewsChart = views('vi')
 export const viewsChartEn = views('en')
 export const hamletsChart = hamlets('vi')
 export const hamletsChartEn = hamlets('en')
+export const trafficChart = traffic('vi')
+export const trafficChartEn = traffic('en')
 export const temperaturesChart = temperatures('vi')
 export const temperaturesChartEn = temperatures('en')
 export const visitorsChart = visitors('vi')

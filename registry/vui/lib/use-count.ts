@@ -17,6 +17,8 @@ type Field = HTMLInputElement | HTMLTextAreaElement
 interface CountOptions<T extends Field> {
   /** Characters to count to; undefined for no count. */
   limit: number | undefined
+  /** The length of a text; characters by default. */
+  countBy?: (text: string) => number
   value: unknown
   defaultValue: unknown
   remainingLabel?: (remaining: number) => string
@@ -33,32 +35,31 @@ export interface FieldCount<T extends Field> {
 /** The "12 / 500" of a field: follows a controlled value, or what is typed when uncontrolled. */
 export function useCount<T extends Field>({
   limit,
+  countBy = (text) => text.length,
   value,
   defaultValue,
   remainingLabel,
   ref
 }: CountOptions<T>): FieldCount<T> {
   const words = textareaText[useVuiLocale() ?? 'vi']
-  const initialLength = String(defaultValue ?? '').length
-  const [ownLength, setOwnLength] = useState<number | null>(null)
+  const [typed, setTyped] = useState<string | null>(null)
   const field = useRef<T>(null)
   const refs = useCallback((el: T | null) => mergeRefs(field, ref)(el), [ref])
   // A form reset puts the default text back without a change event
   useEffect(() => {
     const form = field.current?.form
     if (!form) return
-    const reset = () => setOwnLength(null)
+    const reset = () => setTyped(null)
     form.addEventListener('reset', reset)
     return () => form.removeEventListener('reset', reset)
   }, [])
   const onChange = (event: ChangeEvent<T>) => {
-    if (limit) setOwnLength(event.currentTarget.value.length)
+    if (limit) setTyped(event.currentTarget.value)
   }
   if (!limit) return { ref: refs, onChange, shown: null }
-  const length =
-    value !== undefined
-      ? String(value ?? '').length
-      : (ownLength ?? initialLength)
+  const length = countBy(
+    String((value !== undefined ? value : (typed ?? defaultValue)) ?? '')
+  )
   const remaining = limit - length
   const near = remaining <= Math.min(20, Math.ceil(limit / 10))
   return {

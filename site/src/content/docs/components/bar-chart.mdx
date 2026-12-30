@@ -7,7 +7,7 @@ import Preview from '../../../components/Preview.astro'
 import PropsTable from '../../../components/PropsTable.astro'
 import ReactDemo from '../../../components/ReactDemo.astro'
 import BarChartDemo from '../../../demos/bar-chart.tsx'
-import { hamletsChart, viewsChart } from '../../../chart-examples.tsx'
+import { hamletsChart, trafficChart, viewsChart } from '../../../chart-examples.tsx'
 
 So sánh các số lượng cạnh nhau: từng quý, từng xóm, từng chi. Cột luôn đo từ số 0 nên cột cao gấp đôi là nhiều gấp đôi.
 
@@ -21,6 +21,10 @@ Nhóm ba chuỗi:
 
 <Preview stack code={viewsChart} />
 
+Ba phần của một tổng, chồng lên nhau (`stacked`):
+
+<Preview stack code={trafficChart} />
+
 Tên dài thì nằm ngang, ghi số ở đầu thanh:
 
 <Preview stack code={hamletsChart} />
@@ -28,6 +32,7 @@ Tên dài thì nằm ngang, ghi số ở đầu thanh:
 ## Hướng dẫn
 
 - **Hướng**: nhiều mục hoặc tên dài thì dùng `orientation='horizontal'`. Khi cột đứng, tên dài xuống hàng; hẹp quá thì chỉ ghi tên cách quãng, bảng số liệu vẫn đủ.
+- **Cột chồng**: `stacked` khi các chuỗi là phần của một tổng. Phần quan trọng nhất đặt đầu tiên, vì chỉ phần nằm sát vạch 0 dễ so giữa các cột. Bảng số liệu có thêm cột Tổng, `showValues` ghi tổng.
 - **Thứ tự**: thời gian giữ nguyên, còn lại xếp từ lớn tới nhỏ.
 - **Nhóm**: tối đa bốn chuỗi, nhiều hơn thì tách thành nhiều biểu đồ. Mỗi chuỗi có màu và hình riêng ở đầu cột, nên không phân biệt màu vẫn đọc được.
 - **Số âm** vẽ về phía bên kia của vạch 0. Giá trị `null` để trống chỗ.

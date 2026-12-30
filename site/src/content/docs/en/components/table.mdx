@@ -208,6 +208,7 @@ const rows = sortBy(guests, sort) // you sort
 ```
 
 - **Sorting**: `sort` + `onSortChange` (`{ column, direction }` or `null`) with `TableSortHeader column="..."`. The first press sorts ascending, the next descending. The table does not sort the data.
+  `first='descending'` for figures, so the first press puts the largest on top; `clearable` lets a third press take the order off (`null`).
 - **Row selection**: `selected` + `onSelectedChange` (an array of ids); `rowIds` are the ids of the rows on screen. Put `TableSelectAll` in the header, `TableRow rowId` and `TableSelectCell label` in each row.
 - **Sticky**: `sticky="header" | "column" | "both"`, `maxHeight` (24rem by default).
 - **Loading**: `loading` tells screen readers; you show `TableLoadingRows columns={n}` yourself.

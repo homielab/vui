@@ -1,6 +1,6 @@
 'use client'
 
-import { Children, useCallback, useState, type ComponentProps } from 'react'
+import { Children, useCallback, useState, type ComponentProps, type ReactNode } from 'react'
 
 import { useVuiLocale } from '@/registry/vui/lib/locale'
 import { avatarText } from '@/registry/vui/lib/messages'
@@ -29,6 +29,8 @@ export interface AvatarProps extends Omit<ComponentProps<'span'>, 'children'> {
   name: string
   /** A photo; if it fails to load, the initials show instead. */
   src?: string
+  /** In place of the initials: an icon or an emoji, for a team, a bot or a place. `name` still names it and picks the hue. */
+  icon?: ReactNode
   size?: keyof typeof PIXELS
   letters?: 1 | 2
   /** Hidden from screen readers when the name is already written beside it. */
@@ -37,7 +39,7 @@ export interface AvatarProps extends Omit<ComponentProps<'span'>, 'children'> {
   loading?: 'lazy' | 'eager'
 }
 
-export function Avatar({ name, src, size = 'md', letters = 1, decorative, loading = 'lazy', className, ...props }: AvatarProps) {
+export function Avatar({ name, src, icon, size = 'md', letters = 1, decorative, loading = 'lazy', className, ...props }: AvatarProps) {
   const [failed, setFailed] = useState<string>()
   const photo = src && failed !== src
   const px = PIXELS[size]
@@ -57,7 +59,7 @@ export function Avatar({ name, src, size = 'md', letters = 1, decorative, loadin
       aria-label={decorative ? undefined : name}
       aria-hidden={decorative ? true : undefined}
       {...props}>
-      {photo ? <img ref={checkLoaded} src={src} alt='' width={px} height={px} loading={loading} decoding='async' onError={() => setFailed(src)} /> : initials(name, letters)}
+      {photo ? <img ref={checkLoaded} src={src} alt='' width={px} height={px} loading={loading} decoding='async' onError={() => setFailed(src)} /> : (icon ?? initials(name, letters))}
     </span>
   )
 }

@@ -54,6 +54,7 @@ export function DialogTitle({ className, ...props }: DialogTitleProps) {
 
 export type DialogDescriptionProps = WithClassName<ComponentProps<typeof BaseDialog.Description>>
 
+/** A <p>; with lists or paragraphs inside, render={<div />}. */
 export function DialogDescription({ className, ...props }: DialogDescriptionProps) {
   return <BaseDialog.Description className={cx('vui-dialog-text', className)} {...props} />
 }
@@ -103,6 +104,7 @@ export function AlertDialogTitle({ className, ...props }: AlertDialogTitleProps)
 
 export type AlertDialogDescriptionProps = WithClassName<ComponentProps<typeof BaseAlertDialog.Description>>
 
+/** A <p>; with lists or paragraphs inside, render={<div />}. */
 export function AlertDialogDescription({ className, ...props }: AlertDialogDescriptionProps) {
   return <BaseAlertDialog.Description className={cx('vui-dialog-text', className)} {...props} />
 }

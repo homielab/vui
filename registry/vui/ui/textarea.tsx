@@ -15,6 +15,8 @@ export interface TextareaProps extends ComponentProps<'textarea'> {
   showCount?: boolean
   /** Counts to this number without stopping the typing: for a limit your own validation checks. Use it in place of `showCount` and `maxLength`. */
   maxCount?: number
+  /** How long a text is, for a limit that is not in characters: (text) => new TextEncoder().encode(text).length for bytes. Goes with `maxCount`. */
+  countBy?: (text: string) => number
   /**
    * What screen readers hear as the limit comes close (the last tenth, 20 characters at
    * most). Default: "Còn 12 ký tự", "Đã hết số ký tự cho phép", "Vượt 3 ký tự".
@@ -33,6 +35,7 @@ export function Textarea({
   error,
   showCount,
   maxCount,
+  countBy,
   remainingLabel,
   size,
   className,
@@ -57,7 +60,7 @@ export function Textarea({
   const note = shownError || hint
   const noteId = note ? `${areaId}-note` : undefined
 
-  const { ref: refs, onChange: countTyped, shown } = useCount({ limit: maxCount ?? (showCount ? maxLength : undefined), value, defaultValue, remainingLabel, ref })
+  const { ref: refs, onChange: countTyped, shown } = useCount({ limit: maxCount ?? (showCount ? maxLength : undefined), countBy, value, defaultValue, remainingLabel, ref })
   const countId = shown ? `${areaId}-count` : undefined
 
   return (

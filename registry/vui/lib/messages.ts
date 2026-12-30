@@ -123,6 +123,7 @@ export const chartText = {
     value: 'Giá trị',
     share: 'Tỉ lệ',
     other: 'Khác',
+    total: 'Tổng',
     units: [[1e9, '\u00a0tỷ'], [1e6, '\u00a0tr'], [1e3, '\u00a0nghìn']] as [number, string][],
     extremes: (high: ChartPoint, highValue: string, low: ChartPoint, lowValue: string) =>
       `Cao nhất: ${high.name}, ${high.label}, ${highValue}. Thấp nhất: ${low.name}, ${low.label}, ${lowValue}.`,
@@ -138,6 +139,7 @@ export const chartText = {
     value: 'Value',
     share: 'Share',
     other: 'Other',
+    total: 'Total',
     units: [[1e9, 'B'], [1e6, 'M'], [1e3, 'K']] as [number, string][],
     extremes: (high: ChartPoint, highValue: string, low: ChartPoint, lowValue: string) =>
       `Highest: ${high.name}, ${high.label}, ${highValue}. Lowest: ${low.name}, ${low.label}, ${lowValue}.`,

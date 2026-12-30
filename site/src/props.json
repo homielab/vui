@@ -216,6 +216,12 @@
      "description": "A photo; if it fails to load, the initials show instead."
     },
     {
+     "name": "icon",
+     "type": "ReactNode",
+     "required": false,
+     "description": "In place of the initials: an icon or an emoji, for a team, a bot or a place. `name` still names it and picks the hue."
+    },
+    {
      "name": "size",
      "type": "keyof typeof PIXELS",
      "required": false,
@@ -403,10 +409,17 @@
      "default": "'vertical'"
     },
     {
+     "name": "stacked",
+     "type": "boolean",
+     "required": false,
+     "description": "Puts the series of a label on top of each other instead of side by side: parts and their total. Values under zero stack the other way.",
+     "default": "false"
+    },
+    {
      "name": "showValues",
      "type": "boolean",
      "required": false,
-     "description": "Writes each value at the end of its bar, where it fits.",
+     "description": "Writes each value at the end of its bar, where it fits; the total when `stacked`.",
      "default": "false"
     },
     {
@@ -480,6 +493,12 @@
      "required": false,
      "description": "Shows a spinner in place of the icon and ignores clicks. The button stays focusable (aria-disabled, not disabled), so focus is not lost while it works. `aria-disabled` alone also ignores clicks and keeps the button focusable.",
      "default": "false"
+    },
+    {
+     "name": "pressed",
+     "type": "boolean",
+     "required": false,
+     "description": "A button that stays on until pressed again (aria-pressed): bold, mute, \"only mine\". Its words stay the same in both states."
     },
     {
      "name": "children",
@@ -986,7 +1005,7 @@
      "name": "hotkey",
      "type": "string | null",
      "required": false,
-     "description": "Letter that opens and closes it with ⌘ (Mac) or Ctrl (others). Default 'k'; null for none.",
+     "description": "Letter that opens and closes it with ⌘ (Mac) or Ctrl (others; on a Mac too, outside text fields). Default 'k'; null for none.",
      "default": "'k'"
     },
     {
@@ -1835,6 +1854,12 @@
      "default": "'end'"
     },
     {
+     "name": "size",
+     "type": "'md' | 'lg'",
+     "required": false,
+     "description": "lg: 42rem wide instead of 26rem, for a form or a table. A sheet at the bottom is as wide as the window."
+    },
+    {
      "name": "closeLabel",
      "type": "string | null",
      "required": false,
@@ -2599,6 +2624,12 @@
      "description": "Counts to this number without stopping the typing: for a limit your own validation checks. Use it in place of `showCount` and `maxLength`."
     },
     {
+     "name": "countBy",
+     "type": "(text: string) => number",
+     "required": false,
+     "description": "How long a text is, for a limit that is not in characters: (text) => new TextEncoder().encode(text).length for bytes. Goes with `maxCount`."
+    },
+    {
      "name": "remainingLabel",
      "type": "(remaining: number) => string",
      "required": false,
@@ -2609,6 +2640,12 @@
      "type": "'md' | 'lg'",
      "required": false,
      "description": "lg: 48px tall, for touch screens and sign-in pages."
+    },
+    {
+     "name": "action",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Beside the box, on its line: a Button that acts on what is typed (\"Check\", \"Copy\", show the password)."
     },
     {
      "name": "fieldClassName",
@@ -4274,6 +4311,49 @@
    ]
   }
  ],
+ "segment-bar": [
+  {
+   "name": "SegmentBar",
+   "props": [
+    {
+     "name": "label",
+     "type": "ReactNode",
+     "required": true,
+     "description": "What the parts make up together: 'Việc tháng này'. Shown over the bar."
+    },
+    {
+     "name": "segments",
+     "type": "readonly Segment[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "format",
+     "type": "(value: number) => ReactNode",
+     "required": false,
+     "description": "How a value is written. Default: as it is.",
+     "default": "String"
+    },
+    {
+     "name": "hideLegend",
+     "type": "boolean",
+     "required": false,
+     "description": "Keeps the names and values for screen readers only, when the page already says them beside the bar.",
+     "default": "false"
+    },
+    {
+     "name": "hideLabel",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    }
+   ],
+   "inherits": [
+    "`<div>`"
+   ]
+  }
+ ],
  "select": [
   {
    "name": "Select",
@@ -4304,9 +4384,9 @@
     },
     {
      "name": "size",
-     "type": "'md' | 'lg'",
+     "type": "'sm' | 'md' | 'lg'",
      "required": false,
-     "description": "lg: 48px tall, for touch screens and sign-in pages."
+     "description": "sm: 32px tall, beside small buttons. lg: 48px tall, for touch screens and sign-in pages."
     },
     {
      "name": "fieldClassName",
@@ -4604,6 +4684,13 @@
      "type": "StatTrend",
      "required": false,
      "description": ""
+    },
+    {
+     "name": "goodTrend",
+     "type": "'up' | 'down'",
+     "required": false,
+     "description": "Which way is good news, for the colour of the trend. 'down': costs, errors, waiting time. Default 'up'.",
+     "default": "'up'"
     },
     {
      "name": "change",
@@ -4945,6 +5032,26 @@
      "type": "string",
      "required": true,
      "description": "The key passed to onSortChange."
+    },
+    {
+     "name": "first",
+     "type": "TableSortDirection",
+     "required": false,
+     "description": "The order of the first press. 'descending' for figures, where the largest matter.",
+     "default": "'ascending'"
+    },
+    {
+     "name": "clearable",
+     "type": "boolean",
+     "required": false,
+     "description": "A third press takes the order off: onSortChange(null).",
+     "default": "false"
+    },
+    {
+     "name": "after",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Beside the button, in the same header: a hint."
     }
    ],
    "inherits": [
@@ -5024,7 +5131,7 @@
     },
     {
      "name": "hideBelow",
-     "type": "readonly ('sm' | 'md' | 'lg' | undefined)[]",
+     "type": "readonly ('sm' | 'md' | 'lg' | 'xl' | undefined)[]",
      "required": false,
      "description": "The data-hide-below of each column, in order, so the placeholders leave out what the header does."
     }
@@ -5200,6 +5307,12 @@
      "type": "number",
      "required": false,
      "description": "Counts to this number without stopping the typing: for a limit your own validation checks. Use it in place of `showCount` and `maxLength`."
+    },
+    {
+     "name": "countBy",
+     "type": "(text: string) => number",
+     "required": false,
+     "description": "How long a text is, for a limit that is not in characters: (text) => new TextEncoder().encode(text).length for bytes. Goes with `maxCount`."
     },
     {
      "name": "remainingLabel",

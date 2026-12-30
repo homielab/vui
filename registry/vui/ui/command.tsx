@@ -44,7 +44,7 @@ export interface CommandProps {
   open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
-  /** Letter that opens and closes it with ⌘ (Mac) or Ctrl (others). Default 'k'; null for none. */
+  /** Letter that opens and closes it with ⌘ (Mac) or Ctrl (others; on a Mac too, outside text fields). Default 'k'; null for none. */
   hotkey?: string | null
   /** Runs after the chosen item's own onSelect. */
   onSelect?: (item: CommandItem) => void
@@ -136,7 +136,9 @@ export function Command({
     if (!hotkey) return
     const onKey = (event: KeyboardEvent) => {
       if (event.key?.toLowerCase() !== hotkey.toLowerCase() || event.altKey || event.shiftKey) return
-      if (!(isMac() ? event.metaKey : event.ctrlKey)) return
+      // Ctrl works on a Mac too, except where people type: there Ctrl+K deletes to the end of the line
+      const typing = event.target instanceof HTMLElement && event.target.closest('input, textarea, [contenteditable]')
+      if (!(isMac() ? event.metaKey || (event.ctrlKey && !typing) : event.ctrlKey)) return
       event.preventDefault()
       setOpen(!open)
     }

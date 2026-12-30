@@ -1,0 +1,54 @@
+---
+title: "Segment bar"
+description: "One bar in parts by state: how much is done, under way or waiting, with the names and numbers under it."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+A segment bar shows how one total splits into states: done, under way, waiting. The names and numbers stand under the bar, so it reads without telling colours apart.
+
+<Preview stack code={`<div class="vui-segment-bar" style="inline-size: 100%; max-inline-size: 28rem">
+  <div class="vui-segment-bar-label" id="viec">Repairs of the communal house</div>
+  <div class="vui-segment-bar-track" aria-hidden="true">
+    <span class="vui-segment-bar-part" data-tone="success" style="flex-grow: 12"></span>
+    <span class="vui-segment-bar-part" data-tone="info" style="flex-grow: 5"></span>
+    <span class="vui-segment-bar-part" data-tone="accent" style="flex-grow: 2"></span>
+    <span class="vui-segment-bar-part" style="flex-grow: 6"></span>
+  </div>
+  <ul class="vui-segment-bar-legend" aria-labelledby="viec">
+    <li data-tone="success">Done <strong>12</strong></li>
+    <li data-tone="info">Under way <strong>5</strong></li>
+    <li data-tone="accent">Waiting for timber <strong>2</strong></li>
+    <li>Not started <strong>6</strong></li>
+  </ul>
+</div>`} />
+
+## Guidelines
+
+- **Order**: follow the process (done, under way, waiting), the same in every bar on the page.
+- **Colour** (`data-tone`): as in [Status](/en/components/status/), plus `primary`. Without one it is neutral.
+- **Parts**: five at most. A part of 0 is not drawn but stays in the list.
+- **Numbers already on the page**, as on a card with its figures: hide the list with `vui-sr-only`, never leave it out.
+- **When to use something else**: one job on its way to 100% is a [Progress](/en/components/progress/); several items to compare, a [Bar chart](/en/components/bar-chart/) with `stacked`; parts that are not states, a [Donut chart](/en/components/donut-chart/).
+
+## React
+
+```tsx
+import { SegmentBar } from '@/components/ui/segment-bar'
+
+<SegmentBar
+  label='Repairs of the communal house'
+  segments={[
+    { name: 'Done', value: 12, tone: 'success' },
+    { name: 'Under way', value: 5, tone: 'info' },
+    { name: 'Not started', value: 6 }
+  ]}
+/>
+```
+
+- `format`: how a value is written. `hideLegend`, `hideLabel`: kept for screen readers only.
+
+Install: `npx shadcn add @vui/segment-bar`. See [React](/en/react/).
+
+<PropsTable name="segment-bar" lang="en" />

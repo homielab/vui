@@ -128,21 +128,30 @@ export function Table({
 export interface TableSortHeaderProps extends ComponentProps<'th'> {
   /** The key passed to onSortChange. */
   column: string
+  /** The order of the first press. 'descending' for figures, where the largest matter. */
+  first?: TableSortDirection
+  /** A third press takes the order off: onSortChange(null). */
+  clearable?: boolean
+  /** Beside the button, in the same header: a hint. */
+  after?: ReactNode
 }
 
 /** A column header that sorts: a button inside the th; aria-sort says the order. Pressing it sorts ascending, again descending. */
-export function TableSortHeader({ column, children, className, ...props }: TableSortHeaderProps) {
+export function TableSortHeader({ column, first = 'ascending', clearable = false, after, children, className, ...props }: TableSortHeaderProps) {
   const { sort, onSortChange, labels } = useContext(TableContext)
   const direction = sort?.column === column ? sort.direction : undefined
+  const second = first === 'ascending' ? 'descending' : 'ascending'
+  const next = direction === first ? second : direction && clearable ? null : first
   return (
     <th scope='col' aria-sort={direction ?? 'none'} className={className} {...props}>
       <button
         type='button'
         className='vui-table-sort'
-        onClick={() => onSortChange?.({ column, direction: direction === 'ascending' ? 'descending' : 'ascending' })}>
+        onClick={() => onSortChange?.(next && { column, direction: next })}>
         {children}
         {direction && <span className='vui-sr-only'>, {labels[direction]}</span>}
       </button>
+      {after}
     </th>
   )
 }
@@ -234,7 +243,7 @@ export interface TableLoadingRowsProps {
   rows?: number
   columns: number
   /** The data-hide-below of each column, in order, so the placeholders leave out what the header does. */
-  hideBelow?: readonly ('sm' | 'md' | 'lg' | undefined)[]
+  hideBelow?: readonly ('sm' | 'md' | 'lg' | 'xl' | undefined)[]
 }
 
 /** Skeleton rows while data loads, hidden from screen readers (Table loading says it instead). */

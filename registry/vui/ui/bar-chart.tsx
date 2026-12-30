@@ -21,7 +21,8 @@ import {
   useChartWidth,
   widest,
   wrapText,
-  type ChartAxisProps
+  type ChartAxisProps,
+  type ChartSeries
 } from '@/registry/vui/lib/chart'
 import { useVuiLocale } from '@/registry/vui/lib/locale'
 import { chartText } from '@/registry/vui/lib/messages'
@@ -29,7 +30,9 @@ import { chartText } from '@/registry/vui/lib/messages'
 export interface BarChartProps extends ChartAxisProps {
   /** 'horizontal' for long names or many of them: each name gets its own row. */
   orientation?: 'vertical' | 'horizontal'
-  /** Writes each value at the end of its bar, where it fits. */
+  /** Puts the series of a label on top of each other instead of side by side: parts and their total. Values under zero stack the other way. */
+  stacked?: boolean
+  /** Writes each value at the end of its bar, where it fits; the total when `stacked`. */
   showValues?: boolean
   /** Height of the drawing in px when vertical; horizontal bars take what their rows need. */
   height?: number
@@ -38,12 +41,71 @@ export interface BarChartProps extends ChartAxisProps {
 const GAP = 2
 const LINE = 16
 
-/** Amounts side by side, one bar per label or a group of them (up to eight series), always measured from zero. */
+/** What a stack reaches up and down to, and what it adds up to. */
+function sumsOf(series: readonly ChartSeries[], index: number) {
+  const values = series.map(({ values: own }) => own[index]).filter(finite)
+  const up = values.reduce((sum, v) => sum + Math.max(0, v), 0)
+  const down = values.reduce((sum, v) => sum + Math.min(0, v), 0)
+  // 0.1 + 0.2: the noise after the digits is not part of the total
+  const clean = (v: number) => Number(v.toPrecision(12))
+  return { some: values.length > 0, up: clean(up), down: clean(down), total: clean(up + down) }
+}
+
+function BarValue({ text, end, middle, away, gap, flat }: { text: string; end: number; middle: number; away: 1 | -1; gap: number; flat: boolean }) {
+  const at = flat
+    ? { x: px(end + away * gap), y: px(middle + 4), textAnchor: away < 0 ? ('end' as const) : ('start' as const) }
+    : { x: px(middle), y: px(end - away * gap + (away < 0 ? 8 : 0)), textAnchor: 'middle' as const }
+  return (
+    <text className='vui-chart-value' {...at}>
+      {text}
+    </text>
+  )
+}
+
+/** The parts of one label, from the zero line outwards in the order of the series. */
+function Stack({ index, series, at, side, thick, flat }: { index: number; series: readonly ChartSeries[]; at: (value: number) => number; side: number; thick: number; flat: boolean }) {
+  const reached = { up: 0, down: 0 }
+  const parts = series.map(({ values, color }, s) => {
+    const v = values[index]
+    if (!finite(v) || v === 0) return null
+    const way = v < 0 ? 'down' : 'up'
+    const [a, b] = [at(reached[way]), at(reached[way] + v)]
+    const outer = reached[way] !== 0
+    reached[way] += v
+    const size = Math.abs(b - a)
+    // A line of ground between two parts; a part too thin for it stays whole
+    const cut = outer && size > 3 ? 1 : 0
+    const near = Math.min(a, b) + (a < b ? cut : 0)
+    const drawn = size - cut
+    return { s, color, near, drawn }
+  })
+  return parts.map(
+    (part) =>
+      part && (
+        <g key={part.s} data-color={colorOf(part.s, part.color)}>
+          <rect
+            className='vui-chart-bar'
+            {...(flat
+              ? { x: px(part.near), y: px(side), width: px(part.drawn), height: px(thick) }
+              : { x: px(side), y: px(part.near), width: px(thick), height: px(part.drawn) })}
+          />
+          {part.drawn >= 12 && thick >= 10 && (
+            <g data-inside>
+              <ChartSymbol index={part.s} x={flat ? part.near + part.drawn / 2 : side + thick / 2} y={flat ? side + thick / 2 : part.near + part.drawn / 2} />
+            </g>
+          )}
+        </g>
+      )
+  )
+}
+
+/** Amounts side by side, one bar per label, a group or a stack of them (up to eight series), always measured from zero. */
 export function BarChart({
   title,
   labels,
   series,
   orientation = 'vertical',
+  stacked: stack = false,
   showValues = false,
   height = 240,
   width: initialWidth = 480,
@@ -60,15 +122,18 @@ export function BarChart({
   const tickText = formatTick ?? tick
 
   const all = points(labels, series)
-  const values = all.map((p) => p.value)
+  const many = series.length > 1
+  const stacked = stack && many
+  const totals = stacked ? labels.map((_, i) => sumsOf(series, i)) : []
+  // How far the bars reach
+  const values = stacked ? totals.flatMap(({ up, down }) => [up, down]) : all.map((p) => p.value)
   const lo = Math.min(0, ...values)
   const hi = Math.max(0, ...values)
   const whole = values.every(Number.isInteger)
-  const k = Math.max(1, series.length)
-  const many = series.length > 1
+  const k = stacked ? 1 : Math.max(1, series.length)
   const flat = orientation === 'horizontal'
   // Past the end of a bar: the shape of its series, then its value
-  const tail = (many ? 12 : 0) + (showValues ? (flat ? widest(values.map(text), 12) + 6 : 16) : 0)
+  const tail = (many && !stacked ? 12 : 0) + (showValues ? (flat ? widest((stacked ? totals.map((t) => t.total) : values).map(text), 12) + 6 : 16) : 0)
 
   let w = width
   let h = height
@@ -110,8 +175,11 @@ export function BarChart({
   const starts = rows.map((_, i) => top + rows.slice(0, i).reduce((sum, row) => sum + row, 0))
   const band = plot.w / Math.max(1, labels.length)
 
-  const high = all.reduce((a, b) => (b.value > a.value ? b : a), all[0])
-  const low = all.reduce((a, b) => (b.value < a.value ? b : a), all[0])
+  const compared = stacked ? labels.flatMap((label, i) => (totals[i].some ? [{ name: words.total, label, value: totals[i].total }] : [])) : all
+  const high = compared.reduce((a, b) => (b.value > a.value ? b : a), compared[0])
+  const low = compared.reduce((a, b) => (b.value < a.value ? b : a), compared[0])
+  // The total is a column of the table and a line of the tooltip, not a bar
+  const told = stacked ? [...series, { name: words.total, values: totals.map(({ some, total }) => (some ? total : null)) }] : series
   return (
     <ChartFrame
       title={title}
@@ -119,7 +187,7 @@ export function BarChart({
       autoSummary={all.length ? words.extremes(high, text(high.value), low, text(low.value)) : ''}
       locale={locale}
       empty={!all.length}
-      {...seriesTable(labels, series, labelHeading ?? words.heading, text)}
+      {...seriesTable(labels, told, labelHeading ?? words.heading, text)}
       {...props}>
       {many && <ChartLegend items={series} />}
       <div className='vui-chart-plot' ref={ref}>
@@ -144,14 +212,18 @@ export function BarChart({
             const first = start + (space - (k * thick + (k - 1) * GAP)) / 2
             return (
               <g key={i} className='vui-chart-hit'>
-                <title>{hint(label, i, series, text)}</title>
+                <title>{hint(label, i, told, text)}</title>
                 <rect
                   className='vui-chart-band'
                   {...(flat
                     ? { x: px(left), y: px(start), width: px(plot.w), height: px(space) }
                     : { x: px(start), y: px(top), width: px(space), height: px(plot.h) })}
                 />
-                {series.map(({ values: own, color }, s) => {
+                {stacked && <Stack index={i} series={series} at={at} side={first} thick={thick} flat={flat} />}
+                {stacked && showValues && totals[i].some && (flat || textWidth(text(totals[i].total), 12) <= band) && (
+                  <BarValue text={text(totals[i].total)} end={at(totals[i].total < 0 ? totals[i].down : totals[i].up)} middle={first + thick / 2} away={totals[i].total < 0 ? -1 : 1} gap={6} flat={flat} />
+                )}
+                {(stacked ? [] : series).map(({ values: own, color }, s) => {
                   const v = own[i]
                   if (!finite(v)) return null
                   const side = first + s * (thick + GAP)
@@ -172,16 +244,7 @@ export function BarChart({
                           : { x: px(side), y: px(near), width: px(thick), height: px(size) })}
                       />
                       {many && (flat ? <ChartSymbol index={s} x={end + away * 8} y={middle} /> : <ChartSymbol index={s} x={middle} y={end - away * 8} />)}
-                      {fits &&
-                        (flat ? (
-                          <text className='vui-chart-value' x={px(end + away * (many ? 16 : 6))} y={px(middle + 4)} textAnchor={v < 0 ? 'end' : 'start'}>
-                            {written}
-                          </text>
-                        ) : (
-                          <text className='vui-chart-value' x={px(middle)} y={px(end - away * (many ? 16 : 6) + (v < 0 ? 8 : 0))} textAnchor='middle'>
-                            {written}
-                          </text>
-                        ))}
+                      {fits && <BarValue text={written} end={end} middle={middle} away={away} gap={many ? 16 : 6} flat={flat} />}
                     </g>
                   )
                 })}
