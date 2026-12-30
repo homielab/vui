@@ -16,6 +16,8 @@ function onSubmit(event) {
 
 <template>
   <div class="page">
+    <!-- v-html is safe for a file of the package; never give it text a user typed -->
+    <!-- nosemgrep: javascript.vue.security.audit.xss.templates.avoid-v-html.avoid-v-html -->
     <div class="vui-lotus lotus" aria-hidden="true" v-html="lotus"></div>
     <div class="content">
       <header class="top">

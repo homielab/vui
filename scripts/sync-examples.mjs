@@ -4,7 +4,11 @@
 // `shadcn add` writes them (@/registry/vui/ui/x → @/components/ui/x, files of
 // type registry:lib → @/lib/x) and 'use client' dropped when components.json
 // says rsc: false. Local files a component newly imports are copied too.
-// Run before each release: `bun run sync:examples`; `--check` only reports.
+// examples/html loads the CSS from a CDN: the version being released and the hash of each file,
+// from dist/, so a changed file is refused by the browser.
+// Run before each release, after the build: `bun run sync:examples`; `--check` only reports.
+import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import { existsSync } from 'node:fs'
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
@@ -88,5 +92,26 @@ for (const name of (await readdir(path.join(root, 'examples'))).sort()) {
   }
   if (check && changed) failed = true
   console.log(`${name}: ${done.size} files, ${changed} ${check ? 'out of date' : 'changed'}`)
+}
+
+// Once a version is tagged its files on the CDN are fixed, while dist/ moves on: then only the version is compared.
+// So too in a clone without tags (CI on main), which cannot tell.
+const { version } = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'))
+const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim()
+const tags = git('tag', '--list', 'v*').split('\n')
+const atHead = git('tag', '--points-at', 'HEAD').split('\n')
+const released = (tags[0] === '' || tags.includes(`v${version}`)) && !atHead.includes(`v${version}`)
+const page = path.join(root, 'examples/html/index.html')
+const html = await readFile(page, 'utf8')
+const CDN = /@homielab\/vui@([\d.]+)\/(dist\/[\w.]+)"(\s+)integrity="[^"]*"/g
+const links = [...html.matchAll(CDN)]
+if (links.length === 0) throw new Error('examples/html: no link to @homielab/vui with an integrity')
+if (!released || links.some(([, used]) => used !== version)) {
+  const hashes = new Map()
+  for (const [, , file] of links) hashes.set(file, createHash('sha384').update(await readFile(path.join(root, file))).digest('base64'))
+  const next = html.replace(CDN, (_, used, file, space) => `@homielab/vui@${version}/${file}"${space}integrity="sha384-${hashes.get(file)}"`)
+  console.log(`html: ${next === html ? 'up to date' : check ? 'out of date' : 'updated'}`)
+  if (next !== html && check) failed = true
+  if (next !== html && !check) await writeFile(page, next)
 }
 if (failed) process.exit(1)

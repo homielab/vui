@@ -21,6 +21,9 @@ interface Data {
 const BUYERS = ['Nguyễn Thị Lan', 'Trần Văn Bình', 'Lê Thu Hà', 'Phạm Quốc Đạt', 'Hoàng Mai Chi', 'Vũ Đức Anh', 'Đặng Ngọc Ánh', 'Bùi Gia Huy']
 const PLACES = ['12 Hàng Bạc, Hà Nội', '45 Lê Lợi, Huế', '8 Trần Phú, Hội An', '102 Nguyễn Trãi, Cần Thơ']
 const PRICES = { hat: 85_000, bowl: 120_000, lantern: 160_000, mat: 240_000, tea: 195_000 }
+// What PATCH may change of an order
+const EDITABLE = ['buyer', 'phone', 'address', 'note'] as const
+const STATUSES: Order['status'][] = ['new', 'packed', 'sent']
 const ITEMS = Object.keys(PRICES) as Order['item'][]
 
 function firstData(): Data {
@@ -96,16 +99,26 @@ function answer(method: string, path: string, query: URLSearchParams, body: Reco
     return
   }
   if (path === '/overview') return overview()
-  if (path === '/settings') return method === 'PUT' ? Object.assign(data.settings, body) : data.settings
+  if (path === '/settings') {
+    if (method === 'PUT') data.settings = { email: String(body.email), notify: body.notify === true }
+    return data.settings
+  }
   if (path === '/orders') return listOrders(query)
 
   const [, id, action] = /^\/orders\/(\d+)(\/cancel)?$/.exec(path) ?? []
   const order = data.orders.find((one) => one.id === id)
   if (!order) throw new Refusal(404, 'Not found')
   if (method === 'GET') return order
-  if (action) return Object.assign(order, { status: 'cancelled', note: body.reason })
+  if (action) {
+    order.status = 'cancelled'
+    order.note = String(body.reason ?? '')
+    return order
+  }
   if (!/^0\d{9}$/.test(String(body.phone).replace(/\s/g, ''))) throw new Refusal(422, t.notSaved, { phone: t.badPhone })
-  return Object.assign(order, body)
+  // Only the fields of the form: never an id or a total a request happens to carry
+  for (const key of EDITABLE) if (typeof body[key] === 'string') order[key] = body[key]
+  order.status = STATUSES.find((one) => one === body.status) ?? order.status
+  return order
 }
 
 const realFetch = window.fetch
