@@ -21,6 +21,10 @@
     box-shadow: var(--vui-shadow-md);
     --vui-focus-gap: var(--vui-color-bg-raised);
   }
+  /* Large: data-size="lg", for a form or a preview */
+  .vui-dialog:where([data-size='lg']) {
+    inline-size: min(42rem, 100% - 2 * var(--vui-space-4));
+  }
   /* Centred in the viewport (100% is the viewport without its scrollbar) */
   dialog.vui-dialog,
   .vui-dialog:is([data-open], [data-closed]) {

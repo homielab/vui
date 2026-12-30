@@ -382,7 +382,7 @@ A multi-line box: notes, a biography, a message.
 ```
 
 - At least 96px tall; people can resize it vertically.
-- With a character limit, show the count (`showCount`) rather than cutting text silently.
+- With a character limit, show the count (`showCount` with `maxLength`) rather than cutting text silently. When your form checks the length itself, `maxCount={500}` counts without stopping the typing. `Input` takes the same props.
 - Hints and errors work like Input.
 - Plain HTML: a script updates `.vui-field-count` on `input` and writes "12 characters left" into the `role="status"` element only near the limit (never on every key). The React `Textarea` does both, controlled or not; `remainingLabel` overrides the Vietnamese default.
 
@@ -2474,7 +2474,7 @@ import { Stat, Stats } from '@/components/ui/stat'
 </Stats>
 ```
 
-- `Stat`: `label`, `value`, `description`, `icon`, `trend`, `change`, `trendText` (default "Tăng" / "Giảm" / "Không đổi", English under `VuiProvider`). Outside `Stats` it renders its own `<dl>`. `Stats` takes `orientation`.
+- `Stat`: `label`, `value`, `description`, `icon`, `trend`, `change`, `trendText` (default "Tăng" / "Giảm" / "Không đổi", English under `VuiProvider`). `tone` (`accent`, `danger`) colours a figure that needs a look; `href` (or `render` for a router's link) makes the whole stat a link. Outside `Stats` it renders its own `<dl>`. `Stats` takes `orientation`.
 
 ## Charts: BarChart, LineChart, DonutChart, Sparkline
 

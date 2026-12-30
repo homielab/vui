@@ -12,6 +12,8 @@ export interface CardProps extends Omit<ComponentProps<'article'>, 'title'> {
   motif?: MotifName
   /** Colour of the motif band: only has an effect together with `motif`. */
   tone?: 'primary' | 'accent' | 'success' | 'info' | 'highlight'
+  /** sm: less padding and a smaller title, for many cards on a working screen. */
+  size?: 'sm' | 'md'
 }
 
 export function Card({
@@ -19,13 +21,14 @@ export function Card({
   headingLevel = 3,
   motif,
   tone = 'primary',
+  size,
   className,
   children,
   ...props
 }: CardProps) {
   const Heading = `h${headingLevel}` as const
   return (
-    <article className={cx('vui-card', className)} {...props}>
+    <article className={cx('vui-card', className)} data-size={size === 'sm' ? 'sm' : undefined} {...props}>
       {motif && (
         <div className='vui-card-band' aria-hidden='true' data-tone={tone === 'primary' ? undefined : tone}>
           <div className={`vui-motif vui-motif-${motif}`} />

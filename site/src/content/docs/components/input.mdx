@@ -37,6 +37,7 @@ import PropsTable from '../../../components/PropsTable.astro'
 - **Thuộc tính**: luôn có `type`; `autocomplete` cho thông tin của chính người dùng (`name`, `email`, `tel`, `bday-year`…); `inputmode="numeric"` cho ô chỉ có số.
 - **Chỉ đọc và tắt**: ô `readonly` vẫn focus và sao chép được; ô `disabled` có viền đứt nét và không focus được.
 - **Đoạn dài**: dùng `textarea.vui-input`.
+- **Đếm ký tự**: React `maxCount={60}` đếm mà không chặn gõ; `maxLength` với `showCount` thì chặn. Xem [Textarea](/components/textarea/).
 
 ## React
 

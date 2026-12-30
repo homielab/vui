@@ -63,6 +63,7 @@ import { Rating, RatingDisplay } from '../../registry/vui/ui/rating'
 import { SkipLink } from '../../registry/vui/ui/skip-link'
 import { Slider } from '../../registry/vui/ui/slider'
 import { Switch } from '../../registry/vui/ui/switch'
+import { Stat, Stats } from '../../registry/vui/ui/stat'
 import { Textarea } from '../../registry/vui/ui/textarea'
 import { Table, TableEmpty, TableLoadingRows, TableRow, TableSelectAll, TableSelectCell, TableSortHeader, type TableSort } from '../../registry/vui/ui/table'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../registry/vui/ui/tabs'
@@ -2154,4 +2155,31 @@ test('SkipLink shows only while it has the focus; Enter takes the focus to the c
   expect(document.activeElement).toBe(host.querySelector('main'))
   expect(location.href).toBe(before)
   expect(hidden()).toBe(true)
+})
+
+test('toast: the same id takes the place of the one on screen, and Infinity stays until closed', async () => {
+  await mount(<Toaster />)
+  let close!: () => void
+  await act(async () => void toast({ id: 'session', title: 'first', duration: 1 }))
+  await act(async () => void (close = toast.error('second', { id: 'session', duration: Infinity })))
+  await until(() => $('.vui-toast')?.textContent?.includes('second'), 'the second')
+  await act(async () => new Promise((resolve) => setTimeout(resolve, 30)))
+  expect(document.querySelectorAll('.vui-toast')).toHaveLength(1)
+  expect($('.vui-toast')!.getAttribute('data-tone')).toBe('danger')
+  await act(async () => close())
+  await until(() => !$('.vui-toast'), 'it to close')
+})
+
+test('Stat with href: the label is the link of the whole tile, also through a router', async () => {
+  const host = await mount(
+    <Stats>
+      <Stat label='To review' value={3} tone='danger' href='/review' />
+      <Stat label='Orders' value={9} render={<a href='/orders' data-router='' />} />
+      <Stat label='Plain' value={1} />
+    </Stats>
+  )
+  const links = [...host.querySelectorAll('dt a.vui-stat-link')]
+  expect(links.map((link) => [link.textContent, link.getAttribute('href')])).toEqual([['To review', '/review'], ['Orders', '/orders']])
+  expect(links[1]!.hasAttribute('data-router')).toBe(true)
+  expect(host.querySelector('.vui-stat')!.getAttribute('data-tone')).toBe('danger')
 })

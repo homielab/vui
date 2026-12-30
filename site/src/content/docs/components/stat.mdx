@@ -81,6 +81,8 @@ import { Stat, Stats } from '@/components/ui/stat'
 
 - `Stats`: `orientation` là `'horizontal'` (mặc định) hoặc `'vertical'`.
 - `Stat`: `change` đọc sau chữ xu hướng, như "Tăng 8%". Đứng ngoài `Stats` thì nó tự là một `<dl>`.
+- `tone='accent'` hoặc `'danger'`: tô màu con số cần chú ý (HTML: `data-tone` trên `.vui-stat`). Nhãn hoặc dòng dưới phải nói rõ vì sao.
+- `href`: biến cả ô thành link, `render` nhận link của router. HTML: đặt `<a class="vui-stat-link">` trong nhãn.
 - `trendText`: đổi chữ "Tăng" / "Giảm" / "Không đổi" (trong [`VuiProvider`](/react/#ngôn-ngữ) tiếng Anh là "Up" / "Down" / "No change").
 
 Cài: `npx shadcn add @vui/stat`. Xem [React](/react/).

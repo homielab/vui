@@ -65,6 +65,26 @@
     text-align: end;
     font-variant-numeric: tabular-nums;
   }
+  /* Columns that can wait: data-hide-below="sm|md|lg" on the th and every td of the column hides it
+     while the frame is narrower than 32, 44 or 60rem. Never the first column, which names the row. */
+  .vui-table-wrap:has([data-hide-below]) {
+    container: vui-table / inline-size;
+  }
+  @container vui-table (width < 32rem) {
+    .vui-table [data-hide-below='sm'] {
+      display: none;
+    }
+  }
+  @container vui-table (width < 44rem) {
+    .vui-table [data-hide-below='md'] {
+      display: none;
+    }
+  }
+  @container vui-table (width < 60rem) {
+    .vui-table [data-hide-below='lg'] {
+      display: none;
+    }
+  }
   .vui-table[data-density='compact'] :is(th, td) {
     padding-block: var(--vui-space-1);
   }

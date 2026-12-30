@@ -4,7 +4,8 @@
   .vui-toaster {
     position: fixed;
     inset-inline-end: var(--vui-space-5);
-    inset-block-end: var(--vui-space-5);
+    /* --vui-toaster-inset: room for a bar at the bottom of the window, set on :root by that bar */
+    inset-block-end: calc(var(--vui-space-5) + var(--vui-toaster-inset, 0px));
     z-index: var(--vui-layer-toast);
     display: flex;
     flex-direction: column;
@@ -23,7 +24,7 @@
   @media (max-width: 40rem) {
     .vui-toaster {
       inset-inline: 0;
-      inset-block-end: var(--vui-space-4);
+      inset-block-end: calc(var(--vui-space-4) + var(--vui-toaster-inset, 0px));
       margin-inline: auto;
     }
   }

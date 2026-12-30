@@ -37,6 +37,7 @@ A text field with a visible label, hint and error.
 - **Attributes**: always set `type`; `autocomplete` for the user's own details (`name`, `email`, `tel`, `bday-year`…); `inputmode="numeric"` for digits only.
 - **Read-only and off**: a `readonly` input can still be focused and copied; a `disabled` one has a dashed border and cannot be focused.
 - **Long text**: use `textarea.vui-input`.
+- **Counting characters**: React `maxCount={60}` counts without stopping the typing; `maxLength` with `showCount` stops it. See [Textarea](/en/components/textarea/).
 
 ## React
 

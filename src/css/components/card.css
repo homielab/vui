@@ -67,6 +67,14 @@
     margin: 0;
     color: var(--vui-color-text-muted);
   }
+  /* Small: data-size="sm", for many cards on a working screen */
+  .vui-card[data-size='sm'] > .vui-card-body {
+    gap: var(--vui-space-1);
+    padding: var(--vui-space-3) var(--vui-space-4);
+  }
+  .vui-card[data-size='sm'] > .vui-card-body > .vui-card-title {
+    font-size: var(--vui-font-size-body-lg);
+  }
   /* No tile row in forced colours, so the band gives back the 12px it kept for it */
   @media (forced-colors: active) {
     .vui-card-band {

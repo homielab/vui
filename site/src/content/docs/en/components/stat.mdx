@@ -81,6 +81,8 @@ import { Stat, Stats } from '@/components/ui/stat'
 
 - `Stats`: `orientation` is `'horizontal'` (default) or `'vertical'`.
 - `Stat`: `change` is read after the trend word, such as "Up 8%". Outside `Stats` it is a `<dl>` itself.
+- `tone='accent'` or `'danger'`: colours a figure that needs a look (HTML: `data-tone` on `.vui-stat`). The label or the line under it must say why.
+- `href`: makes the whole stat a link; `render` takes your router's link. HTML: put `<a class="vui-stat-link">` in the label.
 - `trendText`: changes the words "Tăng" / "Giảm" / "Không đổi" ("Up" / "Down" / "No change" under an English [`VuiProvider`](/en/react/#language)).
 
 Install: `npx shadcn add @vui/stat`. See [React](/en/react/).

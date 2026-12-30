@@ -45,6 +45,11 @@
     font-variant-numeric: tabular-nums;
     color: var(--vui-color-text-muted);
   }
+  /* Past the limit */
+  .vui-field-count[data-over] {
+    font-weight: var(--vui-font-weight-semibold);
+    color: var(--vui-color-danger-default);
+  }
   /* A choice with a second line: the hint (or error) sits outside the label, so it is the
      input's description (aria-describedby), not part of its name.
      <div class="vui-check-item"><label class="vui-check">…</label><div class="vui-check-hint" id="…">…</div></div> */

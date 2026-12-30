@@ -233,14 +233,16 @@ export interface TableLoadingRowsProps {
   /** How many placeholder rows. */
   rows?: number
   columns: number
+  /** The data-hide-below of each column, in order, so the placeholders leave out what the header does. */
+  hideBelow?: readonly ('sm' | 'md' | 'lg' | undefined)[]
 }
 
 /** Skeleton rows while data loads, hidden from screen readers (Table loading says it instead). */
-export function TableLoadingRows({ rows = 3, columns }: TableLoadingRowsProps) {
+export function TableLoadingRows({ rows = 3, columns, hideBelow }: TableLoadingRowsProps) {
   return Array.from({ length: rows }, (_, row) => (
     <tr key={row} className='vui-table-loading' aria-hidden='true'>
       {Array.from({ length: columns }, (_, column) => (
-        <td key={column}>
+        <td key={column} data-hide-below={hideBelow?.[column]}>
           <span className='vui-skeleton' data-shape='text' />
         </td>
       ))}

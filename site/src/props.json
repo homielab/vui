@@ -628,6 +628,12 @@
      "required": false,
      "description": "Colour of the motif band: only has an effect together with `motif`.",
      "default": "'primary'"
+    },
+    {
+     "name": "size",
+     "type": "'sm' | 'md'",
+     "required": false,
+     "description": "sm: less padding and a smaller title, for many cards on a working screen."
     }
    ],
    "inherits": [
@@ -1431,6 +1437,12 @@
      "type": "string | null",
      "required": false,
      "description": "Screen-reader name of the corner close button. Pass null to leave it out. Default 'Đóng' ('Close' in English)."
+    },
+    {
+     "name": "size",
+     "type": "'md' | 'lg'",
+     "required": false,
+     "description": "lg: 42rem wide instead of 32rem, for a form or a preview."
     }
    ],
    "inherits": [
@@ -2573,6 +2585,24 @@
      "type": "ReactNode",
      "required": false,
      "description": "Replaces the hint, in danger colour with a warning mark, and is read out when it appears. Say what is wrong and how to fix it."
+    },
+    {
+     "name": "showCount",
+     "type": "boolean",
+     "required": false,
+     "description": "Show \"12 / 60\" under the box; needs maxLength, which stops the typing there. Works with value or defaultValue."
+    },
+    {
+     "name": "maxCount",
+     "type": "number",
+     "required": false,
+     "description": "Counts to this number without stopping the typing: for a limit your own validation checks. Use it in place of `showCount` and `maxLength`."
+    },
+    {
+     "name": "remainingLabel",
+     "type": "(remaining: number) => string",
+     "required": false,
+     "description": "What screen readers hear as the limit comes close. Default: \"Còn 12 ký tự\", \"Đã hết số ký tự cho phép\", \"Vượt 3 ký tự\"."
     },
     {
      "name": "size",
@@ -4592,6 +4622,24 @@
      "type": "ReactNode",
      "required": false,
      "description": "Decoration at the top end; hidden from screen readers."
+    },
+    {
+     "name": "tone",
+     "type": "'accent' | 'danger'",
+     "required": false,
+     "description": "Colours the value when it needs a look. Say why in the label or the description: colour alone is not read out."
+    },
+    {
+     "name": "href",
+     "type": "string",
+     "required": false,
+     "description": "Makes the whole stat a link, named by its label."
+    },
+    {
+     "name": "render",
+     "type": "ReactElement",
+     "required": false,
+     "description": "Your router's link in place of the <a>: render={<Link to='/orders' />}."
     }
    ],
    "inherits": [
@@ -4973,6 +5021,12 @@
      "type": "number",
      "required": true,
      "description": ""
+    },
+    {
+     "name": "hideBelow",
+     "type": "readonly ('sm' | 'md' | 'lg' | undefined)[]",
+     "required": false,
+     "description": "The data-hide-below of each column, in order, so the placeholders leave out what the header does."
     }
    ],
    "inherits": []
@@ -5140,6 +5194,12 @@
      "type": "boolean",
      "required": false,
      "description": "Show \"12 / 500\" under the box; needs maxLength. Works with value or defaultValue."
+    },
+    {
+     "name": "maxCount",
+     "type": "number",
+     "required": false,
+     "description": "Counts to this number without stopping the typing: for a limit your own validation checks. Use it in place of `showCount` and `maxLength`."
     },
     {
      "name": "remainingLabel",

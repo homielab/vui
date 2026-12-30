@@ -19,18 +19,20 @@ export type DialogCloseProps = ComponentProps<typeof DialogClose>
 export interface DialogContentProps extends WithClassName<ComponentProps<typeof BaseDialog.Popup>> {
   /** Screen-reader name of the corner close button. Pass null to leave it out. Default 'Đóng' ('Close' in English). */
   closeLabel?: string | null
+  /** lg: 42rem wide instead of 32rem, for a form or a preview. */
+  size?: 'md' | 'lg'
 }
 
 /**
  * The dialog box, with its dim layer and a close button. Focus is trapped inside; Esc and a
  * click outside close it. Give it a DialogTitle; a DialogDescription is linked when there is one.
  */
-export function DialogContent({ closeLabel, className, children, ...props }: DialogContentProps) {
+export function DialogContent({ closeLabel, size, className, children, ...props }: DialogContentProps) {
   const words = dialogText[useVuiLocale() ?? 'vi']
   return (
     <BaseDialog.Portal>
       <BaseDialog.Backdrop className='vui-overlay' />
-      <BaseDialog.Popup className={cx('vui-dialog', className)} {...props}>
+      <BaseDialog.Popup className={cx('vui-dialog', className)} data-size={size === 'lg' ? 'lg' : undefined} {...props}>
         {children}
         {closeLabel !== null && (
           <BaseDialog.Close className='vui-btn vui-dialog-close' data-variant='quiet' data-size='sm' data-icon aria-label={closeLabel ?? words.close}>

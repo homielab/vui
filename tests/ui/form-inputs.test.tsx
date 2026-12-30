@@ -10,7 +10,9 @@ import { CurrencyInput } from '../../registry/vui/ui/currency-input'
 import { DatePicker } from '../../registry/vui/ui/date-picker'
 import { HoaGiapPicker } from '../../registry/vui/ui/hoa-giap'
 import { PhoneInput } from '../../registry/vui/ui/id-input'
+import { Input } from '../../registry/vui/ui/input'
 import { OtpInput } from '../../registry/vui/ui/otp'
+import { Textarea } from '../../registry/vui/ui/textarea'
 import { blur, cleanup, click, focus, mount, press, type } from './dom'
 
 afterEach(cleanup)
@@ -240,4 +242,40 @@ test('DatePicker and PhoneInput: the reset listener is attached once across re-r
   } finally {
     HTMLFormElement.prototype.addEventListener = add
   }
+})
+
+test('Input and Textarea with maxCount count past the limit without stopping the typing', async () => {
+  const ref = createRef<HTMLInputElement>()
+  const host = await mount(
+    <form>
+      <Input label='Tiêu đề' maxCount={5} defaultValue='abc' ref={ref} />
+      <Textarea label='Mô tả' maxCount={5} value='abcdefg' onChange={() => {}} />
+    </form>
+  )
+  const [own, controlled] = host.querySelectorAll('.vui-field')
+  const count = (field: Element) => field.querySelector<HTMLElement>('.vui-field-count')!
+  const input = own!.querySelector('input')!
+  expect(ref.current).toBe(input)
+  expect(input.hasAttribute('maxlength')).toBe(false)
+  expect(count(own!).textContent).toBe('3 / 5')
+  expect(input.getAttribute('aria-describedby')).toContain(count(own!).id)
+  await type(input, 'abcdef')
+  expect(count(own!).textContent).toBe('6 / 5')
+  expect(count(own!).hasAttribute('data-over')).toBe(true)
+  expect(own!.querySelector('[role="status"]')!.textContent).toContain('1')
+  await act(async () => host.querySelector('form')!.reset())
+  expect(count(own!).textContent).toBe('3 / 5')
+  expect(count(controlled!).textContent).toBe('7 / 5')
+})
+
+test('the count follows a default value that arrives late', async () => {
+  let fill!: (text: string) => void
+  function Late() {
+    const [text, setText] = useState('')
+    fill = setText
+    return <Input label='Tên' maxCount={10} defaultValue={text} />
+  }
+  const host = await mount(<Late />)
+  await act(async () => fill('hello'))
+  expect(host.querySelector('.vui-field-count')!.textContent).toBe('5 / 10')
 })

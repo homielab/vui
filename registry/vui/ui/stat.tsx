@@ -1,6 +1,7 @@
 'use client'
 
-import { createContext, useContext, type ComponentProps, type ReactNode } from 'react'
+import { useRender } from '@base-ui/react/use-render'
+import { createContext, useContext, type ComponentProps, type ReactElement, type ReactNode } from 'react'
 
 import { useVuiLocale } from '@/registry/vui/lib/locale'
 import { statText } from '@/registry/vui/lib/messages'
@@ -39,6 +40,12 @@ export interface StatProps extends Omit<ComponentProps<'div'>, 'title'> {
   trendText?: string
   /** Decoration at the top end; hidden from screen readers. */
   icon?: ReactNode
+  /** Colours the value when it needs a look. Say why in the label or the description: colour alone is not read out. */
+  tone?: 'accent' | 'danger'
+  /** Makes the whole stat a link, named by its label. */
+  href?: string
+  /** Your router's link in place of the <a>: render={<Link to='/orders' />}. */
+  render?: ReactElement
 }
 
 /** One figure: a label, a big value, an optional trend in words and a line under it. */
@@ -50,15 +57,19 @@ export function Stat({
   change,
   trendText,
   icon,
+  tone,
+  href,
+  render,
   className,
   ...props
 }: StatProps) {
   const words = statText[useVuiLocale() ?? 'vi']
   const inGroup = useContext(InGroup)
+  const link = useRender({ defaultTagName: 'a', render, props: { className: 'vui-stat-link', ...(href !== undefined && { href }), children: label } })
   const body = (
     <>
       <dt className='vui-stat-label'>
-        {label}
+        {href !== undefined || render ? link : label}
         {icon && (
           <span className='vui-stat-icon' aria-hidden='true'>
             {icon}
@@ -82,12 +93,12 @@ export function Stat({
   )
   if (inGroup)
     return (
-      <div className={cx('vui-stat', className)} {...props}>
+      <div className={cx('vui-stat', className)} data-tone={tone} {...props}>
         {body}
       </div>
     )
   return (
-    <dl className={cx('vui-stat', className)} {...(props as ComponentProps<'dl'>)}>
+    <dl className={cx('vui-stat', className)} data-tone={tone} {...(props as ComponentProps<'dl'>)}>
       {body}
     </dl>
   )

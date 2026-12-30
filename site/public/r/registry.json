@@ -68,7 +68,7 @@
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
-      "description": "Text field with a visible label, hint and error.",
+      "description": "Text field with a visible label, hint, error and an optional character count.",
       "files": [
         {
           "path": "registry/vui/ui/input.tsx",
@@ -77,7 +77,8 @@
       ],
       "registryDependencies": [
         "@vui/vui-lib",
-        "@vui/use-validity"
+        "@vui/use-validity",
+        "@vui/use-count"
       ]
     },
     {
@@ -226,7 +227,7 @@
       "registryDependencies": [
         "@vui/vui-lib",
         "@vui/use-validity",
-        "@vui/locale"
+        "@vui/use-count"
       ]
     },
     {
@@ -591,6 +592,22 @@
       ],
       "registryDependencies": [
         "@vui/vi",
+        "@vui/locale"
+      ]
+    },
+    {
+      "name": "use-count",
+      "type": "registry:lib",
+      "title": "Character count hook",
+      "description": "Internal hook behind the character count of Input and Textarea.",
+      "files": [
+        {
+          "path": "registry/vui/lib/use-count.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib",
         "@vui/locale"
       ]
     },
@@ -1604,6 +1621,9 @@
       "type": "registry:ui",
       "title": "Stat",
       "description": "One figure at a glance: a label, a big value, a trend in words; a group with dividers.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
       "files": [
         {
           "path": "registry/vui/ui/stat.tsx",

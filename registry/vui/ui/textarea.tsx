@@ -1,11 +1,10 @@
 'use client'
 
-import { useEffect, useId, useMemo, useRef, useState, type ComponentProps, type ReactNode } from 'react'
+import { useId, type ComponentProps, type ReactNode } from 'react'
 
-import { useVuiLocale } from '@/registry/vui/lib/locale'
-import { textareaText } from '@/registry/vui/lib/messages'
+import { useCount } from '@/registry/vui/lib/use-count'
 import { quietChecks, useNativeError } from '@/registry/vui/lib/use-validity'
-import { cx, mergeRefs } from '@/registry/vui/lib/vui'
+import { cx } from '@/registry/vui/lib/vui'
 
 export interface TextareaProps extends ComponentProps<'textarea'> {
   label: ReactNode
@@ -14,6 +13,8 @@ export interface TextareaProps extends ComponentProps<'textarea'> {
   error?: ReactNode
   /** Show "12 / 500" under the box; needs maxLength. Works with value or defaultValue. */
   showCount?: boolean
+  /** Counts to this number without stopping the typing: for a limit your own validation checks. Use it in place of `showCount` and `maxLength`. */
+  maxCount?: number
   /**
    * What screen readers hear as the limit comes close (the last tenth, 20 characters at
    * most). Default: "Còn 12 ký tự", "Đã hết số ký tự cho phép", "Vượt 3 ký tự".
@@ -31,7 +32,8 @@ export function Textarea({
   hint,
   error,
   showCount,
-  remainingLabel: ownRemainingLabel,
+  maxCount,
+  remainingLabel,
   size,
   className,
   fieldClassName,
@@ -51,30 +53,12 @@ export function Textarea({
   const autoId = useId()
   const areaId = id ?? autoId
   const native = useNativeError(error)
-  const words = textareaText[useVuiLocale() ?? 'vi']
-  const remainingLabel = ownRemainingLabel ?? words.remaining
   const shownError = error || native.message || undefined
   const note = shownError || hint
   const noteId = note ? `${areaId}-note` : undefined
 
-  // The count follows a controlled value, or tracks what is typed when uncontrolled.
-  const initialLength = String(defaultValue ?? '').length
-  const [ownLength, setOwnLength] = useState(initialLength)
-  const areaRef = useRef<HTMLTextAreaElement>(null)
-  const refs = useMemo(() => mergeRefs(areaRef, ref), [ref])
-  // A form reset puts the default text back without a change event
-  useEffect(() => {
-    const form = areaRef.current?.form
-    if (!form) return
-    const reset = () => setOwnLength(initialLength)
-    form.addEventListener('reset', reset)
-    return () => form.removeEventListener('reset', reset)
-  }, [initialLength])
-  const counted = Boolean(showCount && maxLength)
-  const length = value !== undefined ? String(value).length : ownLength
-  const remaining = (maxLength ?? 0) - length
-  const near = counted && remaining <= Math.min(20, Math.ceil((maxLength ?? 0) / 10))
-  const countId = counted ? `${areaId}-count` : undefined
+  const { ref: refs, onChange: countTyped, shown } = useCount({ limit: maxCount ?? (showCount ? maxLength : undefined), value, defaultValue, remainingLabel, ref })
+  const countId = shown ? `${areaId}-count` : undefined
 
   return (
     <div ref={quietChecks} className={cx('vui-field', fieldClassName)} data-invalid={shownError ? '' : undefined}>
@@ -107,12 +91,12 @@ export function Textarea({
           onInput?.(event)
         }}
         onChange={(event) => {
-          if (counted) setOwnLength(event.currentTarget.value.length)
+          countTyped(event)
           native.onChange(event)
           onChange?.(event)
         }}
       />
-      {(note || counted) && (
+      {(note || shown) && (
         <div className='vui-field-foot'>
           {shownError ? (
             <div key='error' id={noteId} className='vui-hint' role='alert'>
@@ -125,17 +109,17 @@ export function Textarea({
           ) : (
             <span />
           )}
-          {counted && (
-            <span id={countId} className='vui-field-count'>
-              {length} / {maxLength}
+          {shown && (
+            <span id={countId} className='vui-field-count' data-over={shown.over || undefined}>
+              {shown.text}
             </span>
           )}
         </div>
       )}
       {/* The visible count is read with the field (aria-describedby); this speaks up only near the limit */}
-      {counted && (
+      {shown && (
         <span className='vui-sr-only' role='status'>
-          {near ? remainingLabel(remaining) : ''}
+          {shown.status}
         </span>
       )}
     </div>

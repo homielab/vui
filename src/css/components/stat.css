@@ -82,6 +82,40 @@
     font-variant-numeric: tabular-nums;
     line-height: 1.15;
   }
+  /* A figure that needs a look: the label or the line under it says why */
+  .vui-stat[data-tone='accent'] > .vui-stat-value {
+    color: var(--vui-color-accent-default);
+  }
+  .vui-stat[data-tone='danger'] > .vui-stat-value {
+    color: var(--vui-color-danger-default);
+  }
+  /* The link in the label covers the whole stat: <dt class="vui-stat-label"><a class="vui-stat-link" href="…"> */
+  .vui-stat-link {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--vui-color-border-strong);
+    text-underline-offset: 0.2em;
+  }
+  .vui-stat-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  /* The icon lies over the link: a click on it goes through */
+  .vui-stat-link ~ .vui-stat-icon {
+    pointer-events: none;
+  }
+  .vui-stat:has(.vui-stat-link:hover) {
+    background: var(--vui-color-bg-fill);
+  }
+  .vui-stat-link:focus-visible {
+    outline: none;
+  }
+  .vui-stat-link:focus-visible::after {
+    outline: 2px solid var(--vui-color-focus);
+    outline-offset: -4px;
+    border-radius: var(--vui-radius-md);
+  }
   .vui-stat-desc {
     color: var(--vui-color-text-muted);
     font-size: var(--vui-font-size-small);

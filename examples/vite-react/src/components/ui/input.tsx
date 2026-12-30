@@ -1,5 +1,6 @@
 import { useId, type ComponentProps, type ReactNode } from 'react'
 
+import { useCount } from '@/lib/use-count'
 import { quietChecks, useNativeError } from '@/lib/use-validity'
 import { cx } from '@/lib/vui'
 
@@ -12,6 +13,12 @@ export interface InputProps extends Omit<ComponentProps<'input'>, 'size'> {
    * appears. Say what is wrong and how to fix it.
    */
   error?: ReactNode
+  /** Show "12 / 60" under the box; needs maxLength, which stops the typing there. Works with value or defaultValue. */
+  showCount?: boolean
+  /** Counts to this number without stopping the typing: for a limit your own validation checks. Use it in place of `showCount` and `maxLength`. */
+  maxCount?: number
+  /** What screen readers hear as the limit comes close. Default: "Còn 12 ký tự", "Đã hết số ký tự cho phép", "Vượt 3 ký tự". */
+  remainingLabel?: (remaining: number) => string
   /** lg: 48px tall, for touch screens and sign-in pages. */
   size?: 'md' | 'lg'
   /** Classes for the wrapper; className goes on the <input>. */
@@ -22,11 +29,18 @@ export function Input({
   label,
   hint,
   error,
+  showCount,
+  maxCount,
+  remainingLabel,
   size,
   className,
   fieldClassName,
   id,
+  ref,
   required,
+  maxLength,
+  value,
+  defaultValue,
   onInvalid,
   onChange,
   onInput,
@@ -42,6 +56,21 @@ export function Input({
   // The field looks invalid whether the error came as `error` or as the caller's aria-invalid
   const isInvalid = Boolean(shownError) || (invalid !== undefined && invalid !== false && invalid !== 'false')
 
+  const { ref: refs, onChange: countTyped, shown } = useCount({ limit: maxCount ?? (showCount ? maxLength : undefined), value, defaultValue, remainingLabel, ref })
+  const countId = shown ? `${inputId}-count` : undefined
+  const note = shownError ? (
+    // role="alert": read out when the error appears, not only when the field is focused
+    <div key='error' id={noteId} className='vui-hint' role='alert'>
+      {shownError}
+    </div>
+  ) : (
+    hint && (
+      <div key='hint' id={noteId} className='vui-hint'>
+        {hint}
+      </div>
+    )
+  )
+
   return (
     <div ref={quietChecks} className={cx('vui-field', fieldClassName)} data-invalid={isInvalid ? '' : undefined}>
       <label className='vui-label' htmlFor={inputId}>
@@ -53,18 +82,23 @@ export function Input({
         )}
       </label>
       <input
+        ref={refs}
         id={inputId}
         className={cx('vui-input', className)}
         data-size={size === 'lg' ? 'lg' : undefined}
         required={required}
+        maxLength={maxLength}
+        value={value}
+        defaultValue={defaultValue}
         {...props}
         aria-invalid={shownError ? true : invalid}
-        aria-describedby={cx(describedBy, noteId) || undefined}
+        aria-describedby={cx(describedBy, noteId, countId) || undefined}
         onInvalid={(event) => {
           native.onInvalid(event)
           onInvalid?.(event)
         }}
         onChange={(event) => {
+          countTyped(event)
           native.onChange(event)
           onChange?.(event)
         }}
@@ -73,17 +107,20 @@ export function Input({
           onInput?.(event)
         }}
       />
-      {shownError ? (
-        // role="alert": read out when the error appears, not only when the field is focused
-        <div key='error' id={noteId} className='vui-hint' role='alert'>
-          {shownError}
-        </div>
-      ) : (
-        hint && (
-          <div key='hint' id={noteId} className='vui-hint'>
-            {hint}
+      {shown ? (
+        <>
+          <div className='vui-field-foot'>
+            {note || <span />}
+            <span id={countId} className='vui-field-count' data-over={shown.over || undefined}>
+              {shown.text}
+            </span>
           </div>
-        )
+          <span className='vui-sr-only' role='status'>
+            {shown.status}
+          </span>
+        </>
+      ) : (
+        note
       )}
     </div>
   )

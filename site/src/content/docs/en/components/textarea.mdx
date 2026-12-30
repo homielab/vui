@@ -54,6 +54,7 @@ import { Textarea } from '@/components/ui/textarea'
 ```
 
 - **The count**: `showCount` needs `maxLength` and works with both `value` and `defaultValue`. This is a client component.
+- **`maxCount={500}`**: counts without stopping the typing; use it in place of `showCount` and `maxLength` when your form checks the length itself. Past the limit the count changes colour.
 - **`remainingLabel={(n) => …}`**: changes what screen readers hear (`n` is negative past the limit). Vietnamese by default, English under [`VuiProvider`](/en/react/#language).
 
 Install: `npx shadcn add @vui/textarea`. See [React](/en/react/).

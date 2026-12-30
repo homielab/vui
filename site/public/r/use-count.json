@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-count",
+  "title": "Character count hook",
+  "description": "Internal hook behind the character count of Input and Textarea.",
+  "registryDependencies": [
+    "@vui/vui-lib",
+    "@vui/locale"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/lib/use-count.ts",
+      "content": "import {\n  useCallback,\n  useEffect,\n  useRef,\n  useState,\n  type ChangeEvent,\n  type Ref,\n  type RefCallback\n} from 'react'\n\nimport { useVuiLocale } from '@/registry/vui/lib/locale'\nimport { textareaText } from '@/registry/vui/lib/messages'\nimport { mergeRefs } from '@/registry/vui/lib/vui'\n\ntype Field = HTMLInputElement | HTMLTextAreaElement\n\ninterface CountOptions<T extends Field> {\n  /** Characters to count to; undefined for no count. */\n  limit: number | undefined\n  value: unknown\n  defaultValue: unknown\n  remainingLabel?: (remaining: number) => string\n  ref: Ref<T> | undefined\n}\n\nexport interface FieldCount<T extends Field> {\n  ref: RefCallback<T>\n  onChange: (event: ChangeEvent<T>) => void\n  /** Null for a field without a count. `status` is for a hidden live region: it speaks up only near the limit. */\n  shown: { text: string; over: boolean; status: string } | null\n}\n\n/** The \"12 / 500\" of a field: follows a controlled value, or what is typed when uncontrolled. */\nexport function useCount<T extends Field>({\n  limit,\n  value,\n  defaultValue,\n  remainingLabel,\n  ref\n}: CountOptions<T>): FieldCount<T> {\n  const words = textareaText[useVuiLocale() ?? 'vi']\n  const initialLength = String(defaultValue ?? '').length\n  const [ownLength, setOwnLength] = useState<number | null>(null)\n  const field = useRef<T>(null)\n  const refs = useCallback((el: T | null) => mergeRefs(field, ref)(el), [ref])\n  // A form reset puts the default text back without a change event\n  useEffect(() => {\n    const form = field.current?.form\n    if (!form) return\n    const reset = () => setOwnLength(null)\n    form.addEventListener('reset', reset)\n    return () => form.removeEventListener('reset', reset)\n  }, [])\n  const onChange = (event: ChangeEvent<T>) => {\n    if (limit) setOwnLength(event.currentTarget.value.length)\n  }\n  if (!limit) return { ref: refs, onChange, shown: null }\n  const length = value !== undefined ? String(value ?? '').length : (ownLength ?? initialLength)\n  const remaining = limit - length\n  const near = remaining <= Math.min(20, Math.ceil(limit / 10))\n  return {\n    ref: refs,\n    onChange,\n    shown: {\n      text: `${length} / ${limit}`,\n      over: remaining < 0,\n      status: near ? (remainingLabel ?? words.remaining)(remaining) : ''\n    }\n  }\n}\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

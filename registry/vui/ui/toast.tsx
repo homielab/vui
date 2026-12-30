@@ -8,12 +8,14 @@ import { toastText } from '@/registry/vui/lib/messages'
 import { cx } from '@/registry/vui/lib/vui'
 
 export interface ToastOptions {
+  /** A name of your own: a toast with the same id takes the place of the one on screen, so the same news never shows twice. */
+  id?: string
   title: ReactNode
   description?: ReactNode
   tone?: 'info' | 'success' | 'accent' | 'danger'
   /** One action, e.g. Undo. altText tells screen readers how to do it another way. */
   action?: { label: string; altText: string; onClick: () => void }
-  /** Milliseconds; default 5000. Toasts with an action stay 10000. */
+  /** Milliseconds; default 5000. Toasts with an action stay 10000. Infinity: until the user closes it. */
   duration?: number
 }
 
@@ -23,18 +25,27 @@ type ToastData = Pick<ToastOptions, 'tone' | 'action'>
 // Only the browser adds toasts, so nothing is shared between server requests.
 const manager = Toast.createToastManager<ToastData>()
 
-/** Shows a toast. Returns a function that closes it. */
-export function toast({ title, description, tone, action, duration }: ToastOptions) {
+function show({ id: own, title, description, tone, action, duration = action ? 10000 : 5000 }: ToastOptions) {
   const id = manager.add({
+    id: own,
     title,
     description,
-    timeout: duration ?? (action ? 10000 : 5000),
+    // 0: no timer
+    timeout: Number.isFinite(duration) ? duration : 0,
     // Errors are read out at once; the rest wait for the screen reader to finish
     priority: tone === 'danger' ? 'high' : 'low',
     data: { tone, action }
   })
   return () => manager.close(id)
 }
+
+const short = (tone: ToastOptions['tone']) => (title: ReactNode, options?: Omit<ToastOptions, 'title' | 'tone'>) => show({ ...options, title, tone })
+
+/**
+ * Shows a toast. Returns a function that closes it. In short: toast.success('Saved'),
+ * toast.error('Not saved', { description }), toast.info('Syncing').
+ */
+export const toast = Object.assign(show, { success: short('success'), error: short('danger'), info: short('info') })
 
 export interface ToasterProps {
   /** Screen-reader name of the close button. Default 'Đóng' ('Close' in English). */
@@ -77,8 +88,10 @@ function Toasts({ closeLabel, swipe }: { closeLabel: string; swipe: 'left' | 'ri
   const { toasts } = Toast.useToastManager<ToastData>()
   return toasts.map((t) => {
     // The root names only one description; list the text and the action's altText together
-    const textId = t.description ? `${t.id}-text` : undefined
-    const altId = t.data?.action ? `${t.id}-alt` : undefined
+    // An id of the app may hold spaces, which would split aria-describedby
+    const id = t.id.replace(/\s+/g, '-')
+    const textId = t.description ? `${id}-text` : undefined
+    const altId = t.data?.action ? `${id}-alt` : undefined
     const describedBy = [textId, altId].filter(Boolean).join(' ') || undefined
     return (
       <Toast.Root

@@ -156,6 +156,7 @@ for (const table of document.querySelectorAll('.vui-table:has(thead .vui-table-s
 - **Tiêu đề**: có `caption` hoặc tiêu đề gần đó; tiêu đề cột là `th scope="col"`, ô đầu mỗi hàng là `th scope="row"`.
 - **Số**: căn phải bằng `data-align="end"`.
 - **Chữ dài**: ô mặc định không xuống dòng; ghi chú, địa chỉ thì thêm `data-wrap`.
+- **Cột ít quan trọng**: `data-hide-below="sm"`, `"md"` hoặc `"lg"` trên `th` và mọi `td` của cột sẽ ẩn cột khi khung hẹp hơn 32, 44 hoặc 60rem. Không đặt ở cột đầu.
 - **Ô trống**: ghi rõ ("Chưa rõ") thay vì để trắng hay gạch ngang.
 
 ## React
