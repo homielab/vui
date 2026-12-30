@@ -4,6 +4,8 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
+## 0.18.0 - 2026-12-30
+
 ### Added
 
 - `BarChart`: `stacked` puts the series of a label on top of each other, with the total in the data table and at the end of the bar.
@@ -27,6 +29,8 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 - `Combobox`: Esc on a closed list no longer empties the field, and focus selects the name of the chosen item, so typing replaces it.
 - Toasts stay clear of the buttons of a `Drawer`. The buttons of an error toast can be reached by screen readers.
+- `Pagination`: Previous and Next on the first and last page have enough contrast to read.
+- An error toast on screen no longer keeps the quick search of `@homielab/vui-admin` from opening.
 - `Command`: Ctrl+K also opens it on a Mac, outside text fields.
 - `Page`: a short button stays beside the title on phones.
 - `useConfirm`: the description may hold lists and paragraphs.

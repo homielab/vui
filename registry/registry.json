@@ -1892,7 +1892,7 @@
       "title": "VUI helpers",
       "description": "cx() and the theme helpers: THEME_INIT_SCRIPT, getTheme, setTheme.",
       "dependencies": [
-        "@homielab/vui@^0.17.1"
+        "@homielab/vui@^0.18.0"
       ],
       "files": [
         {
