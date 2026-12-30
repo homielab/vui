@@ -4,6 +4,8 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
+## 0.19.0 - 2026-12-30
+
 ### Added
 
 - `TextDiff`: old text against new, by line or by word, with the changed words marked. `rows` takes lines already compared on the server.
