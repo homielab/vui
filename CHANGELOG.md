@@ -4,6 +4,8 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
+## 0.20.0 - 2026-12-31
+
 ### Added
 
 - **Fifteen new components**, each with CSS, React, and docs in Vietnamese and English:

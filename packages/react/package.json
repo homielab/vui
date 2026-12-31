@@ -1,6 +1,6 @@
 {
   "name": "@homielab/vui-react",
-  "version": "0.19.0",
+  "version": "0.20.0",
   "description": "The React components of Vietnam UI (vui), ready to import: buttons, forms, dialogs, menus, tables, charts and Vietnamese inputs. Accessible, typed, in Vietnamese and English.",
   "license": "MIT",
   "author": "HomieLab (https://homielab.com)",
@@ -60,7 +60,7 @@
     "@base-ui/react": "^1.10.0"
   },
   "peerDependencies": {
-    "@homielab/vui": "^0.19.0",
+    "@homielab/vui": "^0.20.0",
     "@types/react": ">=19",
     "react": ">=19",
     "react-dom": ">=19"
