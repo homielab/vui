@@ -1,8 +1,9 @@
 // Choosing from trees and lists, mentioning people, events on a calendar, and the grid, scatter and radar charts.
 import { afterEach, expect, test } from 'bun:test'
-import { act } from 'react'
+import { act, useState } from 'react'
 
 import { VuiProvider } from '../../registry/vui/lib/locale'
+import { AnimatedNumber } from '../../registry/vui/ui/animated-number'
 import {
   EventCalendar,
   type CalendarEvent
@@ -403,4 +404,52 @@ test('their own words in English', async () => {
   expect(text.replaceAll('(Tết)', '')).not.toMatch(
     /[ăđơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/
   )
+})
+
+test('AnimatedNumber: the real number on load, counts to a new one, readers get the final value at once', async () => {
+  let set = (_: number) => {}
+  function Total() {
+    const [value, setValue] = useState(100)
+    set = setValue
+    return (
+      <AnimatedNumber
+        value={value}
+        duration={60}
+        format={(n) => String(Math.round(n))}
+      />
+    )
+  }
+  const host = await mount(<Total />)
+  const [shown, read] = host.querySelectorAll('.vui-animated-number > span')
+  expect([shown.textContent, read.textContent]).toEqual(['100', '100'])
+  const seen = new Set<string>()
+  const watcher = new MutationObserver(() => seen.add(shown.textContent!))
+  watcher.observe(shown, { characterData: true, subtree: true })
+  await act(async () => set(1000))
+  expect(read.textContent).toBe('1000')
+  await until(() => shown.textContent === '1000', 'the count to end')
+  watcher.disconnect()
+  expect(
+    [...seen].some((text) => Number(text) > 100 && Number(text) < 1000)
+  ).toBe(true)
+  await act(async () => set(NaN))
+  expect(shown.textContent).toBe('NaN')
+})
+
+test('AnimatedNumber: a count cut short by duration 0 ends on the real number', async () => {
+  let setDuration = (_: number) => {}
+  let setValue = (_: number) => {}
+  function Total() {
+    const [value, changeValue] = useState(100)
+    const [duration, changeDuration] = useState(60_000)
+    setValue = changeValue
+    setDuration = changeDuration
+    return <AnimatedNumber value={value} duration={duration} format={String} />
+  }
+  const host = await mount(<Total />)
+  const shown = host.querySelector('.vui-animated-number > [aria-hidden]')!
+  await act(async () => setValue(1000))
+  expect(shown.textContent).not.toBe('1000')
+  await act(async () => setDuration(0))
+  expect(shown.textContent).toBe('1000')
 })

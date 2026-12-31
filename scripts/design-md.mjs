@@ -108,12 +108,12 @@ export function designMd({ version, themes: { light, dark } }) {
       'state-change': {
         duration: milliseconds('duration-fast'),
         delay: '0ms',
-        timingFunction: 'ease'
+        timingFunction: token('ease-in-out')
       },
       'surface-enter': {
         duration: milliseconds('duration-normal'),
         delay: '0ms',
-        timingFunction: 'ease-out'
+        timingFunction: token('ease-out')
       }
     },
     components: {

@@ -68,6 +68,25 @@
     block-size: 0;
     padding-block: 0;
   }
+  /* Plain HTML: the same, where the browser can animate to a height of auto */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (interpolate-size: allow-keywords) {
+      details.vui-collapsible {
+        interpolate-size: allow-keywords;
+      }
+      details.vui-collapsible::details-content {
+        block-size: 0;
+        overflow: clip;
+        overflow-clip-margin: 4px;
+        transition:
+          block-size var(--vui-duration-normal) var(--vui-ease-in-out),
+          content-visibility var(--vui-duration-normal) allow-discrete;
+      }
+      details.vui-collapsible[open]::details-content {
+        block-size: auto;
+      }
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     .vui-collapsible-trigger::after,
     .vui-collapsible-panel[data-open],

@@ -1,0 +1,28 @@
+---
+title: "Animated number"
+description: "Con số đếm từ giá trị cũ sang giá trị mới khi nó đổi, để mắt nhận ra ngay."
+---
+
+import PropsTable from '../../../components/PropsTable.astro'
+import ReactDemo from '../../../components/ReactDemo.astro'
+import AnimatedNumberDemo from '../../../demos/animated-number.tsx'
+
+Con số đếm từ giá trị cũ sang giá trị mới khi nó đổi, để mắt nhận ra ngay.
+
+<ReactDemo name="animated-number">
+  <AnimatedNumberDemo client:visible />
+</ReactDemo>
+
+## Hướng dẫn
+
+- **Khi nào dùng**: tổng tiền giỏ hàng, số người đang xem, số dư: con số đổi ngay trước mắt. Con số đứng yên thì viết chữ thường.
+- **Lúc tải trang**: hiện ngay số thật, không đếm từ 0. Đếm từ 0 bắt người xem chờ để biết con số.
+- **`format`**: viết số ở từng bước, nên hãy làm tròn trong đó. Tiền thì dùng `tien` trong `lib/vi`.
+- **Đổi liên tục**: số mới tới khi đang đếm thì đếm tiếp từ chỗ đang hiện.
+- **Trợ năng**: trình đọc màn hình chỉ nhận số cuối. Muốn nó được đọc lên, bọc trong vùng `role="status"`. Người chọn giảm chuyển động thấy số mới ngay.
+
+## React
+
+Cài: `npx shadcn add @vui/animated-number`. Xem [React](/react/).
+
+<PropsTable name="animated-number" />

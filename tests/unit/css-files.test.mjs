@@ -161,3 +161,16 @@ test('a region with its own data-theme paints its page colours and its focus gap
     assert.ok(region.some((body) => prop.test(body)), `[data-theme] lacks ${prop}`)
   }
 })
+
+test('motion.css moves nothing for people who ask for less, on paper, or where a browser lacks scroll timelines', () => {
+  const css = read('motion.css')
+  const outside = css.replace(/@media screen and \(prefers-reduced-motion: no-preference\) \{[\s\S]*?(?=\n\s*@keyframes)/, '')
+  assert.notEqual(outside, css)
+  // Outside that block only the keyframes are left, so no element starts invisible
+  assert.doesNotMatch(outside.replace(/@keyframes[\s\S]*/, ''), /animation|opacity/)
+  assert.match(css, /@supports \(animation-timeline: view\(\)\) \{\s*\.vui-reveal/)
+})
+
+test('curves come from the tokens', () => {
+  for (const name of names) assert.doesNotMatch(read(`components/${name}.css`), /cubic-bezier/, name)
+})

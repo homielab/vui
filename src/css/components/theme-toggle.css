@@ -12,7 +12,7 @@
     transform-box: view-box;
     transform-origin: 50% 50%;
     transition:
-      transform 0.5s cubic-bezier(0.3, 0.7, 0.2, 1),
+      transform 0.5s var(--vui-ease-out),
       opacity var(--vui-duration-normal) ease-out;
   }
   .vui-theme-toggle-disc {

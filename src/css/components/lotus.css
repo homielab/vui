@@ -31,7 +31,7 @@
   }
   .vui-lotus-bloom {
     transform-origin: center;
-    animation: vui-lotus-bloom var(--vui-duration-bloom) cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation: vui-lotus-bloom var(--vui-duration-bloom) var(--vui-ease-out) both;
   }
   @keyframes vui-lotus-bloom {
     from {

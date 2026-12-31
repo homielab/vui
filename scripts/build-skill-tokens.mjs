@@ -67,7 +67,7 @@ md += `
 | --- | --- |
 `
 for (const [name, value] of Object.entries(built.themes.light)) {
-  if (/^vui-(space|radius|size|font|opacity|duration|layer)-/.test(name)) md += `| \`${name}\` | \`${value}\` |\n`
+  if (/^vui-(space|radius|size|font|opacity|duration|ease|layer)-/.test(name)) md += `| \`${name}\` | \`${value}\` |\n`
 }
 md += `
 ## Mái đình (component shapes)

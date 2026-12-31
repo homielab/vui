@@ -1388,12 +1388,34 @@
         "unit": "ms"
       }
     },
+    "slow": {
+      "$value": {
+        "value": 400,
+        "unit": "ms"
+      },
+      "$description": "Something larger arriving: a section, a counted number."
+    },
     "bloom": {
       "$value": {
         "value": 2400,
         "unit": "ms"
       },
       "$description": "The lotus opens into place once."
+    }
+  },
+  "ease": {
+    "$type": "cubicBezier",
+    "out": {
+      "$value": [0.2, 0.7, 0.2, 1],
+      "$description": "Coming in: fast, then settling."
+    },
+    "in": {
+      "$value": [0.4, 0, 1, 1],
+      "$description": "Going away."
+    },
+    "in-out": {
+      "$value": [0.4, 0, 0.2, 1],
+      "$description": "Moving from one place to another while on screen."
     }
   },
   "size": {

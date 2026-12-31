@@ -1,0 +1,6 @@
+/* Animated number: digits of one width, so nothing beside it moves while it counts.
+     <span class="vui-animated-number"><span aria-hidden="true">1.250</span><span class="vui-sr-only">1.250</span></span> */
+.vui-animated-number {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

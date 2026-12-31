@@ -1,0 +1,71 @@
+/* Motion for your own content, loaded on its own: @homielab/vui/motion.css. Components bring theirs.
+     .vui-enter    comes in when it is put on the page; data-from says from where
+     .vui-stagger  its children come in one after another
+     .vui-reveal   comes in as it is scrolled into sight; for landing pages, not for app screens
+     Only on screens and only when the person has not asked for less motion. Without that, or in a browser
+     without scroll timelines, everything is simply there. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .vui-enter,
+  .vui-stagger > * {
+    animation: vui-enter var(--vui-duration-slow) var(--vui-ease-out)
+      var(--vui-enter-delay, 0ms) backwards;
+  }
+  :is(.vui-enter, .vui-stagger, .vui-reveal)[data-from='bottom'] {
+    --vui-enter-move: 0 16px;
+  }
+  :is(.vui-enter, .vui-stagger, .vui-reveal)[data-from='top'] {
+    --vui-enter-move: 0 -16px;
+  }
+  :is(.vui-enter, .vui-stagger, .vui-reveal)[data-from='start'] {
+    --vui-enter-move: -16px 0;
+  }
+  :is(.vui-enter, .vui-stagger, .vui-reveal)[data-from='end'] {
+    --vui-enter-move: 16px 0;
+  }
+  :is(.vui-enter, .vui-stagger, .vui-reveal)[data-from='start']:dir(rtl) {
+    --vui-enter-move: 16px 0;
+  }
+  :is(.vui-enter, .vui-stagger, .vui-reveal)[data-from='end']:dir(rtl) {
+    --vui-enter-move: -16px 0;
+  }
+  :is(.vui-enter, .vui-stagger, .vui-reveal)[data-from='scale'] {
+    --vui-enter-scale: 0.96;
+  }
+  /* 50ms apart; from the eighth on they come together, so a long list is not waited for */
+  .vui-stagger > :nth-child(2) {
+    --vui-enter-delay: 50ms;
+  }
+  .vui-stagger > :nth-child(3) {
+    --vui-enter-delay: 100ms;
+  }
+  .vui-stagger > :nth-child(4) {
+    --vui-enter-delay: 150ms;
+  }
+  .vui-stagger > :nth-child(5) {
+    --vui-enter-delay: 200ms;
+  }
+  .vui-stagger > :nth-child(6) {
+    --vui-enter-delay: 250ms;
+  }
+  .vui-stagger > :nth-child(7) {
+    --vui-enter-delay: 300ms;
+  }
+  .vui-stagger > :nth-child(n + 8) {
+    --vui-enter-delay: 350ms;
+  }
+
+  @supports (animation-timeline: view()) {
+    .vui-reveal {
+      animation: vui-enter linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+@keyframes vui-enter {
+  from {
+    opacity: 0;
+    translate: var(--vui-enter-move, none);
+    scale: var(--vui-enter-scale, none);
+  }
+}

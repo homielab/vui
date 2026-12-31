@@ -27,6 +27,7 @@ const NAMESPACES = [
   { token: 'vui-font-size-', key: 'text-', utility: 'text-' },
   { token: 'vui-font-line-height-', key: 'leading-', utility: 'leading-' },
   { token: 'vui-radius-', key: 'radius-', utility: 'rounded-' },
+  { token: 'vui-ease-', key: 'ease-', utility: 'ease-' },
   { token: 'vui-shadow-', key: 'shadow-', utility: 'shadow-' },
   { token: 'vui-size-control-', key: 'spacing-control-', utility: 'h-control-' }
 ]

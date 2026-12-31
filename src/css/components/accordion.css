@@ -53,6 +53,26 @@
     padding-inline: var(--vui-space-1);
     color: var(--vui-color-text-muted);
   }
+  /* The body slides open where the browser can animate to a height of auto; elsewhere it opens at once */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (interpolate-size: allow-keywords) {
+      .vui-accordion-item {
+        interpolate-size: allow-keywords;
+      }
+      .vui-accordion-item::details-content {
+        block-size: 0;
+        overflow: clip;
+        /* Room for the focus ring of a link at the edge */
+        overflow-clip-margin: 4px;
+        transition:
+          block-size var(--vui-duration-normal) var(--vui-ease-in-out),
+          content-visibility var(--vui-duration-normal) allow-discrete;
+      }
+      .vui-accordion-item[open]::details-content {
+        block-size: auto;
+      }
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     .vui-accordion-item > summary::after {
       transition: none;

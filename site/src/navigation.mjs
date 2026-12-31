@@ -7,7 +7,7 @@ const COMPONENT_GROUPS = [
   [['Form', 'Forms'], ['input', 'input-group', 'password-input', 'search-input', 'number-field', 'currency-input', 'id-input', 'textarea', 'mention-input', 'select', 'combobox', 'tags-input', 'address-select', 'tree-select', 'transfer-list', 'checkbox', 'radio-group', 'switch', 'slider', 'range-slider', 'color-picker', 'fieldset', 'join', 'toggle-group', 'otp', 'file-input', 'rating', 'calendar', 'date-picker', 'time-picker']],
   [['Phản hồi', 'Feedback'], ['alert', 'toast', 'progress', 'radial-progress', 'meter', 'spinner', 'skeleton', 'status', 'indicator', 'countdown', 'empty-state']],
   [['Lớp phủ', 'Overlays'], ['dialog', 'drawer', 'popover', 'tooltip', 'dropdown-menu', 'context-menu', 'command', 'preview-card', 'lightbox', 'tour']],
-  [['Điều hướng và dữ liệu', 'Navigation and data'], ['navbar', 'megamenu', 'nav-menu', 'sidebar', 'menubar', 'toolbar', 'dock', 'fab', 'link', 'skip-link', 'tabs', 'accordion', 'collapsible', 'steps', 'breadcrumb', 'pagination', 'table', 'description-list', 'tree', 'stat', 'segment-bar', 'bar-chart', 'line-chart', 'donut-chart', 'scatter-chart', 'radar-chart', 'heatmap', 'sparkline', 'vietqr', 'qr-code', 'list', 'event-calendar', 'timeline', 'chat-bubble', 'carousel', 'diff', 'text-diff', 'hover-gallery']],
+  [['Điều hướng và dữ liệu', 'Navigation and data'], ['navbar', 'megamenu', 'nav-menu', 'sidebar', 'menubar', 'toolbar', 'dock', 'fab', 'link', 'skip-link', 'tabs', 'accordion', 'collapsible', 'steps', 'breadcrumb', 'pagination', 'table', 'description-list', 'tree', 'stat', 'animated-number', 'segment-bar', 'bar-chart', 'line-chart', 'donut-chart', 'scatter-chart', 'radar-chart', 'heatmap', 'sparkline', 'vietqr', 'qr-code', 'list', 'event-calendar', 'timeline', 'chat-bubble', 'carousel', 'diff', 'text-diff', 'hover-gallery']],
   [['Bản sắc', 'Signature'], ['seal', 'merit-card', 'lich-bloc', 'li-xi', 'cau-doi', 'lotus', 'zodiac', 'hoa-giap', 'vn-icon', 'aura', 'motif', 'mask', 'vn-flag']]
 ]
 
@@ -35,6 +35,7 @@ export const NAV = [
       ['themes', 'Bộ theme', 'Themes'],
       ['theming', 'Sáng và tối', 'Light and dark'],
       ['customize', 'Tuỳ biến', 'Customise'],
+      ['motion', 'Chuyển động', 'Motion'],
       ['motifs', 'Họa tiết', 'Motifs']
     ]
   },
@@ -217,6 +218,7 @@ export const RELATED = {
   heatmap: ['bar-chart', 'table', 'event-calendar'],
   'scatter-chart': ['line-chart', 'bar-chart', 'heatmap'],
   'radar-chart': ['bar-chart', 'stat', 'rating'],
+  'animated-number': ['stat', 'countdown', 'number-field'],
   'vn-flag': ['select', 'id-input', 'seal']
 }
 

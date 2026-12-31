@@ -176,7 +176,7 @@ pages.push({
 
 // Classes and the data-* values each one is styled for: from the CSS, and from the markup the docs show
 const css =
-  `${await read('dist/vui.css')}\n${await read('dist/patterns.css')}`.replace(
+  `${await read('dist/vui.css')}\n${await read('dist/patterns.css')}\n${await read('dist/motion.css')}`.replace(
     /\/\*[\s\S]*?\*\//g,
     ''
   )

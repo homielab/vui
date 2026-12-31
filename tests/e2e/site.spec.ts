@@ -8,7 +8,7 @@ import { expect, test } from '@playwright/test'
 const unfoldCode = (page: import('@playwright/test').Page) =>
   page.evaluate(() => document.querySelectorAll('.vui-preview-code[data-folded]').forEach((el) => el.removeAttribute('data-folded')))
 
-const PAGES = ['/', '/colors/', '/chart-colors/', '/components/button/', '/components/input/', '/components/icon/', '/en/components/icon/', '/components/vn-icon/', '/en/components/vn-icon/', '/components/input-group/', '/components/description-list/', '/components/meter/', '/components/qr-code/', '/components/heatmap/', '/components/scatter-chart/', '/components/radar-chart/', '/components/event-calendar/', '/ai-skill/', '/forms/', '/motifs/', '/editor-themes/', '/customize/', '/en/']
+const PAGES = ['/', '/colors/', '/chart-colors/', '/components/button/', '/components/input/', '/components/icon/', '/en/components/icon/', '/components/vn-icon/', '/en/components/vn-icon/', '/components/input-group/', '/components/description-list/', '/components/meter/', '/components/qr-code/', '/components/heatmap/', '/components/scatter-chart/', '/components/radar-chart/', '/components/event-calendar/', '/ai-skill/', '/forms/', '/motion/', '/motifs/', '/editor-themes/', '/customize/', '/en/']
 
 for (const theme of ['light', 'dark'] as const) {
   test.describe(`${theme} theme`, () => {
@@ -194,7 +194,7 @@ for (const width of [360, 390]) {
 
 // Basic finish checks, on every page, at phone and desktop widths.
 const ALL_PAGES = ['/', '/getting-started/', '/showcase/', '/en/showcase/', '/changelog/', '/en/changelog/', '/examples/', '/en/examples/', '/frameworks/', '/en/frameworks/', '/principles/', '/colors/', '/chart-colors/', '/typography/', '/vietnam-ui-sans/', '/en/vietnam-ui-sans/', '/tokens/', '/themes/', '/en/themes/', '/theming/', '/customize/', '/motifs/',
-  '/components/button/', '/components/card/', '/components/input/', '/components/input-group/', '/components/description-list/', '/components/lightbox/', '/components/toolbar/', '/components/event-calendar/', '/components/heatmap/', '/components/scatter-chart/', '/components/radar-chart/', '/components/transfer-list/', '/components/tree-select/', '/tailwind/', '/react/', '/admin/', '/en/admin/', '/editor-themes/', '/wallpapers/', '/en/wallpapers/', '/ai-skill/', '/forms/', '/en/forms/', '/blocks/', '/app-screens/', '/landing/', '/commerce/', '/lunar-blocks/', '/native/', '/en/', '/en/colors/', '/en/blocks/', '/en/app-screens/', '/en/landing/', '/en/commerce/', '/en/lunar-blocks/', '/en/native/',
+  '/components/button/', '/components/card/', '/components/input/', '/components/input-group/', '/components/description-list/', '/components/lightbox/', '/components/toolbar/', '/components/event-calendar/', '/components/heatmap/', '/components/scatter-chart/', '/components/radar-chart/', '/components/transfer-list/', '/components/tree-select/', '/tailwind/', '/react/', '/admin/', '/en/admin/', '/editor-themes/', '/wallpapers/', '/en/wallpapers/', '/ai-skill/', '/forms/', '/en/forms/', '/motion/', '/en/motion/', '/blocks/', '/app-screens/', '/landing/', '/commerce/', '/lunar-blocks/', '/native/', '/en/', '/en/colors/', '/en/blocks/', '/en/app-screens/', '/en/landing/', '/en/commerce/', '/en/lunar-blocks/', '/en/native/',
   '/tools/lunar-converter/', '/tools/money-to-words/', '/tools/vietqr/', '/tools/can-chi/', '/en/tools/lunar-converter/', '/en/tools/money-to-words/', '/en/tools/vietqr/', '/en/tools/can-chi/', '/tools/tet-countdown/', '/tools/tet-card/', '/tools/remove-marks/', '/tools/old-provinces/', '/tools/cccd/', '/en/tools/tet-countdown/', '/en/tools/tet-card/', '/en/tools/remove-marks/', '/en/tools/old-provinces/', '/en/tools/cccd/', '/tools/lich-am-2027/', '/en/tools/lich-am-2027/']
 
 for (const width of [360, 1280]) {
@@ -427,6 +427,11 @@ const DEMOS: [string, (page: import('@playwright/test').Page) => Promise<void>][
     await demo.getByRole('button', { name: 'Tuần' }).click()
     await expect(demo.getByRole('region', { name: /14 tháng 2/ })).toBeVisible()
   }],
+  ['/components/animated-number/', async (page) => {
+    const demo = page.locator('.vui-react-demo')
+    await demo.getByRole('button', { name: 'Tăng' }).click()
+    await expect(demo.locator('.vui-animated-number > [aria-hidden]')).toHaveText(/255\.000/)
+  }],
   ['/components/tour/', async (page) => {
     await page.locator('.vui-react-demo').getByRole('button', { name: 'Xem hướng dẫn' }).click()
     await page.getByRole('button', { name: 'Tiếp' }).click()
@@ -466,6 +471,26 @@ test('scatter chart: each mark is drawn where its number is', async ({ page }) =
   )
   expect(off.length).toBe(10)
   expect(Math.max(...off)).toBeLessThan(1.5)
+})
+
+test('an accordion slides open, and opens at once with reduced motion', async ({ page }) => {
+  for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+    await page.emulateMedia({ reducedMotion })
+    await page.goto('/components/accordion/')
+    // The heights of a closed item in the frames after it opens
+    const heights = await page.locator('.vui-accordion-item:not([open])').first().evaluate(async (item: HTMLDetailsElement) => {
+      const seen = [item.offsetHeight]
+      item.open = true
+      for (let i = 0; i < 40; i++) {
+        await new Promise(requestAnimationFrame)
+        seen.push(item.offsetHeight)
+      }
+      return seen
+    })
+    const between = heights.filter((height) => height > heights[0] + 1 && height < heights.at(-1)! - 1)
+    expect(heights.at(-1)).toBeGreaterThan(heights[0])
+    expect(between.length > 0).toBe(reducedMotion === 'no-preference')
+  }
 })
 
 // Long content: the buttons at the bottom stay in view, and never cover the field in use

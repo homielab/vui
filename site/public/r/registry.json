@@ -2330,6 +2330,21 @@
       ]
     },
     {
+      "name": "animated-number",
+      "type": "registry:ui",
+      "title": "Animated number",
+      "description": "A number that counts from its old value to the new one when it changes.",
+      "files": [
+        {
+          "path": "registry/vui/ui/animated-number.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
       "name": "sign-in",
       "type": "registry:block",
       "title": "Sign-in screen",

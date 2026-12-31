@@ -9,6 +9,7 @@
 //   dist/tailwind.css  Tailwind v4 theme (bg-primary, text-ink, …) + dark: variant
 //   dist/shadcn.css    shadcn/ui theme variables mapped to --vui-*, light + .dark
 //   dist/patterns.css  the motifs and the zodiac glyphs as CSS masks
+//   dist/motion.css    entrances for the app's own content: .vui-enter, .vui-stagger, .vui-reveal
 //   dist/components.css  tokens + components, without base element styles
 //   dist/base.css      base element styles only
 //   dist/components/<name>.css  one component and what it imports; sizes.json
@@ -444,6 +445,7 @@ ${shadcnVars}
 }
 `
 await writeFile(path.join(dist, 'patterns.css'), patternsCss)
+await writeFile(path.join(dist, 'motion.css'), `${banner}${layerOrder}\n@layer vui.components {\n${stripComments(await read('src/css/motion.css'))}}\n`)
 // Standalone lotus. Inline it to theme it: --vui-lotus-ink and
 // --vui-lotus-ground fall back to đỏ son on men ngọc when used as <img>.
 const lotusColours = {

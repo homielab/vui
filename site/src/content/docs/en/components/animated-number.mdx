@@ -1,0 +1,28 @@
+---
+title: "Animated number"
+description: "A number that counts from its old value to the new one when it changes, so the eye catches it."
+---
+
+import PropsTable from '../../../../components/PropsTable.astro'
+import ReactDemo from '../../../../components/ReactDemo.astro'
+import AnimatedNumberDemo from '../../../../demos/en/animated-number.tsx'
+
+A number that counts from its old value to the new one when it changes, so the eye catches it.
+
+<ReactDemo name="animated-number">
+  <AnimatedNumberDemo client:visible />
+</ReactDemo>
+
+## Guidelines
+
+- **When to use**: the total of a cart, people online, a balance: a number that changes in front of the person. One that stays is plain text.
+- **On load**: the real number shows at once, not a count from 0, which only makes people wait for it.
+- **`format`** writes the number at every step, so round it there. For đồng use `tien` from `lib/vi`.
+- **Quick changes**: a new value during a count carries on from the number on screen.
+- **Accessibility**: screen readers get the final number only. To have it read out, wrap it in a `role="status"` region. With reduced motion the new number shows at once.
+
+## React
+
+Install: `npx shadcn add @vui/animated-number`. See [React](/en/react/).
+
+<PropsTable name="animated-number" lang="en" />

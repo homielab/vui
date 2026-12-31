@@ -112,6 +112,9 @@
   --radius-pill: var(--vui-radius-pill);
   --radius-seal: var(--vui-radius-seal);
 
+  --ease-out: var(--vui-ease-out);
+  --ease-in: var(--vui-ease-in);
+  --ease-in-out: var(--vui-ease-in-out);
   --shadow-sm: var(--vui-shadow-sm);
   --shadow-md: var(--vui-shadow-md);
 

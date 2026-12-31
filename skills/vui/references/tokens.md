@@ -125,7 +125,11 @@ Values of the default theme, Mái đình. Đầm sen has the same names with its
 | `vui-opacity-pattern-bold` | `0.35` |
 | `vui-duration-fast` | `0.15s` |
 | `vui-duration-normal` | `0.2s` |
+| `vui-duration-slow` | `0.4s` |
 | `vui-duration-bloom` | `2.4s` |
+| `vui-ease-out` | `cubic-bezier(0.2, 0.7, 0.2, 1)` |
+| `vui-ease-in` | `cubic-bezier(0.4, 0, 1, 1)` |
+| `vui-ease-in-out` | `cubic-bezier(0.4, 0, 0.2, 1)` |
 | `vui-size-control-sm` | `32px` |
 | `vui-size-control-md` | `40px` |
 | `vui-size-control-lg` | `48px` |

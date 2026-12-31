@@ -151,7 +151,7 @@
   dialog.vui-drawer[open] {
     translate: 0 0;
     transition-duration: var(--vui-duration-normal);
-    transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-timing-function: var(--vui-ease-out);
   }
   @starting-style {
     dialog.vui-drawer[open] {
@@ -159,7 +159,7 @@
     }
   }
   .vui-drawer[data-open] {
-    animation: vui-drawer-in var(--vui-duration-normal) cubic-bezier(0.2, 0.7, 0.2, 1);
+    animation: vui-drawer-in var(--vui-duration-normal) var(--vui-ease-out);
   }
   .vui-drawer[data-closed] {
     animation: vui-drawer-out var(--vui-duration-fast) ease-in forwards;

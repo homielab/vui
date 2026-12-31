@@ -1,0 +1,86 @@
+---
+title: "Chuyển động"
+description: "Nhịp và đường cong chung, class để nội dung của bạn hiện dần, và khi nào nên đứng yên."
+---
+
+import '@homielab/vui/motion.css'
+import Preview from '../../components/Preview.astro'
+import ReactDemo from '../../components/ReactDemo.astro'
+import AnimatedNumberDemo from '../../demos/animated-number.tsx'
+
+Chuyển động trong Vietnam UI trả lời một thao tác: hộp thoại mở ra, con số vừa đổi, mục vừa thêm. Component đã có sẵn chuyển động của mình; trang này dành cho phần bạn tự dựng.
+
+## Nhịp và đường cong
+
+| Token | Giá trị | Dùng khi |
+| --- | --- | --- |
+| `--vui-duration-fast` | 150ms | Đổi màu, đóng lại |
+| `--vui-duration-normal` | 200ms | Mở hộp thoại, menu, accordion |
+| `--vui-duration-slow` | 400ms | Thứ lớn hơn hiện ra: một mục, một con số |
+| `--vui-ease-out` | `cubic-bezier(0.2, 0.7, 0.2, 1)` | Đi vào: nhanh rồi lắng |
+| `--vui-ease-in` | `cubic-bezier(0.4, 0, 1, 1)` | Đi ra |
+| `--vui-ease-in-out` | `cubic-bezier(0.4, 0, 0.2, 1)` | Đổi chỗ khi vẫn ở trên màn hình |
+
+```css
+.panel {
+  transition: translate var(--vui-duration-normal) var(--vui-ease-out);
+}
+```
+
+Tailwind CSS: `ease-out`, `ease-in`, `ease-in-out`, `duration-(--vui-duration-normal)`.
+
+## Nội dung hiện ra
+
+Nạp thêm một file, chỉ CSS, không cần script:
+
+```css
+@import '@homielab/vui/motion.css';
+```
+
+| Class | Việc làm |
+| --- | --- |
+| `vui-enter` | Hiện dần khi phần tử được thêm vào trang |
+| `vui-stagger` | Đặt ở phần tử cha: các con hiện lần lượt, cách nhau 50ms |
+| `vui-reveal` | Hiện dần khi cuộn tới, chỉ dùng cho trang giới thiệu |
+
+Mặc định chỉ hiện dần. Thêm `data-from` để có hướng: `bottom`, `top`, `start`, `end`, `scale`.
+
+<Preview stack code={`<button class="vui-btn" data-variant="secondary" data-size="sm" type="button">Xem lại</button>
+<ul class="vui-stagger" data-from="bottom" style="display:grid;gap:8px;margin:0;padding:0;list-style:none">
+  <li class="vui-card"><div class="vui-card-body">Đời thứ nhất</div></li>
+  <li class="vui-card"><div class="vui-card-body">Đời thứ hai</div></li>
+  <li class="vui-card"><div class="vui-card-body">Đời thứ ba</div></li>
+</ul>`} script={`for (const list of document.querySelectorAll('.vui-stagger')) {
+  // Đặt lại phần tử vào trang thì chuyển động chạy lại
+  list.previousElementSibling.addEventListener('click', () => list.replaceWith(list))
+}`} />
+
+## Con số vừa đổi
+
+[Animated number](/components/animated-number/) đếm từ số cũ sang số mới, để mắt nhận ra nó vừa đổi.
+
+<ReactDemo name="animated-number">
+  <AnimatedNumberDemo client:visible />
+</ReactDemo>
+
+## Chuyển trang
+
+Với trang web nhiều trang, một dòng CSS cho trình duyệt làm mờ dần từ trang cũ sang trang mới. Trình duyệt chưa hỗ trợ thì chuyển trang như thường.
+
+```css
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+```
+
+## Hướng dẫn
+
+- **Phải có lý do**: chuyển động cho biết cái gì vừa đổi, hoặc nó từ đâu tới. Không nói được thì bỏ.
+- **Ngắn**: từ 200ms trở xuống cho thao tác hằng ngày, 400ms cho thứ lớn. Người dùng không nên phải chờ.
+- **Đóng nhanh hơn mở**: mở dùng `ease-out`, đóng dùng `ease-in` với `fast`.
+- **Chỉ đổi `opacity`, `translate`, `scale`, `rotate`**: đổi chiều rộng hay vị trí làm máy yếu bị giật.
+- **Không lặp mãi**: thứ chạy liên tục kéo mắt khỏi chữ. Chạy quá 5 giây thì phải có nút dừng (WCAG 2.2.2).
+- **Tôn trọng cài đặt của máy**: component và các class trên tự đứng yên khi người dùng chọn giảm chuyển động. Chuyển động bạn tự viết thì đặt trong `@media (prefers-reduced-motion: no-preference)`.
+- **Màn hình ứng dụng**: không dùng `vui-reveal`. Người làm việc cần thấy nội dung ngay.

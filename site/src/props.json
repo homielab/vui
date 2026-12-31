@@ -183,6 +183,36 @@
    ]
   }
  ],
+ "animated-number": [
+  {
+   "name": "AnimatedNumber",
+   "props": [
+    {
+     "name": "value",
+     "type": "number",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "format",
+     "type": "(value: number) => string",
+     "required": false,
+     "description": "How the number is written at every step: tien, or (n) => `${Math.round(n)}%`. Default: whole numbers with dots, 1.234.",
+     "default": "whole"
+    },
+    {
+     "name": "duration",
+     "type": "number",
+     "required": false,
+     "description": "Milliseconds from the old value to the new one.",
+     "default": "400"
+    }
+   ],
+   "inherits": [
+    "`<span>`"
+   ]
+  }
+ ],
  "aura": [
   {
    "name": "Aura",

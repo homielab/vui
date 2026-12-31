@@ -10,7 +10,8 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
   - Forms: `InputGroup` (an icon, a unit or a button inside a field), `PasswordInput` (show and hide, rules ticked as you type), `SearchInput` (asks once typing stops), `TagsInput`, `TimePicker`, `ColorPicker` (the nine hues, or any hex), `RangeSlider` (two thumbs).
   - Navigation and data: `Sidebar` (a head, a menu that scrolls, a foot, a rail of icons when folded), `Toolbar` (one Tab stop, arrows between buttons), `DescriptionList`, `QrCode`.
   - Feedback and overlays: `Meter`, `CopyButton`, `Tour` (shows a new person around, step by step), `Lightbox` (pictures at full size).
-- **Seven more**: `TreeSelect`, `TransferList`, `MentionInput` (@ and a few letters, marks optional), `EventCalendar` (month and week, with lunar dates and holidays), `Heatmap`, `ScatterChart` and `RadarChart`: 119 components in all.
+- **Seven more**: `TreeSelect`, `TransferList`, `MentionInput` (@ and a few letters, marks optional), `EventCalendar` (month and week, with lunar dates and holidays), `Heatmap`, `ScatterChart` and `RadarChart`.
+- **Motion**: easing tokens (`--vui-ease-out`, `-in`, `-in-out`) and `--vui-duration-slow`; `@homielab/vui/motion.css` with `vui-enter`, `vui-stagger` and `vui-reveal` for your own content, CSS only; `AnimatedNumber`; a guide. 120 components in all.
 - **An MCP server** in `@homielab/vui`, for Claude Code, Cursor, VS Code, Codex and others: `npx -y @homielab/vui mcp`. It finds components, reads their docs, looks up tokens and icons, and checks code, offline and at the version you have.
 - **The `vui` command**: `list`, `search`, `docs`, `tokens` and `icons` look things up in the terminal; `check` finds classes, tokens, variants and imports that do not exist, and raw colours; `init` sets up the coding agents of a project.
 - **`DESIGN.md`**, the look in one file for design agents: `/design.md`, or `npx @homielab/vui design`.
@@ -20,6 +21,7 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 ### Changed
 
 - **The CSS files are half as large.** `vui.css`, `core.css`, `components.css` and the file of each component ship without the comments of their source: `vui.css` goes from 75 to 46 KB gzipped, the new components included. No rule changed.
+- The body of an accordion, and of a collapsible in plain HTML, slides open in browsers that can animate to a height of `auto`.
 - The HTML starter project loads an exact version from the CDN, with an `integrity` hash for each file.
 
 ### Fixed

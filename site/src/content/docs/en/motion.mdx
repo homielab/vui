@@ -1,0 +1,86 @@
+---
+title: "Motion"
+description: "Shared timing and curves, classes that bring in your own content, and when to keep things still."
+---
+
+import '@homielab/vui/motion.css'
+import Preview from '../../../components/Preview.astro'
+import ReactDemo from '../../../components/ReactDemo.astro'
+import AnimatedNumberDemo from '../../../demos/en/animated-number.tsx'
+
+Motion in Vietnam UI answers something: a dialog opens, a number has changed, an item was added. Components bring their own; this page is for what you build yourself.
+
+## Timing and curves
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `--vui-duration-fast` | 150ms | A change of colour, closing |
+| `--vui-duration-normal` | 200ms | Opening a dialog, a menu, an accordion |
+| `--vui-duration-slow` | 400ms | Something larger arriving: a section, a number |
+| `--vui-ease-out` | `cubic-bezier(0.2, 0.7, 0.2, 1)` | Coming in: fast, then settling |
+| `--vui-ease-in` | `cubic-bezier(0.4, 0, 1, 1)` | Going away |
+| `--vui-ease-in-out` | `cubic-bezier(0.4, 0, 0.2, 1)` | Moving while it stays on screen |
+
+```css
+.panel {
+  transition: translate var(--vui-duration-normal) var(--vui-ease-out);
+}
+```
+
+Tailwind CSS: `ease-out`, `ease-in`, `ease-in-out`, `duration-(--vui-duration-normal)`.
+
+## Bringing content in
+
+Load one more file; it is CSS only, no script:
+
+```css
+@import '@homielab/vui/motion.css';
+```
+
+| Class | What it does |
+| --- | --- |
+| `vui-enter` | Comes in when it is put on the page |
+| `vui-stagger` | On the parent: its children come in one after another, 50ms apart |
+| `vui-reveal` | Comes in as it is scrolled into sight; for landing pages only |
+
+By itself it only fades. Add `data-from` for a direction: `bottom`, `top`, `start`, `end`, `scale`.
+
+<Preview stack code={`<button class="vui-btn" data-variant="secondary" data-size="sm" type="button">Play again</button>
+<ul class="vui-stagger" data-from="bottom" style="display:grid;gap:8px;margin:0;padding:0;list-style:none">
+  <li class="vui-card"><div class="vui-card-body">First generation</div></li>
+  <li class="vui-card"><div class="vui-card-body">Second generation</div></li>
+  <li class="vui-card"><div class="vui-card-body">Third generation</div></li>
+</ul>`} script={`for (const list of document.querySelectorAll('.vui-stagger')) {
+  // Put back on the page, it plays again
+  list.previousElementSibling.addEventListener('click', () => list.replaceWith(list))
+}`} />
+
+## A number that has changed
+
+[Animated number](/en/components/animated-number/) counts from the old value to the new one, so the eye catches the change.
+
+<ReactDemo name="animated-number">
+  <AnimatedNumberDemo client:visible />
+</ReactDemo>
+
+## From page to page
+
+For a site of several pages, one line of CSS has the browser fade from the old page to the new one. A browser without it changes pages as always.
+
+```css
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+```
+
+## Guidelines
+
+- **Have a reason**: motion tells what changed, or where it came from. If it tells nothing, leave it out.
+- **Short**: 200ms or less for everyday actions, 400ms for something large. Nobody should have to wait for it.
+- **Leave faster than you arrive**: `ease-out` to open, `ease-in` with `fast` to close.
+- **Change only `opacity`, `translate`, `scale` and `rotate`**: widths and positions stutter on slow machines.
+- **Nothing endless**: what keeps moving pulls the eye from the text. Past 5 seconds it needs a stop button (WCAG 2.2.2).
+- **Respect the system setting**: components and the classes above keep still when a person asks for less motion. Put your own inside `@media (prefers-reduced-motion: no-preference)`.
+- **App screens**: no `vui-reveal`. People at work need the content at once.

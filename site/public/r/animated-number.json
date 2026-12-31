@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "animated-number",
+  "title": "Animated number",
+  "description": "A number that counts from its old value to the new one when it changes.",
+  "registryDependencies": [
+    "@vui/vui-lib"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/animated-number.tsx",
+      "content": "'use client'\n\nimport { useLayoutEffect, useRef, type ComponentProps } from 'react'\n\nimport { cx } from '@/registry/vui/lib/vui'\n\nexport interface AnimatedNumberProps extends Omit<\n  ComponentProps<'span'>,\n  'children'\n> {\n  value: number\n  /** How the number is written at every step: tien, or (n) => `${Math.round(n)}%`. Default: whole numbers with dots, 1.234. */\n  format?: (value: number) => string\n  /** Milliseconds from the old value to the new one. */\n  duration?: number\n}\n\nconst whole = (value: number) => Math.round(value).toLocaleString('vi-VN')\n\n/**\n * A number that counts from its old value to the new one when it changes, so the eye catches that it did. It does not\n * count up on load. Screen readers get the new value only, and so does a person who asked for less motion.\n */\nexport function AnimatedNumber({\n  value,\n  format = whole,\n  duration = 400,\n  className,\n  ...props\n}: AnimatedNumberProps) {\n  const shown = useRef<HTMLSpanElement>(null)\n  // The number on screen now, also half-way through a count\n  const current = useRef(value)\n  const write = useRef(format)\n  useLayoutEffect(() => {\n    write.current = format\n  })\n  useLayoutEffect(() => {\n    const text = shown.current?.firstChild\n    const from = current.current\n    if (!text || from === value) return\n    if (\n      !Number.isFinite(from) ||\n      !Number.isFinite(value) ||\n      duration <= 0 ||\n      matchMedia('(prefers-reduced-motion: reduce)').matches\n    ) {\n      current.current = value\n      // A count that was under way may have left its last step here\n      text.nodeValue = write.current(value)\n      return\n    }\n    let start: number | undefined\n    let frame = 0\n    const step = (now: number) => {\n      start ??= now\n      const part = Math.min(1, (now - start) / duration)\n      // Fast, then settling, as --vui-ease-out\n      current.current =\n        part === 1 ? value : from + (value - from) * (1 - (1 - part) ** 3)\n      text.nodeValue = write.current(current.current)\n      if (part < 1) frame = requestAnimationFrame(step)\n    }\n    // React has already written the new value: go back to the old one before it is painted\n    text.nodeValue = write.current(from)\n    frame = requestAnimationFrame(step)\n    return () => cancelAnimationFrame(frame)\n  }, [value, duration])\n\n  return (\n    <span className={cx('vui-animated-number', className)} {...props}>\n      <span ref={shown} aria-hidden='true'>\n        {format(value)}\n      </span>\n      <span className='vui-sr-only'>{format(value)}</span>\n    </span>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

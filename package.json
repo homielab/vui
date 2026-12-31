@@ -62,6 +62,7 @@
     "./tailwind.css": "./dist/tailwind.css",
     "./shadcn.css": "./dist/shadcn.css",
     "./patterns.css": "./dist/patterns.css",
+    "./motion.css": "./dist/motion.css",
     "./patterns/*": "./dist/patterns/*",
     "./icons/*": "./dist/icons/*",
     "./lotus.svg": "./dist/lotus.svg",
