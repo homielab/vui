@@ -1,0 +1,53 @@
+---
+title: "Toolbar"
+description: "Dãy nút nhỏ cùng tác động lên một thứ, chỉ một điểm dừng Tab."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+import ReactDemo from '../../../components/ReactDemo.astro'
+import ToolbarDemo from '../../../demos/toolbar.tsx'
+
+Dãy nút nhỏ cùng tác động lên một thứ, chỉ một điểm dừng Tab.
+
+<Preview code={`<div class="vui-toolbar" role="toolbar" aria-label="Định dạng chữ">
+  <button class="vui-btn" data-variant="quiet" data-size="sm" type="button" aria-pressed="true"><strong>Đậm</strong></button>
+  <button class="vui-btn" data-variant="quiet" data-size="sm" type="button" aria-pressed="false"><em>Nghiêng</em></button>
+  <span class="vui-toolbar-separator" role="separator" aria-orientation="vertical"></span>
+  <button class="vui-btn" data-variant="quiet" data-size="sm" type="button">Chèn ảnh</button>
+</div>`} script={`for (const bar of document.querySelectorAll('.vui-toolbar')) {
+  const buttons = [...bar.querySelectorAll('button')]
+  buttons.forEach((button, i) => (button.tabIndex = i ? -1 : 0))
+  bar.addEventListener('keydown', (event) => {
+    const at = buttons.indexOf(event.target)
+    const to = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: buttons.length - 1 }[event.key]
+    if (at < 0 || to === undefined) return
+    event.preventDefault()
+    const next = buttons[(to + buttons.length) % buttons.length]
+    event.target.tabIndex = -1
+    next.tabIndex = 0
+    next.focus()
+  })
+  bar.addEventListener('click', (event) => {
+    const button = event.target.closest('[aria-pressed]')
+    button?.setAttribute('aria-pressed', button.getAttribute('aria-pressed') !== 'true')
+  })
+}`} />
+
+## Hướng dẫn
+
+- **Khi nào dùng**: từ ba nút trở lên cùng tác động lên một thứ. Ít hơn thì đặt nút rời.
+- **Tên**: luôn có `aria-label` cho thanh, và cho từng nút chỉ có icon.
+- **Bàn phím**: Tab vào thanh một lần, ← → đi giữa các nút, Home và End tới hai đầu.
+- **Bật và tắt**: `ToolbarToggle` giữ trạng thái bằng `aria-pressed`. Chọn một trong nhiều thì bọc trong `ToggleGroup`.
+- **Menu trong thanh**: `<ToolbarButton render={<DropdownMenuTrigger />}>`.
+
+## React
+
+<ReactDemo name="toolbar">
+  <ToolbarDemo client:visible />
+</ReactDemo>
+
+Cài: `npx shadcn add @vui/toolbar`. Xem [React](/react/).
+
+<PropsTable name="toolbar" />

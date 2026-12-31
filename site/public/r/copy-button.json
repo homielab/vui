@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "copy-button",
+  "title": "Copy button",
+  "description": "Copies a text and says that it did.",
+  "registryDependencies": [
+    "@vui/locale",
+    "@vui/button",
+    "@vui/icon"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/copy-button.tsx",
+      "content": "'use client'\n\nimport { useEffect, useRef, useState, type ReactNode } from 'react'\n\nimport { useVuiLocale } from '@/registry/vui/lib/locale'\nimport { copyButtonText } from '@/registry/vui/lib/messages'\nimport { Button, type ButtonProps } from '@/registry/vui/ui/button'\nimport { CheckIcon, CopyIcon, XIcon } from '@/registry/vui/ui/icons'\n\nexport type CopyButtonProps = Omit<\n  ButtonProps,\n  'children' | 'icon' | 'value' | 'loading' | 'pressed'\n> & {\n  /** The text to copy, or a function that makes it when pressed. */\n  value: string | (() => string | Promise<string>)\n  /** The words on the button. Default 'Sao chép'. */\n  children?: ReactNode\n  /** Only the icon; `aria-label` (default 'Sao chép') names it. Say what it copies when there are several. */\n  iconOnly?: boolean\n  onCopied?: (text: string) => void\n  /** What screen readers hear after a press. */\n  labels?: { copied?: string; failed?: string }\n}\n\n/** Copies a text. For two seconds a tick, or a cross when the browser refused, takes the place of the icon and is read out. */\nexport function CopyButton({\n  value,\n  children,\n  iconOnly = false,\n  onCopied,\n  labels,\n  variant = 'secondary',\n  onClick,\n  'aria-label': label,\n  ...props\n}: CopyButtonProps) {\n  const words = copyButtonText[useVuiLocale() ?? 'vi']\n  const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle')\n  const timer = useRef<ReturnType<typeof setTimeout>>(undefined)\n  useEffect(() => () => clearTimeout(timer.current), [])\n\n  async function copy() {\n    let next: 'copied' | 'failed' = 'copied'\n    try {\n      const text = typeof value === 'function' ? await value() : value\n      await navigator.clipboard.writeText(text)\n      onCopied?.(text)\n    } catch {\n      // No permission, or a page without https\n      next = 'failed'\n    }\n    setState(next)\n    clearTimeout(timer.current)\n    timer.current = setTimeout(() => setState('idle'), 2000)\n  }\n\n  const shared = {\n    variant,\n    icon:\n      state === 'copied' ? (\n        <CheckIcon className='vui-copy-done' />\n      ) : state === 'failed' ? (\n        <XIcon className='vui-copy-failed' />\n      ) : (\n        <CopyIcon />\n      ),\n    ...props,\n    onClick: (event: Parameters<NonNullable<ButtonProps['onClick']>>[0]) => {\n      onClick?.(event)\n      if (!event.defaultPrevented) void copy()\n    }\n  }\n  return (\n    <>\n      {iconOnly ? (\n        <Button {...shared} aria-label={label ?? words.copy} />\n      ) : (\n        <Button {...shared} aria-label={label}>\n          {children ?? words.copy}\n        </Button>\n      )}\n      <span className='vui-sr-only' role='status'>\n        {state === 'copied'\n          ? (labels?.copied ?? words.copied)\n          : state === 'failed'\n            ? (labels?.failed ?? words.failed)\n            : ''}\n      </span>\n    </>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -6,6 +6,10 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ### Added
 
+- **Fifteen new components**, each with CSS, React, and docs in Vietnamese and English:
+  - Forms: `InputGroup` (an icon, a unit or a button inside a field), `PasswordInput` (show and hide, rules ticked as you type), `SearchInput` (asks once typing stops), `TagsInput`, `TimePicker`, `ColorPicker` (the nine hues, or any hex), `RangeSlider` (two thumbs).
+  - Navigation and data: `Sidebar` (a head, a menu that scrolls, a foot, a rail of icons when folded), `Toolbar` (one Tab stop, arrows between buttons), `DescriptionList`, `QrCode`.
+  - Feedback and overlays: `Meter`, `CopyButton`, `Tour` (shows a new person around, step by step), `Lightbox` (pictures at full size).
 - **An MCP server** in `@homielab/vui`, for Claude Code, Cursor, VS Code, Codex and others: `npx -y @homielab/vui mcp`. It finds components, reads their docs, looks up tokens and icons, and checks code, offline and at the version you have.
 - **The `vui` command**: `list`, `search`, `docs`, `tokens` and `icons` look things up in the terminal; `check` finds classes, tokens, variants and imports that do not exist, and raw colours; `init` sets up the coding agents of a project.
 - **`DESIGN.md`**, the look in one file for design agents: `/design.md`, or `npx @homielab/vui design`.

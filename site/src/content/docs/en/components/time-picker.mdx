@@ -1,0 +1,35 @@
+---
+title: "Time picker"
+description: "A time typed the way people write it (8:30, 830, 8:30 pm) or picked from a list of times."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+import ReactDemo from '../../../../components/ReactDemo.astro'
+import TimePickerDemo from '../../../../demos/en/time-picker.tsx'
+
+A time typed the way people write it (8:30, 830, 8:30 pm) or picked from a list of times.
+
+<Preview stack code={`<div class="vui-field">
+  <label class="vui-label" for="gio">Appointment</label>
+  <input class="vui-input" id="gio" name="gio" type="time" min="08:00" max="17:00" step="1800" value="08:30">
+</div>`} />
+
+## Guidelines
+
+- **24-hour clock**: the field always shows and sends `HH:mm`, so morning and evening are never mixed up.
+- **Typing**: `8:30`, `8.30`, `830`, `8h30`, `8:30 pm` and `8:30 tối` are all understood. The function, `docGio` in `lib/vi`, works on its own too.
+- **The list**: `step` minutes apart (30 by default). Times that are not in it can still be typed.
+- **Times not on offer**: `min`, `max` and `isTimeDisabled`. The field says why, and the form is not sent.
+- **Plain HTML**: `<input type="time">` with `.vui-input`; the browser draws the picker.
+- **Date and time**: put it next to a [Date picker](/en/components/date-picker/), each with its own label.
+
+## React
+
+<ReactDemo name="time-picker">
+  <TimePickerDemo client:visible />
+</ReactDemo>
+
+Install: `npx shadcn add @vui/time-picker`. See [React](/en/react/).
+
+<PropsTable name="time-picker" lang="en" />

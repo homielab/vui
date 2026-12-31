@@ -1,0 +1,40 @@
+---
+title: "Tags input"
+description: "Tự gõ nhiều từ thành nhãn: nhấn Enter, gõ dấu phẩy hoặc dán cả danh sách."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+import ReactDemo from '../../../components/ReactDemo.astro'
+import TagsInputDemo from '../../../demos/tags-input.tsx'
+
+Tự gõ nhiều từ thành nhãn: nhấn Enter, gõ dấu phẩy hoặc dán cả danh sách.
+
+<Preview stack code={`<div class="vui-field">
+  <label class="vui-label" for="nhan">Nhãn bài viết</label>
+  <div class="vui-input-group">
+    <ul class="vui-tags-input-list">
+      <li class="vui-tag vui-tags-input-tag" data-tone="primary">Tết <button class="vui-tags-input-remove" type="button" aria-label="Bỏ Tết"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></li>
+      <li class="vui-tag vui-tags-input-tag" data-tone="primary">Món Bắc <button class="vui-tags-input-remove" type="button" aria-label="Bỏ Món Bắc"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></li>
+    </ul>
+    <input class="vui-input-group-input" id="nhan" type="text" autocomplete="off">
+  </div>
+</div>`} />
+
+## Hướng dẫn
+
+- **Khi nào dùng**: người dùng tự đặt từ, như nhãn bài viết, email người nhận. Chọn trong danh sách có sẵn thì dùng [Combobox](/components/combobox/) với `multiple`.
+- **Thêm**: Enter, dấu phẩy, chấm phẩy, hoặc rời ô. Dán một danh sách thì tách thành từng nhãn. Nhãn trùng (không phân biệt hoa thường) được bỏ qua.
+- **Bỏ**: nút trên từng nhãn, hoặc Backspace khi ô trống. Trình đọc màn hình nghe được nhãn vừa thêm hay bỏ.
+- **Gõ tiếng Việt**: Enter và dấu phẩy khi bộ gõ đang ghép chữ thuộc về bộ gõ, không thêm nhãn.
+- **Gửi form**: mỗi nhãn là một giá trị cùng `name`.
+
+## React
+
+<ReactDemo name="tags-input">
+  <TagsInputDemo client:visible />
+</ReactDemo>
+
+Cài: `npx shadcn add @vui/tags-input`. Xem [React](/react/).
+
+<PropsTable name="tags-input" />

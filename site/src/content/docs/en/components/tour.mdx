@@ -1,0 +1,29 @@
+---
+title: "Tour"
+description: "Shows a new person around: each step lights one part of the page and says what it is for."
+---
+
+import PropsTable from '../../../../components/PropsTable.astro'
+import ReactDemo from '../../../../components/ReactDemo.astro'
+import TourDemo from '../../../../demos/en/tour.tsx'
+
+Shows a new person around: each step lights one part of the page and says what it is for.
+
+<ReactDemo name="tour">
+  <TourDemo client:visible />
+</ReactDemo>
+
+## Guidelines
+
+- **When to open it**: when the person asks, or once, on the first visit. Remember that it was seen; never open it again by itself.
+- **Short**: five steps at most, one idea each. If it needs more, the interface is hard to understand.
+- **Always skippable**: the Skip button or Esc. A press outside does nothing, so a step is not lost by accident.
+- **A target that is not on the page**: the step stands in the middle of the window instead of breaking.
+- **Accessibility**: at each step focus goes to Next and the title is read out; the page behind cannot be used.
+- **React only**: lighting a part of the page and following it needs a script.
+
+## React
+
+Install: `npx shadcn add @vui/tour`. See [React](/en/react/).
+
+<PropsTable name="tour" lang="en" />

@@ -1,0 +1,59 @@
+/* @requires _field slider */
+/* Range slider: the look of Slider with two thumbs. In React (Base UI) each thumb holds a native
+     range input. In plain HTML two .vui-slider inputs, "from" and "to", do the same job. */
+.vui-range-slider-control {
+  display: flex;
+  align-items: center;
+  block-size: 24px;
+  margin-inline: 10px;
+  touch-action: none;
+  cursor: pointer;
+}
+.vui-range-slider-track {
+  inline-size: 100%;
+  block-size: 6px;
+  border-radius: var(--vui-radius-xs);
+  background: var(--vui-color-border-strong);
+}
+.vui-range-slider-fill {
+  border-radius: inherit;
+  background: var(--vui-color-primary-default);
+}
+.vui-range-slider-thumb {
+  box-sizing: border-box;
+  inline-size: 20px;
+  block-size: 20px;
+  border: 2px solid var(--vui-color-primary-default);
+  border-radius: var(--vui-radius-sm);
+  background: var(--vui-color-bg-raised);
+  box-shadow: var(--vui-shadow-sm);
+}
+/* 24px to press, 20px to see */
+.vui-range-slider-thumb::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+}
+.vui-range-slider-thumb:has(:focus-visible) {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow:
+    0 0 0 2px var(--vui-focus-gap),
+    0 0 0 4px var(--vui-color-focus);
+}
+.vui-range-slider[data-disabled] .vui-range-slider-control {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+@media (forced-colors: active) {
+  .vui-range-slider-track {
+    border: 1px solid CanvasText;
+  }
+  .vui-range-slider-fill {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+  .vui-range-slider-thumb:has(:focus-visible) {
+    outline-color: Highlight;
+  }
+}

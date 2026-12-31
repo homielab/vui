@@ -1,0 +1,45 @@
+---
+title: "Input group"
+description: "Ô nhập có đơn vị, icon hoặc nút nằm ngay trong khung."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Ô nhập có đơn vị, icon hoặc nút nằm ngay trong khung.
+
+<Preview stack code={`<div class="vui-field">
+  <label class="vui-label" for="nang">Cân nặng</label>
+  <div class="vui-input-group">
+    <input class="vui-input-group-input" id="nang" type="text" inputmode="decimal" value="52,5" aria-describedby="nang-kg">
+    <span class="vui-input-group-text" id="nang-kg">kg</span>
+  </div>
+</div>
+<div class="vui-field">
+  <label class="vui-label" for="trang">Địa chỉ trang</label>
+  <div class="vui-input-group">
+    <span class="vui-input-group-text" id="trang-https">https://</span>
+    <input class="vui-input-group-input" id="trang" type="text" value="giapha.vn" aria-describedby="trang-https">
+    <button class="vui-input-group-button" type="button">Kiểm tra</button>
+  </div>
+</div>`} />
+
+## Hướng dẫn
+
+- **Trong khung**: thứ thuộc về ô nhập, như đơn vị, `https://`, nút hiện mật khẩu. Nút làm việc khác thì để cạnh ô, bằng `action` của [Input](/components/input/).
+- **Đơn vị**: nối vào ô bằng `aria-describedby` để trình đọc màn hình đọc cùng. React tự nối khi `prefix`, `suffix` là chữ.
+- **Nút trong khung**: tối đa hai nút, cao 32px. Chỉ có icon thì thêm `aria-label`.
+- **Dùng lại**: [Password input](/components/password-input/), [Search input](/components/search-input/), [Tags input](/components/tags-input/), [Time picker](/components/time-picker/) và [Colour picker](/components/color-picker/) đều dựng từ khung này.
+
+## React
+
+```tsx
+import { InputGroup, InputGroupButton } from '@/components/ui/input-group'
+
+<InputGroup label='Cân nặng' inputMode='decimal' suffix='kg' />
+<InputGroup label='Địa chỉ trang' prefix='https://' suffix={<InputGroupButton onClick={check}>Kiểm tra</InputGroupButton>} />
+```
+
+Cài: `npx shadcn add @vui/input-group`. Xem [React](/react/).
+
+<PropsTable name="input-group" />

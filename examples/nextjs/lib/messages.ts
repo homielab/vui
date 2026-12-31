@@ -323,6 +323,111 @@ export const vnFlagText = {
   en: { label: 'Flag of Vietnam' }
 }
 
+export const passwordInputText = {
+  vi: { show: 'Hiện mật khẩu', met: ' (đạt)', unmet: ' (chưa đạt)' },
+  en: { show: 'Show password', met: ' (met)', unmet: ' (not met yet)' }
+}
+
+export const searchInputText = {
+  vi: { clear: 'Xoá chữ đang tìm' },
+  en: { clear: 'Clear the search' }
+}
+
+export const tagsInputText = {
+  vi: {
+    remove: (tag: string) => `Bỏ ${tag}`,
+    added: (tag: string) => `Đã thêm ${tag}`,
+    removed: (tag: string) => `Đã bỏ ${tag}`,
+    full: (max: number) => `Chỉ thêm được ${max} nhãn. Bỏ bớt một nhãn rồi thêm lại.`
+  },
+  en: {
+    remove: (tag: string) => `Remove ${tag}`,
+    added: (tag: string) => `${tag} added`,
+    removed: (tag: string) => `${tag} removed`,
+    full: (max: number) => `Only ${max} ${max === 1 ? 'tag fits' : 'tags fit'}. Remove one to add another.`
+  }
+}
+
+export const rangeSliderText = {
+  vi: { from: 'Từ', to: 'Đến' },
+  en: { from: 'From', to: 'To' }
+}
+
+export const timePickerText = {
+  vi: {
+    open: 'Chọn giờ',
+    invalid: 'Giờ gồm giờ và phút, ví dụ 8:30 hoặc 20h15.',
+    early: (min: string) => `Chọn từ ${min} trở đi.`,
+    late: (max: string) => `Chọn muộn nhất là ${max}.`,
+    taken: 'Giờ này không chọn được. Chọn giờ khác.'
+  },
+  en: {
+    open: 'Choose a time',
+    invalid: 'Type hours and minutes, such as 8:30 or 20:15.',
+    early: (min: string) => `Choose ${min} or later.`,
+    late: (max: string) => `Choose ${max} or earlier.`,
+    taken: 'This time is not available. Choose another.'
+  }
+}
+
+export const colorPickerText = {
+  vi: {
+    open: 'Chọn màu',
+    saturation: 'Độ đậm',
+    brightness: 'Độ sáng',
+    hue: 'Sắc màu',
+    swatches: 'Màu có sẵn',
+    invalid: 'Mã màu gồm dấu # và 6 chữ số, ví dụ #a8231a.'
+  },
+  en: {
+    open: 'Choose a colour',
+    saturation: 'Saturation',
+    brightness: 'Brightness',
+    hue: 'Hue',
+    swatches: 'Ready-made colours',
+    invalid: 'A colour code is # and 6 digits, such as #a8231a.'
+  }
+}
+
+export const copyButtonText = {
+  vi: { copy: 'Sao chép', copied: 'Đã chép', failed: 'Không chép được. Chọn chữ rồi chép bằng tay.' },
+  en: { copy: 'Copy', copied: 'Copied', failed: 'Could not copy. Select the text and copy it by hand.' }
+}
+
+export const qrCodeText = {
+  vi: { invalid: 'Không tạo được mã QR từ nội dung này.' },
+  en: { invalid: 'This content could not be made into a QR code.' }
+}
+
+export const tourText = {
+  vi: { next: 'Tiếp', previous: 'Trước', skip: 'Bỏ qua', finish: 'Xong', step: (n: number, total: number) => `${n} trên ${total}` },
+  en: { next: 'Next', previous: 'Back', skip: 'Skip', finish: 'Done', step: (n: number, total: number) => `${n} of ${total}` }
+}
+
+export const sidebarText = {
+  vi: { sidebar: 'Thanh bên' },
+  en: { sidebar: 'Sidebar' }
+}
+
+export const lightboxText = {
+  vi: {
+    title: 'Xem ảnh',
+    close: 'Đóng',
+    previous: 'Ảnh trước',
+    next: 'Ảnh sau',
+    open: (alt: string) => `Xem ảnh lớn: ${alt}`,
+    count: (n: number, total: number) => `${n} trên ${total}`
+  },
+  en: {
+    title: 'Picture viewer',
+    close: 'Close',
+    previous: 'Previous picture',
+    next: 'Next picture',
+    open: (alt: string) => `See the picture large: ${alt}`,
+    count: (n: number, total: number) => `${n} of ${total}`
+  }
+}
+
 // The lunar blocks. `month` is what `lunarMonthName(month, locale)` gives ("Ba", "3rd"), a year name is a
 // can chi name, dates come ready from `dateText`.
 

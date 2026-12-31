@@ -1,0 +1,36 @@
+---
+title: "Lightbox"
+description: "Pictures over the whole window, one at a time, moved with buttons or the arrow keys."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+import ReactDemo from '../../../../components/ReactDemo.astro'
+import LightboxDemo from '../../../../demos/en/lightbox.tsx'
+
+Pictures over the whole window, one at a time, moved with buttons or the arrow keys.
+
+<Preview stack code={`<ul class="vui-image-gallery" style="inline-size: 100%">
+  <li><button type="button" aria-label="See the picture large: roof tiles of Đình Bảng"><img src="/origins/dinh-bang-ngoi.webp" alt=""></button></li>
+  <li><button type="button" aria-label="See the picture large: a lotus"><img src="/origins/sen.webp" alt=""></button></li>
+  <li><button type="button" aria-label="See the picture large: rice terraces of Mù Cang Chải"><img src="/origins/lua-mu-cang-chai.webp" alt=""></button></li>
+</ul>`} />
+
+## Guidelines
+
+- **`alt`**: one sentence per picture on what it shows. `caption` is a line everybody sees and does not replace it.
+- **Thumbnails**: pass a `thumbnail` for the grid so the page loads fast; `src` is the large file.
+- **Keyboard**: ← → move, Home and End go to the ends, Esc closes and focus returns to the thumbnail.
+- **Always on dark**: the black of lacquer in both themes, so the picture stands out.
+- **A grid of your own**: `Lightbox` takes `index` (`null` is closed) and `onIndexChange`.
+- **Plain HTML**: the grid works as it is; the large picture opens in a `<dialog class="vui-lightbox" data-theme="dark">` with `showModal()`.
+
+## React
+
+<ReactDemo name="lightbox">
+  <LightboxDemo client:visible />
+</ReactDemo>
+
+Install: `npx shadcn add @vui/lightbox`. See [React](/en/react/).
+
+<PropsTable name="lightbox" lang="en" />

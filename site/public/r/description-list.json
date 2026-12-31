@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "description-list",
+  "title": "Description list",
+  "description": "The facts of one thing, each with its name.",
+  "registryDependencies": [
+    "@vui/vui-lib"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/description-list.tsx",
+      "content": "import type { ComponentProps, ReactNode } from 'react'\n\nimport { cx } from '@/registry/vui/lib/vui'\n\nexport interface DescriptionListProps extends ComponentProps<'dl'> {\n  /** rows: name on the left, value on the right, one under another. stacked: the value under its name, in as many columns as fit. */\n  variant?: 'rows' | 'stacked'\n}\n\n/** The facts of one thing, each with its name: an order, a person, a file. For many things with the same facts, use Table. */\nexport function DescriptionList({\n  variant = 'rows',\n  className,\n  ...props\n}: DescriptionListProps) {\n  return (\n    <dl\n      className={cx('vui-description-list', className)}\n      data-variant={variant === 'stacked' ? 'stacked' : undefined}\n      {...props}\n    />\n  )\n}\n\nexport interface DescriptionItemProps extends Omit<\n  ComponentProps<'div'>,\n  'children'\n> {\n  /** The name of the fact. */\n  term: ReactNode\n  /** Its value; several children stand one under another. Nothing: a dash, with \"chưa có\" left for you to write if it matters. */\n  children?: ReactNode\n}\n\nexport function DescriptionItem({\n  term,\n  children,\n  ...props\n}: DescriptionItemProps) {\n  const empty = children === undefined || children === null || children === ''\n  return (\n    <div {...props}>\n      <dt>{term}</dt>\n      <dd>{empty ? '–' : children}</dd>\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

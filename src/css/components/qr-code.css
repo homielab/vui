@@ -1,0 +1,27 @@
+/* QR code: always dark on white, in both themes: cameras read it, not people.
+     <svg class="vui-qr-code" role="img" aria-label="Mở trang tải ứng dụng" viewBox="-4 -4 33 33"><path d="…"/></svg> */
+.vui-qr-code {
+  display: inline-block;
+  box-sizing: border-box;
+  inline-size: var(--vui-qr-size, 160px);
+  max-inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1;
+  border-radius: var(--vui-radius-sm);
+  background: var(--vui-color-snow);
+  fill: var(--vui-color-then-950);
+  shape-rendering: crispEdges;
+  forced-color-adjust: none;
+  print-color-adjust: exact;
+}
+/* The text does not fit */
+.vui-qr-code[data-empty] {
+  display: inline-grid;
+  place-items: center;
+  padding: var(--vui-space-3);
+  border: 1px dashed var(--vui-color-border-strong);
+  background: var(--vui-color-bg-fill);
+  color: var(--vui-color-text-muted);
+  font-size: var(--vui-font-size-small);
+  text-align: center;
+}

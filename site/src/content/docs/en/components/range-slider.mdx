@@ -1,0 +1,57 @@
+---
+title: "Range slider"
+description: "Two thumbs on one line to choose a span, such as a price or an age between two ends."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+import ReactDemo from '../../../../components/ReactDemo.astro'
+import RangeSliderDemo from '../../../../demos/en/range-slider.tsx'
+
+Two thumbs on one line to choose a span, such as a price or an age between two ends.
+
+<Preview stack code={`<fieldset class="vui-fieldset">
+  <legend class="vui-legend">Room price</legend>
+  <div class="vui-field">
+    <div class="vui-slider-head"><label class="vui-label" for="gia-tu">From</label><output class="vui-slider-value" for="gia-tu" aria-live="off">0,5 m</output></div>
+    <input class="vui-slider" id="gia-tu" name="from" type="range" min="0" max="5" step="0.5" value="0.5">
+  </div>
+  <div class="vui-field">
+    <div class="vui-slider-head"><label class="vui-label" for="gia-den">To</label><output class="vui-slider-value" for="gia-den" aria-live="off">2 m</output></div>
+    <input class="vui-slider" id="gia-den" name="to" type="range" min="0" max="5" step="0.5" value="2">
+  </div>
+</fieldset>`} script={`for (const group of document.querySelectorAll('.vui-fieldset')) {
+  const [from, to] = group.querySelectorAll('.vui-slider')
+  const show = (input) => {
+    const text = Number(input.value).toLocaleString('en') + ' m'
+    input.style.setProperty('--vui-slider-fill', (input.value / input.max) * 100 + '%')
+    input.setAttribute('aria-valuetext', text)
+    input.closest('.vui-field').querySelector('output').textContent = text
+  }
+  const move = (moved) => {
+    if (Number(from.value) > Number(to.value)) (moved === from ? to : from).value = moved.value
+    show(from)
+    show(to)
+  }
+  from.addEventListener('input', () => move(from))
+  to.addEventListener('input', () => move(to))
+  move(from)
+}`} />
+
+## Guidelines
+
+- **When to use**: filtering by a span, when about right is enough. For exact numbers use two [number fields](/en/components/number-field/).
+- **Units**: `format` writes the number with its unit; the text shows next to the label and is read out.
+- **Asking a server**: use `onValueCommitted`, which runs when the thumb is let go. `onValueChange` runs all along.
+- **Keyboard**: each thumb is a Tab stop; arrows move by `step`, Home and End go to the ends.
+- **Plain HTML**: two `<input type="range">` labelled "From" and "To", with the short script above.
+
+## React
+
+<ReactDemo name="range-slider">
+  <RangeSliderDemo client:visible />
+</ReactDemo>
+
+Install: `npx shadcn add @vui/range-slider`. See [React](/en/react/).
+
+<PropsTable name="range-slider" lang="en" />

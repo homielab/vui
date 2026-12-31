@@ -1,0 +1,132 @@
+/* @requires icon */
+/* Lightbox: one picture over the whole window, always on the dark of lacquer.
+     Image gallery: the thumbnails that open it.
+     <ul class="vui-image-gallery"><li><button type="button" aria-label="Xem ảnh: …"><img src="…" alt=""></button></li>…</ul>
+     Plain HTML opens <dialog class="vui-lightbox" data-theme="dark"> with showModal(). */
+.vui-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: var(--vui-layer-overlay);
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 100dvh;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: color-mix(in srgb, var(--vui-color-then-950) 94%, transparent);
+  color: var(--vui-color-snow);
+  --vui-focus-gap: var(--vui-color-then-950);
+}
+.vui-lightbox > figure {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  place-items: center;
+  gap: var(--vui-space-3);
+  box-sizing: border-box;
+  block-size: 100%;
+  margin: 0;
+  padding: var(--vui-space-7) var(--vui-space-4) var(--vui-space-5);
+}
+.vui-lightbox > figure > img {
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  object-fit: contain;
+  border-radius: var(--vui-radius-sm);
+}
+.vui-lightbox figcaption {
+  max-inline-size: 60ch;
+  text-align: center;
+}
+.vui-lightbox-count {
+  position: absolute;
+  inset-block-start: var(--vui-space-3);
+  inset-inline-start: var(--vui-space-4);
+  line-height: 32px;
+  font-size: var(--vui-font-size-small);
+  font-variant-numeric: tabular-nums;
+}
+.vui-lightbox-button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--vui-color-snow) 45%, transparent);
+  border-radius: var(--vui-radius-md);
+  background: color-mix(in srgb, var(--vui-color-then-950) 70%, transparent);
+  color: inherit;
+  font-size: var(--vui-font-size-heading);
+  cursor: pointer;
+}
+.vui-lightbox-button:hover {
+  background: var(--vui-color-then-800);
+}
+.vui-lightbox-button:focus-visible {
+  outline: 2px solid var(--vui-color-focus);
+  outline-offset: 2px;
+}
+.vui-lightbox-button[data-side='close'] {
+  inset-block-start: var(--vui-space-2);
+  inset-inline-end: var(--vui-space-3);
+}
+.vui-lightbox-button:is([data-side='start'], [data-side='end']) {
+  inset-block-start: calc(50% - 22px);
+}
+.vui-lightbox-button[data-side='start'] {
+  inset-inline-start: var(--vui-space-3);
+}
+.vui-lightbox-button[data-side='end'] {
+  inset-inline-end: var(--vui-space-3);
+}
+.vui-lightbox-button:is([data-side='start'], [data-side='end']):dir(rtl) > svg {
+  scale: -1 1;
+}
+.vui-lightbox[data-open] {
+  animation: vui-fade-in var(--vui-duration-normal) ease-out;
+}
+.vui-lightbox[data-closed] {
+  animation: vui-fade-out var(--vui-duration-fast) ease-in forwards;
+}
+.vui-image-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(9rem, 45%), 1fr));
+  gap: var(--vui-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vui-image-gallery button {
+  display: block;
+  inline-size: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--vui-color-border-default);
+  border-radius: var(--vui-radius-md);
+  background: var(--vui-color-bg-fill);
+  cursor: zoom-in;
+}
+.vui-image-gallery img {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  transition: scale var(--vui-duration-normal) ease-out;
+}
+.vui-image-gallery button:hover > img {
+  scale: 1.03;
+}
+.vui-image-gallery button:focus-visible {
+  outline: 2px solid var(--vui-color-focus);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vui-lightbox:is([data-open], [data-closed]) {
+    animation: none;
+  }
+  .vui-image-gallery img {
+    transition: none;
+  }
+}

@@ -1,0 +1,53 @@
+---
+title: "Toolbar"
+description: "A row of small buttons that act on one thing, such as the text of an editor, with one Tab stop."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+import ReactDemo from '../../../../components/ReactDemo.astro'
+import ToolbarDemo from '../../../../demos/en/toolbar.tsx'
+
+A row of small buttons that act on one thing, such as the text of an editor, with one Tab stop.
+
+<Preview code={`<div class="vui-toolbar" role="toolbar" aria-label="Text format">
+  <button class="vui-btn" data-variant="quiet" data-size="sm" type="button" aria-pressed="true"><strong>Bold</strong></button>
+  <button class="vui-btn" data-variant="quiet" data-size="sm" type="button" aria-pressed="false"><em>Italic</em></button>
+  <span class="vui-toolbar-separator" role="separator" aria-orientation="vertical"></span>
+  <button class="vui-btn" data-variant="quiet" data-size="sm" type="button">Insert picture</button>
+</div>`} script={`for (const bar of document.querySelectorAll('.vui-toolbar')) {
+  const buttons = [...bar.querySelectorAll('button')]
+  buttons.forEach((button, i) => (button.tabIndex = i ? -1 : 0))
+  bar.addEventListener('keydown', (event) => {
+    const at = buttons.indexOf(event.target)
+    const to = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: buttons.length - 1 }[event.key]
+    if (at < 0 || to === undefined) return
+    event.preventDefault()
+    const next = buttons[(to + buttons.length) % buttons.length]
+    event.target.tabIndex = -1
+    next.tabIndex = 0
+    next.focus()
+  })
+  bar.addEventListener('click', (event) => {
+    const button = event.target.closest('[aria-pressed]')
+    button?.setAttribute('aria-pressed', button.getAttribute('aria-pressed') !== 'true')
+  })
+}`} />
+
+## Guidelines
+
+- **When to use**: three or more buttons that act on one thing. Fewer stand on their own.
+- **Names**: always give the bar an `aria-label`, and each button that is only an icon.
+- **Keyboard**: Tab enters the bar once, ← → move between buttons, Home and End go to the ends.
+- **On and off**: `ToolbarToggle` keeps its state in `aria-pressed`. For one of several, wrap them in a `ToggleGroup`.
+- **A menu inside**: `<ToolbarButton render={<DropdownMenuTrigger />}>`.
+
+## React
+
+<ReactDemo name="toolbar">
+  <ToolbarDemo client:visible />
+</ReactDemo>
+
+Install: `npx shadcn add @vui/toolbar`. See [React](/en/react/).
+
+<PropsTable name="toolbar" lang="en" />

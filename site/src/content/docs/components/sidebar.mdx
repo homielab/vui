@@ -1,0 +1,58 @@
+---
+title: "Sidebar"
+description: "Khung bên cạnh trang: đầu, menu cuộn được, chân, và thu lại thành dải icon."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+import ReactDemo from '../../../components/ReactDemo.astro'
+import SidebarDemo from '../../../demos/sidebar.tsx'
+
+Khung bên cạnh trang: đầu, menu cuộn được, chân, và thu lại thành dải icon.
+
+<Preview code={`<div style="display:flex;block-size:320px;border:1px solid var(--vui-color-border-default);border-radius:var(--vui-radius-md);overflow:hidden">
+  <aside class="vui-sidebar" id="sb-demo" aria-label="Thanh bên">
+    <div class="vui-sidebar-header">
+      <span class="vui-sidebar-title">Quán Sen</span>
+      <button class="vui-btn" data-variant="quiet" data-size="sm" data-icon type="button" aria-label="Thanh bên" aria-expanded="true" aria-controls="sb-demo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.25 3.5h11.5a2.75 2.75 0 0 1 2.75 2.75v11.5a2.75 2.75 0 0 1-2.75 2.75h-11.5a2.75 2.75 0 0 1-2.75-2.75v-11.5a2.75 2.75 0 0 1 2.75-2.75ZM9.5 3.5v17"/></svg></button>
+    </div>
+    <div class="vui-sidebar-body">
+      <nav class="vui-nav-menu" aria-label="Chính">
+        <ul>
+          <li><a class="vui-nav-menu-item" href="#" title="Tổng quan" aria-current="page"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.75 9.25c1 1.1 2.2 1.3 3.4.75C8.4 8.5 10.8 6.3 12 3.25c1.2 3.05 3.6 5.25 6.85 6.75 1.2.55 2.4.35 3.4-.75M5 10.25V18a2.5 2.5 0 0 0 2.5 2.5h9A2.5 2.5 0 0 0 19 18v-7.75M9.75 20.5V15h4.5v5.5"/></svg><span class="vui-nav-menu-label">Tổng quan</span></a></li>
+          <li><a class="vui-nav-menu-item" href="#" title="Đặt bàn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.25 5h11.5a2.75 2.75 0 0 1 2.75 2.75v10a2.75 2.75 0 0 1-2.75 2.75h-11.5a2.75 2.75 0 0 1-2.75-2.75v-10a2.75 2.75 0 0 1 2.75-2.75ZM8 2.75V7M16 2.75V7M3.5 10.5h17"/></svg><span class="vui-nav-menu-label">Đặt bàn</span></a></li>
+          <li><a class="vui-nav-menu-item" href="#" title="Thực đơn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 2.75H7.25A2.25 2.25 0 0 0 5 5v14a2.25 2.25 0 0 0 2.25 2.25h9.5A2.25 2.25 0 0 0 19 19V8.25ZM13.5 2.75v5.5H19M8.75 12.5h6.5M8.75 16.5h6.5"/></svg><span class="vui-nav-menu-label">Thực đơn</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </aside>
+  <main style="flex:1;padding:var(--vui-space-5)">Tổng quan</main>
+</div>`} script={`for (const button of document.querySelectorAll(".vui-sidebar [aria-controls]")) {
+  button.addEventListener("click", () => {
+    const sidebar = document.getElementById(button.getAttribute("aria-controls"))
+    const collapsed = sidebar.toggleAttribute("data-collapsed")
+    sidebar.querySelector(".vui-nav-menu").toggleAttribute("data-collapsed", collapsed)
+    button.setAttribute("aria-expanded", String(!collapsed))
+  })
+}`} />
+
+## Hướng dẫn
+
+- **Khi nào dùng**: ứng dụng có từ năm mục trở lên, mở cả ngày. Ít mục hơn thì [Navbar](/components/navbar/) là đủ.
+- **Bên trong**: menu là [Menu điều hướng](/components/nav-menu/); đầu để tên ứng dụng, chân để tài khoản.
+- **Thu gọn**: `data-collapsed` trên cả sidebar và menu bên trong. Nút thu gọn có `aria-expanded` và `aria-controls`. Mỗi mục cần icon và `title`.
+- **Chiều cao**: sidebar cao bằng khung chứa nó. Đặt khung `display: flex` cao `100dvh`, hoặc cho sidebar `position: sticky`.
+- **Màn hình hẹp**: ẩn sidebar, đặt cùng menu đó vào [Drawer](/components/drawer/).
+- **Chiều rộng**: `--vui-sidebar-size`, mặc định `16rem`. `data-side="end"` cho khung nằm sau trang.
+
+## React
+
+<ReactDemo name="sidebar">
+  <SidebarDemo client:visible />
+</ReactDemo>
+
+`SidebarNav` là `NavMenu` tự thu gọn theo sidebar. Muốn nhớ trạng thái thì tự giữ: `collapsed` + `onCollapsedChange`. `useSidebar()` cho phần con biết sidebar đang thu hay mở.
+
+Cài: `npx shadcn add @vui/sidebar`. Xem [React](/react/).
+
+<PropsTable name="sidebar" />

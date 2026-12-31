@@ -1,0 +1,40 @@
+---
+title: "Tags input"
+description: "Words of your own as tags: press Enter, type a comma, or paste a whole list at once."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+import ReactDemo from '../../../../components/ReactDemo.astro'
+import TagsInputDemo from '../../../../demos/en/tags-input.tsx'
+
+Words of your own as tags: press Enter, type a comma, or paste a whole list at once.
+
+<Preview stack code={`<div class="vui-field">
+  <label class="vui-label" for="nhan">Tags</label>
+  <div class="vui-input-group">
+    <ul class="vui-tags-input-list">
+      <li class="vui-tag vui-tags-input-tag" data-tone="primary">Tết <button class="vui-tags-input-remove" type="button" aria-label="Remove Tết"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></li>
+      <li class="vui-tag vui-tags-input-tag" data-tone="primary">Northern food <button class="vui-tags-input-remove" type="button" aria-label="Remove Northern food"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></li>
+    </ul>
+    <input class="vui-input-group-input" id="nhan" type="text" autocomplete="off">
+  </div>
+</div>`} />
+
+## Guidelines
+
+- **When to use**: the person makes up the words, such as tags or email addresses. To choose from a known list, use [Combobox](/en/components/combobox/) with `multiple`.
+- **Adding**: Enter, a comma, a semicolon, or leaving the field. A pasted list becomes separate tags. Doubles, whatever their case, are dropped.
+- **Removing**: the button on each tag, or Backspace in the empty field. Screen readers hear what was added or removed.
+- **Input methods**: Enter and commas while an input method is composing belong to it and add nothing.
+- **In a form**: each tag is sent as one value under `name`.
+
+## React
+
+<ReactDemo name="tags-input">
+  <TagsInputDemo client:visible />
+</ReactDemo>
+
+Install: `npx shadcn add @vui/tags-input`. See [React](/en/react/).
+
+<PropsTable name="tags-input" lang="en" />

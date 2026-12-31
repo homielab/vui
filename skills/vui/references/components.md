@@ -1822,7 +1822,7 @@ import { NavMenu, NavMenuGroup, NavMenuItem, NavMenuSub } from '@/components/ui/
 
 <NavMenu label='Vạn family tree'>
   <NavMenuGroup>
-    <NavMenuItem render={<NextLink href='/' />} icon={<HomeIcon />} current>Overview</NavMenuItem>
+    <NavMenuItem render={<NextLink href='/' />} icon={<HouseIcon />} current>Overview</NavMenuItem>
     <NavMenuItem render={<NextLink href='/anniversaries' />} icon={<CalendarIcon />}>Death anniversaries</NavMenuItem>
   </NavMenuGroup>
   <NavMenuGroup title='Branches'>
@@ -3062,4 +3062,594 @@ import { MockupBrowser, MockupCode, MockupLine, MockupPhone, MockupWindow } from
 <MockupBrowser url='https://example.com'>…</MockupBrowser>
 <MockupWindow title='Title'>…</MockupWindow>
 <MockupPhone>…</MockupPhone>
+```
+
+## Input group
+
+An input with a unit, an icon or a button inside its own frame.
+
+```html
+<div class="vui-field">
+  <label class="vui-label" for="nang">Weight</label>
+  <div class="vui-input-group">
+    <input class="vui-input-group-input" id="nang" type="text" inputmode="decimal" value="52,5" aria-describedby="nang-kg">
+    <span class="vui-input-group-text" id="nang-kg">kg</span>
+  </div>
+</div>
+<div class="vui-field">
+  <label class="vui-label" for="trang">Site address</label>
+  <div class="vui-input-group">
+    <span class="vui-input-group-text" id="trang-https">https://</span>
+    <input class="vui-input-group-input" id="trang" type="text" value="giapha.vn" aria-describedby="trang-https">
+    <button class="vui-input-group-button" type="button">Check</button>
+  </div>
+</div>
+```
+
+- **Inside the frame**: what belongs to the field, such as a unit, `https://`, a button that shows the password. A button that does something else goes beside it, with the `action` of Input.
+- **Units**: tie them to the input with `aria-describedby`, so screen readers read them along. React does it when `prefix` or `suffix` is text.
+- **Buttons inside**: two at most, 32px tall. With only an icon, add an `aria-label`.
+- **Ready-made**: Password input, Search input, Tags input, Time picker and Colour picker are made from this frame.
+
+React (`npx shadcn add @vui/input-group`):
+
+```tsx
+import { InputGroup, InputGroupButton } from '@/components/ui/input-group'
+
+<InputGroup label='Weight' inputMode='decimal' suffix='kg' />
+<InputGroup label='Site address' prefix='https://' suffix={<InputGroupButton onClick={check}>Check</InputGroupButton>} />
+```
+
+## Password input
+
+A password field with a button to read it, and rules that are ticked as soon as they are met.
+
+```html
+<div class="vui-field">
+  <label class="vui-label" for="mat-khau">Password</label>
+  <div class="vui-input-group">
+    <input class="vui-input-group-input" id="mat-khau" name="password" type="password" autocomplete="current-password">
+    <button class="vui-input-group-button" type="button" aria-pressed="false" aria-label="Show password">…svg…</button>
+  </div>
+</div>
+```
+
+- **Signing in or up**: `autocomplete="current-password"` to sign in, `new-password` to create or change one, so password managers fill in the right thing.
+- **No second field**: the button that shows the password takes the place of "repeat your password".
+- **Rules**: few, length first. The list guides the person; your server still has to check.
+- **Never block pasting**: people with a password manager need it.
+- **When the form is sent**: the password hides again, so the browser does not keep it as ordinary text.
+
+React (`npx shadcn add @vui/password-input`):
+
+```tsx
+import { PasswordInput } from '@/components/ui/password-input'
+
+const rules = [
+  { label: 'At least 12 characters', test: (text: string) => text.length >= 12 },
+  { label: 'Does not contain your name', test: (text: string) => text !== '' && !text.toLowerCase().includes('minh') }
+]
+
+export default function PasswordInputDemo() {
+  return (
+    <div style={{ inlineSize: '100%', maxInlineSize: '20rem' }}>
+      <PasswordInput label='New password' name='password' autoComplete='new-password' rules={rules} required />
+    </div>
+  )
+}
+```
+
+## Search input
+
+A search box with a button to clear it, which searches once the person stops typing.
+
+```html
+<div class="vui-field" role="search">
+  <label class="vui-label vui-sr-only" for="tim">Search members</label>
+  <div class="vui-input-group">
+    …svg…
+    <input class="vui-input-group-input" id="tim" type="search" enterkeyhint="search" placeholder="Name or year of birth">
+  </div>
+</div>
+```
+
+- **Label**: it may be hidden with `hideLabel` (`.vui-sr-only`), because the magnifying glass says enough. Screen readers still need it.
+- **Asking a server**: use `onSearch`. It waits until typing stops for 300ms (`delay`), runs at once on Enter or when cleared, and never asks twice for the same words.
+- **Filtering on the page**: use `onValueChange`, with `timKhongDau` from `lib/vi` so words without marks match too.
+- **Keyboard**: Esc clears the box; when it is empty, Esc goes to the dialog around it.
+- **Results**: say how many there are in a `role="status"` region. `loading` turns the magnifying glass into a spinner.
+
+React (`npx shadcn add @vui/search-input`):
+
+```tsx
+import { useState } from 'react'
+
+import { timKhongDau } from '@/lib/vi'
+import { SearchInput } from '@/components/ui/search-input'
+
+const people = ['Vạn Văn Phúc', 'Vạn Thị Lan', 'Nguyễn Thị Hoà', 'Trần Đức Bình', 'Lê Ánh Tuyết']
+
+export default function SearchInputDemo() {
+  const [query, setQuery] = useState('')
+  const found = people.filter((name) => timKhongDau(name, query))
+  return (
+    <div style={{ inlineSize: '100%', maxInlineSize: '20rem' }}>
+      <SearchInput label='Search members' hideLabel placeholder='Try "duc" or "tuyet"' onSearch={setQuery} />
+      <p role='status' style={{ margin: '0.75rem 0 0' }}>
+        {found.length ? found.join(', ') : 'Nobody by that name.'}
+      </p>
+    </div>
+  )
+}
+```
+
+## Tags input
+
+Words of your own as tags: press Enter, type a comma, or paste a whole list at once.
+
+```html
+<div class="vui-field">
+  <label class="vui-label" for="nhan">Tags</label>
+  <div class="vui-input-group">
+    <ul class="vui-tags-input-list">
+      <li class="vui-tag vui-tags-input-tag" data-tone="primary">Tết <button class="vui-tags-input-remove" type="button" aria-label="Remove Tết">…svg…</button></li>
+      <li class="vui-tag vui-tags-input-tag" data-tone="primary">Northern food <button class="vui-tags-input-remove" type="button" aria-label="Remove Northern food">…svg…</button></li>
+    </ul>
+    <input class="vui-input-group-input" id="nhan" type="text" autocomplete="off">
+  </div>
+</div>
+```
+
+- **When to use**: the person makes up the words, such as tags or email addresses. To choose from a known list, use Combobox with `multiple`.
+- **Adding**: Enter, a comma, a semicolon, or leaving the field. A pasted list becomes separate tags. Doubles, whatever their case, are dropped.
+- **Removing**: the button on each tag, or Backspace in the empty field. Screen readers hear what was added or removed.
+- **Input methods**: Enter and commas while an input method is composing belong to it and add nothing.
+- **In a form**: each tag is sent as one value under `name`.
+
+React (`npx shadcn add @vui/tags-input`):
+
+```tsx
+import { TagsInput } from '@/components/ui/tags-input'
+
+export default function TagsInputDemo() {
+  return (
+    <div style={{ inlineSize: '100%', maxInlineSize: '24rem' }}>
+      <TagsInput
+        label='Tags'
+        name='tags'
+        defaultValue={['Tết', 'Northern food']}
+        max={6}
+        validate={(tag) => (tag.length > 20 ? 'A tag has 20 characters at most.' : undefined)}
+        hint='Enter or a comma adds one.'
+      />
+    </div>
+  )
+}
+```
+
+## Time picker
+
+A time typed the way people write it (8:30, 830, 8:30 pm) or picked from a list of times.
+
+```html
+<div class="vui-field">
+  <label class="vui-label" for="gio">Appointment</label>
+  <input class="vui-input" id="gio" name="gio" type="time" min="08:00" max="17:00" step="1800" value="08:30">
+</div>
+```
+
+- **24-hour clock**: the field always shows and sends `HH:mm`, so morning and evening are never mixed up.
+- **Typing**: `8:30`, `8.30`, `830`, `8h30`, `8:30 pm` and `8:30 tối` are all understood. The function, `docGio` in `lib/vi`, works on its own too.
+- **The list**: `step` minutes apart (30 by default). Times that are not in it can still be typed.
+- **Times not on offer**: `min`, `max` and `isTimeDisabled`. The field says why, and the form is not sent.
+- **Plain HTML**: `<input type="time">` with `.vui-input`; the browser draws the picker.
+- **Date and time**: put it next to a Date picker, each with its own label.
+
+React (`npx shadcn add @vui/time-picker`):
+
+```tsx
+import { TimePicker } from '@/components/ui/time-picker'
+
+const taken = ['09:00', '10:30']
+
+export default function TimePickerDemo() {
+  return (
+    <div style={{ inlineSize: '100%', maxInlineSize: '14rem' }}>
+      <TimePicker
+        label='Appointment'
+        name='time'
+        min='08:00'
+        max='17:00'
+        isTimeDisabled={(time) => taken.includes(time)}
+        hint='From 8:00 to 17:00.'
+        required
+      />
+    </div>
+  )
+}
+```
+
+## Colour picker
+
+A colour from nine ready-made ones, from an area and a hue line, or typed as a hex code.
+
+```html
+<div class="vui-field">
+  <label class="vui-label" for="mau">Branch colour</label>
+  <input class="vui-color-chip" id="mau" name="mau" type="color" value="#a8231a">
+</div>
+```
+
+- **Ready-made colours**: the nine hues of Vietnam UI by default. Pass your own `swatches`, each with a name, or `[]` for none.
+- **When to use**: a colour people give to their own things, such as a label or a branch of a family tree. The interface itself still takes its colours from tokens(/en/tokens/).
+- **Text on the chosen colour**: work out the contrast, since any colour can be chosen.
+- **Keyboard**: on the area, arrows change saturation and brightness by 1%, with Shift by 10%.
+- **Plain HTML**: `<input type="color" class="vui-color-chip">`; the browser draws the picker.
+
+React (`npx shadcn add @vui/color-picker`):
+
+```tsx
+import { ColorPicker } from '@/components/ui/color-picker'
+
+export default function ColorPickerDemo() {
+  return (
+    <div style={{ inlineSize: '100%', maxInlineSize: '14rem' }}>
+      <ColorPicker label='Branch colour' name='color' defaultValue='#a8231a' />
+    </div>
+  )
+}
+```
+
+## Range slider
+
+Two thumbs on one line to choose a span, such as a price or an age between two ends.
+
+```html
+<fieldset class="vui-fieldset">
+  <legend class="vui-legend">Room price</legend>
+  <div class="vui-field">
+    <div class="vui-slider-head"><label class="vui-label" for="gia-tu">From</label><output class="vui-slider-value" for="gia-tu" aria-live="off">0,5 m</output></div>
+    <input class="vui-slider" id="gia-tu" name="from" type="range" min="0" max="5" step="0.5" value="0.5">
+  </div>
+  <div class="vui-field">
+    <div class="vui-slider-head"><label class="vui-label" for="gia-den">To</label><output class="vui-slider-value" for="gia-den" aria-live="off">2 m</output></div>
+    <input class="vui-slider" id="gia-den" name="to" type="range" min="0" max="5" step="0.5" value="2">
+  </div>
+</fieldset>
+```
+
+- **When to use**: filtering by a span, when about right is enough. For exact numbers use two number fields.
+- **Units**: `format` writes the number with its unit; the text shows next to the label and is read out.
+- **Asking a server**: use `onValueCommitted`, which runs when the thumb is let go. `onValueChange` runs all along.
+- **Keyboard**: each thumb is a Tab stop; arrows move by `step`, Home and End go to the ends.
+- **Plain HTML**: two `<input type="range">` labelled "From" and "To", with the short script above.
+
+React (`npx shadcn add @vui/range-slider`):
+
+```tsx
+import { RangeSlider } from '@/components/ui/range-slider'
+
+export default function RangeSliderDemo() {
+  return (
+    <div style={{ inlineSize: '100%', maxInlineSize: '22rem' }}>
+      <RangeSlider label='Room price per night' name='price' min={0} max={5} step={0.1} defaultValue={[0.5, 2]} format={(value) => `${value.toLocaleString('en')} m`} />
+    </div>
+  )
+}
+```
+
+## Toolbar
+
+A row of small buttons that act on one thing, such as the text of an editor, with one Tab stop.
+
+```html
+<div class="vui-toolbar" role="toolbar" aria-label="Text format">
+  <button class="vui-btn" data-variant="quiet" data-size="sm" type="button" aria-pressed="true"><strong>Bold</strong></button>
+  <button class="vui-btn" data-variant="quiet" data-size="sm" type="button" aria-pressed="false"><em>Italic</em></button>
+  <span class="vui-toolbar-separator" role="separator" aria-orientation="vertical"></span>
+  <button class="vui-btn" data-variant="quiet" data-size="sm" type="button">Insert picture</button>
+</div>
+```
+
+- **When to use**: three or more buttons that act on one thing. Fewer stand on their own.
+- **Names**: always give the bar an `aria-label`, and each button that is only an icon.
+- **Keyboard**: Tab enters the bar once, ← → move between buttons, Home and End go to the ends.
+- **On and off**: `ToolbarToggle` keeps its state in `aria-pressed`. For one of several, wrap them in a `ToggleGroup`.
+- **A menu inside**: `<ToolbarButton render={<DropdownMenuTrigger />}>`.
+
+React (`npx shadcn add @vui/toolbar`):
+
+```tsx
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { BoldIcon, ItalicIcon, LinkIcon, UnderlineIcon } from '@/components/ui/icons'
+import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator, ToolbarToggle } from '@/components/ui/toolbar'
+
+export default function ToolbarDemo() {
+  return (
+    <Toolbar aria-label='Text format'>
+      <ToolbarGroup aria-label='Style'>
+        <ToolbarToggle icon={<BoldIcon />} aria-label='Bold' defaultPressed />
+        <ToolbarToggle icon={<ItalicIcon />} aria-label='Italic' />
+        <ToolbarToggle icon={<UnderlineIcon />} aria-label='Underline' />
+      </ToolbarGroup>
+      <ToolbarSeparator />
+      <ToolbarButton icon={<LinkIcon />}>Link</ToolbarButton>
+      <DropdownMenu>
+        <ToolbarButton render={<DropdownMenuTrigger />}>More…</ToolbarButton>
+        <DropdownMenuContent>
+          <DropdownMenuItem>Insert picture</DropdownMenuItem>
+          <DropdownMenuItem>Insert table</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </Toolbar>
+  )
+}
+```
+
+## Description list
+
+The facts of one thing, such as an order or a person, each fact with its name.
+
+```html
+<dl class="vui-description-list">
+  <div><dt>Order</dt><dd>DH-1024</dd></div>
+  <div><dt>Recipient</dt><dd>Vạn Thị Lan</dd></div>
+  <div><dt>Status</dt><dd><span class="vui-tag" data-tone="success">Delivered</span></dd></div>
+</dl>
+```
+
+- **When to use**: one thing with several facts. Many things with the same facts belong in a Table; one number that should stand out is a Stat.
+- **Narrow places**: under 17rem the value moves under its name. The list looks at the room it has, not at the screen.
+- **A missing fact**: `DescriptionItem` shows "–". When it matters that it is missing, say so: "No phone number yet".
+
+React (`npx shadcn add @vui/description-list`):
+
+```tsx
+import { DescriptionItem, DescriptionList } from '@/components/ui/description-list'
+
+<DescriptionList>
+  <DescriptionItem term='Order'>DH-1024</DescriptionItem>
+  <DescriptionItem term='Note'>{order.note}</DescriptionItem>
+</DescriptionList>
+
+<DescriptionList variant='stacked'>…</DescriptionList>
+```
+
+## Copy button
+
+Copies a text to the clipboard, and says at once whether it worked.
+
+```html
+<button class="vui-btn" data-variant="secondary" type="button" data-copy="1234567890">…svg… Copy the account number</button>
+<span class="vui-sr-only" role="status"></span>
+```
+
+- **When to use**: text people paste elsewhere, such as an account number, an order number, a link, a command.
+- **Feedback**: a tick takes the place of the icon for 2 seconds and screen readers hear "Copied". No Toast is needed.
+- **Several on one page**: say in the `aria-label` what each one copies.
+- **When it cannot copy**: browsers allow it only on https pages. The button says so; keep the text itself selectable.
+
+React (`npx shadcn add @vui/copy-button`):
+
+```tsx
+import { CopyButton } from '@/components/ui/copy-button'
+
+export default function CopyButtonDemo() {
+  return (
+    <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.75rem' }}>
+      <CopyButton value='1234567890'>Copy the account number</CopyButton>
+      <span>
+        DH-1024 <CopyButton iconOnly variant='quiet' size='sm' value='DH-1024' aria-label='Copy order number DH-1024' />
+      </span>
+    </div>
+  )
+}
+```
+
+## QR code
+
+Turns a web address or any short text into a QR code, without a server.
+
+- **Bank transfers**: use VietQR, which carries the bank, the account and the amount.
+- **Colour**: always dark on white in both themes, because a camera reads it, not a person.
+- **Size**: at least 120px on a screen, 2cm in print. The shorter the text, the coarser the code and the easier it scans.
+- **Always another way**: put the link or the text beside it for people already on their phone.
+- **`label`**: say what scanning it does, such as "Open the download page".
+- **Plain HTML**: `qrCode(text)` from `@homielab/vui/vietqr` returns the `size` and `path` of the SVG above.
+
+React (`npx shadcn add @vui/qr-code`):
+
+```tsx
+import { QrCode } from '@/components/ui/qr-code'
+
+<QrCode value='https://vui.homielab.com' label='Open the Vietnam UI site' />
+<QrCode value={url} label='Open the download page' size={240} />
+```
+
+## Meter
+
+How full something is, such as storage or a quota, with words for what that level means.
+
+```html
+<div class="vui-meter" data-tone="accent" style="--vui-meter-fill: 82%">
+  <div class="vui-meter-head"><span class="vui-label" id="kho">Family photos</span><span class="vui-meter-value" aria-hidden="true">41 / 50 GB <strong>· Nearly full</strong></span></div>
+  <div class="vui-meter-track" role="meter" aria-labelledby="kho" aria-valuenow="41" aria-valuemin="0" aria-valuemax="50" aria-valuetext="41 / 50 GB, nearly full"></div>
+</div>
+<div class="vui-meter" data-tone="success" style="--vui-meter-fill: 20%">
+  <div class="vui-meter-head"><span class="vui-label" id="thu">Emails sent today</span><span class="vui-meter-value" aria-hidden="true">20% <strong>· Plenty left</strong></span></div>
+  <div class="vui-meter-track" role="meter" aria-labelledby="thu" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100" aria-valuetext="20%, plenty left"></div>
+</div>
+```
+
+- **When to use**: a level that stays or goes up and down, such as storage, a quota, the strength of a password. Work that moves towards its end is a Progress.
+- **Levels**: `levels` gives each one its colour and its words. The words always come with the colour, which is not enough alone.
+- **The number**: `format` writes it as people understand it, "41 / 50 GB" rather than "82%".
+- **Shape**: a plain bar without the roof tiles of Progress, because nothing is being built here.
+
+React (`npx shadcn add @vui/meter`):
+
+```tsx
+import { Meter } from '@/components/ui/meter'
+
+<Meter
+  label='Family photos'
+  value={41}
+  max={50}
+  format={(value) => `${value} / 50 GB`}
+  levels={[
+    { from: 0, tone: 'success', label: 'Plenty left' },
+    { from: 40, tone: 'accent', label: 'Nearly full' },
+    { from: 47, tone: 'danger', label: 'Almost out' }
+  ]}
+/>
+```
+
+## Tour
+
+Shows a new person around: each step lights one part of the page and says what it is for.
+
+- **When to open it**: when the person asks, or once, on the first visit. Remember that it was seen; never open it again by itself.
+- **Short**: five steps at most, one idea each. If it needs more, the interface is hard to understand.
+- **Always skippable**: the Skip button or Esc. A press outside does nothing, so a step is not lost by accident.
+- **A target that is not on the page**: the step stands in the middle of the window instead of breaking.
+- **Accessibility**: at each step focus goes to Next and the title is read out; the page behind cannot be used.
+- **React only**: lighting a part of the page and following it needs a script.
+
+React (`npx shadcn add @vui/tour`):
+
+```tsx
+import { useState } from 'react'
+
+import { Button } from '@/components/ui/button'
+import { SearchInput } from '@/components/ui/search-input'
+import { Tour } from '@/components/ui/tour'
+
+export default function TourDemo() {
+  const [open, setOpen] = useState(false)
+  return (
+    <div style={{ display: 'grid', gap: '1rem', inlineSize: '100%', maxInlineSize: '20rem' }}>
+      <div id='tour-search'>
+        <SearchInput label='Search members' />
+      </div>
+      <Button id='tour-add' variant='secondary'>
+        Add a member
+      </Button>
+      <Button onClick={() => setOpen(true)}>Show me around</Button>
+      <Tour
+        open={open}
+        onOpenChange={setOpen}
+        steps={[
+          { target: '#tour-search', title: 'Find a relative', children: 'Marks are optional: "duc" finds Đức.' },
+          { target: '#tour-add', title: 'Add someone', children: 'Each person hangs from their parents on the tree.' },
+          { title: 'That is enough to start', children: 'Open this again at any time from Help.' }
+        ]}
+      />
+    </div>
+  )
+}
+```
+
+## Lightbox
+
+Pictures over the whole window, one at a time, moved with buttons or the arrow keys.
+
+```html
+<ul class="vui-image-gallery" style="inline-size: 100%">
+  <li><button type="button" aria-label="See the picture large: roof tiles of Đình Bảng"><img src="/origins/dinh-bang-ngoi.webp" alt=""></button></li>
+  <li><button type="button" aria-label="See the picture large: a lotus"><img src="/origins/sen.webp" alt=""></button></li>
+  <li><button type="button" aria-label="See the picture large: rice terraces of Mù Cang Chải"><img src="/origins/lua-mu-cang-chai.webp" alt=""></button></li>
+</ul>
+```
+
+- **`alt`**: one sentence per picture on what it shows. `caption` is a line everybody sees and does not replace it.
+- **Thumbnails**: pass a `thumbnail` for the grid so the page loads fast; `src` is the large file.
+- **Keyboard**: ← → move, Home and End go to the ends, Esc closes and focus returns to the thumbnail.
+- **Always on dark**: the black of lacquer in both themes, so the picture stands out.
+- **A grid of your own**: `Lightbox` takes `index` (`null` is closed) and `onIndexChange`.
+- **Plain HTML**: the grid works as it is; the large picture opens in a `<dialog class="vui-lightbox" data-theme="dark">` with `showModal()`.
+
+React (`npx shadcn add @vui/lightbox`):
+
+```tsx
+import { ImageGallery } from '@/components/ui/lightbox'
+
+const images = [
+  { src: '/origins/dinh-bang-ngoi.webp', alt: 'Roof tiles of the communal house of Đình Bảng', caption: 'Tiles of the Đình Bảng communal house, Bắc Ninh' },
+  { src: '/origins/sen.webp', alt: 'A pink lotus' },
+  { src: '/origins/lua-mu-cang-chai.webp', alt: 'Rice terraces', caption: 'Mù Cang Chải' }
+]
+
+export default function LightboxDemo() {
+  return <ImageGallery images={images} style={{ inlineSize: '100%' }} />
+}
+```
+
+## Sidebar
+
+The panel beside the page: a head, a menu that scrolls, a foot, and a rail of icons when folded.
+
+```html
+<div style="display:flex;block-size:320px;border:1px solid var(--vui-color-border-default);border-radius:var(--vui-radius-md);overflow:hidden">
+  <aside class="vui-sidebar" id="sb-demo" aria-label="Sidebar">
+    <div class="vui-sidebar-header">
+      <span class="vui-sidebar-title">Lotus Café</span>
+      <button class="vui-btn" data-variant="quiet" data-size="sm" data-icon type="button" aria-label="Sidebar" aria-expanded="true" aria-controls="sb-demo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.25 3.5h11.5a2.75 2.75 0 0 1 2.75 2.75v11.5a2.75 2.75 0 0 1-2.75 2.75h-11.5a2.75 2.75 0 0 1-2.75-2.75v-11.5a2.75 2.75 0 0 1 2.75-2.75ZM9.5 3.5v17"/></svg></button>
+    </div>
+    <div class="vui-sidebar-body">
+      <nav class="vui-nav-menu" aria-label="Main">
+        <ul>
+          <li><a class="vui-nav-menu-item" href="#" title="Overview" aria-current="page"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.75 9.25c1 1.1 2.2 1.3 3.4.75C8.4 8.5 10.8 6.3 12 3.25c1.2 3.05 3.6 5.25 6.85 6.75 1.2.55 2.4.35 3.4-.75M5 10.25V18a2.5 2.5 0 0 0 2.5 2.5h9A2.5 2.5 0 0 0 19 18v-7.75M9.75 20.5V15h4.5v5.5"/></svg><span class="vui-nav-menu-label">Overview</span></a></li>
+          <li><a class="vui-nav-menu-item" href="#" title="Bookings"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.25 5h11.5a2.75 2.75 0 0 1 2.75 2.75v10a2.75 2.75 0 0 1-2.75 2.75h-11.5a2.75 2.75 0 0 1-2.75-2.75v-10a2.75 2.75 0 0 1 2.75-2.75ZM8 2.75V7M16 2.75V7M3.5 10.5h17"/></svg><span class="vui-nav-menu-label">Bookings</span></a></li>
+          <li><a class="vui-nav-menu-item" href="#" title="Menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 2.75H7.25A2.25 2.25 0 0 0 5 5v14a2.25 2.25 0 0 0 2.25 2.25h9.5A2.25 2.25 0 0 0 19 19V8.25ZM13.5 2.75v5.5H19M8.75 12.5h6.5M8.75 16.5h6.5"/></svg><span class="vui-nav-menu-label">Menu</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </aside>
+  <main style="flex:1;padding:var(--vui-space-5)">Overview</main>
+</div>
+```
+
+- **When to use**: an app with five sections or more, open all day. With fewer, a Navbar is enough.
+- **Inside**: the menu is a Nav menu; the head holds the name of the app, the foot the account.
+- **Folding**: `data-collapsed` on both the sidebar and the menu inside. The button that folds it has `aria-expanded` and `aria-controls`. Each item needs an icon and a `title`.
+- **Height**: the sidebar is as tall as its parent. Make the parent `display: flex` and `100dvh` tall, or give the sidebar `position: sticky`.
+- **Narrow screens**: hide the sidebar and put the same menu in a Drawer.
+- **Width**: `--vui-sidebar-size`, `16rem` by default. `data-side="end"` for a panel after the page.
+
+React (`npx shadcn add @vui/sidebar`); `SidebarNav` is a `NavMenu` that folds with the sidebar, `collapsed` + `onCollapsedChange` keep the state outside:
+
+```tsx
+import { CalendarIcon, FileTextIcon, HouseIcon } from '@/components/ui/icons'
+import { NavMenuGroup, NavMenuItem, NavMenuSub } from '@/components/ui/nav-menu'
+import { Sidebar, SidebarBody, SidebarHeader, SidebarNav, SidebarTitle, SidebarTrigger } from '@/components/ui/sidebar'
+
+export default function SidebarDemo() {
+  return (
+    <div style={{ display: 'flex', blockSize: 360 }}>
+      <Sidebar>
+        <SidebarHeader>
+          <SidebarTitle>Lotus Café</SidebarTitle>
+          <SidebarTrigger />
+        </SidebarHeader>
+        <SidebarBody>
+          <SidebarNav label='Main'>
+            <NavMenuGroup>
+              <NavMenuItem href='#' icon={<HouseIcon size={16} />} current>
+                Overview
+              </NavMenuItem>
+              <NavMenuItem href='#' icon={<CalendarIcon size={16} />}>
+                Bookings
+              </NavMenuItem>
+              <NavMenuSub label='Books' icon={<FileTextIcon size={16} />}>
+                <NavMenuItem href='#'>Invoices</NavMenuItem>
+                <NavMenuItem href='#'>Costs</NavMenuItem>
+              </NavMenuSub>
+            </NavMenuGroup>
+          </SidebarNav>
+        </SidebarBody>
+      </Sidebar>
+      <main style={{ flex: 1, padding: 'var(--vui-space-5)' }}>Overview</main>
+    </div>
+  )
+}
 ```

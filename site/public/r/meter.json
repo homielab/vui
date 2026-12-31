@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "meter",
+  "title": "Meter",
+  "description": "How full something is, with its level in words.",
+  "registryDependencies": [
+    "@vui/vui-lib"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/meter.tsx",
+      "content": "import type { ComponentProps, CSSProperties, ReactNode } from 'react'\nimport { useId } from 'react'\n\nimport { cx } from '@/registry/vui/lib/vui'\n\nexport interface MeterLevel {\n  /** The level holds from this value up. */\n  from: number\n  tone: 'success' | 'info' | 'accent' | 'danger'\n  /** The level in words, shown after the number: 'Sắp đầy'. Colour alone does not say it. */\n  label: string\n}\n\nexport interface MeterProps extends Omit<ComponentProps<'div'>, 'children'> {\n  label: ReactNode\n  value: number\n  min?: number\n  max?: number\n  /** How the value reads, e.g. (v) => `${v} / 50 GB`. Default: a percentage. */\n  format?: (value: number) => string\n  /** What the value means, lowest first: [{ from: 0, tone: 'success', label: 'Còn rộng' }, { from: 90, tone: 'danger', label: 'Gần hết' }]. */\n  levels?: MeterLevel[]\n}\n\n/** How full something is: storage, a quota, the strength of a password. For work that moves towards its end, use Progress. */\nexport function Meter({\n  label,\n  value,\n  min = 0,\n  max = 100,\n  format,\n  levels = [],\n  className,\n  style,\n  ...props\n}: MeterProps) {\n  const labelId = useId()\n  const now = Math.min(max, Math.max(min, value))\n  const share = max > min ? ((now - min) / (max - min)) * 100 : 0\n  const level = levels.filter((one) => value >= one.from).at(-1)\n  const text = format ? format(value) : `${Math.round(share)}%`\n  return (\n    <div\n      className={cx('vui-meter', className)}\n      data-tone={level?.tone}\n      style={{ ...style, '--vui-meter-fill': `${share}%` } as CSSProperties}\n      {...props}>\n      <div className='vui-meter-head'>\n        <span className='vui-label' id={labelId}>\n          {label}\n        </span>\n        <span className='vui-meter-value' aria-hidden='true'>\n          {text}\n          {level && <strong> · {level.label}</strong>}\n        </span>\n      </div>\n      <div\n        className='vui-meter-track'\n        role='meter'\n        aria-labelledby={labelId}\n        aria-valuenow={now}\n        aria-valuemin={min}\n        aria-valuemax={max}\n        aria-valuetext={level ? `${text}, ${level.label}` : text}\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

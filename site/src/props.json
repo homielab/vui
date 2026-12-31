@@ -881,6 +881,47 @@
    ]
   }
  ],
+ "color-picker": [
+  {
+   "name": "ColorPicker",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": false,
+     "description": "'#rrggbb', '' for none."
+    },
+    {
+     "name": "defaultValue",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "''"
+    },
+    {
+     "name": "onValueChange",
+     "type": "(color: string) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "swatches",
+     "type": "ColorSwatch[]",
+     "required": false,
+     "description": "Ready-made choices under the area. Default: the nine hues of Vietnam UI; [] for none."
+    },
+    {
+     "name": "labels",
+     "type": "{ open?: string saturation?: string brightness?: string hue?: string swatches?: string invalid?: string }",
+     "required": false,
+     "description": "Words shown or read out."
+    }
+   ],
+   "inherits": [
+    "`InputGroupProps`"
+   ]
+  }
+ ],
  "combobox": [
   {
    "name": "Combobox",
@@ -1111,6 +1152,47 @@
    ],
    "inherits": [
     "Base UI `ContextMenu.Popup`"
+   ]
+  }
+ ],
+ "copy-button": [
+  {
+   "name": "CopyButton",
+   "props": [
+    {
+     "name": "value",
+     "type": "string | (() => string | Promise<string>)",
+     "required": true,
+     "description": "The text to copy, or a function that makes it when pressed."
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": false,
+     "description": "The words on the button. Default 'Sao chép'."
+    },
+    {
+     "name": "iconOnly",
+     "type": "boolean",
+     "required": false,
+     "description": "Only the icon; `aria-label` (default 'Sao chép') names it. Say what it copies when there are several.",
+     "default": "false"
+    },
+    {
+     "name": "onCopied",
+     "type": "(text: string) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "labels",
+     "type": "{ copied?: string; failed?: string }",
+     "required": false,
+     "description": "What screen readers hear after a press."
+    }
+   ],
+   "inherits": [
+    "`ButtonProps`"
    ]
   }
  ],
@@ -1404,6 +1486,43 @@
     }
    ],
    "inherits": []
+  }
+ ],
+ "description-list": [
+  {
+   "name": "DescriptionList",
+   "props": [
+    {
+     "name": "variant",
+     "type": "'rows' | 'stacked'",
+     "required": false,
+     "description": "rows: name on the left, value on the right, one under another. stacked: the value under its name, in as many columns as fit.",
+     "default": "'rows'"
+    }
+   ],
+   "inherits": [
+    "`<dl>`"
+   ]
+  },
+  {
+   "name": "DescriptionItem",
+   "props": [
+    {
+     "name": "term",
+     "type": "ReactNode",
+     "required": true,
+     "description": "The name of the fact."
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Its value; several children stand one under another. Nothing: a dash, with \"chưa có\" left for you to write if it matters."
+    }
+   ],
+   "inherits": [
+    "`<div>`"
+   ]
   }
  ],
  "dialog": [
@@ -2589,6 +2708,78 @@
    ]
   }
  ],
+ "input-group": [
+  {
+   "name": "InputGroup",
+   "props": [
+    {
+     "name": "label",
+     "type": "ReactNode",
+     "required": true,
+     "description": "Always shown: never use the placeholder as the label."
+    },
+    {
+     "name": "hideLabel",
+     "type": "boolean",
+     "required": false,
+     "description": "Keeps the label for screen readers only: for a search box whose icon says it all.",
+     "default": "false"
+    },
+    {
+     "name": "hint",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "error",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Replaces the hint, in danger colour with a warning mark, and is read out when it appears."
+    },
+    {
+     "name": "prefix",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Before the text, inside the frame: a unit or an address as text (\"https://\"), an icon, a button."
+    },
+    {
+     "name": "suffix",
+     "type": "ReactNode",
+     "required": false,
+     "description": "After the text, inside the frame: \"kg\", \"/ tháng\", an InputGroupButton."
+    },
+    {
+     "name": "size",
+     "type": "'md' | 'lg'",
+     "required": false,
+     "description": "lg: 48px tall, for touch screens and sign-in pages."
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Under the frame, before the hint: rules, a meter."
+    },
+    {
+     "name": "fieldClassName",
+     "type": "string",
+     "required": false,
+     "description": "Classes for the wrapper; className goes on the <input>."
+    }
+   ],
+   "inherits": [
+    "`<input>`"
+   ]
+  },
+  {
+   "name": "InputGroupButton",
+   "props": [],
+   "inherits": [
+    "`<button>`"
+   ]
+  }
+ ],
  "input": [
   {
    "name": "Input",
@@ -2798,6 +2989,58 @@
    ],
    "inherits": [
     "`<div>`"
+   ]
+  }
+ ],
+ "lightbox": [
+  {
+   "name": "Lightbox",
+   "props": [
+    {
+     "name": "images",
+     "type": "LightboxImage[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "index",
+     "type": "number | null",
+     "required": true,
+     "description": "The picture on show, or null when closed."
+    },
+    {
+     "name": "onIndexChange",
+     "type": "(index: number | null) => void",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "labels",
+     "type": "LightboxLabels",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "inherits": []
+  },
+  {
+   "name": "ImageGallery",
+   "props": [
+    {
+     "name": "images",
+     "type": "LightboxImage[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "labels",
+     "type": "LightboxLabels",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "inherits": [
+    "`<ul>`"
    ]
   }
  ],
@@ -3295,6 +3538,55 @@
    ]
   }
  ],
+ "meter": [
+  {
+   "name": "Meter",
+   "props": [
+    {
+     "name": "label",
+     "type": "ReactNode",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "value",
+     "type": "number",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "min",
+     "type": "number",
+     "required": false,
+     "description": "",
+     "default": "0"
+    },
+    {
+     "name": "max",
+     "type": "number",
+     "required": false,
+     "description": "",
+     "default": "100"
+    },
+    {
+     "name": "format",
+     "type": "(value: number) => string",
+     "required": false,
+     "description": "How the value reads, e.g. (v) => `${v} / 50 GB`. Default: a percentage."
+    },
+    {
+     "name": "levels",
+     "type": "MeterLevel[]",
+     "required": false,
+     "description": "What the value means, lowest first: [{ from: 0, tone: 'success', label: 'Còn rộng' }, { from: 90, tone: 'danger', label: 'Gần hết' }].",
+     "default": "[]"
+    }
+   ],
+   "inherits": [
+    "`<div>`"
+   ]
+  }
+ ],
  "mockup": [
   {
    "name": "MockupBrowser",
@@ -3739,6 +4031,28 @@
    ]
   }
  ],
+ "password-input": [
+  {
+   "name": "PasswordInput",
+   "props": [
+    {
+     "name": "rules",
+     "type": "PasswordRule[]",
+     "required": false,
+     "description": "For a new password: each rule is listed under the field and ticked as it is met. Your server still has the last word."
+    },
+    {
+     "name": "showLabel",
+     "type": "string",
+     "required": false,
+     "description": "Names the button that shows the password. Default \"Hiện mật khẩu\"; it stays the same in both states."
+    }
+   ],
+   "inherits": [
+    "`InputGroupProps`"
+   ]
+  }
+ ],
  "popover": [
   {
    "name": "Popover",
@@ -3905,6 +4219,41 @@
    ]
   }
  ],
+ "qr-code": [
+  {
+   "name": "QrCode",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true,
+     "description": "What the code holds: an address, a text. Up to 412 bytes; a short one makes a code that scans from further away."
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "description": "What scanning it does: 'Mở trang tải ứng dụng'. Read out in place of the picture."
+    },
+    {
+     "name": "size",
+     "type": "number | string",
+     "required": false,
+     "description": "Width and height: a number is pixels, a string any CSS length.",
+     "default": "160"
+    },
+    {
+     "name": "fallback",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Shown when the text does not fit."
+    }
+   ],
+   "inherits": [
+    "`<svg>`"
+   ]
+  }
+ ],
  "radial-progress": [
   {
    "name": "RadialProgress",
@@ -4040,6 +4389,78 @@
    ],
    "inherits": [
     "`<fieldset>`"
+   ]
+  }
+ ],
+ "range-slider": [
+  {
+   "name": "RangeSlider",
+   "props": [
+    {
+     "name": "label",
+     "type": "ReactNode",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "hint",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "error",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Replaces the hint, in danger colour with a warning mark, and is read out when it appears."
+    },
+    {
+     "name": "value",
+     "type": "RangeValue",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "defaultValue",
+     "type": "RangeValue",
+     "required": false,
+     "description": "Default: the whole range.",
+     "default": "[min, max]"
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: RangeValue) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onValueCommitted",
+     "type": "(value: RangeValue) => void",
+     "required": false,
+     "description": "Once the thumb is let go: the moment to ask a server."
+    },
+    {
+     "name": "format",
+     "type": "(value: number) => string",
+     "required": false,
+     "description": "How a value reads next to the label and to screen readers, e.g. (v) => `${v} tr`.",
+     "default": "String"
+    },
+    {
+     "name": "thumbLabels",
+     "type": "[from: string, to: string]",
+     "required": false,
+     "description": "Names of the two thumbs. Default 'Từ' and 'Đến'."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "inherits": [
+    "Base UI `Slider.Root`"
    ]
   }
  ],
@@ -4311,6 +4732,61 @@
    ]
   }
  ],
+ "search-input": [
+  {
+   "name": "SearchInput",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "defaultValue",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "''"
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: string) => void",
+     "required": false,
+     "description": "Each time the text changes, cleared included."
+    },
+    {
+     "name": "onSearch",
+     "type": "(value: string) => void",
+     "required": false,
+     "description": "Once typing stops for `delay`, and at once on Enter or when cleared: the moment to ask a server."
+    },
+    {
+     "name": "delay",
+     "type": "number",
+     "required": false,
+     "description": "Milliseconds without typing before `onSearch`.",
+     "default": "300"
+    },
+    {
+     "name": "loading",
+     "type": "boolean",
+     "required": false,
+     "description": "Results are on their way: a spinner takes the place of the magnifying glass.",
+     "default": "false"
+    },
+    {
+     "name": "clearLabel",
+     "type": "string",
+     "required": false,
+     "description": "Names the clear button. Default \"Xoá chữ đang tìm\"."
+    }
+   ],
+   "inherits": [
+    "`InputGroupProps`"
+   ]
+  }
+ ],
  "segment-bar": [
   {
    "name": "SegmentBar",
@@ -4397,6 +4873,97 @@
    ],
    "inherits": [
     "`<select>`"
+   ]
+  }
+ ],
+ "sidebar": [
+  {
+   "name": "Sidebar",
+   "props": [
+    {
+     "name": "collapsed",
+     "type": "boolean",
+     "required": false,
+     "description": "A narrow rail of icons. Give it with onCollapsedChange to keep the state yourself, for example to remember it."
+    },
+    {
+     "name": "defaultCollapsed",
+     "type": "boolean",
+     "required": false,
+     "description": "The rail from the start, when the Sidebar keeps the state.",
+     "default": "false"
+    },
+    {
+     "name": "onCollapsedChange",
+     "type": "(collapsed: boolean) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "side",
+     "type": "'start' | 'end'",
+     "required": false,
+     "description": "end: a panel after the page, with its line on the other side.",
+     "default": "'start'"
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "Screen-reader name. Default 'Thanh bên' ('Sidebar' in English)."
+    }
+   ],
+   "inherits": [
+    "`<aside>`"
+   ]
+  },
+  {
+   "name": "SidebarHeader",
+   "props": [],
+   "inherits": [
+    "`<div>`"
+   ]
+  },
+  {
+   "name": "SidebarTitle",
+   "props": [],
+   "inherits": [
+    "`<span>`"
+   ]
+  },
+  {
+   "name": "SidebarBody",
+   "props": [],
+   "inherits": [
+    "`<div>`"
+   ]
+  },
+  {
+   "name": "SidebarFooter",
+   "props": [],
+   "inherits": [
+    "`<div>`"
+   ]
+  },
+  {
+   "name": "SidebarNav",
+   "props": [],
+   "inherits": [
+    "`NavMenuProps`"
+   ]
+  },
+  {
+   "name": "SidebarTrigger",
+   "props": [
+    {
+     "name": "aria-label",
+     "type": "string",
+     "required": false,
+     "description": "Screen-reader name. Default 'Thanh bên' ('Sidebar' in English); aria-expanded says whether it is open."
+    }
+   ],
+   "inherits": [
+    "`ButtonProps`"
    ]
   }
  ],
@@ -5214,6 +5781,54 @@
    ]
   }
  ],
+ "tags-input": [
+  {
+   "name": "TagsInput",
+   "props": [
+    {
+     "name": "value",
+     "type": "string[]",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "defaultValue",
+     "type": "string[]",
+     "required": false,
+     "description": "",
+     "default": "[]"
+    },
+    {
+     "name": "onValueChange",
+     "type": "(tags: string[]) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "max",
+     "type": "number",
+     "required": false,
+     "description": "How many tags fit; past it, new ones are refused with a note."
+    },
+    {
+     "name": "validate",
+     "type": "(tag: string) => string | undefined",
+     "required": false,
+     "description": "Why a tag cannot be added, or nothing if it can: (tag) => (tag.length > 20 ? 'Nhãn dài quá 20 ký tự.' : undefined)."
+    },
+    {
+     "name": "labels",
+     "type": "{ remove?: (tag: string) => string added?: (tag: string) => string removed?: (tag: string) => string full?: (max: number) => string }",
+     "required": false,
+     "description": "Words read out or shown.",
+     "default": "{}"
+    }
+   ],
+   "inherits": [
+    "`InputGroupProps`"
+   ]
+  }
+ ],
  "text-diff": [
   {
    "name": "TextDiff",
@@ -5430,6 +6045,68 @@
    ]
   }
  ],
+ "time-picker": [
+  {
+   "name": "TimePicker",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": false,
+     "description": "'HH:mm' on a 24-hour clock, '' for none."
+    },
+    {
+     "name": "defaultValue",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "''"
+    },
+    {
+     "name": "onValueChange",
+     "type": "(time: string) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "min",
+     "type": "string",
+     "required": false,
+     "description": "Earliest time, 'HH:mm'.",
+     "default": "'00:00'"
+    },
+    {
+     "name": "max",
+     "type": "string",
+     "required": false,
+     "description": "Latest time, 'HH:mm'.",
+     "default": "'23:59'"
+    },
+    {
+     "name": "step",
+     "type": "number",
+     "required": false,
+     "description": "Minutes between the times in the list. Any time can still be typed.",
+     "default": "30"
+    },
+    {
+     "name": "isTimeDisabled",
+     "type": "(time: string) => boolean",
+     "required": false,
+     "description": "Times in the list that cannot be chosen, nor typed: already booked."
+    },
+    {
+     "name": "labels",
+     "type": "{ open?: string invalid?: string early?: (min: string) => string late?: (max: string) => string taken?: string }",
+     "required": false,
+     "description": "Words shown or read out."
+    }
+   ],
+   "inherits": [
+    "`InputGroupProps`"
+   ]
+  }
+ ],
  "timeline": [
   {
    "name": "Timeline",
@@ -5581,6 +6258,110 @@
    ]
   }
  ],
+ "toolbar": [
+  {
+   "name": "Toolbar",
+   "props": [
+    {
+     "name": "render",
+     "type": "ReactElement | function",
+     "required": false,
+     "description": "Replaces the rendered element, as in Base UI: render={<a href='/' />}."
+    }
+   ],
+   "inherits": [
+    "Base UI `Toolbar.Root`"
+   ]
+  },
+  {
+   "name": "ToolbarGroup",
+   "props": [
+    {
+     "name": "render",
+     "type": "ReactElement | function",
+     "required": false,
+     "description": "Replaces the rendered element, as in Base UI: render={<a href='/' />}."
+    }
+   ],
+   "inherits": [
+    "Base UI `Toolbar.Group`"
+   ]
+  },
+  {
+   "name": "ToolbarButton",
+   "props": [
+    {
+     "name": "render",
+     "type": "ReactElement | function",
+     "required": false,
+     "description": "Replaces the rendered element, as in Base UI: render={<a href='/' />}."
+    },
+    {
+     "name": "icon",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Before the words. A button with only an icon needs an aria-label."
+    }
+   ],
+   "inherits": [
+    "Base UI `Toolbar.Button`"
+   ]
+  },
+  {
+   "name": "ToolbarToggle",
+   "props": [
+    {
+     "name": "render",
+     "type": "ReactElement | function",
+     "required": false,
+     "description": "Replaces the rendered element, as in Base UI: render={<a href='/' />}."
+    },
+    {
+     "name": "icon",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Before the words. A button with only an icon needs an aria-label."
+    }
+   ],
+   "inherits": [
+    "Base UI `Toggle`"
+   ]
+  },
+  {
+   "name": "ToolbarLink",
+   "props": [
+    {
+     "name": "render",
+     "type": "ReactElement | function",
+     "required": false,
+     "description": "Replaces the rendered element, as in Base UI: render={<a href='/' />}."
+    },
+    {
+     "name": "icon",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Before the words. A button with only an icon needs an aria-label."
+    }
+   ],
+   "inherits": [
+    "Base UI `Toolbar.Link`"
+   ]
+  },
+  {
+   "name": "ToolbarSeparator",
+   "props": [
+    {
+     "name": "render",
+     "type": "ReactElement | function",
+     "required": false,
+     "description": "Replaces the rendered element, as in Base UI: render={<a href='/' />}."
+    }
+   ],
+   "inherits": [
+    "Base UI `Toolbar.Separator`"
+   ]
+  }
+ ],
  "tooltip": [
   {
    "name": "TooltipProvider",
@@ -5639,6 +6420,50 @@
     "Base UI `Tooltip.Popup`",
     "Base UI `Tooltip.Positioner`"
    ]
+  }
+ ],
+ "tour": [
+  {
+   "name": "Tour",
+   "props": [
+    {
+     "name": "steps",
+     "type": "TourStep[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "open",
+     "type": "boolean",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "onOpenChange",
+     "type": "(open: boolean) => void",
+     "required": true,
+     "description": "Called with false when the person finishes, skips, or presses Esc."
+    },
+    {
+     "name": "onFinish",
+     "type": "() => void",
+     "required": false,
+     "description": "Only after the last step, not when skipped."
+    },
+    {
+     "name": "labels",
+     "type": "{ next?: string previous?: string skip?: string finish?: string step?: (n: number, total: number) => string }",
+     "required": false,
+     "description": "Words of the buttons and the count."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "inherits": []
   }
  ],
  "tree": [

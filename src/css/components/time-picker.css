@@ -1,0 +1,10 @@
+/* @requires input-group dropdown-menu icon */
+/* Time picker: an input group with a clock button that opens a list of times (a .vui-menu).
+     Plain HTML has <input type="time" class="vui-input">. */
+.vui-time-picker-list {
+  max-block-size: min(16rem, var(--available-height, 16rem));
+  overflow-y: auto;
+  scrollbar-width: thin;
+  outline: 0;
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,37 @@
+---
+title: "Search input"
+description: "A search box with a button to clear it, which searches once the person stops typing."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+import ReactDemo from '../../../../components/ReactDemo.astro'
+import SearchInputDemo from '../../../../demos/en/search-input.tsx'
+
+A search box with a button to clear it, which searches once the person stops typing.
+
+<Preview stack code={`<div class="vui-field" role="search">
+  <label class="vui-label vui-sr-only" for="tim">Search members</label>
+  <div class="vui-input-group">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+    <input class="vui-input-group-input" id="tim" type="search" enterkeyhint="search" placeholder="Name or year of birth">
+  </div>
+</div>`} />
+
+## Guidelines
+
+- **Label**: it may be hidden with `hideLabel` (`.vui-sr-only`), because the magnifying glass says enough. Screen readers still need it.
+- **Asking a server**: use `onSearch`. It waits until typing stops for 300ms (`delay`), runs at once on Enter or when cleared, and never asks twice for the same words.
+- **Filtering on the page**: use `onValueChange`, with `timKhongDau` from `lib/vi` so words without marks match too.
+- **Keyboard**: Esc clears the box; when it is empty, Esc goes to the dialog around it.
+- **Results**: say how many there are in a `role="status"` region. `loading` turns the magnifying glass into a spinner.
+
+## React
+
+<ReactDemo name="search-input">
+  <SearchInputDemo client:visible />
+</ReactDemo>
+
+Install: `npx shadcn add @vui/search-input`. See [React](/en/react/).
+
+<PropsTable name="search-input" lang="en" />

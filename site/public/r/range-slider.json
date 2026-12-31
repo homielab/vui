@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "range-slider",
+  "title": "Range slider",
+  "description": "Two thumbs on one line: a price or an age between two ends.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@vui/locale",
+    "@vui/vui-lib"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/range-slider.tsx",
+      "content": "'use client'\n\nimport { Slider as BaseSlider } from '@base-ui/react/slider'\nimport { useId, type ComponentProps, type ReactNode } from 'react'\n\nimport { useVuiLocale } from '@/registry/vui/lib/locale'\nimport { rangeSliderText } from '@/registry/vui/lib/messages'\nimport { cx } from '@/registry/vui/lib/vui'\n\nexport type RangeValue = [from: number, to: number]\n\nexport interface RangeSliderProps extends Omit<\n  ComponentProps<typeof BaseSlider.Root<RangeValue>>,\n  | 'children'\n  | 'className'\n  | 'format'\n  | 'value'\n  | 'defaultValue'\n  | 'onValueChange'\n  | 'onValueCommitted'\n  | 'orientation'\n  | 'render'\n  | 'style'\n> {\n  label: ReactNode\n  hint?: ReactNode\n  /** Replaces the hint, in danger colour with a warning mark, and is read out when it appears. */\n  error?: ReactNode\n  value?: RangeValue\n  /** Default: the whole range. */\n  defaultValue?: RangeValue\n  onValueChange?: (value: RangeValue) => void\n  /** Once the thumb is let go: the moment to ask a server. */\n  onValueCommitted?: (value: RangeValue) => void\n  /** How a value reads next to the label and to screen readers, e.g. (v) => `${v} tr`. */\n  format?: (value: number) => string\n  /** Names of the two thumbs. Default 'Từ' and 'Đến'. */\n  thumbLabels?: [from: string, to: string]\n  className?: string\n}\n\n/** Two thumbs on one line: a price or an age between two ends. `name` sends both numbers. */\nexport function RangeSlider({\n  label,\n  hint,\n  error,\n  min = 0,\n  max = 100,\n  value,\n  defaultValue = [min, max],\n  onValueChange,\n  onValueCommitted,\n  format = String,\n  thumbLabels,\n  className,\n  ...props\n}: RangeSliderProps) {\n  const words = rangeSliderText[useVuiLocale() ?? 'vi']\n  const noteId = `${useId()}-note`\n  const names = thumbLabels ?? [words.from, words.to]\n  const pair = (next: number | readonly number[]) => next as RangeValue\n  return (\n    <BaseSlider.Root<RangeValue>\n      className={cx('vui-field vui-range-slider', className)}\n      data-invalid={error ? '' : undefined}\n      min={min}\n      max={max}\n      value={value}\n      defaultValue={defaultValue}\n      // Dragged, a thumb stops at the other instead of passing it\n      thumbCollisionBehavior='none'\n      onValueChange={(next) => onValueChange?.(pair(next))}\n      onValueCommitted={(next) => onValueCommitted?.(pair(next))}\n      {...props}>\n      <div className='vui-slider-head'>\n        <BaseSlider.Label className='vui-label'>{label}</BaseSlider.Label>\n        <BaseSlider.Value className='vui-slider-value' aria-live='off'>\n          {(_, [from, to]) => `${format(from)} – ${format(to)}`}\n        </BaseSlider.Value>\n      </div>\n      <BaseSlider.Control className='vui-range-slider-control'>\n        <BaseSlider.Track className='vui-range-slider-track'>\n          <BaseSlider.Indicator className='vui-range-slider-fill' />\n          {names.map((name, index) => (\n            <BaseSlider.Thumb\n              key={index}\n              index={index}\n              className='vui-range-slider-thumb'\n              aria-label={name}\n              getAriaValueText={(_, one) => format(one)}\n              aria-describedby={error || hint ? noteId : undefined}\n            />\n          ))}\n        </BaseSlider.Track>\n      </BaseSlider.Control>\n      {error ? (\n        <div key='error' id={noteId} className='vui-hint' role='alert'>\n          {error}\n        </div>\n      ) : (\n        hint && (\n          <div key='hint' id={noteId} className='vui-hint'>\n            {hint}\n          </div>\n        )\n      )}\n    </BaseSlider.Root>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

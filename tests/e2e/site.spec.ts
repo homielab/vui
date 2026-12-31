@@ -8,7 +8,7 @@ import { expect, test } from '@playwright/test'
 const unfoldCode = (page: import('@playwright/test').Page) =>
   page.evaluate(() => document.querySelectorAll('.vui-preview-code[data-folded]').forEach((el) => el.removeAttribute('data-folded')))
 
-const PAGES = ['/', '/colors/', '/chart-colors/', '/components/button/', '/components/input/', '/components/icon/', '/en/components/icon/', '/components/vn-icon/', '/en/components/vn-icon/', '/motifs/', '/editor-themes/', '/customize/', '/en/']
+const PAGES = ['/', '/colors/', '/chart-colors/', '/components/button/', '/components/input/', '/components/icon/', '/en/components/icon/', '/components/vn-icon/', '/en/components/vn-icon/', '/components/input-group/', '/components/description-list/', '/components/meter/', '/components/qr-code/', '/ai-skill/', '/motifs/', '/editor-themes/', '/customize/', '/en/']
 
 for (const theme of ['light', 'dark'] as const) {
   test.describe(`${theme} theme`, () => {
@@ -194,7 +194,7 @@ for (const width of [360, 390]) {
 
 // Basic finish checks, on every page, at phone and desktop widths.
 const ALL_PAGES = ['/', '/getting-started/', '/showcase/', '/en/showcase/', '/changelog/', '/en/changelog/', '/examples/', '/en/examples/', '/frameworks/', '/en/frameworks/', '/principles/', '/colors/', '/chart-colors/', '/typography/', '/vietnam-ui-sans/', '/en/vietnam-ui-sans/', '/tokens/', '/themes/', '/en/themes/', '/theming/', '/customize/', '/motifs/',
-  '/components/button/', '/components/card/', '/components/input/', '/tailwind/', '/react/', '/admin/', '/en/admin/', '/editor-themes/', '/wallpapers/', '/en/wallpapers/', '/ai-skill/', '/blocks/', '/app-screens/', '/landing/', '/commerce/', '/lunar-blocks/', '/native/', '/en/', '/en/colors/', '/en/blocks/', '/en/app-screens/', '/en/landing/', '/en/commerce/', '/en/lunar-blocks/', '/en/native/',
+  '/components/button/', '/components/card/', '/components/input/', '/components/input-group/', '/components/description-list/', '/components/lightbox/', '/components/toolbar/', '/tailwind/', '/react/', '/admin/', '/en/admin/', '/editor-themes/', '/wallpapers/', '/en/wallpapers/', '/ai-skill/', '/blocks/', '/app-screens/', '/landing/', '/commerce/', '/lunar-blocks/', '/native/', '/en/', '/en/colors/', '/en/blocks/', '/en/app-screens/', '/en/landing/', '/en/commerce/', '/en/lunar-blocks/', '/en/native/',
   '/tools/lunar-converter/', '/tools/money-to-words/', '/tools/vietqr/', '/tools/can-chi/', '/en/tools/lunar-converter/', '/en/tools/money-to-words/', '/en/tools/vietqr/', '/en/tools/can-chi/', '/tools/tet-countdown/', '/tools/tet-card/', '/tools/remove-marks/', '/tools/old-provinces/', '/tools/cccd/', '/en/tools/tet-countdown/', '/en/tools/tet-card/', '/en/tools/remove-marks/', '/en/tools/old-provinces/', '/en/tools/cccd/', '/tools/lich-am-2027/', '/en/tools/lich-am-2027/']
 
 for (const width of [360, 1280]) {
@@ -356,6 +356,58 @@ const DEMOS: [string, (page: import('@playwright/test').Page) => Promise<void>][
   ['/components/date-picker/', async (page) => {
     await page.locator('.vui-react-demo').getByRole('textbox', { name: 'Ngày họp họ' }).press('ArrowDown')
     await expect(page.locator('.vui-calendar:focus-within')).toBeVisible()
+  }],
+  ['/components/time-picker/', async (page) => {
+    const input = page.locator('.vui-react-demo').getByRole('textbox', { name: 'Giờ khám' })
+    await input.fill('8h30')
+    await input.press('ArrowDown')
+    await expect(page.getByRole('menuitemradio', { name: '08:30' })).toBeFocused()
+  }],
+  ['/components/color-picker/', async (page) => {
+    await page.locator('.vui-react-demo').getByRole('button', { name: 'Chọn màu' }).click()
+    const area = (await page.locator('.vui-color-area').boundingBox())!
+    await page.mouse.click(area.x + area.width - 1, area.y + 1)
+    await expect(page.locator('.vui-react-demo').getByRole('textbox', { name: 'Màu của nhánh' })).toHaveValue(/^#f/)
+  }],
+  ['/components/range-slider/', async (page) => {
+    const to = page.locator('.vui-react-demo').getByRole('slider', { name: 'Đến' })
+    await to.press('End')
+    await expect(to).toHaveAttribute('aria-valuetext', '5 tr')
+  }],
+  ['/components/tags-input/', async (page) => {
+    const demo = page.locator('.vui-react-demo')
+    await demo.getByRole('textbox', { name: 'Nhãn bài viết' }).pressSequentially('phở bò,')
+    await expect(demo.getByRole('button', { name: 'Bỏ phở bò' })).toBeVisible()
+  }],
+  ['/components/password-input/', async (page) => {
+    const demo = page.locator('.vui-react-demo')
+    await demo.getByLabel('Mật khẩu mới').fill('mười hai ký tự')
+    await demo.getByRole('button', { name: 'Hiện mật khẩu' }).click()
+    await expect(demo.getByRole('textbox', { name: 'Mật khẩu mới' })).toHaveAttribute('type', 'text')
+  }],
+  ['/components/search-input/', async (page) => {
+    const demo = page.locator('.vui-react-demo')
+    await demo.getByRole('searchbox').fill('duc')
+    await expect(demo.getByRole('status')).toHaveText('Trần Đức Bình')
+  }],
+  ['/components/toolbar/', async (page) => {
+    await page.locator('.vui-react-demo').getByRole('button', { name: 'Thêm…' }).click()
+    await expect(page.getByRole('menuitem', { name: 'Chèn bảng' })).toBeVisible()
+  }],
+  ['/components/copy-button/', async (page) => {
+    await expect(page.locator('.vui-react-demo').getByRole('button', { name: 'Chép mã đơn DH-1024' })).toBeVisible()
+  }],
+  ['/components/lightbox/', async (page) => {
+    await page.locator('.vui-react-demo').getByRole('button').first().click()
+    await expect(page.locator('.vui-lightbox:focus-within')).toBeVisible()
+    await page.keyboard.press('ArrowRight')
+    await expect(page.getByRole('dialog').getByRole('img', { name: 'Hoa sen hồng' })).toBeVisible()
+  }],
+  ['/components/tour/', async (page) => {
+    await page.locator('.vui-react-demo').getByRole('button', { name: 'Xem hướng dẫn' }).click()
+    await page.getByRole('button', { name: 'Tiếp' }).click()
+    await expect(page.getByRole('dialog', { name: 'Thêm người mới' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Tiếp' })).toBeFocused()
   }]
 ]
 

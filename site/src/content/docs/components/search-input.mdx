@@ -1,0 +1,37 @@
+---
+title: "Search input"
+description: "Ô tìm kiếm có nút xoá nhanh, và chỉ gọi tìm khi người dùng ngừng gõ."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+import ReactDemo from '../../../components/ReactDemo.astro'
+import SearchInputDemo from '../../../demos/search-input.tsx'
+
+Ô tìm kiếm có nút xoá nhanh, và chỉ gọi tìm khi người dùng ngừng gõ.
+
+<Preview stack code={`<div class="vui-field" role="search">
+  <label class="vui-label vui-sr-only" for="tim">Tìm thành viên</label>
+  <div class="vui-input-group">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+    <input class="vui-input-group-input" id="tim" type="search" enterkeyhint="search" placeholder="Tên hoặc năm sinh">
+  </div>
+</div>`} />
+
+## Hướng dẫn
+
+- **Nhãn**: có thể ẩn bằng `hideLabel` (`.vui-sr-only`) vì icon kính lúp đã nói đủ. Nhãn vẫn phải có cho trình đọc màn hình.
+- **Gọi máy chủ**: dùng `onSearch`. Nó chờ người dùng ngừng gõ 300ms (`delay`), chạy ngay khi nhấn Enter hoặc xoá, và không gọi lại cùng một chữ.
+- **Lọc ngay trên trang**: dùng `onValueChange`, kèm `timKhongDau` trong `lib/vi` để gõ không dấu vẫn ra.
+- **Bàn phím**: Esc xoá chữ; ô đã trống thì Esc dành cho hộp thoại bên ngoài.
+- **Kết quả**: báo số kết quả trong vùng `role="status"`. `loading` đổi kính lúp thành vòng quay.
+
+## React
+
+<ReactDemo name="search-input">
+  <SearchInputDemo client:visible />
+</ReactDemo>
+
+Cài: `npx shadcn add @vui/search-input`. Xem [React](/react/).
+
+<PropsTable name="search-input" />

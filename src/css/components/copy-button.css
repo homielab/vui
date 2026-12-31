@@ -1,0 +1,18 @@
+/* @requires button icon */
+/* Copy button: a Button with the copy icon. For two seconds a tick, or a cross, takes its place:
+     <button class="vui-btn" data-variant="secondary" type="button"><svg class="vui-copy-done">…</svg> Sao chép</button> */
+:is(.vui-copy-done, .vui-copy-failed) {
+  animation: vui-fade-in var(--vui-duration-fast) ease-out;
+}
+.vui-btn:is([data-variant='secondary'], [data-variant='quiet']) .vui-copy-done {
+  color: var(--vui-color-success-default);
+}
+.vui-btn:is([data-variant='secondary'], [data-variant='quiet'])
+  .vui-copy-failed {
+  color: var(--vui-color-danger-default);
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.vui-copy-done, .vui-copy-failed) {
+    animation: none;
+  }
+}

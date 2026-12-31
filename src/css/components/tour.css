@@ -1,0 +1,51 @@
+/* @requires popover button */
+/* Tour: the page dimmed but for one lit part, and a popover beside it. Needs a script (React). */
+.vui-tour-shade {
+  position: fixed;
+  inset: 0;
+  z-index: var(--vui-layer-popover);
+  overflow: hidden;
+}
+/* The shade is the shadow of the lit part, so one element does both */
+.vui-tour-light {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: var(--vui-radius-md);
+  box-shadow: 0 0 0 200vmax
+    color-mix(in srgb, var(--vui-color-scrim) 55%, transparent);
+  outline: 2px solid var(--vui-color-gold);
+  transition:
+    top var(--vui-duration-normal) ease-out,
+    left var(--vui-duration-normal) ease-out;
+}
+.vui-tour-light:not([style*='top']) {
+  outline: 0;
+}
+.vui-tour.vui-tour {
+  inline-size: 20rem;
+}
+.vui-tour-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--vui-space-2);
+  margin-block-start: var(--vui-space-4);
+}
+.vui-tour-count {
+  margin-inline-end: auto;
+  font-size: var(--vui-font-size-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--vui-color-text-muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  .vui-tour-light {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .vui-tour-light {
+    outline-color: Highlight;
+  }
+}

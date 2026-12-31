@@ -1,0 +1,58 @@
+---
+title: "Sidebar"
+description: "The panel beside the page: a head, a menu that scrolls, a foot, and a rail of icons when folded."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+import ReactDemo from '../../../../components/ReactDemo.astro'
+import SidebarDemo from '../../../../demos/en/sidebar.tsx'
+
+The panel beside the page: a head, a menu that scrolls, a foot, and a rail of icons when folded.
+
+<Preview code={`<div style="display:flex;block-size:320px;border:1px solid var(--vui-color-border-default);border-radius:var(--vui-radius-md);overflow:hidden">
+  <aside class="vui-sidebar" id="sb-demo" aria-label="Sidebar">
+    <div class="vui-sidebar-header">
+      <span class="vui-sidebar-title">Lotus Café</span>
+      <button class="vui-btn" data-variant="quiet" data-size="sm" data-icon type="button" aria-label="Sidebar" aria-expanded="true" aria-controls="sb-demo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.25 3.5h11.5a2.75 2.75 0 0 1 2.75 2.75v11.5a2.75 2.75 0 0 1-2.75 2.75h-11.5a2.75 2.75 0 0 1-2.75-2.75v-11.5a2.75 2.75 0 0 1 2.75-2.75ZM9.5 3.5v17"/></svg></button>
+    </div>
+    <div class="vui-sidebar-body">
+      <nav class="vui-nav-menu" aria-label="Main">
+        <ul>
+          <li><a class="vui-nav-menu-item" href="#" title="Overview" aria-current="page"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.75 9.25c1 1.1 2.2 1.3 3.4.75C8.4 8.5 10.8 6.3 12 3.25c1.2 3.05 3.6 5.25 6.85 6.75 1.2.55 2.4.35 3.4-.75M5 10.25V18a2.5 2.5 0 0 0 2.5 2.5h9A2.5 2.5 0 0 0 19 18v-7.75M9.75 20.5V15h4.5v5.5"/></svg><span class="vui-nav-menu-label">Overview</span></a></li>
+          <li><a class="vui-nav-menu-item" href="#" title="Bookings"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.25 5h11.5a2.75 2.75 0 0 1 2.75 2.75v10a2.75 2.75 0 0 1-2.75 2.75h-11.5a2.75 2.75 0 0 1-2.75-2.75v-10a2.75 2.75 0 0 1 2.75-2.75ZM8 2.75V7M16 2.75V7M3.5 10.5h17"/></svg><span class="vui-nav-menu-label">Bookings</span></a></li>
+          <li><a class="vui-nav-menu-item" href="#" title="Menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 2.75H7.25A2.25 2.25 0 0 0 5 5v14a2.25 2.25 0 0 0 2.25 2.25h9.5A2.25 2.25 0 0 0 19 19V8.25ZM13.5 2.75v5.5H19M8.75 12.5h6.5M8.75 16.5h6.5"/></svg><span class="vui-nav-menu-label">Menu</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </aside>
+  <main style="flex:1;padding:var(--vui-space-5)">Overview</main>
+</div>`} script={`for (const button of document.querySelectorAll(".vui-sidebar [aria-controls]")) {
+  button.addEventListener("click", () => {
+    const sidebar = document.getElementById(button.getAttribute("aria-controls"))
+    const collapsed = sidebar.toggleAttribute("data-collapsed")
+    sidebar.querySelector(".vui-nav-menu").toggleAttribute("data-collapsed", collapsed)
+    button.setAttribute("aria-expanded", String(!collapsed))
+  })
+}`} />
+
+## Guidelines
+
+- **When to use**: an app with five sections or more, open all day. With fewer, a [Navbar](/en/components/navbar/) is enough.
+- **Inside**: the menu is a [Nav menu](/en/components/nav-menu/); the head holds the name of the app, the foot the account.
+- **Folding**: `data-collapsed` on both the sidebar and the menu inside. The button that folds it has `aria-expanded` and `aria-controls`. Each item needs an icon and a `title`.
+- **Height**: the sidebar is as tall as its parent. Make the parent `display: flex` and `100dvh` tall, or give the sidebar `position: sticky`.
+- **Narrow screens**: hide the sidebar and put the same menu in a [Drawer](/en/components/drawer/).
+- **Width**: `--vui-sidebar-size`, `16rem` by default. `data-side="end"` for a panel after the page.
+
+## React
+
+<ReactDemo name="sidebar">
+  <SidebarDemo client:visible />
+</ReactDemo>
+
+`SidebarNav` is a `NavMenu` that folds with the sidebar. To remember the state, keep it yourself: `collapsed` + `onCollapsedChange`. `useSidebar()` tells a child whether the sidebar is folded.
+
+Install: `npx shadcn add @vui/sidebar`. See [React](/en/react/).
+
+<PropsTable name="sidebar" lang="en" />

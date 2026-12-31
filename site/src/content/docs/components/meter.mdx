@@ -1,0 +1,47 @@
+---
+title: "Meter"
+description: "Cho biết một thứ đang đầy tới đâu, kèm lời nói rõ mức đó là tốt hay xấu."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Cho biết một thứ đang đầy tới đâu, kèm lời nói rõ mức đó là tốt hay xấu.
+
+<Preview stack code={`<div class="vui-meter" data-tone="accent" style="--vui-meter-fill: 82%">
+  <div class="vui-meter-head"><span class="vui-label" id="kho">Ảnh gia đình</span><span class="vui-meter-value" aria-hidden="true">41 / 50 GB <strong>· Sắp đầy</strong></span></div>
+  <div class="vui-meter-track" role="meter" aria-labelledby="kho" aria-valuenow="41" aria-valuemin="0" aria-valuemax="50" aria-valuetext="41 / 50 GB, sắp đầy"></div>
+</div>
+<div class="vui-meter" data-tone="success" style="--vui-meter-fill: 20%">
+  <div class="vui-meter-head"><span class="vui-label" id="thu">Thư đã gửi hôm nay</span><span class="vui-meter-value" aria-hidden="true">20% <strong>· Còn nhiều</strong></span></div>
+  <div class="vui-meter-track" role="meter" aria-labelledby="thu" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100" aria-valuetext="20%, còn nhiều"></div>
+</div>`} />
+
+## Hướng dẫn
+
+- **Khi nào dùng**: một mức đo đứng yên hoặc lên xuống, như dung lượng, hạn mức, độ mạnh mật khẩu. Việc đang chạy tới đích thì dùng [Progress](/components/progress/).
+- **Mức**: `levels` đặt màu và lời cho từng mức. Lời luôn đi cùng màu, vì màu một mình không đủ.
+- **Con số**: `format` viết theo cách người dùng hiểu, "41 / 50 GB" thay vì "82%".
+- **Hình dáng**: thanh trơn, không có hàng ngói của Progress, vì ở đây không có gì đang được dựng lên.
+
+## React
+
+```tsx
+import { Meter } from '@/components/ui/meter'
+
+<Meter
+  label='Ảnh gia đình'
+  value={41}
+  max={50}
+  format={(value) => `${value} / 50 GB`}
+  levels={[
+    { from: 0, tone: 'success', label: 'Còn rộng' },
+    { from: 40, tone: 'accent', label: 'Sắp đầy' },
+    { from: 47, tone: 'danger', label: 'Gần hết' }
+  ]}
+/>
+```
+
+Cài: `npx shadcn add @vui/meter`. Xem [React](/react/).
+
+<PropsTable name="meter" />

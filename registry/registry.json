@@ -1934,6 +1934,274 @@
       ]
     },
     {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input group",
+      "description": "An input with a unit, an icon or a button inside its frame.",
+      "files": [
+        {
+          "path": "registry/vui/ui/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/use-validity",
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "password-input",
+      "type": "registry:ui",
+      "title": "Password input",
+      "description": "A password with a button to read it, and rules ticked as they are met.",
+      "files": [
+        {
+          "path": "registry/vui/ui/password-input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/locale",
+        "@vui/vui-lib",
+        "@vui/icon",
+        "@vui/input-group"
+      ]
+    },
+    {
+      "name": "search-input",
+      "type": "registry:ui",
+      "title": "Search input",
+      "description": "A search box with a clear button, and a call when typing pauses.",
+      "files": [
+        {
+          "path": "registry/vui/ui/search-input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/locale",
+        "@vui/vui-lib",
+        "@vui/icon",
+        "@vui/input-group"
+      ]
+    },
+    {
+      "name": "tags-input",
+      "type": "registry:ui",
+      "title": "Tags input",
+      "description": "Words of your own as tags: Enter, a comma or a pasted list adds them.",
+      "files": [
+        {
+          "path": "registry/vui/ui/tags-input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/locale",
+        "@vui/vui-lib",
+        "@vui/icon",
+        "@vui/input-group"
+      ]
+    },
+    {
+      "name": "range-slider",
+      "type": "registry:ui",
+      "title": "Range slider",
+      "description": "Two thumbs on one line: a price or an age between two ends.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/vui/ui/range-slider.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/locale",
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "time-picker",
+      "type": "registry:ui",
+      "title": "Time picker",
+      "description": "A time typed as people write it (8h30, 830) or picked from a list.",
+      "files": [
+        {
+          "path": "registry/vui/ui/time-picker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/locale",
+        "@vui/vi",
+        "@vui/vui-lib",
+        "@vui/dropdown-menu",
+        "@vui/icon",
+        "@vui/input-group"
+      ]
+    },
+    {
+      "name": "color-picker",
+      "type": "registry:ui",
+      "title": "Colour picker",
+      "description": "A colour typed as hex, chosen from swatches or found on an area.",
+      "files": [
+        {
+          "path": "registry/vui/ui/color-picker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/locale",
+        "@vui/vui-lib",
+        "@vui/input-group",
+        "@vui/popover"
+      ]
+    },
+    {
+      "name": "toolbar",
+      "type": "registry:ui",
+      "title": "Toolbar",
+      "description": "Small buttons that act on one thing, with one Tab stop.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/vui/ui/toolbar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "The panel beside the page: a head, a menu that scrolls, a foot, and a rail of icons when folded.",
+      "files": [
+        {
+          "path": "registry/vui/ui/sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib",
+        "@vui/locale",
+        "@vui/button",
+        "@vui/icon",
+        "@vui/nav-menu"
+      ]
+    },
+    {
+      "name": "description-list",
+      "type": "registry:ui",
+      "title": "Description list",
+      "description": "The facts of one thing, each with its name.",
+      "files": [
+        {
+          "path": "registry/vui/ui/description-list.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy button",
+      "description": "Copies a text and says that it did.",
+      "files": [
+        {
+          "path": "registry/vui/ui/copy-button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/locale",
+        "@vui/button",
+        "@vui/icon"
+      ]
+    },
+    {
+      "name": "qr-code",
+      "type": "registry:ui",
+      "title": "QR code",
+      "description": "Any text as a QR code, drawn without a server.",
+      "files": [
+        {
+          "path": "registry/vui/ui/qr-code.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/locale",
+        "@vui/vietqr-lib",
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "meter",
+      "type": "registry:ui",
+      "title": "Meter",
+      "description": "How full something is, with its level in words.",
+      "files": [
+        {
+          "path": "registry/vui/ui/meter.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/vui-lib"
+      ]
+    },
+    {
+      "name": "tour",
+      "type": "registry:ui",
+      "title": "Tour",
+      "description": "Shows a new person around, one lit part of the page at a time.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/vui/ui/tour.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/locale",
+        "@vui/vui-lib",
+        "@vui/button"
+      ]
+    },
+    {
+      "name": "lightbox",
+      "type": "registry:ui",
+      "title": "Lightbox",
+      "description": "Pictures over the whole window, and the thumbnails that open them.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/vui/ui/lightbox.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/locale",
+        "@vui/vui-lib",
+        "@vui/icon"
+      ]
+    },
+    {
       "name": "sign-in",
       "type": "registry:block",
       "title": "Sign-in screen",

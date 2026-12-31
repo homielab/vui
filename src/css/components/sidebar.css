@@ -1,0 +1,81 @@
+/* @requires button icon nav-menu */
+/* Sidebar: the panel beside the page, with a head, a body that scrolls and a foot.
+     <aside class="vui-sidebar" aria-label="Thanh bên">
+       <div class="vui-sidebar-header"><span class="vui-sidebar-title">Tên ứng dụng</span></div>
+       <div class="vui-sidebar-body"><nav class="vui-nav-menu">…</nav></div>
+       <div class="vui-sidebar-footer">…</div>
+     </aside>
+     - data-collapsed keeps a narrow rail: set it on the .vui-nav-menu inside too;
+       .vui-sidebar-title stays for screen readers only;
+     - data-side="end" for a panel after the page;
+     - --vui-sidebar-size changes the width (16rem). */
+.vui-sidebar {
+  box-sizing: border-box;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  inline-size: var(--vui-sidebar-size, 16rem);
+  max-inline-size: 100%;
+  block-size: 100%;
+  border-inline-end: 1px solid var(--vui-color-border-default);
+  background: var(--vui-color-bg-sunken);
+  color: var(--vui-color-text-default);
+  --vui-focus-gap: var(--vui-color-bg-sunken);
+}
+.vui-sidebar:where([data-side='end']) {
+  border-inline-end: 0;
+  border-inline-start: 1px solid var(--vui-color-border-default);
+}
+.vui-sidebar-header,
+.vui-sidebar-footer {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--vui-space-2);
+  min-inline-size: 0;
+  padding: var(--vui-space-3);
+}
+.vui-sidebar-footer {
+  border-block-start: 1px solid var(--vui-color-border-default);
+}
+.vui-sidebar-title {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  font-weight: var(--vui-font-weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vui-sidebar-body {
+  flex: 1;
+  min-block-size: 0;
+  overflow-y: auto;
+  padding: var(--vui-space-3);
+}
+.vui-sidebar-header + .vui-sidebar-body {
+  padding-block-start: 0;
+}
+
+/* The rail: as wide as one 40px item and its padding */
+.vui-sidebar[data-collapsed] {
+  inline-size: calc(40px + 2 * var(--vui-space-3) + 1px);
+}
+.vui-sidebar[data-collapsed] :is(.vui-sidebar-header, .vui-sidebar-footer) {
+  flex-direction: column;
+  justify-content: center;
+}
+.vui-sidebar[data-collapsed] .vui-sidebar-title {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (forced-colors: active) {
+  .vui-sidebar,
+  .vui-sidebar-footer {
+    border-color: CanvasText;
+  }
+}

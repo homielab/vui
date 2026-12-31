@@ -1,0 +1,43 @@
+/* Description list: the facts of one thing.
+     <dl class="vui-description-list"><div><dt>Mã đơn</dt><dd>DH-1024</dd></div>…</dl>
+     data-variant="stacked": the value under its name, in columns. */
+.vui-description-list {
+  display: grid;
+  align-content: start;
+  margin: 0;
+}
+.vui-description-list > div {
+  /* The same bases in every row, so the values line up; in a narrow place they go under their names */
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--vui-space-4);
+  padding-block: var(--vui-space-2);
+}
+.vui-description-list > div + div {
+  border-block-start: 1px solid var(--vui-color-border-default);
+}
+.vui-description-list dt {
+  flex: 1 1 6rem;
+  color: var(--vui-color-text-muted);
+  font-size: var(--vui-font-size-small);
+  line-height: calc(
+    var(--vui-font-size-body) * var(--vui-font-line-height-normal)
+  );
+}
+.vui-description-list dd {
+  flex: 2 1 10rem;
+  min-inline-size: 0;
+  margin: 0;
+  font-size: var(--vui-font-size-body);
+  line-height: var(--vui-font-line-height-normal);
+  overflow-wrap: anywhere;
+}
+.vui-description-list[data-variant='stacked'] {
+  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+  gap: var(--vui-space-4) var(--vui-space-5);
+}
+.vui-description-list[data-variant='stacked'] > div {
+  display: block;
+  padding: 0;
+  border: 0;
+}

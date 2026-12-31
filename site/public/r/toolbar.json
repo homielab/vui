@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toolbar",
+  "title": "Toolbar",
+  "description": "Small buttons that act on one thing, with one Tab stop.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@vui/vui-lib"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/toolbar.tsx",
+      "content": "'use client'\n\nimport { Toggle as BaseToggle } from '@base-ui/react/toggle'\nimport { Toolbar as BaseToolbar } from '@base-ui/react/toolbar'\nimport type { ComponentProps, ReactNode } from 'react'\n\nimport { cx, type WithClassName } from '@/registry/vui/lib/vui'\n\nexport type ToolbarProps = WithClassName<\n  ComponentProps<typeof BaseToolbar.Root>\n>\n\n/** Buttons that act on one thing, such as the text of an editor. One Tab stop; ← → move inside it. Name it with aria-label. */\nexport function Toolbar({ className, ...props }: ToolbarProps) {\n  return (\n    <BaseToolbar.Root className={cx('vui-toolbar', className)} {...props} />\n  )\n}\n\nexport type ToolbarGroupProps = WithClassName<\n  ComponentProps<typeof BaseToolbar.Group>\n>\n\n/** Buttons that belong together. Name it with aria-label. */\nexport function ToolbarGroup({ className, ...props }: ToolbarGroupProps) {\n  return (\n    <BaseToolbar.Group\n      className={cx('vui-toolbar-group', className)}\n      {...props}\n    />\n  )\n}\n\ntype Look = {\n  /** Before the words. A button with only an icon needs an aria-label. */\n  icon?: ReactNode\n}\n\nconst look = (iconOnly: boolean) => ({\n  'data-variant': 'quiet',\n  'data-size': 'sm',\n  'data-icon': iconOnly ? '' : undefined\n})\nconst face = (icon: ReactNode, children: ReactNode) => (\n  <>\n    {icon && <span aria-hidden='true'>{icon}</span>}\n    {children}\n  </>\n)\n\nexport type ToolbarButtonProps = WithClassName<\n  ComponentProps<typeof BaseToolbar.Button>\n> &\n  Look\n\n/** One action. To open a menu or a dialog from it: <ToolbarButton render={<DropdownMenuTrigger />}>. */\nexport function ToolbarButton({\n  icon,\n  className,\n  children,\n  ...props\n}: ToolbarButtonProps) {\n  return (\n    <BaseToolbar.Button\n      className={cx('vui-btn', className)}\n      {...look(children == null)}\n      {...props}>\n      {face(icon, children)}\n    </BaseToolbar.Button>\n  )\n}\n\nexport type ToolbarToggleProps = WithClassName<\n  ComponentProps<typeof BaseToggle>\n> &\n  Look\n\n/** On until pressed again (aria-pressed): bold, a grid. Give it a `value` inside a ToggleGroup. */\nexport function ToolbarToggle({\n  icon,\n  className,\n  children,\n  ...props\n}: ToolbarToggleProps) {\n  return (\n    <BaseToolbar.Button\n      disabled={props.disabled}\n      render={\n        <BaseToggle\n          className={cx('vui-btn', className)}\n          {...look(children == null)}\n          {...props}\n        />\n      }>\n      {face(icon, children)}\n    </BaseToolbar.Button>\n  )\n}\n\nexport type ToolbarLinkProps = WithClassName<\n  ComponentProps<typeof BaseToolbar.Link>\n> &\n  Look\n\nexport function ToolbarLink({\n  icon,\n  className,\n  children,\n  ...props\n}: ToolbarLinkProps) {\n  return (\n    <BaseToolbar.Link\n      className={cx('vui-btn', className)}\n      {...look(children == null)}\n      {...props}>\n      {face(icon, children)}\n    </BaseToolbar.Link>\n  )\n}\n\nexport type ToolbarSeparatorProps = WithClassName<\n  ComponentProps<typeof BaseToolbar.Separator>\n>\n\nexport function ToolbarSeparator({\n  className,\n  ...props\n}: ToolbarSeparatorProps) {\n  return (\n    <BaseToolbar.Separator\n      className={cx('vui-toolbar-separator', className)}\n      {...props}\n    />\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

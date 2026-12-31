@@ -1,0 +1,48 @@
+---
+title: "Description list"
+description: "Các thông tin của một đối tượng, mỗi thông tin đi kèm tên của nó."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+
+Các thông tin của một đối tượng, mỗi thông tin đi kèm tên của nó.
+
+<Preview stack code={`<dl class="vui-description-list">
+  <div><dt>Mã đơn</dt><dd>DH-1024</dd></div>
+  <div><dt>Người nhận</dt><dd>Vạn Thị Lan</dd></div>
+  <div><dt>Trạng thái</dt><dd><span class="vui-tag" data-tone="success">Đã giao</span></dd></div>
+</dl>`} />
+
+### Xếp chồng
+
+Giá trị nằm dưới tên, tự chia cột theo chỗ trống.
+
+<Preview stack code={`<dl class="vui-description-list" data-variant="stacked">
+  <div><dt>Ngày sinh</dt><dd>17/02/1956</dd></div>
+  <div><dt>Quê quán</dt><dd>Phú Thọ</dd></div>
+  <div><dt>Đời thứ</dt><dd>4</dd></div>
+</dl>`} />
+
+## Hướng dẫn
+
+- **Khi nào dùng**: một đối tượng, nhiều thông tin. Nhiều đối tượng cùng loại thông tin thì dùng [Table](/components/table/); một con số cần nổi bật thì dùng [Stat](/components/stat/).
+- **Chỗ hẹp**: dưới 17rem, giá trị tự xuống dưới tên. Danh sách nhìn chỗ nó đứng chứ không nhìn cả màn hình.
+- **Thiếu thông tin**: `DescriptionItem` hiện dấu "–". Nếu việc thiếu có ý nghĩa, viết hẳn ra: "Chưa có số điện thoại".
+
+## React
+
+```tsx
+import { DescriptionItem, DescriptionList } from '@/components/ui/description-list'
+
+<DescriptionList>
+  <DescriptionItem term='Mã đơn'>DH-1024</DescriptionItem>
+  <DescriptionItem term='Ghi chú'>{order.note}</DescriptionItem>
+</DescriptionList>
+
+<DescriptionList variant='stacked'>…</DescriptionList>
+```
+
+Cài: `npx shadcn add @vui/description-list`. Xem [React](/react/).
+
+<PropsTable name="description-list" />

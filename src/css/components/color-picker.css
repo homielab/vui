@@ -1,0 +1,136 @@
+/* @requires input-group popover */
+/* Colour picker: an input group for the hex value whose first button shows the colour and opens a
+     popover with an area (saturation across, brightness up), a hue line and swatches.
+     Plain HTML: <input type="color" class="vui-color-chip"> beside the text. */
+.vui-color-chip {
+  box-sizing: border-box;
+  display: block;
+  flex: none;
+  inline-size: 24px;
+  block-size: 24px;
+  padding: 0;
+  /* A ring of the text colour, so a chip close to the surface keeps its shape */
+  border: 1px solid
+    color-mix(in srgb, var(--vui-color-text-default) 40%, transparent);
+  border-radius: var(--vui-radius-sm);
+  background: var(--vui-color-chip, transparent);
+  forced-color-adjust: none;
+}
+/* None chosen: a line across */
+.vui-color-chip[data-empty] {
+  background: linear-gradient(
+    to top right,
+    transparent 46%,
+    var(--vui-color-border-strong) 46% 54%,
+    transparent 54%
+  );
+}
+input[type='color'].vui-color-chip {
+  inline-size: var(--vui-size-control-md);
+  block-size: var(--vui-size-control-md);
+  padding: 3px;
+  border-color: var(--vui-color-border-strong);
+  border-radius: var(--vui-radius-md);
+  background: var(--vui-color-bg-raised);
+  cursor: pointer;
+}
+:is(button, input).vui-color-chip:focus-visible {
+  outline: 2px solid var(--vui-color-focus);
+  outline-offset: 2px;
+}
+.vui-color-picker.vui-color-picker {
+  display: grid;
+  gap: var(--vui-space-3);
+  inline-size: 16rem;
+  box-sizing: border-box;
+}
+.vui-color-area {
+  position: relative;
+  block-size: 9rem;
+  border-radius: var(--vui-radius-sm);
+  background:
+    linear-gradient(to top, black, transparent),
+    linear-gradient(to right, white, hsl(var(--vui-color-hue, 0) 100% 50%));
+  cursor: crosshair;
+  touch-action: none;
+  forced-color-adjust: none;
+}
+.vui-color-thumb {
+  position: absolute;
+  inset-block-start: var(--vui-color-y, 0%);
+  /* Physical: the picture under it does not turn in right-to-left pages */
+  left: var(--vui-color-x, 0%);
+  inline-size: 20px;
+  block-size: 20px;
+  margin: -10px;
+  box-sizing: border-box;
+  border: 2px solid white;
+  border-radius: var(--vui-radius-sm);
+  background: var(--vui-color-chip);
+  box-shadow: 0 0 0 1px black;
+  pointer-events: none;
+}
+.vui-color-thumb:has(:focus-visible) {
+  outline: 2px solid var(--vui-color-focus);
+  outline-offset: 3px;
+}
+.vui-color-hue {
+  direction: ltr;
+  appearance: none;
+  inline-size: 100%;
+  block-size: 24px;
+  margin: 0;
+  background: linear-gradient(
+      to right,
+      red,
+      yellow,
+      lime,
+      cyan,
+      blue,
+      magenta,
+      red
+    )
+    center / 100% 10px no-repeat;
+  cursor: pointer;
+  forced-color-adjust: none;
+}
+.vui-color-hue::-webkit-slider-thumb {
+  appearance: none;
+  box-sizing: border-box;
+  inline-size: 12px;
+  block-size: 24px;
+  border: 2px solid white;
+  border-radius: var(--vui-radius-sm);
+  background: transparent;
+  box-shadow: 0 0 0 1px black;
+}
+.vui-color-hue::-moz-range-thumb {
+  box-sizing: border-box;
+  inline-size: 12px;
+  block-size: 24px;
+  border: 2px solid white;
+  border-radius: var(--vui-radius-sm);
+  background: transparent;
+  box-shadow: 0 0 0 1px black;
+}
+.vui-color-hue:focus-visible {
+  outline: 2px solid var(--vui-color-focus);
+  outline-offset: 2px;
+  border-radius: var(--vui-radius-xs);
+}
+.vui-color-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--vui-space-2);
+}
+.vui-color-swatches > .vui-color-chip {
+  inline-size: 32px;
+  block-size: 32px;
+  cursor: pointer;
+}
+/* Chosen: a frame around it, not only its colour */
+.vui-color-swatches > .vui-color-chip[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 2px var(--vui-color-bg-raised),
+    0 0 0 4px var(--vui-color-text-default);
+}

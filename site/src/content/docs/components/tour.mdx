@@ -1,0 +1,29 @@
+---
+title: "Tour"
+description: "Dẫn người mới đi một vòng: từng bước làm sáng một phần trang và nói nó để làm gì."
+---
+
+import PropsTable from '../../../components/PropsTable.astro'
+import ReactDemo from '../../../components/ReactDemo.astro'
+import TourDemo from '../../../demos/tour.tsx'
+
+Dẫn người mới đi một vòng: từng bước làm sáng một phần trang và nói nó để làm gì.
+
+<ReactDemo name="tour">
+  <TourDemo client:visible />
+</ReactDemo>
+
+## Hướng dẫn
+
+- **Mở khi nào**: khi người dùng bấm, hoặc một lần duy nhất lúc mới vào. Lưu lại việc đã xem; không mở lại mỗi lần vào trang.
+- **Ngắn**: nhiều nhất năm bước, mỗi bước một ý. Cần nhiều hơn thì giao diện đang khó hiểu.
+- **Luôn bỏ qua được**: nút Bỏ qua hoặc Esc. Bấm ra ngoài thì không đóng, để không mất bước vì lỡ tay.
+- **Phần tử không có trên trang**: bước đó hiện ở giữa màn hình thay vì bị lỗi.
+- **Trợ năng**: focus vào nút Tiếp ở mỗi bước và tiêu đề được đọc lên; trang phía sau không bấm được.
+- **Chỉ có bản React**: làm sáng và đi theo phần tử cần script.
+
+## React
+
+Cài: `npx shadcn add @vui/tour`. Xem [React](/react/).
+
+<PropsTable name="tour" />

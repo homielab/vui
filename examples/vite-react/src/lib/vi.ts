@@ -265,3 +265,26 @@ export function thongBaoLoi(validity: ValidityState, ctx: ThongBaoLoiCtx = {}): 
   }
   return ctx.validationMessage || (en ? 'Enter a valid value.' : 'Giá trị chưa hợp lệ.')
 }
+
+/**
+ * A time as people type it, as 'HH:mm': '8h30', '8:30', '830', '8 giờ', '8:30 tối', '8.30pm' → '20:30'.
+ * Null when it is not a time.
+ */
+export function docGio(text: string): string | null {
+  const match = text
+    .normalize('NFC')
+    .trim()
+    .toLowerCase()
+    .match(/^(?:(\d{1,2})(?:\s*(?:[:.h]|giờ)\s*(\d{1,2})?)?|(\d{1,2})(\d{2}))\s*(?:phút|p)?\s*(am|pm|sa|ch|sáng|trưa|chiều|tối)?$/)
+  if (!match) return null
+  let hour = Number(match[1] ?? match[3])
+  const minute = Number(match[2] ?? match[4] ?? 0)
+  const half = match[5]
+  if (half) {
+    if (hour > 12 && /^(am|sa|sáng)$/.test(half)) return null
+    if (/^(am|sa|sáng)$/.test(half) && hour === 12) hour = 0
+    // 11 giờ trưa is before noon, 1 giờ trưa after it
+    else if (/^(pm|ch|chiều|tối)$/.test(half) ? hour < 12 : half === 'trưa' && hour < 10) hour += 12
+  }
+  return hour < 24 && minute < 60 ? `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}` : null
+}

@@ -3,11 +3,11 @@
 // title is used. A page appears once its .mdx exists, so the list can lead
 // the work.
 const COMPONENT_GROUPS = [
-  [['Cơ bản', 'Basics'], ['button', 'icon', 'swap', 'tag', 'badge', 'card', 'hover-3d', 'stack', 'scroll-area', 'resizable', 'divider', 'avatar', 'kbd', 'text-rotate', 'mockup', 'theme-toggle']],
-  [['Form', 'Forms'], ['input', 'number-field', 'currency-input', 'id-input', 'textarea', 'select', 'combobox', 'address-select', 'checkbox', 'radio-group', 'switch', 'slider', 'fieldset', 'join', 'toggle-group', 'otp', 'file-input', 'rating', 'calendar', 'date-picker']],
-  [['Phản hồi', 'Feedback'], ['alert', 'toast', 'progress', 'radial-progress', 'spinner', 'skeleton', 'status', 'indicator', 'countdown', 'empty-state']],
-  [['Lớp phủ', 'Overlays'], ['dialog', 'drawer', 'popover', 'tooltip', 'dropdown-menu', 'context-menu', 'command', 'preview-card']],
-  [['Điều hướng và dữ liệu', 'Navigation and data'], ['navbar', 'megamenu', 'nav-menu', 'menubar', 'dock', 'fab', 'link', 'skip-link', 'tabs', 'accordion', 'collapsible', 'steps', 'breadcrumb', 'pagination', 'table', 'tree', 'stat', 'segment-bar', 'bar-chart', 'line-chart', 'donut-chart', 'sparkline', 'vietqr', 'list', 'timeline', 'chat-bubble', 'carousel', 'diff', 'text-diff', 'hover-gallery']],
+  [['Cơ bản', 'Basics'], ['button', 'copy-button', 'icon', 'swap', 'tag', 'badge', 'card', 'hover-3d', 'stack', 'scroll-area', 'resizable', 'divider', 'avatar', 'kbd', 'text-rotate', 'mockup', 'theme-toggle']],
+  [['Form', 'Forms'], ['input', 'input-group', 'password-input', 'search-input', 'number-field', 'currency-input', 'id-input', 'textarea', 'select', 'combobox', 'tags-input', 'address-select', 'checkbox', 'radio-group', 'switch', 'slider', 'range-slider', 'color-picker', 'fieldset', 'join', 'toggle-group', 'otp', 'file-input', 'rating', 'calendar', 'date-picker', 'time-picker']],
+  [['Phản hồi', 'Feedback'], ['alert', 'toast', 'progress', 'radial-progress', 'meter', 'spinner', 'skeleton', 'status', 'indicator', 'countdown', 'empty-state']],
+  [['Lớp phủ', 'Overlays'], ['dialog', 'drawer', 'popover', 'tooltip', 'dropdown-menu', 'context-menu', 'command', 'preview-card', 'lightbox', 'tour']],
+  [['Điều hướng và dữ liệu', 'Navigation and data'], ['navbar', 'megamenu', 'nav-menu', 'sidebar', 'menubar', 'toolbar', 'dock', 'fab', 'link', 'skip-link', 'tabs', 'accordion', 'collapsible', 'steps', 'breadcrumb', 'pagination', 'table', 'description-list', 'tree', 'stat', 'segment-bar', 'bar-chart', 'line-chart', 'donut-chart', 'sparkline', 'vietqr', 'qr-code', 'list', 'timeline', 'chat-bubble', 'carousel', 'diff', 'text-diff', 'hover-gallery']],
   [['Bản sắc', 'Signature'], ['seal', 'merit-card', 'lich-bloc', 'li-xi', 'cau-doi', 'lotus', 'zodiac', 'hoa-giap', 'vn-icon', 'aura', 'motif', 'mask', 'vn-flag']]
 ]
 
@@ -194,6 +194,21 @@ export const RELATED = {
   mask: ['motif', 'hover-gallery', 'avatar'],
   icon: ['vn-icon', 'button', 'nav-menu'],
   'vn-icon': ['icon', 'zodiac', 'motif'],
+  'input-group': ['input', 'join', 'password-input'],
+  'password-input': ['input-group', 'otp', 'input'],
+  'search-input': ['input-group', 'command', 'combobox'],
+  'tags-input': ['combobox', 'tag', 'input-group'],
+  'time-picker': ['date-picker', 'input-group', 'calendar'],
+  'color-picker': ['input-group', 'popover', 'slider'],
+  'range-slider': ['slider', 'number-field', 'fieldset'],
+  toolbar: ['toggle-group', 'menubar', 'join'],
+  'description-list': ['table', 'list', 'stat'],
+  'copy-button': ['button', 'toast', 'input-group'],
+  'qr-code': ['vietqr', 'copy-button', 'card'],
+  meter: ['progress', 'segment-bar', 'radial-progress'],
+  tour: ['popover', 'dialog', 'tooltip'],
+  lightbox: ['carousel', 'hover-gallery', 'dialog'],
+  sidebar: ['nav-menu', 'navbar', 'drawer'],
   'vn-flag': ['select', 'id-input', 'seal']
 }
 

@@ -1,0 +1,47 @@
+---
+title: "Meter"
+description: "How full something is, such as storage or a quota, with words for what that level means."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+How full something is, such as storage or a quota, with words for what that level means.
+
+<Preview stack code={`<div class="vui-meter" data-tone="accent" style="--vui-meter-fill: 82%">
+  <div class="vui-meter-head"><span class="vui-label" id="kho">Family photos</span><span class="vui-meter-value" aria-hidden="true">41 / 50 GB <strong>· Nearly full</strong></span></div>
+  <div class="vui-meter-track" role="meter" aria-labelledby="kho" aria-valuenow="41" aria-valuemin="0" aria-valuemax="50" aria-valuetext="41 / 50 GB, nearly full"></div>
+</div>
+<div class="vui-meter" data-tone="success" style="--vui-meter-fill: 20%">
+  <div class="vui-meter-head"><span class="vui-label" id="thu">Emails sent today</span><span class="vui-meter-value" aria-hidden="true">20% <strong>· Plenty left</strong></span></div>
+  <div class="vui-meter-track" role="meter" aria-labelledby="thu" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100" aria-valuetext="20%, plenty left"></div>
+</div>`} />
+
+## Guidelines
+
+- **When to use**: a level that stays or goes up and down, such as storage, a quota, the strength of a password. Work that moves towards its end is a [Progress](/en/components/progress/).
+- **Levels**: `levels` gives each one its colour and its words. The words always come with the colour, which is not enough alone.
+- **The number**: `format` writes it as people understand it, "41 / 50 GB" rather than "82%".
+- **Shape**: a plain bar without the roof tiles of Progress, because nothing is being built here.
+
+## React
+
+```tsx
+import { Meter } from '@/components/ui/meter'
+
+<Meter
+  label='Family photos'
+  value={41}
+  max={50}
+  format={(value) => `${value} / 50 GB`}
+  levels={[
+    { from: 0, tone: 'success', label: 'Plenty left' },
+    { from: 40, tone: 'accent', label: 'Nearly full' },
+    { from: 47, tone: 'danger', label: 'Almost out' }
+  ]}
+/>
+```
+
+Install: `npx shadcn add @vui/meter`. See [React](/en/react/).
+
+<PropsTable name="meter" lang="en" />

@@ -21,7 +21,7 @@ Dùng được với CSS thuần, Tailwind CSS, React và app native.
 
 ## Điểm chính
 
-- **97 thành phần**, từ nút, form, bảng, biểu đồ tới lịch âm, VietQR, địa chỉ 34 tỉnh thành và ô nhập số tiền đọc thành chữ.
+- **112 thành phần**, từ nút, form, bảng, biểu đồ tới lịch âm, VietQR, địa chỉ 34 tỉnh thành và ô nhập số tiền đọc thành chữ.
 - **Hai theme**: [Mái đình và Đầm sen](https://vui.homielab.com/themes/), chọn theme nào thì import theme đó.
 - **Sáng và tối** ở mọi theme, đổi bằng một thuộc tính `data-theme`.
 - **Dễ đọc**: mọi cặp chữ và nền đạt WCAG 2.2 AA ở cả hai chế độ, có kiểm thử tự động.

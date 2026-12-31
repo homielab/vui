@@ -1,0 +1,8 @@
+/* @requires input-group spinner icon */
+/* Search input: an input group with type="search"; the group draws the clear button */
+.vui-input-group-input[type='search'] {
+  appearance: none;
+}
+.vui-input-group-input::-webkit-search-cancel-button {
+  display: none;
+}

@@ -1,0 +1,48 @@
+---
+title: "Description list"
+description: "The facts of one thing, such as an order or a person, each fact with its name."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+The facts of one thing, such as an order or a person, each fact with its name.
+
+<Preview stack code={`<dl class="vui-description-list">
+  <div><dt>Order</dt><dd>DH-1024</dd></div>
+  <div><dt>Recipient</dt><dd>Vạn Thị Lan</dd></div>
+  <div><dt>Status</dt><dd><span class="vui-tag" data-tone="success">Delivered</span></dd></div>
+</dl>`} />
+
+### Stacked
+
+The value goes under its name, in as many columns as fit.
+
+<Preview stack code={`<dl class="vui-description-list" data-variant="stacked">
+  <div><dt>Born</dt><dd>17/02/1956</dd></div>
+  <div><dt>Home town</dt><dd>Phú Thọ</dd></div>
+  <div><dt>Generation</dt><dd>4</dd></div>
+</dl>`} />
+
+## Guidelines
+
+- **When to use**: one thing with several facts. Many things with the same facts belong in a [Table](/en/components/table/); one number that should stand out is a [Stat](/en/components/stat/).
+- **Narrow places**: under 17rem the value moves under its name. The list looks at the room it has, not at the screen.
+- **A missing fact**: `DescriptionItem` shows "–". When it matters that it is missing, say so: "No phone number yet".
+
+## React
+
+```tsx
+import { DescriptionItem, DescriptionList } from '@/components/ui/description-list'
+
+<DescriptionList>
+  <DescriptionItem term='Order'>DH-1024</DescriptionItem>
+  <DescriptionItem term='Note'>{order.note}</DescriptionItem>
+</DescriptionList>
+
+<DescriptionList variant='stacked'>…</DescriptionList>
+```
+
+Install: `npx shadcn add @vui/description-list`. See [React](/en/react/).
+
+<PropsTable name="description-list" lang="en" />

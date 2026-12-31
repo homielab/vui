@@ -1,0 +1,42 @@
+---
+title: "Copy button"
+description: "Copies a text to the clipboard, and says at once whether it worked."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+import ReactDemo from '../../../../components/ReactDemo.astro'
+import CopyButtonDemo from '../../../../demos/en/copy-button.tsx'
+
+Copies a text to the clipboard, and says at once whether it worked.
+
+<Preview code={`<button class="vui-btn" data-variant="secondary" type="button" data-copy="1234567890"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4V4h11v1"/></svg> Copy the account number</button>
+<span class="vui-sr-only" role="status"></span>`} script={`for (const button of document.querySelectorAll('[data-copy]')) {
+  button.addEventListener('click', async () => {
+    const status = button.nextElementSibling
+    try {
+      await navigator.clipboard.writeText(button.dataset.copy)
+      status.textContent = 'Copied'
+    } catch {
+      status.textContent = 'Could not copy'
+    }
+    setTimeout(() => (status.textContent = ''), 2000)
+  })
+}`} />
+
+## Guidelines
+
+- **When to use**: text people paste elsewhere, such as an account number, an order number, a link, a command.
+- **Feedback**: a tick takes the place of the icon for 2 seconds and screen readers hear "Copied". No Toast is needed.
+- **Several on one page**: say in the `aria-label` what each one copies.
+- **When it cannot copy**: browsers allow it only on https pages. The button says so; keep the text itself selectable.
+
+## React
+
+<ReactDemo name="copy-button">
+  <CopyButtonDemo client:visible />
+</ReactDemo>
+
+Install: `npx shadcn add @vui/copy-button`. See [React](/en/react/).
+
+<PropsTable name="copy-button" lang="en" />

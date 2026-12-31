@@ -1,0 +1,45 @@
+---
+title: "Input group"
+description: "An input with a unit, an icon or a button inside its own frame."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+
+An input with a unit, an icon or a button inside its own frame.
+
+<Preview stack code={`<div class="vui-field">
+  <label class="vui-label" for="nang">Weight</label>
+  <div class="vui-input-group">
+    <input class="vui-input-group-input" id="nang" type="text" inputmode="decimal" value="52,5" aria-describedby="nang-kg">
+    <span class="vui-input-group-text" id="nang-kg">kg</span>
+  </div>
+</div>
+<div class="vui-field">
+  <label class="vui-label" for="trang">Site address</label>
+  <div class="vui-input-group">
+    <span class="vui-input-group-text" id="trang-https">https://</span>
+    <input class="vui-input-group-input" id="trang" type="text" value="giapha.vn" aria-describedby="trang-https">
+    <button class="vui-input-group-button" type="button">Check</button>
+  </div>
+</div>`} />
+
+## Guidelines
+
+- **Inside the frame**: what belongs to the field, such as a unit, `https://`, a button that shows the password. A button that does something else goes beside it, with the `action` of [Input](/en/components/input/).
+- **Units**: tie them to the input with `aria-describedby`, so screen readers read them along. React does it when `prefix` or `suffix` is text.
+- **Buttons inside**: two at most, 32px tall. With only an icon, add an `aria-label`.
+- **Ready-made**: [Password input](/en/components/password-input/), [Search input](/en/components/search-input/), [Tags input](/en/components/tags-input/), [Time picker](/en/components/time-picker/) and [Colour picker](/en/components/color-picker/) are made from this frame.
+
+## React
+
+```tsx
+import { InputGroup, InputGroupButton } from '@/components/ui/input-group'
+
+<InputGroup label='Weight' inputMode='decimal' suffix='kg' />
+<InputGroup label='Site address' prefix='https://' suffix={<InputGroupButton onClick={check}>Check</InputGroupButton>} />
+```
+
+Install: `npx shadcn add @vui/input-group`. See [React](/en/react/).
+
+<PropsTable name="input-group" lang="en" />

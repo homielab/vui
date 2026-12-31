@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "qr-code",
+  "title": "QR code",
+  "description": "Any text as a QR code, drawn without a server.",
+  "registryDependencies": [
+    "@vui/locale",
+    "@vui/vietqr-lib",
+    "@vui/vui-lib"
+  ],
+  "files": [
+    {
+      "path": "registry/vui/ui/qr-code.tsx",
+      "content": "import type { ComponentProps, CSSProperties, ReactNode } from 'react'\n\nimport { LocaleText } from '@/registry/vui/lib/locale'\nimport { qrCodeText } from '@/registry/vui/lib/messages'\nimport { qrCode } from '@/registry/vui/lib/vietqr'\nimport { cx } from '@/registry/vui/lib/vui'\n\nexport interface QrCodeProps extends Omit<\n  ComponentProps<'svg'>,\n  'children' | 'viewBox'\n> {\n  /** What the code holds: an address, a text. Up to 412 bytes; a short one makes a code that scans from further away. */\n  value: string\n  /** What scanning it does: 'Mở trang tải ứng dụng'. Read out in place of the picture. */\n  label: string\n  /** Width and height: a number is pixels, a string any CSS length. */\n  size?: number | string\n  /** Shown when the text does not fit. */\n  fallback?: ReactNode\n}\n\n/** Any text as a QR code, drawn without a server. To take a bank transfer, use VietQR. */\nexport function QrCode({\n  value,\n  label,\n  size = 160,\n  fallback,\n  className,\n  style,\n  ...props\n}: QrCodeProps) {\n  let code: ReturnType<typeof qrCode> | null = null\n  try {\n    if (value) code = qrCode(value)\n  } catch (error) {\n    console.error(error)\n  }\n  const length = typeof size === 'number' ? `${size}px` : size\n  const sized = { ...style, '--vui-qr-size': length } as CSSProperties\n  if (!code) {\n    return (\n      <span\n        className={cx('vui-qr-code', className)}\n        data-empty=''\n        style={sized}>\n        {fallback ?? (\n          <LocaleText vi={qrCodeText.vi.invalid} en={qrCodeText.en.invalid} />\n        )}\n      </span>\n    )\n  }\n  return (\n    // Four modules of white around it: scanners need them\n    <svg\n      className={cx('vui-qr-code', className)}\n      role='img'\n      aria-label={label}\n      viewBox={`-4 -4 ${code.size + 8} ${code.size + 8}`}\n      style={sized}\n      {...props}>\n      <path d={code.path} />\n    </svg>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

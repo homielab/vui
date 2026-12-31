@@ -1,0 +1,34 @@
+---
+title: "Colour picker"
+description: "A colour from nine ready-made ones, from an area and a hue line, or typed as a hex code."
+---
+
+import Preview from '../../../../components/Preview.astro'
+import PropsTable from '../../../../components/PropsTable.astro'
+import ReactDemo from '../../../../components/ReactDemo.astro'
+import ColorPickerDemo from '../../../../demos/en/color-picker.tsx'
+
+A colour from nine ready-made ones, from an area and a hue line, or typed as a hex code.
+
+<Preview code={`<div class="vui-field">
+  <label class="vui-label" for="mau">Branch colour</label>
+  <input class="vui-color-chip" id="mau" name="mau" type="color" value="#a8231a">
+</div>`} />
+
+## Guidelines
+
+- **Ready-made colours**: the nine hues of Vietnam UI by default. Pass your own `swatches`, each with a name, or `[]` for none.
+- **When to use**: a colour people give to their own things, such as a label or a branch of a family tree. The interface itself still takes its colours from [tokens](/en/tokens/).
+- **Text on the chosen colour**: work out the contrast, since any colour can be chosen.
+- **Keyboard**: on the area, arrows change saturation and brightness by 1%, with Shift by 10%.
+- **Plain HTML**: `<input type="color" class="vui-color-chip">`; the browser draws the picker.
+
+## React
+
+<ReactDemo name="color-picker">
+  <ColorPickerDemo client:visible />
+</ReactDemo>
+
+Install: `npx shadcn add @vui/color-picker`. See [React](/en/react/).
+
+<PropsTable name="color-picker" lang="en" />

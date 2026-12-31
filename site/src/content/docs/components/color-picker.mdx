@@ -1,0 +1,34 @@
+---
+title: "Colour picker"
+description: "Chọn màu từ chín màu có sẵn, từ bảng màu, hoặc gõ thẳng mã hex."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+import ReactDemo from '../../../components/ReactDemo.astro'
+import ColorPickerDemo from '../../../demos/color-picker.tsx'
+
+Chọn màu từ chín màu có sẵn, từ bảng màu, hoặc gõ thẳng mã hex.
+
+<Preview code={`<div class="vui-field">
+  <label class="vui-label" for="mau">Màu nhánh</label>
+  <input class="vui-color-chip" id="mau" name="mau" type="color" value="#a8231a">
+</div>`} />
+
+## Hướng dẫn
+
+- **Màu có sẵn**: mặc định là chín màu của Vietnam UI. Truyền `swatches` để dùng bộ màu của bạn, mỗi màu một tên; `[]` để bỏ.
+- **Khi nào dùng**: màu do người dùng đặt cho thứ của họ, như nhãn hay nhánh gia phả. Màu giao diện thì vẫn lấy từ [token](/tokens/).
+- **Chữ trên màu đã chọn**: tính lại tương phản, vì người dùng có thể chọn màu bất kỳ.
+- **Bàn phím**: trong bảng màu, mũi tên đổi độ đậm và độ sáng từng 1%, giữ Shift thì 10%.
+- **HTML thuần**: `<input type="color" class="vui-color-chip">`; trình duyệt vẽ bảng chọn.
+
+## React
+
+<ReactDemo name="color-picker">
+  <ColorPickerDemo client:visible />
+</ReactDemo>
+
+Cài: `npx shadcn add @vui/color-picker`. Xem [React](/react/).
+
+<PropsTable name="color-picker" />

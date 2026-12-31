@@ -1,0 +1,122 @@
+/* @requires _field */
+/* Input group: the frame of an input that also holds a unit, an icon or a button.
+     <div class="vui-field">
+       <label class="vui-label" for="nang">Cân nặng</label>
+       <div class="vui-input-group">
+         <input class="vui-input-group-input" id="nang" inputmode="decimal" aria-describedby="nang-kg">
+         <span class="vui-input-group-text" id="nang-kg">kg</span>
+       </div>
+     </div>
+     The password, search, tags, time and colour fields are made from it. */
+.vui-input-group {
+  display: flex;
+  align-items: center;
+  gap: var(--vui-space-2);
+  box-sizing: border-box;
+  min-block-size: var(--vui-size-control-md);
+  padding-inline: var(--vui-space-3);
+  border: 1px solid var(--vui-color-border-strong);
+  /* The beam (xà), as on Input */
+  border-block-end-width: var(--vui-mai-beam-field);
+  border-radius: var(--vui-radius-md);
+  background: var(--vui-color-bg-raised);
+  color: var(--vui-color-text-default);
+  cursor: text;
+}
+.vui-input-group[data-size='lg'] {
+  min-block-size: var(--vui-size-control-lg);
+  padding-inline: var(--vui-space-4);
+  font-size: var(--vui-font-size-body-lg);
+}
+.vui-input-group-input {
+  flex: 1 1 4rem;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 3rem;
+  min-block-size: 28px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  outline: 0;
+}
+.vui-input-group-input::placeholder {
+  color: var(--vui-color-text-muted);
+}
+.vui-input-group-text,
+.vui-input-group > svg {
+  flex: none;
+  color: var(--vui-color-text-muted);
+}
+.vui-input-group-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--vui-space-1);
+  flex: none;
+  min-inline-size: 32px;
+  block-size: 32px;
+  padding: 0 var(--vui-space-1);
+  border: 0;
+  border-radius: var(--vui-radius-sm);
+  background: none;
+  color: var(--vui-color-text-muted);
+  font: inherit;
+  font-size: var(--vui-font-size-small);
+  font-weight: var(--vui-font-weight-semibold);
+  cursor: pointer;
+}
+/* A button at the edge sits closer to it than text does */
+.vui-input-group-button:last-child {
+  margin-inline-end: calc(-1 * var(--vui-space-2));
+}
+.vui-input-group-button:first-child {
+  margin-inline-start: calc(-1 * var(--vui-space-2));
+}
+.vui-input-group-button:hover {
+  background: var(--vui-color-bg-fill);
+  color: var(--vui-color-text-default);
+}
+.vui-input-group-button:focus-visible {
+  outline: 2px solid var(--vui-color-focus);
+  outline-offset: -2px;
+}
+.vui-input-group-button:disabled {
+  background: none;
+  color: var(--vui-color-text-muted);
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.vui-input-group:has(> .vui-input-group-input:focus-visible) {
+  outline: 2px solid var(--vui-color-focus);
+  outline-offset: 0;
+  border-color: var(--vui-color-focus);
+}
+.vui-field[data-invalid] .vui-input-group,
+.vui-input-group:has(
+  > .vui-input-group-input:is([aria-invalid='true'], :user-invalid)
+) {
+  border-color: var(--vui-color-danger-default);
+}
+.vui-input-group[data-readonly],
+.vui-input-group:has(> .vui-input-group-input[readonly]) {
+  background: var(--vui-color-bg-fill);
+}
+.vui-input-group[data-disabled],
+.vui-input-group:has(> .vui-input-group-input:disabled) {
+  border-color: var(--vui-color-border-default);
+  border-style: dashed;
+  background: var(--vui-color-bg-fill);
+  color: var(--vui-color-text-muted);
+  cursor: not-allowed;
+}
+.vui-input-group-input:disabled {
+  cursor: not-allowed;
+}
+@media (forced-colors: active) {
+  .vui-field[data-invalid] .vui-input-group {
+    border-width: 2px;
+  }
+}

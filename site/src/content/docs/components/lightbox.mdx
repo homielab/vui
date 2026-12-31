@@ -1,0 +1,36 @@
+---
+title: "Lightbox"
+description: "Xem ảnh lớn trên cả màn hình, chuyển ảnh bằng nút hoặc phím mũi tên."
+---
+
+import Preview from '../../../components/Preview.astro'
+import PropsTable from '../../../components/PropsTable.astro'
+import ReactDemo from '../../../components/ReactDemo.astro'
+import LightboxDemo from '../../../demos/lightbox.tsx'
+
+Xem ảnh lớn trên cả màn hình, chuyển ảnh bằng nút hoặc phím mũi tên.
+
+<Preview stack code={`<ul class="vui-image-gallery" style="inline-size: 100%">
+  <li><button type="button" aria-label="Xem ảnh lớn: ngói mái đình Đình Bảng"><img src="/origins/dinh-bang-ngoi.webp" alt=""></button></li>
+  <li><button type="button" aria-label="Xem ảnh lớn: hoa sen"><img src="/origins/sen.webp" alt=""></button></li>
+  <li><button type="button" aria-label="Xem ảnh lớn: ruộng lúa Mù Cang Chải"><img src="/origins/lua-mu-cang-chai.webp" alt=""></button></li>
+</ul>`} />
+
+## Hướng dẫn
+
+- **`alt`**: mỗi ảnh một câu nói ảnh có gì. `caption` là dòng chữ mọi người đều thấy, không thay cho `alt`.
+- **Ảnh nhỏ**: truyền `thumbnail` cho lưới ảnh để trang tải nhanh; `src` là ảnh lớn.
+- **Bàn phím**: ← → chuyển ảnh, Home và End tới hai đầu, Esc đóng và trả focus về ảnh nhỏ.
+- **Nền luôn tối**: màu sơn mài ở cả hai theme, để ảnh nổi lên.
+- **Tự dựng lưới**: `Lightbox` nhận `index` (`null` là đóng) và `onIndexChange`.
+- **HTML thuần**: lưới ảnh dùng được ngay; ảnh lớn mở bằng `<dialog class="vui-lightbox" data-theme="dark">` và `showModal()`.
+
+## React
+
+<ReactDemo name="lightbox">
+  <LightboxDemo client:visible />
+</ReactDemo>
+
+Cài: `npx shadcn add @vui/lightbox`. Xem [React](/react/).
+
+<PropsTable name="lightbox" />

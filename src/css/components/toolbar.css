@@ -1,0 +1,44 @@
+/* @requires button */
+/* Toolbar: small quiet buttons in one frame.
+     <div class="vui-toolbar" role="toolbar" aria-label="Định dạng chữ">
+       <button class="vui-btn" data-variant="quiet" data-size="sm" aria-pressed="true">Đậm</button>
+       <span class="vui-toolbar-separator" role="separator" aria-orientation="vertical"></span>…</div> */
+.vui-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--vui-space-1);
+  box-sizing: border-box;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  padding: var(--vui-space-1);
+  border: 1px solid var(--vui-color-border-default);
+  border-radius: var(--vui-radius-md);
+  background: var(--vui-color-bg-raised);
+  --vui-focus-gap: var(--vui-color-bg-raised);
+}
+.vui-toolbar[data-orientation='vertical'] {
+  flex-direction: column;
+}
+.vui-toolbar-group {
+  display: inherit;
+  flex-direction: inherit;
+  gap: 2px;
+}
+.vui-toolbar-separator {
+  align-self: stretch;
+  inline-size: 1px;
+  margin-block: var(--vui-space-1);
+  background: var(--vui-color-border-default);
+}
+.vui-toolbar[data-orientation='vertical'] > .vui-toolbar-separator {
+  inline-size: auto;
+  block-size: 1px;
+  margin-block: 0;
+  margin-inline: var(--vui-space-1);
+}
+@media (forced-colors: active) {
+  .vui-toolbar-separator {
+    background: CanvasText;
+  }
+}
