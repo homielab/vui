@@ -3319,6 +3319,7 @@ Two thumbs on one line to choose a span, such as a price or an age between two e
 ```
 
 - **When to use**: filtering by a span, when about right is enough. For exact numbers use two number fields.
+- **Types**: `value` is a pair: `useState<RangeValue>([0.5, 2])`, with `RangeValue` from the same module.
 - **Units**: `format` writes the number with its unit; the text shows next to the label and is read out.
 - **Asking a server**: use `onValueCommitted`, which runs when the thumb is let go. `onValueChange` runs all along.
 - **Keyboard**: each thumb is a Tab stop; arrows move by `step`, Home and End go to the ends.

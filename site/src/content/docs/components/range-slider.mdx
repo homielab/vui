@@ -41,6 +41,7 @@ Hai núm trên một đường để chọn khoảng, như khoảng giá hay kho
 ## Hướng dẫn
 
 - **Khi nào dùng**: lọc theo khoảng, khi con số xấp xỉ là đủ. Cần đúng từng đồng thì dùng hai [ô nhập số](/components/number-field/).
+- **Kiểu dữ liệu**: `value` là một cặp, nên với TypeScript khai `useState<RangeValue>([0.5, 2])`; `RangeValue` xuất cùng component.
 - **Đơn vị**: `format` viết cả số lẫn đơn vị; chữ này hiện cạnh nhãn và được đọc lên.
 - **Gọi máy chủ**: dùng `onValueCommitted`, chạy khi thả tay. `onValueChange` chạy liên tục lúc kéo.
 - **Bàn phím**: mỗi núm là một điểm dừng Tab; mũi tên đổi theo `step`, Home và End tới hai đầu.

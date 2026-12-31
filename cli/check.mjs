@@ -198,6 +198,18 @@ export function checkCode(
   // Components of Vietnam UI in this file: a name imported from it, under the name used here
   const components = new Map()
   for (const { from, names, at } of imported) {
+    const helpers = check.lib[from.match(/^@homielab\/vui\/([\w-]+)$/)?.[1]]
+    if (helpers) {
+      for (const { name } of names)
+        if (!helpers.includes(name))
+          report(
+            at,
+            'error',
+            'unknown-import',
+            `\`${from}\` does not export \`${name}\`.${meant(name, helpers)}`
+          )
+      continue
+    }
     const module = moduleOf(from)
     if (module === undefined) continue
     const exists = module === '' ? undefined : check.modules[module]

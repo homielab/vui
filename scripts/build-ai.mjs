@@ -57,14 +57,17 @@ const exportsOf = (code) => [
     )
     .filter(Boolean)
 ]
+// By package: @homielab/vui-react/<name>, and @homielab/vui/<name> for the helpers that need no React
 const modules = {}
+const lib = {}
 for (const item of registry.items) {
   if (item.type === 'registry:block') continue
   for (const { path: file } of item.files) {
     if (/-paths\.ts$|merit-flowers|vn-wards/.test(file)) continue
-    modules[path.basename(file).replace(/\.tsx?$/, '')] = exportsOf(
-      await read(file)
-    )
+    const name = path.basename(file).replace(/\.tsx?$/, '')
+    const home =
+      item.type === 'registry:lib' && LIB_ENTRIES.includes(name) ? lib : modules
+    home[name] = exportsOf(await read(file))
   }
 }
 
@@ -77,7 +80,9 @@ const sources = Object.fromEntries(
   )
 )
 const front = (source, name) => {
-  const value = source.match(new RegExp(`^${name}: (.+)$`, 'm'))?.[1] ?? ''
+  const line =
+    source.split('\n').find((one) => one.startsWith(`${name}: `)) ?? ''
+  const value = line.slice(name.length + 2)
   return value.startsWith('"') ? JSON.parse(value) : value.replace(/^'|'$/g, '')
 }
 const scripted = files.filter(
@@ -105,6 +110,29 @@ const vietnamese = async (slug) => {
   return `${front(source, 'title')}. ${front(source, 'description')}`
 }
 
+/**
+ * The docs import from the registry's copies; whoever has this command has the packages, so the same examples
+ * import from them. Screens (`@/components/<block>`) come only from the registry and stay as they are.
+ */
+const fromPackages = (text) =>
+  text
+    .replace(
+      /(['"])@\/components\/ui\/([\w-]+)\1/g,
+      (_, quote, name) => `${quote}@homielab/vui-react/${name}${quote}`
+    )
+    .replace(
+      /(['"])@\/lib\/([\w-]+)\1/g,
+      (_, quote, name) =>
+        `${quote}@homielab/${LIB_ENTRIES.includes(name) ? 'vui' : 'vui-react'}/${name}${quote}`
+    )
+    .replace(/`lib\/([\w-]+)`/g, (found, name) =>
+      LIB_ENTRIES.includes(name) ? `\`@homielab/vui/${name}\`` : found
+    )
+    .replace(
+      /^Install: `npx shadcn add (@vui\/[\w-]+)`\..*$/gm,
+      'Install: `npm install @homielab/vui @homielab/vui-react`. To own the source instead: `npx shadcn add $1`, imported from `@/components/ui/…`.'
+    )
+
 const pages = []
 for (const { label, items } of NAV) {
   for (const [slug] of items) {
@@ -125,7 +153,10 @@ for (const { label, items } of NAV) {
       description: front(sources[slug], 'description'),
       vi: await vietnamese(slug),
       url: new URL(`/en/${slug}/`, site).href,
-      text: toMarkdown(body, components, site, previewVars)
+      text:
+        slug === 'react'
+          ? toMarkdown(body, components, site, previewVars)
+          : fromPackages(toMarkdown(body, components, site, previewVars))
     })
   }
 }
@@ -261,7 +292,7 @@ const data = {
     ),
     choices,
     modules,
-    lib: LIB_ENTRIES
+    lib
   }
 }
 await writeFile(path.join(root, 'cli/data.json'), JSON.stringify(data))

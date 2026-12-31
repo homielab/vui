@@ -61,6 +61,13 @@ test('a component is found by its name, by what others call it, and in Vietnames
   assert.ok(searchTokens(data, 'danger')[0].semantic)
 })
 
+test('examples import from the packages, which whoever runs the command has', () => {
+  const { text } = findPage(data, 'search-input')
+  assert.match(text, /from '@homielab\/vui-react\/search-input'/)
+  assert.match(text, /from '@homielab\/vui\/vi'/)
+  assert.doesNotMatch(text, /@\/(components\/ui|lib)\/[\w-]+'/)
+})
+
 test('names in the search aliases lead to real components', async () => {
   const source = await readFile(path.join(root, 'cli/search.mjs'), 'utf8')
   const table = source.match(/const ALIASES = \{([\s\S]*?)\n\}/)[1]
@@ -86,6 +93,12 @@ test('check: what does not exist is an error, on its line', () => {
     rules(`import { A } from '@homielab/vui-react/date-pickr'`),
     ['1 unknown-import']
   )
+  assert.deepEqual(
+    rules(
+      `import { khongDauu } from '@homielab/vui/vi'\nimport { VietQR } from '@homielab/vui-react/vietqr'`
+    ),
+    ['1 unknown-import']
+  )
   assert.deepEqual(rules('.a { padding: var(--vui-spce-5) }', 'a.css'), [
     '1 unknown-token'
   ])
@@ -102,6 +115,10 @@ test('check: what does not exist is an error, on its line', () => {
     'a.html'
   )
   assert.match(first.message, /Did you mean `danger`/)
+  assert.match(
+    checkCode(data, 'a{color:var(--vui-color-danger)}', 'a.css')[0].message,
+    /`--vui-color-danger-default`/
+  )
 })
 
 test('check: raw colours are warnings, except where a token is defined', () => {

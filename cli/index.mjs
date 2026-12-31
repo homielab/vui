@@ -55,6 +55,8 @@ function load() {
   }
 }
 
+const count = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`
+
 const SKIPPED = new Set([
   'node_modules',
   'dist',
@@ -101,8 +103,8 @@ async function check(data, targets, { json, strict }) {
       console.log(problemLine(problem.file, problem))
     console.log(
       problems.length
-        ? `\n${errors} errors, ${problems.length - errors} warnings in ${files.length} files`
-        : `No problems in ${files.length} files`
+        ? `\n${count(errors, 'error')}, ${count(problems.length - errors, 'warning')} in ${count(files.length, 'file')}`
+        : `No problems in ${count(files.length, 'file')}`
     )
   }
   if (errors || (strict && problems.length)) process.exitCode = 1

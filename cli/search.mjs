@@ -159,6 +159,15 @@ function distance(a, b) {
 
 /** The name in `names` that `word` most likely meant, or undefined. */
 export function closest(word, names) {
+  // The start of a name (--vui-color-danger for --vui-color-danger-default) says more than a few like letters
+  const longer = names.filter(
+    (name) => word.length > 3 && name.startsWith(`${word}-`)
+  )
+  if (longer.length)
+    return (
+      longer.find((name) => name.endsWith('-default')) ??
+      longer.sort((a, b) => a.length - b.length)[0]
+    )
   let best
   let least = Math.max(1, Math.floor(word.length / 3)) + 1
   for (const name of names) {
