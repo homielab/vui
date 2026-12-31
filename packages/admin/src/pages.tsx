@@ -70,7 +70,7 @@ export function RequestId({ error }: { error: unknown }) {
   if (!(error instanceof ApiError) || !error.requestId) return null
   return (
     <>
-      {words.requestId}: <code style={{ overflowWrap: 'anywhere' }}>{error.requestId}</code>
+      {words.requestId}: <code style={{ fontFamily: 'var(--vui-font-family-mono)', overflowWrap: 'anywhere' }}>{error.requestId}</code>
     </>
   )
 }
@@ -111,7 +111,7 @@ export function ErrorPage({ error, reset = reload }: ErrorPageProps) {
         <Collapsible style={{ maxInlineSize: '40rem', marginInline: 'auto', textAlign: 'center' }}>
           <CollapsibleTrigger>{words.errorDetails}</CollapsibleTrigger>
           <CollapsiblePanel>
-            <code style={{ overflowWrap: 'anywhere' }}>{message}</code>
+            <code style={{ fontFamily: 'var(--vui-font-family-mono)', overflowWrap: 'anywhere' }}>{message}</code>
             <div>
               <RequestId error={error} />
             </div>

@@ -13,7 +13,7 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 - **The three fonts are now Vietnam UI's own.** Headings use Vietnam UI Serif Display in place of Alegreya, code uses Vietnam UI Mono in place of JetBrains Mono. To follow, install `@homielab/vietnam-ui-serif` and import `@homielab/vietnam-ui-serif/display.css` where you imported Alegreya. A project that does not change its imports still shows Alegreya and JetBrains Mono: they are next in the font stacks.
 - `--vui-font-line-height-tight` goes from 1.2 to 1.3: the serif is taller, and stacked marks need the room. `Seal`, `Avatar`, `LichBloc`, `LiXi`, `CauDoi`, `Stat` and `Countdown` set their letters a little smaller to match.
-- `@homielab/vui-admin` brings Vietnam UI Serif instead of Alegreya.
+- `@homielab/vui-admin` brings Vietnam UI Serif instead of Alegreya, and Vietnam UI Mono, which shows request ids, error details, shortcuts and one-time codes.
 
 ### Fixed
 

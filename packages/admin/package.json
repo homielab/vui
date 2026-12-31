@@ -51,8 +51,9 @@
     "prepack": "node ../../scripts/build-react-package.mjs && node ../../scripts/build-admin-package.mjs"
   },
   "dependencies": {
-    "@homielab/vietnam-ui-sans": "^1.1.0",
-    "@homielab/vietnam-ui-serif": "^1.3.0"
+    "@homielab/vietnam-ui-mono": "^1.3.1",
+    "@homielab/vietnam-ui-sans": "^1.3.1",
+    "@homielab/vietnam-ui-serif": "^1.3.1"
   },
   "peerDependencies": {
     "@homielab/vui": "^0.20.0",

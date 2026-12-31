@@ -39,13 +39,13 @@ This page builds the app in the order of these files, using TanStack Router with
    npm install @homielab/vui-admin @homielab/vui-react @homielab/vui
    ```
 
-2. Load the CSS once. The file holds the tokens, the components, the motifs and the two fonts:
+2. Load the CSS once. The file holds the tokens, the components, the motifs and the three fonts:
 
    ```ts title="src/main.tsx"
    import '@homielab/vui-admin/styles.css'
    ```
 
-   With Tailwind CSS, leave this file out and load the parts in the order shown in [Installation](/en/getting-started/), with the two fonts. For [another theme](/en/themes/), import it right after this file.
+   With Tailwind CSS, leave this file out and load the parts in the order shown in [Installation](/en/getting-started/), with the three fonts. For [another theme](/en/themes/), import it right after this file.
 
    For less CSS, see [Only the CSS you use](#only-the-css-you-use).
 
@@ -63,6 +63,7 @@ This page builds the app in the order of these files, using TanStack Router with
 @import '@homielab/vui/components/bar-chart.css';
 @import '@homielab/vietnam-ui-sans/index.css';
 @import '@homielab/vietnam-ui-serif/display.css';
+@import '@homielab/vietnam-ui-mono/index.css';
 ```
 
 Pages with a motif (`motif` on Card, the Motif component, Zodiac) also need `@homielab/vui/patterns.css`.

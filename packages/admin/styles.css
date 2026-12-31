@@ -1,5 +1,6 @@
-/* Everything the frame needs: tokens and components, motifs, and the two fonts. */
+/* Everything the frame needs: tokens and components, motifs, and the three fonts. */
 @import '@homielab/vui/vui.css';
 @import '@homielab/vui/patterns.css';
 @import '@homielab/vietnam-ui-sans/index.css';
 @import '@homielab/vietnam-ui-serif/display.css';
+@import '@homielab/vietnam-ui-mono/index.css';

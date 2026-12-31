@@ -29,7 +29,7 @@ Cần React 19 và Tailwind CSS v4. Làm app mới thì chép dự án mẫu [Ad
 ## CSS khi dùng cả hai
 
 ```sh
-npm install @homielab/vui-admin @homielab/vui-react @homielab/vui @homielab/vietnam-ui-sans @homielab/vietnam-ui-serif
+npm install @homielab/vui-admin @homielab/vui-react @homielab/vui @homielab/vietnam-ui-sans @homielab/vietnam-ui-serif @homielab/vietnam-ui-mono
 ```
 
 Trong file CSS chính:
@@ -46,6 +46,7 @@ Trong file CSS chính:
 @import '@homielab/vui/shadcn.css';
 @import '@homielab/vietnam-ui-sans/index.css';
 @import '@homielab/vietnam-ui-serif/display.css';
+@import '@homielab/vietnam-ui-mono/index.css';
 
 /* Thay cho dòng (&:is(.dark *)) của shadcn */
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));

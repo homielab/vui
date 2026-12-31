@@ -42,13 +42,13 @@ Trang này dựng app theo thứ tự các file sau, dùng TanStack Router với
    npm install @homielab/vui-admin @homielab/vui-react @homielab/vui
    ```
 
-2. Nạp CSS một lần. File này gồm token, component, hoạ tiết và hai font:
+2. Nạp CSS một lần. File này gồm token, component, hoạ tiết và ba font:
 
    ```ts title="src/main.tsx"
    import '@homielab/vui-admin/styles.css'
    ```
 
-   Nếu dùng Tailwind CSS, bỏ file này và nạp từng phần theo thứ tự ở [Cài đặt](/getting-started/), kèm hai font. Muốn dùng [theme khác](/themes/), import theme ngay sau file này.
+   Nếu dùng Tailwind CSS, bỏ file này và nạp từng phần theo thứ tự ở [Cài đặt](/getting-started/), kèm ba font. Muốn dùng [theme khác](/themes/), import theme ngay sau file này.
 
    Muốn CSS nhẹ hơn: xem [Chỉ nạp CSS cần dùng](#chỉ-nạp-css-cần-dùng).
 
@@ -66,6 +66,7 @@ Trang này dựng app theo thứ tự các file sau, dùng TanStack Router với
 @import '@homielab/vui/components/bar-chart.css';
 @import '@homielab/vietnam-ui-sans/index.css';
 @import '@homielab/vietnam-ui-serif/display.css';
+@import '@homielab/vietnam-ui-mono/index.css';
 ```
 
 Trang có hoạ tiết (`motif` của Card, component Motif, Zodiac) thì nạp thêm `@homielab/vui/patterns.css`.
