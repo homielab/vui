@@ -58,6 +58,15 @@ const words = t.title.split(' ').map((word) => [...word].map((c) => ({ c, bare: 
     line-height: 1.12;
     letter-spacing: -0.03em;
   }
+  @media (max-width: 48rem) {
+    .fonts-hero h1#_top {
+      line-height: 1.25;
+    }
+  }
+  /* Titles wrap on a phone: room for a g above an ố */
+  :root:has(.fonts-hero) .vui-home > .sl-heading-wrapper h2 {
+    line-height: 1.3;
+  }
 </style>
 
 <style>

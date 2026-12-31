@@ -6,17 +6,18 @@ const t = isEn
   : { points: [['Dấu không chạm nhau', 'Không cặp chữ có dấu nào chạm nhau, ở mọi độ đậm. Roboto có 116 cặp ở Regular, 228 cặp ở Bold.'], ['Số tiền thẳng cột', 'Bật tabular-nums thì chữ số và dấu cộng trừ rộng bằng nhau.'], ['Đọc mã không nhầm', 'Bộ ss02 vẽ I, l, 0, 6 và 9 khác hẳn nhau.']] }
 const lines = [
   ['Bình hoa men ngọc', '1 × 1.250.000', '1.250.000'],
-  ['Ấm trà vẽ tay, kèm sáu chén', '2 × 890.000', '1.780.000'],
-  ['Giảm cho khách quen', '', '−111.100']
+  ['Ấm trà và sáu chén', '2 × 890.000', '1.780.000'],
+  ['Giảm khách quen', '', '−111.100']
 ]
 ---
 
 <div class='sans not-content'>
   <div class='order' lang='vi'>
     <div class='head'>
-      <p><strong>Đơn của Nguyễn Thị Ẩn</strong><br />Số 8 ngõ Yết Kiêu, phường Cửa Nam, Hà Nội</p>
+      <strong>Nguyễn Thị Ẩn</strong>
       <span class='vui-tag' data-tone='success'>Đã thanh toán</span>
     </div>
+    <p>8 Yết Kiêu, Cửa Nam, Hà Nội</p>
     <p class='code'><span>Mã đơn</span><b translate='no'>VIL-60981-lI0O</b></p>
     <table>
       <tbody>
@@ -52,9 +53,10 @@ const lines = [
   }
   .head {
     display: flex;
-    gap: 1rem;
-    align-items: start;
+    gap: 0.5rem;
+    align-items: center;
     justify-content: space-between;
+    white-space: nowrap;
   }
   .order p {
     margin: 0;
@@ -131,6 +133,26 @@ const lines = [
   @media (max-width: 56rem) {
     .sans {
       grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  /* Small phones: every row of the order stays on one line */
+  @media (max-width: 24rem) {
+    .order {
+      padding: 1rem;
+      font-size: 0.875rem;
+    }
+    .head strong,
+    tfoot :is(th, td) {
+      font-size: 1.0625rem;
+    }
+    .foot {
+      flex-wrap: nowrap;
+      gap: 0.5rem;
+    }
+    .foot .vui-btn {
+      flex: auto;
+      padding-inline: 0.5rem;
+      font-size: 0.875rem;
     }
   }
 </style>

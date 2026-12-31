@@ -4,6 +4,10 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
+### Fixed
+
+- **Fonts page on phones**: titles have room between lines, so the `ố` of "gốm" no longer touches the `g` above; the sample order keeps every row on one line.
+
 ## 0.20.0 - 2026-12-31
 
 ### Added
