@@ -44,8 +44,9 @@ export default defineConfig({
         { find: /^@\/components\/(?!ui\/)/, replacement: fileURLToPath(new URL('registry/vui/blocks/', root)) },
         { find: /^@\/registry\//, replacement: fileURLToPath(new URL('registry/', root)) }
       ],
-      // The registry sits outside the site: one React for both.
-      dedupe: ['react', 'react-dom']
+      // The registry sits outside the site: one React for both. Base UI too, or the dev
+      // server loads the root's copy, which brings the root's React.
+      dedupe: ['react', 'react-dom', '@base-ui/react']
     },
     // The dev server must be allowed to serve ../dist.
     server: { fs: { allow: [fileURLToPath(root)] } }
