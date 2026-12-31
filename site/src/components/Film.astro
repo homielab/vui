@@ -1,0 +1,107 @@
+---
+// A film on YouTube. The page shows only a picture of its own: nothing is asked of YouTube until
+// someone presses play. Without JavaScript the picture is a link to the film.
+import { FILMS, embedUrl, watchUrl } from '../films.mjs'
+import { responsive } from '../images.mjs'
+
+interface Props {
+  name: keyof typeof FILMS
+}
+const film = FILMS[Astro.props.name]
+const lang = Astro.currentLocale === 'en' ? 'en' : 'vi'
+const [title] = film[lang]
+const time = `${Math.floor(film.seconds / 60)}:${String(film.seconds % 60).padStart(2, '0')}`
+const poster = film.poster[lang]
+const picture = poster.startsWith('/banners/') ? await responsive(poster) : { width: 1600, height: 900, srcset: undefined }
+---
+
+<div class='film not-content'>
+  <a href={watchUrl(film.id)} data-embed={embedUrl(film.id)} data-title={title}>
+    <img src={poster} srcset={picture.srcset} sizes='min(72rem, 100vw)' width={picture.width} height={picture.height} alt={title} decoding='async' />
+    <span class='play'>
+      <svg viewBox='0 0 24 24' width='20' height='20' fill='currentColor' aria-hidden='true'><path d='M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2Z'></path></svg>
+      {lang === 'en' ? 'Play the film' : 'Xem phim'}
+      <span class='time'>{time}</span>
+    </span>
+  </a>
+</div>
+
+<script>
+  document.addEventListener('click', (event) => {
+    const link = (event.target as Element).closest<HTMLAnchorElement>('.film a[data-embed]')
+    // Opening it in another tab stays possible
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    const frame = document.createElement('iframe')
+    frame.src = `${link.dataset.embed}?autoplay=1&rel=0&playsinline=1`
+    frame.title = link.dataset.title ?? ''
+    frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'
+    frame.allowFullscreen = true
+    // YouTube refuses to play when it cannot tell which site embeds it
+    frame.referrerPolicy = 'strict-origin-when-cross-origin'
+    link.replaceWith(frame)
+    frame.focus()
+  })
+</script>
+
+<style>
+  .film {
+    aspect-ratio: 16 / 9;
+    margin-block: 1.5rem;
+    overflow: hidden;
+    border-radius: var(--vui-mai-radius-lg);
+    background: #0d0a09;
+  }
+  a {
+    position: relative;
+    display: block;
+    block-size: 100%;
+    border-radius: inherit;
+  }
+  a:focus-visible {
+    outline: 3px solid var(--vui-color-primary-default);
+    outline-offset: -6px;
+  }
+  img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+  .play {
+    position: absolute;
+    inset-block-end: clamp(0.75rem, 3%, 1.75rem);
+    inset-inline-start: clamp(0.75rem, 3%, 1.75rem);
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+    min-block-size: 2.75rem;
+    padding-inline: 0.875rem 1.125rem;
+    border-radius: var(--vui-radius-md);
+    background: #fdfdfc;
+    color: #1e211b;
+    font-weight: 700;
+    line-height: 1.4;
+    box-shadow: 0 2px 12px rgb(0 0 0 / 35%);
+  }
+  .play svg {
+    color: #a8231a;
+  }
+  .time {
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  a:hover .play {
+    background: #a8231a;
+    color: #fdfdfc;
+  }
+  a:hover .play svg {
+    color: inherit;
+  }
+  .film :global(iframe) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    border: 0;
+  }
+</style>

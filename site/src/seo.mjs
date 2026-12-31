@@ -115,6 +115,7 @@ export function jsonLd({ id, title, description, lang, site, image }) {
 
 // The least each type must carry (what the checks require).
 export const REQUIRED = {
+  VideoObject: ['name', 'description', 'thumbnailUrl', 'uploadDate', 'duration', 'embedUrl'],
   WebSite: ['name', 'url', 'description', 'inLanguage'],
   SoftwareSourceCode: ['name', 'description', 'codeRepository', 'license'],
   TechArticle: ['headline', 'description', 'url', 'inLanguage', 'image'],
@@ -132,7 +133,7 @@ export function jsonLdProblems(node) {
     const v = node[f]
     if (v == null || v === '' || (Array.isArray(v) && v.length === 0)) out.push(`${node['@type']}.${f} is missing`)
   }
-  for (const f of ['url', 'codeRepository', 'image']) if (node[f] && !/^https:\/\//.test(node[f])) out.push(`${node['@type']}.${f} is not an absolute URL`)
+  for (const f of ['url', 'codeRepository', 'image', 'thumbnailUrl', 'embedUrl']) if (node[f] && !/^https:\/\//.test(node[f])) out.push(`${node['@type']}.${f} is not an absolute URL`)
   if (node['@type'] === 'BreadcrumbList') {
     node.itemListElement?.forEach((li, i) => {
       if (li['@type'] !== 'ListItem' || li.position !== i + 1 || !li.name || !/^https:\/\//.test(li.item ?? '')) out.push(`BreadcrumbList item ${i + 1} is incomplete`)

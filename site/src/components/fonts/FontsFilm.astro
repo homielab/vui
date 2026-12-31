@@ -1,20 +1,13 @@
 ---
-// The film of the three fonts. Nothing downloads until it is played.
-const isEn = Astro.currentLocale === 'en'
-const label = isEn ? 'Film: the three Vietnam UI fonts in 46 seconds, in Vietnamese, with music and no speech' : 'Phim: ba font Vietnam UI trong 46 giây, có nhạc, không lời đọc'
+import Film from '../Film.astro'
 ---
 
-<video class='film not-content' controls preload='none' playsinline width='1920' height='1080' poster='/video/fonts-poster.webp' aria-label={label}>
-  <source src='/video/fonts.mp4' type='video/mp4' />
-</video>
+<div class='fonts-film'>
+  <Film name='fonts' />
+</div>
 
 <style>
-  .film {
-    display: block;
-    inline-size: 100%;
-    block-size: auto;
+  .fonts-film {
     margin-block-start: clamp(3rem, 7vw, 5.5rem);
-    border-radius: var(--vui-mai-radius-lg);
-    background: #0d0a09;
   }
 </style>

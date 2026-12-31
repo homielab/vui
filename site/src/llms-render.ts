@@ -11,6 +11,7 @@ import * as hoaGiap from './hoa-giap-example.ts'
 import * as landing from './landing-example.mjs'
 import * as lunarBlocks from './lunar-blocks-example.ts'
 import { propsMarkdown } from './props.mjs'
+import { FILMS, watchUrl } from './films.mjs'
 import { paletteTable } from './palette.mjs'
 import { UI_ICONS, iconComponent } from './data/ui-icons.ts'
 import { VN_ICON_STORIES } from './data/vn-icons.ts'
@@ -63,6 +64,10 @@ export const markdownComponents = ({
           `- ${data.version} (${data.date})${data.url ? `: ${data.url}` : ''}`
       )
       .join('\n'),
+  Film: (props: string) => {
+    const film = FILMS[props.match(/name="([^"]+)"/)?.[1] as keyof typeof FILMS]
+    return `[${film.en[0]}](${watchUrl(film.id)}): ${film.en[1]}`
+  },
   HueGallery: () => hueTable(tokens.themes),
   MotifOrigin: originPhoto,
   OriginPhoto: originPhoto,

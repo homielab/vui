@@ -1,6 +1,7 @@
 import { defineRouteMiddleware } from '@astrojs/starlight/route-data'
 import { getCollection } from 'astro:content'
 
+import { filmLd } from './films.mjs'
 import { relatedTitle, relatedSlugs } from './navigation.mjs'
 import { jsonLd, pageTitle } from './seo.mjs'
 
@@ -45,7 +46,8 @@ export const onRequest = defineRouteMiddleware(async (context) => {
   const title = head.find((h) => h.tag === 'title')
   if (title && /^(en\/)?components\//.test(id)) title.content = pageTitle(id, entry.data.title, lang)
   const { description = '' } = entry.data
-  for (const node of jsonLd({ id, title: entry.data.title, description, lang, site: context.site, image })) {
+  const nodes = [...jsonLd({ id, title: entry.data.title, description, lang, site: context.site, image }), ...filmLd(id, lang, context.site)]
+  for (const node of nodes) {
     head.push({ tag: 'script', attrs: { type: 'application/ld+json' }, content: JSON.stringify(node) })
   }
 
