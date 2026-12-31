@@ -1,0 +1,31 @@
+---
+title: "Event calendar"
+description: "Sự kiện xếp theo tháng hoặc theo tuần, có thể kèm âm lịch và ngày lễ."
+---
+
+import PropsTable from '../../../components/PropsTable.astro'
+import ReactDemo from '../../../components/ReactDemo.astro'
+import EventCalendarDemo from '../../../demos/event-calendar.tsx'
+
+Sự kiện xếp theo tháng hoặc theo tuần, có thể kèm âm lịch và ngày lễ.
+
+<ReactDemo name="event-calendar">
+  <EventCalendarDemo client:visible />
+</ReactDemo>
+
+## Hướng dẫn
+
+- **Khi nào dùng**: xem và mở nhiều việc theo ngày. Chỉ để chọn một ngày thì dùng [Calendar](/components/calendar/) hoặc [Date picker](/components/date-picker/).
+- **Sự kiện**: `start`, `end` là `Date`. Có `allDay` thì tính cả ngày của `end`; thiếu `end` thì dài một giờ.
+- **Âm lịch**: `lunar` thêm ngày âm và ngày lễ Việt Nam; mùng một và rằm đậm hơn.
+- **Bấm được**: truyền `onEventClick` để mở chi tiết, `onDayClick` để thêm việc vào một ngày. Không truyền thì chỉ để đọc.
+- **Nhiều việc trong ngày**: hiện hai việc và nút "Thêm 3 việc" mở cả ngày. Tuần xếp các việc trùng giờ cạnh nhau.
+- **Màu**: `tone` chỉ phụ hoạ. Tên việc phải tự nói đủ, vì có người không phân biệt được màu.
+- **Chỗ hẹp**: tháng thành danh sách những ngày có việc; tuần cuộn ngang.
+- **Chưa có**: kéo để dời giờ và sự kiện lặp lại. Việc lặp thì tự sinh từng lần trong `events`.
+
+## React
+
+Cài: `npx shadcn add @vui/event-calendar`. Xem [React](/react/).
+
+<PropsTable name="event-calendar" />

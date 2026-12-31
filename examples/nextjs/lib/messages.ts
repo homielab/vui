@@ -130,6 +130,7 @@ export const chartText = {
     trend: (name: string, first: string, last: string, low: string, high: string) =>
       `${name}: từ ${first} đến ${last}, thấp nhất ${low}, cao nhất ${high}.`,
     parts: (total: string, name: string, share: string) => `Tổng ${total}. Lớn nhất: ${name}, ${share}.`,
+    scatter: (count: number, x: string, xs: string, y: string, ys: string) => `${count} điểm. ${x}: ${xs}. ${y}: ${ys}.`,
     line: (first: string, last: string, low: string, high: string) => `từ ${first} đến ${last}, thấp nhất ${low}, cao nhất ${high}. Số liệu:`
   },
   en: {
@@ -146,6 +147,7 @@ export const chartText = {
     trend: (name: string, first: string, last: string, low: string, high: string) =>
       `${name}: from ${first} to ${last}, lowest ${low}, highest ${high}.`,
     parts: (total: string, name: string, share: string) => `Total ${total}. Largest: ${name}, ${share}.`,
+    scatter: (count: number, x: string, xs: string, y: string, ys: string) => `${count} ${count === 1 ? 'point' : 'points'}. ${x}: ${xs}. ${y}: ${ys}.`,
     line: (first: string, last: string, low: string, high: string) => `from ${first} to ${last}, lowest ${low}, highest ${high}. Data:`
   }
 }
@@ -425,6 +427,64 @@ export const lightboxText = {
     next: 'Next picture',
     open: (alt: string) => `See the picture large: ${alt}`,
     count: (n: number, total: number) => `${n} of ${total}`
+  }
+}
+
+export const treeSelectText = {
+  vi: { placeholder: 'Chọn…', search: 'Tìm trong danh sách', empty: 'Không tìm thấy mục nào', required: 'Chọn ít nhất một mục.' },
+  en: { placeholder: 'Choose…', search: 'Search the list', empty: 'Nothing found', required: 'Choose at least one item.' }
+}
+
+export const transferListText = {
+  vi: {
+    from: 'Chưa chọn',
+    to: 'Đã chọn',
+    add: 'Thêm',
+    remove: 'Bỏ ra',
+    search: (title: string) => `Tìm trong: ${title}`,
+    empty: 'Không có mục nào',
+    moved: (count: number, title: string) => `Đã chuyển ${count} mục sang: ${title}`
+  },
+  en: {
+    from: 'Not chosen',
+    to: 'Chosen',
+    add: 'Add',
+    remove: 'Remove',
+    search: (title: string) => `Search in: ${title}`,
+    empty: 'Nothing here',
+    moved: (count: number, title: string) => `${count} moved to: ${title}`
+  }
+}
+
+export const mentionInputText = {
+  vi: { list: 'Người có thể nhắc', found: (count: number) => `${count} người khớp. Dùng mũi tên lên xuống để chọn, Enter để thêm.` },
+  en: { list: 'People to mention', found: (count: number) => `${count} ${count === 1 ? 'person matches' : 'people match'}. Up and down to choose, Enter to add.` }
+}
+
+export const eventCalendarText = {
+  vi: {
+    label: 'Lịch sự kiện',
+    today: 'Hôm nay',
+    month: 'Tháng',
+    week: 'Tuần',
+    previous: 'Trước',
+    next: 'Sau',
+    views: 'Cách xem',
+    allDay: 'Cả ngày',
+    more: (count: number) => `Thêm ${count} việc`,
+    lunar: (day: number, month: number) => `âm lịch ${day} tháng ${month}`
+  },
+  en: {
+    label: 'Event calendar',
+    today: 'Today',
+    month: 'Month',
+    week: 'Week',
+    previous: 'Previous',
+    next: 'Next',
+    views: 'View',
+    allDay: 'All day',
+    more: (count: number) => `${count} more`,
+    lunar: (day: number, month: number) => `lunar date ${day}/${month}`
   }
 }
 

@@ -1,0 +1,29 @@
+---
+title: "Transfer list"
+description: "Chuyển các mục qua lại giữa hai danh sách, như chọn cột để in hay người được xem."
+---
+
+import PropsTable from '../../../components/PropsTable.astro'
+import ReactDemo from '../../../components/ReactDemo.astro'
+import TransferListDemo from '../../../demos/transfer-list.tsx'
+
+Chuyển các mục qua lại giữa hai danh sách, như chọn cột để in hay người được xem.
+
+<ReactDemo name="transfer-list">
+  <TransferListDemo client:visible />
+</ReactDemo>
+
+## Hướng dẫn
+
+- **Khi nào dùng**: hơn chừng mười mục và người dùng cần thấy rõ cả phần đã chọn lẫn chưa chọn. Ít hơn thì vài ô đánh dấu là đủ.
+- **Tên hai bên**: đặt `titles` theo việc đang làm, "Không in" và "Sẽ in", thay vì "Chưa chọn" và "Đã chọn".
+- **Thứ tự**: mục vừa thêm nằm cuối; `value` giữ đúng thứ tự thêm.
+- **Danh sách dài**: thêm `searchable`; tìm không cần gõ dấu.
+- **Trợ năng**: nút chuyển giữ focus sau khi bấm và số mục vừa chuyển được đọc lên. Không cần kéo thả.
+- **Chỗ hẹp**: hai danh sách xếp chồng.
+
+## React
+
+Cài: `npx shadcn add @vui/transfer-list`. Xem [React](/react/).
+
+<PropsTable name="transfer-list" />

@@ -1,0 +1,40 @@
+/* @requires input-group popover search-input tree icon */
+/* Tree select: a button that looks like a field and opens a Tree in a popover. Plain HTML: a Tree in the
+     page, or a <select> with <optgroup> when there are two levels. */
+.vui-tree-select.vui-tree-select {
+  inline-size: 100%;
+  font-family: inherit;
+  text-align: start;
+}
+.vui-tree-select:focus-visible {
+  outline: 2px solid var(--vui-color-focus);
+  outline-offset: 0;
+}
+.vui-tree-select-value {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vui-tree-select-value[data-empty] {
+  color: var(--vui-color-text-muted);
+}
+.vui-tree-select-popup.vui-tree-select-popup {
+  box-sizing: border-box;
+  inline-size: max(var(--anchor-width, 16rem), 14rem);
+  padding: var(--vui-space-2);
+}
+.vui-tree-select-popup > .vui-tree {
+  max-block-size: min(18rem, 50dvh);
+  overflow-y: auto;
+}
+.vui-tree-select-popup > .vui-field {
+  margin-block-end: var(--vui-space-2);
+}
+.vui-tree-select-empty {
+  margin: 0;
+  padding: var(--vui-space-3);
+  font-size: var(--vui-font-size-small);
+  color: var(--vui-color-text-muted);
+}

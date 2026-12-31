@@ -1,0 +1,28 @@
+---
+title: "Mention input"
+description: "A text field in which @ offers people to mention, with or without Vietnamese marks."
+---
+
+import PropsTable from '../../../../components/PropsTable.astro'
+import ReactDemo from '../../../../components/ReactDemo.astro'
+import MentionInputDemo from '../../../../demos/en/mention-input.tsx'
+
+A text field in which @ offers people to mention, with or without Vietnamese marks.
+
+<ReactDemo name="mention-input">
+  <MentionInputDemo client:visible />
+</ReactDemo>
+
+## Guidelines
+
+- **The people**: pass them in `people`. With very many, load them for the letters typed in `onValueChange` and update `people`.
+- **Who was mentioned**: call `mentionsIn(text, people)` when sending. Do not rely on `onMention`: a name can be deleted afterwards.
+- **The same name twice**: tell them apart with `detail`. The text keeps only the name, so for two people with one name `mentionsIn` returns both.
+- **Keyboard**: ↑ ↓ choose, Enter or Tab puts the name in, Esc closes the list and leaves the text as it is.
+- **Other props**: those of [Textarea](/en/components/textarea/).
+
+## React
+
+Install: `npx shadcn add @vui/mention-input`. See [React](/en/react/).
+
+<PropsTable name="mention-input" lang="en" />

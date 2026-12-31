@@ -1,0 +1,11 @@
+/* @requires _chart */
+/* Radar chart: a shape per series on one scale; lines differ by their dashes, as in Line chart */
+.vui-radar-area {
+  fill: var(--vui-chart-color);
+  fill-opacity: 0.12;
+}
+@media (forced-colors: active) {
+  .vui-radar-area {
+    fill: none;
+  }
+}

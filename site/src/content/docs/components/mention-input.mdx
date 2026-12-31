@@ -1,0 +1,28 @@
+---
+title: "Mention input"
+description: "Ô viết nhiều dòng, gõ @ để nhắc tên một người; gõ không dấu vẫn tìm ra."
+---
+
+import PropsTable from '../../../components/PropsTable.astro'
+import ReactDemo from '../../../components/ReactDemo.astro'
+import MentionInputDemo from '../../../demos/mention-input.tsx'
+
+Ô viết nhiều dòng, gõ @ để nhắc tên một người; gõ không dấu vẫn tìm ra.
+
+<ReactDemo name="mention-input">
+  <MentionInputDemo client:visible />
+</ReactDemo>
+
+## Hướng dẫn
+
+- **Danh sách người**: truyền sẵn vào `people`. Quá nhiều thì tải theo chữ đang gõ trong `onValueChange` rồi cập nhật `people`.
+- **Biết ai được nhắc**: gọi `mentionsIn(text, people)` lúc gửi. Đừng dựa vào `onMention`, vì người dùng có thể xoá tên sau đó.
+- **Trùng tên**: thêm `detail` (đời, chức danh) để phân biệt. Văn bản chỉ giữ tên, nên hai người trùng hẳn tên thì `mentionsIn` trả về cả hai.
+- **Bàn phím**: ↑ ↓ chọn, Enter hoặc Tab điền tên, Esc đóng danh sách và giữ nguyên chữ đã gõ.
+- **Các props khác**: như [Textarea](/components/textarea/).
+
+## React
+
+Cài: `npx shadcn add @vui/mention-input`. Xem [React](/react/).
+
+<PropsTable name="mention-input" />

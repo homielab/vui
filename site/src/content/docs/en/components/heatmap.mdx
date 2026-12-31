@@ -1,0 +1,27 @@
+---
+title: "Heatmap"
+description: "One quantity over two things at once, such as visits by weekday and hour: the darker, the more."
+---
+
+import PropsTable from '../../../../components/PropsTable.astro'
+import ReactDemo from '../../../../components/ReactDemo.astro'
+import HeatmapDemo from '../../../../demos/en/heatmap.tsx'
+
+One quantity over two things at once, such as visits by weekday and hour: the darker, the more.
+
+<ReactDemo name="heatmap">
+  <HeatmapDemo client:visible />
+</ReactDemo>
+
+## Guidelines
+
+- **When to use**: finding where a grid is dense and where it is thin. To compare numbers, use a [Bar chart](/en/components/bar-chart/) or a [Table](/en/components/table/).
+- **Numbers in the cells**: shown when all of them fit. Keep them: a value is hard to read from colour alone.
+- **Five steps of colour**: even steps from the lowest number to the highest. One unusual number makes all the others pale.
+- **No data**: pass `null`; the cell stays empty with a dashed frame, which is not the same as 0.
+
+## React
+
+Install: `npx shadcn add @vui/heatmap`. See [React](/en/react/).
+
+<PropsTable name="heatmap" lang="en" />

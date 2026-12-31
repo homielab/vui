@@ -1,0 +1,59 @@
+/* @requires _chart */
+/* Heatmap: a grid of cells on the five steps of chart-seq, with a scale under it */
+.vui-heatmap-cell > rect {
+  fill: var(--vui-chart-color);
+}
+/* The middle step is as far from light text as from dark: let the surface through until text reads at 4.5:1 */
+.vui-heatmap-cell[data-level='3'] > rect {
+  fill-opacity: 0.8;
+}
+.vui-heatmap-scale > [data-color='seq-3'] {
+  opacity: 0.8;
+}
+.vui-heatmap-cell > text {
+  fill: var(--vui-color-text-default);
+  font-size: var(--vui-font-size-label);
+  pointer-events: none;
+}
+.vui-heatmap-cell:is([data-level='4'], [data-level='5']) > text {
+  fill: var(--vui-color-bg-raised);
+}
+.vui-heatmap-cell:hover > rect {
+  stroke: var(--vui-color-text-default);
+  stroke-width: 2;
+}
+/* No number: an empty frame, not the lowest colour */
+.vui-heatmap-none {
+  fill: none;
+  stroke: var(--vui-color-border-default);
+  stroke-dasharray: 3 3;
+}
+.vui-heatmap-scale {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  font-size: var(--vui-font-size-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--vui-color-text-muted);
+}
+.vui-heatmap-scale > span {
+  inline-size: 20px;
+  block-size: 12px;
+  background: var(--vui-chart-color);
+}
+.vui-heatmap-scale > span:first-child {
+  margin-inline-start: var(--vui-space-1);
+}
+.vui-heatmap-scale > span:last-child {
+  margin-inline-end: var(--vui-space-1);
+}
+@media (forced-colors: active) {
+  .vui-heatmap-cell > rect {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+  .vui-heatmap-scale {
+    display: none;
+  }
+}

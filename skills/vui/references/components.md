@@ -3654,3 +3654,213 @@ export default function SidebarDemo() {
   )
 }
 ```
+
+## Tree select
+
+A choice among things that sit inside other things: departments, categories, branches of a family. React only.
+
+- **When to use**: lists two or more levels deep. One level is a Select or a Combobox; a Vietnamese address is an Address select.
+- **Value**: `value` is always a list of `id`s, even for one choice. With `name`, a form sends one value per item.
+- **Several**: choosing a parent does not choose what is inside it. If yours should, work it out in `onValueChange`.
+- **Searching**: `searchable` filters the tree, marks optional, and opens the way to each match.
+- **Keyboard**: as in Tree: ↑ ↓ move, → opens, ← closes, letters jump to an item.
+- **Plain HTML**: for two levels, a `<select>` with `<optgroup>`; for more, a Tree in the page itself.
+
+```tsx
+import { TreeSelect } from '@/components/ui/tree-select'
+
+const departments = [
+  { id: 'noi', label: 'Internal medicine', children: [{ id: 'tim', label: 'Cardiology' }, { id: 'ho-hap', label: 'Respiratory' }] },
+  { id: 'ngoai', label: 'Surgery', children: [{ id: 'chinh-hinh', label: 'Orthopaedics' }, { id: 'tieu-hoa', label: 'Digestive' }] },
+  { id: 'nhi', label: 'Children' }
+]
+
+export default function TreeSelectDemo() {
+  return (
+    <div style={{ display: 'grid', gap: '1rem', inlineSize: '100%', maxInlineSize: '20rem' }}>
+      <TreeSelect label='Department' name='department' items={departments} defaultValue={['tim']} />
+      <TreeSelect label='News from' name='news' items={departments} multiple searchable required />
+    </div>
+  )
+}
+```
+
+## Transfer list
+
+Moves things between two lists, such as the columns to print or the people who may see a file. React only.
+
+- **When to use**: more than about ten items, when people need to see both what is in and what is out. For fewer, a few checkboxes do.
+- **The two titles**: name them after the task with `titles`, "Left out" and "Printed", rather than "Not chosen" and "Chosen".
+- **Order**: what was added last stands last; `value` keeps that order.
+- **Long lists**: add `searchable`; marks are optional.
+- **Accessibility**: the button pressed keeps focus and the number moved is read out. No dragging is needed.
+- **Narrow places**: the two lists stand one above the other.
+
+```tsx
+import { TransferList } from '@/components/ui/transfer-list'
+
+const columns = ['Name', 'Date of birth', 'Date of death', 'Generation', 'Home town', 'Burial place', 'Notes']
+
+export default function TransferListDemo() {
+  return (
+    <TransferList
+      label='Columns in the printed family book'
+      name='columns'
+      items={columns.map((column) => ({ value: column, label: column }))}
+      defaultValue={[columns[0], columns[3]]}
+      titles={['Left out', 'Printed']}
+    />
+  )
+}
+```
+
+## Mention input
+
+A text field in which @ offers people to mention, with or without Vietnamese marks. React only.
+
+- **The people**: pass them in `people`. With very many, load them for the letters typed in `onValueChange` and update `people`.
+- **Who was mentioned**: call `mentionsIn(text, people)` when sending. Do not rely on `onMention`: a name can be deleted afterwards.
+- **The same name twice**: tell them apart with `detail`. The text keeps only the name, so for two people with one name `mentionsIn` returns both.
+- **Keyboard**: ↑ ↓ choose, Enter or Tab puts the name in, Esc closes the list and leaves the text as it is.
+- **Other props**: those of Textarea.
+
+```tsx
+import { MentionInput } from '@/components/ui/mention-input'
+
+const people = [
+  { id: '1', name: 'Vạn Thị Lan', detail: '5th generation' },
+  { id: '2', name: 'Trần Đức Bình', detail: 'Head of the branch' },
+  { id: '3', name: 'Lê Ánh Tuyết' },
+  { id: '4', name: 'Nguyễn Minh Đức' }
+]
+
+export default function MentionInputDemo() {
+  return (
+    <div style={{ inlineSize: '100%', maxInlineSize: '26rem', minBlockSize: '15rem' }}>
+      <MentionInput label='Message' people={people} rows={4} hint='Type @ and a few letters, such as "@duc".' />
+    </div>
+  )
+}
+```
+
+## Event calendar
+
+Events over a month or a week, with the lunar date and public holidays when you want them. React only.
+
+- **When to use**: seeing and opening many things by day. To choose a date only, use Calendar or Date picker.
+- **Events**: `start` and `end` are `Date`s. With `allDay` the day of `end` counts too; without `end` an event lasts an hour.
+- **Lunar dates**: `lunar` adds the lunar day and the holidays of Vietnam; the 1st and the 15th stand out.
+- **Pressing**: pass `onEventClick` to open the details and `onDayClick` to add something on a day. Without them the calendar is only read.
+- **A busy day**: two events and a button, "3 more", that opens the whole day. In a week, events at the same time stand side by side.
+- **Colour**: `tone` only repeats. The title has to say it all, because not everyone tells colours apart.
+- **Narrow places**: the month becomes a list of the days with something on; the week scrolls sideways.
+- **Not included**: dragging to move an event, and repeats. For repeats, put each occurrence in `events`.
+
+```tsx
+import { EventCalendar, type CalendarEvent } from '@/components/ui/event-calendar'
+import { toast, Toaster } from '@/components/ui/toast'
+
+const events: CalendarEvent[] = [
+  { id: '1', title: 'Tết break', start: new Date(2026, 1, 16), end: new Date(2026, 1, 20), allDay: true, tone: 'highlight' },
+  { id: '2', title: 'Family meeting', start: new Date(2026, 1, 21, 8), end: new Date(2026, 1, 21, 11), tone: 'primary' },
+  { id: '3', title: 'Dentist', start: new Date(2026, 1, 10, 9, 30), end: new Date(2026, 1, 10, 10), tone: 'info' },
+  { id: '4', title: 'Wrapping bánh chưng', start: new Date(2026, 1, 14, 14), end: new Date(2026, 1, 14, 18) },
+  { id: '5', title: 'Fetch the grandparents', start: new Date(2026, 1, 14, 16), end: new Date(2026, 1, 14, 17), tone: 'success' }
+]
+
+export default function EventCalendarDemo() {
+  return (
+    <div style={{ inlineSize: '100%' }}>
+      <EventCalendar events={events} defaultDate={new Date(2026, 1, 14)} lunar onEventClick={(event) => toast({ title: event.title })} />
+      <Toaster />
+    </div>
+  )
+}
+```
+
+## Heatmap
+
+One quantity over two things at once, such as visits by weekday and hour: the darker, the more. React only.
+
+- **When to use**: finding where a grid is dense and where it is thin. To compare numbers, use a Bar chart or a Table.
+- **Numbers in the cells**: shown when all of them fit. Keep them: a value is hard to read from colour alone.
+- **Five steps of colour**: even steps from the lowest number to the highest. One unusual number makes all the others pale.
+- **No data**: pass `null`; the cell stays empty with a dashed frame, which is not the same as 0.
+
+```tsx
+import { Heatmap } from '@/components/ui/heatmap'
+
+export default function HeatmapDemo() {
+  return (
+    <Heatmap
+      title='Visits by hour, second week of March'
+      summary='Busiest on Monday and Saturday mornings.'
+      labels={['8h', '9h', '10h', '11h', '14h', '15h', '16h']}
+      labelHeading='Hour'
+      series={[
+        { name: 'Monday', values: [18, 24, 21, 12, 9, 11, 8] },
+        { name: 'Wednesday', values: [9, 12, 14, 8, 7, 10, 6] },
+        { name: 'Friday', values: [11, 13, 10, 7, 8, 9, 12] },
+        { name: 'Saturday', values: [20, 26, 25, 17, null, null, null] }
+      ]}
+    />
+  )
+}
+```
+
+## Scatter chart
+
+Two numbers for each thing, drawn as a point, to see whether they go together. React only.
+
+- **When to use**: looking for a link between two numbers, or for the odd one out. Change over time is a Line chart.
+- **Say what it shows**: put the conclusion in `summary`. Two things that go together need not cause each other.
+- **Axis names**: always with their unit.
+- **Groups**: four at most; each has its own shape as well as its colour.
+- **The axes need not start at zero**: position carries the meaning here, not length, so they fit the data.
+
+```tsx
+import { ScatterChart } from '@/components/ui/scatter-chart'
+
+export default function ScatterChartDemo() {
+  return (
+    <ScatterChart
+      title='Room size and rent'
+      summary='Larger rooms cost more; at the same size, Quận Ba costs more than Gò Vấp.'
+      xLabel='Size (m²)'
+      yLabel='Rent (million ₫ a month)'
+      series={[
+        { name: 'Quận Ba', points: [{ x: 16, y: 5.2 }, { x: 20, y: 6 }, { x: 24, y: 7.4 }, { x: 30, y: 8.8 }, { x: 35, y: 9.5 }] },
+        { name: 'Gò Vấp', points: [{ x: 15, y: 3 }, { x: 18, y: 3.4 }, { x: 22, y: 3.9 }, { x: 28, y: 5 }, { x: 36, y: 5.8 }] }
+      ]}
+    />
+  )
+}
+```
+
+## Radar chart
+
+The shape of one to three things over several measures that share one scale. React only.
+
+- **When to use**: a quick look at strengths and weaknesses. To compare exactly use a Bar chart: lengths on axes that fan out are hard to judge.
+- **One scale**: every measure must be on the same scale. Set `max` to the top mark, such as 10.
+- **How many**: three to eight measures, and three things at most; more shapes cover each other.
+- **The order of the measures** changes the shape: keep it the same across charts you compare.
+
+```tsx
+import { RadarChart } from '@/components/ui/radar-chart'
+
+export default function RadarChartDemo() {
+  return (
+    <RadarChart
+      title='Two phở shops, scored'
+      max={10}
+      labels={['Broth', 'Noodles', 'Meat', 'Service', 'Price', 'Cleanliness']}
+      labelHeading='Measure'
+      series={[
+        { name: 'The corner shop', values: [9, 8, 8, 6, 9, 6] },
+        { name: 'The main street shop', values: [7, 7, 9, 9, 5, 9] }
+      ]}
+    />
+  )
+}
+```

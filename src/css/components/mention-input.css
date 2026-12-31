@@ -1,0 +1,23 @@
+/* @requires textarea dropdown-menu */
+/* Mention input: a textarea with a list of people under it while a name is typed after @. React only. */
+.vui-mention {
+  position: relative;
+}
+.vui-mention-list.vui-mention-list {
+  position: absolute;
+  z-index: var(--vui-layer-popover);
+  inset-block-start: calc(100% + 6px);
+  inset-inline-start: 0;
+  inline-size: max-content;
+  min-inline-size: min(16rem, 100%);
+  max-inline-size: 100%;
+  list-style: none;
+}
+.vui-mention-item.vui-mention-item {
+  flex-wrap: wrap;
+  column-gap: var(--vui-space-2);
+}
+.vui-mention-detail {
+  font-size: var(--vui-font-size-small);
+  color: var(--vui-color-text-muted);
+}

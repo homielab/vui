@@ -1,0 +1,28 @@
+---
+title: "Scatter chart"
+description: "Mỗi điểm là hai con số của một vật, để xem hai con số có đi cùng nhau không."
+---
+
+import PropsTable from '../../../components/PropsTable.astro'
+import ReactDemo from '../../../components/ReactDemo.astro'
+import ScatterChartDemo from '../../../demos/scatter-chart.tsx'
+
+Mỗi điểm là hai con số của một vật, để xem hai con số có đi cùng nhau không.
+
+<ReactDemo name="scatter-chart">
+  <ScatterChartDemo client:visible />
+</ReactDemo>
+
+## Hướng dẫn
+
+- **Khi nào dùng**: tìm mối liên hệ hoặc điểm lạ giữa hai con số. Thay đổi theo thời gian thì dùng [Line chart](/components/line-chart/).
+- **Nói điều nhìn thấy**: viết kết luận vào `summary`. Đi cùng nhau chưa chắc cái này gây ra cái kia.
+- **Tên trục**: luôn có đơn vị.
+- **Nhiều nhóm**: tối đa bốn; mỗi nhóm một hình và một màu.
+- **Trục không bắt đầu từ 0**: ở đây vị trí mang nghĩa chứ không phải độ dài, nên trục ôm sát số liệu.
+
+## React
+
+Cài: `npx shadcn add @vui/scatter-chart`. Xem [React](/react/).
+
+<PropsTable name="scatter-chart" />

@@ -1,0 +1,28 @@
+---
+title: "Scatter chart"
+description: "Two numbers for each thing, drawn as a point, to see whether they go together."
+---
+
+import PropsTable from '../../../../components/PropsTable.astro'
+import ReactDemo from '../../../../components/ReactDemo.astro'
+import ScatterChartDemo from '../../../../demos/en/scatter-chart.tsx'
+
+Two numbers for each thing, drawn as a point, to see whether they go together.
+
+<ReactDemo name="scatter-chart">
+  <ScatterChartDemo client:visible />
+</ReactDemo>
+
+## Guidelines
+
+- **When to use**: looking for a link between two numbers, or for the odd one out. Change over time is a [Line chart](/en/components/line-chart/).
+- **Say what it shows**: put the conclusion in `summary`. Two things that go together need not cause each other.
+- **Axis names**: always with their unit.
+- **Groups**: four at most; each has its own shape as well as its colour.
+- **The axes need not start at zero**: position carries the meaning here, not length, so they fit the data.
+
+## React
+
+Install: `npx shadcn add @vui/scatter-chart`. See [React](/en/react/).
+
+<PropsTable name="scatter-chart" lang="en" />

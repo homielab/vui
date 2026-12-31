@@ -75,7 +75,7 @@ const OVERRIDES = [
   'button > dialog',
   'button > toast',
   // a floating button is never part of a join
-  'fab > join',
+  'join > fab',
   // the lotus on an envelope is decoration, never role="img"
   'lotus > li-xi'
 ]

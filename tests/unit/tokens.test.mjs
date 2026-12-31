@@ -436,3 +436,21 @@ test('lì xì and câu đối: text reaches 4.5:1 on their red paper', async () 
     }
   }
 })
+
+test('heatmap: the number in a cell reads at 4.5:1 on each of the five steps', () => {
+  // What heatmap.css does: step 3 lets a fifth of the surface through, steps 4 and 5 take the light text
+  const over = (top, under, share) => {
+    const parts = (hex) => [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16))
+    const [a, b] = [parts(top), parts(under)]
+    return `#${a.map((n, i) => Math.round(n * share + b[i] * (1 - share)).toString(16).padStart(2, '0')).join('')}`
+  }
+  for (const [name, theme] of MODES) {
+    for (const step of [1, 2, 3, 4, 5]) {
+      const text = c(theme, step > 3 ? 'bg-raised' : 'text-default')
+      for (const surface of ['bg-canvas', 'bg-raised']) {
+        const cell = step === 3 ? over(c(theme, 'chart-seq-3'), c(theme, surface), 0.8) : c(theme, `chart-seq-${step}`)
+        assert.ok(contrast(text, cell) >= 4.5, `${name}: step ${step} on ${surface} is ${contrast(text, cell).toFixed(2)}`)
+      }
+    }
+  }
+})

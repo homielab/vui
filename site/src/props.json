@@ -2191,6 +2191,91 @@
    ]
   }
  ],
+ "event-calendar": [
+  {
+   "name": "EventCalendar",
+   "props": [
+    {
+     "name": "events",
+     "type": "CalendarEvent[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "date",
+     "type": "Date",
+     "required": false,
+     "description": "A day in the month or week on show."
+    },
+    {
+     "name": "defaultDate",
+     "type": "Date",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onDateChange",
+     "type": "(date: Date) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "view",
+     "type": "EventCalendarView",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "defaultView",
+     "type": "EventCalendarView",
+     "required": false,
+     "description": "",
+     "default": "'month'"
+    },
+    {
+     "name": "onViewChange",
+     "type": "(view: EventCalendarView) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "lunar",
+     "type": "boolean",
+     "required": false,
+     "description": "The lunar date in each day and the public holidays of Vietnam.",
+     "default": "false"
+    },
+    {
+     "name": "hours",
+     "type": "[from: number, to: number]",
+     "required": false,
+     "description": "The hours of the week view, 7 to 20 by default. An event outside them widens the day.",
+     "default": "[7, 20]"
+    },
+    {
+     "name": "onEventClick",
+     "type": "(event: CalendarEvent) => void",
+     "required": false,
+     "description": "Pressed: open its details. Without it events are plain text."
+    },
+    {
+     "name": "onDayClick",
+     "type": "(day: Date) => void",
+     "required": false,
+     "description": "Pressed on the number of a day: add an event there."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<{ label: string today: string month: string week: string previous: string next: string allDay: string more: (count: number) => string views: string }>",
+     "required": false,
+     "description": "Words shown or read out."
+    }
+   ],
+   "inherits": [
+    "`<section>`"
+   ]
+  }
+ ],
  "fab": [
   {
    "name": "Fab",
@@ -2326,6 +2411,80 @@
    ],
    "inherits": [
     "`<input>`"
+   ]
+  }
+ ],
+ "heatmap": [
+  {
+   "name": "Heatmap",
+   "props": [
+    {
+     "name": "title",
+     "type": "ReactNode",
+     "required": true,
+     "description": "The name of the chart: what is measured, where, when."
+    },
+    {
+     "name": "summary",
+     "type": "ReactNode",
+     "required": false,
+     "description": "One or two sentences on what the chart shows, under the title. Without it a summary for screen readers is made from the data."
+    },
+    {
+     "name": "showTable",
+     "type": "boolean",
+     "required": false,
+     "description": "Shows the data table under the chart; otherwise only screen readers get it."
+    },
+    {
+     "name": "format",
+     "type": "ChartFormat",
+     "required": false,
+     "description": "How values are written: 'number' (1.234,5), 'vnd' (1.234.500 ₫, shorter on the axis) or your own function.",
+     "default": "'number'"
+    },
+    {
+     "name": "labels",
+     "type": "readonly string[]",
+     "required": true,
+     "description": "The categories or points in time, in order."
+    },
+    {
+     "name": "series",
+     "type": "readonly ChartSeries[]",
+     "required": true,
+     "description": "The rows of numbers: { name, values, color? }, one value per label; null leaves a gap."
+    },
+    {
+     "name": "width",
+     "type": "number",
+     "required": false,
+     "description": "Width the drawing starts with, in px, until the page measures its place: for server rendering and copied SVG.",
+     "default": "480"
+    },
+    {
+     "name": "labelHeading",
+     "type": "string",
+     "required": false,
+     "description": "The heading of the first table column: \"Quý\", \"Tháng\"."
+    },
+    {
+     "name": "showValues",
+     "type": "boolean",
+     "required": false,
+     "description": "Writes each value in its cell, where every value fits. Colour alone is hard to read off.",
+     "default": "true"
+    },
+    {
+     "name": "rowHeight",
+     "type": "number",
+     "required": false,
+     "description": "Height of a row in px.",
+     "default": "32"
+    }
+   ],
+   "inherits": [
+    "`<figure>`"
    ]
   }
  ],
@@ -3380,6 +3539,53 @@
    ]
   }
  ],
+ "mention-input": [
+  {
+   "name": "MentionInput",
+   "props": [
+    {
+     "name": "people",
+     "type": "MentionPerson[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "defaultValue",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "''"
+    },
+    {
+     "name": "onValueChange",
+     "type": "(text: string) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onMention",
+     "type": "(person: MentionPerson) => void",
+     "required": false,
+     "description": "Someone was picked from the list. The people in a finished text: `mentionsIn(text, people)`."
+    },
+    {
+     "name": "listLabel",
+     "type": "string",
+     "required": false,
+     "description": "Names the list of people. Default 'Người có thể nhắc'."
+    }
+   ],
+   "inherits": [
+    "`TextareaProps`"
+   ]
+  }
+ ],
  "menubar": [
   {
    "name": "Menubar",
@@ -4254,6 +4460,79 @@
    ]
   }
  ],
+ "radar-chart": [
+  {
+   "name": "RadarChart",
+   "props": [
+    {
+     "name": "title",
+     "type": "ReactNode",
+     "required": true,
+     "description": "The name of the chart: what is measured, where, when."
+    },
+    {
+     "name": "summary",
+     "type": "ReactNode",
+     "required": false,
+     "description": "One or two sentences on what the chart shows, under the title. Without it a summary for screen readers is made from the data."
+    },
+    {
+     "name": "showTable",
+     "type": "boolean",
+     "required": false,
+     "description": "Shows the data table under the chart; otherwise only screen readers get it."
+    },
+    {
+     "name": "format",
+     "type": "ChartFormat",
+     "required": false,
+     "description": "How values are written: 'number' (1.234,5), 'vnd' (1.234.500 ₫, shorter on the axis) or your own function.",
+     "default": "'number'"
+    },
+    {
+     "name": "labels",
+     "type": "readonly string[]",
+     "required": true,
+     "description": "The categories or points in time, in order."
+    },
+    {
+     "name": "series",
+     "type": "readonly ChartSeries[]",
+     "required": true,
+     "description": "The rows of numbers: { name, values, color? }, one value per label; null leaves a gap."
+    },
+    {
+     "name": "width",
+     "type": "number",
+     "required": false,
+     "description": "Width the drawing starts with, in px, until the page measures its place: for server rendering and copied SVG.",
+     "default": "420"
+    },
+    {
+     "name": "labelHeading",
+     "type": "string",
+     "required": false,
+     "description": "The heading of the first table column: \"Quý\", \"Tháng\"."
+    },
+    {
+     "name": "max",
+     "type": "number",
+     "required": false,
+     "description": "The value at the rim, the same for every axis. Default: a little above the highest value."
+    },
+    {
+     "name": "height",
+     "type": "number",
+     "required": false,
+     "description": "Height of the drawing in px.",
+     "default": "300"
+    }
+   ],
+   "inherits": [
+    "`<figure>`"
+   ]
+  }
+ ],
  "radial-progress": [
   {
    "name": "RadialProgress",
@@ -4659,6 +4938,80 @@
    ],
    "inherits": [
     "`<div>`"
+   ]
+  }
+ ],
+ "scatter-chart": [
+  {
+   "name": "ScatterChart",
+   "props": [
+    {
+     "name": "title",
+     "type": "ReactNode",
+     "required": true,
+     "description": "The name of the chart: what is measured, where, when."
+    },
+    {
+     "name": "summary",
+     "type": "ReactNode",
+     "required": false,
+     "description": "One or two sentences on what the chart shows, under the title. Without it a summary for screen readers is made from the data."
+    },
+    {
+     "name": "showTable",
+     "type": "boolean",
+     "required": false,
+     "description": "Shows the data table under the chart; otherwise only screen readers get it."
+    },
+    {
+     "name": "format",
+     "type": "ChartFormat",
+     "required": false,
+     "description": "How values are written: 'number' (1.234,5), 'vnd' (1.234.500 ₫, shorter on the axis) or your own function.",
+     "default": "'number'"
+    },
+    {
+     "name": "series",
+     "type": "readonly ScatterSeries[]",
+     "required": true,
+     "description": "Up to four groups: each has its own shape as well as its colour."
+    },
+    {
+     "name": "xLabel",
+     "type": "string",
+     "required": true,
+     "description": "What the two axes measure, with the unit: 'Diện tích (m²)'."
+    },
+    {
+     "name": "yLabel",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "xFormat",
+     "type": "ChartFormat",
+     "required": false,
+     "description": "How numbers along x are written; `format` is for y.",
+     "default": "'number'"
+    },
+    {
+     "name": "height",
+     "type": "number",
+     "required": false,
+     "description": "Height of the drawing in px.",
+     "default": "280"
+    },
+    {
+     "name": "width",
+     "type": "number",
+     "required": false,
+     "description": "Width the drawing starts with, in px, until the page measures its place.",
+     "default": "480"
+    }
+   ],
+   "inherits": [
+    "`<figure>`"
    ]
   }
  ],
@@ -6458,6 +6811,208 @@
     },
     {
      "name": "className",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "inherits": []
+  }
+ ],
+ "transfer-list": [
+  {
+   "name": "TransferList",
+   "props": [
+    {
+     "name": "label",
+     "type": "ReactNode",
+     "required": true,
+     "description": "What the choice is about; names the whole group."
+    },
+    {
+     "name": "items",
+     "type": "TransferItem[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "value",
+     "type": "string[]",
+     "required": false,
+     "description": "Values on the chosen side, in the order they were added."
+    },
+    {
+     "name": "defaultValue",
+     "type": "string[]",
+     "required": false,
+     "description": "",
+     "default": "[]"
+    },
+    {
+     "name": "onValueChange",
+     "type": "(values: string[]) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "titles",
+     "type": "[from: string, to: string]",
+     "required": false,
+     "description": "Titles of the two sides. Default 'Chưa chọn' and 'Đã chọn'."
+    },
+    {
+     "name": "searchable",
+     "type": "boolean",
+     "required": false,
+     "description": "A search box on each side; it ignores Vietnamese marks.",
+     "default": "false"
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "description": "A form sends one value per chosen item under this name."
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "labels",
+     "type": "{ add?: string remove?: string search?: (title: string) => string empty?: string moved?: (count: number, title: string) => string }",
+     "required": false,
+     "description": "Words shown or read out."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "inherits": []
+  }
+ ],
+ "tree-select": [
+  {
+   "name": "TreeSelect",
+   "props": [
+    {
+     "name": "label",
+     "type": "ReactNode",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "hint",
+     "type": "ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "error",
+     "type": "ReactNode",
+     "required": false,
+     "description": "Replaces the hint, in danger colour with a warning mark, and is read out when it appears."
+    },
+    {
+     "name": "items",
+     "type": "TreeNode[]",
+     "required": true,
+     "description": "The tree, as for Tree. `textValue` is what searching and the closed field use when `label` is not plain text."
+    },
+    {
+     "name": "value",
+     "type": "string[]",
+     "required": false,
+     "description": "Ids of the chosen items: always a list, of one at most without `multiple`."
+    },
+    {
+     "name": "defaultValue",
+     "type": "string[]",
+     "required": false,
+     "description": "",
+     "default": "[]"
+    },
+    {
+     "name": "onValueChange",
+     "type": "(ids: string[]) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "multiple",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "defaultExpanded",
+     "type": "string[]",
+     "required": false,
+     "description": "Items open at first. An item chosen from the start has its parents open anyway.",
+     "default": "[]"
+    },
+    {
+     "name": "searchable",
+     "type": "boolean",
+     "required": false,
+     "description": "A search box above the tree; it ignores Vietnamese marks.",
+     "default": "false"
+    },
+    {
+     "name": "placeholder",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "description": "A form sends one value per chosen item under this name."
+    },
+    {
+     "name": "required",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "size",
+     "type": "'md' | 'lg'",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "labels",
+     "type": "{ placeholder?: string search?: string empty?: string required?: string }",
+     "required": false,
+     "description": "Words shown or read out."
+    },
+    {
+     "name": "id",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "fieldClassName",
      "type": "string",
      "required": false,
      "description": ""

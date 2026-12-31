@@ -1,0 +1,29 @@
+---
+title: "Tree select"
+description: "A choice among things that sit inside other things: departments, categories, branches of a family."
+---
+
+import PropsTable from '../../../../components/PropsTable.astro'
+import ReactDemo from '../../../../components/ReactDemo.astro'
+import TreeSelectDemo from '../../../../demos/en/tree-select.tsx'
+
+A choice among things that sit inside other things: departments, categories, branches of a family.
+
+<ReactDemo name="tree-select">
+  <TreeSelectDemo client:visible />
+</ReactDemo>
+
+## Guidelines
+
+- **When to use**: lists two or more levels deep. One level is a [Select](/en/components/select/) or a [Combobox](/en/components/combobox/); a Vietnamese address is an [Address select](/en/components/address-select/).
+- **Value**: `value` is always a list of `id`s, even for one choice. With `name`, a form sends one value per item.
+- **Several**: choosing a parent does not choose what is inside it. If yours should, work it out in `onValueChange`.
+- **Searching**: `searchable` filters the tree, marks optional, and opens the way to each match.
+- **Keyboard**: as in [Tree](/en/components/tree/): ↑ ↓ move, → opens, ← closes, letters jump to an item.
+- **Plain HTML**: for two levels, a `<select>` with `<optgroup>`; for more, a Tree in the page itself.
+
+## React
+
+Install: `npx shadcn add @vui/tree-select`. See [React](/en/react/).
+
+<PropsTable name="tree-select" lang="en" />

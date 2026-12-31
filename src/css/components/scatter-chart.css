@@ -1,0 +1,19 @@
+/* @requires _chart */
+/* Scatter chart: a mark for each thing, its shape and colour from its series */
+.vui-scatter-target {
+  fill: transparent;
+}
+/* A thin edge in the page colour keeps marks apart where they overlap */
+.vui-scatter-point .vui-chart-symbol {
+  stroke: var(--vui-color-bg-canvas);
+  stroke-width: 0.75;
+}
+.vui-scatter-point:hover .vui-chart-symbol {
+  stroke: var(--vui-color-text-default);
+  stroke-width: 1.5;
+}
+@media (forced-colors: active) {
+  .vui-scatter-point:hover .vui-chart-symbol {
+    stroke: Highlight;
+  }
+}

@@ -23,6 +23,10 @@
   color: var(--vui-color-text-default);
   cursor: text;
 }
+/* The frame itself a button (Tree select) */
+button.vui-input-group:enabled {
+  cursor: pointer;
+}
 .vui-input-group[data-size='lg'] {
   min-block-size: var(--vui-size-control-lg);
   padding-inline: var(--vui-space-4);

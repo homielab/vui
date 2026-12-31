@@ -1,0 +1,29 @@
+---
+title: "Transfer list"
+description: "Moves things between two lists, such as the columns to print or the people who may see a file."
+---
+
+import PropsTable from '../../../../components/PropsTable.astro'
+import ReactDemo from '../../../../components/ReactDemo.astro'
+import TransferListDemo from '../../../../demos/en/transfer-list.tsx'
+
+Moves things between two lists, such as the columns to print or the people who may see a file.
+
+<ReactDemo name="transfer-list">
+  <TransferListDemo client:visible />
+</ReactDemo>
+
+## Guidelines
+
+- **When to use**: more than about ten items, when people need to see both what is in and what is out. For fewer, a few checkboxes do.
+- **The two titles**: name them after the task with `titles`, "Left out" and "Printed", rather than "Not chosen" and "Chosen".
+- **Order**: what was added last stands last; `value` keeps that order.
+- **Long lists**: add `searchable`; marks are optional.
+- **Accessibility**: the button pressed keeps focus and the number moved is read out. No dragging is needed.
+- **Narrow places**: the two lists stand one above the other.
+
+## React
+
+Install: `npx shadcn add @vui/transfer-list`. See [React](/en/react/).
+
+<PropsTable name="transfer-list" lang="en" />

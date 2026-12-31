@@ -2202,6 +2202,134 @@
       ]
     },
     {
+      "name": "tree-select",
+      "type": "registry:ui",
+      "title": "Tree select",
+      "description": "Chooses from things that sit inside other things, with an optional search.",
+      "files": [
+        {
+          "path": "registry/vui/ui/tree-select.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/locale",
+        "@vui/vi",
+        "@vui/vui-lib",
+        "@vui/icon",
+        "@vui/popover",
+        "@vui/search-input",
+        "@vui/tree"
+      ]
+    },
+    {
+      "name": "transfer-list",
+      "type": "registry:ui",
+      "title": "Transfer list",
+      "description": "Moves things between two lists.",
+      "files": [
+        {
+          "path": "registry/vui/ui/transfer-list.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/locale",
+        "@vui/vi",
+        "@vui/vui-lib",
+        "@vui/button",
+        "@vui/checkbox",
+        "@vui/search-input"
+      ]
+    },
+    {
+      "name": "mention-input",
+      "type": "registry:ui",
+      "title": "Mention input",
+      "description": "A text in which @ offers people to mention.",
+      "files": [
+        {
+          "path": "registry/vui/ui/mention-input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/locale",
+        "@vui/vi",
+        "@vui/vui-lib",
+        "@vui/textarea"
+      ]
+    },
+    {
+      "name": "event-calendar",
+      "type": "registry:ui",
+      "title": "Event calendar",
+      "description": "Events over a month or a week, with an optional lunar calendar.",
+      "files": [
+        {
+          "path": "registry/vui/ui/event-calendar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/locale",
+        "@vui/lunar",
+        "@vui/vui-lib",
+        "@vui/button",
+        "@vui/icon",
+        "@vui/popover",
+        "@vui/toggle-group"
+      ]
+    },
+    {
+      "name": "heatmap",
+      "type": "registry:ui",
+      "title": "Heatmap",
+      "description": "One quantity over two things at once, as a grid of cells.",
+      "files": [
+        {
+          "path": "registry/vui/ui/heatmap.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/chart",
+        "@vui/locale"
+      ]
+    },
+    {
+      "name": "scatter-chart",
+      "type": "registry:ui",
+      "title": "Scatter chart",
+      "description": "Two numbers for each thing, to see whether they go together.",
+      "files": [
+        {
+          "path": "registry/vui/ui/scatter-chart.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/chart",
+        "@vui/locale"
+      ]
+    },
+    {
+      "name": "radar-chart",
+      "type": "registry:ui",
+      "title": "Radar chart",
+      "description": "The shape of one to three things over several measures.",
+      "files": [
+        {
+          "path": "registry/vui/ui/radar-chart.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@vui/chart",
+        "@vui/locale"
+      ]
+    },
+    {
       "name": "sign-in",
       "type": "registry:block",
       "title": "Sign-in screen",

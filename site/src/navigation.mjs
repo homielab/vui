@@ -4,10 +4,10 @@
 // the work.
 const COMPONENT_GROUPS = [
   [['Cơ bản', 'Basics'], ['button', 'copy-button', 'icon', 'swap', 'tag', 'badge', 'card', 'hover-3d', 'stack', 'scroll-area', 'resizable', 'divider', 'avatar', 'kbd', 'text-rotate', 'mockup', 'theme-toggle']],
-  [['Form', 'Forms'], ['input', 'input-group', 'password-input', 'search-input', 'number-field', 'currency-input', 'id-input', 'textarea', 'select', 'combobox', 'tags-input', 'address-select', 'checkbox', 'radio-group', 'switch', 'slider', 'range-slider', 'color-picker', 'fieldset', 'join', 'toggle-group', 'otp', 'file-input', 'rating', 'calendar', 'date-picker', 'time-picker']],
+  [['Form', 'Forms'], ['input', 'input-group', 'password-input', 'search-input', 'number-field', 'currency-input', 'id-input', 'textarea', 'mention-input', 'select', 'combobox', 'tags-input', 'address-select', 'tree-select', 'transfer-list', 'checkbox', 'radio-group', 'switch', 'slider', 'range-slider', 'color-picker', 'fieldset', 'join', 'toggle-group', 'otp', 'file-input', 'rating', 'calendar', 'date-picker', 'time-picker']],
   [['Phản hồi', 'Feedback'], ['alert', 'toast', 'progress', 'radial-progress', 'meter', 'spinner', 'skeleton', 'status', 'indicator', 'countdown', 'empty-state']],
   [['Lớp phủ', 'Overlays'], ['dialog', 'drawer', 'popover', 'tooltip', 'dropdown-menu', 'context-menu', 'command', 'preview-card', 'lightbox', 'tour']],
-  [['Điều hướng và dữ liệu', 'Navigation and data'], ['navbar', 'megamenu', 'nav-menu', 'sidebar', 'menubar', 'toolbar', 'dock', 'fab', 'link', 'skip-link', 'tabs', 'accordion', 'collapsible', 'steps', 'breadcrumb', 'pagination', 'table', 'description-list', 'tree', 'stat', 'segment-bar', 'bar-chart', 'line-chart', 'donut-chart', 'sparkline', 'vietqr', 'qr-code', 'list', 'timeline', 'chat-bubble', 'carousel', 'diff', 'text-diff', 'hover-gallery']],
+  [['Điều hướng và dữ liệu', 'Navigation and data'], ['navbar', 'megamenu', 'nav-menu', 'sidebar', 'menubar', 'toolbar', 'dock', 'fab', 'link', 'skip-link', 'tabs', 'accordion', 'collapsible', 'steps', 'breadcrumb', 'pagination', 'table', 'description-list', 'tree', 'stat', 'segment-bar', 'bar-chart', 'line-chart', 'donut-chart', 'scatter-chart', 'radar-chart', 'heatmap', 'sparkline', 'vietqr', 'qr-code', 'list', 'event-calendar', 'timeline', 'chat-bubble', 'carousel', 'diff', 'text-diff', 'hover-gallery']],
   [['Bản sắc', 'Signature'], ['seal', 'merit-card', 'lich-bloc', 'li-xi', 'cau-doi', 'lotus', 'zodiac', 'hoa-giap', 'vn-icon', 'aura', 'motif', 'mask', 'vn-flag']]
 ]
 
@@ -210,6 +210,13 @@ export const RELATED = {
   tour: ['popover', 'dialog', 'tooltip'],
   lightbox: ['carousel', 'hover-gallery', 'dialog'],
   sidebar: ['nav-menu', 'navbar', 'drawer'],
+  'tree-select': ['tree', 'combobox', 'address-select'],
+  'transfer-list': ['checkbox', 'combobox', 'list'],
+  'mention-input': ['textarea', 'combobox', 'chat-bubble'],
+  'event-calendar': ['calendar', 'timeline', 'lich-bloc'],
+  heatmap: ['bar-chart', 'table', 'event-calendar'],
+  'scatter-chart': ['line-chart', 'bar-chart', 'heatmap'],
+  'radar-chart': ['bar-chart', 'stat', 'rating'],
   'vn-flag': ['select', 'id-input', 'seal']
 }
 

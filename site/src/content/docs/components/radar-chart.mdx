@@ -1,0 +1,27 @@
+---
+title: "Radar chart"
+description: "Hình dáng của một tới ba đối tượng trên nhiều tiêu chí có cùng thang điểm."
+---
+
+import PropsTable from '../../../components/PropsTable.astro'
+import ReactDemo from '../../../components/ReactDemo.astro'
+import RadarChartDemo from '../../../demos/radar-chart.tsx'
+
+Hình dáng của một tới ba đối tượng trên nhiều tiêu chí có cùng thang điểm.
+
+<ReactDemo name="radar-chart">
+  <RadarChartDemo client:visible />
+</ReactDemo>
+
+## Hướng dẫn
+
+- **Khi nào dùng**: nhìn nhanh mạnh gì, yếu gì. Cần so chính xác thì dùng [Bar chart](/components/bar-chart/), vì mắt khó đo độ dài trên các trục toả tròn.
+- **Cùng một thang**: mọi tiêu chí phải cùng thang điểm. Đặt `max` là điểm tối đa, ví dụ 10.
+- **Số tiêu chí**: ba tới tám. Tối đa ba đối tượng; nhiều hơn thì các hình che nhau.
+- **Thứ tự tiêu chí** làm đổi hình dáng, nên giữ cố định khi so nhiều biểu đồ.
+
+## React
+
+Cài: `npx shadcn add @vui/radar-chart`. Xem [React](/react/).
+
+<PropsTable name="radar-chart" />

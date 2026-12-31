@@ -1,0 +1,61 @@
+/* @requires _field button checkbox search-input */
+/* Transfer list: two boxes of checkboxes with "add" and "remove" between them; one above the other
+     where there is no room. */
+.vui-transfer {
+  display: grid;
+  gap: var(--vui-space-2);
+  /* Its own width decides the layout, so its content cannot give it one */
+  container-type: inline-size;
+  inline-size: 100%;
+}
+.vui-transfer-panes {
+  display: grid;
+  gap: var(--vui-space-3);
+}
+.vui-transfer-pane {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vui-space-2);
+  box-sizing: border-box;
+  min-inline-size: 0;
+  block-size: 16rem;
+  padding: var(--vui-space-3);
+  border: 1px solid var(--vui-color-border-strong);
+  border-radius: var(--vui-radius-md);
+  background: var(--vui-color-bg-raised);
+  --vui-focus-gap: var(--vui-color-bg-raised);
+}
+.vui-transfer-title {
+  font-weight: var(--vui-font-weight-semibold);
+}
+.vui-transfer-count {
+  font-weight: var(--vui-font-weight-regular);
+  color: var(--vui-color-text-muted);
+}
+.vui-transfer-items {
+  flex: 1;
+  min-block-size: 0;
+  margin: 0;
+  padding: 4px;
+  overflow-y: auto;
+  list-style: none;
+}
+.vui-transfer-empty {
+  margin: auto;
+  font-size: var(--vui-font-size-small);
+  color: var(--vui-color-text-muted);
+}
+.vui-transfer-moves {
+  display: flex;
+  justify-content: center;
+  gap: var(--vui-space-2);
+}
+@container (min-width: 32rem) {
+  .vui-transfer-panes {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+  }
+  .vui-transfer-moves {
+    flex-direction: column;
+  }
+}

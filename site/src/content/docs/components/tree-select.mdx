@@ -1,0 +1,29 @@
+---
+title: "Tree select"
+description: "Chọn trong những thứ nằm lồng nhau, như phòng ban, danh mục hay chi họ."
+---
+
+import PropsTable from '../../../components/PropsTable.astro'
+import ReactDemo from '../../../components/ReactDemo.astro'
+import TreeSelectDemo from '../../../demos/tree-select.tsx'
+
+Chọn trong những thứ nằm lồng nhau, như phòng ban, danh mục hay chi họ.
+
+<ReactDemo name="tree-select">
+  <TreeSelectDemo client:visible />
+</ReactDemo>
+
+## Hướng dẫn
+
+- **Khi nào dùng**: danh sách có từ hai tầng trở lên. Một tầng thì dùng [Select](/components/select/) hoặc [Combobox](/components/combobox/); địa chỉ Việt Nam thì dùng [Address select](/components/address-select/).
+- **Giá trị**: `value` luôn là một mảng `id`, kể cả khi chỉ chọn một. Có `name` thì form gửi mỗi mục một giá trị.
+- **Chọn nhiều**: chọn mục cha không tự chọn các mục con. Cần vậy thì tự tính trong `onValueChange`.
+- **Tìm**: `searchable` lọc cây, không cần gõ dấu, và mở sẵn đường tới mục khớp.
+- **Bàn phím**: như [Tree](/components/tree/): ↑ ↓ đi, → mở, ← đóng, gõ chữ để nhảy tới mục.
+- **HTML thuần**: hai tầng thì dùng `<select>` có `<optgroup>`; sâu hơn thì đặt thẳng Tree trong trang.
+
+## React
+
+Cài: `npx shadcn add @vui/tree-select`. Xem [React](/react/).
+
+<PropsTable name="tree-select" />

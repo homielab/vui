@@ -1,0 +1,27 @@
+---
+title: "Radar chart"
+description: "The shape of one to three things over several measures that share one scale."
+---
+
+import PropsTable from '../../../../components/PropsTable.astro'
+import ReactDemo from '../../../../components/ReactDemo.astro'
+import RadarChartDemo from '../../../../demos/en/radar-chart.tsx'
+
+The shape of one to three things over several measures that share one scale.
+
+<ReactDemo name="radar-chart">
+  <RadarChartDemo client:visible />
+</ReactDemo>
+
+## Guidelines
+
+- **When to use**: a quick look at strengths and weaknesses. To compare exactly use a [Bar chart](/en/components/bar-chart/): lengths on axes that fan out are hard to judge.
+- **One scale**: every measure must be on the same scale. Set `max` to the top mark, such as 10.
+- **How many**: three to eight measures, and three things at most; more shapes cover each other.
+- **The order of the measures** changes the shape: keep it the same across charts you compare.
+
+## React
+
+Install: `npx shadcn add @vui/radar-chart`. See [React](/en/react/).
+
+<PropsTable name="radar-chart" lang="en" />

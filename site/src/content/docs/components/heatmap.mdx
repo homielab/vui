@@ -1,0 +1,27 @@
+---
+title: "Heatmap"
+description: "Một đại lượng theo hai chiều, như lượt khám theo thứ và giờ: ô càng đậm càng nhiều."
+---
+
+import PropsTable from '../../../components/PropsTable.astro'
+import ReactDemo from '../../../components/ReactDemo.astro'
+import HeatmapDemo from '../../../demos/heatmap.tsx'
+
+Một đại lượng theo hai chiều, như lượt khám theo thứ và giờ: ô càng đậm càng nhiều.
+
+<ReactDemo name="heatmap">
+  <HeatmapDemo client:visible />
+</ReactDemo>
+
+## Hướng dẫn
+
+- **Khi nào dùng**: tìm chỗ dày và chỗ thưa trong một lưới. So sánh từng con số thì dùng [Bar chart](/components/bar-chart/) hoặc [Table](/components/table/).
+- **Số trong ô**: hiện khi mọi số đều vừa ô; nên để vậy vì khó đọc giá trị chỉ bằng màu.
+- **Năm bậc màu**: chia đều từ số nhỏ nhất tới lớn nhất. Một số lớn bất thường sẽ làm các ô khác nhạt đi.
+- **Không có số liệu**: truyền `null`; ô để trống, viền đứt, khác với số 0.
+
+## React
+
+Cài: `npx shadcn add @vui/heatmap`. Xem [React](/react/).
+
+<PropsTable name="heatmap" />

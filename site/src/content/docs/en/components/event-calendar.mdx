@@ -1,0 +1,31 @@
+---
+title: "Event calendar"
+description: "Events over a month or a week, with the lunar date and public holidays when you want them."
+---
+
+import PropsTable from '../../../../components/PropsTable.astro'
+import ReactDemo from '../../../../components/ReactDemo.astro'
+import EventCalendarDemo from '../../../../demos/en/event-calendar.tsx'
+
+Events over a month or a week, with the lunar date and public holidays when you want them.
+
+<ReactDemo name="event-calendar">
+  <EventCalendarDemo client:visible />
+</ReactDemo>
+
+## Guidelines
+
+- **When to use**: seeing and opening many things by day. To choose a date only, use [Calendar](/en/components/calendar/) or [Date picker](/en/components/date-picker/).
+- **Events**: `start` and `end` are `Date`s. With `allDay` the day of `end` counts too; without `end` an event lasts an hour.
+- **Lunar dates**: `lunar` adds the lunar day and the holidays of Vietnam; the 1st and the 15th stand out.
+- **Pressing**: pass `onEventClick` to open the details and `onDayClick` to add something on a day. Without them the calendar is only read.
+- **A busy day**: two events and a button, "3 more", that opens the whole day. In a week, events at the same time stand side by side.
+- **Colour**: `tone` only repeats. The title has to say it all, because not everyone tells colours apart.
+- **Narrow places**: the month becomes a list of the days with something on; the week scrolls sideways.
+- **Not included**: dragging to move an event, and repeats. For repeats, put each occurrence in `events`.
+
+## React
+
+Install: `npx shadcn add @vui/event-calendar`. See [React](/en/react/).
+
+<PropsTable name="event-calendar" lang="en" />

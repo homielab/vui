@@ -1,0 +1,299 @@
+/* @requires button toggle-group popover icon */
+/* Event calendar: a month as a table of days, or a week as columns of hours. Events are chips with a
+     bar of their tone at the start; the time and the title say what it is, the tone only repeats it.
+     <section class="vui-events"><div class="vui-events-bar">…</div>
+       <table class="vui-events-month"><thead>…</thead><tbody><tr>
+         <td><span class="vui-events-day"><span class="vui-events-number">17</span><span class="vui-events-lunar">1/1</span></span>
+           <ul><li><span class="vui-event" data-tone="highlight"><time datetime="…">08:00</time> <span class="vui-event-title">Họp họ</span></span></li></ul></td>…
+     data-outside: a day of another month. data-empty: nothing on it, left out where the month is a list. */
+.vui-events {
+  --vui-focus-gap: var(--vui-color-bg-raised);
+  container-type: inline-size;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+.vui-events-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--vui-space-2);
+  margin-block-end: var(--vui-space-3);
+}
+.vui-events-steps {
+  display: flex;
+}
+.vui-events-steps > .vui-btn > span:dir(rtl) {
+  scale: -1 1;
+}
+.vui-events-title {
+  flex: 1 1 10rem;
+  font-size: var(--vui-font-size-heading);
+  font-weight: var(--vui-font-weight-semibold);
+}
+.vui-events-title::first-letter {
+  text-transform: uppercase;
+}
+.vui-events-month {
+  display: table;
+  table-layout: fixed;
+  inline-size: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  background: var(--vui-color-bg-raised);
+}
+.vui-events-month th {
+  padding: var(--vui-space-1) var(--vui-space-2);
+  border: 1px solid var(--vui-color-border-default);
+  background: var(--vui-color-bg-fill);
+  font-size: var(--vui-font-size-small);
+  font-weight: var(--vui-font-weight-semibold);
+  text-align: start;
+}
+.vui-events-month td {
+  block-size: 7rem;
+  padding: var(--vui-space-1);
+  border: 1px solid var(--vui-color-border-default);
+  vertical-align: top;
+}
+.vui-events-month td[data-outside] {
+  background: var(--vui-color-bg-fill);
+}
+.vui-events ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vui-events li {
+  margin: 0;
+}
+.vui-events-day {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--vui-space-1);
+  min-block-size: 24px;
+  padding: 0 var(--vui-space-1);
+  border: 0;
+  border-radius: var(--vui-radius-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--vui-font-size-small);
+  font-variant-numeric: tabular-nums;
+}
+.vui-events-day > [aria-hidden] {
+  display: contents;
+}
+button.vui-events-day {
+  cursor: pointer;
+}
+button.vui-events-day:hover {
+  background: var(--vui-color-bg-fill);
+}
+.vui-events-number {
+  font-weight: var(--vui-font-weight-semibold);
+}
+/* Today: the frame of a seal, as in Calendar */
+.vui-events-day[aria-current] .vui-events-number {
+  padding-inline: 4px;
+  border-radius: var(--vui-radius-seal);
+  outline: 2px solid var(--vui-color-primary-default);
+  color: var(--vui-color-primary-default);
+}
+.vui-events-lunar {
+  margin-inline-start: 2px;
+  font-size: var(--vui-font-size-label);
+  color: var(--vui-color-text-muted);
+}
+.vui-events-lunar[data-marked] {
+  font-weight: var(--vui-font-weight-semibold);
+  color: var(--vui-color-primary-default);
+}
+.vui-events-holiday {
+  display: block;
+  padding-inline: var(--vui-space-1);
+  overflow: hidden;
+  color: var(--vui-color-primary-default);
+  font-size: var(--vui-font-size-small);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vui-event {
+  --vui-event-color: var(--vui-color-border-strong);
+  box-sizing: border-box;
+  display: block;
+  inline-size: 100%;
+  min-block-size: 24px;
+  padding: 2px var(--vui-space-1);
+  border: 0;
+  border-inline-start: 3px solid var(--vui-event-color);
+  border-radius: var(--vui-radius-xs);
+  background: var(--vui-event-soft, var(--vui-color-bg-fill));
+  color: var(--vui-color-text-default);
+  font: inherit;
+  font-size: var(--vui-font-size-small);
+  line-height: 1.5;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.vui-event:where([data-tone='primary']) {
+  --vui-event-color: var(--vui-color-primary-default);
+  --vui-event-soft: var(--vui-color-primary-soft);
+}
+.vui-event:where([data-tone='accent']) {
+  --vui-event-color: var(--vui-color-accent-default);
+  --vui-event-soft: var(--vui-color-accent-soft);
+}
+.vui-event:where([data-tone='success']) {
+  --vui-event-color: var(--vui-color-success-default);
+  --vui-event-soft: var(--vui-color-success-soft);
+}
+.vui-event:where([data-tone='info']) {
+  --vui-event-color: var(--vui-color-info-default);
+  --vui-event-soft: var(--vui-color-info-soft);
+}
+.vui-event:where([data-tone='highlight']) {
+  --vui-event-color: var(--vui-color-highlight-default);
+  --vui-event-soft: var(--vui-color-highlight-soft);
+}
+.vui-event:where([data-tone='danger']) {
+  --vui-event-color: var(--vui-color-danger-default);
+  --vui-event-soft: var(--vui-color-danger-soft);
+}
+.vui-event > time {
+  font-variant-numeric: tabular-nums;
+}
+.vui-event-title {
+  font-weight: var(--vui-font-weight-medium);
+}
+button.vui-event {
+  cursor: pointer;
+}
+button.vui-event:hover {
+  box-shadow: inset 0 0 0 1px var(--vui-event-color);
+}
+.vui-events-more {
+  min-block-size: 24px;
+  padding: 0 var(--vui-space-1);
+  border: 0;
+  border-radius: var(--vui-radius-xs);
+  background: none;
+  color: var(--vui-color-text-default);
+  font: inherit;
+  font-size: var(--vui-font-size-small);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.vui-events-all {
+  display: grid;
+  gap: var(--vui-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vui-event:focus-visible,
+:is(button.vui-events-day, .vui-events-more):focus-visible {
+  outline: 2px solid var(--vui-color-focus);
+  outline-offset: 1px;
+}
+.vui-events-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--vui-color-border-default);
+  background: var(--vui-color-bg-raised);
+}
+.vui-events-scroll:focus-visible {
+  outline: 2px solid var(--vui-color-focus);
+  outline-offset: 2px;
+}
+/* The rows (head, whole days, hours) line up across the seven days */
+.vui-events-week {
+  display: grid;
+  grid-template-columns: auto repeat(7, minmax(7rem, 1fr));
+  grid-template-rows: auto auto calc(var(--vui-events-hours) * 3rem);
+  min-inline-size: max-content;
+}
+.vui-events-week > section {
+  display: grid;
+  grid-row: 1 / -1;
+  grid-template-rows: subgrid;
+  min-inline-size: 0;
+  border-inline-start: 1px solid var(--vui-color-border-default);
+}
+.vui-events-week header {
+  padding: var(--vui-space-1);
+  background: var(--vui-color-bg-fill);
+}
+.vui-events-weekday {
+  padding-inline: var(--vui-space-1);
+  font-size: var(--vui-font-size-small);
+  color: var(--vui-color-text-muted);
+}
+.vui-events .vui-events-long {
+  align-content: start;
+  padding: 2px;
+  border-block-end: 1px solid var(--vui-color-border-strong);
+}
+.vui-events-times {
+  grid-row: 3;
+  display: grid;
+  padding-inline: var(--vui-space-2);
+  font-size: var(--vui-font-size-label);
+  font-variant-numeric: tabular-nums;
+  color: var(--vui-color-text-muted);
+}
+.vui-events .vui-events-hours {
+  position: relative;
+  display: block;
+  background: repeating-linear-gradient(
+    var(--vui-color-border-default) 0 1px,
+    transparent 1px 3rem
+  );
+}
+.vui-events-hours .vui-event {
+  position: absolute;
+  inset-block-start: calc(var(--vui-event-from) * 3rem + 1px);
+  inset-inline-start: calc(
+    100% / var(--vui-event-lanes) * var(--vui-event-lane)
+  );
+  inline-size: calc(100% / var(--vui-event-lanes) - 2px);
+  min-block-size: 0;
+  block-size: calc(var(--vui-event-for) * 3rem - 2px);
+  line-height: 1.35;
+  white-space: normal;
+}
+/* Little room: the month becomes a list of the days that have something */
+@container (max-width: 40rem) {
+  .vui-events-month,
+  .vui-events-month tbody {
+    display: block;
+  }
+  .vui-events-month thead,
+  .vui-events-month td:is([data-empty], [data-outside]) {
+    display: none;
+  }
+  .vui-events-month tr {
+    display: contents;
+  }
+  .vui-events-month td {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    gap: 0 var(--vui-space-2);
+    block-size: auto;
+    padding: var(--vui-space-2);
+  }
+  .vui-events-month td > :is(ul, .vui-events-holiday) {
+    grid-column: 2;
+  }
+}
+@media (forced-colors: active) {
+  .vui-event {
+    border: 1px solid CanvasText;
+  }
+  .vui-events-day[aria-current] .vui-events-number {
+    outline-color: Highlight;
+  }
+}

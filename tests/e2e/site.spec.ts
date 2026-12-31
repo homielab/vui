@@ -8,7 +8,7 @@ import { expect, test } from '@playwright/test'
 const unfoldCode = (page: import('@playwright/test').Page) =>
   page.evaluate(() => document.querySelectorAll('.vui-preview-code[data-folded]').forEach((el) => el.removeAttribute('data-folded')))
 
-const PAGES = ['/', '/colors/', '/chart-colors/', '/components/button/', '/components/input/', '/components/icon/', '/en/components/icon/', '/components/vn-icon/', '/en/components/vn-icon/', '/components/input-group/', '/components/description-list/', '/components/meter/', '/components/qr-code/', '/ai-skill/', '/forms/', '/motifs/', '/editor-themes/', '/customize/', '/en/']
+const PAGES = ['/', '/colors/', '/chart-colors/', '/components/button/', '/components/input/', '/components/icon/', '/en/components/icon/', '/components/vn-icon/', '/en/components/vn-icon/', '/components/input-group/', '/components/description-list/', '/components/meter/', '/components/qr-code/', '/components/heatmap/', '/components/scatter-chart/', '/components/radar-chart/', '/components/event-calendar/', '/ai-skill/', '/forms/', '/motifs/', '/editor-themes/', '/customize/', '/en/']
 
 for (const theme of ['light', 'dark'] as const) {
   test.describe(`${theme} theme`, () => {
@@ -194,7 +194,7 @@ for (const width of [360, 390]) {
 
 // Basic finish checks, on every page, at phone and desktop widths.
 const ALL_PAGES = ['/', '/getting-started/', '/showcase/', '/en/showcase/', '/changelog/', '/en/changelog/', '/examples/', '/en/examples/', '/frameworks/', '/en/frameworks/', '/principles/', '/colors/', '/chart-colors/', '/typography/', '/vietnam-ui-sans/', '/en/vietnam-ui-sans/', '/tokens/', '/themes/', '/en/themes/', '/theming/', '/customize/', '/motifs/',
-  '/components/button/', '/components/card/', '/components/input/', '/components/input-group/', '/components/description-list/', '/components/lightbox/', '/components/toolbar/', '/tailwind/', '/react/', '/admin/', '/en/admin/', '/editor-themes/', '/wallpapers/', '/en/wallpapers/', '/ai-skill/', '/forms/', '/en/forms/', '/blocks/', '/app-screens/', '/landing/', '/commerce/', '/lunar-blocks/', '/native/', '/en/', '/en/colors/', '/en/blocks/', '/en/app-screens/', '/en/landing/', '/en/commerce/', '/en/lunar-blocks/', '/en/native/',
+  '/components/button/', '/components/card/', '/components/input/', '/components/input-group/', '/components/description-list/', '/components/lightbox/', '/components/toolbar/', '/components/event-calendar/', '/components/heatmap/', '/components/scatter-chart/', '/components/radar-chart/', '/components/transfer-list/', '/components/tree-select/', '/tailwind/', '/react/', '/admin/', '/en/admin/', '/editor-themes/', '/wallpapers/', '/en/wallpapers/', '/ai-skill/', '/forms/', '/en/forms/', '/blocks/', '/app-screens/', '/landing/', '/commerce/', '/lunar-blocks/', '/native/', '/en/', '/en/colors/', '/en/blocks/', '/en/app-screens/', '/en/landing/', '/en/commerce/', '/en/lunar-blocks/', '/en/native/',
   '/tools/lunar-converter/', '/tools/money-to-words/', '/tools/vietqr/', '/tools/can-chi/', '/en/tools/lunar-converter/', '/en/tools/money-to-words/', '/en/tools/vietqr/', '/en/tools/can-chi/', '/tools/tet-countdown/', '/tools/tet-card/', '/tools/remove-marks/', '/tools/old-provinces/', '/tools/cccd/', '/en/tools/tet-countdown/', '/en/tools/tet-card/', '/en/tools/remove-marks/', '/en/tools/old-provinces/', '/en/tools/cccd/', '/tools/lich-am-2027/', '/en/tools/lich-am-2027/']
 
 for (const width of [360, 1280]) {
@@ -403,6 +403,30 @@ const DEMOS: [string, (page: import('@playwright/test').Page) => Promise<void>][
     await page.keyboard.press('ArrowRight')
     await expect(page.getByRole('dialog').getByRole('img', { name: 'Hoa sen hồng' })).toBeVisible()
   }],
+  ['/components/tree-select/', async (page) => {
+    const demo = page.locator('.vui-react-demo')
+    await demo.getByRole('button', { name: /Khoa khám/ }).click()
+    await page.getByRole('treeitem', { name: 'Hô hấp' }).click()
+    await expect(demo.getByRole('button', { name: /Khoa khám.*Hô hấp/ })).toBeVisible()
+    await demo.getByRole('button', { name: /Nhận tin từ/ }).click()
+    await page.getByRole('searchbox').fill('chinh hinh')
+    await expect(page.getByRole('treeitem', { name: 'Chấn thương chỉnh hình' })).toBeVisible()
+  }],
+  ['/components/transfer-list/', async (page) => {
+    const demo = page.locator('.vui-react-demo')
+    await demo.getByRole('checkbox', { name: 'Ngày sinh' }).check()
+    await demo.getByRole('button', { name: 'Thêm' }).click()
+    await expect(demo.getByRole('group', { name: /Sẽ in/ }).getByRole('checkbox', { name: 'Ngày sinh' })).toBeVisible()
+  }],
+  ['/components/mention-input/', async (page) => {
+    await page.locator('.vui-react-demo textarea').pressSequentially('Nhờ @duc')
+    await expect(page.getByRole('listbox', { name: 'Người có thể nhắc' }).getByRole('option')).toHaveCount(2)
+  }],
+  ['/components/event-calendar/', async (page) => {
+    const demo = page.locator('.vui-react-demo')
+    await demo.getByRole('button', { name: 'Tuần' }).click()
+    await expect(demo.getByRole('region', { name: /14 tháng 2/ })).toBeVisible()
+  }],
   ['/components/tour/', async (page) => {
     await page.locator('.vui-react-demo').getByRole('button', { name: 'Xem hướng dẫn' }).click()
     await page.getByRole('button', { name: 'Tiếp' }).click()
@@ -431,6 +455,18 @@ for (const theme of ['light', 'dark'] as const) {
     })
   }
 }
+
+test('scatter chart: each mark is drawn where its number is', async ({ page }) => {
+  await page.goto('/components/scatter-chart/')
+  const off = await page.locator('.vui-react-demo .vui-scatter-point').evaluateAll((points) =>
+    points.map((point) => {
+      const [target, mark] = ['.vui-scatter-target', '.vui-chart-symbol'].map((part) => point.querySelector(part)!.getBoundingClientRect())
+      return Math.hypot(target.x + target.width / 2 - mark.x - mark.width / 2, target.y + target.height / 2 - mark.y - mark.height / 2)
+    })
+  )
+  expect(off.length).toBe(10)
+  expect(Math.max(...off)).toBeLessThan(1.5)
+})
 
 // Long content: the buttons at the bottom stay in view, and never cover the field in use
 for (const [side, height] of [['end', 700], ['bottom', 700], ['end', 340]] as const) {
