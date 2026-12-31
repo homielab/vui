@@ -1,28 +1,88 @@
 ---
-title: "Skill cho AI"
-description: "Skill giúp trợ lý AI thiết kế và viết giao diện đúng Vietnam UI."
+title: "Dùng với AI agent"
+description: "MCP server, lệnh trong terminal, skill và DESIGN.md để AI agent dựng giao diện Vietnam UI mà không phải đoán."
 ---
 
-Skill này hướng dẫn trợ lý AI (Claude Code, Codex, Cursor…) viết giao diện đúng Vietnam UI: dùng token thay mã màu, đúng markup, đủ tương phản, chữ Việt không mất dấu.
+AI agent (Claude Code, Codex, Cursor, Copilot…) viết đúng Vietnam UI khi đọc được tài liệu của đúng phiên bản bạn đang dùng và tự kiểm lại mã. Mọi thứ ở đây chạy không cần mạng, ngay từ gói `@homielab/vui`.
 
-## Cách nhanh nhất
+## Cài cho dự án
 
-Chép prompt ở đầu trang, dán cho agent đang mở dự án của bạn. Agent sẽ đọc [`/skill.md`](/skill.md) và làm theo. Mỗi trang component cũng có prompt riêng.
+```sh
+npx @homielab/vui init
+```
 
-## Cài skill
+Lệnh này thêm MCP server cho những agent tìm thấy trong dự án và một đoạn ngắn vào `AGENTS.md`. Nội dung sẵn có trong các file đó được giữ nguyên. Muốn tự chọn agent thì thêm `--client claude,cursor,vscode,codex,gemini,opencode`; `--dry-run` chỉ báo sẽ đổi gì.
 
-- **Claude Code**: chép thư mục `skills/vui/` vào `.claude/skills/vui/` của dự án (hoặc `~/.claude/skills/vui/` cho mọi dự án).
-- **Claude (ứng dụng)**: tải tệp `vui.skill` trong Releases rồi thêm vào Skills.
-- **Agent khác**: trỏ tới `skills/vui/SKILL.md`; dự án có thể nhắc tới nó trong `AGENTS.md`.
+Không dùng terminal? Chép ô prompt ở đầu trang này cho agent. Mỗi trang component cũng có prompt riêng.
 
-## Tài liệu cho mọi AI assistant
+## MCP server
 
-Tài liệu có sẵn dạng Markdown, bằng tiếng Anh, theo chuẩn [llmstxt.org](https://llmstxt.org):
+Muốn thêm bằng tay, ví dụ với Claude Code:
+
+```sh
+claude mcp add vui -- npx -y @homielab/vui mcp
+```
+
+Agent khác khai cùng lệnh đó trong phần cài đặt của nó:
+
+```json
+{ "mcpServers": { "vui": { "command": "npx", "args": ["-y", "@homielab/vui", "mcp"] } } }
+```
+
+| Công cụ | Việc làm |
+| --- | --- |
+| `list_components` | Component theo nhóm, mỗi cái dùng khi nào |
+| `search_docs` | Tìm component, hướng dẫn, màn hình mẫu bằng tiếng Việt hoặc tiếng Anh; hiểu cả tên ở thư viện khác (modal, sheet…) |
+| `get_docs` | Đọc cả trang: HTML, React, props |
+| `get_tokens` | Token kèm giá trị sáng và tối |
+| `find_icons` | Tìm icon theo tên hoặc nghĩa |
+| `check_code` | Tìm lỗi trong đoạn mã vừa viết |
+
+Server chỉ đọc tài liệu của chính nó: không dùng mạng, không mở file trong dự án của bạn.
+
+## Kiểm mã
+
+```sh
+npx @homielab/vui check src
+```
+
+Lệnh đọc HTML, JSX, Vue, Svelte, Astro và CSS, rồi báo:
+
+- **Lỗi**: class, token, biến thể, import không tồn tại, nút chỉ có icon mà không có tên. Thường kèm tên đúng: `outline` → `secondary`.
+- **Cảnh báo**: màu viết thẳng, vì màu đó không đổi theo theme.
+
+Có lỗi thì lệnh trả về thất bại nên dùng được trong CI; thêm `--strict` để cảnh báo cũng tính. Muốn bỏ qua một dòng, viết `vui-check-ignore` trong chú thích ở dòng đó hoặc ngay phía trên.
+
+## Tra cứu trong terminal
+
+```sh
+npx @homielab/vui list               # các component
+npx @homielab/vui search chọn ngày   # tìm
+npx @homielab/vui docs date-picker   # đọc
+npx @homielab/vui tokens danger
+npx @homielab/vui icons xoá
+```
+
+Thêm `--json` để `list`, `search`, `tokens`, `icons` và `check` trả về JSON.
+
+## Skill
+
+Skill dạy cả gu thiết kế chứ không chỉ tên gọi: mỗi màn hình một điểm nhấn, ý nghĩa từng màu, chữ tiếng Việt không mất dấu.
+
+- **Phần lớn agent**: `npx skills add homielab/vui`.
+- **Claude Code**: hoặc chép `skills/vui/` vào `.claude/skills/vui/` của dự án.
+- **Claude (ứng dụng)**: tải `vui.skill` ở [Releases](https://github.com/homielab/vui/releases) rồi thêm trong mục Skills.
+
+## DESIGN.md
+
+[`/design.md`](/design.md) gói phong cách vào một file theo định dạng [DESIGN.md](https://github.com/google-labs-code/design.md), cho các công cụ AI vẽ màn hình. Đặt vào thư mục gốc của dự án: `npx @homielab/vui design > DESIGN.md`.
+
+## Tài liệu dạng chữ thuần
 
 - [`/llms.txt`](/llms.txt): danh sách trang, mỗi trang một dòng tóm tắt.
 - [`/llms-full.txt`](/llms-full.txt): toàn bộ tài liệu trong một file.
-- Từng trang: thêm `.md` vào địa chỉ bản tiếng Anh, ví dụ [`/en/components/button.md`](/en/components/button.md).
+- Một trang: thêm `.md` vào địa chỉ bản tiếng Anh, ví dụ [`/en/components/button.md`](/en/components/button.md).
 
-## Ví dụ yêu cầu
+## Với MCP server của shadcn
 
-> Dùng skill vui, làm trang danh sách thành viên dòng họ có tìm kiếm, mỗi đời mở đầu bằng con triện.
+Registry `@vui` dùng được ngay: khai trong `components.json` như ở trang [React](/react/), agent sẽ tìm và cài được component.

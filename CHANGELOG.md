@@ -4,6 +4,12 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
+### Added
+
+- **An MCP server** in `@homielab/vui`, for Claude Code, Cursor, VS Code, Codex and others: `npx -y @homielab/vui mcp`. It finds components, reads their docs, looks up tokens and icons, and checks code, offline and at the version you have.
+- **The `vui` command**: `list`, `search`, `docs`, `tokens` and `icons` look things up in the terminal; `check` finds classes, tokens, variants and imports that do not exist, and raw colours; `init` sets up the coding agents of a project.
+- **`DESIGN.md`**, the look in one file for design agents: `/design.md`, or `npx @homielab/vui design`.
+
 ### Changed
 
 - The HTML starter project loads an exact version from the CDN, with an `integrity` hash for each file.

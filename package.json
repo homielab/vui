@@ -16,6 +16,7 @@
   "keywords": [
     "design-system",
     "design-tokens",
+    "mcp",
     "dtcg",
     "css",
     "tailwindcss",
@@ -27,7 +28,11 @@
   "sideEffects": [
     "*.css"
   ],
+  "bin": {
+    "vui": "cli/index.mjs"
+  },
   "files": [
+    "cli",
     "dist",
     "src/tokens",
     "scripts/prepare.mjs",
@@ -85,6 +90,7 @@
       "types": "./dist/lib/vn-address.d.ts",
       "default": "./dist/lib/vn-address.js"
     },
+    "./DESIGN.md": "./dist/DESIGN.md",
     "./package.json": "./package.json"
   },
   "scripts": {
@@ -98,8 +104,9 @@
     "build:skill": "node scripts/build-skill-tokens.mjs",
     "build:registry": "shadcn build registry/registry.json --output site/public/r",
     "build:props": "node scripts/build-props.mjs",
+    "build:ai": "bun scripts/build-ai.mjs",
     "sync:examples": "node scripts/sync-examples.mjs",
-    "build:all": "bun run build && bun run build:lotus && bun run build:icons && bun run build:icon-package && bun run build:react-package && bun run build:admin-package && bun run build:themes && bun run build:skill && bun run build:registry && bun run build:props",
+    "build:all": "bun run build && bun run build:lotus && bun run build:icons && bun run build:icon-package && bun run build:react-package && bun run build:admin-package && bun run build:themes && bun run build:skill && bun run build:registry && bun run build:props && bun run build:ai",
     "test": "node --test tests/unit/*.test.mjs && bun run test:ui",
     "test:ui": "bun test --parallel --preload ./tests/ui/setup.ts tests/ui",
     "typecheck": "tsc --noEmit -p registry && tsc --noEmit -p packages/admin",
@@ -110,6 +117,7 @@
     "test:e2e": "playwright test",
     "package:vscode": "bun run --cwd themes/vscode package",
     "package:skill": "node scripts/package-skill.mjs",
+    "prepack": "bun scripts/build-ai.mjs",
     "prepare": "node scripts/prepare.mjs",
     "site:deploy": "bun run --cwd site deploy"
   },

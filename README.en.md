@@ -66,6 +66,8 @@ Paste this into Claude Code, Codex, Cursor…
 Read https://vui.homielab.com/skill.md and follow it to apply Vietnam UI (style and components) to this project. Keep its features and content.
 ```
 
+Its docs, a code check and an MCP server come with the package; `npx @homielab/vui init` sets them up for the agents of a project. See [AI agents](https://vui.homielab.com/en/ai-skill/).
+
 ### Next steps
 
 | You need | See |

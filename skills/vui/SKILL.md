@@ -7,9 +7,21 @@ description: Design and build interfaces with Vietnam UI (vui), the HomieLab des
 
 Vietnam UI is a design system from Vietnamese nature, culture, architecture and symbols. Code name and slug: `vui`. Display name: **Vietnam UI**. Two themes from one set of tokens: **Men ngọc** (light, celadon) and **Sơn mài** (dark, black lacquer).
 
-Read this file before designing or writing UI with it. For exact token values read `references/tokens.md`; for component markup read `references/components.md`; for whole screens (sign in, account settings, a list, paying by bank transfer, a delivery address, an invoice) start from `references/blocks.md`; for an admin app, console or back office read `references/admin.md`; for the naming rules every component follows (classes, `data-*` variants, states, tones, focus, React props) read `references/conventions.md`.
+Read this file before designing or writing UI with it. For exact token values read `references/tokens.md`; for component markup read the pages of the components you need (below); for whole screens (sign in, account settings, a list, paying by bank transfer, a delivery address, an invoice) start from `references/blocks.md`; for an admin app, console or back office read `references/admin.md`; for the naming rules every component follows (classes, `data-*` variants, states, tones, focus, React props) read `references/conventions.md`.
 
-Need one component only? Its page has the markup, the React version and the props: `https://vui.homielab.com/en/components/<name>.md` (`button`, `date-picker`…). All pages: https://vui.homielab.com/llms.txt.
+## Look things up, do not guess
+
+The package carries its own docs, for the installed version and offline. Without the package in the project yet, the same commands work through `npx` or `bunx`:
+
+| Need | Command | MCP tool |
+| --- | --- | --- |
+| Which component fits | `npx @homielab/vui list`, `search date range` | `list_components`, `search_docs` |
+| Markup, React usage and props of one | `npx @homielab/vui docs button dialog` | `get_docs` |
+| A colour, space or radius | `npx @homielab/vui tokens danger` | `get_tokens` |
+| An icon | `npx @homielab/vui icons delete` | `find_icons` |
+| Is what I wrote right? | `npx @homielab/vui check src` | `check_code` |
+
+No shell and no MCP server? Read `https://vui.homielab.com/en/components/<name>.md`; all pages: https://vui.homielab.com/llms.txt. `references/components.md` has every component in one file: search in it, do not read it whole.
 
 ## Apply it to an existing project
 
@@ -42,7 +54,7 @@ Check what the project already has before adding anything.
   @import '@homielab/vui/tailwind.css';
   ```
 
-- React 19: the same components come two ways and render the same `vui-*` markup. See `references/components.md`. Keep the way the project already uses; otherwise take npm, unless the source has to be changed.
+- React 19: the same components come two ways and render the same `vui-*` markup. Keep the way the project already uses; otherwise take npm, unless the source has to be changed.
   - npm: `npm install @homielab/vui-react` at the version of `@homielab/vui`, then `import { Button } from '@homielab/vui-react'`. Where an example imports `@/components/ui/<name>`, use `@homielab/vui-react/<name>`; for `@/lib/locale` and `@/lib/vui`, `@homielab/vui-react/locale` and `/vui`; for the other `@/lib/<name>`, `@homielab/vui/<name>`.
   - Registry `@vui` (`npx shadcn add @vui/button`): copies the source into the project; ready-made screens come only this way. The project needs a `components.json` (`npx shadcn init` makes one) with the registry in it before the first `add`:
 
@@ -53,7 +65,7 @@ Check what the project already has before adding anything.
   Their built-in words are Vietnamese; for an English app wrap it in `<VuiProvider locale='en'>` (from `@homielab/vui-react`, or `@/lib/locale` with the registry).
 - Admin app: `npm install @homielab/vui-admin @homielab/vui-react @homielab/vui`, or copy the starter with `bunx degit homielab/vui/examples/admin my-app`; see `references/admin.md`.
 - Existing shadcn/ui app: import `@homielab/vui/tokens.css` and `@homielab/vui/shadcn.css` in `app/globals.css` in place of shadcn's `:root` / `.dark` colour blocks (keep `@theme inline`); `.dark` switches to Sơn mài and OS dark alone is ignored.
-- Components (88), by job; pick the plainest that fits:
+- Components, by job; pick the plainest that fits:
   - Basics: Button, Icon (more than 500 interface icons named as in Lucide, `SearchIcon`, `Trash2Icon` from `@vui/icon`, or from the package `@homielab/vui-icons` in an app without vui; use them instead of another icon set), Swap (one button, two faces, `aria-pressed`; the name never changes), Tag (words), Badge (counts/dots), Card, Hover3D (a card that tilts toward the pointer with a gold glint; flat on touch and reduced motion), Stack (things laid one over the next, first on top), ScrollArea (thin token scrollbars, focusable only when overflowing), Resizable (panes with a draggable and keyboard-movable handle), Divider, Avatar (initial of the *given* name, the last word), Kbd, TextRotate (cycles words, pauses on focus/hover or with a stop button), Mockup (a browser, window, phone or code frame around real content; the bar is `aria-hidden`), ThemeToggle (switches light and dark; bronze-drum variant included).
   - Forms: Input, NumberField (a number nudged by buttons or ↑ ↓; not for phone numbers or codes), CurrencyInput (an amount of đồng: `1.000.000 ₫` and the amount in words under it, read by screen readers; `docSoTienVND` from `vnd.ts`), PhoneInput / CccdInput (ID input: a phone number `0912 345 678` or `+84…`, a 12-digit CCCD in threes; grouped as typed, checked when left, read back under the field; `parsePhoneVN` / `parseCCCD` from `vn-id.ts`), Textarea, Select (native), Combobox (a long list you type to narrow; plain HTML is `<input list>` + `<datalist>`, React ignores Vietnamese marks), AddressSelect (two-level Vietnamese address: 34 provinces and 3,321 wards with official codes; searches without marks or by merged province names), Checkbox (saved with the form), RadioGroup (2 to 6 options), Switch (applies at once), Slider, Fieldset, Join (controls side by side as one block), ToggleGroup (segmented one choice as radios, or several with `aria-pressed`), OTP (one input drawn as boxes), File input (native, optional drop zone), Rating (radios as hoa thị; read-only `role="img"`), Calendar (month grid, optional lunar calendar; lunar dates only from `lunar.ts`), DatePicker (a typed `dd/mm/yyyy` date plus a Calendar in a popover, sends `yyyy-mm-dd`; plain HTML is `<input type="date" class="vui-input">`).
   - Feedback: Alert (stays), Toast (comes and goes, after an action), Progress (known amount), RadialProgress (a ring with the value inside, never turns), Spinner (under 2 s), Skeleton (known shape), Status (a state in words with a tile; not Badge), Indicator (fixes a Badge/Status/Tag on a corner or edge), Countdown (`role="timer"`, never `aria-live`), EmptyState.
@@ -123,7 +135,7 @@ Everything else stays quiet: plain surfaces, generous space, one primary action.
 
 ## 8. Before handing over
 
-1. No hex colours or primitive hues used for text, surfaces or states; grep for `#[0-9a-f]{3,8}` in what you wrote.
+1. `npx @homielab/vui check <files>` reports nothing: no wrong class, token, variant or import, no raw colours. No primitive hues for text, surfaces or states.
 2. Look at every screen in both themes (`data-theme="light"` and `"dark"`).
 3. One bold element and at most one filled primary button per screen.
 4. Vietnamese text with marks renders without clipping.

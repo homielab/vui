@@ -1,28 +1,88 @@
 ---
-title: "AI skill"
-description: "A skill that teaches AI assistants to build with Vietnam UI."
+title: "AI agents"
+description: "An MCP server, a command-line tool, a skill and DESIGN.md, so AI agents build with Vietnam UI without guessing."
 ---
 
-This skill teaches AI assistants (Claude Code, Codex, Cursor…) to build with Vietnam UI: tokens instead of hex values, correct markup, enough contrast, Vietnamese text with its marks intact.
+AI agents (Claude Code, Codex, Cursor, Copilot…) write correct Vietnam UI when they read the docs of the version you have and check their own code. Everything here works offline, from the `@homielab/vui` package.
 
-## The quickest way
+## Set up a project
 
-Copy the prompt at the top of this page into the agent that has your project open. It reads [`/skill.md`](/skill.md) and follows it. Each component page has its own prompt too.
+```sh
+npx @homielab/vui init
+```
 
-## Install the skill
+It adds the MCP server to the agents it finds in the project and a short block to `AGENTS.md`. What is already in those files stays. Choose agents yourself with `--client claude,cursor,vscode,codex,gemini,opencode`; `--dry-run` only says what would change.
 
-- **Claude Code**: copy `skills/vui/` to your project's `.claude/skills/vui/` (or `~/.claude/skills/vui/` for every project).
-- **Claude (app)**: download `vui.skill` from Releases and add it under Skills.
-- **Other agents**: point them at `skills/vui/SKILL.md`; a project can mention it in `AGENTS.md`.
+No terminal? Copy the prompt at the top of this page into your agent. Each component page has its own prompt too.
 
-## Docs for any AI assistant
+## MCP server
 
-The docs are also plain Markdown, in English, following [llmstxt.org](https://llmstxt.org):
+To add it by hand, for example in Claude Code:
+
+```sh
+claude mcp add vui -- npx -y @homielab/vui mcp
+```
+
+Other agents take the same command in their own settings:
+
+```json
+{ "mcpServers": { "vui": { "command": "npx", "args": ["-y", "@homielab/vui", "mcp"] } } }
+```
+
+| Tool | What it does |
+| --- | --- |
+| `list_components` | Components by group, with what each is for |
+| `search_docs` | Finds a component, guide or screen, in English or Vietnamese; knows other libraries' names (modal, sheet…) |
+| `get_docs` | Whole pages: markup, React usage, props |
+| `get_tokens` | Tokens with light and dark values |
+| `find_icons` | Icons by name or meaning |
+| `check_code` | Finds mistakes in the code just written |
+
+The server only reads its own docs: no network, no files of your project.
+
+## Check code
+
+```sh
+npx @homielab/vui check src
+```
+
+It reads HTML, JSX, Vue, Svelte, Astro and CSS, and reports:
+
+- **Errors**: classes, tokens, variants, imports that do not exist, and icon-only buttons without a name. Often with the right name: `outline` → `secondary`.
+- **Warnings**: raw colours, which do not follow the theme.
+
+Errors make the command fail, so it fits in CI; `--strict` fails on warnings too. To allow a line, put `vui-check-ignore` in a comment on it or just above.
+
+## Look things up in the terminal
+
+```sh
+npx @homielab/vui list                # components
+npx @homielab/vui search date range   # find one
+npx @homielab/vui docs date-picker    # read it
+npx @homielab/vui tokens danger
+npx @homielab/vui icons delete
+```
+
+`--json` gives `list`, `search`, `tokens`, `icons` and `check` as JSON.
+
+## Skill
+
+The skill teaches the taste, not only the names: one bold element per screen, the meaning of each colour, Vietnamese text with its marks intact.
+
+- **Most agents**: `npx skills add homielab/vui`.
+- **Claude Code**: or copy `skills/vui/` to `.claude/skills/vui/` in the project.
+- **Claude (app)**: download `vui.skill` from [Releases](https://github.com/homielab/vui/releases) and add it under Skills.
+
+## DESIGN.md
+
+[`/design.md`](/design.md) is the look in one file, in the [DESIGN.md](https://github.com/google-labs-code/design.md) format, for tools that draw screens. Put it in the root of a project: `npx @homielab/vui design > DESIGN.md`.
+
+## Docs as plain text
 
 - [`/llms.txt`](/llms.txt): the list of pages, with a one-line summary each.
 - [`/llms-full.txt`](/llms-full.txt): all the docs in one file.
 - One page: add `.md` to its address, such as [`/en/components/button.md`](/en/components/button.md).
 
-## Example request
+## With the shadcn MCP server
 
-> Use the vui skill to build a family member list with search, each generation opening with a seal.
+The `@vui` registry works there as it is: add it to `components.json` as on the [React](/en/react/) page, and the agent can search and install its components.

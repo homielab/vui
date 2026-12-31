@@ -14,6 +14,7 @@
 //   dist/components/<name>.css  one component and what it imports; sizes.json
 //   dist/patterns/*.svg, dist/icons/*.svg, dist/icons/ui/*.svg, dist/lotus.svg, dist/lotus-icon.svg
 //   dist/swift/, dist/android/, dist/tokens.js, dist/figma/  native apps and Figma (scripts/native-tokens.mjs)
+//   dist/DESIGN.md     the look in one file, for design agents (scripts/design-md.mjs)
 //   dist/lib/*.js, *.d.ts  the helpers that need no React (scripts/build-lib.mjs)
 //
 // Light and dark: <html data-theme="light|dark">; with no attribute, the system
@@ -29,6 +30,7 @@ import { transform } from 'lightningcss'
 import { compile as compileTailwind } from 'tailwindcss'
 
 import { lotusSvg } from '../src/lotus/lotus.mjs'
+import { designMd } from './design-md.mjs'
 import { nativeOutputs } from './native-tokens.mjs'
 import { buildLib, LIB_ENTRIES } from './build-lib.mjs'
 
@@ -485,6 +487,7 @@ await writeFile(
   JSON.stringify(themes.map(({ slug, info }) => ({ slug, ...info })), null, 2) + '\n'
 )
 
+await writeFile(path.join(dist, 'DESIGN.md'), designMd(tokensJson))
 buildLib(root, path.join(dist, 'lib'))
 
 console.log(

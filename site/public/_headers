@@ -19,6 +19,8 @@
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 /skill.md
   Content-Type: text/markdown; charset=utf-8
+/design.md
+  Content-Type: text/markdown; charset=utf-8
 /skill/*
   Content-Type: text/markdown; charset=utf-8
 /en/*.md

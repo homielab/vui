@@ -66,6 +66,8 @@ Dán prompt này cho Claude Code, Codex, Cursor…
 Đọc https://vui.homielab.com/skill.md và làm theo để áp dụng Vietnam UI (phong cách và component) cho dự án này. Giữ nguyên tính năng và nội dung.
 ```
 
+Gói có sẵn tài liệu, lệnh kiểm mã và MCP server cho agent; `npx @homielab/vui init` cài chúng vào dự án. Xem [Dùng với AI agent](https://vui.homielab.com/ai-skill/).
+
 ### Bước tiếp theo
 
 | Bạn cần | Xem |

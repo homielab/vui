@@ -29,7 +29,7 @@ export const pageMdUrl = (entry, site) => new URL(`/${entry.id}.md`, site).href
 export const skillUrl = (site) => new URL('/skill.md', site).href
 
 export function llmsTxt(entries, site) {
-  const lines = [`# ${TITLE}`, '', `> ${SUMMARY}`, '', `Building or restyling an interface with Vietnam UI? Read this first and follow it: ${skillUrl(site)}`, '', `Every link below is a page in Markdown. The whole documentation in one file (large): ${new URL('/llms-full.txt', site).href}`]
+  const lines = [`# ${TITLE}`, '', `> ${SUMMARY}`, '', `Building or restyling an interface with Vietnam UI? Read this first and follow it: ${skillUrl(site)}`, '', 'With a shell: `npx @homielab/vui docs <name>` reads one page offline and `npx @homielab/vui check <files>` finds wrong classes, tokens, variants and imports. As an MCP server: `npx -y @homielab/vui mcp`.', '', `The look in one file: ${new URL('/design.md', site).href}`, '', `Every link below is a page in Markdown. The whole documentation in one file (large): ${new URL('/llms-full.txt', site).href}`]
   for (const s of sections(entries)) {
     lines.push('', `## ${s.title}`, '')
     for (const p of s.pages) lines.push(`- [${p.data.title}](${pageMdUrl(p, site)})${p.data.description ? `: ${p.data.description}` : ''}`)

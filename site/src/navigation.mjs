@@ -89,7 +89,7 @@ export const NAV = [
       ['native', 'App native và Figma', 'Native apps and Figma'],
       ['editor-themes', 'VS Code, Zed và Terminal', 'VS Code, Zed and terminals'],
       ['wallpapers', 'Hình nền', 'Wallpapers'],
-      ['ai-skill', 'Skill cho AI', 'AI skill']
+      ['ai-skill', 'Dùng với AI agent', 'AI agents']
     ]
   }
 ]
