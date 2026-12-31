@@ -1,0 +1,193 @@
+{
+  "ui": {
+    "ours": {
+      "name": "Vietnam UI Sans",
+      "apart": {
+        "12": 2.26,
+        "13": 2.81,
+        "14": 3.4,
+        "16": 4.5
+      },
+      "touch": 0,
+      "touchBold": 0
+    },
+    "others": [
+      {
+        "name": "Inter",
+        "id": "inter",
+        "apart": {
+          "12": 1.53,
+          "13": 1.89,
+          "14": 2.21,
+          "16": 2.84
+        },
+        "touch": 0,
+        "touchBold": 8
+      },
+      {
+        "name": "Roboto",
+        "id": "roboto",
+        "apart": {
+          "12": 1.59,
+          "13": 1.89,
+          "14": 2.21,
+          "16": 2.97
+        },
+        "touch": 116,
+        "touchBold": 228
+      },
+      {
+        "name": "Be Vietnam Pro",
+        "id": "be-vietnam-pro",
+        "apart": {
+          "12": 2.41,
+          "13": 2.72,
+          "14": 3.21,
+          "16": 4.3
+        },
+        "touch": 0,
+        "touchBold": 13
+      },
+      {
+        "name": "Open Sans",
+        "id": "open-sans",
+        "apart": {
+          "12": 1.58,
+          "13": 1.86,
+          "14": 2.24,
+          "16": 2.99
+        },
+        "touch": 44,
+        "touchBold": 101
+      },
+      {
+        "name": "Montserrat",
+        "id": "montserrat",
+        "apart": {
+          "12": 1.31,
+          "13": 1.58,
+          "14": 1.87,
+          "16": 2.51
+        },
+        "touch": 35,
+        "touchBold": 70
+      }
+    ]
+  },
+  "code": {
+    "ours": {
+      "name": "Vietnam UI Mono",
+      "apart": {
+        "11": 2.33,
+        "12": 2.79,
+        "13": 3.63,
+        "14": 3.9
+      }
+    },
+    "others": [
+      {
+        "name": "JetBrains Mono",
+        "id": "jetbrains-mono",
+        "apart": {
+          "11": 1.67,
+          "12": 2.0,
+          "13": 2.46,
+          "14": 2.8
+        }
+      },
+      {
+        "name": "Roboto Mono",
+        "id": "roboto-mono",
+        "apart": {
+          "11": 1.59,
+          "12": 1.91,
+          "13": 2.16,
+          "14": 2.67
+        }
+      },
+      {
+        "name": "Source Code Pro",
+        "id": "source-code-pro",
+        "apart": {
+          "11": 1.55,
+          "12": 1.9,
+          "13": 2.36,
+          "14": 2.8
+        }
+      },
+      {
+        "name": "IBM Plex Mono",
+        "id": "ibm-plex-mono",
+        "apart": {
+          "11": 1.4,
+          "12": 1.66,
+          "13": 2.02,
+          "14": 2.4
+        }
+      }
+    ]
+  },
+  "read": {
+    "ours": {
+      "name": "Vietnam UI Serif",
+      "apart": {
+        "14": 3.88,
+        "16": 5.16,
+        "18": 6.5,
+        "20": 8.36
+      },
+      "touch": 0,
+      "touchBold": 0
+    },
+    "others": [
+      {
+        "name": "Literata",
+        "id": "literata",
+        "apart": {
+          "14": 3.17,
+          "16": 4.33,
+          "18": 5.32,
+          "20": 6.57
+        },
+        "touch": 7,
+        "touchBold": 14
+      },
+      {
+        "name": "Source Serif 4",
+        "id": "source-serif-4",
+        "apart": {
+          "14": 2.92,
+          "16": 3.75,
+          "18": 4.77,
+          "20": 5.53
+        },
+        "touch": 6,
+        "touchBold": 10
+      },
+      {
+        "name": "Noto Serif",
+        "id": "noto-serif",
+        "apart": {
+          "14": 2.71,
+          "16": 3.55,
+          "18": 4.47,
+          "20": 5.62
+        },
+        "touch": 11,
+        "touchBold": 21
+      },
+      {
+        "name": "Alegreya",
+        "id": "alegreya",
+        "apart": {
+          "14": 2.26,
+          "16": 2.98,
+          "18": 3.75,
+          "20": 4.76
+        },
+        "touch": 73,
+        "touchBold": 156
+      }
+    ]
+  }
+}

@@ -1,0 +1,136 @@
+---
+// An order as a shop would see it: small text, amounts in columns, a code to read over the phone.
+const isEn = Astro.currentLocale === 'en'
+const t = isEn
+  ? { points: [['Marks stand clear', 'No pair of Vietnamese letters touches, in any weight. Roboto has 116 such pairs in Regular and 228 in Bold.'], ['Amounts line up', 'With tabular-nums every figure and sign is equally wide.'], ['Codes read back right', 'The ss02 set draws I, l, 0, 6 and 9 apart.']] }
+  : { points: [['Dấu không chạm nhau', 'Không cặp chữ có dấu nào chạm nhau, ở mọi độ đậm. Roboto có 116 cặp ở Regular, 228 cặp ở Bold.'], ['Số tiền thẳng cột', 'Bật tabular-nums thì chữ số và dấu cộng trừ rộng bằng nhau.'], ['Đọc mã không nhầm', 'Bộ ss02 vẽ I, l, 0, 6 và 9 khác hẳn nhau.']] }
+const lines = [
+  ['Bình hoa men ngọc', '1 × 1.250.000', '1.250.000'],
+  ['Ấm trà vẽ tay, kèm sáu chén', '2 × 890.000', '1.780.000'],
+  ['Giảm cho khách quen', '', '−111.100']
+]
+---
+
+<div class='sans not-content'>
+  <div class='order' lang='vi'>
+    <div class='head'>
+      <p><strong>Đơn của Nguyễn Thị Ẩn</strong><br />Số 8 ngõ Yết Kiêu, phường Cửa Nam, Hà Nội</p>
+      <span class='vui-tag' data-tone='success'>Đã thanh toán</span>
+    </div>
+    <p class='code'><span>Mã đơn</span><b translate='no'>VIL-60981-lI0O</b></p>
+    <table>
+      <tbody>
+        {lines.map(([name, qty, sum]) => <tr><th scope='row'>{name}{qty && <small>{qty} ₫</small>}</th><td>{sum} ₫</td></tr>)}
+      </tbody>
+      <tfoot><tr><th scope='row'>Tổng cộng</th><td>2.918.900 ₫</td></tr></tfoot>
+    </table>
+    <div class='foot'>
+      <span class='vui-btn' data-variant='primary'>In phiếu giao</span>
+      <span class='vui-btn' data-variant='secondary'>Nhắn cho khách</span>
+    </div>
+  </div>
+  <dl>
+    {t.points.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}
+  </dl>
+</div>
+
+<style>
+  .sans {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(1.5rem, 5vw, 4.5rem);
+    align-items: center;
+    margin-block-start: 2rem;
+    color: var(--vui-color-text-default);
+  }
+  .order {
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--vui-color-border-default);
+    border-radius: var(--vui-mai-radius-lg);
+    background: var(--vui-color-bg-raised);
+    font-size: 0.9375rem;
+  }
+  .head {
+    display: flex;
+    gap: 1rem;
+    align-items: start;
+    justify-content: space-between;
+  }
+  .order p {
+    margin: 0;
+    line-height: 1.6;
+  }
+  .head strong {
+    font-size: 1.25rem;
+  }
+  .code {
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+    margin-block: 1rem 0.5rem !important;
+  }
+  .code span,
+  small {
+    color: var(--vui-color-text-muted);
+    font-size: var(--vui-font-size-small);
+  }
+  .code b {
+    font-size: 1.125rem;
+    font-weight: 600;
+    font-feature-settings: 'ss02';
+  }
+  table {
+    inline-size: 100%;
+    margin: 0;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  th {
+    font-weight: 400;
+    text-align: start;
+  }
+  small {
+    display: block;
+  }
+  td {
+    text-align: end;
+    white-space: nowrap;
+  }
+  th,
+  td {
+    padding: 0.625rem 0;
+    border-block-start: 1px solid var(--vui-color-border-default);
+    vertical-align: baseline;
+  }
+  tfoot :is(th, td) {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+    margin-block-start: 1rem;
+  }
+  .foot .vui-btn {
+    pointer-events: none;
+  }
+  dl {
+    display: grid;
+    gap: 1.5rem;
+    margin: 0;
+  }
+  dt {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+  dd {
+    margin: 0.25rem 0 0;
+    line-height: 1.6;
+  }
+  @media (max-width: 56rem) {
+    .sans {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

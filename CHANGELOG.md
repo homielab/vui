@@ -17,6 +17,7 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 - **`DESIGN.md`**, the look in one file for design agents: `/design.md`, or `npx @homielab/vui design`.
 - **Đầm Sen editor and terminal themes**: Đầm Sen Sớm Mai (light) and Đầm Sen Rạng Đông (dark), from the Đầm sen theme, for VS Code, Zed, Neovim, Helix, tmux and eight terminals. The GNOME Terminal script now adds four profiles.
 - `docGio` in `@homielab/vui/vi` reads a time as people write it: `docGio('8h30 tối')` is `'20:30'`.
+- **A page for the three Vietnam UI fonts** (Sans, Mono, Serif): type your name and compare them, pixel by pixel, with the font you use now; a film; what was measured and how to run it again.
 - A guide to forms: the browser's validation, server actions, React Hook Form and TanStack Form.
 
 ### Changed

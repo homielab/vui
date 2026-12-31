@@ -8,11 +8,24 @@
         "@astrojs/react": "7.1.11",
         "@astrojs/starlight": "0.43.4",
         "@fontsource/alegreya": "5.3.1",
+        "@fontsource/be-vietnam-pro": "^6.0.2",
         "@fontsource/great-vibes": "^5.3.1",
+        "@fontsource/ibm-plex-mono": "^6.0.2",
+        "@fontsource/inter": "^6.0.2",
         "@fontsource/jetbrains-mono": "^5.3.1",
+        "@fontsource/literata": "^6.0.3",
+        "@fontsource/montserrat": "^6.0.2",
+        "@fontsource/noto-serif": "^6.0.2",
         "@fontsource/nunito": "^5.3.1",
+        "@fontsource/open-sans": "^6.0.2",
         "@fontsource/oswald": "^5.3.1",
-        "@homielab/vietnam-ui-sans": "1.1.1",
+        "@fontsource/roboto": "^6.0.1",
+        "@fontsource/roboto-mono": "^6.0.1",
+        "@fontsource/source-code-pro": "^6.0.3",
+        "@fontsource/source-serif-4": "^6.0.3",
+        "@homielab/vietnam-ui-mono": "1.3.0",
+        "@homielab/vietnam-ui-sans": "1.3.0",
+        "@homielab/vietnam-ui-serif": "1.3.0",
         "@homielab/vui": "file:..",
         "astro": "7.5.5",
         "fontkitten": "1.0.3",
@@ -242,19 +255,45 @@
 
     "@fontsource/alegreya": ["@fontsource/alegreya@5.3.1", "", {}, "sha512-KT3tcvvMKftMdxqDAwjb8j6Xy/ww/yvmbcfxKMIDeGzbG0vF4Ago7vzpIj6b8IgVWU9emOHlIowC23ZEgYRHdA=="],
 
+    "@fontsource/be-vietnam-pro": ["@fontsource/be-vietnam-pro@6.0.2", "", {}, "sha512-eZ4w4YpvGqlxqKiiK766amug8Mu0toppQBQcD+UQagvqO2hO5ncgiQ7Ai09V5WMDSQNihBj8y3xDkNBRzaHPjQ=="],
+
     "@fontsource/great-vibes": ["@fontsource/great-vibes@5.3.1", "", {}, "sha512-5EebbH7ArbGPjQUjbrJso1LmLyVC/ONpDKc3+C3GT3mfgfWfMu94KbuoyEcnbRCx2ti/LkksmSCHnri3ZhE27A=="],
+
+    "@fontsource/ibm-plex-mono": ["@fontsource/ibm-plex-mono@6.0.2", "", {}, "sha512-V/9XUpu/iwziyfqqoXkUIaj5ZtlEqXOazKImPg9WSL2vlx4GK1zUhSgnquJuv8S4f+FGAl9YdQCBsa16OR0sig=="],
+
+    "@fontsource/inter": ["@fontsource/inter@6.0.2", "", {}, "sha512-lQb2D94cYgDZBCXDv8N9LUyogl7BaUOoCsn1moNssfGnNXQ0tb237OOjIor8CbF4j6i0QGPwn1pLi501eKofog=="],
 
     "@fontsource/jetbrains-mono": ["@fontsource/jetbrains-mono@5.3.1", "", {}, "sha512-3OfoLKmS/+uhTMWUhJRlrzkw/1L0fFQ76nMa6KEa4XooF2vI1h8kFIf2G7LOt9GMiYnXWHBfFKwDjrpjqy/5bQ=="],
 
+    "@fontsource/literata": ["@fontsource/literata@6.0.3", "", {}, "sha512-trRXX7pJz06T9tIkEs0AzRkiMIMciPVbLBA2B84XEZekscSXbwjevau72xVlrtVCR1+UD1FaBBuqKV3jHPtu5A=="],
+
+    "@fontsource/montserrat": ["@fontsource/montserrat@6.0.2", "", {}, "sha512-rBiZLWwmnKvWrG9VpoNoYMHK3Rx/1iM0K4EVVIW1+X6iGKQjqDFBNomjL/lea5ElBZ9ppb4vOwyA3lrclYXCKg=="],
+
+    "@fontsource/noto-serif": ["@fontsource/noto-serif@6.0.2", "", {}, "sha512-SQWKbS+H5V9LiK9vYaNwnngUJZ+pO/uzWzy3S74yk38BVEARGtj7zQ0wX9mdYAySoY+TsvH0H55MJjQG7DIeBg=="],
+
     "@fontsource/nunito": ["@fontsource/nunito@5.3.1", "", {}, "sha512-3/rJbalkzyF1Hj6lXnS15AJc+B8fLWLmSGtseDLYFKaNyamJXz6fMNUMbvpnkAQShRaLiS+su5t7oap4UpvlIA=="],
+
+    "@fontsource/open-sans": ["@fontsource/open-sans@6.0.2", "", {}, "sha512-U4YYaEAxKVNcUmoiHkgeX1yUHXyWCodCH7uNRzvDMU/X569Fc6FxToXZ6CnODIQcXqNKt7sieVQP5eyOkXhxqw=="],
 
     "@fontsource/oswald": ["@fontsource/oswald@5.3.1", "", {}, "sha512-O361rZh0GFNCui7R9o8i2meojQS0u5INNqZdSk5hQ0lRRmoz5Ua4Q8qu2Bl2F97R7rz7oupTsQPeUW4rEwFPSw=="],
 
+    "@fontsource/roboto": ["@fontsource/roboto@6.0.1", "", {}, "sha512-vdcvuq21Y9QqxGDDIbS/vMvTO/XtuaTmDawxeHVno6xX2gTKclNu6JFJZchD+PIgaja1Gh+LUezJVy9A0xLAZA=="],
+
+    "@fontsource/roboto-mono": ["@fontsource/roboto-mono@6.0.1", "", {}, "sha512-l18dybjEyAeyqQWxbzVDiC6Don80ZxyZhTY3uS3bxXjuRKnMII9YLbyfRpkxMl5z+ErXh7l3seqCtZHn4It6cA=="],
+
+    "@fontsource/source-code-pro": ["@fontsource/source-code-pro@6.0.3", "", {}, "sha512-2alhqfNbmG0I27xx/i5n5ktO6cchqPl5dqdj2WE5g17jaS5e+DqelkAjjwUJ++vvn+ZSERnruG5Ak9NicFOyJg=="],
+
+    "@fontsource/source-serif-4": ["@fontsource/source-serif-4@6.0.3", "", {}, "sha512-5WodmN1AzpDmLp8ILLolaWMinj2cv03WyE7ymLPzueKcj9gzFZxmgDuOuCpnS33wQiaycRRJAUW3phL69mva5Q=="],
+
     "@happy-dom/global-registrator": ["@happy-dom/global-registrator@21.0.4", "", { "dependencies": { "@types/node": ">=20.0.0", "happy-dom": "^21.0.4" } }, "sha512-Bbr0hW9hhDhBf3Jp0EyDlkCbFgbr0z2jd3BMKYOYW+fOkPM4Nx195GMXyCtRCGEgoNn6i09FabXrSkNFm2ONzg=="],
 
-    "@homielab/vietnam-ui-sans": ["@homielab/vietnam-ui-sans@1.1.1", "", {}, "sha512-mVwk/a/iOS4p3ovYMerkyBsT6pakaanAEq+Lk2Dx3nGki3BVPstyYYV8BPLhCg4e1xaKNfkdpE5wsOqKj6pBKg=="],
+    "@homielab/vietnam-ui-mono": ["@homielab/vietnam-ui-mono@1.3.0", "", {}, "sha512-xFzGz4QqPBKBfLoBvs55H48h1SxMPiv8mFech5fwU/htgdH/Y8VMrcx+KijchB8jnOLbOIT8ie1fL97npu0ExA=="],
 
-    "@homielab/vui": ["@homielab/vui@file:..", { "devDependencies": { "@axe-core/playwright": "4.14.1", "@base-ui/react": "1.10.0", "@happy-dom/global-registrator": "21.0.4", "@playwright/test": "1.66.1", "@tanstack/react-router": "1.172.1", "@types/react": "19.3.4", "@types/react-dom": "19.3.0", "@typescript-eslint/parser": "8.76.0", "@typescript/native": "npm:typescript@7.0.2", "eslint": "10.17.0", "eslint-plugin-react-hooks": "7.1.1", "lightningcss": "1.33.0", "react": "19.3.1", "react-dom": "19.3.1", "shadcn": "4.24.1", "style-dictionary": "5.8.1", "tailwindcss": "4.3.5", "typescript": "npm:@typescript/typescript6@6.0.2" }, "hasInstallScript": true }],
+    "@homielab/vietnam-ui-sans": ["@homielab/vietnam-ui-sans@1.3.0", "", {}, "sha512-StLn6OIGe5Nt6FTgA1LM8BQqmjImY2MUcIUKuyU2pzYmAjxcVkZFULfqSygSkHmAOQjMn8iyIpuZyuKmQdDYwQ=="],
+
+    "@homielab/vietnam-ui-serif": ["@homielab/vietnam-ui-serif@1.3.0", "", {}, "sha512-H1wEUqbfksJDRKMEeA30mL/A+VlBOr3jdqIor4t8eIUJDX4s9GVRt+jblqw4spqFlKWkwi9RiMQYy1oi/Ackug=="],
+
+    "@homielab/vui": ["@homielab/vui@file:..", { "devDependencies": { "@axe-core/playwright": "4.14.1", "@base-ui/react": "1.10.0", "@happy-dom/global-registrator": "21.0.4", "@playwright/test": "1.66.1", "@tanstack/react-router": "1.172.1", "@types/react": "19.3.4", "@types/react-dom": "19.3.0", "@typescript-eslint/parser": "8.76.0", "@typescript/native": "npm:typescript@7.0.2", "eslint": "10.17.0", "eslint-plugin-react-hooks": "7.1.1", "lightningcss": "1.33.0", "react": "19.3.1", "react-dom": "19.3.1", "shadcn": "4.24.1", "style-dictionary": "5.8.1", "tailwindcss": "4.3.5", "typescript": "npm:@typescript/typescript6@6.0.2" }, "hasInstallScript": true, "bin": { "vui": "cli/index.mjs" } }],
 
     "@humanfs/core": ["@humanfs/core@0.19.2", "", { "dependencies": { "@humanfs/types": "^0.15.0" } }, "sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA=="],
 

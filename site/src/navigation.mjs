@@ -30,6 +30,7 @@ export const NAV = [
       ['colors', 'Màu sắc', 'Colours'],
       ['chart-colors', 'Màu biểu đồ', 'Chart colours'],
       ['typography', 'Chữ', 'Typography'],
+      ['fonts', 'Bộ font Vietnam UI', 'Vietnam UI fonts'],
       ['vietnam-ui-sans', 'Font Vietnam UI Sans', 'Vietnam UI Sans'],
       ['tokens', 'Token', 'Tokens'],
       ['themes', 'Bộ theme', 'Themes'],

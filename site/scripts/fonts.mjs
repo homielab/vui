@@ -50,6 +50,34 @@ for (const [slope, style] of [['', 'normal'], ['-italic', 'italic']]) {
 `
 }
 
+// The other two families: downloaded only by the pages that set text in them.
+for (const [pkg, name, file, weights] of [
+  ['mono', 'Vietnam UI Mono', 'vietnam-ui-mono', '100 800'],
+  ['serif', 'Vietnam UI Serif', 'vietnam-ui-serif', '200 900'],
+  ['serif', 'Vietnam UI Serif Display', 'vietnam-ui-serif-display', '200 900']
+]) {
+  for (const [slope, style] of [['', 'normal'], ['-italic', 'italic']]) {
+    await copyFile(require.resolve(`@homielab/vietnam-ui-${pkg}/files/${file}${slope}.woff2`), path.join(out, `${file}${slope}.woff2`))
+    css += `@font-face {
+  font-family: '${name}';
+  font-style: ${style};
+  font-display: swap;
+  font-weight: ${weights};
+  src: url(/fonts/${file}${slope}.woff2) format('woff2');
+}
+`
+  }
+}
+
+// Fonts the /fonts/ page compares with. Its script loads the one the reader picks.
+await mkdir(path.join(out, 'compare'), { recursive: true })
+for (const id of ['inter', 'roboto', 'be-vietnam-pro', 'open-sans', 'montserrat', 'jetbrains-mono', 'roboto-mono', 'source-code-pro', 'ibm-plex-mono', 'literata', 'source-serif-4', 'noto-serif', 'alegreya']) {
+  for (const subset of ['latin', 'vietnamese']) {
+    const file = `${id}-${subset}-400-normal.woff2`
+    await copyFile(require.resolve(`@fontsource/${id}/files/${file}`), path.join(out, 'compare', file))
+  }
+}
+
 // Fallback faces sized to the real fonts (measured with fontTools against
 // Liberation Sans, Gelasio and Liberation Mono, the metric twins of Arial,
 // Georgia and Courier New), so the swap does not move the text.

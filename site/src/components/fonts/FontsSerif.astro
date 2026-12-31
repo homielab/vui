@@ -1,0 +1,67 @@
+---
+// A page of a magazine: title, text and quotation in the serif, the byline in the sans.
+---
+
+<article class='page not-content' lang='vi'>
+  <header>
+    <p class='title'>Người giữ lửa lò gốm Bát Tràng</p>
+    <p class='by'>Trần Thị Ẩn kể, 6 phút đọc</p>
+  </header>
+  <div class='text'>
+    <p>Những người thợ gốm vẫn giữ lửa lò suốt bốn mùa, vì họ biết <i>đất nhớ tay người</i>. Nghề truyền từ đời này sang đời khác, qua lời kể và những buổi tối ngồi xoay bàn. Mỗi mẻ là một lần thử, nghĩ kỹ rồi mới nhóm lò, nghỉ tay khi trời đã sáng.</p>
+    <p>Tế lễ đầu năm xong, cả làng lại nhóm bếp. Bà Tư kể rằng lửa đỏ thì men chảy, lửa vàng thì men trong; còn “vì sao?” (câu bọn trẻ hay hỏi nhất) thì phải đứng trước cửa lò mới hiểu.</p>
+  </div>
+  <blockquote>“Lửa tắt thì nhóm lại được, nghề tắt thì không.”</blockquote>
+</article>
+
+<style>
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 1.5rem clamp(2rem, 6vw, 5rem);
+    margin-block-start: 2rem;
+    padding-block: clamp(2rem, 5vw, 3.5rem) 0;
+    border-block-start: 2px solid var(--vui-color-text-default);
+    color: var(--vui-color-text-default);
+    font-family: 'Vietnam UI Serif', Georgia, serif;
+  }
+  p {
+    margin: 0;
+  }
+  .title {
+    font-family: 'Vietnam UI Serif Display', Georgia, serif;
+    font-size: clamp(2.25rem, 5vw, 4rem);
+    font-weight: 600;
+    line-height: 1.16;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .by {
+    margin-block-start: 1rem;
+    color: var(--vui-color-text-muted);
+    font-family: var(--vui-font-family-sans);
+  }
+  .text {
+    display: grid;
+    gap: 1rem;
+    font-size: clamp(1.125rem, 1.5vw, 1.3125rem);
+    line-height: 1.7;
+  }
+  blockquote {
+    grid-column: 1 / -1;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    border: 0;
+    font-family: 'Vietnam UI Serif Display', Georgia, serif;
+    font-size: clamp(1.75rem, 4.6vw, 3.5rem);
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+  @media (max-width: 48rem) {
+    .page {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

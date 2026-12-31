@@ -1,0 +1,102 @@
+---
+// Two editor windows, coloured by the VS Code themes themselves.
+import { Code } from 'astro:components'
+
+import light from '../../../../themes/vscode/themes/vui-men-ngoc-color-theme.json'
+import dark from '../../../../themes/vscode/themes/vui-son-mai-color-theme.json'
+
+const ts = `/** Thuế hộ kinh doanh, làm tròn từng đồng. */
+export async function tinhThue(ds: HoaDon[], tyLe = 0.015) {
+  const tong = ds.reduce((cộng, hd) => cộng + hd.soTien, 0)
+  if (tong <= 100_000_000) return { thue: 0, lyDo: 'miễn thuế' }
+
+  for (const hd of ds) {
+    if (hd.trangThai !== 'đã duyệt') continue
+    await guiEmail(\`Kính gửi \${hd.khach ?? 'quý khách'},\`)
+  }
+  return { thue: Math.round(tong * tyLe), lyDo: 'Phải nộp ✓' }
+}`
+const terminal = `➜ cua-hang git:(main) bun run bao-cao
+
+┌────────────────┬──────────────┬──────────┐
+│ Mặt hàng       │     Tháng 12 │ Thay đổi │
+├────────────────┼──────────────┼──────────┤
+│ Gốm Bát Tràng  │  24.900.000₫ │ ▲  35,0% │
+│ Lụa Vạn Phúc   │  30.750.000₫ │ ▼   4,2% │
+│ Nón lá Chuông  │   9.640.000₫ │ ▲  53,5% │
+└────────────────┴──────────────┴──────────┘
+✓ Đăng nhập   ✗ Hoàn tiền   ● Gửi thư`
+const windows = [
+  { theme: light, name: 'thue.ts', code: ts, lang: 'ts', title: 'Men Ngọc' },
+  { theme: dark, name: 'bao-cao', code: terminal, lang: 'text', title: 'Sơn Mài' }
+] as const
+---
+
+<div class='editors not-content' lang='vi'>
+  {windows.map(({ theme, name, code, lang, title }) => (
+    <figure class='window' style={`--ground:${theme.colors['editor.background']};--ink:${theme.colors['editor.foreground']};--bar:${theme.colors['titleBar.activeBackground']};--rule:${theme.colors['editorGroup.border']};--seal:${theme.colors['tab.activeBorderTop']}`}>
+      <figcaption><span>{name}</span><span>{title}</span></figcaption>
+      <Code code={code} lang={lang} theme={theme as never} />
+    </figure>
+  ))}
+</div>
+
+<style>
+  .editors {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 1.25rem;
+    align-items: start;
+    margin-block-start: 2rem;
+  }
+  .window {
+    margin: 0;
+    overflow: clip;
+    border: 1px solid var(--rule);
+    border-radius: var(--vui-mai-radius-lg);
+    background: var(--ground);
+    color: var(--ink);
+  }
+  .window + .window {
+    margin-block-start: 4.5rem;
+  }
+  figcaption {
+    display: flex;
+    justify-content: space-between;
+    padding-inline-end: 1rem;
+    background: var(--bar);
+    font-size: var(--vui-font-size-small);
+  }
+  figcaption span {
+    padding: 0.5rem 1.25rem;
+  }
+  figcaption span:first-child {
+    background: var(--ground);
+    box-shadow: inset 0 2px var(--seal);
+    font-family: 'Vietnam UI Mono', monospace;
+  }
+  .window :global(pre) {
+    margin: 0;
+    padding: 1.25rem;
+    overflow-x: auto;
+    background: none !important;
+    font-size: clamp(0.75rem, 1.15vw, 0.9375rem);
+    line-height: 1.6;
+  }
+  .window + .window :global(pre) {
+    line-height: 1.32;
+  }
+  .window :global(code) {
+    font-family: 'Vietnam UI Mono', monospace;
+    font-feature-settings: normal;
+    font-variant-ligatures: normal;
+  }
+  @media (max-width: 60rem) {
+    .editors {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .window + .window {
+      margin-block-start: 0;
+    }
+  }
+</style>

@@ -1,0 +1,179 @@
+---
+title: "Bộ font Vietnam UI: Sans, Mono và Serif cho tiếng Việt"
+description: "Ba font miễn phí vẽ cho tiếng Việt: Sans cho giao diện, Mono cho code, Serif để đọc. So trực tiếp với Inter, Roboto, JetBrains Mono bằng chính tên của bạn."
+template: splash
+hero:
+  title: Chữ Việt cần chỗ cho dấu
+---
+
+import { LinkCard, TabItem, Tabs } from '@astrojs/starlight/components'
+import FontsFilm from '../../components/fonts/FontsFilm.astro'
+import FontsHero from '../../components/fonts/FontsHero.astro'
+import FontsLoupe from '../../components/fonts/FontsLoupe.astro'
+import FontsMono from '../../components/fonts/FontsMono.astro'
+import FontsSans from '../../components/fonts/FontsSans.astro'
+import FontsSerif from '../../components/fonts/FontsSerif.astro'
+import HomeMotion from '../../components/HomeMotion.astro'
+
+<FontsHero />
+
+<FontsFilm />
+
+<section class="vui-home">
+
+## Soi bằng chính tên của bạn
+
+Nhiều font thêm dấu tiếng Việt sau cùng, nên ở cỡ nhỏ dấu hỏi trông như dấu sắc. Gõ tên bạn, chọn font đang dùng, rồi nhìn từng pixel mà màn hình vẽ ra.
+
+<FontsLoupe />
+
+</section>
+
+<section class="vui-home">
+
+## Sans: liếc qua là đọc đúng
+
+Font cho nút, bảng, form và mọi chữ nhỏ trên màn hình. Chín độ đậm, đứng và nghiêng.
+
+<FontsSans />
+
+</section>
+
+<section class="vui-home">
+
+## Mono: code có tiếng Việt vẫn rõ
+
+Dấu to hơn, đứng cạnh mũ thay vì chồng lên nhau, nên `ẩ` không lẫn với `ấ` ở cỡ 12 px. Khung bảng trong terminal liền nét, 143 ligature. Màu trong hình là [theme Men Ngọc và Sơn Mài](/editor-themes/) cho VS Code và terminal.
+
+<FontsMono />
+
+</section>
+
+<section class="vui-home">
+
+## Serif: để đọc lâu và để mở đầu
+
+Phát triển từ Literata, font của Google Play Books. Bản chữ đọc nét chắc, bản tiêu đề nét mảnh, chữ nghiêng có nét riêng. Cao bằng Sans, nên đặt cạnh nhau không phải chỉnh cỡ.
+
+<FontsSerif />
+
+</section>
+
+<section class="vui-home">
+
+## Đo được, và bạn đo lại được
+
+Mỗi số là khoảng cách giữa một chữ có dấu và chữ giống nó nhất, tính bằng pixel mực trên màn hình. Số lớn hơn thì khó đọc nhầm hơn.
+
+| Việc | Vietnam UI | Font hay dùng |
+| --- | --- | --- |
+| Giao diện, 14 px | **Sans 3,40** | Be Vietnam Pro 3,21; Open Sans 2,24; Inter 2,21; Roboto 2,21 |
+| Code, 12 px | **Mono 2,79** | JetBrains Mono 2,00; Roboto Mono 1,91; Source Code Pro 1,90 |
+| Bài đọc, 16 px | **Serif 5,16** | Literata 4,33; Source Serif 4 3,75; Noto Serif 3,55 |
+| Cặp chữ chạm nhau, Bold | **Sans 0, Serif 0** | Roboto 228; Open Sans 101; Noto Serif 21; Literata 14; Inter 8 |
+
+Cách đo và script nằm trong [kho mã nguồn](https://github.com/homielab/vietnam-ui-fonts#readme), chạy được với font của bạn. Đây là phép đo hình vẽ, chưa phải thử nghiệm với người đọc.
+
+</section>
+
+<section class="vui-home">
+
+## Đổi font mất vài phút
+
+Cài gói, đổi một dòng CSS. Không cần đổi cỡ chữ khi thay Inter, Roboto hay Be Vietnam Pro: chiều cao chữ gần như nhau.
+
+<Tabs>
+<TabItem label="Sans">
+
+```sh
+npm install @homielab/vietnam-ui-sans
+```
+
+```css
+@import '@homielab/vietnam-ui-sans';
+
+body {
+  font-family: 'Vietnam UI Sans', 'Vietnam UI Sans Fallback', system-ui, sans-serif;
+}
+```
+
+</TabItem>
+<TabItem label="Mono">
+
+```sh
+npm install @homielab/vietnam-ui-mono
+```
+
+```css
+@import '@homielab/vietnam-ui-mono';
+
+code {
+  font-family: 'Vietnam UI Mono', ui-monospace, monospace;
+}
+```
+
+</TabItem>
+<TabItem label="Serif">
+
+```sh
+npm install @homielab/vietnam-ui-serif
+```
+
+```css
+@import '@homielab/vietnam-ui-serif';
+@import '@homielab/vietnam-ui-serif/display.css';
+
+article {
+  font-family: 'Vietnam UI Serif', 'Vietnam UI Serif Fallback', Georgia, serif;
+}
+h1 {
+  font-family: 'Vietnam UI Serif Display', Georgia, serif;
+}
+```
+
+</TabItem>
+<TabItem label="VS Code">
+
+[Tải font](https://github.com/homielab/vietnam-ui-fonts/releases/latest), cài các file trong thư mục `static`, rồi thêm vào `settings.json`:
+
+```json
+{
+  "editor.fontFamily": "'Vietnam UI Mono', monospace",
+  "editor.fontLigatures": true,
+  "terminal.integrated.fontFamily": "'Vietnam UI Mono'"
+}
+```
+
+</TabItem>
+<TabItem label="Figma, Word">
+
+[Tải font](https://github.com/homielab/vietnam-ui-fonts/releases/latest), giải nén, rồi cài các file trong thư mục `static`. Phần mềm hỗ trợ font biến thiên thì dùng thư mục `variable`.
+
+</TabItem>
+</Tabs>
+
+Đặt line-height từ 1.5 cho đoạn chữ tiếng Việt.
+
+</section>
+
+<section class="vui-home">
+
+## Khi nào nên giữ font cũ
+
+- Sản phẩm không có tiếng Việt: Inter, Fira Code hay Source Serif 4 có nhiều ký tự và tính năng hơn.
+- Thương hiệu đã có font riêng, và font đó đặt dấu tốt. Dùng phần soi ở trên để kiểm tra.
+- Giao diện cần chữ Hy Lạp hay Kirin: Sans chưa có, Mono và Serif thì có.
+
+</section>
+
+<section class="vui-home">
+
+## Miễn phí, và ghi rõ nguồn gốc
+
+Cả ba dùng giấy phép SIL Open Font License 1.1: miễn phí cho mọi mục đích, kể cả thương mại. Sans và Mono phát triển từ [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro) của Yellow Type Foundry, Serif từ [Literata](https://github.com/googlefonts/literata) của TypeTogether. Các tác giả gốc không tham gia dự án này.
+
+<LinkCard title="Gõ thử và chép ký tự" description="Chín độ đậm, từng tính năng và bảng ký tự của Vietnam UI Sans." href="/vietnam-ui-sans/" />
+
+</section>
+
+<HomeMotion />

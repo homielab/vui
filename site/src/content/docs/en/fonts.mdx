@@ -1,0 +1,179 @@
+---
+title: "Vietnam UI fonts: Sans, Mono and Serif for Vietnamese"
+description: "Free fonts drawn for Vietnamese first: Sans for interfaces, Mono for code, Serif for reading. Type your name and compare with the font you use."
+template: splash
+hero:
+  title: Vietnamese needs room for its marks
+---
+
+import { LinkCard, TabItem, Tabs } from '@astrojs/starlight/components'
+import FontsFilm from '../../../components/fonts/FontsFilm.astro'
+import FontsHero from '../../../components/fonts/FontsHero.astro'
+import FontsLoupe from '../../../components/fonts/FontsLoupe.astro'
+import FontsMono from '../../../components/fonts/FontsMono.astro'
+import FontsSans from '../../../components/fonts/FontsSans.astro'
+import FontsSerif from '../../../components/fonts/FontsSerif.astro'
+import HomeMotion from '../../../components/HomeMotion.astro'
+
+<FontsHero />
+
+<FontsFilm />
+
+<section class="vui-home">
+
+## See it with your own name
+
+Many fonts add the Vietnamese marks last, so at small sizes a hook above looks like an acute. Type a name, pick the font you use now, and look at the very pixels a screen draws.
+
+<FontsLoupe />
+
+</section>
+
+<section class="vui-home">
+
+## Sans: read right at a glance
+
+For buttons, tables, forms and every small text on a screen. Nine weights, upright and italic.
+
+<FontsSans />
+
+</section>
+
+<section class="vui-home">
+
+## Mono: code that keeps its Vietnamese
+
+Marks are larger and stand beside the circumflex instead of on top of it, so `ẩ` is not taken for `ấ` at 12 px. Tables in a terminal have unbroken lines, and there are 143 ligatures. The colours are [the Men Ngọc and Sơn Mài themes](/en/editor-themes/) for VS Code and terminals.
+
+<FontsMono />
+
+</section>
+
+<section class="vui-home">
+
+## Serif: for long reading and for openings
+
+Based on Literata, the font of Google Play Books. The text version is sturdy, the display version fine, and the italic has letters of its own. It is as tall as the Sans, so the two sit side by side without a change of size.
+
+<FontsSerif />
+
+</section>
+
+<section class="vui-home">
+
+## Measured, and you can measure again
+
+Each number is the distance between a letter with marks and the letter it is most like, in pixels of ink on a screen. The larger it is, the harder to misread.
+
+| For | Vietnam UI | Fonts in common use |
+| --- | --- | --- |
+| Interface, 14 px | **Sans 3.40** | Be Vietnam Pro 3.21; Open Sans 2.24; Inter 2.21; Roboto 2.21 |
+| Code, 12 px | **Mono 2.79** | JetBrains Mono 2.00; Roboto Mono 1.91; Source Code Pro 1.90 |
+| Reading, 16 px | **Serif 5.16** | Literata 4.33; Source Serif 4 3.75; Noto Serif 3.55 |
+| Pairs that touch, Bold | **Sans 0, Serif 0** | Roboto 228; Open Sans 101; Noto Serif 21; Literata 14; Inter 8 |
+
+The method and the scripts are in the [repository](https://github.com/homielab/vietnam-ui-fonts#readme) and run on a font of yours. They measure drawings; no test with readers has been done yet.
+
+</section>
+
+<section class="vui-home">
+
+## Switching takes a few minutes
+
+Install the package and change one line of CSS. Sizes can stay when it replaces Inter, Roboto or Be Vietnam Pro: the letters are almost as tall.
+
+<Tabs>
+<TabItem label="Sans">
+
+```sh
+npm install @homielab/vietnam-ui-sans
+```
+
+```css
+@import '@homielab/vietnam-ui-sans';
+
+body {
+  font-family: 'Vietnam UI Sans', 'Vietnam UI Sans Fallback', system-ui, sans-serif;
+}
+```
+
+</TabItem>
+<TabItem label="Mono">
+
+```sh
+npm install @homielab/vietnam-ui-mono
+```
+
+```css
+@import '@homielab/vietnam-ui-mono';
+
+code {
+  font-family: 'Vietnam UI Mono', ui-monospace, monospace;
+}
+```
+
+</TabItem>
+<TabItem label="Serif">
+
+```sh
+npm install @homielab/vietnam-ui-serif
+```
+
+```css
+@import '@homielab/vietnam-ui-serif';
+@import '@homielab/vietnam-ui-serif/display.css';
+
+article {
+  font-family: 'Vietnam UI Serif', 'Vietnam UI Serif Fallback', Georgia, serif;
+}
+h1 {
+  font-family: 'Vietnam UI Serif Display', Georgia, serif;
+}
+```
+
+</TabItem>
+<TabItem label="VS Code">
+
+[Download the fonts](https://github.com/homielab/vietnam-ui-fonts/releases/latest), install the files in `static`, then add to `settings.json`:
+
+```json
+{
+  "editor.fontFamily": "'Vietnam UI Mono', monospace",
+  "editor.fontLigatures": true,
+  "terminal.integrated.fontFamily": "'Vietnam UI Mono'"
+}
+```
+
+</TabItem>
+<TabItem label="Figma, Word">
+
+[Download the fonts](https://github.com/homielab/vietnam-ui-fonts/releases/latest), unzip them and install the files in `static`. Software that supports variable fonts can use `variable`.
+
+</TabItem>
+</Tabs>
+
+Give Vietnamese text a line height of 1.5 or more.
+
+</section>
+
+<section class="vui-home">
+
+## When to keep your font
+
+- Your product has no Vietnamese: Inter, Fira Code or Source Serif 4 have more characters and features.
+- Your brand has its own font, and it places the marks well. Check it with the comparison above.
+- Your interface needs Greek or Cyrillic: the Sans has neither yet, the Mono and the Serif have both.
+
+</section>
+
+<section class="vui-home">
+
+## Free, with its origins named
+
+All three are under the SIL Open Font License 1.1: free for any use, also commercial. The Sans and the Mono are based on [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro) by Yellow Type Foundry, the Serif on [Literata](https://github.com/googlefonts/literata) by TypeTogether. The original designers are not involved in this project.
+
+<LinkCard title="Type and copy characters" description="Nine weights, each feature and the characters of Vietnam UI Sans." href="/en/vietnam-ui-sans/" />
+
+</section>
+
+<HomeMotion />

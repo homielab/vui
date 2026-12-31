@@ -12,8 +12,8 @@ const { title = data.title, tagline, actions = [] } = data.hero ?? {}
 const isEn = Astro.currentLocale === 'en'
 const lang = isEn ? 'en' : 'vi'
 const words = title.split(' ')
-// The showcase opens with its own scene (Showcase.astro)
-const isHome = !/(^|\/)showcase$/.test(Astro.locals.starlightRoute.entry.id)
+// These pages open with a scene of their own (Showcase.astro, FontsHero.astro)
+const isHome = !/(^|\/)(showcase|fonts)$/.test(Astro.locals.starlightRoute.entry.id)
 
 // The next Tết after the day the docs are built, and the day before it
 const now = new Date()

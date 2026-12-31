@@ -1,0 +1,194 @@
+---
+// Opens /fonts/: a line of Vietnamese whose marks fall into place once, then one word in the three
+// families, on one baseline.
+const isEn = Astro.currentLocale === 'en'
+const t = isEn
+  ? {
+      title: 'Vietnamese needs room for its marks',
+      lead: 'Three free fonts drawn for Vietnamese first: Sans for interfaces, Mono for code, Serif for reading. Their marks stand apart, stay clear at small sizes and never touch the next letter.',
+      get: 'Download the fonts',
+      try: 'Compare with your font',
+      names: ['Sans', 'Mono', 'Serif'],
+      uses: ['Interfaces', 'Code and tables', 'Articles and titles']
+    }
+  : {
+      title: 'Chữ Việt cần chỗ cho dấu',
+      lead: 'Ba font miễn phí, vẽ cho tiếng Việt trước tiên: Sans cho giao diện, Mono cho code, Serif để đọc. Dấu đứng tách rời, rõ từ cỡ nhỏ và không chạm chữ bên cạnh.',
+      get: 'Tải cả bộ',
+      try: 'So với font bạn đang dùng',
+      names: ['Sans', 'Mono', 'Serif'],
+      uses: ['Giao diện', 'Code và bảng', 'Bài viết và tiêu đề']
+    }
+// Every letter with a mark is drawn twice: bare, then whole
+const bare = (c: string) => c.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace('đ', 'd').replace('Đ', 'D')
+let order = 0
+const words = t.title.split(' ').map((word) => [...word].map((c) => ({ c, bare: bare(c), i: bare(c) === c ? -1 : order++ })))
+---
+
+<div class='fonts-hero not-content'>
+  <h1 id='_top' aria-label={t.title}>
+    {words.map((word) => <><span class='word' aria-hidden='true'>{word.map(({ c, bare, i }) => (i < 0 ? c : <span class='mark' style={`--i:${i}`} data-bare={bare}><b>{c}</b></span>))}</span>{' '}</>)}
+  </h1>
+  <p class='lead'>{t.lead}</p>
+  <div class='actions'>
+    <a class='vui-btn' data-variant='primary' data-size='lg' href='https://github.com/homielab/vietnam-ui-fonts/releases/latest'>{t.get}</a>
+    <a class='vui-btn' data-variant='secondary' data-size='lg' href='#loupe'>{t.try}</a>
+  </div>
+  <ul class='trio'>
+    {['sans', 'mono', 'serif'].map((f, i) => (
+      <li class={f}>
+        <span class='big' lang='vi' aria-hidden='true'>Nguyễn</span>
+        <span class='name'>Vietnam UI {t.names[i]}</span>
+        <span class='use'>{t.uses[i]}</span>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style is:global>
+  /* A page about fonts is set in them: the serif for titles, the mono for code */
+  :root:root:has(.fonts-hero) {
+    --vui-font-family-display: 'Vietnam UI Serif Display', 'Alegreya Fallback', Georgia, serif;
+    --vui-font-family-mono: 'Vietnam UI Mono', 'JetBrains Mono Fallback', ui-monospace, monospace;
+  }
+  .fonts-hero h1#_top {
+    font-family: var(--vui-font-family-display);
+    font-size: clamp(3rem, 12.4vw, 10.25rem);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+  }
+</style>
+
+<style>
+  .fonts-hero {
+    padding-block: clamp(1.5rem, 5vw, 4rem) 0;
+    color: var(--vui-color-text-default);
+  }
+  h1 {
+    margin: 0;
+    text-wrap: balance;
+  }
+  .word {
+    display: inline-block;
+  }
+  .mark {
+    position: relative;
+  }
+  .mark b {
+    font-weight: inherit;
+  }
+  .lead {
+    max-inline-size: 38rem;
+    margin: 1.75rem 0 0;
+    font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+    line-height: 1.6;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-block-start: 2rem;
+  }
+  .trio {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: clamp(3rem, 8vw, 6rem) 0 0;
+    padding: 0;
+    border-block: 1px solid var(--vui-color-border-default);
+    list-style: none;
+  }
+  .trio li {
+    display: grid;
+    container-type: inline-size;
+    margin: 0;
+    padding: 1.75rem 0 1.5rem 1.75rem;
+  }
+  .trio li:first-child {
+    padding-inline-start: 0;
+  }
+  .trio li + li {
+    border-inline-start: 1px solid var(--vui-color-border-default);
+  }
+  .big {
+    font-size: 23.5cqi;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+  .sans .big {
+    font-weight: 700;
+  }
+  .mono .big {
+    font-family: 'Vietnam UI Mono', monospace;
+    font-size: 23.5cqi;
+    font-weight: 500;
+  }
+  .serif .big {
+    font-family: 'Vietnam UI Serif Display', Georgia, serif;
+    font-weight: 500;
+  }
+  .name {
+    font-weight: 600;
+  }
+  .use {
+    color: var(--vui-color-text-muted);
+  }
+  @media (max-width: 48rem) {
+    .trio {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .trio li,
+    .trio li:first-child {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: baseline;
+      padding: 0.75rem 0;
+    }
+    .trio li + li {
+      border-inline-start: 0;
+      border-block-start: 1px solid var(--vui-color-border-default);
+    }
+    .big,
+    .mono .big {
+      grid-row: span 2;
+      font-size: 15cqi;
+      line-height: 1.5;
+    }
+    .name,
+    .use {
+      text-align: end;
+    }
+  }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    /* The bare letters stand there first; each mark arrives in reading order. */
+    .mark b {
+      display: inline-block;
+      animation: fonts-mark 0.5s cubic-bezier(0.3, 0, 0.25, 1.35) calc(0.55s + var(--i) * 0.13s) both;
+    }
+    .mark::before {
+      position: absolute;
+      content: attr(data-bare);
+      animation: fonts-bare 0s calc(0.75s + var(--i) * 0.13s) both;
+    }
+    @keyframes fonts-mark {
+      from {
+        /* Only what stands above the letter: the mark falls, the letter stays */
+        clip-path: inset(-0.4em -0.3em 0.78em);
+        translate: 0 -0.3em;
+        opacity: 0;
+      }
+      45% {
+        clip-path: inset(-0.4em -0.3em 0.78em);
+        opacity: 1;
+      }
+      46%,
+      to {
+        clip-path: inset(-0.4em -0.3em -0.4em);
+      }
+    }
+    @keyframes fonts-bare {
+      to {
+        visibility: hidden;
+      }
+    }
+  }
+</style>

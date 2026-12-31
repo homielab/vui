@@ -8,7 +8,7 @@ import { expect, test } from '@playwright/test'
 const unfoldCode = (page: import('@playwright/test').Page) =>
   page.evaluate(() => document.querySelectorAll('.vui-preview-code[data-folded]').forEach((el) => el.removeAttribute('data-folded')))
 
-const PAGES = ['/', '/colors/', '/chart-colors/', '/components/button/', '/components/input/', '/components/icon/', '/en/components/icon/', '/components/vn-icon/', '/en/components/vn-icon/', '/components/input-group/', '/components/description-list/', '/components/meter/', '/components/qr-code/', '/components/heatmap/', '/components/scatter-chart/', '/components/radar-chart/', '/components/event-calendar/', '/ai-skill/', '/forms/', '/motion/', '/motifs/', '/editor-themes/', '/customize/', '/en/']
+const PAGES = ['/', '/fonts/', '/en/fonts/', '/colors/', '/chart-colors/', '/components/button/', '/components/input/', '/components/icon/', '/en/components/icon/', '/components/vn-icon/', '/en/components/vn-icon/', '/components/input-group/', '/components/description-list/', '/components/meter/', '/components/qr-code/', '/components/heatmap/', '/components/scatter-chart/', '/components/radar-chart/', '/components/event-calendar/', '/ai-skill/', '/forms/', '/motion/', '/motifs/', '/editor-themes/', '/customize/', '/en/']
 
 for (const theme of ['light', 'dark'] as const) {
   test.describe(`${theme} theme`, () => {
@@ -193,7 +193,7 @@ for (const width of [360, 390]) {
 }
 
 // Basic finish checks, on every page, at phone and desktop widths.
-const ALL_PAGES = ['/', '/getting-started/', '/showcase/', '/en/showcase/', '/changelog/', '/en/changelog/', '/examples/', '/en/examples/', '/frameworks/', '/en/frameworks/', '/principles/', '/colors/', '/chart-colors/', '/typography/', '/vietnam-ui-sans/', '/en/vietnam-ui-sans/', '/tokens/', '/themes/', '/en/themes/', '/theming/', '/customize/', '/motifs/',
+const ALL_PAGES = ['/', '/getting-started/', '/showcase/', '/en/showcase/', '/changelog/', '/en/changelog/', '/examples/', '/en/examples/', '/frameworks/', '/en/frameworks/', '/principles/', '/colors/', '/chart-colors/', '/typography/', '/fonts/', '/en/fonts/', '/vietnam-ui-sans/', '/en/vietnam-ui-sans/', '/tokens/', '/themes/', '/en/themes/', '/theming/', '/customize/', '/motifs/',
   '/components/button/', '/components/card/', '/components/input/', '/components/input-group/', '/components/description-list/', '/components/lightbox/', '/components/toolbar/', '/components/event-calendar/', '/components/heatmap/', '/components/scatter-chart/', '/components/radar-chart/', '/components/transfer-list/', '/components/tree-select/', '/tailwind/', '/react/', '/admin/', '/en/admin/', '/editor-themes/', '/wallpapers/', '/en/wallpapers/', '/ai-skill/', '/forms/', '/en/forms/', '/motion/', '/en/motion/', '/blocks/', '/app-screens/', '/landing/', '/commerce/', '/lunar-blocks/', '/native/', '/en/', '/en/colors/', '/en/blocks/', '/en/app-screens/', '/en/landing/', '/en/commerce/', '/en/lunar-blocks/', '/en/native/',
   '/tools/lunar-converter/', '/tools/money-to-words/', '/tools/vietqr/', '/tools/can-chi/', '/en/tools/lunar-converter/', '/en/tools/money-to-words/', '/en/tools/vietqr/', '/en/tools/can-chi/', '/tools/tet-countdown/', '/tools/tet-card/', '/tools/remove-marks/', '/tools/old-provinces/', '/tools/cccd/', '/en/tools/tet-countdown/', '/en/tools/tet-card/', '/en/tools/remove-marks/', '/en/tools/old-provinces/', '/en/tools/cccd/', '/tools/lich-am-2027/', '/en/tools/lich-am-2027/']
 
