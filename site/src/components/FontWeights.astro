@@ -1,8 +1,14 @@
 ---
-// The nine weights, each on the same words.
-const weights = [100, 200, 300, 400, 500, 600, 700, 800, 900]
+// Every weight of a font, each on the same words.
+import { FONTS, type FontId } from '../tools/font-samples'
+
+interface Props {
+  font?: FontId
+}
+const { font = 'sans' } = Astro.props
+const { family, fallback, weights } = FONTS[font]
 ---
 
 <ul class='vui-font-weights not-content' lang='vi'>
-  {weights.map((weight) => <li style={`font-weight: ${weight}`}><small>{weight}</small>Đường Nguyễn Huệ</li>)}
+  {weights.map((weight) => <li><small>{weight}</small><span style={`font-family: '${family}', ${fallback}; font-weight: ${weight}`}>Đường Nguyễn Huệ</span></li>)}
 </ul>

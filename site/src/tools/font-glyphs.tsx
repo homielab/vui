@@ -3,7 +3,7 @@
 import { useRef, useState, type KeyboardEvent } from 'react'
 
 import { Toggle, ToggleGroup } from '../../../registry/vui/ui/toggle-group'
-import { GLYPHS, type FontLang } from './font-samples'
+import { FONTS, type FontId, type FontLang } from './font-samples'
 
 const TEXT = {
   vi: { groups: 'Nhóm ký tự', hint: 'Bấm để chép. Dùng phím mũi tên để đi trong bảng.', copied: 'Đã chép', failed: 'Không chép được, hãy bôi đen rồi chép tay' },
@@ -11,16 +11,18 @@ const TEXT = {
 }
 const code = (char: string) => `U+${char.codePointAt(0)!.toString(16).toUpperCase().padStart(4, '0')}`
 
-export function FontGlyphs({ lang }: { lang: FontLang }) {
+export function FontGlyphs({ lang, font = 'sans' }: { lang: FontLang; font?: FontId }) {
   const t = TEXT[lang]
-  const [group, setGroup] = useState(GLYPHS[0])
-  const [index, setIndex] = useState(Math.max(0, GLYPHS[0].chars.indexOf('ễ')))
+  const { family, fallback, glyphs } = FONTS[font]
+  const shown = { fontFamily: `'${family}', ${fallback}` }
+  const [group, setGroup] = useState(glyphs[0])
+  const [index, setIndex] = useState(Math.max(0, glyphs[0].chars.indexOf('ễ')))
   const [status, setStatus] = useState('')
   const grid = useRef<HTMLDivElement>(null)
   const char = group.chars[index]
 
   const show = (id: string) => {
-    const next = GLYPHS.find((g) => g.id === id)
+    const next = glyphs.find((g) => g.id === id)
     if (!next) return
     setGroup(next)
     setIndex(0)
@@ -50,19 +52,19 @@ export function FontGlyphs({ lang }: { lang: FontLang }) {
   return (
     <div className='vui-tool-body'>
       <ToggleGroup aria-label={t.groups} value={[group.id]} onValueChange={(value) => show(String(value[0] ?? group.id))} className='vui-font-samples'>
-        {GLYPHS.map((g) => (
+        {glyphs.map((g) => (
           <Toggle key={g.id} value={g.id}>
-            {g[lang]}
+            {g.label[lang]}
           </Toggle>
         ))}
       </ToggleGroup>
       <div className='vui-font-glyphs'>
         <div className='vui-font-glyph' aria-hidden='true'>
-          <span>{char}</span>
+          <span style={shown}>{char}</span>
           <code>{code(char)}</code>
         </div>
         <div>
-          <div ref={grid} role='group' aria-label={group[lang]} className='vui-font-grid' onKeyDown={move}>
+          <div ref={grid} role='group' aria-label={group.label[lang]} className='vui-font-grid' style={shown} onKeyDown={move}>
             {group.chars.map((c, i) => (
               <button
                 key={c}

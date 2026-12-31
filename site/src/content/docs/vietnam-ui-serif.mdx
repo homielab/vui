@@ -1,0 +1,97 @@
+---
+title: "Vietnam UI Serif: font có chân cho bài viết tiếng Việt"
+description: "Font có chân miễn phí để đọc lâu và đặt tiêu đề: dấu tiếng Việt không chạm nhau, bản đọc và bản tiêu đề, chữ nghiêng thật. Gõ thử và tải về."
+---
+
+import FontHero from '../../components/FontHero.astro'
+import FontPair from '../../components/FontPair.astro'
+import FontWeights from '../../components/FontWeights.astro'
+import FontsLoupe from '../../components/fonts/FontsLoupe.astro'
+import FontsSerif from '../../components/fonts/FontsSerif.astro'
+import Tool from '../../components/Tool.astro'
+import { FontGlyphs } from '../../tools/font-glyphs.tsx'
+import { FontTester } from '../../tools/font-tester.tsx'
+
+<FontHero font="serif" />
+
+Bài dài đọc bằng mắt, không phải bằng sự cố gắng. Vietnam UI Serif dành cho báo, sách, blog và tiêu đề trang: nét chân dẫn mắt theo dòng, dấu đứng rõ và không chạm chữ bên cạnh. Font cao bằng [Vietnam UI Sans](/vietnam-ui-sans/), nên đặt cạnh nhau không phải chỉnh cỡ.
+
+## Gõ thử
+
+<Tool note="Chữ bạn gõ ở lại trong trình duyệt, không gửi đi đâu.">
+  <FontTester client:load lang="vi" font="serif" />
+</Tool>
+
+## Hai bản cho hai việc
+
+Bản đọc có nét chắc, giữ chữ rõ ở cỡ nhỏ. Bản tiêu đề có nét mảnh và khít hơn, đẹp từ khoảng 24px trở lên.
+
+<FontPair font="serif" text="Lửa đỏ thì men chảy" before="Bản đọc" after="Bản tiêu đề" beforeStyle="font-size: 2.5rem; line-height: 1.3; font-weight: 600" afterStyle="font-family: 'Vietnam UI Serif Display', Georgia, serif; font-size: 2.5rem; line-height: 1.3; font-weight: 600" />
+
+## Chữ nghiêng có nét riêng
+
+Chữ nghiêng được vẽ riêng, không phải chữ đứng bị kéo xiên. Dùng cho tên sách, lời thoại, câu cần nhấn.
+
+<FontPair font="serif" text="Đất nhớ tay người" before="Đứng" after="Nghiêng" afterStyle="font-style: italic" />
+
+## Trong một bài viết
+
+<FontsSerif stack />
+
+## So với font đang dùng
+
+Chọn font của bạn, rồi nhìn từng điểm ảnh mà màn hình vẽ ra. Ở độ đậm Bold, Vietnam UI Serif không có cặp chữ nào chạm nhau; Literata có 14, Noto Serif 21, Alegreya 156.
+
+<FontsLoupe only="read" />
+
+## Số trong câu, số trong bảng
+
+`oldstyle-nums` cho số lên xuống như chữ thường, hợp với ngày tháng trong câu văn. `tabular-nums` cho số rộng bằng nhau, hợp với bảng.
+
+<FontPair font="serif" text="Ngày 2 tháng 9 năm 1945" feature="onum" before="Mặc định" after="Bật onum" />
+
+## Tám độ đậm
+
+<FontWeights font="serif" />
+
+## Bảng ký tự
+
+<Tool>
+  <FontGlyphs client:visible lang="vi" font="serif" />
+</Tool>
+
+## Cài đặt
+
+**Web**
+
+```sh
+npm install @homielab/vietnam-ui-serif
+```
+
+```css
+@import '@homielab/vietnam-ui-serif';
+@import '@homielab/vietnam-ui-serif/display.css';
+
+article {
+  font-family: 'Vietnam UI Serif', 'Vietnam UI Serif Fallback', Georgia, serif;
+}
+h1 {
+  font-family: 'Vietnam UI Serif Display', Georgia, serif;
+}
+```
+
+| File | Dùng cho | Mỗi kiểu chữ |
+| --- | --- | --- |
+| `index.css` | Chữ đọc, tới khoảng 24px | 116 KB |
+| `display.css` | Tiêu đề | 121 KB |
+| `full.css` | Mọi cỡ trong một file, có chữ hoa nhỏ; thay cho hai file trên | 440 KB |
+
+Dự án dùng Vietnam UI chỉ cần `display.css` cho tiêu đề. Đặt line-height từ 1.3 cho tiêu đề, từ 1.5 cho bài đọc.
+
+**Figma, Word và ứng dụng khác**: [tải font](https://github.com/homielab/vietnam-ui-fonts/releases/latest), giải nén, rồi cài các file trong thư mục `static`. Phần mềm hỗ trợ font biến thiên thì dùng thư mục `variable`.
+
+## Nguồn gốc và giấy phép
+
+Phát triển từ [Literata](https://github.com/googlefonts/literata), font của Google Play Books, do Veronika Burian và José Scaglione ở [TypeTogether](https://www.type-together.com) thiết kế, cùng Irene Vlachou (chữ Hy Lạp) và Vera Evstafieva (chữ Kirin); các tác giả gốc không tham gia dự án này. Vietnam UI Serif phóng chữ cho cao bằng Sans, vẽ lại dấu thanh to hơn và đứng cạnh mũ, chỉnh khoảng 2.800 cặp chữ có dấu và thêm ký hiệu.
+
+Giấy phép [SIL Open Font License 1.1](https://github.com/homielab/vietnam-ui-fonts/blob/main/packages/serif/OFL.txt): dùng miễn phí cho mọi mục đích, kể cả thương mại; không bán riêng font. Báo lỗi ở [GitHub](https://github.com/homielab/vietnam-ui-fonts/issues).

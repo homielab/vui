@@ -33,7 +33,9 @@ for (const [slope, style] of [['', 'normal'], ['-italic', 'italic']]) {
 for (const [pkg, name, file, weights] of [
   ['mono', 'Vietnam UI Mono', 'vietnam-ui-mono', '100 800'],
   ['serif', 'Vietnam UI Serif', 'vietnam-ui-serif', '200 900'],
-  ['serif', 'Vietnam UI Serif Display', 'vietnam-ui-serif-display', '200 900']
+  ['serif', 'Vietnam UI Serif Display', 'vietnam-ui-serif-display', '200 900'],
+  // Small capitals: 440 KB, loaded when someone switches them on
+  ['serif', 'Vietnam UI Serif Full', 'vietnam-ui-serif-full', '200 900']
 ]) {
   for (const [slope, style] of [['', 'normal'], ['-italic', 'italic']]) {
     await copyFile(require.resolve(`@homielab/vietnam-ui-${pkg}/files/${file}${slope}.woff2`), path.join(out, `${file}${slope}.woff2`))

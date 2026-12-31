@@ -30,9 +30,15 @@ const windows = [
   { theme: light, name: 'thue.ts', code: ts, lang: 'ts', title: 'Men Ngọc' },
   { theme: dark, name: 'bao-cao', code: terminal, lang: 'text', title: 'Sơn Mài' }
 ] as const
+
+interface Props {
+  /** One window under the other, for a narrow column. */
+  stack?: boolean
+}
+const { stack = false } = Astro.props
 ---
 
-<div class='editors not-content' lang='vi'>
+<div class:list={['editors not-content', { stack }]} lang='vi'>
   {windows.map(({ theme, name, code, lang, title }) => (
     <figure class='window' style={`--ground:${theme.colors['editor.background']};--ink:${theme.colors['editor.foreground']};--bar:${theme.colors['titleBar.activeBackground']};--rule:${theme.colors['editorGroup.border']};--seal:${theme.colors['tab.activeBorderTop']}`}>
       <figcaption><span>{name}</span><span>{title}</span></figcaption>
@@ -49,6 +55,9 @@ const windows = [
     align-items: start;
     margin-block-start: 2rem;
   }
+  .stack {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .window {
     margin: 0;
     overflow: clip;
@@ -59,6 +68,9 @@ const windows = [
   }
   .window + .window {
     margin-block-start: 4.5rem;
+  }
+  .stack .window + .window {
+    margin-block-start: 0;
   }
   figcaption {
     display: flex;

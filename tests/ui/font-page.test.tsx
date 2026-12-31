@@ -1,10 +1,10 @@
-// The page of Vietnam UI Sans: the tester and the character grid.
+// The pages of the three fonts: the tester and the character grid.
 import { afterEach, expect, test } from 'bun:test'
 import { existsSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 
 import { FontGlyphs } from '../../site/src/tools/font-glyphs'
-import { fontCss, GLYPHS } from '../../site/src/tools/font-samples'
+import { fontCss, FONTS, type FontId } from '../../site/src/tools/font-samples'
 import { FontTester } from '../../site/src/tools/font-tester'
 import { cleanup, click, mount } from './dom'
 
@@ -12,21 +12,34 @@ afterEach(cleanup)
 
 const site = createRequire(new URL('../../site/package.json', import.meta.url))
 // CI runs the tests without the packages of the site
-const siteInstalled = existsSync(new URL('../../site/node_modules/@homielab/vietnam-ui-sans', import.meta.url))
+const siteInstalled = existsSync(new URL('../../site/node_modules/@homielab/vietnam-ui-serif', import.meta.url))
 
 test('the CSS writes only what differs from plain text', () => {
-  expect(fontCss({ weight: 400, italic: false, features: [] })).toBe("font-family: 'Vietnam UI Sans', sans-serif;")
-  const css = fontCss({ weight: 650, italic: true, features: ['zero', 'tnum', 'ss02'] })
+  expect(fontCss('sans', { weight: 400, italic: false, features: [] })).toBe("font-family: 'Vietnam UI Sans', sans-serif;")
+  const css = fontCss('sans', { weight: 650, italic: true, features: ['zero', 'tnum', 'ss02'] })
   expect(css).toContain('font-weight: 650;')
   expect(css).toContain('font-style: italic;')
   expect(css).toContain('font-variant-numeric: tabular-nums;')
   expect(css).toContain("font-feature-settings: 'ss02', 'zero';")
 })
 
-test.skipIf(!siteInstalled)('the font has every character the grid offers, each once', () => {
+test('the CSS imports the file a choice needs, and turns ligatures off by name', () => {
+  const plain = { weight: 400, italic: false }
+  expect(fontCss('serif', { ...plain, features: [] })).not.toContain('@import')
+  expect(fontCss('serif', { ...plain, features: ['display'] })).toContain('display.css')
+  const small = fontCss('serif', { ...plain, features: ['display', 'smcp', 'onum'] })
+  expect(small).toContain('full.css')
+  expect(small).not.toContain('display.css')
+  expect(small).toContain("font-family: 'Vietnam UI Serif', ")
+  expect(small).toContain('oldstyle-nums')
+  expect(fontCss('mono', { ...plain, features: ['calt'] })).not.toContain('ligatures')
+  expect(fontCss('mono', { ...plain, features: [] })).toContain('font-variant-ligatures: none;')
+})
+
+test.skipIf(!siteInstalled).each(Object.keys(FONTS) as FontId[])('%s has every character its grid offers, each once', (name) => {
   const { create } = site('fontkitten')
-  const font = create(readFileSync(site.resolve('@homielab/vietnam-ui-sans/files/vietnam-ui-sans.woff2')))
-  for (const { id, chars } of GLYPHS) {
+  const font = create(readFileSync(site.resolve(`@homielab/vietnam-ui-${name}/files/vietnam-ui-${name}.woff2`)))
+  for (const { id, chars } of FONTS[name].glyphs) {
     expect(chars.filter((c) => !font.hasGlyphForCodePoint(c.codePointAt(0)!)), id).toEqual([])
     expect(new Set(chars).size, id).toBe(chars.length)
   }
@@ -41,6 +54,17 @@ test('the code sample turns on the set that tells letters apart', async () => {
   expect(box.value).toContain('60981')
   expect(box.style.fontFeatureSettings).toContain('ss02')
   expect(host.querySelector('.vui-font-css')!.textContent).toContain("'ss02'")
+})
+
+test('a title sample of the serif takes the display cut, a paragraph the text cut', async () => {
+  const host = await mount(<FontTester lang='en' font='serif' />)
+  const box = host.querySelector('textarea')!
+  const pick = (label: string) => click([...host.querySelectorAll<HTMLElement>('.vui-font-samples button')].find((b) => b.textContent === label)!)
+  expect(box.style.fontFamily).not.toContain('Display')
+  await pick('Title')
+  expect(box.style.fontFamily).toContain('Vietnam UI Serif Display')
+  await pick('Paragraph')
+  expect(box.style.fontFamily).not.toContain('Display')
 })
 
 test('the grid is one tab stop and starts again with each group', async () => {

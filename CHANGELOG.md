@@ -4,6 +4,10 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
+### Added
+
+- **A page for each font**: [Vietnam UI Mono](https://vui.homielab.com/vietnam-ui-mono/) and [Vietnam UI Serif](https://vui.homielab.com/vietnam-ui-serif/) join Vietnam UI Sans, in Vietnamese and English: type your own text, compare with the font you use, copy any character, download.
+
 ### Changed
 
 - **The three fonts are now Vietnam UI's own.** Headings use Vietnam UI Serif Display in place of Alegreya, code uses Vietnam UI Mono in place of JetBrains Mono. To follow, install `@homielab/vietnam-ui-serif` and import `@homielab/vietnam-ui-serif/display.css` where you imported Alegreya. A project that does not change its imports still shows Alegreya and JetBrains Mono: they are next in the font stacks.
@@ -12,6 +16,7 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ### Fixed
 
+- **Fonts page**: the bars that compare two fonts are drawn to scale; a long one was cut short and looked equal to its neighbour.
 - **Fonts page on phones**: titles have room between lines, so the `ố` of "gốm" no longer touches the `g` above; the sample order keeps every row on one line.
 
 ## 0.20.0 - 2026-12-31

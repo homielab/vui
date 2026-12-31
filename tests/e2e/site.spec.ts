@@ -193,7 +193,7 @@ for (const width of [360, 390]) {
 }
 
 // Basic finish checks, on every page, at phone and desktop widths.
-const ALL_PAGES = ['/', '/getting-started/', '/showcase/', '/en/showcase/', '/changelog/', '/en/changelog/', '/examples/', '/en/examples/', '/frameworks/', '/en/frameworks/', '/principles/', '/colors/', '/chart-colors/', '/typography/', '/fonts/', '/en/fonts/', '/vietnam-ui-sans/', '/en/vietnam-ui-sans/', '/tokens/', '/themes/', '/en/themes/', '/theming/', '/customize/', '/motifs/',
+const ALL_PAGES = ['/', '/getting-started/', '/showcase/', '/en/showcase/', '/changelog/', '/en/changelog/', '/examples/', '/en/examples/', '/frameworks/', '/en/frameworks/', '/principles/', '/colors/', '/chart-colors/', '/typography/', '/fonts/', '/en/fonts/', '/vietnam-ui-sans/', '/en/vietnam-ui-sans/', '/vietnam-ui-mono/', '/en/vietnam-ui-mono/', '/vietnam-ui-serif/', '/en/vietnam-ui-serif/', '/tokens/', '/themes/', '/en/themes/', '/theming/', '/customize/', '/motifs/',
   '/components/button/', '/components/card/', '/components/input/', '/components/input-group/', '/components/description-list/', '/components/lightbox/', '/components/toolbar/', '/components/event-calendar/', '/components/heatmap/', '/components/scatter-chart/', '/components/radar-chart/', '/components/transfer-list/', '/components/tree-select/', '/tailwind/', '/react/', '/admin/', '/en/admin/', '/editor-themes/', '/wallpapers/', '/en/wallpapers/', '/ai-skill/', '/forms/', '/en/forms/', '/motion/', '/en/motion/', '/blocks/', '/app-screens/', '/landing/', '/commerce/', '/lunar-blocks/', '/native/', '/en/', '/en/colors/', '/en/blocks/', '/en/app-screens/', '/en/landing/', '/en/commerce/', '/en/lunar-blocks/', '/en/native/',
   '/tools/lunar-converter/', '/tools/money-to-words/', '/tools/vietqr/', '/tools/can-chi/', '/en/tools/lunar-converter/', '/en/tools/money-to-words/', '/en/tools/vietqr/', '/en/tools/can-chi/', '/tools/tet-countdown/', '/tools/tet-card/', '/tools/remove-marks/', '/tools/old-provinces/', '/tools/cccd/', '/en/tools/tet-countdown/', '/en/tools/tet-card/', '/en/tools/remove-marks/', '/en/tools/old-provinces/', '/en/tools/cccd/', '/tools/lich-am-2027/', '/en/tools/lich-am-2027/']
 
@@ -268,7 +268,7 @@ test('the lotus takes the colour of its own theme panel, not the page', async ({
 const COMPONENT_PAGES = readdirSync(new URL('../../site/src/content/docs/components/', import.meta.url))
   .filter((f) => f.endsWith('.mdx'))
   .map((f) => `/components/${f.replace('.mdx', '')}/`)
-  .concat('/themes/', '/en/themes/', '/vietnam-ui-sans/', '/en/vietnam-ui-sans/', '/blocks/', '/en/blocks/', '/app-screens/', '/en/app-screens/', '/landing/', '/en/landing/', '/commerce/', '/en/commerce/', '/lunar-blocks/', '/en/lunar-blocks/')
+  .concat('/themes/', '/en/themes/', '/vietnam-ui-sans/', '/en/vietnam-ui-sans/', '/vietnam-ui-mono/', '/en/vietnam-ui-mono/', '/vietnam-ui-serif/', '/en/vietnam-ui-serif/', '/blocks/', '/en/blocks/', '/app-screens/', '/en/app-screens/', '/landing/', '/en/landing/', '/commerce/', '/en/commerce/', '/lunar-blocks/', '/en/lunar-blocks/')
   .concat(['lunar-converter', 'money-to-words', 'vietqr', 'can-chi', 'tet-countdown', 'tet-card', 'remove-marks', 'old-provinces', 'cccd', 'lich-am-2027', 'lich-am-2028'].flatMap((tool) => [`/tools/${tool}/`, `/en/tools/${tool}/`]))
 
 for (const theme of ['light', 'dark'] as const) {
@@ -692,4 +692,18 @@ test('every stylesheet of a page with code blocks is in the head', async ({ page
   await expect(page.locator('head link[rel="stylesheet"][href*="/_astro/vui."]')).toHaveCount(1)
   await expect(page.locator('head link[rel="stylesheet"][href*="/_astro/ec."]')).toHaveCount(1)
   await expect(page.locator('body link[rel="stylesheet"]')).toHaveCount(0)
+})
+
+test('the bars that compare two fonts are drawn to scale', async ({ page }) => {
+  await page.goto('/vietnam-ui-mono/')
+  const bars = page.locator('[data-fact=apart] i')
+  const values = page.locator('[data-fact=apart] b')
+  await expect(values.first()).not.toBeEmpty()
+  const [theirs, ours] = (await values.allTextContents()).map((v) => Number(v.replace(',', '.')))
+  await expect
+    .poll(async () => {
+      const [a, b] = await bars.evaluateAll((all) => all.map((bar) => bar.getBoundingClientRect().width))
+      return Math.abs(a / b - theirs / ours)
+    })
+    .toBeLessThan(0.02)
 })

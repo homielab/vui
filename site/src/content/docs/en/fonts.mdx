@@ -6,7 +6,7 @@ hero:
   title: Vietnamese needs room for its marks
 ---
 
-import { LinkCard, TabItem, Tabs } from '@astrojs/starlight/components'
+import { CardGrid, LinkCard, TabItem, Tabs } from '@astrojs/starlight/components'
 import FontsFilm from '../../../components/fonts/FontsFilm.astro'
 import FontsHero from '../../../components/fonts/FontsHero.astro'
 import FontsLoupe from '../../../components/fonts/FontsLoupe.astro'
@@ -172,7 +172,11 @@ Give Vietnamese text a line height of 1.5 or more.
 
 All three are under the SIL Open Font License 1.1: free for any use, also commercial. The Sans and the Mono are based on [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro) by Yellow Type Foundry, the Serif on [Literata](https://github.com/googlefonts/literata) by TypeTogether. The original designers are not involved in this project.
 
-<LinkCard title="Type and copy characters" description="Nine weights, each feature and the characters of Vietnam UI Sans." href="/en/vietnam-ui-sans/" />
+<CardGrid>
+  <LinkCard title="Vietnam UI Sans" description="Try it: digits that line up, letters you can tell apart, every character." href="/en/vietnam-ui-sans/" />
+  <LinkCard title="Vietnam UI Mono" description="Try it on code: ligatures, box drawing, setup for VS Code and terminals." href="/en/vietnam-ui-mono/" />
+  <LinkCard title="Vietnam UI Serif" description="Try it on a paragraph: text and display cuts, the italic, every character." href="/en/vietnam-ui-serif/" />
+</CardGrid>
 
 </section>
 

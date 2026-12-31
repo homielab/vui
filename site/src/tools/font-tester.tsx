@@ -7,47 +7,43 @@ import { Textarea } from '../../../registry/vui/ui/textarea'
 import { Toggle, ToggleGroup } from '../../../registry/vui/ui/toggle-group'
 import { VuiProvider } from '../../../registry/vui/lib/locale'
 import { CopyButton } from './copy-button'
-import { fontCss, SAMPLES, type Feature, type FontLang } from './font-samples'
+import { fontCss, FONTS, fontStyle, type FontId, type FontLang } from './font-samples'
 
 const TEXT = {
-  vi: {
-    samples: 'Chữ mẫu', box: 'Gõ chữ của bạn', size: 'Cỡ chữ', weight: 'Độ đậm', italic: 'Nghiêng', css: 'CSS cho lựa chọn này', copy: 'Chép CSS',
-    tnum: ['Số thẳng cột', 'tnum'], ss02: ['Dễ phân biệt', 'ss02'], ss01: ['Chữ a hai tầng', 'ss01'], zero: ['Số 0 có gạch', 'zero']
-  },
-  en: {
-    samples: 'Sample text', box: 'Type your own', size: 'Size', weight: 'Weight', italic: 'Italic', css: 'CSS for these settings', copy: 'Copy CSS',
-    tnum: ['Digits line up', 'tnum'], ss02: ['Easy to tell apart', 'ss02'], ss01: ['Double-storey a', 'ss01'], zero: ['Slashed zero', 'zero']
-  }
+  vi: { samples: 'Chữ mẫu', box: 'Gõ chữ của bạn', size: 'Cỡ chữ', weight: 'Độ đậm', italic: 'Nghiêng', css: 'CSS cho lựa chọn này', copy: 'Chép CSS' },
+  en: { samples: 'Sample text', box: 'Type your own', size: 'Size', weight: 'Weight', italic: 'Italic', css: 'CSS for these settings', copy: 'Copy CSS' }
 } as const
 
-export function FontTester({ lang }: { lang: FontLang }) {
+export function FontTester({ lang, font = 'sans' }: { lang: FontLang; font?: FontId }) {
   const t = TEXT[lang]
-  const samples = SAMPLES[lang]
-  const [sample, setSample] = useState(samples[0].id)
-  const [text, setText] = useState(samples[0].text)
-  const [size, setSize] = useState(48)
-  const [weight, setWeight] = useState(600)
+  const info = FONTS[font]
+  const [sample, setSample] = useState(info.samples[0])
+  const [text, setText] = useState(sample.text[lang])
+  const [size, setSize] = useState(info.size)
+  const [weight, setWeight] = useState(info.weight)
   const [italic, setItalic] = useState(false)
-  const [features, setFeatures] = useState<Feature[]>(['tnum'])
+  const [features, setFeatures] = useState(info.on)
 
   const pick = (id: string) => {
-    const next = samples.find((s) => s.id === id)
+    const next = info.samples.find((s) => s.id === id)
     if (!next) return
-    setSample(id)
-    setText(next.text)
-    if (id === 'code') setFeatures((on) => (on.includes('ss02') ? on : [...on, 'ss02']))
-    if (id === 'price') setFeatures((on) => (on.includes('tnum') ? on : [...on, 'tnum']))
+    setSample(next)
+    setText(next.text[lang])
+    if (next.size) setSize(next.size)
+    if (next.weight) setWeight(next.weight)
+    setFeatures((all) => [...new Set([...all.filter((f) => !next.off?.includes(f)), ...(next.on ?? [])])])
   }
-  const turn = (feature: Feature, on: boolean) => setFeatures((all) => (on ? [...all, feature] : all.filter((f) => f !== feature)))
-  const css = fontCss({ weight, italic, features })
+  const turn = (feature: string, on: boolean) => setFeatures((all) => (on ? [...all, feature] : all.filter((f) => f !== feature)))
+  const choice = { weight, italic, features }
+  const css = fontCss(font, choice)
 
   return (
     <VuiProvider locale={lang}>
       <div className='vui-tool-body'>
-        <ToggleGroup aria-label={t.samples} value={[sample]} onValueChange={(value) => pick(String(value[0] ?? sample))} className='vui-font-samples'>
-          {samples.map((s) => (
+        <ToggleGroup aria-label={t.samples} value={[sample.id]} onValueChange={(value) => pick(String(value[0] ?? sample.id))} className='vui-font-samples'>
+          {info.samples.map((s) => (
             <Toggle key={s.id} value={s.id}>
-              {s.label}
+              {s.label[lang]}
             </Toggle>
           ))}
         </ToggleGroup>
@@ -58,30 +54,25 @@ export function FontTester({ lang }: { lang: FontLang }) {
           spellCheck={false}
           rows={3}
           className='vui-font-box'
-          style={{
-            fontSize: size,
-            fontWeight: weight,
-            fontStyle: italic ? 'italic' : 'normal',
-            fontFeatureSettings: features.length ? features.map((f) => `'${f}'`).join(', ') : 'normal'
-          }}
+          style={{ fontSize: size, ...fontStyle(font, choice), ...(sample.table && { lineHeight: 1.3, whiteSpace: 'pre', overflowX: 'auto' }) }}
         />
         <div className='vui-font-controls'>
           <Slider label={t.size} min={12} max={120} value={size} onValueChange={setSize} format={(v) => `${v}px`} />
-          <Slider label={t.weight} min={100} max={900} step={10} value={weight} onValueChange={setWeight} />
+          <Slider label={t.weight} min={info.weights[0]} max={info.weights.at(-1)} step={10} value={weight} onValueChange={setWeight} />
         </div>
         <div className='vui-font-controls'>
           <Switch label={t.italic} checked={italic} onCheckedChange={setItalic} />
-          {(['tnum', 'ss02', 'ss01', 'zero'] as const).map((feature) => (
+          {info.features.map(({ id, label, show }) => (
             <Switch
-              key={feature}
+              key={id}
               label={
                 <>
-                  {t[feature][0]} {feature === 'ss02' && <span className='vui-font-apart'>Il069 </span>}
-                  <code>{t[feature][1]}</code>
+                  {label[lang]} {show && <span style={fontStyle(font, { weight: 400, italic: false, features: [id] })}>{show} </span>}
+                  {id !== 'display' && <code>{id}</code>}
                 </>
               }
-              checked={features.includes(feature)}
-              onCheckedChange={(on) => turn(feature, on)}
+              checked={features.includes(id)}
+              onCheckedChange={(on) => turn(id, on)}
             />
           ))}
         </div>

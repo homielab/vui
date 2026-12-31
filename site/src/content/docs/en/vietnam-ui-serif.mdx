@@ -1,0 +1,97 @@
+---
+title: "Vietnam UI Serif: a serif for reading Vietnamese"
+description: "A free serif for long reading and titles: Vietnamese marks that never touch, a text cut and a display cut, a true italic. Try it here and download it."
+---
+
+import FontHero from '../../../components/FontHero.astro'
+import FontPair from '../../../components/FontPair.astro'
+import FontWeights from '../../../components/FontWeights.astro'
+import FontsLoupe from '../../../components/fonts/FontsLoupe.astro'
+import FontsSerif from '../../../components/fonts/FontsSerif.astro'
+import Tool from '../../../components/Tool.astro'
+import { FontGlyphs } from '../../../tools/font-glyphs.tsx'
+import { FontTester } from '../../../tools/font-tester.tsx'
+
+<FontHero lang="en" font="serif" />
+
+The line above says “clay remembers the hand”. Vietnam UI Serif is for newspapers, books, blogs and page titles: its serifs lead the eye along the line, and its marks stand clear of the letters beside them. It is as tall as [Vietnam UI Sans](/en/vietnam-ui-sans/), so the two sit side by side without a change of size.
+
+## Try it
+
+<Tool note="What you type stays in your browser.">
+  <FontTester client:load lang="en" font="serif" />
+</Tool>
+
+## Two cuts for two jobs
+
+The text cut has sturdy strokes that hold at small sizes. The display cut is finer and closer, at its best from about 24px.
+
+<FontPair font="serif" text="Lửa đỏ thì men chảy" before="Text" after="Display" beforeStyle="font-size: 2.5rem; line-height: 1.3; font-weight: 600" afterStyle="font-family: 'Vietnam UI Serif Display', Georgia, serif; font-size: 2.5rem; line-height: 1.3; font-weight: 600" />
+
+## An italic of its own
+
+The italic is drawn, not the upright pushed over. For titles of books, speech and a word that needs weight.
+
+<FontPair font="serif" text="Đất nhớ tay người" before="Upright" after="Italic" afterStyle="font-style: italic" />
+
+## In an article
+
+<FontsSerif stack />
+
+## Next to the font you use now
+
+Pick your font and look at the very pixels a screen draws. In Bold, no two letters of Vietnam UI Serif touch; in Literata 14 pairs do, in Noto Serif 21, in Alegreya 156.
+
+<FontsLoupe only="read" />
+
+## Figures in a sentence, figures in a table
+
+`oldstyle-nums` lets figures rise and fall like small letters, for dates in running text. `tabular-nums` gives them one width, for tables.
+
+<FontPair font="serif" text="Ngày 2 tháng 9 năm 1945" feature="onum" before="Default" after="With onum" />
+
+## Eight weights
+
+<FontWeights font="serif" />
+
+## Characters
+
+<Tool>
+  <FontGlyphs client:visible lang="en" font="serif" />
+</Tool>
+
+## Install
+
+**Web**
+
+```sh
+npm install @homielab/vietnam-ui-serif
+```
+
+```css
+@import '@homielab/vietnam-ui-serif';
+@import '@homielab/vietnam-ui-serif/display.css';
+
+article {
+  font-family: 'Vietnam UI Serif', 'Vietnam UI Serif Fallback', Georgia, serif;
+}
+h1 {
+  font-family: 'Vietnam UI Serif Display', Georgia, serif;
+}
+```
+
+| File | For | Each style |
+| --- | --- | --- |
+| `index.css` | Text, up to about 24px | 116 KB |
+| `display.css` | Titles | 121 KB |
+| `full.css` | Every size in one file, with small capitals; use it instead of the other two | 440 KB |
+
+A project on Vietnam UI only needs `display.css`, for its headings. Give titles a line height of 1.3 or more, and running text 1.5 or more.
+
+**Figma, Word and other apps**: [download the font](https://github.com/homielab/vietnam-ui-fonts/releases/latest), unzip it and install the files in the `static` folder. Apps that take variable fonts can use the `variable` folder.
+
+## Origin and license
+
+Based on [Literata](https://github.com/googlefonts/literata), the font of Google Play Books, designed by Veronika Burian and José Scaglione at [TypeTogether](https://www.type-together.com), with Irene Vlachou (Greek) and Vera Evstafieva (Cyrillic); the original authors are not involved in this project. Vietnam UI Serif enlarges the letters to the height of the Sans, redraws the tone marks larger and beside the circumflex, adjusts about 2,800 pairs of marked letters and adds signs.
+
+[SIL Open Font License 1.1](https://github.com/homielab/vietnam-ui-fonts/blob/main/packages/serif/OFL.txt): free for any use, also commercial; the font cannot be sold on its own. Report problems on [GitHub](https://github.com/homielab/vietnam-ui-fonts/issues).

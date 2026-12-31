@@ -1,16 +1,24 @@
 ---
-// The same text twice, without and with a feature of the font.
+// The same text twice, without and with a feature of the font, or in two styles of it.
+import { FONTS, type FontId } from '../tools/font-samples'
+
 interface Props {
   text: string
-  feature: string
   before: string
   after: string
+  font?: FontId
+  feature?: string
+  /** CSS of each side, for what is not a feature. */
+  beforeStyle?: string
+  afterStyle?: string
   end?: boolean
 }
-const { text, feature, before, after, end } = Astro.props
+const { text, before, after, font = 'sans', feature, beforeStyle = '', afterStyle = '', end } = Astro.props
+const { family, fallback } = FONTS[font]
+const base = `font-family: '${family}', ${fallback};`
 ---
 
-<dl class='vui-font-pair not-content'>
-  <div><dt>{before}</dt><dd data-end={end}>{text}</dd></div>
-  <div><dt>{after}</dt><dd data-end={end} style={`font-feature-settings: '${feature}'`}>{text}</dd></div>
+<dl class='vui-font-pair not-content' data-font={font}>
+  <div><dt>{before}</dt><dd data-end={end} style={base + beforeStyle}>{text}</dd></div>
+  <div><dt>{after}</dt><dd data-end={end} style={base + (feature ? `font-feature-settings: '${feature}';` : '') + afterStyle}>{text}</dd></div>
 </dl>

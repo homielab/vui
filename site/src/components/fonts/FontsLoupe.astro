@@ -3,6 +3,12 @@
 // pixel. The canvas draws at 1x, as an ordinary screen does, and CSS enlarges it.
 import data from '../../font-benchmark.json'
 
+interface Props {
+  /** One use only, on the page of the font for it. */
+  only?: 'ui' | 'code' | 'read'
+}
+const { only } = Astro.props
+const first = only ?? 'ui'
 const isEn = Astro.currentLocale === 'en'
 const t = isEn
   ? {
@@ -32,23 +38,25 @@ const t = isEn
       sample: 'Trần Thị Ẩn, Đỗ Hữu Kỳ'
     }
 const uses = ['ui', 'code', 'read'] as const
+const sizes = Object.keys(data[first].ours.apart)
+const start = first === 'read' ? '16' : first === 'code' ? '12' : '14'
 ---
 
-<div class='loupe not-content' id='loupe' data-loupe={JSON.stringify(data)} data-lang={isEn ? 'en' : 'vi'} data-none={t.none}>
+<div class:list={['loupe not-content', { only }]} id='loupe' data-loupe={JSON.stringify(data)} data-lang={isEn ? 'en' : 'vi'} data-none={t.none}>
   <form class='controls'>
-    <fieldset>
+    <fieldset hidden={!!only}>
       <legend>{t.use}</legend>
       <div class='uses'>
-        {uses.map((u) => <label><input type='radio' name='use' value={u} checked={u === 'ui'} /><span>{t.uses[u]}</span></label>)}
+        {uses.map((u) => <label><input type='radio' name='use' value={u} checked={u === first} /><span>{t.uses[u]}</span></label>)}
       </div>
     </fieldset>
     <div class='vui-field'>
       <label class='vui-label' for='loupe-font'>{t.font}</label>
-      <select class='vui-select' id='loupe-font'>{data.ui.others.map((f) => <option>{f.name}</option>)}</select>
+      <select class='vui-select' id='loupe-font'>{data[first].others.map((f) => <option>{f.name}</option>)}</select>
     </div>
     <div class='vui-field'>
       <label class='vui-label' for='loupe-size'>{t.size}</label>
-      <select class='vui-select' id='loupe-size'>{Object.keys(data.ui.ours.apart).map((s) => <option value={s} selected={s === '14'}>{s} px</option>)}</select>
+      <select class='vui-select' id='loupe-size'>{sizes.map((s) => <option value={s} selected={s === start}>{s} px</option>)}</select>
     </div>
     <div class='vui-field text'>
       <label class='vui-label' for='loupe-text'>{t.text}</label>
@@ -147,7 +155,7 @@ const uses = ['ui', 'code', 'read'] as const
       row.hidden = value === undefined
       if (value === undefined) return
       row.querySelector('b')!.textContent = format.format(value)
-      row.querySelector<HTMLElement>('i')!.style.inlineSize = `${Math.max(1.5, (value / best) * 100)}%`
+      row.querySelector<HTMLElement>('i')!.style.inlineSize = `max(0.25rem, (100% - 4rem) * ${value / best})`
     }
 
     let turn = 0
@@ -201,6 +209,12 @@ const uses = ['ui', 'code', 'read'] as const
     grid-template-columns: auto minmax(10rem, 14rem) 7rem minmax(12rem, 1fr);
     gap: 1rem 1.25rem;
     align-items: start;
+  }
+  .only .controls {
+    grid-template-columns: minmax(10rem, 1fr) 7rem minmax(12rem, 1.5fr);
+  }
+  fieldset[hidden] {
+    display: none;
   }
   fieldset {
     margin: 0;
@@ -323,7 +337,7 @@ const uses = ['ui', 'code', 'read'] as const
   }
   dd i {
     block-size: 0.75rem;
-    max-inline-size: calc(100% - 4rem);
+    flex: none;
     border-radius: 0 2px 2px 0;
     background: var(--vui-color-border-strong);
     transition: inline-size 0.3s ease-out;
@@ -335,7 +349,8 @@ const uses = ['ui', 'code', 'read'] as const
     font-variant-numeric: tabular-nums;
   }
   @media (max-width: 60rem) {
-    .controls {
+    .controls,
+    .only .controls {
       grid-template-columns: minmax(0, 1fr) 7rem;
     }
     fieldset,

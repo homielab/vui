@@ -1,0 +1,98 @@
+---
+title: "Vietnam UI Mono: font code đọc rõ tiếng Việt"
+description: "Font đơn cách miễn phí cho code và terminal: dấu tiếng Việt rõ từ 11px, 143 ligature, khung bảng liền nét. Gõ thử ngay trên trang và tải về."
+---
+
+import FontHero from '../../components/FontHero.astro'
+import FontPair from '../../components/FontPair.astro'
+import FontWeights from '../../components/FontWeights.astro'
+import FontsLoupe from '../../components/fonts/FontsLoupe.astro'
+import FontsMono from '../../components/fonts/FontsMono.astro'
+import Tool from '../../components/Tool.astro'
+import { FontGlyphs } from '../../tools/font-glyphs.tsx'
+import { FontTester } from '../../tools/font-tester.tsx'
+
+<FontHero font="mono" />
+
+“Cấm” và “cẩm” chỉ khác nhau một dấu. Ở cỡ chữ của code, dấu ấy là vài điểm ảnh xám, và lỗi nằm im trong một chuỗi không ai đọc lại. Vietnam UI Mono vẽ dấu to hơn, đặt cạnh mũ thay vì chồng lên, để chú thích, chuỗi và log tiếng Việt đọc đúng ngay lần đầu.
+
+## Gõ thử
+
+<Tool note="Chữ bạn gõ ở lại trong trình duyệt, không gửi đi đâu.">
+  <FontTester client:load lang="vi" font="mono" />
+</Tool>
+
+## So với font code đang dùng
+
+Chọn font của bạn, rồi nhìn từng điểm ảnh mà màn hình vẽ ra. Ở 12px, Vietnam UI Mono cách biệt các chữ có dấu hơn JetBrains Mono 40%.
+
+<FontsLoupe only="code" />
+
+## Trong editor và terminal
+
+Khung bảng liền nét khi line-height từ 1.32 trở xuống. Mọi ký tự rộng bằng nhau, chữ có dấu cũng vậy, nên cột không lệch. Màu trong hình là [theme Men Ngọc và Sơn Mài](/editor-themes/).
+
+<FontsMono stack />
+
+## Ligature
+
+Có 143 ligature, gồm đủ 139 cái của JetBrains Mono. Trình duyệt bật sẵn; tắt bằng `font-variant-ligatures: none`.
+
+<FontPair font="mono" text={"a !== b && c >= d\nx => y |> z"} before="Tắt" after="Bật" beforeStyle="font-variant-ligatures: none" afterStyle="font-variant-ligatures: normal" />
+
+## Đổi dáng chữ
+
+`ss01` đổi sang chữ `a` một tầng như Vietnam UI Sans. `ss02` bỏ gạch trong số 0.
+
+<FontPair font="mono" text="data = 0xA00a" before="Mặc định" after="Bật ss01 và ss02" afterStyle="font-feature-settings: 'ss01', 'ss02'" />
+
+## Tám độ đậm
+
+Một file cho mọi độ đậm, một file nữa cho chữ nghiêng.
+
+<FontWeights font="mono" />
+
+## Bảng ký tự
+
+<Tool>
+  <FontGlyphs client:visible lang="vi" font="mono" />
+</Tool>
+
+## Cài đặt
+
+**Web**
+
+```sh
+npm install @homielab/vietnam-ui-mono
+```
+
+```css
+@import '@homielab/vietnam-ui-mono';
+
+code {
+  font-family: 'Vietnam UI Mono', ui-monospace, monospace;
+}
+```
+
+**VS Code, Cursor**: [tải font](https://github.com/homielab/vietnam-ui-fonts/releases/latest), cài các file trong thư mục `static`, rồi thêm vào `settings.json`:
+
+```json
+{
+  "editor.fontFamily": "'Vietnam UI Mono', monospace",
+  "editor.fontLigatures": true,
+  "terminal.integrated.fontFamily": "'Vietnam UI Mono'"
+}
+```
+
+**Terminal**: cài font như trên, rồi chọn `Vietnam UI Mono` trong phần font của ứng dụng.
+
+## Khi nào nên chọn font khác
+
+- Code không có tiếng Việt, cần nhiều ngôn ngữ và ký hiệu hơn: Fira Code, Source Code Pro.
+- Cần chữ nghiêng có nét riêng: ở đây chữ nghiêng là chữ đứng nằm xiên.
+
+## Nguồn gốc và giấy phép
+
+Vẽ từ [Vietnam UI Sans](/vietnam-ui-sans/), vốn phát triển từ [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro) do Lâm Bảo, Tony Le và ViệtAnh Nguyễn ở [Yellow Type Foundry](https://yellowtype.com/) thiết kế; các tác giả gốc không tham gia dự án này. Số đo và cách đo lại nằm trong [kho mã nguồn](https://github.com/homielab/vietnam-ui-fonts/blob/main/documentation/benchmark.md).
+
+Giấy phép [SIL Open Font License 1.1](https://github.com/homielab/vietnam-ui-fonts/blob/main/packages/mono/OFL.txt): dùng miễn phí cho mọi mục đích, kể cả thương mại; không bán riêng font. Báo lỗi ở [GitHub](https://github.com/homielab/vietnam-ui-fonts/issues).

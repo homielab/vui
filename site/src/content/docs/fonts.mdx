@@ -6,7 +6,7 @@ hero:
   title: Chữ Việt cần chỗ cho dấu
 ---
 
-import { LinkCard, TabItem, Tabs } from '@astrojs/starlight/components'
+import { CardGrid, LinkCard, TabItem, Tabs } from '@astrojs/starlight/components'
 import FontsFilm from '../../components/fonts/FontsFilm.astro'
 import FontsHero from '../../components/fonts/FontsHero.astro'
 import FontsLoupe from '../../components/fonts/FontsLoupe.astro'
@@ -172,7 +172,11 @@ h1 {
 
 Cả ba dùng giấy phép SIL Open Font License 1.1: miễn phí cho mọi mục đích, kể cả thương mại. Sans và Mono phát triển từ [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro) của Yellow Type Foundry, Serif từ [Literata](https://github.com/googlefonts/literata) của TypeTogether. Các tác giả gốc không tham gia dự án này.
 
-<LinkCard title="Gõ thử và chép ký tự" description="Chín độ đậm, từng tính năng và bảng ký tự của Vietnam UI Sans." href="/vietnam-ui-sans/" />
+<CardGrid>
+  <LinkCard title="Vietnam UI Sans" description="Gõ thử, số thẳng cột, bộ chữ dễ phân biệt và bảng ký tự." href="/vietnam-ui-sans/" />
+  <LinkCard title="Vietnam UI Mono" description="Gõ thử code, ligature, khung bảng, cách cài cho VS Code và terminal." href="/vietnam-ui-mono/" />
+  <LinkCard title="Vietnam UI Serif" description="Gõ thử đoạn văn, bản đọc và bản tiêu đề, chữ nghiêng, bảng ký tự." href="/vietnam-ui-serif/" />
+</CardGrid>
 
 </section>
 

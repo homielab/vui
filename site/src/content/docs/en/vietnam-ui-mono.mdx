@@ -1,0 +1,98 @@
+---
+title: "Vietnam UI Mono: a code font that reads Vietnamese clearly"
+description: "A free monospaced font for code and terminals: Vietnamese marks clear from 11px, 143 ligatures, box drawing without gaps. Try it here and download it."
+---
+
+import FontHero from '../../../components/FontHero.astro'
+import FontPair from '../../../components/FontPair.astro'
+import FontWeights from '../../../components/FontWeights.astro'
+import FontsLoupe from '../../../components/fonts/FontsLoupe.astro'
+import FontsMono from '../../../components/fonts/FontsMono.astro'
+import Tool from '../../../components/Tool.astro'
+import { FontGlyphs } from '../../../tools/font-glyphs.tsx'
+import { FontTester } from '../../../tools/font-tester.tsx'
+
+<FontHero lang="en" font="mono" />
+
+“Cấm” (to ban) and “cẩm” (marble) differ by one mark. At the size of code that mark is a few grey pixels, and the mistake sits quietly in a string nobody reads again. Vietnam UI Mono draws the marks larger and sets them beside the circumflex instead of on top of it, so Vietnamese comments, strings and logs read right the first time.
+
+## Try it
+
+<Tool note="What you type stays in your browser.">
+  <FontTester client:load lang="en" font="mono" />
+</Tool>
+
+## Next to the font you use now
+
+Pick your font and look at the very pixels a screen draws. At 12px the marked letters of Vietnam UI Mono are 40% further apart than those of JetBrains Mono.
+
+<FontsLoupe only="code" />
+
+## In the editor and the terminal
+
+Box drawing joins at a line height of 1.32 or less. Every character has the same width, marked letters too, so columns stay straight. The colours are the [Men Ngọc and Sơn Mài themes](/en/editor-themes/).
+
+<FontsMono stack />
+
+## Ligatures
+
+There are 143, among them all 139 of JetBrains Mono. Browsers turn them on; `font-variant-ligatures: none` turns them off.
+
+<FontPair font="mono" text={"a !== b && c >= d\nx => y |> z"} before="Off" after="On" beforeStyle="font-variant-ligatures: none" afterStyle="font-variant-ligatures: normal" />
+
+## Other shapes
+
+`ss01` brings the single-storey `a` of Vietnam UI Sans. `ss02` takes the slash out of the zero.
+
+<FontPair font="mono" text="data = 0xA00a" before="Default" after="With ss01 and ss02" afterStyle="font-feature-settings: 'ss01', 'ss02'" />
+
+## Eight weights
+
+One file for all the weights, one more for the italic.
+
+<FontWeights font="mono" />
+
+## Characters
+
+<Tool>
+  <FontGlyphs client:visible lang="en" font="mono" />
+</Tool>
+
+## Install
+
+**Web**
+
+```sh
+npm install @homielab/vietnam-ui-mono
+```
+
+```css
+@import '@homielab/vietnam-ui-mono';
+
+code {
+  font-family: 'Vietnam UI Mono', ui-monospace, monospace;
+}
+```
+
+**VS Code, Cursor**: [download the font](https://github.com/homielab/vietnam-ui-fonts/releases/latest), install the files in the `static` folder, then add to `settings.json`:
+
+```json
+{
+  "editor.fontFamily": "'Vietnam UI Mono', monospace",
+  "editor.fontLigatures": true,
+  "terminal.integrated.fontFamily": "'Vietnam UI Mono'"
+}
+```
+
+**Terminal**: install the font the same way, then choose `Vietnam UI Mono` in the font settings of the app.
+
+## When to choose another font
+
+- Your code has no Vietnamese and you want more languages and signs: Fira Code, Source Code Pro.
+- You want an italic with letters of its own: this one is the upright, leaning.
+
+## Origin and license
+
+Drawn from [Vietnam UI Sans](/en/vietnam-ui-sans/), which is based on [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro), designed by Lâm Bảo, Tony Le and ViệtAnh Nguyễn at [Yellow Type Foundry](https://yellowtype.com/); the original authors are not involved in this project. The measures, and how to run them again, are in the [repository](https://github.com/homielab/vietnam-ui-fonts/blob/main/documentation/benchmark.md).
+
+[SIL Open Font License 1.1](https://github.com/homielab/vietnam-ui-fonts/blob/main/packages/mono/OFL.txt): free for any use, also commercial; the font cannot be sold on its own. Report problems on [GitHub](https://github.com/homielab/vietnam-ui-fonts/issues).
