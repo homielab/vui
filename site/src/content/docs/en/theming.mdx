@@ -42,17 +42,15 @@ To switch, set `document.documentElement.dataset.theme = 'dark'` and save `local
 ## Next.js (App Router)
 
 ```tsx title="app/layout.tsx"
-import { Alegreya } from 'next/font/google'
 
 import { THEME_INIT_SCRIPT } from '@/lib/vui'
 import '@homielab/vietnam-ui-sans/index.css'
+import '@homielab/vietnam-ui-serif/display.css'
 import './globals.css'
-
-const display = Alegreya({ subsets: ['latin', 'vietnamese'], variable: '--font-display-vn' })
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang='vi' className={display.variable} suppressHydrationWarning>
+    <html lang='vi' suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
@@ -68,10 +66,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 @import '@homielab/vui/vui.css';
 @import '@homielab/vui/patterns.css';
 @import '@homielab/vui/tailwind.css';
-
-:root {
-  --vui-font-family-display: var(--font-display-vn), Georgia, serif;
-}
 ```
 
 ## Overriding

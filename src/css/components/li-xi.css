@@ -75,9 +75,9 @@
   .vui-li-xi-greeting {
     margin-block: auto;
     font-family: var(--vui-font-family-display);
-    font-size: max(var(--vui-font-size-body), 11cqi);
+    font-size: max(var(--vui-font-size-body), 9.5cqi);
     font-weight: var(--vui-font-weight-bold);
-    line-height: 1.3;
+    line-height: 1.4;
     text-wrap: balance;
   }
   .vui-li-xi-amount {

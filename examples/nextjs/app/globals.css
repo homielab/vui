@@ -3,7 +3,3 @@
 @import '@homielab/vui/vui.css';
 @import '@homielab/vui/patterns.css';
 @import '@homielab/vui/tailwind.css';
-
-:root {
-  --vui-font-family-display: var(--font-display-vn), Georgia, serif;
-}

@@ -16,7 +16,7 @@
     color: var(--vui-color-snow);
     font-family: var(--vui-font-family-display);
     /* initials scale with the tile, not with the text around it */
-    font-size: calc(var(--vui-avatar-size) * 0.42);
+    font-size: calc(var(--vui-avatar-size) * 0.38);
     font-weight: var(--vui-font-weight-bold);
     line-height: 1;
     user-select: none;

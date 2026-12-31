@@ -212,10 +212,10 @@ The \`-soft\` colours are backgrounds for the text of their own role. State is n
 
 ## Typography
 
-- **Headlines:** Alegreya, a serif with a calligraphic hand, for page and section titles only.
+- **Headlines:** Vietnam UI Serif Display, for page and section titles only.
 - **Everything else:** Vietnam UI Sans (fallback Be Vietnam Pro), drawn so that stacked Vietnamese marks stay clear.
 - Vietnamese text is at least 13px. \`label-sm\` (12px) is for counts only.
-- Never tighten the line height below 1.2 for headlines or 1.5 for body text: Ặ, Ễ and Ở need the room. No all-caps sentences.
+- Never tighten the line height below 1.3 for headlines or 1.5 for body text: Ặ, Ễ and Ở need the room. No all-caps sentences.
 
 ## Layout
 

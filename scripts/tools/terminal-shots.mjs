@@ -142,11 +142,9 @@ function cells(screen, p) {
   })
 }
 
-const font = (file, weight, style, subset, range) =>
-  `@font-face{font-family:code;font-weight:${weight};font-style:${style};unicode-range:${range};src:url(data:font/woff2;base64,${readFileSync(path.join(root, `site/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-${subset}-${file}.woff2`)).toString('base64')})}`
-const fonts = [['400-normal', 400, 'normal'], ['400-italic', 400, 'italic'], ['700-normal', 700, 'normal'], ['700-italic', 700, 'italic']]
-  .flatMap((f) => [font(...f, 'vietnamese', 'U+0102-0103,U+0110-0111,U+01A0-01A1,U+01AF-01B0,U+0300-0309,U+0323,U+1EA0-1EF9'), font(...f, 'latin', 'U+0000-00FF,U+2000-206F,U+2190-21FF')])
-  .join('')
+const font = (file, style) =>
+  `@font-face{font-family:code;font-weight:100 800;font-style:${style};src:url(data:font/woff2;base64,${readFileSync(path.join(root, `site/node_modules/@homielab/vietnam-ui-mono/files/${file}.woff2`)).toString('base64')})}`
+const fonts = font('vietnam-ui-mono', 'normal') + font('vietnam-ui-mono-italic', 'italic')
 const esc = (t) => t.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c])
 
 function html(app, theme, cursor, screen) {

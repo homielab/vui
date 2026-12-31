@@ -69,8 +69,7 @@ export default defineConfig({
       head: [
         { tag: 'link', attrs: { rel: 'alternate', type: 'application/rss+xml', title: 'Vietnam UI releases', href: '/changelog.xml' } },
         { tag: 'link', attrs: { rel: 'preload', href: '/fonts/vietnam-ui-sans.woff2', as: 'font', type: 'font/woff2', crossorigin: '' } },
-        { tag: 'link', attrs: { rel: 'preload', href: '/fonts/alegreya-latin-700-normal.woff2', as: 'font', type: 'font/woff2', crossorigin: '' } },
-        { tag: 'link', attrs: { rel: 'preload', href: '/fonts/alegreya-vietnamese-700-normal.woff2', as: 'font', type: 'font/woff2', crossorigin: '' } },
+        { tag: 'link', attrs: { rel: 'preload', href: '/fonts/vietnam-ui-serif-display.woff2', as: 'font', type: 'font/woff2', crossorigin: '' } },
       ],
       customCss: [
         './src/styles/layers.css',

@@ -63,10 +63,10 @@
   .vui-lich-bloc-day {
     margin-block-start: 1cqi;
     font-family: var(--vui-font-family-display);
-    font-size: 46cqi;
+    font-size: 40cqi;
     font-weight: var(--vui-font-weight-bold);
     font-variant-numeric: lining-nums;
-    line-height: 1.05;
+    line-height: 1.2;
   }
   .vui-lich-bloc[data-red] .vui-lich-bloc-day,
   .vui-lich-bloc[data-red] .vui-lich-bloc-weekday,
@@ -109,10 +109,10 @@
   }
   .vui-lich-bloc-lunar-number {
     font-family: var(--vui-font-family-display);
-    font-size: 17cqi;
+    font-size: 15cqi;
     font-weight: var(--vui-font-weight-semibold);
     font-variant-numeric: lining-nums;
-    line-height: 1.1;
+    line-height: 1.25;
   }
   .vui-lich-bloc-lunar-month {
     max-inline-size: 34cqi;

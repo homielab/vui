@@ -1,6 +1,6 @@
 ---
 title: "Chữ"
-description: "Vietnam UI Sans cho giao diện, Alegreya cho tiêu đề, và các quy tắc cho chữ tiếng Việt."
+description: "Vietnam UI Sans cho giao diện, Vietnam UI Serif cho tiêu đề, Vietnam UI Mono cho code, và các quy tắc cho chữ tiếng Việt."
 ---
 
 import Preview from '../../components/Preview.astro'
@@ -8,16 +8,17 @@ import Preview from '../../components/Preview.astro'
 | Font | Dùng cho |
 | --- | --- |
 | [Vietnam UI Sans](/vietnam-ui-sans/) | Mọi chữ giao diện, tiêu đề nhỏ trong thẻ (`h3` trở xuống) |
-| Alegreya | Tiêu đề trang và khu vực (`h1`, `h2`, từ 20px), bìa, lời chúc |
-| JetBrains Mono | Mã và giá trị token |
+| [Vietnam UI Serif](/fonts/) | Tiêu đề trang và khu vực (`h1`, `h2`, từ 20px), bìa, lời chúc |
+| [Vietnam UI Mono](/fonts/) | Mã và giá trị token |
 
 - **Vietnam UI Sans** phát triển từ [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro). Dấu chồng (Ặ, Ễ, Ở) ngồi đúng chỗ, số thẳng cột khi bật `tabular-nums`.
-- **Alegreya** có nét bút viết tay, như chữ trong cuốn gia phả. Nét mảnh dễ nhoè ở cỡ nhỏ nên chỉ dùng cho tiêu đề.
-- Cần font cho code hay bài đọc dài, xem [bộ font Vietnam UI](/fonts/).
+- **Vietnam UI Serif** phát triển từ [Literata](https://github.com/googlefonts/literata). Tiêu đề dùng bản Display, nét mảnh dễ nhoè ở cỡ nhỏ; bài đọc dài dùng bản thường.
+- **Vietnam UI Mono** có dấu to hơn, rõ từ 12px.
+- Tải font, so với font bạn đang dùng: xem [bộ font Vietnam UI](/fonts/).
 
-<Preview stack code={`<p style="font-family:var(--vui-font-family-display);font-size:var(--vui-font-size-display);line-height:1.15;font-weight:700">Uống nước nhớ nguồn</p>
-<p style="font-family:var(--vui-font-family-display);font-size:var(--vui-font-size-title);line-height:1.25">Ặ Ễ Ở Ữ: dấu chồng cần khoảng thở</p>
-<p style="font-size:var(--vui-font-size-body-lg);line-height:1.7;max-width:36em">Vietnam UI Sans cho mọi chữ giao diện. Alegreya cho tiêu đề.</p>`} />
+<Preview stack code={`<p style="font-family:var(--vui-font-family-display);font-size:var(--vui-font-size-display);line-height:1.3;font-weight:700">Uống nước nhớ nguồn</p>
+<p style="font-family:var(--vui-font-family-display);font-size:var(--vui-font-size-title);line-height:1.3">Ặ Ễ Ở Ữ: dấu chồng cần khoảng thở</p>
+<p style="font-size:var(--vui-font-size-body-lg);line-height:1.7;max-width:36em">Vietnam UI Sans cho mọi chữ giao diện. Vietnam UI Serif cho tiêu đề.</p>`} />
 
 ## Thang cỡ chữ
 
@@ -33,11 +34,11 @@ import Preview from '../../components/Preview.astro'
 | `--vui-font-size-label` | 12px | số đếm, ký hiệu không dấu |
 
 - Trong CSS, cỡ chữ là `rem` nên phóng theo cài đặt của trình duyệt. Bản native và JSON dùng pixel.
-- Line-height: `--vui-font-line-height-tight` (1.2) cho tiêu đề, `normal` (1.6) cho chữ thân, `relaxed` (1.7) cho bài đọc.
+- Line-height: `--vui-font-line-height-tight` (1.3) cho tiêu đề, `normal` (1.6) cho chữ thân, `relaxed` (1.7) cho bài đọc.
 
 ## Quy tắc cho tiếng Việt
 
 - Dùng cỡ từ 13px (`small`): ở 12px hai dấu chồng (Đời, Ngưu, Dậu) dính vào nhau.
-- Line-height không dưới 1.2, kể cả tiêu đề lớn.
+- Line-height không dưới 1.3, kể cả tiêu đề lớn.
 - Không viết hoa cả câu.
 - Không cắt chữ bằng `overflow: hidden` sát dòng.

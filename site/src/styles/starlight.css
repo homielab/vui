@@ -72,7 +72,7 @@
   --sl-color-red-high: var(--vui-color-gach-900);
 }
 
-/* Headings in Alegreya; content headings get a gold inlay rule */
+/* Headings in the display serif; content headings get a gold inlay rule */
 .sl-markdown-content :is(h1, h2, h3):where(:not(.vui-card-title, .vui-dialog-title, .vui-empty-title, summary > *)) {
   font-family: var(--vui-font-family-display);
   font-weight: 700;
@@ -226,8 +226,8 @@ pre,
   border-bottom: 0;
 }
 .vui-home > .sl-heading-wrapper h2 {
-  font-size: clamp(2.125rem, 4.4vw, 3.5rem);
-  line-height: 1.1;
+  font-size: clamp(1.875rem, 3.9vw, 3.125rem);
+  line-height: 1.3;
   letter-spacing: -0.01em;
   text-wrap: balance;
 }

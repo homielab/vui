@@ -36,17 +36,17 @@
     grid-column: 1 / -1;
     padding: 0.5em 1em;
     border-radius: var(--vui-radius-md);
-    font-size: clamp(1.125rem, 8.5cqi, 1.75rem);
+    font-size: clamp(1rem, 7.3cqi, 1.5rem);
     line-height: 1.35;
     text-wrap: balance;
   }
   .vui-cau-doi-line {
     /* As wide as the longest word; the huge word spacing leaves no room for a second one */
     inline-size: min-content;
-    min-inline-size: 4.2em;
+    min-inline-size: 4.8em;
     padding: 1em 0.6em;
     border-radius: var(--vui-radius-md);
-    font-size: clamp(1.125rem, 8cqi, 1.625rem);
+    font-size: clamp(1rem, 7cqi, 1.4375rem);
     line-height: 1.45;
     word-spacing: 100vw;
   }

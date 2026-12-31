@@ -15,8 +15,8 @@
     background: var(--vui-color-bg-canvas);
     color: var(--vui-color-text-default);
   }
-  /* Display font for titles and section headings only: Alegreya's thin
-     strokes blur at card-heading sizes, above all light on dark. */
+  /* Display font for titles and section headings only: its thin strokes
+     blur at card-heading sizes, above all light on dark. */
   :where(h1, h2) {
     font-family: var(--vui-font-family-display);
   }

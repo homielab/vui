@@ -18,18 +18,14 @@ const themes = ['men-ngoc', 'son-mai', 'dam-sen-som-mai', 'dam-sen-rang-dong'].m
   JSON.parse(readFileSync(path.join(root, `themes/vscode/themes/vui-${name}-color-theme.json`), 'utf8'))
 )
 
-const fontFace = (family, pkg, file, weight, style = 'normal') =>
-  ['vietnamese', 'latin']
-    .map((subset) => {
-      const data = readFileSync(path.join(root, 'site/node_modules/@fontsource', pkg, 'files', `${pkg}-${subset}-${file}.woff2`))
-      const range = subset === 'vietnamese' ? 'U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB' : 'U+0000-00FF,U+2000-206F,U+2190-21FF,U+2700-27BF'
-      return `@font-face{font-family:${family};font-weight:${weight};font-style:${style};src:url(data:font/woff2;base64,${data.toString('base64')}) format('woff2');unicode-range:${range}}`
-    })
-    .join('')
+const fontFace = (family, file, weight, style = 'normal') => {
+  const data = readFileSync(path.join(root, 'site/node_modules/@homielab', file)).toString('base64')
+  return `@font-face{font-family:${family};font-weight:${weight};font-style:${style};src:url(data:font/woff2;base64,${data}) format('woff2')}`
+}
 const fonts =
-  `@font-face{font-family:ui;font-weight:100 900;src:url(data:font/woff2;base64,${readFileSync(path.join(root, 'site/node_modules/@homielab/vietnam-ui-sans/fonts/web/files/vietnam-ui-sans.woff2')).toString('base64')}) format('woff2')}` +
-  fontFace('code', 'jetbrains-mono', '400-normal', 400) +
-  fontFace('code', 'jetbrains-mono', '400-italic', 400, 'italic')
+  fontFace('ui', 'vietnam-ui-sans/fonts/web/files/vietnam-ui-sans.woff2', '100 900') +
+  fontFace('code', 'vietnam-ui-mono/files/vietnam-ui-mono.woff2', '100 800') +
+  fontFace('code', 'vietnam-ui-mono/files/vietnam-ui-mono-italic.woff2', '100 800', 'italic')
 
 const esc = (text) => text.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c])
 

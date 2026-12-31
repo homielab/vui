@@ -1,11 +1,9 @@
 import type { Metadata } from 'next'
-import { Alegreya } from 'next/font/google'
 
 import { THEME_INIT_SCRIPT } from '@/lib/vui'
 import '@homielab/vietnam-ui-sans/index.css'
+import '@homielab/vietnam-ui-serif/display.css'
 import './globals.css'
-
-const display = Alegreya({ subsets: ['latin', 'vietnamese'], variable: '--font-display-vn' })
 
 export const metadata: Metadata = {
   title: 'Vietnam UI · Next.js'
@@ -13,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang='vi' className={display.variable} suppressHydrationWarning>
+    <html lang='vi' suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>

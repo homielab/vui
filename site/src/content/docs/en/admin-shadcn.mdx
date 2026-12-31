@@ -26,7 +26,7 @@ Needs React 19 and Tailwind CSS v4. For a new app, copy the [Admin](/en/examples
 ## CSS while both are in use
 
 ```sh
-npm install @homielab/vui-admin @homielab/vui-react @homielab/vui @homielab/vietnam-ui-sans @fontsource-variable/alegreya
+npm install @homielab/vui-admin @homielab/vui-react @homielab/vui @homielab/vietnam-ui-sans @homielab/vietnam-ui-serif
 ```
 
 In the main CSS file:
@@ -42,7 +42,7 @@ In the main CSS file:
 @import '@homielab/vui/patterns.css';
 @import '@homielab/vui/shadcn.css';
 @import '@homielab/vietnam-ui-sans/index.css';
-@import '@fontsource-variable/alegreya/index.css';
+@import '@homielab/vietnam-ui-serif/display.css';
 
 /* In place of shadcn's (&:is(.dark *)) */
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));

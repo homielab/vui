@@ -46,11 +46,6 @@ const words = t.title.split(' ').map((word) => [...word].map((c) => ({ c, bare: 
 </div>
 
 <style is:global>
-  /* A page about fonts is set in them: the serif for titles, the mono for code */
-  :root:root:has(.fonts-hero) {
-    --vui-font-family-display: 'Vietnam UI Serif Display', 'Alegreya Fallback', Georgia, serif;
-    --vui-font-family-mono: 'Vietnam UI Mono', 'JetBrains Mono Fallback', ui-monospace, monospace;
-  }
   .fonts-hero h1#_top {
     font-family: var(--vui-font-family-display);
     font-size: clamp(3rem, 12.4vw, 10.25rem);

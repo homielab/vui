@@ -102,10 +102,10 @@ Values of the default theme, Mái đình. Đầm sen has the same names with its
 | `vui-radius-lg` | `16px` |
 | `vui-radius-pill` | `999px` |
 | `vui-radius-seal` | `3px` |
-| `vui-font-family-display` | `Alegreya, 'Alegreya Variable', 'Noto Serif', Georgia, serif` |
-| `vui-font-family-title` | `Alegreya, 'Alegreya Variable', 'Noto Serif', Georgia, serif` |
+| `vui-font-family-display` | `'Vietnam UI Serif Display', 'Vietnam UI Serif', Alegreya, 'Alegreya Variable', 'Noto Serif', Georgia, serif` |
+| `vui-font-family-title` | `'Vietnam UI Serif Display', 'Vietnam UI Serif', Alegreya, 'Alegreya Variable', 'Noto Serif', Georgia, serif` |
 | `vui-font-family-sans` | `'Vietnam UI Sans', 'Be Vietnam Pro', system-ui, sans-serif` |
-| `vui-font-family-mono` | `'JetBrains Mono', ui-monospace, monospace` |
+| `vui-font-family-mono` | `'Vietnam UI Mono', 'JetBrains Mono', ui-monospace, monospace` |
 | `vui-font-weight-regular` | `400` |
 | `vui-font-weight-medium` | `500` |
 | `vui-font-weight-semibold` | `600` |
@@ -118,7 +118,7 @@ Values of the default theme, Mái đình. Đầm sen has the same names with its
 | `vui-font-size-body` | `15px` |
 | `vui-font-size-small` | `13px` |
 | `vui-font-size-label` | `12px` |
-| `vui-font-line-height-tight` | `1.2` |
+| `vui-font-line-height-tight` | `1.3` |
 | `vui-font-line-height-normal` | `1.6` |
 | `vui-font-line-height-relaxed` | `1.7` |
 | `vui-opacity-pattern-quiet` | `0.1` |

@@ -1254,13 +1254,15 @@
       "$type": "fontFamily",
       "display": {
         "$value": [
+          "Vietnam UI Serif Display",
+          "Vietnam UI Serif",
           "Alegreya",
           "Alegreya Variable",
           "Noto Serif",
           "Georgia",
           "serif"
         ],
-        "$description": "Headings, covers, greetings. Calligraphic serif."
+        "$description": "Headings, covers, greetings. A serif drawn for Vietnamese."
       },
       "title": {
         "$value": "{font.family.display}",
@@ -1277,6 +1279,7 @@
       },
       "mono": {
         "$value": [
+          "Vietnam UI Mono",
           "JetBrains Mono",
           "ui-monospace",
           "monospace"
@@ -1353,7 +1356,7 @@
       "$type": "number",
       "$description": "Generous: stacked Vietnamese marks (Ặ, Ễ, Ở) need room above the line.",
       "tight": {
-        "$value": 1.2
+        "$value": 1.3
       },
       "normal": {
         "$value": 1.6

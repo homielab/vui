@@ -1,5 +1,5 @@
 import '@homielab/vietnam-ui-sans/index.css'
-import '@fontsource-variable/alegreya'
+import '@homielab/vietnam-ui-serif/display.css'
 import './index.css'
 
 import { StrictMode } from 'react'

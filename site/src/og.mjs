@@ -15,13 +15,9 @@ import { lotusSvg } from '../../src/lotus/lotus.mjs'
 const require = createRequire(import.meta.url)
 const color = (name) => tokens.themes.light[`vui-color-${name}`]
 
-// Alegreya is two files: the Vietnamese subset holds the marked letters, latin the rest.
-const face = (pkg, name) =>
-  ['vietnamese', 'latin'].map((subset) =>
-    create(readFileSync(path.join(path.dirname(require.resolve(`${pkg}/package.json`)), 'files', `${name.replaceAll('*', subset)}.woff2`)))
-  )
 const FACES = {
-  display: face('@fontsource/alegreya', 'alegreya-*-700-normal'),
+  // fontkitten cannot set the weight of a variable woff2, so the bold comes from the static files
+  display: ['extra', 'latin'].map((subset) => create(readFileSync(require.resolve(`@fontsource/vietnam-ui-serif/files/vietnam-ui-serif-${subset}-700-normal.woff2`)))),
   body: [create(readFileSync(require.resolve('@homielab/vietnam-ui-sans/files/vietnam-ui-sans.woff2')))]
 }
 

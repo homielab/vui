@@ -109,5 +109,5 @@ Cùng bảng màu còn có theme cho [VS Code, Zed, Neovim và terminal](https:/
 
 [MIT](LICENSE) © HomieLab. Hai phần có giấy phép riêng:
 
-- Font [Vietnam UI Sans](https://github.com/homielab/vietnam-ui-fonts) (phát triển từ [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro)) và [Alegreya](https://fonts.google.com/specimen/Alegreya): SIL Open Font License.
+- Font [Vietnam UI Sans](https://github.com/homielab/vietnam-ui-fonts) và Vietnam UI Mono (phát triển từ [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro)), Vietnam UI Serif (từ [Literata](https://github.com/googlefonts/literata)): SIL Open Font License.
 - Ảnh trong `site/public/origins/`: theo [danh sách từng ảnh](site/public/origins/README.md).

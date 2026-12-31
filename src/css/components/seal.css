@@ -24,8 +24,9 @@
     color: var(--vui-color-primary-on);
     font-family: var(--vui-font-family-display);
     font-weight: var(--vui-font-weight-bold);
+    font-size: 0.87em;
     font-variant-numeric: lining-nums;
-    line-height: 1.05;
+    line-height: 1.2;
     text-align: center;
   }
   .vui-seal:where([data-size='sm']) {

@@ -31,7 +31,7 @@
     display: block;
     color: var(--vui-color-text-default);
     font-family: var(--vui-font-family-title);
-    font-size: var(--vui-font-size-display);
+    font-size: calc(var(--vui-font-size-display) * 0.87);
     font-weight: var(--vui-font-weight-semibold);
     line-height: 1.1;
     animation: vui-countdown-turn var(--vui-duration-fast) ease-out;
