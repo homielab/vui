@@ -15,7 +15,9 @@ import {
   DescriptionList
 } from '../../registry/vui/ui/description-list'
 import { InputGroup, InputGroupButton } from '../../registry/vui/ui/input-group'
+import { EventCalendar } from '../../registry/vui/ui/event-calendar'
 import { ImageGallery } from '../../registry/vui/ui/lightbox'
+import { MentionInput } from '../../registry/vui/ui/mention-input'
 import { Meter } from '../../registry/vui/ui/meter'
 import { PasswordInput } from '../../registry/vui/ui/password-input'
 import { QrCode } from '../../registry/vui/ui/qr-code'
@@ -124,6 +126,70 @@ test('SearchInput: asks once typing stops, at once on Enter and when cleared, ne
   await type(input, 'x')
   await click(named('Xoá chữ đang tìm')!)
   expect([input.value, document.activeElement === input]).toEqual(['', true])
+})
+
+test('SearchInput: words emptied from outside can be asked for again', async () => {
+  const asked: string[] = []
+  function Search() {
+    const [text, setText] = useState('')
+    return (
+      <>
+        <SearchInput
+          label='Tìm'
+          value={text}
+          onValueChange={setText}
+          onSearch={(words) => asked.push(words)}
+        />
+        <button type='button' onClick={() => setText('')}>
+          Bỏ lọc
+        </button>
+      </>
+    )
+  }
+  const host = await mount(<Search />)
+  await type(field(host), 'chè')
+  await press('Enter')
+  await click(named('Bỏ lọc')!)
+  await type(field(host), 'chè')
+  await press('Enter')
+  expect(asked).toEqual(['chè', 'chè'])
+})
+
+test('MentionInput: resetting the form brings back the first text', async () => {
+  const host = await mount(
+    <form>
+      <MentionInput
+        label='Lời nhắn'
+        name='loi'
+        people={[]}
+        defaultValue='Chào'
+      />
+    </form>
+  )
+  await type(host.querySelector('textarea')!, 'Khác')
+  expect(sent(host)).toEqual(['loi=Khác'])
+  await act(async () => host.querySelector('form')!.reset())
+  expect(sent(host)).toEqual(['loi=Chào'])
+})
+
+test('EventCalendar, week: an event over several days is handed back as it was given', async () => {
+  const trip = {
+    id: 'a',
+    title: 'Về quê',
+    start: new Date(2026, 1, 17, 8),
+    end: new Date(2026, 1, 19, 17)
+  }
+  const pressed: unknown[] = []
+  await mount(
+    <EventCalendar
+      events={[trip]}
+      defaultDate={trip.start}
+      defaultView='week'
+      onEventClick={(event) => pressed.push(event)}
+    />
+  )
+  await click(document.querySelector('.vui-events-long .vui-event')!)
+  expect(pressed[0]).toBe(trip)
 })
 
 test('TagsInput: Enter, comma and blur add; doubles are dropped; Backspace takes back; the form gets one value each', async () => {

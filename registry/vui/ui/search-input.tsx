@@ -53,11 +53,18 @@ export function SearchInput({
   const refs = useMemo(() => mergeRefs(input, ref), [ref])
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
   const asked = useRef(text)
+  const typed = useRef(text)
   const search = useRef(onSearch)
   useEffect(() => {
     search.current = onSearch
   })
   useEffect(() => () => clearTimeout(timer.current), [])
+  // Emptied from outside (a reset, "clear filters"): the same words can be asked for again
+  useEffect(() => {
+    if (text || !typed.current) return
+    clearTimeout(timer.current)
+    typed.current = asked.current = ''
+  }, [text])
   useEffect(
     () => onFormReset(input.current, () => setOwn(defaultValue)),
     [defaultValue]
@@ -71,6 +78,7 @@ export function SearchInput({
   }
 
   function change(next: string) {
+    typed.current = next
     setOwn(next)
     onValueChange?.(next)
     clearTimeout(timer.current)

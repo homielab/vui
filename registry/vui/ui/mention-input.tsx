@@ -5,7 +5,7 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { useVuiLocale } from '@/registry/vui/lib/locale'
 import { mentionInputText } from '@/registry/vui/lib/messages'
 import { timKhongDau } from '@/registry/vui/lib/vi'
-import { cx, mergeRefs } from '@/registry/vui/lib/vui'
+import { cx, mergeRefs, onFormReset } from '@/registry/vui/lib/vui'
 import { Textarea, type TextareaProps } from '@/registry/vui/ui/textarea'
 
 export interface MentionPerson {
@@ -77,6 +77,15 @@ export function MentionInput({
   const [active, setActive] = useState(0)
   const area = useRef<HTMLTextAreaElement>(null)
   const refs = useMemo(() => mergeRefs(area, ref), [ref])
+  const first = useRef(defaultValue)
+  useEffect(
+    () =>
+      onFormReset(area.current, () => {
+        setOwn(first.current)
+        setClosedAt(null)
+      }),
+    []
+  )
   // Where the caret goes once a name is in
   const next = useRef<number | null>(null)
   useEffect(() => {

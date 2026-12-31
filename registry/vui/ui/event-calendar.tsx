@@ -285,9 +285,10 @@ export function EventCalendar({
   const chip = (
     event: CalendarEvent,
     style?: CSSProperties,
-    withEnd = false
+    withEnd = false,
+    untimed = event.allDay
   ) => {
-    const time = event.allDay
+    const time = untimed
       ? null
       : withEnd
         ? `${clock(event.start)}–${clock(endOf(event))}`
@@ -455,7 +456,7 @@ export function EventCalendar({
               </header>
               <ul className='vui-events-long' aria-label={words.allDay}>
                 {long[i].map((event) => (
-                  <li key={event.id}>{chip({ ...event, allDay: true })}</li>
+                  <li key={event.id}>{chip(event, undefined, false, true)}</li>
                 ))}
               </ul>
               <ul className='vui-events-hours'>
