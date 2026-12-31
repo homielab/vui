@@ -12,6 +12,10 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 - Docs for AI agents (`llms-full.txt` and the `.md` copy of a page): texts of photos are no longer cut off at a quotation mark.
 
+### Changed
+
+- **The CSS files are half as large.** `vui.css`, `core.css`, `components.css` and the file of each component ship without the comments of their source: `vui.css` goes from 75 to 40 KB gzipped. No rule changed.
+
 ## 0.19.0 - 2026-12-30
 
 ### Added

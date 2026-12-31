@@ -36,9 +36,13 @@ const counts = (entries) => {
 }
 
 test('vui.css stays small enough to load whole (gzip)', () => {
-  const limit = 75_000
+  const limit = 50_000
   const gzip = gzipSync(read('vui.css')).length
   assert.ok(gzip < limit, `vui.css is ${gzip} bytes gzipped, over ${limit}`)
+})
+
+test('the shipped component CSS carries no comments: they are half of its gzipped size', () => {
+  for (const name of names) assert.doesNotMatch(read(`components/${name}.css`).replace(/^\/\*![^\n]*\n/, ''), /\/\*/, name)
 })
 
 test('tokens.css + base.css + every component file hold exactly the rules of vui.css', () => {

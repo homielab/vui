@@ -184,6 +184,13 @@ const { light, tokensCss, tokensJson } = themes[0]
 // needs _shared. vui.css takes them in that order (what a file needs comes
 // before it), so a component loaded on its own cascades as it does in vui.css.
 const read = (p) => readFile(path.join(root, p), 'utf8')
+// Comments explain the source and are half of its gzipped size: dist/ goes without them (strings are kept whole)
+const stripComments = (css) =>
+  css
+    .replace(/("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|\/\*[\s\S]*?\*\//g, (_, string) => string ?? '')
+    .replace(/[ \t]+$/gm, '')
+    .replace(/\n{2,}/g, '\n')
+    .replace(/^\n/, '')
 const componentDir = path.join(root, 'src/css/components')
 const componentFiles = (await readdir(componentDir)).filter((f) => f.endsWith('.css')).sort()
 const sources = {}
@@ -193,7 +200,7 @@ for (const file of componentFiles) {
   const header = text.match(/^\/\* @requires ([^*]+)\*\/\n/)
   const requires = header ? header[1].trim().split(/\s+/) : []
   if (name !== '_shared') requires.unshift('_shared')
-  sources[name] = { requires, css: header ? text.slice(header[0].length) : text }
+  sources[name] = { requires, css: stripComments(header ? text.slice(header[0].length) : text) }
 }
 const order = []
 const visit = (name, from = []) => {
@@ -205,7 +212,7 @@ const visit = (name, from = []) => {
 }
 for (const name of Object.keys(sources)) visit(name)
 const components = order.map((name) => sources[name].css).join('\n')
-const baseCss = await read('src/css/base.css')
+const baseCss = stripComments(await read('src/css/base.css'))
 
 // No theme inside: an app adds one of dist/themes/*.css. vui.css is the default theme + this.
 const coreRules = `
