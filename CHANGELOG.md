@@ -17,6 +17,7 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ### Fixed
 
+- `Stat`: in a group, a long amount such as `9.755.000 ₫` keeps its sign on the same line; the stat takes the room or moves to the next row.
 - **Docs set in fonts 1.3.1**: in Vietnam UI Mono and Serif the circumflex of `ấ ề ổ` sits over the letter.
 - **Fonts page**: the bars that compare two fonts are drawn to scale; a long one was cut short and looked equal to its neighbour.
 - **Fonts page on phones**: titles have room between lines, so the `ố` of "gốm" no longer touches the `g` above; the sample order keeps every row on one line.

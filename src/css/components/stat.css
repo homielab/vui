@@ -27,6 +27,9 @@
      ones on its own edge, so a wrapped row gets a line above it and none at the sides */
   .vui-stats > .vui-stat {
     flex: 1 1 11rem;
+    /* As wide as its figure at least: a long amount moves the stat to the next row, its ₫ stays with it */
+    min-inline-size: auto;
+    max-inline-size: calc(100% + 1px);
     margin-block-start: -1px;
     margin-inline-start: -1px;
     border-block-start: 1px solid var(--vui-color-border-default);
@@ -81,6 +84,7 @@
     font-weight: var(--vui-font-weight-semibold);
     font-variant-numeric: tabular-nums;
     line-height: 1.15;
+    overflow-wrap: break-word;
   }
   /* A figure that needs a look: the label or the line under it says why */
   .vui-stat[data-tone='accent'] > .vui-stat-value {
