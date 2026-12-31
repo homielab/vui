@@ -1,6 +1,6 @@
 {
   "name": "@homielab/vui-admin",
-  "version": "0.20.0",
+  "version": "0.21.0",
   "description": "The frame of an admin app in Vietnam UI (vui): sign-in, sidebar, top bar, breadcrumb, light and dark themes, error and offline pages. You write the menu and the pages.",
   "license": "MIT",
   "author": "HomieLab (https://homielab.com)",
@@ -56,8 +56,8 @@
     "@homielab/vietnam-ui-serif": "^1.3.1"
   },
   "peerDependencies": {
-    "@homielab/vui": "^0.20.0",
-    "@homielab/vui-react": "^0.20.0",
+    "@homielab/vui": "^0.21.0",
+    "@homielab/vui-react": "^0.21.0",
     "@tanstack/react-router": "^1.172.0",
     "@types/react": ">=19",
     "react": ">=19",

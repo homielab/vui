@@ -4,6 +4,8 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
+## 0.21.0 - 2027-01-01
+
 ### Added
 
 - **A page for each font**: [Vietnam UI Mono](https://vui.homielab.com/vietnam-ui-mono/) and [Vietnam UI Serif](https://vui.homielab.com/vietnam-ui-serif/) join Vietnam UI Sans, in Vietnamese and English: type your own text, compare with the font you use, copy any character, download.
