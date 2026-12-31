@@ -24,9 +24,9 @@
         "@fontsource/source-code-pro": "^6.0.3",
         "@fontsource/source-serif-4": "^6.0.3",
         "@fontsource/vietnam-ui-serif": "^6.0.0",
-        "@homielab/vietnam-ui-mono": "1.3.0",
-        "@homielab/vietnam-ui-sans": "1.3.0",
-        "@homielab/vietnam-ui-serif": "1.3.0",
+        "@homielab/vietnam-ui-mono": "1.3.1",
+        "@homielab/vietnam-ui-sans": "1.3.1",
+        "@homielab/vietnam-ui-serif": "1.3.1",
         "@homielab/vui": "file:..",
         "astro": "7.5.5",
         "fontkitten": "1.0.3",
@@ -290,11 +290,11 @@
 
     "@happy-dom/global-registrator": ["@happy-dom/global-registrator@21.0.4", "", { "dependencies": { "@types/node": ">=20.0.0", "happy-dom": "^21.0.4" } }, "sha512-Bbr0hW9hhDhBf3Jp0EyDlkCbFgbr0z2jd3BMKYOYW+fOkPM4Nx195GMXyCtRCGEgoNn6i09FabXrSkNFm2ONzg=="],
 
-    "@homielab/vietnam-ui-mono": ["@homielab/vietnam-ui-mono@1.3.0", "", {}, "sha512-xFzGz4QqPBKBfLoBvs55H48h1SxMPiv8mFech5fwU/htgdH/Y8VMrcx+KijchB8jnOLbOIT8ie1fL97npu0ExA=="],
+    "@homielab/vietnam-ui-mono": ["@homielab/vietnam-ui-mono@1.3.1", "", {}, "sha512-316ZXlo7fSKrIxbJDNQHKCmtq5Lx3p9OJavIwbm9rZFsDkayTbjQytzqQjDnE4KJTzYRzSrpMF+0ILdsRsmmcw=="],
 
-    "@homielab/vietnam-ui-sans": ["@homielab/vietnam-ui-sans@1.3.0", "", {}, "sha512-StLn6OIGe5Nt6FTgA1LM8BQqmjImY2MUcIUKuyU2pzYmAjxcVkZFULfqSygSkHmAOQjMn8iyIpuZyuKmQdDYwQ=="],
+    "@homielab/vietnam-ui-sans": ["@homielab/vietnam-ui-sans@1.3.1", "", {}, "sha512-IXVHHCkHvDyXC/te0dudbPDaF3b8kL0IHGVdTou9g1PMECq5qzjJk2B3TVl7nxngzaRqi8p+cy/fc5onVWJp+A=="],
 
-    "@homielab/vietnam-ui-serif": ["@homielab/vietnam-ui-serif@1.3.0", "", {}, "sha512-H1wEUqbfksJDRKMEeA30mL/A+VlBOr3jdqIor4t8eIUJDX4s9GVRt+jblqw4spqFlKWkwi9RiMQYy1oi/Ackug=="],
+    "@homielab/vietnam-ui-serif": ["@homielab/vietnam-ui-serif@1.3.1", "", {}, "sha512-nYq1eno6KpiCeo6WkxTw/jRX0Rx7mlxw5nIT00L4/GuCxj4WGV0cpdh03uh6pv7XsE3KHvT3jRz+vhDzLpKj9A=="],
 
     "@homielab/vui": ["@homielab/vui@file:..", { "devDependencies": { "@axe-core/playwright": "4.14.1", "@base-ui/react": "1.10.0", "@happy-dom/global-registrator": "21.0.4", "@playwright/test": "1.66.1", "@tanstack/react-router": "1.172.1", "@types/react": "19.3.4", "@types/react-dom": "19.3.0", "@typescript-eslint/parser": "8.76.0", "@typescript/native": "npm:typescript@7.0.2", "eslint": "10.17.0", "eslint-plugin-react-hooks": "7.1.1", "lightningcss": "1.33.0", "react": "19.3.1", "react-dom": "19.3.1", "shadcn": "4.24.1", "style-dictionary": "5.8.1", "tailwindcss": "4.3.5", "typescript": "npm:@typescript/typescript6@6.0.2" }, "hasInstallScript": true, "bin": { "vui": "cli/index.mjs" } }],
 

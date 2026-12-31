@@ -7,6 +7,7 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 ### Added
 
 - **A page for each font**: [Vietnam UI Mono](https://vui.homielab.com/vietnam-ui-mono/) and [Vietnam UI Serif](https://vui.homielab.com/vietnam-ui-serif/) join Vietnam UI Sans, in Vietnamese and English: type your own text, compare with the font you use, copy any character, download.
+- **Films** on the fonts and icons pages; they load from YouTube only when played.
 
 ### Changed
 
@@ -16,6 +17,7 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ### Fixed
 
+- **Docs set in fonts 1.3.1**: in Vietnam UI Mono and Serif the circumflex of `ấ ề ổ` sits over the letter.
 - **Fonts page**: the bars that compare two fonts are drawn to scale; a long one was cut short and looked equal to its neighbour.
 - **Fonts page on phones**: titles have room between lines, so the `ố` of "gốm" no longer touches the `g` above; the sample order keeps every row on one line.
 
