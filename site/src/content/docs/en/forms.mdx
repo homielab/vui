@@ -1,0 +1,156 @@
+---
+title: "Forms"
+description: "Validation and sending with Vietnam UI fields: the browser alone, server actions, React Hook Form or TanStack Form."
+---
+
+Every field has a label, a hint and an error of its own, and works in a plain `<form>`. Add a form library only when the form needs one.
+
+| Your form | Use |
+| --- | --- |
+| A few fields, simple rules | The browser's validation, nothing to install |
+| Checked and saved on the server | A server action with `useActionState` |
+| Many fields, rules between fields | React Hook Form or TanStack Form, with Zod if you like schemas |
+
+## The browser's validation
+
+Put `required`, `type`, `minLength`, `min` or `pattern` on the field. When the form is sent, the message shows inside the field in the language of the components, focus goes to the first wrong field, and the form stays.
+
+```tsx
+<form action='/members' method='post'>
+  <Input label='Full name' name='name' required />
+  <Input label='Email' name='email' type='email' />
+  <DatePicker label='Date of birth' name='born' max={new Date()} />
+  <Button type='submit'>Save</Button>
+</form>
+```
+
+All fields send a value with `name`: DatePicker `yyyy-mm-dd`, TimePicker `HH:mm`, CurrencyInput the number alone, TagsInput and a Combobox with `multiple` one value each. A `reset` puts every field back to its `defaultValue`.
+
+## Server actions
+
+```tsx
+'use server'
+
+export async function invite(last: { email?: string }, form: FormData) {
+  const email = String(form.get('email'))
+  if (await isMember(email)) return { error: 'This person is already a member.', email }
+  await sendInvitation(email)
+  return { done: true }
+}
+```
+
+```tsx
+import { useActionState } from 'react'
+
+import { Alert } from '@/components/ui/alert'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+
+type State = { error?: string; email?: string; done?: boolean }
+
+export function InviteForm({ invite }: { invite: (last: State, form: FormData) => Promise<State> }) {
+  const [state, action, sending] = useActionState(invite, {})
+  return (
+    <form action={action}>
+      {/* What was typed comes back from the action: React empties the form after it */}
+      <Input label='Email' name='email' type='email' required defaultValue={state.email} error={state.error} />
+      <Button type='submit' loading={sending}>Invite</Button>
+      {state.done && <Alert live tone='success' title='Invitation sent' />}
+    </form>
+  )
+}
+```
+
+`loading` keeps the button from being pressed twice and keeps focus on it.
+
+## React Hook Form
+
+Native fields (Input, Textarea, Select, Checkbox, PasswordInput…) take `register`. Fields with a value of their own (DatePicker, TimePicker, Combobox, CurrencyInput, TagsInput, ColorPicker) go in a `Controller`.
+
+```tsx
+import { zodResolver } from '@hookform/resolvers/zod'
+import { Controller, useForm } from 'react-hook-form'
+import { z } from 'zod'
+
+import { Button } from '@/components/ui/button'
+import { DatePicker } from '@/components/ui/date-picker'
+import { Input } from '@/components/ui/input'
+
+const member = z.object({
+  name: z.string().trim().min(1, 'Enter a full name.'),
+  born: z.date({ error: 'Choose a date of birth.' })
+})
+
+export function MemberForm({ save }: { save: (data: z.output<typeof member>) => Promise<void> }) {
+  const { control, register, handleSubmit, formState } = useForm({ resolver: zodResolver(member) })
+  const { errors, isSubmitting } = formState
+  return (
+    <form noValidate onSubmit={handleSubmit(save)}>
+      <Input label='Full name' {...register('name')} error={errors.name?.message} />
+      <Controller
+        control={control}
+        name='born'
+        render={({ field }) => (
+          <DatePicker label='Date of birth' value={field.value ?? null} onValueChange={field.onChange} error={errors.born?.message} />
+        )}
+      />
+      <Button type='submit' loading={isSubmitting}>Save</Button>
+    </form>
+  )
+}
+```
+
+`noValidate` leaves the messages to the library. Without it the browser's come first.
+
+## TanStack Form
+
+```tsx
+import { useForm } from '@tanstack/react-form'
+
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { TagsInput } from '@/components/ui/tags-input'
+
+export function PostForm({ save }: { save: (post: { title: string; tags: string[] }) => Promise<void> }) {
+  const form = useForm({
+    defaultValues: { title: '', tags: [] as string[] },
+    onSubmit: ({ value }) => save(value)
+  })
+  return (
+    <form
+      noValidate
+      onSubmit={(event) => {
+        event.preventDefault()
+        void form.handleSubmit()
+      }}>
+      <form.Field name='title' validators={{ onSubmit: ({ value }) => (value.trim() ? undefined : 'Enter a title.') }}>
+        {(field) => (
+          <Input
+            label='Title'
+            name={field.name}
+            value={field.state.value}
+            onBlur={field.handleBlur}
+            onChange={(event) => field.handleChange(event.currentTarget.value)}
+            error={field.state.meta.errors[0]}
+          />
+        )}
+      </form.Field>
+      <form.Field name='tags'>
+        {(field) => <TagsInput label='Tags' value={field.state.value} onValueChange={field.handleChange} />}
+      </form.Field>
+      <form.Subscribe selector={(state) => state.isSubmitting}>
+        {(sending) => <Button type='submit' loading={sending}>Publish</Button>}
+      </form.Subscribe>
+    </form>
+  )
+}
+```
+
+## Guidelines
+
+- **When to show an error**: on sending, or on leaving a field. Not while the person is still typing the first time.
+- **What it says**: what is wrong and how to fix it, "Enter a full name.", not "Invalid".
+- **Errors about the whole form**, such as a lost connection: an [Alert](/en/components/alert/) with `live` above the buttons, not a toast that disappears.
+- **Required fields**: `required` draws the mark. When nearly all are required, mark the optional ones with a hint instead.
+- **Do not disable the send button** while something is wrong: let the person press it and show them what is missing.
+- **The server checks again**: whatever runs in the browser can be skipped.

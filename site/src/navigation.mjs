@@ -41,6 +41,7 @@ export const NAV = [
   {
     label: ['Hướng dẫn', 'Guides'],
     items: [
+      ['forms', 'Form', 'Forms'],
       ['vietnamese-colors', 'Bảng màu truyền thống Việt Nam', 'Traditional Vietnamese colours'],
       ['vietnamese-text', 'Giao diện cho tiếng Việt', 'UI for Vietnamese text']
     ]

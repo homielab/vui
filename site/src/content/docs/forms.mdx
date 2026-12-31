@@ -1,0 +1,156 @@
+---
+title: "Form"
+description: "Kiểm lỗi và gửi dữ liệu với các ô nhập Vietnam UI: chỉ trình duyệt, server action, React Hook Form hay TanStack Form."
+---
+
+Ô nhập nào cũng có nhãn, gợi ý và lỗi riêng, và dùng được ngay trong một thẻ `<form>` thường. Chỉ thêm thư viện form khi form thật sự cần.
+
+| Form của bạn | Dùng |
+| --- | --- |
+| Vài ô, điều kiện đơn giản | Kiểm lỗi của trình duyệt, không phải cài gì |
+| Kiểm và lưu ở máy chủ | Server action với `useActionState` |
+| Nhiều ô, điều kiện giữa các ô | React Hook Form hoặc TanStack Form, thêm Zod nếu bạn thích viết schema |
+
+## Kiểm lỗi của trình duyệt
+
+Đặt `required`, `type`, `minLength`, `min` hoặc `pattern` lên ô. Khi gửi form, lời báo hiện ngay trong ô bằng tiếng Việt, focus tới ô sai đầu tiên và form không gửi đi.
+
+```tsx
+<form action='/members' method='post'>
+  <Input label='Họ và tên' name='name' required />
+  <Input label='Email' name='email' type='email' />
+  <DatePicker label='Ngày sinh' name='born' max={new Date()} />
+  <Button type='submit'>Lưu</Button>
+</form>
+```
+
+Ô nào có `name` cũng gửi giá trị: DatePicker gửi `yyyy-mm-dd`, TimePicker gửi `HH:mm`, CurrencyInput chỉ gửi con số, TagsInput và Combobox có `multiple` gửi từng giá trị một. Khi `reset`, mọi ô về lại `defaultValue`.
+
+## Server action
+
+```tsx
+'use server'
+
+export async function invite(last: { email?: string }, form: FormData) {
+  const email = String(form.get('email'))
+  if (await isMember(email)) return { error: 'Người này đã là thành viên.', email }
+  await sendInvitation(email)
+  return { done: true }
+}
+```
+
+```tsx
+import { useActionState } from 'react'
+
+import { Alert } from '@/components/ui/alert'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+
+type State = { error?: string; email?: string; done?: boolean }
+
+export function InviteForm({ invite }: { invite: (last: State, form: FormData) => Promise<State> }) {
+  const [state, action, sending] = useActionState(invite, {})
+  return (
+    <form action={action}>
+      {/* Chữ đã gõ do action trả về, vì React xoá trắng form sau khi chạy xong */}
+      <Input label='Email' name='email' type='email' required defaultValue={state.email} error={state.error} />
+      <Button type='submit' loading={sending}>Mời</Button>
+      {state.done && <Alert live tone='success' title='Đã gửi lời mời' />}
+    </form>
+  )
+}
+```
+
+`loading` chặn bấm hai lần mà nút vẫn giữ focus.
+
+## React Hook Form
+
+Ô gốc của trình duyệt (Input, Textarea, Select, Checkbox, PasswordInput…) nhận `register`. Ô có giá trị riêng (DatePicker, TimePicker, Combobox, CurrencyInput, TagsInput, ColorPicker) đặt trong `Controller`.
+
+```tsx
+import { zodResolver } from '@hookform/resolvers/zod'
+import { Controller, useForm } from 'react-hook-form'
+import { z } from 'zod'
+
+import { Button } from '@/components/ui/button'
+import { DatePicker } from '@/components/ui/date-picker'
+import { Input } from '@/components/ui/input'
+
+const member = z.object({
+  name: z.string().trim().min(1, 'Nhập họ và tên.'),
+  born: z.date({ error: 'Chọn ngày sinh.' })
+})
+
+export function MemberForm({ save }: { save: (data: z.output<typeof member>) => Promise<void> }) {
+  const { control, register, handleSubmit, formState } = useForm({ resolver: zodResolver(member) })
+  const { errors, isSubmitting } = formState
+  return (
+    <form noValidate onSubmit={handleSubmit(save)}>
+      <Input label='Họ và tên' {...register('name')} error={errors.name?.message} />
+      <Controller
+        control={control}
+        name='born'
+        render={({ field }) => (
+          <DatePicker label='Ngày sinh' value={field.value ?? null} onValueChange={field.onChange} error={errors.born?.message} />
+        )}
+      />
+      <Button type='submit' loading={isSubmitting}>Lưu</Button>
+    </form>
+  )
+}
+```
+
+`noValidate` để thư viện lo phần lời báo. Không có nó, lời báo của trình duyệt hiện trước.
+
+## TanStack Form
+
+```tsx
+import { useForm } from '@tanstack/react-form'
+
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { TagsInput } from '@/components/ui/tags-input'
+
+export function PostForm({ save }: { save: (post: { title: string; tags: string[] }) => Promise<void> }) {
+  const form = useForm({
+    defaultValues: { title: '', tags: [] as string[] },
+    onSubmit: ({ value }) => save(value)
+  })
+  return (
+    <form
+      noValidate
+      onSubmit={(event) => {
+        event.preventDefault()
+        void form.handleSubmit()
+      }}>
+      <form.Field name='title' validators={{ onSubmit: ({ value }) => (value.trim() ? undefined : 'Nhập tiêu đề.') }}>
+        {(field) => (
+          <Input
+            label='Tiêu đề'
+            name={field.name}
+            value={field.state.value}
+            onBlur={field.handleBlur}
+            onChange={(event) => field.handleChange(event.currentTarget.value)}
+            error={field.state.meta.errors[0]}
+          />
+        )}
+      </form.Field>
+      <form.Field name='tags'>
+        {(field) => <TagsInput label='Nhãn' value={field.state.value} onValueChange={field.handleChange} />}
+      </form.Field>
+      <form.Subscribe selector={(state) => state.isSubmitting}>
+        {(sending) => <Button type='submit' loading={sending}>Đăng</Button>}
+      </form.Subscribe>
+    </form>
+  )
+}
+```
+
+## Hướng dẫn
+
+- **Khi nào báo lỗi**: lúc gửi, hoặc lúc rời ô. Không báo khi người dùng còn đang gõ lần đầu.
+- **Nói gì**: sai chỗ nào và sửa ra sao, "Nhập họ và tên.", không viết "Không hợp lệ".
+- **Lỗi của cả form**, như mất mạng: dùng [Alert](/components/alert/) có `live` đặt trên hàng nút, không dùng toast vì toast sẽ biến mất.
+- **Ô bắt buộc**: `required` tự vẽ dấu sao. Nếu gần như ô nào cũng bắt buộc, hãy ghi "không bắt buộc" ở gợi ý của những ô còn lại.
+- **Đừng khoá nút gửi** khi còn thiếu: cứ để người dùng bấm rồi chỉ cho họ chỗ thiếu.
+- **Máy chủ kiểm lại**: mọi thứ chạy trong trình duyệt đều có thể bị bỏ qua.
