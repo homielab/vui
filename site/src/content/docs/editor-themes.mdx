@@ -1,15 +1,24 @@
 ---
 title: "VS Code, Zed và Terminal"
-description: "Theme Men Ngọc và Sơn Mài cho VS Code, Zed, Neovim, Helix, tmux, Ghostty, Kitty, Alacritty, WezTerm, Windows Terminal, iTerm2, GNOME Terminal và Ptyxis."
+description: "Men Ngọc, Sơn Mài, Đầm Sen cho VS Code, Zed, Neovim, Helix, tmux, Ghostty, Kitty, Alacritty, WezTerm, Windows Terminal, iTerm2, GNOME Terminal, Ptyxis."
 ---
 
 import ThemeShots from '../../components/ThemeShots.astro'
 
-Hai theme Men Ngọc (sáng) và Sơn Mài (tối) lấy màu từ token của Vietnam UI: từ khoá đỏ son, chuỗi xanh lúa, số vàng, hàm chàm, kiểu ngọc bích. Tab đang mở có vạch đỏ son như con dấu.
+Bốn theme lấy màu từ token của Vietnam UI, chia hai bộ:
+
+| Bộ | Sáng | Tối | Điểm nhấn |
+| --- | --- | --- | --- |
+| Mái đình | Men Ngọc, `vui-men-ngoc` | Sơn Mài, `vui-son-mai` | Từ khoá, con trỏ và tab đang mở màu đỏ son, như con dấu |
+| Đầm sen | Đầm Sen Sớm Mai, `vui-dam-sen-som-mai` | Đầm Sen Rạng Đông, `vui-dam-sen-rang-dong` | Giao diện màu lá sen và cốm; từ khoá, con trỏ và tab đang mở màu cánh sen |
+
+Cả bốn dùng chung một cách tô: chuỗi xanh lúa, số vàng, hàm chàm, kiểu ngọc bích. Hướng dẫn bên dưới lấy bộ Mái đình làm ví dụ; muốn dùng Đầm Sen thì thay tên theo bảng trên. Ở theme Đầm Sen, đỏ son chỉ dùng để báo lỗi.
 
 ## VS Code
 
 <ThemeShots app="vscode" name="VS Code" />
+
+<ThemeShots app="vscode" name="VS Code" pair="dam-sen" />
 
 Tìm **Vietnam UI** trong mục Extensions, hoặc cài từ [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=homielab.vietnam-ui). Cursor, Windsurf, VSCodium và các editor khác cài từ [Open VSX](https://open-vsx.org/extension/homielab/vietnam-ui).
 
@@ -33,6 +42,8 @@ Theme tô màu cả cửa sổ: diff, xung đột merge, debug, test, notebook, 
 
 <ThemeShots app="zed" name="Zed" />
 
+<ThemeShots app="zed" name="Zed" pair="dam-sen" />
+
 Cài [**Vietnam UI Theme**](https://zed.dev/extensions?query=vietnam-ui-theme) từ kho extension của Zed (**zed: extensions**), hoặc chép `themes/zed/themes/vietnam-ui.json` vào `~/.config/zed/themes/`. Chọn theme bằng **theme selector: toggle**. Để theo hệ điều hành:
 
 ```json title="settings.json"
@@ -49,7 +60,9 @@ Cài [**Vietnam UI Theme**](https://zed.dev/extensions?query=vietnam-ui-theme) t
 
 <ThemeShots app="nvim" name="Neovim" />
 
-Cần Neovim 0.9 trở lên. Hai colorscheme `vui-son-mai` và `vui-men-ngoc` hỗ trợ Treesitter, LSP diagnostics, telescope.nvim, gitsigns.nvim và nvim-tree.lua.
+<ThemeShots app="nvim" name="Neovim" pair="dam-sen" />
+
+Cần Neovim 0.9 trở lên. Bốn colorscheme `vui-*` hỗ trợ Treesitter, LSP diagnostics, telescope.nvim, gitsigns.nvim và nvim-tree.lua.
 
 Với [lazy.nvim](https://lazy.folke.io):
 
@@ -77,6 +90,8 @@ curl -o ~/.config/nvim/colors/vui-men-ngoc.lua https://raw.githubusercontent.com
 
 <ThemeShots app="helix" name="Helix" />
 
+<ThemeShots app="helix" name="Helix" pair="dam-sen" />
+
 Chép hai file, rồi ghi tên theme vào config. Thử trước bằng `:theme vui-son-mai`.
 
 ```sh
@@ -93,7 +108,9 @@ theme = "vui-son-mai"
 
 <ThemeShots app="tmux" name="tmux" />
 
-Cần tmux 3.2 trở lên. Theme tô thanh trạng thái, viền pane, thông báo và copy mode; tên session nằm trên nền đỏ son như con triện. Chép một file (bản sáng là `vui-men-ngoc.conf`) rồi nạp từ config. Áp dụng ngay cho server đang chạy: `tmux source-file ~/.config/tmux/tmux.conf`.
+<ThemeShots app="tmux" name="tmux" pair="dam-sen" />
+
+Cần tmux 3.2 trở lên. Theme tô thanh trạng thái, viền pane, thông báo và copy mode; tên session nằm trên nền đỏ son như con triện. Chép một file (bản sáng là `vui-men-ngoc.conf`, Đầm Sen là `vui-dam-sen-*.conf`) rồi nạp từ config. Áp dụng ngay cho server đang chạy: `tmux source-file ~/.config/tmux/tmux.conf`.
 
 ```sh
 mkdir -p ~/.config/tmux
@@ -108,6 +125,8 @@ source-file ~/.config/tmux/vui-son-mai.conf
 
 <ThemeShots app="terminal" name="Terminal" />
 
+<ThemeShots app="terminal" name="Terminal" pair="dam-sen" />
+
 Tệp nằm trong [`themes/terminal/`](https://github.com/homielab/vui/tree/main/themes/terminal) của repo:
 
 | Terminal | Tệp | Cách cài |
@@ -119,10 +138,10 @@ Tệp nằm trong [`themes/terminal/`](https://github.com/homielab/vui/tree/main
 | Windows Terminal | `windows-terminal/*.json` | Thêm vào `"schemes"` trong `settings.json`, rồi chọn trong profile |
 | iTerm2 | `iterm2/*.itermcolors` | Settings → Profiles → Colors → Color Presets → Import |
 | GNOME Terminal | `gnome-terminal/install.sh`, `*.dconf` | Clone repo, chạy `sh themes/terminal/gnome-terminal/install.sh`, rồi chọn trong menu Profile |
-| Ptyxis | `ptyxis/vietnam-ui.palette` | Chép vào `~/.local/share/org.gnome.Ptyxis/palettes/`, rồi chọn Vietnam UI trong Preferences → Appearance |
+| Ptyxis | `ptyxis/vietnam-ui.palette`, `vietnam-ui-dam-sen.palette` | Chép vào `~/.local/share/org.gnome.Ptyxis/palettes/`, rồi chọn Vietnam UI hoặc Vietnam UI Đầm Sen trong Preferences → Appearance |
 
-- **GNOME Terminal**: script thêm hai profile Vietnam UI, không đụng tới profile khác hay profile mặc định. Chạy lại chỉ cập nhật màu.
-- **Ptyxis** là app Terminal mặc định trên Fedora và Ubuntu mới. Bản Flatpak: chép vào `~/.var/app/app.devsuite.Ptyxis/data/app.devsuite.Ptyxis/palettes/`. Một tệp có cả hai theme, tự đổi theo hệ thống.
+- **GNOME Terminal**: script thêm bốn profile Vietnam UI, không đụng tới profile khác hay profile mặc định. Chạy lại chỉ cập nhật màu.
+- **Ptyxis** là app Terminal mặc định trên Fedora và Ubuntu mới. Bản Flatpak: chép vào `~/.var/app/app.devsuite.Ptyxis/data/app.devsuite.Ptyxis/palettes/`. Mỗi tệp có bản sáng và bản tối, tự đổi theo hệ thống.
 - **GNOME Console (kgx)** không nhận màu tuỳ biến nên không có theme.
 - **Ghostty**: màu tìm kiếm cần Ghostty 1.3 trở lên.
 

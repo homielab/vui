@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url'
 
 import { chromium } from '@playwright/test'
 
-import { SLUGS, palette, useTokens } from '../../src/themes/themes.mjs'
+import { SLUGS, THEMES, palette, useTokens } from '../../src/themes/themes.mjs'
 
 const root = fileURLToPath(new URL('../../', import.meta.url))
 const sharp = createRequire(path.join(root, 'site/package.json'))('sharp')
@@ -23,7 +23,8 @@ const out = path.join(root, 'site/public/themes')
 const IMAGE = 'vui-terminal-shots'
 const COLS = 96
 const ROWS = 27
-useTokens(JSON.parse(readFileSync(path.join(root, 'dist/tokens.json'), 'utf8')))
+const tokens = (file) => JSON.parse(readFileSync(path.join(root, 'dist', file), 'utf8'))
+useTokens(tokens('tokens.json'), tokens('themes/dam-sen/tokens.json'))
 
 const SAMPLE = `// Gia phả họ Vạn: mỗi đời một con triện
 import { useMemo, useState } from 'react'
@@ -177,7 +178,9 @@ execFileSync('docker', ['build', '-q', '-t', IMAGE, '-'], {
 })
 const browser = await chromium.launch({ channel: 'chrome' })
 try {
-  await Promise.all(['light', 'dark'].map(async (theme) => {
+  // Names of themes as arguments draw only those: node … lotus-light lotus-dark
+  const wanted = process.argv.slice(2)
+  await Promise.all((wanted.length ? wanted : THEMES).map(async (theme) => {
     const env = Object.entries({ SAMPLE, TESTS, DIFF, SWATCHES, LANG: 'C.UTF-8', TERM: 'xterm-256color' }).flatMap(([k, v]) => ['-e', `${k}=${v}`])
     const text = execFileSync('docker', ['run', '--rm', ...env, '-v', `${path.join(root, 'themes')}:/themes:ro`, IMAGE, 'sh', '-c', script(SLUGS[theme])], { encoding: 'utf8' })
     const parts = text.split('\x1e').slice(1)

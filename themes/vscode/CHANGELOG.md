@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.0
+
+- Two new themes from the lotus pond: **Vietnam UI Đầm Sen Sớm Mai** (light) and **Vietnam UI Đầm Sen Rạng Đông** (dark). Lotus leaf and young green rice for the window, petal pink for keywords, the cursor and the selection, red only for errors. Same contrast as the other two: 7:1 for code, 5.5:1 for comments.
+- Men Ngọc and Sơn Mài are unchanged.
+
 ## 0.6.0
 
 - Men Ngọc: code is easier to tell apart. Syntax colours are much more vivid (keywords, strings, numbers, functions, types, properties and regular expressions), still 7:1 on the editor and on the current line.

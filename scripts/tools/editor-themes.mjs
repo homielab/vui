@@ -1,4 +1,4 @@
-// Draws .github/assets/editor-themes.png, the README picture of both editor
+// Draws .github/assets/editor-themes.png, the README picture of the editor
 // themes: one window per theme (editor + terminal), every colour read from
 // themes/vscode/themes/*.json, so the picture cannot drift from the themes.
 //
@@ -14,7 +14,7 @@ import { chromium } from '@playwright/test'
 
 const root = fileURLToPath(new URL('../../', import.meta.url))
 const out = path.join(root, '.github/assets/editor-themes.png')
-const themes = ['men-ngoc', 'son-mai'].map((name) =>
+const themes = ['men-ngoc', 'son-mai', 'dam-sen-som-mai', 'dam-sen-rang-dong'].map((name) =>
   JSON.parse(readFileSync(path.join(root, `themes/vscode/themes/vui-${name}-color-theme.json`), 'utf8'))
 )
 
@@ -102,8 +102,8 @@ function editorWindow(theme) {
 
 const html = `<!doctype html><meta charset="utf-8"><style>${fonts}
 *{box-sizing:border-box;margin:0}
-body{display:flex;gap:10px;width:800px;font:400 8.5px/1 ui,sans-serif;background:transparent}
-section{flex:1;min-width:0;height:227px;display:flex;flex-direction:column;border:1px solid;border-radius:6px;overflow:hidden}
+body{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:800px;font:400 8.5px/1 ui,sans-serif;background:transparent}
+section{min-width:0;height:227px;display:flex;flex-direction:column;border:1px solid;border-radius:6px;overflow:hidden}
 header{display:flex;align-items:center;gap:5px;height:25px;padding:0 9px;border-bottom:1px solid;flex:none}
 header i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.35}
 header span{margin-left:9px}
@@ -126,7 +126,7 @@ pre>div{height:12.8px}
 
 const browser = await chromium.launch({ channel: 'chrome' })
 try {
-  const page = await browser.newPage({ viewport: { width: 800, height: 227 }, deviceScaleFactor: 2 })
+  const page = await browser.newPage({ viewport: { width: 800, height: 464 }, deviceScaleFactor: 2 })
   await page.setContent(html)
   await page.evaluate(() => document.fonts.ready)
   await page.screenshot({ path: out, omitBackground: true })

@@ -7,7 +7,7 @@ import { chmod, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 
-import { GNOME_TERMINAL_IDS, editorColors, helixScopes, helixTheme, nvimColorscheme, nvimHighlights, palette, syntax, terminalShared, terminals, tmuxOptions, tmuxTheme, useTokens, vscodeTheme, zedTheme } from '../../src/themes/themes.mjs'
+import { GNOME_TERMINAL_IDS, THEMES, editorColors, helixScopes, helixTheme, modeOf, nvimColorscheme, nvimHighlights, palette, syntax, terminalShared, terminals, tmuxOptions, tmuxTheme, useTokens, vscodeTheme, zedTheme } from '../../src/themes/themes.mjs'
 import { contrast } from './tokens.test.mjs'
 
 // Paint a #rrggbbaa fill over a solid #rrggbb background.
@@ -17,8 +17,11 @@ const over = (fill, bg) => {
   return '#' + [1, 3, 5].map((i) => Math.round(ch(fill, i) * a + ch(bg, i) * (1 - a)).toString(16).padStart(2, '0')).join('')
 }
 
-const tokens = JSON.parse(await readFile(new URL('../../dist/tokens.json', import.meta.url), 'utf8'))
-useTokens(tokens)
+const read = async (file) => JSON.parse(await readFile(new URL(`../../dist/${file}`, import.meta.url), 'utf8'))
+const tokens = await read('tokens.json')
+useTokens(tokens, await read('themes/dam-sen/tokens.json'))
+const zedStyle = (theme) => zedTheme().themes[THEMES.indexOf(theme)].style
+const isLight = (theme) => modeOf(theme) === 'light'
 
 // Men Ngọc lifts the editor above the chrome; Sơn Mài keeps editor and chrome
 // on one ground, black lacquer: darker and nearer neutral than its canvas, still warm.
@@ -42,10 +45,31 @@ test('editor background: nearly white in the light themes, the sidebar colour in
   }
 })
 
+// Đầm Sen: a clear step up from the sidebar in the light theme; a green, very dark ground in the dark one.
+test('Đầm Sen: editor and sidebar grounds', () => {
+  const light = vscodeTheme('lotus-light').colors
+  assert.ok(contrast(light['editor.background'], light['sideBar.background']) >= 1.2)
+  assert.equal(zedStyle('lotus-light')['editor.background'], light['editor.background'])
+  const dark = vscodeTheme('lotus-dark').colors
+  const ground = dark['editor.background']
+  assert.equal(dark['sideBar.background'], ground)
+  assert.equal(zedStyle('lotus-dark')['editor.background'], ground)
+  assert.ok(contrast(ground, '#000000') <= 1.2, `very dark: ${ground}`)
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(ground.slice(i, i + 2), 16))
+  assert.ok(g > r && g >= b, `green: ${ground}`)
+})
+
+// Red is left for errors: no code is written in it.
+for (const theme of ['lotus-light', 'lotus-dark']) test(`${theme}: keywords and errors tell apart`, () => {
+  const { colors } = vscodeTheme(theme)
+  const d = distance(syntax(theme).keyword, colors['editorError.foreground'])
+  assert.ok(d >= 0.065, d.toFixed(3))
+})
+
 // With one colour for editor and chrome, the regions still have to part.
-test('dark: current line, selection, active tab, widgets and inputs differ from the editor', () => {
-  const { colors } = vscodeTheme('dark')
-  const style = zedTheme().themes[1].style
+for (const theme of ['dark', 'lotus-dark']) test(`${theme}: current line, selection, active tab, widgets and inputs differ from the editor`, () => {
+  const { colors } = vscodeTheme(theme)
+  const style = zedStyle(theme)
   const editor = colors['editor.background']
   const differs = (name, color, bg = editor) => {
     const ratio = contrast(over(color, bg), bg)
@@ -84,11 +108,11 @@ const oklab = (hex) => {
 const distance = (x, y) => Math.hypot(...oklab(x).map((v, i) => v - oklab(y)[i]))
 // The colour scale a syntax colour is (or is mixed from): the nearest primitive step.
 const family = (theme, color) => {
-  const steps = Object.entries(tokens.themes[theme]).filter(([name, value]) => /^vui-color-[a-z]+-\d+$/.test(name) && /^#[0-9a-f]{6}$/i.test(value))
+  const steps = Object.entries(tokens.themes[modeOf(theme)]).filter(([name, value]) => /^vui-color-[a-z]+-\d+$/.test(name) && /^#[0-9a-f]{6}$/i.test(value))
   return steps.reduce((best, step) => (distance(step[1], color) < distance(best[1], color) ? step : best))[0].split('-')[2]
 }
 
-for (const theme of ['light', 'dark']) {
+for (const theme of THEMES) {
   // Code 7:1 (AAA); comments are quieter on purpose, still 5.5:1.
   test(`${theme}: every syntax colour reaches 7:1 on the editor and on the current line`, () => {
     const { colors } = vscodeTheme(theme)
@@ -106,13 +130,14 @@ for (const theme of ['light', 'dark']) {
 
   test(`${theme}: syntax keeps its hues, and each kind of code has its own colour`, () => {
     const s = syntax(theme)
-    const hues = { keyword: 'son', tag: 'son', string: 'lua', number: 'vang', function: 'cham', type: 'bich', regexp: 'gach' }
+    const mark = theme.startsWith('lotus') ? 'sen' : 'son'
+    const hues = { keyword: mark, tag: mark, string: 'lua', number: 'vang', function: 'cham', type: 'bich', regexp: 'gach' }
     for (const [role, hue] of Object.entries(hues)) assert.equal(family(theme, s[role]), hue, role)
     // Kinds of code tell apart at a glance: each pair this far apart in OKLab.
     // At 7:1 on a light ground every colour is dark, so in Men Ngọc hue and
     // chroma do the work: colours of code are vivid, not just dark.
-    const apart = theme === 'light' ? 0.075 : 0.065
-    if (theme === 'light') {
+    const apart = isLight(theme) ? 0.075 : 0.065
+    if (isLight(theme)) {
       const vivid = { keyword: 0.16, string: 0.11, number: 0.08, function: 0.14, type: 0.06, property: 0.18, regexp: 0.09 }
       for (const [role, min] of Object.entries(vivid)) {
         const [, a, b] = oklab(s[role])
@@ -133,7 +158,7 @@ for (const theme of ['light', 'dark']) {
   // Line numbers, ignored files and secondary labels: 4.5:1 on what they sit on.
   test(`${theme}: line numbers and secondary chrome text reach 4.5:1`, () => {
     const { colors } = vscodeTheme(theme)
-    const style = zedTheme().themes[theme === 'light' ? 0 : 1].style
+    const style = zedStyle(theme)
     const pairs = [
       ['editorLineNumber.foreground', 'editor.background'],
       ['gitDecoration.ignoredResourceForeground', 'sideBar.background'],
@@ -175,7 +200,7 @@ for (const theme of ['light', 'dark']) {
   // Badges, buttons, banners, mode labels: text on its own fill.
   test(`${theme}: text on filled labels and notices reaches 4.5:1`, () => {
     const { colors } = vscodeTheme(theme)
-    const style = zedTheme().themes[theme === 'light' ? 0 : 1].style
+    const style = zedStyle(theme)
     const check = (name, fg, bg, ground) => {
       const ratio = contrast(fg, over(bg, ground))
       assert.ok(ratio >= 4.5, `${name} ${fg} on ${bg}: ${ratio.toFixed(2)}`)
@@ -200,7 +225,7 @@ for (const theme of ['light', 'dark']) {
       for (const [role, color] of Object.entries(syntax(theme))) assert.ok(contrast(color, bg) >= 4.5, `${role} ${color} on ${kind} ${bg}: ${contrast(color, bg).toFixed(2)}`)
     }
     const row = colors['list.activeSelectionBackground']
-    assert.ok(contrast(row, colors['sideBar.background']) >= (theme === 'light' ? 1.1 : 1.25), `selected row ${row}`)
+    assert.ok(contrast(row, colors['sideBar.background']) >= (isLight(theme) ? 1.1 : 1.25), `selected row ${row}`)
     for (const key of ['list.highlightForeground', 'gitDecoration.modifiedResourceForeground', 'gitDecoration.untrackedResourceForeground', 'list.errorForeground']) {
       assert.ok(contrast(colors[key], row) >= 4.5, `${key} ${colors[key]} on ${row}: ${contrast(colors[key], row).toFixed(2)}`)
     }
@@ -225,7 +250,7 @@ for (const theme of ['light', 'dark']) {
   // You see what is selected (1.5:1 against the editor) and still read it.
   test(`${theme}: the selection stands out from the editor`, () => {
     const { colors } = vscodeTheme(theme)
-    const style = zedTheme().themes[theme === 'light' ? 0 : 1].style
+    const style = zedStyle(theme)
     const editor = colors['editor.background']
     for (const [name, fill] of [['editor.selectionBackground', colors['editor.selectionBackground']], ['players[0].selection', style.players[0].selection]]) {
       const ratio = contrast(over(fill, editor), editor)
@@ -266,8 +291,8 @@ for (const theme of ['light', 'dark']) {
 
   test(`${theme}: Zed theme text, syntax and terminal colours stay readable`, () => {
     const family = zedTheme()
-    const { appearance, style } = family.themes[theme === 'light' ? 0 : 1]
-    assert.equal(appearance, theme)
+    const { appearance, style } = family.themes[THEMES.indexOf(theme)]
+    assert.equal(appearance, modeOf(theme))
     const editor = style['editor.background']
     assert.ok(contrast(style['editor.foreground'], editor) >= 7)
     assert.ok(contrast(style.text, style.background) >= 7)
@@ -305,6 +330,7 @@ for (const theme of ['light', 'dark']) {
     assert.equal(c.line, over(colors['editor.lineHighlightBackground'], editor))
     assert.equal(c.selection, over(colors['editor.selectionBackground'], editor))
     assert.equal(c.dim, colors['editorLineNumber.foreground'])
+    for (const cursor of [c.mark, helixScopes(theme)['ui.cursor.primary'].bg, palette(theme).cursor, zedStyle(theme).players[0].cursor]) assert.equal(cursor, colors['editorCursor.foreground'])
     for (const [name, color] of Object.entries(c)) assert.match(color, /^#[0-9a-f]{6}$/, name)
     for (const text of [nvimColorscheme(theme), helixTheme(theme), tmuxTheme(theme)]) {
       assert.doesNotMatch(text, /#[0-9a-f]{8}\b|undefined|\[object/)
@@ -390,7 +416,7 @@ const readable = (colors, background, foreground) => {
   assert.ok(contrast(foreground, background) >= 7)
 }
 
-for (const theme of ['light', 'dark']) {
+for (const theme of THEMES) {
   test(theme + ': the GNOME Terminal profile carries the palette', () => {
     const p = palette(theme)
     const { file, text } = terminals['gnome-terminal'](theme, p)
@@ -418,11 +444,11 @@ for (const theme of ['light', 'dark']) {
 
   test(theme + ': the Ptyxis palette carries the palette', () => {
     const p = palette(theme)
-    const { text } = terminalShared().find((f) => f.file.endsWith('.palette'))
+    const { text } = terminalShared().find((f) => f.file === `ptyxis/vietnam-ui${theme.startsWith('lotus') ? '-dam-sen' : ''}.palette`)
     const groups = keyFile(text)
     assert.deepEqual(Object.keys(groups), ['Palette', 'Light', 'Dark'])
     assert.ok(groups.Palette.Name)
-    const face = groups[theme === 'light' ? 'Light' : 'Dark']
+    const face = groups[isLight(theme) ? 'Light' : 'Dark']
     assert.equal(face.Background, p.background)
     assert.equal(face.Foreground, p.foreground)
     assert.equal(face.Cursor, p.cursor)
@@ -434,14 +460,14 @@ for (const theme of ['light', 'dark']) {
 }
 
 // install.sh against a stand-in dconf that keeps each key in a file.
-test('GNOME Terminal install.sh adds its two profiles once and leaves the rest alone', async (t) => {
+test('GNOME Terminal install.sh adds its profiles once and leaves the rest alone', async (t) => {
   const dir = await mkdtemp(path.join(tmpdir(), 'vui-gnome-terminal-'))
   t.after(() => rm(dir, { recursive: true, force: true }))
   const bin = path.join(dir, 'bin')
   const theme = path.join(dir, 'theme')
   await mkdir(bin)
   await mkdir(theme)
-  for (const mode of ['light', 'dark']) {
+  for (const mode of THEMES) {
     const { file, text } = terminals['gnome-terminal'](mode, palette(mode))
     await writeFile(path.join(theme, path.basename(file)), text)
   }
@@ -461,8 +487,8 @@ test('GNOME Terminal install.sh adds its two profiles once and leaves the rest a
 
   const root = '/org/gnome/terminal/legacy/profiles:'
   const flat = (key) => key.replace(/[/:]/g, '_')
-  const ids = [GNOME_TERMINAL_IDS.light, GNOME_TERMINAL_IDS.dark]
-  assert.ok(ids.every((id) => /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(id)) && ids[0] !== ids[1])
+  const ids = THEMES.map((theme) => GNOME_TERMINAL_IDS[theme])
+  assert.ok(ids.every((id) => /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(id)) && new Set(ids).size === ids.length)
   const cases = [
     ["['11111111-aaaa-4aaa-8aaa-111111111111', '22222222-bbbb-4bbb-8bbb-222222222222']", ['11111111-aaaa-4aaa-8aaa-111111111111', '22222222-bbbb-4bbb-8bbb-222222222222']],
     [null, ['b1dcc9dd-5262-4d8d-a863-c897e6d979b9']]
@@ -477,11 +503,11 @@ test('GNOME Terminal install.sh adds its two profiles once and leaves the rest a
     }
     const list = JSON.parse((await readFile(path.join(db, flat(root + '/list')), 'utf8')).replaceAll("'", '"'))
     assert.deepEqual(list, [...kept, ...ids])
-    // Written: the list and the two profiles, nothing else (not "default", no other profile).
+    // Written: the list and the profiles, nothing else (not "default", no other profile).
     const files = (await readdir(db)).filter((f) => f !== 'log').sort()
     assert.deepEqual(files, [flat(root + '/list'), ...ids.map((id) => flat(root + '/:' + id + '/'))].sort())
     const log = (await readFile(path.join(db, 'log'), 'utf8')).trim().split('\n')
-    assert.equal(log.filter((l) => l.startsWith('write ')).length, 2, 'the second run writes no list')
+    assert.equal(log.filter((l) => l.startsWith('write ')).length, ids.length, 'the second run writes no list')
     assert.match(await readFile(path.join(db, flat(root + '/:' + ids[1] + '/')), 'utf8'), /^palette=\[/m)
   }
 })

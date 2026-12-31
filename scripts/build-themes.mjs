@@ -1,6 +1,6 @@
 // Writes the editor and terminal themes from dist/tokens.json (run after build):
 //
-//   themes/vscode/themes/*.json   VS Code colour themes (light + dark)
+//   themes/vscode/themes/*.json   VS Code colour themes
 //   themes/zed/                   Zed extension: extension.toml + themes/vietnam-ui.json
 //   themes/terminal/<app>/…       Ghostty, Kitty, Alacritty, WezTerm,
 //                                 Windows Terminal, iTerm2, GNOME Terminal, Ptyxis
@@ -11,13 +11,14 @@ import { chmod, mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { SLUGS, helixTheme, nvimColorscheme, palette, terminalShared, terminals, tmuxTheme, useTokens, vscodeTheme, zedTheme } from '../src/themes/themes.mjs'
+import { SLUGS, THEMES, helixTheme, nvimColorscheme, palette, terminalShared, terminals, tmuxTheme, useTokens, vscodeTheme, zedTheme } from '../src/themes/themes.mjs'
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
-useTokens(JSON.parse(await readFile(path.join(root, 'dist/tokens.json'), 'utf8')))
+const tokens = async (file) => JSON.parse(await readFile(path.join(root, 'dist', file), 'utf8'))
+useTokens(await tokens('tokens.json'), await tokens('themes/dam-sen/tokens.json'))
 
 let count = 0
-for (const theme of ['light', 'dark']) {
+for (const theme of THEMES) {
   const vscode = path.join(root, 'themes/vscode/themes', `${SLUGS[theme]}-color-theme.json`)
   await mkdir(path.dirname(vscode), { recursive: true })
   await writeFile(vscode, JSON.stringify(vscodeTheme(theme), null, 2) + '\n')
@@ -60,7 +61,7 @@ name = "Vietnam UI Theme"
 version = "${version}"
 schema_version = 1
 authors = ["HomieLab <minh@homielab.com>"]
-description = "Men Ngọc (light) and Sơn Mài (dark), generated from the Vietnam UI design tokens."
+description = "Men Ngọc and Đầm Sen Sớm Mai (light), Sơn Mài and Đầm Sen Rạng Đông (dark), generated from the Vietnam UI design tokens."
 repository = "https://github.com/homielab/vui"
 `,
 )

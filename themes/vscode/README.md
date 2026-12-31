@@ -1,6 +1,6 @@
 # Vietnam UI Themes
 
-**Two VS Code themes made from Vietnamese craft: Lý dynasty celadon by day, black lacquer and cinnabar by night.**
+**Four VS Code themes from Vietnam: Lý dynasty celadon and black lacquer, and a lotus pond by day and before sunrise.**
 
 ![Vietnam UI Men Ngọc and Sơn Mài side by side](https://vui.homielab.com/vscode/hero.png)
 
@@ -16,11 +16,24 @@ Black lacquer with cinnabar and gold leaf, the palette of a Vietnamese lacquer p
 
 ![Vietnam UI Sơn Mài, the dark theme](https://vui.homielab.com/vscode/son-mai.png)
 
+## Đầm Sen Sớm Mai: light
+
+A lotus pond in the early morning. The window is young green rice, buttons are lotus leaf, and keywords, the cursor and the active tab are the pink of the petals.
+
+![Vietnam UI Đầm Sen Sớm Mai, the light lotus theme](https://vui.homielab.com/vscode/dam-sen-som-mai.png)
+
+## Đầm Sen Rạng Đông: dark
+
+The same pond before sunrise: a green so dark it is nearly black, with petal pink and young rice on it. Red is left for errors.
+
+![Vietnam UI Đầm Sen Rạng Đông, the dark lotus theme](https://vui.homielab.com/vscode/dam-sen-rang-dong.png)
+
 ## Every colour has a story
 
 | In your code | Colour | From |
 |---|---|---|
 | Keywords, tags | Đỏ son (cinnabar) | Red lacquer and the family seal |
+| Keywords, tags in Đầm Sen | Cánh sen (petal pink) | The lotus of West Lake, Hà Nội |
 | Strings | Lúa (rice green) | Young rice on the terraces of Mù Cang Chải |
 | Numbers, constants | Vàng (gold) | Gold leaf beaten in Kiêu Kỵ village |
 | Functions, links | Chàm (indigo) | Chu Đậu blue-and-white ware |
@@ -46,7 +59,7 @@ Search **Vietnam UI** in the Extensions view, install it from the [VS Code Marke
 code --install-extension homielab.vietnam-ui
 ```
 
-Then open **Preferences: Color Theme** and choose **Vietnam UI Men Ngọc** or **Vietnam UI Sơn Mài**.
+Then open **Preferences: Color Theme** and choose **Vietnam UI Men Ngọc**, **Vietnam UI Sơn Mài**, **Vietnam UI Đầm Sen Sớm Mai** or **Vietnam UI Đầm Sen Rạng Đông**.
 
 ### Follow your system's light and dark mode
 

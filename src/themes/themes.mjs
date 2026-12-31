@@ -4,14 +4,29 @@
 // Syntax: keywords in đỏ son, strings in lúa, numbers in vàng, functions in
 // chàm, types in ngọc bích. ANSI: normal colours stay readable (4.5:1) on
 // the background; in the light theme terminal "white" is a mid grey.
-export const NAMES = { light: 'Vietnam UI Men Ngọc', dark: 'Vietnam UI Sơn Mài' }
-export const SLUGS = { light: 'vui-men-ngoc', dark: 'vui-son-mai' }
+//
+// Two pairs: Men Ngọc and Sơn Mài ('light', 'dark'), and Đầm Sen, from the
+// UI theme ('lotus-light', 'lotus-dark'): lotus leaf and young green rice for the
+// interface; petal pink for keywords, the cursor and the selection; đỏ son only
+// for errors.
+export const NAMES = {
+  light: 'Vietnam UI Men Ngọc',
+  dark: 'Vietnam UI Sơn Mài',
+  'lotus-light': 'Vietnam UI Đầm Sen Sớm Mai',
+  'lotus-dark': 'Vietnam UI Đầm Sen Rạng Đông'
+}
+export const SLUGS = { light: 'vui-men-ngoc', dark: 'vui-son-mai', 'lotus-light': 'vui-dam-sen-som-mai', 'lotus-dark': 'vui-dam-sen-rang-dong' }
+export const THEMES = Object.keys(NAMES)
+const PAIRS = [['light', 'dark'], ['lotus-light', 'lotus-dark']]
+/** 'light' or 'dark': what the editor calls the theme. */
+export const modeOf = (theme) => (theme.endsWith('light') ? 'light' : 'dark')
+const isLotus = (theme) => theme.startsWith('lotus')
 
 /** Token value by short name: 'son-600' (primitive) or 'bg-canvas' (semantic). */
 let themes = null
-/** Give the module the built tokens (dist/tokens.json) before using it. */
-export function useTokens(tokens) {
-  themes = tokens.themes
+/** Give the module the built tokens (dist/tokens.json, dist/themes/dam-sen/tokens.json) before using it. */
+export function useTokens(tokens, lotus) {
+  themes = { ...tokens.themes, 'lotus-light': lotus.themes.light, 'lotus-dark': lotus.themes.dark }
 }
 const tok = (theme, name) => {
   const value = themes?.[theme]?.[`vui-color-${name}`]
@@ -26,6 +41,9 @@ const tok = (theme, name) => {
 // Surfaces, borders and cinnabar start from the primitive scales, not the UI's
 // semantic tokens, so retuning the UI leaves the editor themes as they are.
 const editorTok = (theme) => {
+  if (isLotus(theme)) return lotusTok(theme)
+  // The seal: cursor, active tab and selection in the primary colour
+  const shared = { mark: tok(theme, 'primary-default'), 'mark-on': tok(theme, 'primary-on'), selection: tok(theme, 'primary-default') }
   // Men Ngọc's editor is nearly white with a breath of celadon: more room for
   // vivid syntax colours at 7:1, and a clear step up from the sidebar.
   if (theme === 'light') {
@@ -41,7 +59,13 @@ const editorTok = (theme) => {
       'success-default': VIVID.lua,
       'accent-default': VIVID.vang,
       'info-default': VIVID.cham,
-      'highlight-default': VIVID.sen
+      'highlight-default': VIVID.sen,
+      ...shared,
+      // Line numbers, ignored files; guides
+      dim: tok(theme, 'ngoc-600'),
+      faint: tok(theme, 'ngoc-500'),
+      'primary-text': tok(theme, 'primary-default'),
+      'selection-fill': tok(theme, 'son-100')
     }
     return (n) => light[n] ?? tok(theme, n)
   }
@@ -60,22 +84,86 @@ const editorTok = (theme) => {
     // Errors in red: brick reads as a warning next to gold
     'danger-default': SON_DARK(theme),
     // The selected row: son-900 sinks into the black ground
-    'primary-soft': mix(tok(theme, 'son-800'), 0.75, ground)
+    'primary-soft': mix(tok(theme, 'son-800'), 0.75, ground),
+    mark: tok(theme, 'son-400'),
+    selection: tok(theme, 'son-400'),
+    'mark-on': tok(theme, 'primary-on'),
+    dim: tok(theme, 'then-400'),
+    faint: tok(theme, 'then-500'),
+    // son-400 as small text is under 4.5:1 on a selected row
+    'primary-text': SON_DARK(theme),
+    'selection-fill': tok(theme, 'son-900')
   }
   return (n) => over[n] ?? tok(theme, n)
+}
+// Đầm Sen. The interface is the leaf, the petal marks where you are: cursor, active
+// tab, selection.
+const lotusTok = (theme) => {
+  const t = (n) => tok(theme, n)
+  if (theme === 'lotus-light') {
+    const chrome = mix(t('bg-sunken'), 0.7, t('bg-canvas'))
+    const light = {
+      'bg-canvas': chrome,
+      'bg-sunken': mix(t('border-default'), 0.12, t('bg-sunken')),
+      'border-default': mix(t('border-default'), 0.6, chrome),
+      'border-region': t('border-default'),
+      'danger-default': VIVID.son,
+      'success-default': VIVID.lua,
+      'accent-default': VIVID.vang,
+      'info-default': VIVID.cham,
+      'highlight-default': VIVID.hong,
+      mark: VIVID.hong,
+      selection: VIVID.hong,
+      'mark-on': '#ffffff',
+      dim: mix(t('ngoc-700'), 0.3, t('ngoc-600')),
+      faint: t('ngoc-500'),
+      'primary-text': t('primary-default'),
+      'primary-soft': mix(t('primary-default'), 0.1, chrome),
+      'selection-fill': t('highlight-soft')
+    }
+    return (n) => light[n] ?? t(n)
+  }
+  // The pond before sunrise: darker than the UI's canvas, still green
+  const ground = mix(t('bg-sunken'), 0.6, '#070908')
+  const ink = t('text-default')
+  const dark = {
+    'bg-canvas': ground,
+    'bg-raised': mix(ink, 0.07, ground),
+    'bg-sunken': mix('#000000', 0.4, ground),
+    'border-default': mix(ink, 0.16, ground),
+    'border-strong': mix(ink, 0.42, ground),
+    'border-region': mix(ink, 0.27, ground),
+    'danger-default': SON_DARK(theme),
+    // Rice green, away from the gold of warnings
+    'success-default': t('lua-300'),
+    'primary-soft': mix(t('primary-soft'), 0.6, ground),
+    mark: PETAL_DARK(theme),
+    // A stronger pink: the pale petal over this ground turns grey
+    selection: '#d8437f',
+    'mark-on': ground,
+    dim: mix(ink, 0.62, ground),
+    faint: mix(ink, 0.36, ground),
+    'primary-text': t('primary-default'),
+    'selection-fill': t('highlight-soft')
+  }
+  return (n) => dark[n] ?? t(n)
 }
 // Men Ngọc's syntax colours. At 7:1 on a light ground every colour is dark, so
 // kinds of code only tell apart by hue and chroma, and the 700 / 800 steps are
 // too muted for that: these are the same hues near the most vivid sRGB allows.
 const VIVID = {
   son: '#a3000e', lua: '#1f5a00', vang: '#694800', cham: '#0048a8',
-  bich: '#00565c', tim: '#7a12b0', gach: '#6b2400', sen: '#92005c'
+  bich: '#00565c', tim: '#7a12b0', gach: '#6b2400', sen: '#92005c',
+  // Đầm Sen's petal: pinker than cinnabar, redder than the violet of properties
+  hong: '#9c0049'
 }
 // Sơn Mài: son-300 is 6.3:1 on the current line and son-200 reads as pink;
 // between them, a red that still reaches 7:1.
-const SON_DARK = (theme) => mix(tok(theme, 'son-200'), 0.45, tok(theme, 'son-300'))
-// Share of đỏ son in the selection fill.
-const SELECTION = { light: 0.26, dark: 0.32 }
+const SON_DARK = (theme) => mix(tok(theme, 'son-200'), isLotus(theme) ? 0.6 : 0.45, tok(theme, 'son-300'))
+// Đầm Sen Rạng Đông: sen-300 lifted to 7:1 on the current line
+const PETAL_DARK = (theme) => mix(tok(theme, 'sen-200'), 0.2, tok(theme, 'sen-300'))
+// Share of the mark (đỏ son, or the petal in Đầm Sen) in the selection fill.
+const SELECTION = { light: 0.26, dark: 0.32, 'lotus-light': 0.21, 'lotus-dark': 0.36 }
 const alpha = (hex, a) => hex + Math.round(a * 255).toString(16).padStart(2, '0')
 
 // ── Palettes ──────────────────────────────────────────────────────────────
@@ -83,14 +171,15 @@ const alpha = (hex, a) => hex + Math.round(a * 255).toString(16).padStart(2, '0'
 // light theme, where terminal "white" is a mid grey, as in most light themes).
 export function palette(theme) {
   const t = editorTok(theme)
-  const light = theme === 'light'
+  const light = modeOf(theme) === 'light'
+  const lotus = isLotus(theme)
   return {
     // The editors' background, so Neovim or Helix in a terminal shows no seam
     background: light ? t('bg-raised') : t('bg-canvas'),
     foreground: t('text-default'),
-    cursor: t('primary-default'),
-    cursorText: t('primary-on'),
-    selectionBackground: light ? t('son-100') : t('son-900'),
+    cursor: t('mark'),
+    cursorText: t('mark-on'),
+    selectionBackground: t('selection-fill'),
     selectionForeground: t('text-default'),
     // Around the grid: tab bar, splits, links, search. Each terminal takes the
     // ones it has a setting for.
@@ -112,11 +201,11 @@ export function palette(theme) {
           brightCyan: VIVID.bich, brightWhite: t('ngoc-800')
         }
       : {
-          black: t('then-800'), red: t('son-400'), green: t('lua-300'), yellow: t('vang-300'),
-          blue: t('cham-300'), magenta: t('sen-300'), cyan: t('bich-300'), white: t('then-200'),
-          brightBlack: t('then-400'), brightRed: t('son-300'), brightGreen: t('lua-200'),
+          black: lotus ? t('bg-fill') : t('then-800'), red: t('son-400'), green: t('lua-300'), yellow: t('vang-300'),
+          blue: t('cham-300'), magenta: t('sen-300'), cyan: t('bich-300'), white: lotus ? t('text-muted') : t('then-200'),
+          brightBlack: t('dim'), brightRed: t('son-300'), brightGreen: t('lua-200'),
           brightYellow: t('vang-200'), brightBlue: t('cham-200'), brightMagenta: t('sen-200'),
-          brightCyan: t('bich-200'), brightWhite: t('then-50')
+          brightCyan: t('bich-200'), brightWhite: lotus ? t('text-default') : t('then-50')
         }
   }
 }
@@ -129,12 +218,14 @@ export function palette(theme) {
 // and 4.5:1 on a selection (tests/unit/themes.test.mjs).
 export function syntax(theme) {
   const t = (n) => tok(theme, n)
-  const light = theme === 'light'
+  const light = modeOf(theme) === 'light'
   const s = (darkStep, hue) => (light ? VIVID[hue] : t(`${hue}-${darkStep}`))
-  const keyword = light ? VIVID.son : SON_DARK(theme)
+  const red = light ? VIVID.son : SON_DARK(theme)
+  // Đầm Sen: the petal, so red is left for errors
+  const keyword = isLotus(theme) ? (light ? VIVID.hong : PETAL_DARK(theme)) : red
   return {
     // Sơn Mài: a neutral grey of the ink on the editor's ground, not beige
-    comment: light ? mix(t('ngoc-600'), 0.4, t('ngoc-700')) : mix(t('text-default'), 0.65, editorTok(theme)('bg-canvas')),
+    comment: light ? mix(t('ngoc-600'), 0.4, t('ngoc-700')) : mix(t('text-default'), isLotus(theme) ? 0.68 : 0.65, editorTok(theme)('bg-canvas')),
     keyword,
     storage: keyword,
     string: s(300, 'lua'),
@@ -144,7 +235,7 @@ export function syntax(theme) {
     type: s(300, 'bich'),
     tag: keyword,
     attribute: s(300, 'vang'),
-    property: light ? VIVID.tim : mix(t('sen-300'), 0.5, t('cham-300')),
+    property: light ? VIVID.tim : mix(t(isLotus(theme) ? 'sen-200' : 'sen-300'), 0.5, t('cham-300')),
     regexp: s(200, 'gach'),
     escape: s(200, 'gach'),
     operator: light ? t('ngoc-800') : t('ngoc-300'),
@@ -154,8 +245,8 @@ export function syntax(theme) {
     link: s(300, 'cham'),
     inserted: s(300, 'lua'),
     changed: s(300, 'vang'),
-    deleted: keyword,
-    invalid: keyword
+    deleted: red,
+    invalid: red
   }
 }
 
@@ -166,12 +257,12 @@ export function syntax(theme) {
 function vscodeDetails(theme) {
   const t = editorTok(theme)
   const s = syntax(theme)
-  const light = theme === 'light'
+  const light = modeOf(theme) === 'light'
   const chrome = t('bg-canvas')
   const editorBg = light ? t('bg-raised') : chrome
   const ink = t('text-default')
   const muted = t('text-muted')
-  const dim = light ? t('ngoc-600') : t('then-400')
+  const dim = t('dim')
   const primary = t('primary-default')
   const onPrimary = t('primary-on')
   const [error, warning, info, ok, gold] = ['danger', 'accent', 'info', 'success'].map((n) => t(`${n}-default`)).concat(t('gold'))
@@ -186,7 +277,7 @@ function vscodeDetails(theme) {
     ...all(ink, 'strongForeground', 'dropdown.foreground', 'checkbox.foreground', 'menu.foreground', 'settings.headerForeground', 'walkthrough.stepTitle.foreground', 'keybindingLabel.foreground', 'peekViewTitleLabel.foreground', 'peekViewResult.fileForeground', 'peekViewResult.selectionForeground', 'activityBarTop.foreground', 'activityBarTop.activeBorder', 'list.hoverForeground', 'list.inactiveSelectionForeground', 'list.activeSelectionIconForeground', 'tab.hoverForeground', 'inputOption.activeForeground', 'notificationCenterHeader.foreground', 'panelSectionHeader.foreground'),
     ...all(muted, 'peekViewResult.lineForeground', 'peekViewTitleDescription.foreground', 'activityBarTop.inactiveForeground', 'editorHint.foreground', 'editor.inlineValuesForeground', 'editor.foldPlaceholderForeground', 'extensionIcon.privateForeground', 'testing.iconSkipped', 'testing.iconUnset', 'debugIcon.breakpointDisabledForeground', 'debugIcon.breakpointUnverifiedForeground'),
     ...all(dim, 'disabledForeground', 'list.deemphasizedForeground', 'editorCodeLens.foreground', 'editorGhostText.foreground', 'terminal.initialHintForeground', 'chat.checkpointSeparator'),
-    'activityBarTop.activeBorder': primary,
+    'activityBarTop.activeBorder': t('mark'),
     'editorActiveLineNumber.foreground': primary,
     'agentSessionNeedsInput.foreground': warning,
 
@@ -243,7 +334,7 @@ function vscodeDetails(theme) {
     'editor.inlineValuesBackground': alpha(gold, 0.14),
     'editor.snippetTabstopHighlightBackground': alpha(ink, 0.12),
     'editor.snippetFinalTabstopHighlightBorder': t('border-strong'),
-    'editorSuggestWidget.focusHighlightForeground': light ? primary : error,
+    'editorSuggestWidget.focusHighlightForeground': t('primary-text'),
     'peekViewEditor.matchHighlightBackground': alpha(gold, 0.3),
     'peekViewResult.matchHighlightBackground': alpha(gold, 0.3),
     'peekViewResult.selectionBackground': t('primary-soft'),
@@ -346,7 +437,7 @@ export function vscodeTheme(theme) {
   const t = editorTok(theme)
   const p = palette(theme)
   const s = syntax(theme)
-  const light = theme === 'light'
+  const light = modeOf(theme) === 'light'
   const chrome = t('bg-canvas')
   // Men Ngọc lifts the editor onto the raised surface; Sơn Mài keeps it as dark
   // as the chrome, so text has the most contrast, and borders part the regions.
@@ -361,7 +452,7 @@ export function vscodeTheme(theme) {
   // where they are all that parts regions of one colour.
   const regionBorder = t('border-region')
   // Line numbers and git-ignored files: quiet, still 4.5:1.
-  const dim = light ? t('ngoc-600') : t('then-400')
+  const dim = t('dim')
 
   const colors = {
     ...vscodeDetails(theme),
@@ -370,7 +461,7 @@ export function vscodeTheme(theme) {
     descriptionForeground: t('text-muted'),
     errorForeground: t('danger-default'),
     'icon.foreground': t('text-muted'),
-    'selection.background': alpha(t('primary-default'), 0.3),
+    'selection.background': alpha(t('mark'), 0.3),
     'textLink.foreground': t('info-default'),
     'textLink.activeForeground': t('primary-default'),
 
@@ -378,12 +469,12 @@ export function vscodeTheme(theme) {
     'editor.foreground': t('text-default'),
     'editorLineNumber.foreground': dim,
     'editorLineNumber.activeForeground': t('primary-default'),
-    'editorCursor.foreground': t('primary-default'),
+    'editorCursor.foreground': t('mark'),
     // The selection is 1.5:1 against the editor and syntax colours stay 4.5:1
     // on it; match fills stay faint (tests/unit/themes.test.mjs) and find
     // matches stand out by their border.
-    'editor.selectionBackground': alpha(t('primary-default'), SELECTION[theme]),
-    'editor.inactiveSelectionBackground': alpha(t('primary-default'), SELECTION[theme] / 2),
+    'editor.selectionBackground': alpha(t('selection'), SELECTION[theme]),
+    'editor.inactiveSelectionBackground': alpha(t('selection'), SELECTION[theme] / 2),
     'editor.selectionHighlightBackground': alpha(t('info-default'), light ? 0.14 : 0.12),
     'editor.wordHighlightBackground': alpha(t('info-default'), 0.1),
     'editor.wordHighlightStrongBackground': alpha(t('info-default'), light ? 0.14 : 0.12),
@@ -397,7 +488,7 @@ export function vscodeTheme(theme) {
     'editor.lineHighlightBackground': lineBg,
     'editor.lineHighlightBorder': '#00000000',
     'editorIndentGuide.background1': t('border-default'),
-    'editorIndentGuide.activeBackground1': light ? t('ngoc-500') : t('then-500'),
+    'editorIndentGuide.activeBackground1': t('faint'),
     'editorWhitespace.foreground': t('border-default'),
     'editorRuler.foreground': t('border-default'),
     'editorBracketMatch.background': alpha(t('gold'), 0.25),
@@ -419,7 +510,7 @@ export function vscodeTheme(theme) {
     'editorSuggestWidget.background': chrome,
     'editorSuggestWidget.border': widgetBorder,
     'editorSuggestWidget.selectedBackground': t('primary-soft'),
-    'editorSuggestWidget.highlightForeground': light ? t('primary-default') : t('danger-default'),
+    'editorSuggestWidget.highlightForeground': t('primary-text'),
     'peekView.border': t('primary-default'),
     'peekViewEditor.background': chrome,
     'peekViewResult.background': deep,
@@ -435,7 +526,7 @@ export function vscodeTheme(theme) {
     'activityBar.foreground': t('text-default'),
     'activityBar.inactiveForeground': t('text-muted'),
     'activityBar.border': regionBorder,
-    'activityBar.activeBorder': t('primary-default'),
+    'activityBar.activeBorder': t('mark'),
     'activityBarBadge.background': t('primary-default'),
     'activityBarBadge.foreground': t('primary-on'),
     'sideBar.background': chrome,
@@ -450,14 +541,14 @@ export function vscodeTheme(theme) {
     'list.inactiveSelectionBackground': alpha(t('primary-soft'), 0.6),
     'list.hoverBackground': alpha(t('bg-sunken'), 0.7),
     'list.focusOutline': t('focus'),
-    'list.highlightForeground': light ? t('primary-default') : t('danger-default'),
+    'list.highlightForeground': t('primary-text'),
     'list.errorForeground': t('danger-default'),
     'list.warningForeground': t('accent-default'),
 
-    // The seal: a cinnabar stripe on the active tab
+    // The seal: a stripe on the active tab, cinnabar (a petal in Đầm Sen)
     'tab.activeBackground': editorBg,
     'tab.activeForeground': t('text-default'),
-    'tab.activeBorderTop': t('primary-default'),
+    'tab.activeBorderTop': t('mark'),
     'tab.inactiveBackground': chrome,
     'tab.inactiveForeground': t('text-muted'),
     'tab.border': regionBorder,
@@ -484,7 +575,7 @@ export function vscodeTheme(theme) {
     'statusBarItem.hoverBackground': alpha(t('bg-sunken'), 0.8),
     'panel.background': chrome,
     'panel.border': regionBorder,
-    'panelTitle.activeBorder': t('primary-default'),
+    'panelTitle.activeBorder': t('mark'),
     'panelTitle.activeForeground': t('text-default'),
     'panelTitle.inactiveForeground': t('text-muted'),
 
@@ -494,7 +585,7 @@ export function vscodeTheme(theme) {
     'button.secondaryBackground': t('bg-sunken'),
     'button.secondaryForeground': t('text-default'),
     'badge.background': t('primary-soft'),
-    'badge.foreground': light ? t('primary-default') : t('danger-default'),
+    'badge.foreground': t('primary-text'),
     'input.background': editorBg,
     'input.foreground': t('text-default'),
     'input.border': t('border-strong'),
@@ -574,7 +665,7 @@ export function vscodeTheme(theme) {
   return {
     $schema: 'vscode://schemas/color-theme',
     name: NAMES[theme],
-    type: theme,
+    type: modeOf(theme),
     semanticHighlighting: true,
     semanticTokenColors: {
       'class': s.type,
@@ -599,14 +690,14 @@ export function vscodeTheme(theme) {
 const ORDER = ['black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white']
 
 // ── Zed ───────────────────────────────────────────────────────────────────
-// One theme family with both themes (schema v0.2.0). Same mapping as VS Code:
+// One theme family with every theme (schema v0.2.0). Same mapping as VS Code:
 // editor on the raised surface in Men Ngọc and on the canvas, like the chrome,
 // in Sơn Mài; a cinnabar accent.
 function zedStyle(theme) {
   const t = editorTok(theme)
   const p = palette(theme)
   const s = syntax(theme)
-  const light = theme === 'light'
+  const light = modeOf(theme) === 'light'
   const chrome = t('bg-canvas')
   // Men Ngọc lifts the editor onto the raised surface; Sơn Mài keeps it as dark
   // as the chrome, so text has the most contrast, and borders part the regions.
@@ -615,8 +706,8 @@ function zedStyle(theme) {
   // What sits on the dark editor (current line, hovered tab) is lit, not sunk.
   const lineBg = light ? alpha(deep, 0.45) : t('bg-raised')
   // Guides are decoration; line numbers and ignored files are text: 4.5:1.
-  const faint = light ? t('ngoc-500') : t('then-500')
-  const dim = light ? t('ngoc-600') : t('then-400')
+  const faint = t('faint')
+  const dim = t('dim')
   const regionBorder = t('border-region')
   const clear = '#00000000'
   const status = (name, color) => ({
@@ -625,10 +716,10 @@ function zedStyle(theme) {
     [`${name}.border`]: alpha(color, 0.4)
   })
   const hue = (lightStep, darkStep, name) => t(`${name}-${light ? lightStep : darkStep}`)
-  const player = (color) => ({
+  const player = (color, fill = color) => ({
     cursor: color,
     background: color,
-    selection: alpha(color, SELECTION[theme])
+    selection: alpha(fill, SELECTION[theme])
   })
   const style = (color, extra) => ({ color, ...extra })
 
@@ -712,7 +803,7 @@ function zedStyle(theme) {
     'editor.debugger_active_line.background': alpha(t('gold'), 0.2),
     'debugger.accent': t('primary-default'),
     'search.active_match_background': alpha(t('gold'), light ? 0.4 : 0.24),
-    'element.selection_background': alpha(t('primary-default'), SELECTION[theme]),
+    'element.selection_background': alpha(t('selection'), SELECTION[theme]),
     'drop_target.border': t('primary-default'),
     'panel.overlay_background': chrome,
     'panel.overlay_hover': light ? deep : t('bg-raised'),
@@ -771,9 +862,9 @@ function zedStyle(theme) {
     ...status('hidden', dim),
     ...status('unreachable', t('text-muted')),
 
-    // You first, in cinnabar; collaborators in the other hues
+    // You first, in the colour of the cursor; collaborators in the other hues
     players: [
-      player(t('primary-default')),
+      player(t('mark'), t('selection')),
       player(hue(700, 300, 'cham')),
       player(hue(700, 300, 'lua')),
       player(hue(700, 300, 'vang')),
@@ -849,9 +940,9 @@ export function zedTheme() {
     $schema: 'https://zed.dev/schema/themes/v0.2.0.json',
     name: 'Vietnam UI',
     author: 'HomieLab',
-    themes: ['light', 'dark'].map((theme) => ({
+    themes: THEMES.map((theme) => ({
       name: NAMES[theme],
-      appearance: theme,
+      appearance: modeOf(theme),
       style: zedStyle(theme)
     }))
   }
@@ -956,23 +1047,28 @@ export const terminals = {
   })
 }
 
-// Fixed profile ids, so installing again updates the two profiles instead of
-// adding two more.
-export const GNOME_TERMINAL_IDS = { light: '9a59b605-42fb-4b12-93df-5218c98dc187', dark: 'ac4b7851-facc-4c36-918e-88197d1421b8' }
+// Fixed profile ids, so installing again updates the profiles instead of
+// adding them twice.
+export const GNOME_TERMINAL_IDS = {
+  light: '9a59b605-42fb-4b12-93df-5218c98dc187',
+  dark: 'ac4b7851-facc-4c36-918e-88197d1421b8',
+  'lotus-light': '7d1f0c52-6a3e-4f0b-9c58-2be1a64f7a10',
+  'lotus-dark': 'e2b86f94-13d7-4c69-a5f1-90c37d58be26'
+}
 
-// Files that hold both themes: [{ file, text, mode? }] under themes/terminal/.
+// Files that hold several themes: [{ file, text, mode? }] under themes/terminal/.
 export function terminalShared() {
-  // Ptyxis: one palette with a light and a dark face; it follows the system style.
+  // Ptyxis: one palette per pair, with a light and a dark face; it follows the system style.
   const face = (theme) => {
     const p = palette(theme)
-    return `[${theme === 'light' ? 'Light' : 'Dark'}]\nBackground=${p.background}\nForeground=${p.foreground}\nCursor=${p.cursor}\nCursorForeground=${p.cursorText}\n` + all16(p).map((c, i) => `Color${i}=${c}`).join('\n') + '\n'
+    return `[${modeOf(theme) === 'light' ? 'Light' : 'Dark'}]\nBackground=${p.background}\nForeground=${p.foreground}\nCursor=${p.cursor}\nCursorForeground=${p.cursorText}\n` + all16(p).map((c, i) => `Color${i}=${c}`).join('\n') + '\n'
   }
-  const ptyxis = `# Vietnam UI: ${NAMES.light} (light) and ${NAMES.dark} (dark). Generated by scripts/build-themes.mjs.\n[Palette]\nName=Vietnam UI\n\n${face('light')}\n${face('dark')}`
+  const ptyxis = (name, [light, dark]) => `# ${name}: ${NAMES[light]} (light) and ${NAMES[dark]} (dark). Generated by scripts/build-themes.mjs.\n[Palette]\nName=${name}\n\n${face(light)}\n${face(dark)}`
   const install = `#!/bin/sh
-# Adds ${NAMES.light} and ${NAMES.dark} to GNOME Terminal as two
-# profiles. Generated by scripts/build-themes.mjs.
+# Adds the ${THEMES.length} Vietnam UI themes to GNOME Terminal, one profile each.
+# Generated by scripts/build-themes.mjs.
 # Other profiles and the default profile stay as they are; running it again
-# updates the colours of these two.
+# updates the colours of these.
 set -eu
 
 command -v dconf >/dev/null 2>&1 || { echo "install.sh: dconf not found" >&2; exit 1; }
@@ -998,13 +1094,13 @@ add() {
   dconf write "$root/list" "\${list%]}, '$1']"
 }
 
-add ${GNOME_TERMINAL_IDS.light} ${SLUGS.light}.dconf
-add ${GNOME_TERMINAL_IDS.dark} ${SLUGS.dark}.dconf
-echo "Added ${NAMES.light} and ${NAMES.dark}: pick one under Profile in the GNOME Terminal menu."
+${THEMES.map((theme) => `add ${GNOME_TERMINAL_IDS[theme]} ${SLUGS[theme]}.dconf`).join('\n')}
+echo "Added ${THEMES.map((theme) => NAMES[theme]).join(', ')}: pick one under Profile in the GNOME Terminal menu."
 `
   return [
     { file: 'gnome-terminal/install.sh', text: install, mode: 0o755 },
-    { file: 'ptyxis/vietnam-ui.palette', text: ptyxis }
+    { file: 'ptyxis/vietnam-ui.palette', text: ptyxis('Vietnam UI', PAIRS[0]) },
+    { file: 'ptyxis/vietnam-ui-dam-sen.palette', text: ptyxis('Vietnam UI Đầm Sen', PAIRS[1]) }
   ]
 }
 
@@ -1022,7 +1118,7 @@ function mix(fill, share, bg) {
 export function editorColors(theme) {
   const t = editorTok(theme)
   const s = syntax(theme)
-  const light = theme === 'light'
+  const light = modeOf(theme) === 'light'
   const chrome = t('bg-canvas')
   const bg = light ? t('bg-raised') : chrome
   const deep = t('bg-sunken')
@@ -1032,20 +1128,23 @@ export function editorColors(theme) {
     fg: t('text-default'),
     muted: t('text-muted'),
     // Line numbers and ignored files: quiet, still 4.5:1. Guides are decoration.
-    dim: light ? t('ngoc-600') : t('then-400'),
-    faint: light ? t('ngoc-500') : t('then-500'),
+    dim: t('dim'),
+    faint: t('faint'),
     line,
     // Status line, tab line, popups and side panels: the chrome in Men Ngọc; in
     // Sơn Mài the chrome is the editor's own colour, so they are lit instead.
     bar: light ? chrome : line,
     deep,
-    selection: mix(t('primary-default'), SELECTION[theme], bg),
+    selection: mix(t('selection'), SELECTION[theme], bg),
     search: mix(t('gold'), light ? 0.3 : 0.22, bg),
     word: mix(t('info-default'), light ? 0.14 : 0.12, bg),
     border: t('border-region'),
     widgetBorder: t('border-strong'),
     primary: t('primary-default'),
     primaryOn: t('primary-on'),
+    // The cursor: the primary colour, or the petal in Đầm Sen
+    mark: t('mark'),
+    markOn: t('mark-on'),
     primarySoft: t('primary-soft'),
     gold: t('gold'),
     // Text on a gold fill: ink in Men Ngọc, the black lacquer in Sơn Mài.
@@ -1072,7 +1171,7 @@ export function nvimHighlights(theme) {
     ['NormalFloat', { fg: c.fg, bg: c.bar }],
     ['FloatBorder', { fg: c.widgetBorder, bg: c.bar }],
     ['FloatTitle', { fg: c.primary, bg: c.bar, bold: true }],
-    ['Cursor', { fg: c.primaryOn, bg: c.primary }],
+    ['Cursor', { fg: c.markOn, bg: c.mark }],
     ['lCursor', link('Cursor')],
     ['CursorIM', link('Cursor')],
     ['TermCursor', link('Cursor')],
@@ -1333,7 +1432,7 @@ export function nvimColorscheme(theme) {
     "vim.cmd('highlight clear')\n" +
     "if vim.fn.exists('syntax_on') == 1 then vim.cmd('syntax reset') end\n" +
     'vim.o.termguicolors = true\n' +
-    `vim.o.background = '${theme}'\n` +
+    `vim.o.background = '${modeOf(theme)}'\n` +
     `vim.g.colors_name = '${SLUGS[theme]}'\n\n` +
     'local hl = vim.api.nvim_set_hl\n' +
     nvimHighlights(theme).map(([group, spec]) => `hl(0, '${group}', ${lua(spec)})`).join('\n') +
@@ -1401,10 +1500,10 @@ export function helixScopes(theme) {
     'ui.text.focus': fg(c.primary, ['bold']),
     'ui.text.inactive': fg(c.muted),
     'ui.text.directory': fg(s.function),
-    'ui.cursor': { fg: c.primaryOn, bg: c.primary },
+    'ui.cursor': { fg: c.markOn, bg: c.mark },
     'ui.cursor.insert': { fg: c.bg, bg: c.ok },
     'ui.cursor.select': { fg: c.bg, bg: c.warning },
-    'ui.cursor.primary': { fg: c.primaryOn, bg: c.primary },
+    'ui.cursor.primary': { fg: c.markOn, bg: c.mark },
     'ui.cursor.primary.insert': { fg: c.bg, bg: c.ok },
     'ui.cursor.primary.select': { fg: c.bg, bg: c.warning },
     'ui.cursor.match': { bg: c.search, modifiers: ['bold'] },

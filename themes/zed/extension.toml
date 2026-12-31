@@ -1,7 +1,7 @@
 id = "vietnam-ui-theme"
 name = "Vietnam UI Theme"
-version = "0.6.0"
+version = "0.7.0"
 schema_version = 1
 authors = ["HomieLab <minh@homielab.com>"]
-description = "Men Ngọc (light) and Sơn Mài (dark), generated from the Vietnam UI design tokens."
+description = "Men Ngọc and Đầm Sen Sớm Mai (light), Sơn Mài and Đầm Sen Rạng Đông (dark), generated from the Vietnam UI design tokens."
 repository = "https://github.com/homielab/vui"

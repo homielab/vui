@@ -1,15 +1,24 @@
 ---
 title: "VS Code, Zed and terminals"
-description: "Men Ngọc and Sơn Mài for VS Code, Zed, Neovim, Helix, tmux, Ghostty, Kitty, Alacritty, WezTerm, Windows Terminal, iTerm2, GNOME Terminal and Ptyxis."
+description: "Men Ngọc, Sơn Mài and Đầm Sen for VS Code, Zed, Neovim, Helix, tmux, Ghostty, Kitty, Alacritty, WezTerm, Windows Terminal, iTerm2, GNOME Terminal and Ptyxis."
 ---
 
 import ThemeShots from '../../../components/ThemeShots.astro'
 
-Two themes, Men Ngọc (light) and Sơn Mài (dark), in the colours of the Vietnam UI tokens: keywords in cinnabar, strings in rice green, numbers in gold, functions in indigo, types in jade. The active tab carries a cinnabar stripe like a seal.
+Four themes in the colours of the Vietnam UI tokens, as two pairs:
+
+| Pair | Light | Dark | Accent |
+| --- | --- | --- | --- |
+| Mái đình | Men Ngọc, `vui-men-ngoc` | Sơn Mài, `vui-son-mai` | Keywords, the cursor and the active tab in cinnabar, like a seal |
+| Đầm sen (lotus pond) | Đầm Sen Sớm Mai, `vui-dam-sen-som-mai` | Đầm Sen Rạng Đông, `vui-dam-sen-rang-dong` | An interface of lotus leaf and young green rice; keywords, the cursor and the active tab in petal pink |
+
+All four colour code the same way: strings in rice green, numbers in gold, functions in indigo, types in jade. The steps below use the Mái đình pair as the example; for Đầm Sen, take the names from the table. In the Đầm Sen themes, cinnabar is only for errors.
 
 ## VS Code
 
 <ThemeShots app="vscode" name="VS Code" />
+
+<ThemeShots app="vscode" name="VS Code" pair="dam-sen" />
 
 Search **Vietnam UI** in the Extensions view, or install from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=homielab.vietnam-ui). Cursor, Windsurf, VSCodium and other editors install it from [Open VSX](https://open-vsx.org/extension/homielab/vietnam-ui).
 
@@ -33,6 +42,8 @@ The themes colour the whole window: diffs, merge conflicts, debugging, tests, no
 
 <ThemeShots app="zed" name="Zed" />
 
+<ThemeShots app="zed" name="Zed" pair="dam-sen" />
+
 Install [**Vietnam UI Theme**](https://zed.dev/extensions?query=vietnam-ui-theme) from Zed's extensions (**zed: extensions**), or copy `themes/zed/themes/vietnam-ui.json` to `~/.config/zed/themes/`. Pick a theme with **theme selector: toggle**. To follow the OS:
 
 ```json title="settings.json"
@@ -49,7 +60,9 @@ Install [**Vietnam UI Theme**](https://zed.dev/extensions?query=vietnam-ui-theme
 
 <ThemeShots app="nvim" name="Neovim" />
 
-Needs Neovim 0.9 or later. The two colorschemes, `vui-son-mai` and `vui-men-ngoc`, support Treesitter, LSP diagnostics, telescope.nvim, gitsigns.nvim and nvim-tree.lua.
+<ThemeShots app="nvim" name="Neovim" pair="dam-sen" />
+
+Needs Neovim 0.9 or later. The four `vui-*` colorschemes support Treesitter, LSP diagnostics, telescope.nvim, gitsigns.nvim and nvim-tree.lua.
 
 With [lazy.nvim](https://lazy.folke.io):
 
@@ -77,6 +90,8 @@ curl -o ~/.config/nvim/colors/vui-men-ngoc.lua https://raw.githubusercontent.com
 
 <ThemeShots app="helix" name="Helix" />
 
+<ThemeShots app="helix" name="Helix" pair="dam-sen" />
+
 Copy the two files, then name a theme in the config. Try it first with `:theme vui-son-mai`.
 
 ```sh
@@ -93,7 +108,9 @@ theme = "vui-son-mai"
 
 <ThemeShots app="tmux" name="tmux" />
 
-Needs tmux 3.2 or later. The theme colours the status line, pane borders, messages and copy mode; the session name sits on cinnabar like a seal. Copy one file (the light one is `vui-men-ngoc.conf`) and load it from your config. To apply it to a running server: `tmux source-file ~/.config/tmux/tmux.conf`.
+<ThemeShots app="tmux" name="tmux" pair="dam-sen" />
+
+Needs tmux 3.2 or later. The theme colours the status line, pane borders, messages and copy mode; the session name sits on cinnabar like a seal. Copy one file (the light one is `vui-men-ngoc.conf`, Đầm Sen is `vui-dam-sen-*.conf`) and load it from your config. To apply it to a running server: `tmux source-file ~/.config/tmux/tmux.conf`.
 
 ```sh
 mkdir -p ~/.config/tmux
@@ -108,6 +125,8 @@ source-file ~/.config/tmux/vui-son-mai.conf
 
 <ThemeShots app="terminal" name="Terminal" />
 
+<ThemeShots app="terminal" name="Terminal" pair="dam-sen" />
+
 The files are in [`themes/terminal/`](https://github.com/homielab/vui/tree/main/themes/terminal) in the repository:
 
 | Terminal | Files | Install |
@@ -119,10 +138,10 @@ The files are in [`themes/terminal/`](https://github.com/homielab/vui/tree/main/
 | Windows Terminal | `windows-terminal/*.json` | Add to `"schemes"` in `settings.json`, then pick it in the profile |
 | iTerm2 | `iterm2/*.itermcolors` | Settings → Profiles → Colors → Color Presets → Import |
 | GNOME Terminal | `gnome-terminal/install.sh`, `*.dconf` | Clone the repository, run `sh themes/terminal/gnome-terminal/install.sh`, then pick the profile under Profile in the menu |
-| Ptyxis | `ptyxis/vietnam-ui.palette` | Copy to `~/.local/share/org.gnome.Ptyxis/palettes/`, then pick Vietnam UI in Preferences → Appearance |
+| Ptyxis | `ptyxis/vietnam-ui.palette`, `vietnam-ui-dam-sen.palette` | Copy to `~/.local/share/org.gnome.Ptyxis/palettes/`, then pick Vietnam UI or Vietnam UI Đầm Sen in Preferences → Appearance |
 
-- **GNOME Terminal**: the script adds two Vietnam UI profiles and leaves your other profiles and the default one alone. Running it again only updates the colours.
-- **Ptyxis** is the default Terminal app on recent Fedora and Ubuntu. For the Flatpak, copy to `~/.var/app/app.devsuite.Ptyxis/data/app.devsuite.Ptyxis/palettes/`. One file holds both themes and follows the system.
+- **GNOME Terminal**: the script adds four Vietnam UI profiles and leaves your other profiles and the default one alone. Running it again only updates the colours.
+- **Ptyxis** is the default Terminal app on recent Fedora and Ubuntu. For the Flatpak, copy to `~/.var/app/app.devsuite.Ptyxis/data/app.devsuite.Ptyxis/palettes/`. Each file has a light and a dark side and follows the system.
 - **GNOME Console (kgx)** takes no custom colours, so there is no theme for it.
 - **Ghostty**: the search colours need Ghostty 1.3 or later.
 

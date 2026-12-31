@@ -1,8 +1,8 @@
 {
   "name": "vietnam-ui",
   "displayName": "Vietnam UI Themes",
-  "description": "Men Ngọc (light) and Sơn Mài (dark): VS Code themes from Vietnam UI, a design system from Vietnamese celadon, lacquer and the lotus.",
-  "version": "0.6.0",
+  "description": "Men Ngọc and Đầm Sen Sớm Mai (light), Sơn Mài and Đầm Sen Rạng Đông (dark): VS Code themes from Vietnam UI, a design system from Vietnamese celadon, lacquer and the lotus.",
+  "version": "0.7.0",
   "publisher": "homielab",
   "private": true,
   "license": "MIT",
@@ -29,7 +29,10 @@
     "light",
     "dark",
     "lacquer",
-    "celadon"
+    "celadon",
+    "lotus",
+    "green",
+    "pink"
   ],
   "contributes": {
     "themes": [
@@ -42,6 +45,16 @@
         "label": "Vietnam UI Sơn Mài",
         "uiTheme": "vs-dark",
         "path": "./themes/vui-son-mai-color-theme.json"
+      },
+      {
+        "label": "Vietnam UI Đầm Sen Sớm Mai",
+        "uiTheme": "vs",
+        "path": "./themes/vui-dam-sen-som-mai-color-theme.json"
+      },
+      {
+        "label": "Vietnam UI Đầm Sen Rạng Đông",
+        "uiTheme": "vs-dark",
+        "path": "./themes/vui-dam-sen-rang-dong-color-theme.json"
       }
     ]
   },

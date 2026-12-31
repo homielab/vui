@@ -47,7 +47,7 @@ const known = (id) => defaults.has(id) || /^(terminal\.ansi|gitDecoration\.|symb
 const off = /^(editorIndentGuide\.(activeB|b)ackground[2-6]|editorBracketPairGuide\.|editorBracketHighlight\.foreground[4-6])/
 
 let failed = false
-for (const [slug, mode] of [['men-ngoc', 'light'], ['son-mai', 'dark']]) {
+for (const [slug, mode] of [['men-ngoc', 'light'], ['son-mai', 'dark'], ['dam-sen-som-mai', 'light'], ['dam-sen-rang-dong', 'dark']]) {
   const { colors } = JSON.parse(readFileSync(fileURLToPath(new URL(`../../themes/vscode/themes/vui-${slug}-color-theme.json`, import.meta.url)), 'utf8'))
   const own = (id, seen = new Set()) => {
     // Set by the theme, or derived from a colour that is

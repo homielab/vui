@@ -1,15 +1,18 @@
 ---
-// One app in both themes, as pictures that open full size. VS Code and Zed are
+// One app in each theme, as pictures that open full size. VS Code and Zed are
 // shots of the real apps; the others come from scripts/tools/terminal-shots.mjs.
 interface Props {
   app: 'vscode' | 'zed' | 'nvim' | 'helix' | 'tmux' | 'terminal'
   /** The app's name, for the alternative text */
   name: string
+  /** Men Ngọc and Sơn Mài, or the two Đầm Sen themes */
+  pair?: 'mai-dinh' | 'dam-sen'
 }
-const { app, name } = Astro.props
+const { app, name, pair = 'mai-dinh' } = Astro.props
 const wide = app === 'vscode' || app === 'zed'
 const [width, height] = wide ? [2880, 1800] : [1664, 1188]
-const shots = [['men-ngoc', 'Men Ngọc'], ['son-mai', 'Sơn Mài']].map(([slug, theme]) => ({
+const themes = pair === 'dam-sen' ? [['dam-sen-som-mai', 'Đầm Sen Sớm Mai'], ['dam-sen-rang-dong', 'Đầm Sen Rạng Đông']] : [['men-ngoc', 'Men Ngọc'], ['son-mai', 'Sơn Mài']]
+const shots = themes.map(([slug, theme]) => ({
   src: app === 'vscode' ? `/vscode/${slug}.png` : `/themes/${app}-${slug}.webp`,
   theme
 }))
