@@ -19,7 +19,9 @@ const t = isEn
       size: 'Size',
       apart: 'Pixels of ink between a letter and the one it is most like',
       touch: 'Pairs of letters that touch, Bold',
-      none: 'not measured',
+      more: 'More is easier to tell apart',
+      less: 'Fewer is better',
+      word: 'Word to look at',
       note: 'Your text stays in this page.',
       real: 'At its real size',
       sample: 'Trần Thị Ẩn, Đỗ Hữu Kỳ'
@@ -32,17 +34,20 @@ const t = isEn
       size: 'Cỡ chữ',
       apart: 'Số pixel mực giữa một chữ và chữ giống nó nhất',
       touch: 'Số cặp chữ chạm nhau, độ đậm Bold',
-      none: 'chưa đo',
+      more: 'Càng nhiều càng dễ phân biệt',
+      less: 'Càng ít càng tốt',
+      word: 'Chữ đang soi',
       note: 'Chữ bạn gõ ở lại trong trang này.',
       real: 'Đúng cỡ thật',
       sample: 'Trần Thị Ẩn, Đỗ Hữu Kỳ'
     }
+const sides = ['theirs', 'ours'] as const
 const uses = ['ui', 'code', 'read'] as const
 const sizes = Object.keys(data[first].ours.apart)
 const start = first === 'read' ? '16' : first === 'code' ? '12' : '14'
 ---
 
-<div class:list={['loupe not-content', { only }]} id='loupe' data-loupe={JSON.stringify(data)} data-lang={isEn ? 'en' : 'vi'} data-none={t.none}>
+<div class:list={['loupe not-content', { only }]} id='loupe' data-loupe={JSON.stringify(data)} data-lang={isEn ? 'en' : 'vi'}>
   <form class='controls'>
     <fieldset hidden={!!only}>
       <legend>{t.use}</legend>
@@ -65,18 +70,28 @@ const start = first === 'read' ? '16' : first === 'code' ? '12' : '14'
     </div>
   </form>
 
-  <div class='panes' aria-live='polite'>
-    {['theirs', 'ours'].map((side) => (
-      <section class={`pane ${side}`} data-side={side}>
-        <h3></h3>
-        <div class='screen'><canvas aria-hidden='true'></canvas></div>
-        <p class='real'><span>{t.real}</span><span class='line' lang='vi'></span></p>
-        <dl>
-          <div data-fact='apart'><dt>{t.apart}</dt><dd><i></i><b></b></dd></div>
-          <div data-fact='touch'><dt>{t.touch}</dt><dd><i></i><b></b></dd></div>
-        </dl>
-      </section>
-    ))}
+  <div class='result'>
+    <div class='words' role='group' aria-label={t.word}></div>
+    <div class='panes'>
+      {sides.map((side) => (
+        <section class={`pane ${side}`} data-side={side}>
+          <h3 data-name={side}></h3>
+          <div class='screen'><canvas aria-hidden='true'></canvas></div>
+        </section>
+      ))}
+    </div>
+    <dl class='facts' aria-live='polite'>
+      <div data-fact='real'>
+        <dt>{t.real}</dt>
+        {sides.map((side) => <dd class={side} data-side={side}><span data-name={side}></span><span class='line' lang='vi'></span></dd>)}
+      </div>
+      {(['apart', 'touch'] as const).map((name) => (
+        <div data-fact={name}>
+          <dt>{t[name]}<small>{name === 'apart' ? t.more : t.less}</small></dt>
+          {sides.map((side) => <dd class={side} data-side={side}><span data-name={side}></span><span class='bar'><i></i><b></b></span></dd>)}
+        </div>
+      ))}
+    </dl>
   </div>
 </div>
 
@@ -99,6 +114,7 @@ const start = first === 'read' ? '16' : first === 'code' ? '12' : '14'
     const text = root.querySelector<HTMLInputElement>('#loupe-text')!
     const number = new Intl.NumberFormat(root.dataset.lang)
     const two = new Intl.NumberFormat(root.dataset.lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+    const words = root.querySelector<HTMLElement>('.words')!
     const loaded = new Map<string, Promise<unknown>>()
     const use = () => new FormData(form).get('use') as string
 
@@ -122,40 +138,86 @@ const start = first === 'read' ? '16' : first === 'code' ? '12' : '14'
     }
     const family = (entry: Entry) => (entry.id ? `Compare ${entry.name}` : entry.name)
 
-    function draw(pane: HTMLElement, entry: Entry, px: number, value: string) {
-      const canvas = pane.querySelector('canvas')!
-      const context = canvas.getContext('2d')!
-      const zoom = Math.max(3, Math.min(8, Math.round(96 / px)))
-      const room = Math.floor(canvas.parentElement!.clientWidth / zoom)
-      // Break the text into the lines that fit
-      const set = () => {
-        context.font = `400 ${px}px '${family(entry)}'`
-        context.textBaseline = 'alphabetic'
-        context.fillStyle = getComputedStyle(pane).color
+    // On a phone, where CSS shows the word buttons, one word at a time: both fonts fit on the screen
+    const marks = (word: string) => (word.normalize('NFD').match(/\p{M}/gu)?.length ?? 0) + (word.normalize('NFD').includes('\u0309') ? 1 : 0)
+    let wordsOf = ''
+    let chosen = 0
+    function pick(value: string) {
+      if (value !== wordsOf) {
+        wordsOf = value
+        const list = value.split(/\s+/).map((word) => word.replace(/[,.;:!?]+$/, '') || word)
+        // Start at the word that is hardest to draw: stacked marks, a hook above first
+        chosen = list.reduce((best, word, i) => (marks(word) > marks(list[best]) ? i : best), 0)
+        words.replaceChildren(
+          ...list.map((word, i) => {
+            const button = document.createElement('button')
+            button.type = 'button'
+            button.lang = 'vi'
+            button.textContent = word
+            button.addEventListener('click', () => {
+              chosen = i
+              void render()
+            })
+            return button
+          })
+        )
       }
-      set()
-      const lines: string[] = []
-      for (const word of value.split(' ')) {
-        const last = lines.at(-1)
-        if (last !== undefined && context.measureText(`${last} ${word}`).width <= room - 4) lines[lines.length - 1] = `${last} ${word}`
-        else lines.push(word)
-      }
-      const shown = lines.slice(0, 3)
-      const step = Math.round(px * 1.55)
-      canvas.width = room
-      canvas.height = step * shown.length + 2
-      canvas.style.width = `${room * zoom}px`
-      canvas.style.height = `${canvas.height * zoom}px`
-      set()
-      shown.forEach((line, i) => context.fillText(line, 2, step * i + Math.round(px * 1.2)))
+      const buttons = [...words.children]
+      buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === chosen)))
+      return buttons.map((button) => button.textContent!)
     }
 
-    const fact = (pane: HTMLElement, name: string, value: number | undefined, best: number, format: Intl.NumberFormat) => {
-      const row = pane.querySelector<HTMLElement>(`[data-fact=${name}]`)!
-      row.hidden = value === undefined
-      if (value === undefined) return
-      row.querySelector('b')!.textContent = format.format(value)
-      row.querySelector<HTMLElement>('i')!.style.inlineSize = `max(0.25rem, (100% - 4rem) * ${value / best})`
+    // One zoom and the same line breaks for both fonts, so each letter has its twin in the same place
+    function draw(panes: { pane: HTMLElement; entry: Entry }[], px: number, value: string) {
+      const list = pick(value)
+      const single = getComputedStyle(words).display !== 'none'
+      const screens = panes.map(({ pane, entry }) => {
+        const canvas = pane.querySelector('canvas')!
+        const context = canvas.getContext('2d')!
+        const set = () => {
+          context.font = `400 ${px}px '${family(entry)}'`
+          context.textBaseline = 'alphabetic'
+          context.fillStyle = getComputedStyle(pane).color
+        }
+        set()
+        return { canvas, context, set }
+      })
+      const width = (line: string) => Math.max(...screens.map(({ context }) => context.measureText(line).width))
+      const space = Math.min(...screens.map(({ canvas }) => canvas.parentElement!.clientWidth))
+      const largest = single ? Math.min(Math.round(112 / px), Math.floor(space / (Math.max(...list.map(width)) + 4))) : Math.min(8, Math.round(96 / px))
+      const zoom = Math.max(3, largest)
+      const room = Math.floor(space / zoom)
+      const lines: string[] = []
+      if (single) lines.push(list[chosen])
+      else
+        for (const word of value.split(' ')) {
+          const last = lines.at(-1)
+          if (last !== undefined && width(`${last} ${word}`) <= room - 4) lines[lines.length - 1] = `${last} ${word}`
+          else lines.push(word)
+        }
+      const shown = lines.slice(0, 3)
+      const step = Math.round(px * 1.55)
+      for (const { canvas, context, set } of screens) {
+        canvas.width = room
+        canvas.height = step * shown.length + 2
+        canvas.style.width = `${room * zoom}px`
+        canvas.style.height = `${canvas.height * zoom}px`
+        set()
+        shown.forEach((line, i) => context.fillText(line, 2, step * i + Math.round(px * 1.2)))
+      }
+    }
+
+    function fact(name: string, values: Record<string, number | undefined>, format: Intl.NumberFormat) {
+      const group = root!.querySelector<HTMLElement>(`[data-fact=${name}]`)!
+      const best = Math.max(1, ...Object.values(values).map((value) => value ?? 0))
+      group.hidden = Object.values(values).every((value) => value === undefined)
+      for (const [side, value] of Object.entries(values)) {
+        const row = group.querySelector<HTMLElement>(`[data-side=${side}]`)!
+        row.hidden = value === undefined
+        if (value === undefined) continue
+        row.querySelector('b')!.textContent = format.format(value)
+        row.querySelector<HTMLElement>('i')!.style.inlineSize = `max(0.25rem, (100% - 3.5rem) * ${value / best})`
+      }
     }
 
     let turn = 0
@@ -167,16 +229,20 @@ const start = first === 'read' ? '16' : first === 'code' ? '12' : '14'
       const value = text.value.trim() || text.defaultValue
       await Promise.all([load(ours, px, value), load(theirs, px, value)])
       if (mine !== turn) return
-      for (const [side, entry] of [['theirs', theirs], ['ours', ours]] as const) {
-        const pane = root!.querySelector<HTMLElement>(`[data-side=${side}]`)!
-        pane.querySelector('h3')!.textContent = entry.name
-        const line = pane.querySelector<HTMLElement>('.line')!
+      const both = { theirs, ours }
+      for (const [side, entry] of Object.entries(both)) {
+        for (const name of root!.querySelectorAll(`[data-name=${side}]`)) name.textContent = entry.name
+        const line = root!.querySelector<HTMLElement>(`[data-side=${side}] .line`)!
         line.textContent = value
         line.style.font = `400 ${px}px/1.5 '${family(entry)}'`
-        draw(pane, entry, px, value)
-        fact(pane, 'apart', entry.apart[px], Math.max(ours.apart[px], theirs.apart[px]), two)
-        fact(pane, 'touch', entry.touchBold, Math.max(1, theirs.touchBold ?? 1), number)
       }
+      draw(
+        Object.entries(both).map(([side, entry]) => ({ pane: root!.querySelector<HTMLElement>(`.pane[data-side=${side}]`)!, entry })),
+        px,
+        value
+      )
+      fact('apart', { theirs: theirs.apart[px], ours: ours.apart[px] }, two)
+      fact('touch', { theirs: theirs.touchBold, ours: ours.touchBold }, number)
     }
 
     function options() {
@@ -273,20 +339,25 @@ const start = first === 'read' ? '16' : first === 'code' ? '12' : '14'
     color: var(--vui-color-text-muted);
     font-size: var(--vui-font-size-small);
   }
-  .panes {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .result {
     margin-block-start: 1.75rem;
     border: 1px solid var(--vui-color-border-default);
     border-radius: var(--vui-mai-radius-lg);
     background: var(--vui-color-bg-raised);
     overflow: clip;
   }
+  .words {
+    display: none;
+  }
+  .panes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .pane {
     margin: 0;
     padding: 1.5rem 1.5rem 1.25rem;
   }
-  .ours {
+  .pane.ours {
     border-inline-start: 1px solid var(--vui-color-border-default);
   }
   h3 {
@@ -295,6 +366,7 @@ const start = first === 'read' ? '16' : first === 'code' ? '12' : '14'
     font-size: 1.125rem;
     font-weight: 600;
   }
+  .ours [data-name],
   .ours h3 {
     color: var(--vui-color-primary-default);
   }
@@ -306,46 +378,58 @@ const start = first === 'read' ? '16' : first === 'code' ? '12' : '14'
     display: block;
     image-rendering: pixelated;
   }
-  .real {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1rem;
-    align-items: baseline;
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1.25rem 2rem;
     margin: 0;
+    padding: 1.25rem 1.5rem;
+    border-block-start: 1px solid var(--vui-color-border-default);
   }
-  .real > span:first-child,
+  .facts > div[hidden],
+  dd[hidden] {
+    display: none;
+  }
   dt {
+    margin-block-end: 0.5rem;
+    font-size: var(--vui-font-size-small);
+    font-weight: 600;
+  }
+  dt small {
+    display: block;
     color: var(--vui-color-text-muted);
+    font-size: inherit;
+    font-weight: 400;
+  }
+  dd {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: baseline;
+    margin: 0.25rem 0 0;
+  }
+  dd [data-name] {
     font-size: var(--vui-font-size-small);
   }
   .line {
     overflow-wrap: anywhere;
   }
-  dl {
-    display: grid;
-    gap: 0.75rem;
-    margin: 1.25rem 0 0;
-  }
-  dl > div[hidden] {
-    display: none;
-  }
-  dd {
+  .bar {
     display: flex;
     gap: 0.625rem;
     align-items: center;
-    margin: 0.25rem 0 0;
   }
-  dd i {
+  .bar i {
     block-size: 0.75rem;
     flex: none;
     border-radius: 0 2px 2px 0;
     background: var(--vui-color-border-strong);
     transition: inline-size 0.3s ease-out;
   }
-  .ours dd i {
+  .ours .bar i {
     background: var(--vui-color-primary-default);
   }
-  dd b {
+  .bar b {
     font-variant-numeric: tabular-nums;
   }
   @media (max-width: 60rem) {
@@ -359,15 +443,56 @@ const start = first === 'read' ? '16' : first === 'code' ? '12' : '14'
     }
   }
   @media (max-width: 40rem) {
+    .words {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 1rem 1.25rem;
+      border-block-end: 1px solid var(--vui-color-border-default);
+    }
+    /* The buttons come from the script, out of reach of scoped styles */
+    .words :global(button) {
+      min-inline-size: 2.75rem;
+      min-block-size: 2.75rem;
+      max-inline-size: 100%;
+      padding-inline: 0.75rem;
+      border: 1px solid var(--vui-color-border-strong);
+      border-radius: var(--vui-radius-md);
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      overflow-wrap: anywhere;
+      cursor: pointer;
+    }
+    .words :global([aria-pressed='true']) {
+      border-color: var(--vui-color-primary-default);
+      background: var(--vui-color-primary-default);
+      color: var(--vui-color-primary-on);
+      font-weight: 600;
+    }
+    .words :global(button:focus-visible) {
+      outline: 2px solid var(--vui-color-focus);
+      outline-offset: 2px;
+    }
     .panes {
       grid-template-columns: minmax(0, 1fr);
     }
-    .ours {
+    .pane {
+      padding: 0.75rem 1.25rem 0;
+    }
+    .pane.ours {
       border-inline-start: 0;
       border-block-start: 1px solid var(--vui-color-border-default);
     }
+    h3 {
+      font-size: var(--vui-font-size-small);
+    }
     .screen {
       min-block-size: 0;
+      margin-block: 0;
+    }
+    .facts {
+      padding-inline: 1.25rem;
     }
   }
 </style>
