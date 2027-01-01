@@ -78,7 +78,61 @@ The method and the scripts are in the [repository](https://github.com/homielab/v
 
 <section class="vui-home">
 
-## Switching takes a few minutes
+## Install on your computer with one command
+
+For Word, Figma, VS Code and every other app. The command gets the latest version of all three fonts and installs them for your account, without administrator rights. To update, run the same command again.
+
+<Tabs syncKey="os">
+<TabItem label="macOS, Linux">
+
+Open Terminal and paste:
+
+```sh
+curl -fsSL https://vui.homielab.com/fonts.sh | sh
+```
+
+Only one font (`sans`, `mono`, `serif`), or uninstall:
+
+```sh
+curl -fsSL https://vui.homielab.com/fonts.sh | sh -s -- mono
+curl -fsSL https://vui.homielab.com/fonts.sh | sh -s -- --uninstall
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+Open PowerShell and paste (Windows 10 version 1809 or later):
+
+```powershell
+irm https://vui.homielab.com/fonts.ps1 | iex
+```
+
+Only one font (`sans`, `mono`, `serif`), or uninstall:
+
+```powershell
+& ([scriptblock]::Create((irm https://vui.homielab.com/fonts.ps1))) mono
+& ([scriptblock]::Create((irm https://vui.homielab.com/fonts.ps1))) -Uninstall
+```
+
+</TabItem>
+<TabItem label="By hand">
+
+1. [Download the fonts](https://github.com/homielab/vietnam-ui-fonts/releases/latest) and unzip them.
+2. Open the `static` folder and select every file.
+3. macOS: open them with Font Book and click Install. Windows: right-click and choose Install.
+
+To update, remove the old version first, so the computer does not keep two.
+
+</TabItem>
+</Tabs>
+
+Then reopen running apps to see the fonts. The command removes older Vietnam UI files from your font folder and leaves every other font alone.
+
+</section>
+
+<section class="vui-home">
+
+## Switching a website takes a few minutes
 
 Install the package and change one line of CSS. Sizes can stay when it replaces Inter, Roboto or Be Vietnam Pro: the letters are almost as tall.
 
@@ -134,7 +188,7 @@ h1 {
 </TabItem>
 <TabItem label="VS Code">
 
-[Download the fonts](https://github.com/homielab/vietnam-ui-fonts/releases/latest), install the files in `static`, then add to `settings.json`:
+[Install the Mono](#install-on-your-computer-with-one-command), then add to `settings.json`:
 
 ```json
 {
@@ -143,11 +197,6 @@ h1 {
   "terminal.integrated.fontFamily": "'Vietnam UI Mono'"
 }
 ```
-
-</TabItem>
-<TabItem label="Figma, Word">
-
-[Download the fonts](https://github.com/homielab/vietnam-ui-fonts/releases/latest), unzip them and install the files in `static`. Software that supports variable fonts can use `variable`.
 
 </TabItem>
 </Tabs>

@@ -1,0 +1,3 @@
+# Short addresses of the font installers, for curl and irm; the scripts live in the font repository
+/fonts.sh https://raw.githubusercontent.com/homielab/vietnam-ui-fonts/main/install.sh 302
+/fonts.ps1 https://raw.githubusercontent.com/homielab/vietnam-ui-fonts/main/install.ps1 302

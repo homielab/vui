@@ -6,7 +6,8 @@ const t = isEn
   ? {
       title: 'Vietnamese needs room for its marks',
       lead: 'Three free fonts drawn for Vietnamese first: Sans for interfaces, Mono for code, Serif for reading. Their marks stand apart, stay clear at small sizes and never touch the next letter.',
-      get: 'Download the fonts',
+      get: 'Install the fonts',
+      install: '#install-on-your-computer-with-one-command',
       try: 'Compare with your font',
       names: ['Sans', 'Mono', 'Serif'],
       uses: ['Interfaces', 'Code and tables', 'Articles and titles']
@@ -14,7 +15,8 @@ const t = isEn
   : {
       title: 'Chữ Việt cần chỗ cho dấu',
       lead: 'Ba font miễn phí, vẽ cho tiếng Việt trước tiên: Sans cho giao diện, Mono cho code, Serif để đọc. Dấu đứng tách rời, rõ từ cỡ nhỏ và không chạm chữ bên cạnh.',
-      get: 'Tải cả bộ',
+      get: 'Cài cả bộ',
+      install: '#cài-lên-máy-bằng-một-lệnh',
       try: 'So với font bạn đang dùng',
       names: ['Sans', 'Mono', 'Serif'],
       uses: ['Giao diện', 'Code và bảng', 'Bài viết và tiêu đề']
@@ -31,7 +33,7 @@ const words = t.title.split(' ').map((word) => [...word].map((c) => ({ c, bare: 
   </h1>
   <p class='lead'>{t.lead}</p>
   <div class='actions'>
-    <a class='vui-btn' data-variant='primary' data-size='lg' href='https://github.com/homielab/vietnam-ui-fonts/releases/latest'>{t.get}</a>
+    <a class='vui-btn' data-variant='primary' data-size='lg' href={t.install}>{t.get}</a>
     <a class='vui-btn' data-variant='secondary' data-size='lg' href='#loupe'>{t.try}</a>
   </div>
   <ul class='trio'>

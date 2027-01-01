@@ -4,6 +4,10 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 ## Unreleased
 
+### Added
+
+- **Install the fonts with one command** on [macOS, Linux](https://vui.homielab.com/fonts.sh) and [Windows](https://vui.homielab.com/fonts.ps1); run it again to update. The [fonts page](https://vui.homielab.com/en/fonts/) has the steps.
+
 ## 0.21.0 - 2027-01-01
 
 ### Added

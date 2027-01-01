@@ -78,7 +78,61 @@ Cách đo và script nằm trong [kho mã nguồn](https://github.com/homielab/v
 
 <section class="vui-home">
 
-## Đổi font mất vài phút
+## Cài lên máy bằng một lệnh
+
+Để dùng trong Word, Figma, VS Code và mọi ứng dụng khác. Lệnh tải bản mới nhất của cả ba font và cài cho tài khoản của bạn, không cần quyền quản trị. Muốn cập nhật, chạy lại đúng lệnh đó.
+
+<Tabs syncKey="os">
+<TabItem label="macOS, Linux">
+
+Mở Terminal, dán lệnh:
+
+```sh
+curl -fsSL https://vui.homielab.com/fonts.sh | sh
+```
+
+Chỉ cài một font (`sans`, `mono`, `serif`), hoặc gỡ:
+
+```sh
+curl -fsSL https://vui.homielab.com/fonts.sh | sh -s -- mono
+curl -fsSL https://vui.homielab.com/fonts.sh | sh -s -- --uninstall
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+Mở PowerShell, dán lệnh (Windows 10 bản 1809 trở lên):
+
+```powershell
+irm https://vui.homielab.com/fonts.ps1 | iex
+```
+
+Chỉ cài một font (`sans`, `mono`, `serif`), hoặc gỡ:
+
+```powershell
+& ([scriptblock]::Create((irm https://vui.homielab.com/fonts.ps1))) mono
+& ([scriptblock]::Create((irm https://vui.homielab.com/fonts.ps1))) -Uninstall
+```
+
+</TabItem>
+<TabItem label="Cài tay">
+
+1. [Tải font](https://github.com/homielab/vietnam-ui-fonts/releases/latest) và giải nén.
+2. Mở thư mục `static`, chọn hết các file.
+3. macOS: mở bằng Font Book rồi bấm Install. Windows: bấm chuột phải, chọn Install.
+
+Khi cập nhật, gỡ bản cũ trước để máy không giữ hai bản.
+
+</TabItem>
+</Tabs>
+
+Cài xong, mở lại ứng dụng đang chạy để thấy font mới. Lệnh xoá bản Vietnam UI cũ trong thư mục font của bạn, không đụng tới font khác.
+
+</section>
+
+<section class="vui-home">
+
+## Đổi font trên web mất vài phút
 
 Cài gói, đổi một dòng CSS. Không cần đổi cỡ chữ khi thay Inter, Roboto hay Be Vietnam Pro: chiều cao chữ gần như nhau.
 
@@ -134,7 +188,7 @@ h1 {
 </TabItem>
 <TabItem label="VS Code">
 
-[Tải font](https://github.com/homielab/vietnam-ui-fonts/releases/latest), cài các file trong thư mục `static`, rồi thêm vào `settings.json`:
+[Cài Mono lên máy](#cài-lên-máy-bằng-một-lệnh), rồi thêm vào `settings.json`:
 
 ```json
 {
@@ -143,11 +197,6 @@ h1 {
   "terminal.integrated.fontFamily": "'Vietnam UI Mono'"
 }
 ```
-
-</TabItem>
-<TabItem label="Figma, Word">
-
-[Tải font](https://github.com/homielab/vietnam-ui-fonts/releases/latest), giải nén, rồi cài các file trong thư mục `static`. Phần mềm hỗ trợ font biến thiên thì dùng thư mục `variable`.
 
 </TabItem>
 </Tabs>
