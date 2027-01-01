@@ -3,7 +3,7 @@
 //   themes/vscode/themes/*.json   VS Code colour themes
 //   themes/zed/                   Zed extension: extension.toml + themes/vietnam-ui.json
 //   themes/terminal/<app>/…       Ghostty, Kitty, Alacritty, WezTerm,
-//                                 Windows Terminal, iTerm2, GNOME Terminal, Ptyxis
+//                                 Windows Terminal, iTerm2, macOS Terminal, GNOME Terminal, Ptyxis
 //   themes/nvim/colors/*.lua      Neovim colorschemes
 //   themes/helix/*.toml           Helix themes
 //   themes/tmux/*.conf            tmux themes

@@ -442,6 +442,29 @@ for (const theme of THEMES) {
     assert.ok(contrast(str('cursor-foreground-color'), str('cursor-background-color')) >= 4.5)
   })
 
+  test(theme + ': the macOS Terminal profile carries the palette', () => {
+    const p = palette(theme)
+    const { file, text } = terminals['macos-terminal'](theme, p)
+    assert.match(file, /^macos-terminal\/vui-[a-z-]+\.terminal$/)
+    const plain = (data) => Buffer.from(data, 'base64').toString()
+    const colors = Object.fromEntries(
+      [...text.matchAll(/<key>(\w+)<\/key>\s*<data>([^<]+)<\/data>/g)].map(([, key, data]) => {
+        const archive = plain(data)
+        assert.match(archive, /<key>NSID<\/key><integer>7<\/integer>/) // sRGB
+        const rgb = plain(archive.match(/<key>NSComponents<\/key><data>([^<]+)/)[1]).split(' ').slice(0, 3)
+        return [key, '#' + rgb.map((c) => Math.round(c * 255).toString(16).padStart(2, '0')).join('')]
+      })
+    )
+    const names = ANSI.map((n) => n[0].toUpperCase() + n.slice(1))
+    assert.deepEqual([...names, ...names.map((n) => 'Bright' + n)].map((n) => colors[`ANSI${n}Color`]), sixteen(p).map((c) => c.toLowerCase()))
+    assert.equal(colors.BackgroundColor, p.background.toLowerCase())
+    assert.equal(colors.TextColor, p.foreground.toLowerCase())
+    assert.equal(colors.CursorColor, p.cursor.toLowerCase())
+    assert.equal(colors.SelectionColor, p.selectionBackground.toLowerCase())
+    // Terminal keeps the colour of selected text
+    assert.ok(contrast(colors.TextColor, colors.SelectionColor) >= 4.5)
+  })
+
   test(theme + ': the Ptyxis palette carries the palette', () => {
     const p = palette(theme)
     const { text } = terminalShared().find((f) => f.file === `ptyxis/vietnam-ui${theme.startsWith('lotus') ? '-dam-sen' : ''}.palette`)

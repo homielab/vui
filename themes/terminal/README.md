@@ -1,6 +1,6 @@
 # Vietnam UI terminal themes
 
-Men Ngọc and Đầm Sen Sớm Mai (light), Sơn Mài and Đầm Sen Rạng Đông (dark) for eight terminals. Generated from the design tokens by `scripts/build-themes.mjs`; change the tokens, not these files. Every ANSI colour except black reaches 4.5:1 on the background. In the light themes they are more vivid than the token steps, to tell apart on a light ground. The search colours in the Ghostty files need Ghostty 1.3 or later.
+Men Ngọc and Đầm Sen Sớm Mai (light), Sơn Mài and Đầm Sen Rạng Đông (dark) for nine terminals. Generated from the design tokens by `scripts/build-themes.mjs`; change the tokens, not these files. Every ANSI colour except black reaches 4.5:1 on the background. In the light themes they are more vivid than the token steps, to tell apart on a light ground. The search colours in the Ghostty files need Ghostty 1.3 or later.
 
 The table names Men Ngọc and Sơn Mài; the Đầm Sen files are `vui-dam-sen-som-mai` and `vui-dam-sen-rang-dong` in the same folders.
 
@@ -11,6 +11,7 @@ The table names Men Ngọc and Sơn Mài; the Đầm Sen files are `vui-dam-sen-
 | Alacritty | `alacritty/*.toml` | under `[general]` in `alacritty.toml`: `import = ["~/.config/alacritty/vui-son-mai.toml"]` |
 | WezTerm | `wezterm/*.toml` | Copy to `~/.config/wezterm/colors/`, then `config.color_scheme = 'Vietnam UI Sơn Mài'` |
 | Windows Terminal | `windows-terminal/*.json` | Add the object to `"schemes"` in `settings.json`, then pick it in the profile's colour scheme |
+| Terminal (macOS) | `macos-terminal/*.terminal` | Open the file, then Settings → Profiles → the theme → Default |
 | iTerm2 | `iterm2/*.itermcolors` | Settings → Profiles → Colors → Color Presets → Import |
 | GNOME Terminal | `gnome-terminal/install.sh`, `*.dconf` | `sh gnome-terminal/install.sh`, then pick the profile under Profile in the menu. See below |
 | Ptyxis | `ptyxis/vietnam-ui.palette`, `ptyxis/vietnam-ui-dam-sen.palette` | Copy to `~/.local/share/org.gnome.Ptyxis/palettes/`, then pick Vietnam UI or Vietnam UI Đầm Sen in Preferences → Appearance |

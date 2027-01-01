@@ -1,6 +1,6 @@
 ---
 title: "VS Code, Zed and terminals"
-description: "Men Ngọc, Sơn Mài and Đầm Sen for VS Code, Zed, Neovim, Helix, tmux, Ghostty, Kitty, Alacritty, WezTerm, Windows Terminal, iTerm2, GNOME Terminal and Ptyxis."
+description: "Men Ngọc, Sơn Mài, Đầm Sen for VS Code, Zed, Neovim, Helix, tmux, Ghostty, Kitty, Alacritty, WezTerm, Windows Terminal, macOS Terminal, iTerm2, GNOME, Ptyxis."
 ---
 
 import ThemeShots from '../../../components/ThemeShots.astro'
@@ -136,10 +136,18 @@ The files are in [`themes/terminal/`](https://github.com/homielab/vui/tree/main/
 | Alacritty | `alacritty/*.toml` | Copy to `~/.config/alacritty/`, then add `import = ["~/.config/alacritty/vui-son-mai.toml"]` under `[general]` in `alacritty.toml` |
 | WezTerm | `wezterm/*.toml` | Copy to `~/.config/wezterm/colors/`, then `config.color_scheme = 'Vietnam UI Sơn Mài'` |
 | Windows Terminal | `windows-terminal/*.json` | Add to `"schemes"` in `settings.json`, then pick it in the profile |
+| Terminal (macOS) | `macos-terminal/*.terminal` | Open the file, then Settings → Profiles → the theme → Default |
 | iTerm2 | `iterm2/*.itermcolors` | Settings → Profiles → Colors → Color Presets → Import |
 | GNOME Terminal | `gnome-terminal/install.sh`, `*.dconf` | Clone the repository, run `sh themes/terminal/gnome-terminal/install.sh`, then pick the profile under Profile in the menu |
 | Ptyxis | `ptyxis/vietnam-ui.palette`, `vietnam-ui-dam-sen.palette` | Copy to `~/.local/share/org.gnome.Ptyxis/palettes/`, then pick Vietnam UI or Vietnam UI Đầm Sen in Preferences → Appearance |
 
+The quickest way for **Terminal on macOS**, with Sơn Mài (the other three: `vui-men-ngoc`, `vui-dam-sen-som-mai`, `vui-dam-sen-rang-dong`):
+
+```sh
+curl -fsSL -o /tmp/vui-son-mai.terminal https://raw.githubusercontent.com/homielab/vui/main/themes/terminal/macos-terminal/vui-son-mai.terminal && open /tmp/vui-son-mai.terminal
+```
+
+- **Terminal (macOS)**: opening the file adds a profile and leaves the others alone. The font is set separately in the profile. To remove it, delete the profile in Settings.
 - **GNOME Terminal**: the script adds four Vietnam UI profiles and leaves your other profiles and the default one alone. Running it again only updates the colours.
 - **Ptyxis** is the default Terminal app on recent Fedora and Ubuntu. For the Flatpak, copy to `~/.var/app/app.devsuite.Ptyxis/data/app.devsuite.Ptyxis/palettes/`. Each file has a light and a dark side and follows the system.
 - **GNOME Console (kgx)** takes no custom colours, so there is no theme for it.

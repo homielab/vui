@@ -13,6 +13,6 @@ The table names the first pair; the Đầm Sen files are `vui-dam-sen-som-mai` a
 | Neovim 0.9+ | `nvim/colors/vui-men-ngoc.lua`, `vui-son-mai.lua` | Copy to `~/.config/nvim/colors/`, then `:colorscheme vui-son-mai`. With lazy.nvim: add `homielab/vui` and, in its `config`, `vim.opt.rtp:append(plugin.dir .. '/themes/nvim')` |
 | Helix | `helix/vui-men-ngoc.toml`, `vui-son-mai.toml` | Copy to `~/.config/helix/themes/`, then `theme = "vui-son-mai"` in `config.toml` |
 | tmux 3.2+ | `tmux/vui-men-ngoc.conf`, `vui-son-mai.conf` | Copy to `~/.config/tmux/`, then `source-file ~/.config/tmux/vui-son-mai.conf` in `tmux.conf` |
-| Ghostty, Kitty, Alacritty, WezTerm, Windows Terminal, iTerm2, GNOME Terminal, Ptyxis | [`terminal/`](terminal/) | See its README |
+| Ghostty, Kitty, Alacritty, WezTerm, Windows Terminal, macOS Terminal, iTerm2, GNOME Terminal, Ptyxis | [`terminal/`](terminal/) | See its README |
 
 Keywords in cinnabar (petal pink in Đầm Sen, where cinnabar is only for errors), strings in rice green, numbers in gold, functions in indigo, types in jade. Every syntax colour reaches 7:1 on the editor and on the current line (comments 5.5:1) and 4.5:1 on a selection; `tests/unit/themes.test.mjs` keeps it so.

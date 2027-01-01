@@ -1,6 +1,6 @@
 ---
 title: "VS Code, Zed và Terminal"
-description: "Men Ngọc, Sơn Mài, Đầm Sen cho VS Code, Zed, Neovim, Helix, tmux, Ghostty, Kitty, Alacritty, WezTerm, Windows Terminal, iTerm2, GNOME Terminal, Ptyxis."
+description: "Men Ngọc, Sơn Mài, Đầm Sen cho VS Code, Zed, Neovim, Helix, tmux, Ghostty, Kitty, Alacritty, WezTerm, Windows Terminal, Terminal macOS, iTerm2, GNOME, Ptyxis."
 ---
 
 import ThemeShots from '../../components/ThemeShots.astro'
@@ -136,10 +136,18 @@ Tệp nằm trong [`themes/terminal/`](https://github.com/homielab/vui/tree/main
 | Alacritty | `alacritty/*.toml` | Chép vào `~/.config/alacritty/`, rồi thêm `import = ["~/.config/alacritty/vui-son-mai.toml"]` vào mục `[general]` của `alacritty.toml` |
 | WezTerm | `wezterm/*.toml` | Chép vào `~/.config/wezterm/colors/`, rồi `config.color_scheme = 'Vietnam UI Sơn Mài'` |
 | Windows Terminal | `windows-terminal/*.json` | Thêm vào `"schemes"` trong `settings.json`, rồi chọn trong profile |
+| Terminal (macOS) | `macos-terminal/*.terminal` | Mở tệp, rồi Settings → Profiles → chọn theme → Default |
 | iTerm2 | `iterm2/*.itermcolors` | Settings → Profiles → Colors → Color Presets → Import |
 | GNOME Terminal | `gnome-terminal/install.sh`, `*.dconf` | Clone repo, chạy `sh themes/terminal/gnome-terminal/install.sh`, rồi chọn trong menu Profile |
 | Ptyxis | `ptyxis/vietnam-ui.palette`, `vietnam-ui-dam-sen.palette` | Chép vào `~/.local/share/org.gnome.Ptyxis/palettes/`, rồi chọn Vietnam UI hoặc Vietnam UI Đầm Sen trong Preferences → Appearance |
 
+Nhanh nhất cho **Terminal của macOS**, với Sơn Mài (ba theme kia: `vui-men-ngoc`, `vui-dam-sen-som-mai`, `vui-dam-sen-rang-dong`):
+
+```sh
+curl -fsSL -o /tmp/vui-son-mai.terminal https://raw.githubusercontent.com/homielab/vui/main/themes/terminal/macos-terminal/vui-son-mai.terminal && open /tmp/vui-son-mai.terminal
+```
+
+- **Terminal (macOS)**: mở tệp là thêm một profile, không đụng tới profile khác. Font chọn riêng trong profile. Muốn bỏ thì xoá profile trong Settings.
 - **GNOME Terminal**: script thêm bốn profile Vietnam UI, không đụng tới profile khác hay profile mặc định. Chạy lại chỉ cập nhật màu.
 - **Ptyxis** là app Terminal mặc định trên Fedora và Ubuntu mới. Bản Flatpak: chép vào `~/.var/app/app.devsuite.Ptyxis/data/app.devsuite.Ptyxis/palettes/`. Mỗi tệp có bản sáng và bản tối, tự đổi theo hệ thống.
 - **GNOME Console (kgx)** không nhận màu tuỳ biến nên không có theme.
