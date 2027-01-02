@@ -34,6 +34,22 @@ Box drawing joins at a line height of 1.32 or less. Every character has the same
 
 <FontsMono stack />
 
+## Icons in the terminal
+
+Starship, Powerlevel10k, eza, lazygit and many Neovim setups draw the icons of [Nerd Fonts](https://www.nerdfonts.com). Vietnam UI Mono NF is the Mono with all of them, more than 10,000, in five weights from 300 to 700, upright and italic. Letters and ligatures stay the same.
+
+```sh
+curl -fsSL https://vui.homielab.com/fonts.sh | sh -s -- mono-nerd
+```
+
+On Windows, open PowerShell:
+
+```powershell
+& ([scriptblock]::Create((irm https://vui.homielab.com/fonts.ps1))) mono-nerd
+```
+
+Then choose `Vietnam UI Mono NF` in the terminal. Ghostty, Kitty and WezTerm bring these icons themselves: the plain Mono is enough there.
+
 ## Ligatures
 
 There are 143, among them all 139 of JetBrains Mono. Browsers turn them on; `font-variant-ligatures: none` turns them off.

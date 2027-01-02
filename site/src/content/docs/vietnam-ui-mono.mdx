@@ -34,6 +34,22 @@ Khung bảng liền nét khi line-height từ 1.32 trở xuống. Mọi ký tự
 
 <FontsMono stack />
 
+## Icon trong terminal
+
+Starship, Powerlevel10k, eza, lazygit và nhiều bộ cấu hình Neovim vẽ icon của [Nerd Fonts](https://www.nerdfonts.com). Vietnam UI Mono NF là bản Mono có sẵn hơn 10.000 icon đó, năm độ đậm từ 300 đến 700, đứng và nghiêng. Chữ và ligature giữ nguyên.
+
+```sh
+curl -fsSL https://vui.homielab.com/fonts.sh | sh -s -- mono-nerd
+```
+
+Trên Windows, mở PowerShell:
+
+```powershell
+& ([scriptblock]::Create((irm https://vui.homielab.com/fonts.ps1))) mono-nerd
+```
+
+Cài xong, chọn `Vietnam UI Mono NF` trong terminal. Ghostty, Kitty và WezTerm có sẵn các icon này, chỉ cần bản Mono thường.
+
 ## Ligature
 
 Có 143 ligature, gồm đủ 139 cái của JetBrains Mono. Trình duyệt bật sẵn; tắt bằng `font-variant-ligatures: none`.
