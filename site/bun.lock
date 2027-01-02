@@ -24,9 +24,10 @@
         "@fontsource/source-code-pro": "^6.0.3",
         "@fontsource/source-serif-4": "^6.0.3",
         "@fontsource/vietnam-ui-serif": "^6.0.0",
-        "@homielab/vietnam-ui-mono": "1.4.0",
-        "@homielab/vietnam-ui-sans": "1.4.0",
-        "@homielab/vietnam-ui-serif": "1.4.0",
+        "@homielab/vietnam-ui-mono": "1.5.0",
+        "@homielab/vietnam-ui-sans": "1.5.0",
+        "@homielab/vietnam-ui-serif": "1.5.0",
+        "@homielab/vietnam-ui-sign": "1.5.0",
         "@homielab/vui": "file:..",
         "astro": "7.5.5",
         "fontkitten": "1.0.3",
@@ -290,11 +291,13 @@
 
     "@happy-dom/global-registrator": ["@happy-dom/global-registrator@21.0.4", "", { "dependencies": { "@types/node": ">=20.0.0", "happy-dom": "^21.0.4" } }, "sha512-Bbr0hW9hhDhBf3Jp0EyDlkCbFgbr0z2jd3BMKYOYW+fOkPM4Nx195GMXyCtRCGEgoNn6i09FabXrSkNFm2ONzg=="],
 
-    "@homielab/vietnam-ui-mono": ["@homielab/vietnam-ui-mono@1.4.0", "", {}, "sha512-ARLIKhcLMbrB/jBFsLF/G4WnA+DuMWohtnJh6zxSkr317nFujTW6mD6MynSn9ZoQwcK9st3e1W1zfsyxehQnxw=="],
+    "@homielab/vietnam-ui-mono": ["@homielab/vietnam-ui-mono@1.5.0", "", {}, "sha512-CCOd7HVnxMBu5KA3QA5E8NqQBhrNjexQCRkIbEq/Vjt3mk7kagtaE2O2tK+D6xJNKOcfVaugpc5vqu3Vo/ofxA=="],
 
-    "@homielab/vietnam-ui-sans": ["@homielab/vietnam-ui-sans@1.4.0", "", {}, "sha512-Cy4zZ9W2n6DnGhkGoaOBojwPGwmsg8uFcWYHbL5NdvJxUlSXqRMwMwUEvcF7XfsJeJMToLkT4Al7t9cVnIrWfA=="],
+    "@homielab/vietnam-ui-sans": ["@homielab/vietnam-ui-sans@1.5.0", "", {}, "sha512-ZuJSv2PuzCSsSPfj9D75hxf6EnGbd3pRBKm0J4JoptkS0JMDJar9N98lhsUL3RcksUKGtLkVUBfHUnJVSwIK/A=="],
 
-    "@homielab/vietnam-ui-serif": ["@homielab/vietnam-ui-serif@1.4.0", "", {}, "sha512-K2bvCZLn1rMdQ4S92RdkCH6TT+mDT65uhG30x0NRrPSuyOwa0XbPGWCLUIkg6ZV0+9Q8UioAonYapGkUUXnujw=="],
+    "@homielab/vietnam-ui-serif": ["@homielab/vietnam-ui-serif@1.5.0", "", {}, "sha512-oXY87/1ZRGpPUleGFQPUjVxib/Li9IvTvA+O3guDoQMiCU4kwDrps2GJdA6XatEpSCZz74lZrCryVAh9kASLwg=="],
+
+    "@homielab/vietnam-ui-sign": ["@homielab/vietnam-ui-sign@1.5.0", "", {}, "sha512-NmjCGC2Xq9Adf41f/jpjmXSDSjf2Aycy2lZhGTVZq1I8RYWBPZH9zcH8lO6jne/LnThb+W7Unsm+FMX++9N4TA=="],
 
     "@homielab/vui": ["@homielab/vui@file:..", { "devDependencies": { "@axe-core/playwright": "4.14.1", "@base-ui/react": "1.10.0", "@happy-dom/global-registrator": "21.0.4", "@playwright/test": "1.66.1", "@tanstack/react-router": "1.172.1", "@types/react": "19.3.4", "@types/react-dom": "19.3.0", "@typescript-eslint/parser": "8.76.0", "@typescript/native": "npm:typescript@7.0.2", "eslint": "10.17.0", "eslint-plugin-react-hooks": "7.1.1", "lightningcss": "1.33.0", "react": "19.3.1", "react-dom": "19.3.1", "shadcn": "4.24.1", "style-dictionary": "5.8.1", "tailwindcss": "4.3.5", "typescript": "npm:@typescript/typescript6@6.0.2" }, "hasInstallScript": true, "bin": { "vui": "cli/index.mjs" } }],
 
