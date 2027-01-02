@@ -1,4 +1,4 @@
-// The pages of the three fonts: the tester and the character grid.
+// The pages of the fonts: the tester and the character grid.
 import { afterEach, expect, test } from 'bun:test'
 import { existsSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -65,6 +65,17 @@ test('a title sample of the serif takes the display cut, a paragraph the text cu
   expect(box.style.fontFamily).toContain('Vietnam UI Serif Display')
   await pick('Paragraph')
   expect(box.style.fontFamily).not.toContain('Display')
+})
+
+test('the sign changes its width, and has neither weights nor an italic', async () => {
+  const host = await mount(<FontTester lang='en' font='sign' />)
+  const box = host.querySelector('textarea')!
+  const labels = host.querySelector('.vui-tool-body')!.textContent!
+  expect(labels).toContain('Width')
+  expect(labels).not.toContain('Italic')
+  await click([...host.querySelectorAll<HTMLElement>('.vui-font-samples button')].find((b) => b.textContent === 'Directions')!)
+  expect(box.style.fontStretch).toBe('150%')
+  expect(host.querySelector('.vui-font-css')!.textContent).toContain('font-stretch: 150%;')
 })
 
 test('the grid is one tab stop and starts again with each group', async () => {

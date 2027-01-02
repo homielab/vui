@@ -1,25 +1,25 @@
 ---
-// Opens /fonts/: a line of Vietnamese whose marks fall into place once, then one word in the three
+// Opens /fonts/: a line of Vietnamese whose marks fall into place once, then one word in the four
 // families, on one baseline.
 const isEn = Astro.currentLocale === 'en'
 const t = isEn
   ? {
       title: 'Vietnamese needs room for its marks',
-      lead: 'Three free fonts drawn for Vietnamese first: Sans for interfaces, Mono for code, Serif for reading. Their marks stand apart, stay clear at small sizes and never touch the next letter.',
+      lead: 'Four free fonts drawn for Vietnamese first: Sans for interfaces, Mono for code, Serif for reading, Sign for signs and posters. Their marks stand apart, stay clear at small sizes and never touch the next letter.',
       get: 'Install the fonts',
       install: '#install-on-your-computer-with-one-command',
       try: 'Compare with your font',
-      names: ['Sans', 'Mono', 'Serif'],
-      uses: ['Interfaces', 'Code and tables', 'Articles and titles']
+      names: ['Sans', 'Mono', 'Serif', 'Sign'],
+      uses: ['Interfaces', 'Code and tables', 'Articles and titles', 'Signs and posters']
     }
   : {
       title: 'Chữ Việt cần chỗ cho dấu',
-      lead: 'Ba font miễn phí, vẽ cho tiếng Việt trước tiên: Sans cho giao diện, Mono cho code, Serif để đọc. Dấu đứng tách rời, rõ từ cỡ nhỏ và không chạm chữ bên cạnh.',
+      lead: 'Bốn font miễn phí, vẽ cho tiếng Việt trước tiên: Sans cho giao diện, Mono cho code, Serif để đọc, Sign cho biển hiệu và áp phích. Dấu đứng tách rời, rõ từ cỡ nhỏ và không chạm chữ bên cạnh.',
       get: 'Cài cả bộ',
       install: '#cài-lên-máy-bằng-một-lệnh',
       try: 'So với font bạn đang dùng',
-      names: ['Sans', 'Mono', 'Serif'],
-      uses: ['Giao diện', 'Code và bảng', 'Bài viết và tiêu đề']
+      names: ['Sans', 'Mono', 'Serif', 'Sign'],
+      uses: ['Giao diện', 'Code và bảng', 'Bài viết và tiêu đề', 'Biển hiệu, áp phích']
     }
 // Every letter with a mark is drawn twice: bare, then whole
 const bare = (c: string) => c.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace('đ', 'd').replace('Đ', 'D')
@@ -36,8 +36,8 @@ const words = t.title.split(' ').map((word) => [...word].map((c) => ({ c, bare: 
     <a class='vui-btn' data-variant='primary' data-size='lg' href={t.install}>{t.get}</a>
     <a class='vui-btn' data-variant='secondary' data-size='lg' href='#loupe'>{t.try}</a>
   </div>
-  <ul class='trio'>
-    {['sans', 'mono', 'serif'].map((f, i) => (
+  <ul class='families'>
+    {['sans', 'mono', 'serif', 'sign'].map((f, i) => (
       <li class={f}>
         <span class='big' lang='vi' aria-hidden='true'>Nguyễn</span>
         <span class='name'>Vietnam UI {t.names[i]}</span>
@@ -96,24 +96,24 @@ const words = t.title.split(' ').map((word) => [...word].map((c) => ({ c, bare: 
     gap: 0.75rem;
     margin-block-start: 2rem;
   }
-  .trio {
+  .families {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     margin: clamp(3rem, 8vw, 6rem) 0 0;
     padding: 0;
     border-block: 1px solid var(--vui-color-border-default);
     list-style: none;
   }
-  .trio li {
+  .families li {
     display: grid;
     container-type: inline-size;
     margin: 0;
-    padding: 1.75rem 0 1.5rem 1.75rem;
+    padding: 1.75rem 0 1.5rem 1.25rem;
   }
-  .trio li:first-child {
+  .families li:first-child {
     padding-inline-start: 0;
   }
-  .trio li + li {
+  .families li + li {
     border-inline-start: 1px solid var(--vui-color-border-default);
   }
   .big {
@@ -133,6 +133,10 @@ const words = t.title.split(' ').map((word) => [...word].map((c) => ({ c, bare: 
     font-family: 'Vietnam UI Serif Display', Georgia, serif;
     font-weight: 500;
   }
+  .sign .big {
+    font-family: 'Vietnam UI Sign', 'Arial Narrow', sans-serif;
+    font-stretch: 125%;
+  }
   .name {
     font-weight: 600;
   }
@@ -140,16 +144,16 @@ const words = t.title.split(' ').map((word) => [...word].map((c) => ({ c, bare: 
     color: var(--vui-color-text-muted);
   }
   @media (max-width: 48rem) {
-    .trio {
+    .families {
       grid-template-columns: minmax(0, 1fr);
     }
-    .trio li,
-    .trio li:first-child {
+    .families li,
+    .families li:first-child {
       grid-template-columns: minmax(0, 1fr) auto;
       align-items: baseline;
       padding: 0.75rem 0;
     }
-    .trio li + li {
+    .families li + li {
       border-inline-start: 0;
       border-block-start: 1px solid var(--vui-color-border-default);
     }

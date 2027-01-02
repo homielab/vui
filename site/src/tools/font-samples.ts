@@ -1,6 +1,6 @@
-// What the font pages offer to try and to copy, for each of the three fonts.
+// What the font pages offer to try and to copy, for each of the fonts.
 export type FontLang = 'vi' | 'en'
-export type FontId = 'sans' | 'mono' | 'serif'
+export type FontId = 'sans' | 'mono' | 'serif' | 'sign'
 type Words = Record<FontLang, string>
 
 /** A switch of the tester: an OpenType feature, or `display`, the cut of the serif for titles. */
@@ -17,6 +17,7 @@ export interface Sample {
   /** Settings the sample needs to make its point; the others stay as they are. */
   size?: number
   weight?: number
+  width?: number
   on?: string[]
   off?: string[]
   /** Lines stay whole and close together, so box drawing joins. */
@@ -31,6 +32,8 @@ export interface FontInfo {
   family: string
   fallback: string
   weights: number[]
+  /** From the narrowest to the widest, for a font with an axis of width; it has no italic. */
+  widths?: [number, number]
   size: number
   weight: number
   /** Switched on at first. */
@@ -178,11 +181,35 @@ export const FONTS: Record<FontId, FontInfo> = {
       { id: 'keys', label: KEYS, chars: [...'⌘⇧⌥⌃⌫↵⏎'] },
       EUROPEAN
     ]
+  },
+  sign: {
+    family: 'Vietnam UI Sign',
+    fallback: "'Arial Narrow', sans-serif",
+    weights: [400],
+    widths: [100, 150],
+    size: 52,
+    weight: 400,
+    on: [],
+    features: [{ id: 'tnum', label: { vi: 'Số thẳng cột', en: 'Digits line up' } }],
+    samples: [
+      { id: 'street', label: { vi: 'Tên phố', en: 'Street' }, text: both('Phố Hàng Bạc\nĐường Nguyễn Hữu Huân'), size: 52, width: 100 },
+      { id: 'shop', label: { vi: 'Biển hiệu', en: 'Shop sign' }, text: both('Phở bò gia truyền'), size: 72, width: 125 },
+      { id: 'menu', label: { vi: 'Bảng giá', en: 'Price list' }, text: both('35.000₫\n111.000₫\n49.500₫'), size: 64, width: 100, on: ['tnum'] },
+      { id: 'way', label: { vi: 'Chỉ hướng', en: 'Directions' }, text: { vi: '← Thang máy\n↑ Quầy vé', en: '← Lifts\n↑ Tickets' }, size: 64, width: 150 }
+    ],
+    glyphs: [
+      { ...VIETNAMESE, chars: [...vowels('AĂÂEÊIOÔƠUƯY'), 'Đ'] },
+      { id: 'numbers', label: NUMBERS, chars: [...'0123456789+−×÷=±<>%‰¹²³½¼¾°′″'] },
+      { id: 'money', label: MONEY, chars: [...'₫€$£¥¢ƒ¤№'] },
+      { id: 'arrows', label: ARROWS, chars: [...'←↑→↓·…–—“”‘’«»‹›§¶†‡©®™&@#'] },
+      { ...EUROPEAN, chars: [...'ÄËÏÖÜŸÑÇÅÆØŒẞÞČĚŇŘŠŽĔĬŎŬǍǏǑǓİ'] }
+    ]
   }
 }
 
 interface Choice {
   weight: number
+  width?: number
   italic: boolean
   features: readonly string[]
 }
@@ -197,7 +224,7 @@ export function familyOf(font: FontId, features: readonly string[]): string {
 const raw = (features: readonly string[], known: Feature[]) => known.map((f) => f.id).filter((id) => /^(ss\d\d|zero)$/.test(id) && features.includes(id))
 
 /** The CSS for a choice; a value left at its default is not written. */
-export function fontCss(font: FontId, { weight, italic, features }: Choice): string {
+export function fontCss(font: FontId, { weight, width = 100, italic, features }: Choice): string {
   const info = FONTS[font]
   const small = features.includes('smcp')
   const display = features.includes('display') && !small
@@ -207,6 +234,7 @@ export function fontCss(font: FontId, { weight, italic, features }: Choice): str
   if (display) lines.push("@import '@homielab/vietnam-ui-serif/display.css';", '')
   lines.push(`font-family: '${display ? familyOf(font, features) : info.family}', ${info.fallback};`)
   if (weight !== 400) lines.push(`font-weight: ${weight};`)
+  if (width !== 100) lines.push(`font-stretch: ${width}%;`)
   if (italic) lines.push('font-style: italic;')
   const numeric = [features.includes('onum') && 'oldstyle-nums', features.includes('tnum') && 'tabular-nums'].filter(Boolean)
   if (numeric.length) lines.push(`font-variant-numeric: ${numeric.join(' ')};`)
@@ -218,11 +246,12 @@ export function fontCss(font: FontId, { weight, italic, features }: Choice): str
 }
 
 /** The same choice as inline style, for the box people type in. */
-export function fontStyle(font: FontId, { weight, italic, features }: Choice) {
+export function fontStyle(font: FontId, { weight, width = 100, italic, features }: Choice) {
   const tags = features.filter((f) => f !== 'calt' && f !== 'display')
   return {
     fontFamily: `'${familyOf(font, features)}', ${FONTS[font].fallback}`,
     fontWeight: weight,
+    fontStretch: `${width}%`,
     fontStyle: italic ? 'italic' : 'normal',
     fontVariantLigatures: font === 'mono' && !features.includes('calt') ? 'none' : 'normal',
     fontFeatureSettings: tags.length ? tags.map((f) => `'${f}'`).join(', ') : 'normal'

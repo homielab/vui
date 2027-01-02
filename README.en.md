@@ -109,5 +109,5 @@ The same palette comes as themes for [VS Code, Zed, Neovim and terminals](https:
 
 [MIT](LICENSE) © HomieLab. Two parts have their own licences:
 
-- The typefaces [Vietnam UI Sans](https://github.com/homielab/vietnam-ui-fonts) and Vietnam UI Mono (based on [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro)), and Vietnam UI Serif (based on [Literata](https://github.com/googlefonts/literata)): SIL Open Font License.
+- The typefaces [Vietnam UI Sans](https://github.com/homielab/vietnam-ui-fonts) and Vietnam UI Mono (based on [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro)), Vietnam UI Serif (based on [Literata](https://github.com/googlefonts/literata)) and Vietnam UI Sign: SIL Open Font License.
 - Photos in `site/public/origins/`: listed [one by one](site/public/origins/README.md).

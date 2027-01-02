@@ -10,8 +10,8 @@ import { CopyButton } from './copy-button'
 import { fontCss, FONTS, fontStyle, type FontId, type FontLang } from './font-samples'
 
 const TEXT = {
-  vi: { samples: 'Chữ mẫu', box: 'Gõ chữ của bạn', size: 'Cỡ chữ', weight: 'Độ đậm', italic: 'Nghiêng', css: 'CSS cho lựa chọn này', copy: 'Chép CSS' },
-  en: { samples: 'Sample text', box: 'Type your own', size: 'Size', weight: 'Weight', italic: 'Italic', css: 'CSS for these settings', copy: 'Copy CSS' }
+  vi: { samples: 'Chữ mẫu', box: 'Gõ chữ của bạn', size: 'Cỡ chữ', weight: 'Độ đậm', width: 'Độ rộng', italic: 'Nghiêng', css: 'CSS cho lựa chọn này', copy: 'Chép CSS' },
+  en: { samples: 'Sample text', box: 'Type your own', size: 'Size', weight: 'Weight', width: 'Width', italic: 'Italic', css: 'CSS for these settings', copy: 'Copy CSS' }
 } as const
 
 export function FontTester({ lang, font = 'sans' }: { lang: FontLang; font?: FontId }) {
@@ -21,6 +21,7 @@ export function FontTester({ lang, font = 'sans' }: { lang: FontLang; font?: Fon
   const [text, setText] = useState(sample.text[lang])
   const [size, setSize] = useState(info.size)
   const [weight, setWeight] = useState(info.weight)
+  const [width, setWidth] = useState(info.samples[0].width ?? 100)
   const [italic, setItalic] = useState(false)
   const [features, setFeatures] = useState(info.on)
 
@@ -31,10 +32,11 @@ export function FontTester({ lang, font = 'sans' }: { lang: FontLang; font?: Fon
     setText(next.text[lang])
     if (next.size) setSize(next.size)
     if (next.weight) setWeight(next.weight)
+    if (next.width) setWidth(next.width)
     setFeatures((all) => [...new Set([...all.filter((f) => !next.off?.includes(f)), ...(next.on ?? [])])])
   }
   const turn = (feature: string, on: boolean) => setFeatures((all) => (on ? [...all, feature] : all.filter((f) => f !== feature)))
-  const choice = { weight, italic, features }
+  const choice = { weight, width, italic, features }
   const css = fontCss(font, choice)
 
   return (
@@ -58,10 +60,14 @@ export function FontTester({ lang, font = 'sans' }: { lang: FontLang; font?: Fon
         />
         <div className='vui-font-controls'>
           <Slider label={t.size} min={12} max={120} value={size} onValueChange={setSize} format={(v) => `${v}px`} />
-          <Slider label={t.weight} min={info.weights[0]} max={info.weights.at(-1)} step={10} value={weight} onValueChange={setWeight} />
+          {info.widths ? (
+            <Slider label={t.width} min={info.widths[0]} max={info.widths[1]} value={width} onValueChange={setWidth} format={(v) => `${v}%`} />
+          ) : (
+            <Slider label={t.weight} min={info.weights[0]} max={info.weights.at(-1)} step={10} value={weight} onValueChange={setWeight} />
+          )}
         </div>
         <div className='vui-font-controls'>
-          <Switch label={t.italic} checked={italic} onCheckedChange={setItalic} />
+          {!info.widths && <Switch label={t.italic} checked={italic} onCheckedChange={setItalic} />}
           {info.features.map(({ id, label, show }) => (
             <Switch
               key={id}

@@ -1,0 +1,74 @@
+---
+title: "Vietnam UI Sign: the letters of Hanoi street signs"
+description: "Free capitals after the street signs of Hanoi: every Vietnamese mark, any width from narrow to wide, for signs, menus, tickets and posters. Try it here."
+---
+
+import FontHero from '../../../components/FontHero.astro'
+import FontPair from '../../../components/FontPair.astro'
+import FontsSign from '../../../components/fonts/FontsSign.astro'
+import Tool from '../../../components/Tool.astro'
+import { FontGlyphs } from '../../../tools/font-glyphs.tsx'
+import { FontTester } from '../../../tools/font-tester.tsx'
+
+<FontHero lang="en" font="sign" />
+
+A street sign has to be read from across the road. Vietnam UI Sign takes the shape of the letters on the blue signs of Hanoi: narrow, heavy, straight sides, flat marks close to the letter. It is drawn from scratch, not traced from a sign or from another font.
+
+## Type the name of a street
+
+<Tool note="What you type stays in your browser.">
+  <FontTester client:load lang="en" font="sign" />
+</Tool>
+
+## Where to use it
+
+<FontsSign />
+
+The font has capitals only: small letters come out as capitals too. So keep it away from long text, passwords and codes where case matters; use [Vietnam UI Sans](/en/vietnam-ui-sans/) there.
+
+## Any width
+
+On a street sign the word PHỐ (street) is small and wide, the name large and narrow. The font has one weight and an axis of width, from 100 to 150%. Installed on a computer it has three styles: Regular, Expanded and Wide.
+
+<FontPair font="sign" text="Chợ Đồng Xuân" before="100%" after="150%" afterStyle="font-stretch: 150%" />
+
+## Digits that line up
+
+Switch on `tabular-nums` for price lists and timetables.
+
+<FontPair font="sign" text="11:15 · 20:48" feature="tnum" before="Default" after="With tnum" />
+
+## Every character
+
+<Tool>
+  <FontGlyphs client:visible lang="en" font="sign" />
+</Tool>
+
+## Install
+
+**Web**
+
+```sh
+npm install @homielab/vietnam-ui-sign
+```
+
+```css
+@import '@homielab/vietnam-ui-sign';
+
+.sign {
+  font-family: 'Vietnam UI Sign', 'Arial Narrow', sans-serif;
+  font-stretch: 125%;
+}
+```
+
+The whole font is one file of 18 KB. Give text of several lines a line height of 1.25 or more, so marks stay clear of the line above.
+
+**Figma, Word and other apps**: on macOS or Linux, paste this into Terminal; run it again to update. For Windows, or to install by hand, see [install on your computer](/en/fonts/#install-on-your-computer-with-one-command).
+
+```sh
+curl -fsSL https://vui.homielab.com/fonts.sh | sh -s -- sign
+```
+
+## License
+
+[SIL Open Font License 1.1](https://github.com/homielab/vietnam-ui-fonts/blob/main/packages/sign/OFL.txt): free for any use, also commercial; the font cannot be sold on its own. It is not an official font of the city of Hanoi. Report problems on [GitHub](https://github.com/homielab/vietnam-ui-fonts/issues).

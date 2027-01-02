@@ -16,7 +16,7 @@ export function FontGlyphs({ lang, font = 'sans' }: { lang: FontLang; font?: Fon
   const { family, fallback, glyphs } = FONTS[font]
   const shown = { fontFamily: `'${family}', ${fallback}` }
   const [group, setGroup] = useState(glyphs[0])
-  const [index, setIndex] = useState(Math.max(0, glyphs[0].chars.indexOf('ễ')))
+  const [index, setIndex] = useState(Math.max(0, glyphs[0].chars.findIndex((c) => c === 'ễ' || c === 'Ễ')))
   const [status, setStatus] = useState('')
   const grid = useRef<HTMLDivElement>(null)
   const char = group.chars[index]

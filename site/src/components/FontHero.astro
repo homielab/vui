@@ -4,6 +4,7 @@
 import mono from '@homielab/vietnam-ui-mono/package.json'
 import sans from '@homielab/vietnam-ui-sans/package.json'
 import serif from '@homielab/vietnam-ui-serif/package.json'
+import sign from '@homielab/vietnam-ui-sign/package.json'
 
 import { FONTS, type FontId } from '../tools/font-samples'
 
@@ -12,13 +13,13 @@ interface Props {
   font?: FontId
 }
 const { lang = 'vi', font = 'sans' } = Astro.props
-const { version } = { sans, mono, serif }[font]
+const { version } = { sans, mono, serif, sign }[font]
 const weights = FONTS[font].weights.length
 const file = `VietnamUI${font[0].toUpperCase()}${font.slice(1)}-${version}.zip`
 const repo = 'https://github.com/homielab/vietnam-ui-fonts'
 const t = {
-  vi: { steps: 'Chữ ễ gồm e, dấu mũ và dấu ngã', download: 'Tải font', github: 'Mã nguồn', facts: `Bản ${version} · ${weights} độ đậm, đứng và nghiêng · miễn phí, kể cả dùng thương mại (SIL OFL)` },
-  en: { steps: 'The letter ễ is e, a circumflex and a tilde', download: 'Download the font', github: 'Source code', facts: `Version ${version} · ${weights} weights, upright and italic · free, also for commercial use (SIL OFL)` }
+  vi: { steps: 'Chữ ễ gồm e, dấu mũ và dấu ngã', download: 'Tải font', github: 'Mã nguồn', facts: `Bản ${version} · ${font === 'sign' ? 'chữ hoa, độ rộng từ 100 đến 150%' : `${weights} độ đậm, đứng và nghiêng`} · miễn phí, kể cả dùng thương mại (SIL OFL)` },
+  en: { steps: 'The letter ễ is e, a circumflex and a tilde', download: 'Download the font', github: 'Source code', facts: `Version ${version} · ${font === 'sign' ? 'capitals, widths from 100 to 150%' : `${weights} weights, upright and italic`} · free, also for commercial use (SIL OFL)` }
 }[lang]
 ---
 
@@ -31,6 +32,7 @@ const t = {
   )}
   {font === 'mono' && <p class='vui-font-word' lang='vi'>c<b>ấ</b>m != c<b>ẩ</b>m</p>}
   {font === 'serif' && <p class='vui-font-word' lang='vi'>Đất nhớ <em>tay người</em></p>}
+  {font === 'sign' && <p class='vui-font-word' lang='vi'><small>PHỐ</small> HÀNG ĐIẾU</p>}
   <div class='vui-font-actions'>
     <a class='vui-btn' data-variant='primary' href={`${repo}/releases/download/v${version}/${file}`}>{t.download}</a>
     <a class='vui-btn' data-variant='secondary' href={repo}>{t.github}</a>
@@ -71,6 +73,25 @@ const t = {
     font-size: min(17cqi, 8rem);
     font-weight: 600;
     line-height: 1.3;
+  }
+  /* A street sign: blue and white in both themes, as on the street */
+  .vui-font-hero[data-font='sign'] .vui-font-word {
+    justify-self: start;
+    padding: 0.16em 0.3em 0.14em;
+    border-radius: var(--vui-radius-md);
+    background: #1747a6;
+    color: #fff;
+    font-family: 'Vietnam UI Sign', 'Arial Narrow', sans-serif;
+    font-size: min(18cqi, 9rem);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: 0;
+    text-align: center;
+  }
+  .vui-font-word small {
+    display: block;
+    font-size: 0.5em;
+    font-stretch: 150%;
   }
   .vui-font-word b,
   .vui-font-steps b {

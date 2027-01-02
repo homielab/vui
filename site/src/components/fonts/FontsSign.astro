@@ -1,0 +1,147 @@
+---
+// Where capitals like these stand: a street corner, a shop front, a price list, a ticket, a timetable.
+// Colours of real signs, the same in the light and the dark theme.
+const isEn = Astro.currentLocale === 'en'
+const names = isEn
+  ? ['Street names', 'House numbers', 'Shop signs', 'Price lists', 'Tickets', 'Timetables']
+  : ['Biển tên phố', 'Số nhà', 'Biển hiệu', 'Bảng giá', 'Vé', 'Bảng giờ chạy']
+const prices = [['Cà phê sữa', '35.000₫'], ['Bạc xỉu', '39.000₫'], ['Trà đá', '5.000₫']]
+const trips = [['06:30 Nam Định', 'Cửa 3'], ['07:15 Thanh Hoá', 'Cửa 7'], ['08:00 Quảng Ngãi', 'Cửa 1']]
+---
+
+<div class='signs not-content'>
+  <figure class='wide'>
+    <div class='plate street' lang='vi'><div><small>Phố</small><span>Hàng Bạc</span></div></div>
+    <figcaption>{names[0]}</figcaption>
+  </figure>
+  <figure>
+    <div class='plate number'><span>36</span></div>
+    <figcaption>{names[1]}</figcaption>
+  </figure>
+  <figure class='wide'>
+    <div class='plate shop' lang='vi'><span>Phở bò gia truyền</span><small>Tái · Chín · Nạm · Gầu</small></div>
+    <figcaption>{names[2]}</figcaption>
+  </figure>
+  <figure>
+    <div class='plate prices' lang='vi'>{prices.map(([name, price]) => <p><span>{name}</span><span>{price}</span></p>)}</div>
+    <figcaption>{names[3]}</figcaption>
+  </figure>
+  <figure>
+    <div class='plate ticket' lang='vi'><p><span>Hà Nội → Hải Phòng</span></p><p class='seat'><span>06:00</span><span>Ghế 24B</span></p></div>
+    <figcaption>{names[4]}</figcaption>
+  </figure>
+  <figure class='wide'>
+    <div class='plate trips' lang='vi'>{trips.map(([trip, gate]) => <p><span>{trip}</span><span>{gate}</span></p>)}</div>
+    <figcaption>{names[5]}</figcaption>
+  </figure>
+</div>
+
+<style>
+  .signs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem 1.25rem;
+    margin-block-start: 2rem;
+  }
+  figure {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+    margin: 0;
+    container-type: inline-size;
+  }
+  .wide {
+    grid-column: span 2;
+  }
+  figcaption {
+    color: var(--vui-color-text-muted);
+    font-size: 0.9375rem;
+  }
+  .plate {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    block-size: 15rem;
+    padding: 1rem 1.25rem;
+    border-radius: var(--vui-radius-md);
+    font-family: 'Vietnam UI Sign', 'Arial Narrow', sans-serif;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.25;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .plate small {
+    display: block;
+    font-stretch: 150%;
+  }
+  .plate p {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0;
+  }
+  .street,
+  .number {
+    background: #1747a6;
+    color: #fff;
+  }
+  .street {
+    padding: 0.75rem;
+  }
+  .street div {
+    display: grid;
+    flex: 1;
+    align-content: center;
+    border: 2px solid;
+    border-radius: 0.75rem;
+    font-size: min(17cqi, 7rem);
+    line-height: 1.15;
+  }
+  .street small {
+    font-size: 0.45em;
+  }
+  .number {
+    font-size: min(60cqi, 11rem);
+    font-stretch: 125%;
+    line-height: 1;
+  }
+  .shop {
+    background: #a5141d;
+    color: #ffe9b0;
+    font-size: min(13.5cqi, 5.75rem);
+  }
+  .shop small {
+    font-size: 0.36em;
+  }
+  .prices {
+    background: #1f3d33;
+    color: #f4f1ea;
+    font-size: min(10cqi, 2.5rem);
+    line-height: 1.5;
+  }
+  .ticket {
+    justify-content: space-between;
+    border: 1px solid var(--vui-color-border-default);
+    border-block-end: 0.75rem solid #c81f2b;
+    background: #fff;
+    color: #15233f;
+    font-size: min(10.5cqi, 3rem);
+  }
+  .trips {
+    background: #111;
+    color: #ffc629;
+    font-size: min(8.5cqi, 3rem);
+    line-height: 1.5;
+  }
+  @media (max-width: 48rem) {
+    .signs {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .wide {
+      grid-column: auto;
+    }
+    .plate {
+      block-size: 12rem;
+    }
+  }
+</style>

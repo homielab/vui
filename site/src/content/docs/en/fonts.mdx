@@ -1,6 +1,6 @@
 ---
-title: "Vietnam UI fonts: Sans, Mono and Serif for Vietnamese"
-description: "Free fonts drawn for Vietnamese first: Sans for interfaces, Mono for code, Serif for reading. Type your name and compare with the font you use."
+title: "Vietnam UI fonts: Sans, Mono, Serif and Sign"
+description: "Free fonts drawn for Vietnamese first: Sans for interfaces, Mono for code, Serif for reading, Sign for signs. Type your name and compare with your font."
 template: splash
 hero:
   title: Vietnamese needs room for its marks
@@ -13,6 +13,7 @@ import FontsLoupe from '../../../components/fonts/FontsLoupe.astro'
 import FontsMono from '../../../components/fonts/FontsMono.astro'
 import FontsSans from '../../../components/fonts/FontsSans.astro'
 import FontsSerif from '../../../components/fonts/FontsSerif.astro'
+import FontsSign from '../../../components/fonts/FontsSign.astro'
 import HomeMotion from '../../../components/HomeMotion.astro'
 
 <FontsHero />
@@ -61,6 +62,16 @@ Based on Literata, the font of Google Play Books. The text version is sturdy, th
 
 <section class="vui-home">
 
+## Sign: the letters of a street corner
+
+Capitals after the blue street signs of Hanoi: narrow, heavy, straight sides, flat marks. For shop signs, menus, tickets, posters and video titles. Small letters come out as capitals.
+
+<FontsSign />
+
+</section>
+
+<section class="vui-home">
+
 ## Measured, and you can measure again
 
 Each number is the distance between a letter with marks and the letter it is most like, in pixels of ink on a screen. The larger it is, the harder to misread.
@@ -80,7 +91,7 @@ The method and the scripts are in the [repository](https://github.com/homielab/v
 
 ## Install on your computer with one command
 
-For Word, Figma, VS Code and every other app. The command gets the latest version of all three fonts and installs them for your account, without administrator rights. To update, run the same command again.
+For Word, Figma, VS Code and every other app. The command gets the latest version of all four fonts and installs them for your account, without administrator rights. To update, run the same command again.
 
 <Tabs syncKey="os">
 <TabItem label="macOS, Linux">
@@ -91,7 +102,7 @@ Open Terminal and paste:
 curl -fsSL https://vui.homielab.com/fonts.sh | sh
 ```
 
-Only one font (`sans`, `mono`, `serif`, or [`mono-nerd`](/en/vietnam-ui-mono/#icons-in-the-terminal) with icons for terminals), or uninstall:
+Only one font (`sans`, `mono`, `serif`, `sign`, or [`mono-nerd`](/en/vietnam-ui-mono/#icons-in-the-terminal) with icons for terminals), or uninstall:
 
 ```sh
 curl -fsSL https://vui.homielab.com/fonts.sh | sh -s -- mono
@@ -107,7 +118,7 @@ Open PowerShell and paste (Windows 10 version 1809 or later):
 irm https://vui.homielab.com/fonts.ps1 | iex
 ```
 
-Only one font (`sans`, `mono`, `serif`, or [`mono-nerd`](/en/vietnam-ui-mono/#icons-in-the-terminal) with icons for terminals), or uninstall:
+Only one font (`sans`, `mono`, `serif`, `sign`, or [`mono-nerd`](/en/vietnam-ui-mono/#icons-in-the-terminal) with icons for terminals), or uninstall:
 
 ```powershell
 & ([scriptblock]::Create((irm https://vui.homielab.com/fonts.ps1))) mono
@@ -186,6 +197,22 @@ h1 {
 ```
 
 </TabItem>
+<TabItem label="Sign">
+
+```sh
+npm install @homielab/vietnam-ui-sign
+```
+
+```css
+@import '@homielab/vietnam-ui-sign';
+
+.sign {
+  font-family: 'Vietnam UI Sign', 'Arial Narrow', sans-serif;
+  font-stretch: 125%;
+}
+```
+
+</TabItem>
 <TabItem label="VS Code">
 
 [Install the Mono](#install-on-your-computer-with-one-command), then add to `settings.json`:
@@ -219,12 +246,13 @@ Give Vietnamese text a line height of 1.5 or more.
 
 ## Free, with its origins named
 
-All three are under the SIL Open Font License 1.1: free for any use, also commercial. The Sans and the Mono are based on [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro) by Yellow Type Foundry, the Serif on [Literata](https://github.com/googlefonts/literata) by TypeTogether. The original designers are not involved in this project.
+All four are under the SIL Open Font License 1.1: free for any use, also commercial. The Sans and the Mono are based on [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro) by Yellow Type Foundry, the Serif on [Literata](https://github.com/googlefonts/literata) by TypeTogether; the Sign is drawn from scratch. The original designers are not involved in this project.
 
 <CardGrid>
   <LinkCard title="Vietnam UI Sans" description="Try it: digits that line up, letters you can tell apart, every character." href="/en/vietnam-ui-sans/" />
   <LinkCard title="Vietnam UI Mono" description="Try it on code: ligatures, box drawing, setup for VS Code and terminals." href="/en/vietnam-ui-mono/" />
   <LinkCard title="Vietnam UI Serif" description="Try it on a paragraph: text and display cuts, the italic, every character." href="/en/vietnam-ui-serif/" />
+  <LinkCard title="Vietnam UI Sign" description="Type the name of a street, change its width, see where it fits, every character." href="/en/vietnam-ui-sign/" />
 </CardGrid>
 
 </section>

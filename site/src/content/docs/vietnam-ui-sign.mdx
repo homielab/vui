@@ -1,0 +1,74 @@
+---
+title: "Vietnam UI Sign: chữ của biển phố Hà Nội"
+description: "Font chữ hoa miễn phí vẽ theo biển phố Hà Nội: đủ dấu tiếng Việt, rộng hẹp tuỳ ý, cho biển hiệu, thực đơn, vé và áp phích. Gõ thử và tải về."
+---
+
+import FontHero from '../../components/FontHero.astro'
+import FontPair from '../../components/FontPair.astro'
+import FontsSign from '../../components/fonts/FontsSign.astro'
+import Tool from '../../components/Tool.astro'
+import { FontGlyphs } from '../../tools/font-glyphs.tsx'
+import { FontTester } from '../../tools/font-tester.tsx'
+
+<FontHero font="sign" />
+
+Biển phố phải đọc được từ bên kia đường. Vietnam UI Sign lấy dáng chữ trên biển xanh của Hà Nội: hẹp, đậm, cạnh thẳng, dấu dẹt nằm sát chữ. Font vẽ mới hoàn toàn, không đồ lại từ biển hay từ font khác.
+
+## Gõ tên phố của bạn
+
+<Tool note="Chữ bạn gõ ở lại trong trình duyệt, không gửi đi đâu.">
+  <FontTester client:load lang="vi" font="sign" />
+</Tool>
+
+## Dùng ở đâu
+
+<FontsSign />
+
+Font chỉ có chữ hoa: gõ chữ thường cũng ra chữ hoa. Vì vậy đừng dùng cho đoạn văn dài, mật khẩu hay mã có phân biệt hoa thường; những chỗ đó dùng [Vietnam UI Sans](/vietnam-ui-sans/).
+
+## Rộng hẹp tuỳ ý
+
+Trên biển phố, chữ “PHỐ” nhỏ mà rộng, tên phố to mà hẹp. Font có một độ đậm và một trục độ rộng, từ 100 đến 150%. Cài lên máy thì có ba kiểu: Regular, Expanded và Wide.
+
+<FontPair font="sign" text="Chợ Đồng Xuân" before="100%" after="150%" afterStyle="font-stretch: 150%" />
+
+## Số thẳng cột
+
+Bật `tabular-nums` cho bảng giá và bảng giờ chạy.
+
+<FontPair font="sign" text="11:15 · 20:48" feature="tnum" before="Mặc định" after="Bật tnum" />
+
+## Bảng ký tự
+
+<Tool>
+  <FontGlyphs client:visible lang="vi" font="sign" />
+</Tool>
+
+## Cài đặt
+
+**Web**
+
+```sh
+npm install @homielab/vietnam-ui-sign
+```
+
+```css
+@import '@homielab/vietnam-ui-sign';
+
+.sign {
+  font-family: 'Vietnam UI Sign', 'Arial Narrow', sans-serif;
+  font-stretch: 125%;
+}
+```
+
+Cả font là một file 18 KB. Đặt line-height từ 1.25 khi chữ có nhiều dòng, để dấu không chạm dòng trên.
+
+**Figma, Word và ứng dụng khác**: trên macOS hoặc Linux, dán lệnh này vào Terminal; chạy lại để cập nhật. Với Windows, hoặc muốn cài tay, xem [cài lên máy](/fonts/#cài-lên-máy-bằng-một-lệnh).
+
+```sh
+curl -fsSL https://vui.homielab.com/fonts.sh | sh -s -- sign
+```
+
+## Giấy phép
+
+Giấy phép [SIL Open Font License 1.1](https://github.com/homielab/vietnam-ui-fonts/blob/main/packages/sign/OFL.txt): dùng miễn phí cho mọi mục đích, kể cả thương mại; không bán riêng font. Đây không phải font chính thức của thành phố Hà Nội. Báo lỗi ở [GitHub](https://github.com/homielab/vietnam-ui-fonts/issues).

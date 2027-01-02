@@ -1,6 +1,6 @@
 ---
-title: "Bộ font Vietnam UI: Sans, Mono và Serif cho tiếng Việt"
-description: "Ba font miễn phí vẽ cho tiếng Việt: Sans cho giao diện, Mono cho code, Serif để đọc. So trực tiếp với Inter, Roboto, JetBrains Mono bằng chính tên của bạn."
+title: "Bộ font Vietnam UI: Sans, Mono, Serif, Sign"
+description: "Bốn font miễn phí vẽ cho tiếng Việt: Sans cho giao diện, Mono cho code, Serif để đọc, Sign cho biển hiệu. So với font bạn đang dùng bằng chính tên bạn."
 template: splash
 hero:
   title: Chữ Việt cần chỗ cho dấu
@@ -13,6 +13,7 @@ import FontsLoupe from '../../components/fonts/FontsLoupe.astro'
 import FontsMono from '../../components/fonts/FontsMono.astro'
 import FontsSans from '../../components/fonts/FontsSans.astro'
 import FontsSerif from '../../components/fonts/FontsSerif.astro'
+import FontsSign from '../../components/fonts/FontsSign.astro'
 import HomeMotion from '../../components/HomeMotion.astro'
 
 <FontsHero />
@@ -61,6 +62,16 @@ Phát triển từ Literata, font của Google Play Books. Bản chữ đọc n�
 
 <section class="vui-home">
 
+## Sign: chữ của biển phố
+
+Chữ hoa vẽ theo biển phố xanh ở Hà Nội: hẹp, đậm, cạnh thẳng, dấu dẹt. Dành cho biển hiệu, thực đơn, vé, áp phích và ảnh bìa video. Gõ chữ thường cũng ra chữ hoa.
+
+<FontsSign />
+
+</section>
+
+<section class="vui-home">
+
 ## Đo được, và bạn đo lại được
 
 Mỗi số là khoảng cách giữa một chữ có dấu và chữ giống nó nhất, tính bằng pixel mực trên màn hình. Số lớn hơn thì khó đọc nhầm hơn.
@@ -80,7 +91,7 @@ Cách đo và script nằm trong [kho mã nguồn](https://github.com/homielab/v
 
 ## Cài lên máy bằng một lệnh
 
-Để dùng trong Word, Figma, VS Code và mọi ứng dụng khác. Lệnh tải bản mới nhất của cả ba font và cài cho tài khoản của bạn, không cần quyền quản trị. Muốn cập nhật, chạy lại đúng lệnh đó.
+Để dùng trong Word, Figma, VS Code và mọi ứng dụng khác. Lệnh tải bản mới nhất của cả bốn font và cài cho tài khoản của bạn, không cần quyền quản trị. Muốn cập nhật, chạy lại đúng lệnh đó.
 
 <Tabs syncKey="os">
 <TabItem label="macOS, Linux">
@@ -91,7 +102,7 @@ Mở Terminal, dán lệnh:
 curl -fsSL https://vui.homielab.com/fonts.sh | sh
 ```
 
-Chỉ cài một font (`sans`, `mono`, `serif`, hoặc [`mono-nerd`](/vietnam-ui-mono/#icon-trong-terminal) có icon cho terminal), hoặc gỡ:
+Chỉ cài một font (`sans`, `mono`, `serif`, `sign`, hoặc [`mono-nerd`](/vietnam-ui-mono/#icon-trong-terminal) có icon cho terminal), hoặc gỡ:
 
 ```sh
 curl -fsSL https://vui.homielab.com/fonts.sh | sh -s -- mono
@@ -107,7 +118,7 @@ Mở PowerShell, dán lệnh (Windows 10 bản 1809 trở lên):
 irm https://vui.homielab.com/fonts.ps1 | iex
 ```
 
-Chỉ cài một font (`sans`, `mono`, `serif`, hoặc [`mono-nerd`](/vietnam-ui-mono/#icon-trong-terminal) có icon cho terminal), hoặc gỡ:
+Chỉ cài một font (`sans`, `mono`, `serif`, `sign`, hoặc [`mono-nerd`](/vietnam-ui-mono/#icon-trong-terminal) có icon cho terminal), hoặc gỡ:
 
 ```powershell
 & ([scriptblock]::Create((irm https://vui.homielab.com/fonts.ps1))) mono
@@ -186,6 +197,22 @@ h1 {
 ```
 
 </TabItem>
+<TabItem label="Sign">
+
+```sh
+npm install @homielab/vietnam-ui-sign
+```
+
+```css
+@import '@homielab/vietnam-ui-sign';
+
+.sign {
+  font-family: 'Vietnam UI Sign', 'Arial Narrow', sans-serif;
+  font-stretch: 125%;
+}
+```
+
+</TabItem>
 <TabItem label="VS Code">
 
 [Cài Mono lên máy](#cài-lên-máy-bằng-một-lệnh), rồi thêm vào `settings.json`:
@@ -219,12 +246,13 @@ h1 {
 
 ## Miễn phí, và ghi rõ nguồn gốc
 
-Cả ba dùng giấy phép SIL Open Font License 1.1: miễn phí cho mọi mục đích, kể cả thương mại. Sans và Mono phát triển từ [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro) của Yellow Type Foundry, Serif từ [Literata](https://github.com/googlefonts/literata) của TypeTogether. Các tác giả gốc không tham gia dự án này.
+Cả bốn dùng giấy phép SIL Open Font License 1.1: miễn phí cho mọi mục đích, kể cả thương mại. Sans và Mono phát triển từ [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro) của Yellow Type Foundry, Serif từ [Literata](https://github.com/googlefonts/literata) của TypeTogether; Sign vẽ mới. Các tác giả gốc không tham gia dự án này.
 
 <CardGrid>
   <LinkCard title="Vietnam UI Sans" description="Gõ thử, số thẳng cột, bộ chữ dễ phân biệt và bảng ký tự." href="/vietnam-ui-sans/" />
   <LinkCard title="Vietnam UI Mono" description="Gõ thử code, ligature, khung bảng, cách cài cho VS Code và terminal." href="/vietnam-ui-mono/" />
   <LinkCard title="Vietnam UI Serif" description="Gõ thử đoạn văn, bản đọc và bản tiêu đề, chữ nghiêng, bảng ký tự." href="/vietnam-ui-serif/" />
+  <LinkCard title="Vietnam UI Sign" description="Gõ tên phố của bạn, kéo độ rộng, xem các chỗ dùng và bảng ký tự." href="/vietnam-ui-sign/" />
 </CardGrid>
 
 </section>
