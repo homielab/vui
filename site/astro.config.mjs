@@ -6,6 +6,7 @@ import react from '@astrojs/react'
 import starlight from '@astrojs/starlight'
 import { defineConfig } from 'astro/config'
 
+import { ANALYTICS } from './src/analytics.mjs'
 import { NAV } from './src/navigation.mjs'
 
 // Resolve @homielab/vui to the repo's own dist/, not the copy bun puts in
@@ -71,6 +72,7 @@ export default defineConfig({
         { tag: 'link', attrs: { rel: 'alternate', type: 'application/rss+xml', title: 'Vietnam UI releases', href: '/changelog.xml' } },
         { tag: 'link', attrs: { rel: 'preload', href: '/fonts/vietnam-ui-sans.woff2', as: 'font', type: 'font/woff2', crossorigin: '' } },
         { tag: 'link', attrs: { rel: 'preload', href: '/fonts/vietnam-ui-serif-display.woff2', as: 'font', type: 'font/woff2', crossorigin: '' } },
+        { tag: 'script', content: ANALYTICS }
       ],
       customCss: [
         './src/styles/layers.css',
