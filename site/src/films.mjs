@@ -16,6 +16,21 @@ export const FILMS = {
       'An acute accent falls off a word and leads through the three fonts: Sans, Mono and Serif. Captions in Vietnamese, music, no speech.'
     ]
   },
+  sign: {
+    id: 'P5RWyw4mImA',
+    seconds: 51,
+    uploaded: '2027-01-02',
+    pages: ['vietnam-ui-sign'],
+    poster: { vi: '/video/sign-poster.webp', en: '/video/sign-poster.webp' },
+    vi: [
+      'Phim giới thiệu font Vietnam UI Sign',
+      'Từ góc phố Hàng Bạc tới 36 phố Hàng: tên phố có dài có ngắn, tấm biển thì không, nên chữ kéo rộng hẹp cho vừa. Có nhạc, không lời đọc.'
+    ],
+    en: [
+      'Film: the Vietnam UI Sign font',
+      'From a corner of Hàng Bạc street to the 36 streets of Hanoi: names are long or short, the sign is not, so the letters stretch to fit. Captions in Vietnamese, music, no speech.'
+    ]
+  },
   icon: {
     id: 'gnX0zIQI54c',
     seconds: 51,

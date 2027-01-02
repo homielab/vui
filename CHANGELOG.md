@@ -8,7 +8,7 @@ All notable changes to Vietnam UI. The project follows [Semantic Versioning](htt
 
 - **Install the fonts with one command** on [macOS, Linux](https://vui.homielab.com/fonts.sh) and [Windows](https://vui.homielab.com/fonts.ps1); run it again to update. The [fonts page](https://vui.homielab.com/en/fonts/) has the steps.
 - **Vietnam UI Mono NF**: the Mono with the icons of Nerd Fonts, for [terminals](https://vui.homielab.com/en/vietnam-ui-mono/#icons-in-the-terminal).
-- **[Vietnam UI Sign](https://vui.homielab.com/en/vietnam-ui-sign/)**: capitals after the blue street signs of Hanoi, for signs, menus and posters, with a page to try it.
+- **[Vietnam UI Sign](https://vui.homielab.com/en/vietnam-ui-sign/)**: capitals after the blue street signs of Hanoi, for signs, menus and posters, with a film and a page to try it.
 - **Themes for Terminal on macOS**: the four Vietnam UI themes as `.terminal` profiles, in [`themes/terminal/macos-terminal`](themes/terminal/macos-terminal).
 
 ## 0.21.0 - 2027-01-01
