@@ -15,7 +15,7 @@ const trips = [['06:30 Nam Định', 'Cửa 3'], ['07:15 Thanh Hoá', 'Cửa 7']
     <figcaption>{names[0]}</figcaption>
   </figure>
   <figure>
-    <div class='plate number'><span>36</span></div>
+    <div class='plate number'><div><span>36</span></div></div>
     <figcaption>{names[1]}</figcaption>
   </figure>
   <figure class='wide'>
@@ -80,28 +80,41 @@ const trips = [['06:30 Nam Định', 'Cửa 3'], ['07:15 Thanh Hoá', 'Cửa 7']
     gap: 1rem;
     margin: 0;
   }
+  /* Painted sheet metal: light from the upper left, four bolts between the line and the edge */
   .street,
   .number {
-    background: #1747a6;
-    color: #fff;
+    --bolt: radial-gradient(circle at 40% 35%, #fbfbf8, #a9adb3 2.5px, #5f656e 4px, #0000 4.5px) no-repeat;
+    padding: 1rem;
+    background:
+      var(--bolt) 2.6rem 0.15rem / 11px 11px,
+      var(--bolt) calc(100% - 2.6rem) 0.15rem / 11px 11px,
+      var(--bolt) 2.6rem calc(100% - 0.15rem) / 11px 11px,
+      var(--bolt) calc(100% - 2.6rem) calc(100% - 0.15rem) / 11px 11px,
+      linear-gradient(115deg, #fff3, #fff0 30%),
+      linear-gradient(170deg, #ffffff14, #00001f33),
+      #1f54b8;
+    box-shadow:
+      inset 0 1px 0 #ffffff80,
+      inset 0 -2px 0 #0005,
+      0 10px 20px -8px #0a183a80;
+    color: #f4f5f0;
   }
-  .street {
-    padding: 0.75rem;
-  }
-  .street div {
+  .street div,
+  .number div {
     display: grid;
     flex: 1;
     align-content: center;
-    border: 2px solid;
-    border-radius: 0.75rem;
-    font-size: min(17cqi, 7rem);
+    /* The line of the real signs: its corners are cut out in a curve */
+    border: 20px solid #0000;
+    border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath fill='none' stroke='%23f4f5f0' stroke-width='3' stroke-miterlimit='8' d='M19 3H41A16 16 0 0 0 57 19V41A16 16 0 0 0 41 57H19A16 16 0 0 0 3 41V19A16 16 0 0 0 19 3Z'/%3E%3C/svg%3E") 20;
+    font-size: min(15cqi, 6.5rem);
     line-height: 1.15;
   }
   .street small {
     font-size: 0.45em;
   }
-  .number {
-    font-size: min(60cqi, 11rem);
+  .number div {
+    font-size: min(46cqi, 8.5rem);
     font-stretch: 125%;
     line-height: 1;
   }
